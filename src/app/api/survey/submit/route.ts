@@ -1,3 +1,5 @@
+import {currentMatches} from '@/lib/calibrated-profile'
+import {responseEvidence} from '@/lib/hybrid-profile'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -113,7 +115,7 @@ export async function POST(request: NextRequest) {
       axesById
     )
     
-    const { axisScores: allScores } = calculateAxisScoresFromLinks(
+    const { axisScores: allScores, questionContributions } = calculateAxisScoresFromLinks(
       responses,
       questions,
       axesById
@@ -131,10 +133,10 @@ export async function POST(request: NextRequest) {
     // Archetype matching and axis summaries (character sheets); the
     // database's axes.family column decides the core/facet split
     const { core_axes, facets } = buildAxisSummaries(allScores, axes)
-    const topFlavors = computeFlavorMatches(scoresById(allScores))
 
     // Per-axis answer coverage (null/missing excluded, numeric 0 counted)
     const responseCoverage = calculateAxisCoverage(responses, questions)
+    const topFlavors = bankVersion?.startsWith('v2') ? currentMatches(scoresById(allScores), responseCoverage, responseEvidence(questionContributions)) : []
 
     // Create session ID
     const sessionId = crypto.randomUUID()

@@ -1,361 +1,64 @@
+import {POLITICAL_PROFILES} from '@/lib/political-families'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { supabaseAdmin } from '@/lib/supabase-admin'
 import { FLAVOR_ARCHETYPES, AXES } from '@/lib/instrument'
-import { buildAxisSummaries, computeFlavorMatches, scoresById } from '@/lib/flavor-matcher'
-import { isSampleSession, loadSampleResultAnalysis } from '@/lib/results/sample-result'
-import type { SurveyResult, FlavorMatch, AxisScore } from '@/lib/supabase'
-import type { Database } from '@/lib/database.types'
+import { references } from '@/lib/archetype-sources'
+import { MODEL, targetFor, qualifiedScores, scoresById } from '@/lib/flavor-matcher'
+import { loadResultAnalysis } from '@/lib/results/load-result-analysis'
 
-interface Props {
+export default async function ArchetypePage({ params, searchParams }: {
   params: { flavorId: string }
   searchParams: { sessionId?: string }
-}
-
-export default async function ArchetypePage({ params, searchParams }: Props) {
-  const { flavorId } = params
-  const { sessionId } = searchParams
-
-  // Find the archetype definition
-  const archetype = FLAVOR_ARCHETYPES.find(f => f.id === flavorId)
-  if (!archetype) {
-    notFound()
-  }
-
-  // Load user's survey results if sessionId provided
-  let userResults: SurveyResult | null = null
-  let userMatch: FlavorMatch | null = null
-  let userAxes: AxisScore[] = []
-
-  if (sessionId && isSampleSession(sessionId)) {
-    const sample = loadSampleResultAnalysis()
-    userAxes = [...sample.coreAxes, ...sample.facets]
-    userMatch = sample.topFlavors.find(f => f.flavor_id === flavorId) || null
-  }
-
-  if (sessionId && !isSampleSession(sessionId)) {
-    // Server-only read by exact session ID; results are not anon-readable.
-    const { data, error } = await supabaseAdmin
-      .from('survey_results')
-      .select('*')
-      .eq('session_id', sessionId)
-      .single()
-
-    if (!error && data) {
-      // Type the data explicitly and cast JSONB fields to proper types
-      const row = data as Database['public']['Tables']['survey_results']['Row']
-
-      // Older sessions may predate stored summaries/matches; rebuild them
-      // from the raw axis scores so every session gets a character sheet.
-      const rawScores = (row.scores || []) as unknown as { axis_id: string; score: number }[]
-      const summaries = row.core_axes
-        ? { core_axes: row.core_axes as unknown as AxisScore[], facets: (row.facets || []) as unknown as AxisScore[] }
-        : buildAxisSummaries(rawScores)
-      const topFlavors = row.top_flavors
-        ? (row.top_flavors as unknown as FlavorMatch[])
-        : computeFlavorMatches(scoresById(rawScores))
-
-      userResults = {
-        id: row.id,
-        session_id: row.session_id,
-        user_id: row.user_id,
-        core_axes: summaries.core_axes,
-        facets: summaries.facets,
-        top_flavors: topFlavors,
-        created_at: row.created_at
-      }
-
-      userAxes = [...summaries.core_axes, ...summaries.facets]
-      userMatch = topFlavors.find(f => f.flavor_id === flavorId) || null
-    }
-  }
-
-  // Calculate component details
-  const componentDetails = archetype.components.map(comp => {
-    const axis = AXES[comp.axis as keyof typeof AXES]
-    const userAxisScore = userAxes.find(a => a.axis_id === comp.axis)
-
-    let alignment = 0
-    let alignmentStrength = ''
-    let alignmentDescription = ''
-
-    if (userAxisScore && comp.direction !== 0) {
-      alignment = userAxisScore.score * comp.direction
-
-      if (alignment >= 0.7) {
-        alignmentStrength = 'Very Strong'
-        alignmentDescription = 'strongly aligns with'
-      } else if (alignment >= 0.5) {
-        alignmentStrength = 'Strong'
-        alignmentDescription = 'strongly aligns with'
-      } else if (alignment >= 0.3) {
-        alignmentStrength = 'Moderate'
-        alignmentDescription = 'moderately aligns with'
-      } else if (alignment >= 0.1) {
-        alignmentStrength = 'Weak'
-        alignmentDescription = 'weakly aligns with'
-      } else if (alignment >= -0.1) {
-        alignmentStrength = 'Neutral'
-        alignmentDescription = 'is neutral toward'
-      } else {
-        alignmentStrength = 'Opposing'
-        alignmentDescription = 'diverges from'
-      }
-    }
-
-    return {
-      axis,
-      component: comp,
-      userScore: userAxisScore,
-      alignment,
-      alignmentStrength,
-      alignmentDescription,
-    }
-  })
-
-  // Sort by weight to show most important factors first
-  componentDetails.sort((a, b) => b.component.weight - a.component.weight)
+}) {
+  const type = [...POLITICAL_PROFILES,...FLAVOR_ARCHETYPES].find(t => t.id === params.flavorId)
+  if (!type) notFound()
+  const id = searchParams.sessionId
+  const analysis = id ? await loadResultAnalysis(id) : null
+  if (id && !analysis) notFound()
+  const match = (type.id.startsWith("profile_")?analysis?.topFlavors:(analysis?.result.top_flavors as unknown as {flavor_id:string;model?:string;description:string;affinity:number;close?:boolean}[]|null))?.find(m => m.flavor_id === type.id)
+  const legacy = analysis && (match ? match.model !== MODEL && match.model !== 'polyaxis-120-v1' : !analysis.bankVersion?.startsWith('v2'))
+  const values = analysis && !legacy
+    ? qualifiedScores(scoresById([...analysis.coreAxes,...analysis.facets]), analysis.axisCoverage)
+    : null
 
   return (
-    <div className="paper min-h-screen bg-gray-50">
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        {/* Header */}
-        <div className="mb-8">
-          {sessionId && (
-            <Link
-              href={`/results/${sessionId}`}
-              className="text-blue-600 hover:text-blue-800 mb-4 inline-block"
-            >
-              ← Back to Results
-            </Link>
-          )}
-
-          <div
-            className="border-l-4 pl-6 py-4 mb-6"
-            style={{ borderColor: archetype.color }}
-          >
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">
-              {archetype.name}
-            </h1>
-            <p className="text-xl text-gray-600">
-              {archetype.description}
-            </p>
-          </div>
-
-          {/* User's Match Info */}
-          {userMatch && (
-            <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-3">
-                Your Match
-              </h2>
-              <div className="flex items-center gap-4">
-                <div className="flex-1">
-                  <div className="h-8 bg-gray-200 rounded-full overflow-hidden">
-                    <div
-                      className="h-full flex items-center justify-end pr-3 text-white text-sm font-semibold"
-                      style={{
-                        width: `${Math.max(userMatch.affinity, 0) * 100}%`,
-                        backgroundColor: archetype.color,
-                      }}
-                    >
-                      {userMatch.affinity > 0 ? `${Math.round(userMatch.affinity * 100)}%` : ''}
-                    </div>
-                  </div>
-                </div>
-                <span className="text-lg font-semibold text-gray-700">
-                  {userMatch.affinity < -0.1 ? 'Opposed' : `${userMatch.match_strength} Match`}
-                </span>
-              </div>
+    <main className="mx-auto max-w-3xl px-5 py-12 space-y-7 text-slate-900">
+      <Link className="text-violet-700 font-semibold" href={id ? '/results/'+encodeURIComponent(id)+'/types' : '/methodology#archetypes'}>
+        &larr; {id ? 'Political types' : 'Methodology'}
+      </Link>
+      <header>
+        <h1 className="text-4xl font-bold tracking-tight">{type.name}</h1>
+        {match && <p className="mt-3 font-mono">{Math.round(match.affinity*100)} / 100 {legacy ? 'original score' : 'fit'} {match.close && ' / Close call'}</p>}
+        <p className="mt-3 text-lg">{match?.description ?? type.description}</p>
+      </header>
+      {legacy ? <p>This result uses an earlier definition. Its original score has been preserved.</p> : <>
+        <p>{type.rationale}</p>
+        <p><strong>Context for this version. </strong>{type.interpretation}</p>
+        <section className="rounded-2xl border bg-white p-5">
+          <h2 className="text-xl font-semibold">{type.components.length} of 18 dimensions defined</h2>
+          <p className="my-3 text-sm">Defining traits are required. Supporting traits count half as much and contextual traits a quarter. All other dimensions are left open.</p>
+          {type.components.map(({axis,direction,weight}) => {
+            const meta = AXES[axis]
+            const v = values?.[axis]
+            const target = direction === 0 ? 'Middle (-25 to +25)' : direction > 0 ? meta.pole_positive : meta.pole_negative
+            const aligned = v !== undefined && (direction === 0 ? Math.abs(v)<=.25 : v*direction >= .15)
+            return <div key={axis} className="border-t py-4 flex flex-wrap justify-between gap-2">
+              <div><p className="text-sm text-slate-600">{weight===1?'Defining':weight===.5?'Supporting':'Contextual'} &middot; {meta.name}</p>
+                <strong>{target}{direction !== 0 && <span className="font-normal text-sm"> &middot; full fit from {direction>0?"+":"-"}{100*targetFor(weight)}</span>}</strong></div>
+              {values && <div className="text-sm">{v===undefined?'Insufficient answers':<>
+                <p>You &middot; {Math.round(v*100)} / {Math.abs(v)<.15?'Mixed':v>0?meta.pole_positive:meta.pole_negative}</p>
+                <strong className={aligned?'text-teal-700':'text-orange-800'}>{aligned ? direction===0 || v*direction>=targetFor(weight) ? 'Full fit' : 'Partial fit' : Math.abs(v)<.15?'Weak signal':'Diverges'}</strong>
+              </>}</div>}
             </div>
-          )}
-        </div>
-
-        {/* What Defines This Archetype */}
-        <section className="bg-white rounded-lg shadow-md p-6 mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-            What Defines This Archetype
-          </h2>
-          <p className="text-gray-700 mb-4">
-            The {archetype.name} archetype is characterized by specific positions across multiple political axes.
-            Here are the key dimensions that define this political orientation:
-          </p>
-
-          <div className="space-y-4">
-            {componentDetails.map(({ axis, component }) => {
-              if (!axis) return null
-
-              const idealPosition = component.direction === 1
-                ? axis.pole_positive
-                : axis.pole_negative
-              const importance = component.weight >= 1 ? 'Core' : 'Supporting'
-
-              return (
-                <div key={axis.id} className="border-l-2 border-gray-300 pl-4">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900">
-                        {axis.name}
-                      </h3>
-                      <p className="text-sm text-gray-600">
-                        <span className="font-medium">{importance} dimension:</span> Leans toward{' '}
-                        <span className="font-semibold">{idealPosition}</span>
-                      </p>
-                    </div>
-                    <span className="text-xs bg-gray-100 px-2 py-1 rounded">
-                      Weight: {component.weight}
-                    </span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          })}
         </section>
-
-        {/* Why You Matched (if user data available) */}
-        {userMatch && userAxes.length > 0 && (
-          <section className="bg-white rounded-lg shadow-md p-6 mb-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Why You Matched This Archetype
-            </h2>
-            <p className="text-gray-700 mb-6">
-              Based on your survey responses, here's how your political positions align with
-              the {archetype.name} archetype:
-            </p>
-
-            <div className="space-y-6">
-              {componentDetails.map(({ axis, component, userScore, alignment, alignmentStrength, alignmentDescription }) => {
-                if (!axis || !userScore) return null
-
-                const idealPosition = component.direction === 1
-                  ? axis.pole_positive
-                  : axis.pole_negative
-                const oppositePosition = component.direction === 1
-                  ? axis.pole_negative
-                  : axis.pole_positive
-
-                // Calculate position percentage (0-100)
-                const userPositionPercent = ((userScore.score + 1) / 2) * 100
-                const idealPositionPercent = component.direction === 1 ? 100 : 0
-
-                return (
-                  <div key={axis.id} className="border border-gray-200 rounded-lg p-4">
-                    <div className="flex items-start justify-between mb-3">
-                      <div>
-                        <h3 className="font-semibold text-gray-900">
-                          {axis.name}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          Your position {alignmentDescription} this archetype
-                        </p>
-                      </div>
-                      <span
-                        className={`text-xs px-3 py-1 rounded-full font-semibold ${
-                          alignment >= 0.5
-                            ? 'bg-green-100 text-green-800'
-                            : alignment >= 0.1
-                            ? 'bg-blue-100 text-blue-800'
-                            : alignment >= -0.1
-                            ? 'bg-gray-100 text-gray-800'
-                            : 'bg-red-100 text-red-800'
-                        }`}
-                      >
-                        {alignmentStrength}
-                      </span>
-                    </div>
-
-                    {/* Visual scale */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-xs text-gray-500">
-                        <span>{axis.pole_negative}</span>
-                        <span>{axis.pole_positive}</span>
-                      </div>
-
-                      <div className="relative h-12 bg-gradient-to-r from-blue-200 via-gray-100 to-red-200 rounded">
-                        {/* Ideal position marker */}
-                        <div
-                          className="absolute top-0 bottom-0 w-1 bg-gray-400"
-                          style={{ left: `${idealPositionPercent}%` }}
-                          title={`Ideal: ${idealPosition}`}
-                        >
-                          <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs text-gray-600 whitespace-nowrap">
-                            ↓ Ideal
-                          </div>
-                        </div>
-
-                        {/* User position marker */}
-                        <div
-                          className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-white shadow-lg"
-                          style={{
-                            left: `${userPositionPercent}%`,
-                            backgroundColor: archetype.color,
-                          }}
-                          title={`Your score: ${userScore.score.toFixed(2)}`}
-                        >
-                          <div className="absolute top-6 left-1/2 -translate-x-1/2 text-xs font-semibold text-gray-700 whitespace-nowrap">
-                            You ↑
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="text-sm text-gray-600 mt-3">
-                        <span className="font-medium">Your position:</span> {userScore.pole_label}
-                        {component.weight > 1 && (
-                          <span className="ml-2 text-xs italic">(Core dimension for this archetype)</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-
-            {/* Overall explanation */}
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-              <h3 className="font-semibold text-blue-900 mb-2">
-                Overall Match Calculation
-              </h3>
-              <p className="text-sm text-blue-800">
-                Your {Math.round(Math.max(userMatch.affinity, 0) * 100)}% match with {archetype.name} was
-                calculated by measuring how closely your positions on each axis align with this archetype's
-                ideal positions, weighted by the importance of each dimension. The closer your positions
-                align with the archetype's core dimensions, the stronger your match
-                {userMatch.affinity < 0 ? ' — your positions currently lean against this archetype' : ''}.
-              </p>
-            </div>
-          </section>
-        )}
-
-        {/* No user data message */}
-        {!sessionId && (
-          <div className="bg-yellow-50 rounded-lg p-6 border border-yellow-200">
-            <h3 className="font-semibold text-yellow-900 mb-2">
-              See Your Personal Match
-            </h3>
-            <p className="text-sm text-yellow-800 mb-4">
-              Take the Polyaxis evaluation to see how your positions align with this archetype
-              and get a personalized explanation of your match.
-            </p>
-            <Link
-              href="/survey"
-              className="inline-block bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded font-semibold transition-colors"
-            >
-              Take the Survey
-            </Link>
-          </div>
-        )}
-
-        {/* Related navigation */}
-        {sessionId && (
-          <div className="mt-8 text-center">
-            <Link
-              href={`/results/${sessionId}`}
-              className="text-blue-600 hover:text-blue-800 font-semibold"
-            >
-              View All Your Results →
-            </Link>
-          </div>
-        )}
-      </div>
-    </div>
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold">Basis for this definition</h2>
+          <p className="text-sm">These readings inform the concepts. Polyaxis chose the dimensions, weights and thresholds.</p>
+          {type.sources.map(key=><a key={key} className="block underline text-violet-700" href={references[key].url}>{references[key].title}</a>)}
+          <Link className="block pt-3 font-semibold" href="/methodology#archetypes">How scoring works &rarr;</Link>
+        </section>
+      </>}
+    </main>
   )
 }

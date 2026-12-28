@@ -117,15 +117,15 @@ export default async function ProfilePage() {
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
                           <h3 className="text-lg font-semibold text-gray-800">
-                            {topFlavor?.name || 'Political Profile'}
+                            {topFlavor?.close ? "Several close matches" : topFlavor?.name || 'Political Profile'}
                           </h3>
                           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">
-                            {topFlavor ? `${(topFlavor.affinity * 100).toFixed(0)}% match` : 'N/A'}
+                            {topFlavor ? `${(topFlavor.affinity * 100).toFixed(0)} / 100 at submission` : 'N/A'}
                           </span>
                         </div>
 
                         <p className="text-gray-600 text-sm mb-3">
-                          {topFlavor?.description || 'View your detailed political profile'}
+                          {topFlavor?.close ? "Compare your leading political types" : topFlavor?.description || 'View your detailed political profile'}
                         </p>
 
                         <div className="flex flex-wrap gap-2">

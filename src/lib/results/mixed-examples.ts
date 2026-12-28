@@ -1,0 +1,147 @@
+// Illustrative axis coordinates only. Never saved to a survey.
+export const examples=[
+  {
+    "name": "Ellis",
+    "story": "Union electrician who wants a welfare state, owns guns, attends church and dislikes foreign wars.",
+    "views": [
+      -1,
+      -3,
+      2,
+      1,
+      -3,
+      -1,
+      -2,
+      2,
+      -1,
+      -2,
+      1,
+      -1,
+      2,
+      0,
+      1,
+      -1,
+      0,
+      -2
+    ]
+  },
+  {
+    "name": "Dana",
+    "story": "Rural conservationist who favors private enterprise, protects local habitats and distrusts large public agencies.",
+    "views": [
+      2,
+      2,
+      1,
+      3,
+      -1,
+      -2,
+      -1,
+      -1,
+      3,
+      -1,
+      2,
+      -1,
+      3,
+      1,
+      1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  {
+    "name": "Casey",
+    "story": "Suburban parent who wants low taxes, gay marriage, strong border controls and stricter sentencing, but supports drug treatment.",
+    "views": [
+      2,
+      2,
+      -1,
+      1,
+      2,
+      -2,
+      -1,
+      1,
+      0,
+      0,
+      1,
+      -1,
+      1,
+      -2,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "name": "Jules",
+    "story": "Public school teacher who trusts science, worries about surveillance and opposes both disruptive change and traditional gender roles.",
+    "views": [
+      0,
+      -1,
+      2,
+      0,
+      3,
+      1,
+      0,
+      -1,
+      1,
+      1,
+      2,
+      -2,
+      -1,
+      1,
+      1,
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "name": "Lee",
+    "story": "Civil liberties advocate who wants a strong military, distrusts both parties and supports universal health care.",
+    "views": [
+      -1,
+      -2,
+      3,
+      0,
+      1,
+      0,
+      -1,
+      1,
+      0,
+      -1,
+      2,
+      0,
+      3,
+      0,
+      3,
+      0,
+      0,
+      3
+    ]
+  },
+  {
+    "name": "Morgan",
+    "story": "Pragmatic city voter with moderate preferences for public transit, business growth, due process and gradual reform.",
+    "views": [
+      1,
+      -1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      -2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  }
+]

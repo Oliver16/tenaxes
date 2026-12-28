@@ -1,0 +1,854 @@
+{
+  "Ellis": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 76,
+        "close": 84
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 79,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 79,
+        "strong": 69,
+        "close": 79
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 69,
+        "strong": 100,
+        "close": 98
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 69,
+        "strong": 66,
+        "close": 82
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 70,
+        "strong": 100,
+        "close": 98
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 70,
+        "strong": 62,
+        "close": 74
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 62,
+        "strong": 99,
+        "close": 96
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 62,
+        "strong": 60,
+        "close": 75
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 47,
+        "strong": 99,
+        "close": 94
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 47,
+        "strong": 56,
+        "close": 69
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 41,
+        "strong": 99,
+        "close": 93
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 41,
+        "strong": 52,
+        "close": 67
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 90,
+        "retained": 37,
+        "strong": 86,
+        "close": 77
+      },
+      "hybrid": {
+        "ranked": 90,
+        "retained": 37,
+        "strong": 38,
+        "close": 49
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 19,
+        "retained": 6,
+        "strong": 18,
+        "close": 14
+      },
+      "hybrid": {
+        "ranked": 19,
+        "retained": 6,
+        "strong": 7,
+        "close": 8
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    }
+  ],
+  "Dana": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 96
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 91,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 91,
+        "strong": 100,
+        "close": 93
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 82,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 82,
+        "strong": 100,
+        "close": 91
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 75,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 75,
+        "strong": 100,
+        "close": 85
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 72,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 72,
+        "strong": 100,
+        "close": 87
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 65,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 65,
+        "strong": 100,
+        "close": 85
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 54,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 54,
+        "strong": 96,
+        "close": 86
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 95,
+        "retained": 40,
+        "strong": 95,
+        "close": 89
+      },
+      "hybrid": {
+        "ranked": 95,
+        "retained": 40,
+        "strong": 82,
+        "close": 69
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 22,
+        "retained": 4,
+        "strong": 21,
+        "close": 19
+      },
+      "hybrid": {
+        "ranked": 22,
+        "retained": 4,
+        "strong": 13,
+        "close": 15
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 1,
+        "retained": 0,
+        "strong": 1,
+        "close": 1
+      },
+      "hybrid": {
+        "ranked": 1,
+        "retained": 0,
+        "strong": 1,
+        "close": 1
+      }
+    }
+  ],
+  "Casey": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 7
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 99,
+        "strong": 100,
+        "close": 10
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 99,
+        "strong": 97,
+        "close": 3
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 98,
+        "retained": 95,
+        "strong": 97,
+        "close": 15
+      },
+      "hybrid": {
+        "ranked": 98,
+        "retained": 95,
+        "strong": 85,
+        "close": 6
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 72,
+        "retained": 65,
+        "strong": 72,
+        "close": 20
+      },
+      "hybrid": {
+        "ranked": 72,
+        "retained": 65,
+        "strong": 51,
+        "close": 10
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 18,
+        "retained": 13,
+        "strong": 18,
+        "close": 10
+      },
+      "hybrid": {
+        "ranked": 18,
+        "retained": 13,
+        "strong": 9,
+        "close": 6
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 4,
+        "retained": 2,
+        "strong": 4,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 4,
+        "retained": 2,
+        "strong": 3,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    }
+  ],
+  "Jules": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 87
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 83,
+        "strong": 100,
+        "close": 98
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 83,
+        "strong": 100,
+        "close": 89
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 71,
+        "strong": 100,
+        "close": 100
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 71,
+        "strong": 100,
+        "close": 86
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 64,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 64,
+        "strong": 99,
+        "close": 88
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 57,
+        "strong": 100,
+        "close": 99
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 57,
+        "strong": 99,
+        "close": 84
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 47,
+        "strong": 100,
+        "close": 96
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 47,
+        "strong": 99,
+        "close": 79
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 88,
+        "retained": 33,
+        "strong": 88,
+        "close": 84
+      },
+      "hybrid": {
+        "ranked": 88,
+        "retained": 33,
+        "strong": 85,
+        "close": 69
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 31,
+        "retained": 10,
+        "strong": 31,
+        "close": 30
+      },
+      "hybrid": {
+        "ranked": 31,
+        "retained": 10,
+        "strong": 24,
+        "close": 24
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 2,
+        "retained": 0,
+        "strong": 2,
+        "close": 1
+      },
+      "hybrid": {
+        "ranked": 2,
+        "retained": 0,
+        "strong": 1,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    }
+  ],
+  "Lee": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 0
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 5
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 99,
+        "close": 1
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 99,
+        "strong": 100,
+        "close": 11
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 99,
+        "strong": 93,
+        "close": 2
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 97,
+        "strong": 100,
+        "close": 20
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 97,
+        "strong": 79,
+        "close": 9
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 97,
+        "retained": 88,
+        "strong": 97,
+        "close": 28
+      },
+      "hybrid": {
+        "ranked": 97,
+        "retained": 88,
+        "strong": 68,
+        "close": 14
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 59,
+        "retained": 46,
+        "strong": 59,
+        "close": 28
+      },
+      "hybrid": {
+        "ranked": 59,
+        "retained": 46,
+        "strong": 33,
+        "close": 13
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 10,
+        "retained": 7,
+        "strong": 10,
+        "close": 6
+      },
+      "hybrid": {
+        "ranked": 10,
+        "retained": 7,
+        "strong": 4,
+        "close": 2
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    }
+  ],
+  "Morgan": [
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 100,
+        "close": 79
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 100,
+        "strong": 91,
+        "close": 45
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 100,
+        "retained": 81,
+        "strong": 100,
+        "close": 79
+      },
+      "hybrid": {
+        "ranked": 100,
+        "retained": 81,
+        "strong": 90,
+        "close": 52
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 99,
+        "retained": 69,
+        "strong": 99,
+        "close": 78
+      },
+      "hybrid": {
+        "ranked": 99,
+        "retained": 69,
+        "strong": 85,
+        "close": 54
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 93,
+        "retained": 51,
+        "strong": 93,
+        "close": 75
+      },
+      "hybrid": {
+        "ranked": 93,
+        "retained": 51,
+        "strong": 76,
+        "close": 53
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 70,
+        "retained": 38,
+        "strong": 70,
+        "close": 56
+      },
+      "hybrid": {
+        "ranked": 70,
+        "retained": 38,
+        "strong": 60,
+        "close": 41
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 42,
+        "retained": 12,
+        "strong": 42,
+        "close": 37
+      },
+      "hybrid": {
+        "ranked": 42,
+        "retained": 12,
+        "strong": 34,
+        "close": 31
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 11,
+        "retained": 4,
+        "strong": 11,
+        "close": 7
+      },
+      "hybrid": {
+        "ranked": 11,
+        "retained": 4,
+        "strong": 9,
+        "close": 6
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 3,
+        "retained": 0,
+        "strong": 3,
+        "close": 2
+      },
+      "hybrid": {
+        "ranked": 3,
+        "retained": 0,
+        "strong": 3,
+        "close": 2
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    },
+    {
+      "baseline": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      },
+      "hybrid": {
+        "ranked": 0,
+        "retained": 0,
+        "strong": 0,
+        "close": 0
+      }
+    }
+  ]
+}

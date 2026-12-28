@@ -5,6 +5,38 @@ import { AxisCoverage, QuestionWithLinks, AxisScore, QuestionContribution, Respo
 // the question was written for.
 const SECONDARY_WEIGHT_CAP_RATIO = 0.5
 
+type ScoringQuestion=Pick<QuestionWithLinks,'id'|'axis_id'|'key'|'weight'|'question_axis_links'>
+
+// Shared by the scoring engine and the per-question explanation in results.
+export function effectiveScoreLinks(q:ScoringQuestion){
+  const questionWeight = q.weight ?? 1.0
+
+  // Get links or create default primary link for backward compatibility
+  const links = q.question_axis_links && q.question_axis_links.length > 0
+    ? q.question_axis_links
+    : [{
+        question_id: q.id,
+        axis_id: q.axis_id,
+        role: 'primary' as const,
+        axis_key: q.key as -1 | 1,
+        weight: questionWeight,
+        id: 0
+      }]
+
+  const secondaryLinks = links.filter(l => l.role === 'secondary')
+  const secondaryTotal = secondaryLinks.reduce((sum, l) => sum + l.weight, 0)
+  const secondaryCap = SECONDARY_WEIGHT_CAP_RATIO * questionWeight
+  const secondaryScale = secondaryTotal > secondaryCap
+    ? secondaryCap / secondaryTotal
+    : 1
+
+  return links.flatMap(link=>{
+    if(link.role==='primary')return [{link,effectiveWeight:questionWeight}]
+    if(link.role==='secondary')return [{link,effectiveWeight:link.weight*secondaryScale}]
+    return []
+  })
+}
+
 /**
  * Calculate axis scores from questions with multi-axis links.
  *
@@ -45,44 +77,13 @@ export function calculateAxisScoresFromLinks(
     // to zero here.
     if (typeof r !== 'number') continue
 
-    const questionWeight = q.weight ?? 1.0
-
-    // Get links or create default primary link for backward compatibility
-    const links = q.question_axis_links && q.question_axis_links.length > 0
-      ? q.question_axis_links
-      : [{
-          question_id: q.id,
-          axis_id: q.axis_id,
-          role: 'primary' as const,
-          axis_key: q.key as -1 | 1,
-          weight: questionWeight,
-          id: 0
-        }]
-
-    const secondaryLinks = links.filter(l => l.role === 'secondary')
-    const secondaryTotal = secondaryLinks.reduce((sum, l) => sum + l.weight, 0)
-    const secondaryCap = SECONDARY_WEIGHT_CAP_RATIO * questionWeight
-    const secondaryScale = secondaryTotal > secondaryCap
-      ? secondaryCap / secondaryTotal
-      : 1
-
     const qContrib: QuestionContribution = {
       question_id: q.id,
       response_value: r,
       contributions: []
     }
 
-    for (const link of links) {
-      let effectiveWeight: number
-      if (link.role === 'primary') {
-        effectiveWeight = questionWeight
-      } else if (link.role === 'secondary') {
-        effectiveWeight = link.weight * secondaryScale
-      } else {
-        // 'tradeoff' (and legacy 'collision'): no axis-score contribution
-        continue
-      }
-
+    for (const {link,effectiveWeight} of effectiveScoreLinks(q)) {
       const axisId = link.axis_id
       const contrib = r * link.axis_key * effectiveWeight
 

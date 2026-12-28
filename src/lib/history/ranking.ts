@@ -53,10 +53,36 @@ export function historyTiers(responses:Answers, version:string|null, pool:Candid
 
 
 export type Match=ReturnType<typeof historyTiers>['strict'][number]
-export function extremes(matches: Match[]) {
-  const count=Math.min(5,Math.floor(matches.length/2))
-  if(!count||matches[0].similarity===matches[matches.length-1].similarity)return []
-  return [matches.slice(0,count),matches.slice(-count).reverse()]
+export function opposition(match: Match) {
+  const counts = new Map<string, number>()
+  const directional = match.shared.filter(p=>p.user!==0 && p.estimate!==0)
+  for(const p of directional) counts.set(p.axis,(counts.get(p.axis)??0)+1)
+  const comparable = directional.filter(p=>(counts.get(p.axis)??0)>=2)
+  const opposed = comparable.filter(p=>p.user*p.estimate<0)
+    .sort((a,b)=>b.gap-a.gap || a.id-b.id)
+  const issues = Object.values(AXES).flatMap(axis=>{
+    const n=opposed.filter(p=>p.axis===axis.id).length
+    return n ? [{name:axis.name,n,total:counts.get(axis.id)!}] : []
+  }).sort((a,b)=>b.n-a.n || a.total-b.total)
+  if(comparable.length<12 || opposed.length<3 || issues.length<2)return null
+  // Equal influence per supported dimension. Add one observation on
+  // each side so a 2/2 split carries less evidence than 8/8.
+  const supported=[...counts.entries()].filter(([,n])=>n>=2)
+  if(supported.length<4)return null
+  const score=supported.reduce((sum,[axis,n])=>sum+
+    (1+opposed.filter(p=>p.axis===axis).length)/(n+2),0)/supported.length
+  if(score<.5-1e-10)return null
+  return {opposed,issues,total:comparable.length,rate:opposed.length/comparable.length,score,dimensions:supported.length}
+}
+
+export function peopleGroups(matches:Match[]) {
+  const closest=matches.slice(0,5)
+  const opposing=matches.flatMap(match=>{
+    const split=opposition(match)
+    return split ? [{match,split}] : []
+  }).sort((a,b)=>b.split.score-a.split.score || b.split.opposed.length-a.split.opposed.length ||
+    b.split.issues.length-a.split.issues.length || a.match.name.localeCompare(b.match.name)).slice(0,5)
+  return {closest,opposing}
 }
 
 export function drivers(match: Match) {

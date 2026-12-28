@@ -1,7 +1,9 @@
+import {currentMatches} from '@/lib/calibrated-profile'
+import {responseEvidence} from '@/lib/hybrid-profile'
 import { AXES, type AxisId } from '@/lib/instrument'
 import { BANK_ITEMS, BANK_VERSION, type BankItem } from '@/lib/question-bank'
 import {
-  calculateAxisCoverage,
+  calculateAxisScoresFromLinks, calculateAxisCoverage,
   calculateScoresFromQuestions
 } from '@/lib/scorer'
 import {
@@ -303,8 +305,8 @@ export function buildSampleResultAnalysis(): ResultAnalysis {
   const conceptualScores = calculateScoresFromQuestions(responses, conceptualQuestions, axes)
   const appliedScores = calculateScoresFromQuestions(responses, appliedQuestions, axes)
   const summaries = buildAxisSummaries(scores, axes)
-  const topFlavors = computeFlavorMatches(scoresById(scores))
   const axisCoverage = calculateAxisCoverage(responses, questions)
+  const topFlavors = currentMatches(scoresById(scores),axisCoverage,responseEvidence(calculateAxisScoresFromLinks(responses,questions,AXES).questionContributions))
   const coverageByAxis = Object.fromEntries(axisCoverage.map(coverage => [coverage.axis_id, coverage]))
   const conceptualCoverage = calculateAxisCoverage(responses, conceptualQuestions)
   const appliedCoverage = calculateAxisCoverage(responses, appliedQuestions)

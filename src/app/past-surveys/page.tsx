@@ -121,17 +121,17 @@ export default async function PastSurveysPage() {
                         {/* Top Flavor */}
                         <div className="flex items-center gap-3 mb-3">
                           <h3 className="text-xl font-semibold text-gray-900">
-                            {topFlavor?.name || 'Political Profile'}
+                            {topFlavor?.close ? "Several close matches" : topFlavor?.name || 'Political Profile'}
                           </h3>
                           {topFlavor && (
                             <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full">
-                              {(topFlavor.affinity * 100).toFixed(0)}% match
+                              {(topFlavor.affinity * 100).toFixed(0)} / 100 at submission
                             </span>
                           )}
                         </div>
 
                         {/* Description */}
-                        {topFlavor?.description && (
+                        {!topFlavor?.close && topFlavor?.description && (
                           <p className="text-gray-600 text-sm mb-4 max-w-2xl">
                             {topFlavor.description}
                           </p>

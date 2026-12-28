@@ -1,7 +1,7 @@
 'use client'
 
 import {useEffect,useMemo,useRef,useState} from 'react'
-import {computeFlavorMatches} from '@/lib/flavor-matcher'
+import {currentMatches} from '@/lib/calibrated-profile'
 import {signed,type Dimension} from '@/lib/results/wave'
 import {signal} from './Artwork'
 
@@ -82,7 +82,7 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     setValues(prev=>prev.map((v,k)=>i===k?clamp(n):v))
   }
   const flat=values.every(v=>v===0)
-  const matches=computeFlavorMatches(Object.fromEntries(axes.map((a,i)=>[a.axis_id,values[i]/100])))
+  const matches=currentMatches(Object.fromEntries(axes.map((a,i)=>[a.axis_id,values[i]/100])))
   const top=matches[0],axis=axes[active]
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
@@ -92,8 +92,7 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     <div className="live-controls">
       <div><small>Example / Closest archetype</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          {flat?<><strong>Nothing Burger</strong><b>You need to read a book.</b></>:<><strong key={top.flavor_id}>{top.affinity<=0?'No alignment':top.affinity===matches[1].affinity?'Tied matches':top.name}</strong>
-          <b>{signed(top.affinity)}</b></>}
+          {flat?<><strong>Nothing Burger</strong><b>You need to read a book.</b></>:!top?<strong>No clear match</strong>:<><strong key={top.flavor_id}>{top.name}</strong><b>{top.close?"Close call":Math.round(top.affinity*100)+" / 100"}</b></>}
         </div>
       </div>
       <button onClick={()=>{if(!playing)setValues(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>

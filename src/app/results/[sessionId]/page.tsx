@@ -77,13 +77,16 @@ export default async function ResultsOverviewPage({
       <SignaturePreview axes={[...coreAxes,...facets]} session={params.sessionId}/>
       </div>
 
+      {bankVersion?.startsWith('v2')&&topFlavors.length>0&&<Link className="analysis-light flex items-center justify-between gap-4 p-6" href={'/results/'+params.sessionId+'/types#match-details'}>
+        <span><strong className="block text-xl">Compare political types</strong><span className="text-sm">See where you agree, where you disagree and what each match leaves out.</span></span><span aria-hidden="true">&#8599;</span>
+      </Link>}
       {isSample && <Link href="/results/sample/analysis" className="analysis-light flex items-center justify-between gap-5 rounded-2xl border p-6">
         <span><span className="block font-mono text-xs uppercase tracking-widest text-cyan-200">Deeper analysis</span>
         <span className="mt-2 block text-lg font-semibold text-white">See how the sample answers fit together</span></span>
         <span aria-hidden="true" className="text-2xl text-cyan-200">→</span>
       </Link>}
       {bankVersion==='v2.2' && <Link className="analysis-light flex items-center justify-between gap-4 p-6" href={'/results/'+params.sessionId+'/people'}>
-        <span><strong className="block text-xl">People matches</strong><span className="text-sm">Your closest and farthest historical matches, with the answers behind each score.</span></span><span aria-hidden="true">&#8599;</span>
+        <span><strong className="block text-xl">People matches</strong><span className="text-sm">See who shares your views, who disagrees and why.</span></span><span aria-hidden="true">&#8599;</span>
       </Link>}
       <ProfileExplorer axes={[...coreAxes,...facets]} session={params.sessionId}
         samples={waveSamples(questions,analysis.responses)}

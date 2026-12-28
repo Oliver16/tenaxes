@@ -202,3 +202,10 @@
  .trade-nav select {grid-row:1;grid-column:1/-1}
  .trade-nav button:last-child {grid-column:3}
 }
+
+.profile-preview .example-choice {border:1px solid #d6cee9;border-radius:99px;padding:7px 16px;font-size:14px;background:white;color:#42385b}
+.profile-preview .example-choice:hover,.profile-preview .example-choice[aria-current] {color:white;background:#5034c7;border-color:#5034c7}
+.profile-preview .profile-summary {padding:clamp(20px,4vw,38px);border-radius:22px;background:linear-gradient(115deg,#eeeaff,#e6f6f4);border:1px solid #dad3ef;color:#211936}
+.profile-preview .profile-summary h2 {color:#4229af;line-height:1.06}
+.profile-preview details[open] summary {color:#5034c7}
+.profile-preview .rank-scale {height:6px}

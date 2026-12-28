@@ -88,6 +88,10 @@ export type AxisScore = {
 }
 
 export type FlavorMatch = {
+  model?: string
+  family?: string
+  dimensions?: number
+  close?: boolean
   flavor_id: string
   name: string
   affinity: number

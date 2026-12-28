@@ -46,7 +46,7 @@ export function ResultsProfileHero({
   notSureCount
 }: ResultsProfileHeroProps) {
   const top = topFlavors[0] ?? null
-  const runnersUp = topFlavors.slice(1, 3).filter(f => f.affinity > 0)
+  const runnersUp = topFlavors.slice(1,3)
   const strongestCore = strongestAxis(coreAxes, coverageByAxis)
   const strongestFacet = strongestAxis(facets, coverageByAxis)
 
@@ -78,23 +78,23 @@ export function ResultsProfileHero({
       {top ? (
         <div className="mb-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
-            Top type
+            {top.close ? "Close matches" : "Top type"}
           </p>
           <div className="flex items-baseline gap-3 flex-wrap">
-            <h2 className="text-4xl font-black tracking-tight text-cyan-200">{top.name}</h2>
+            <h2 className="text-4xl font-black tracking-tight text-slate-900">{top.name}</h2>
             <span className="text-lg font-mono font-semibold text-gray-600">
-              {Math.round(top.affinity * 100)}% match
+              {Math.round(top.affinity * 100)} / 100 {top.match_strength}
             </span>
           </div>
           <p className="text-gray-600 mt-1">{top.description}</p>
           {runnersUp.length > 0 && (
             <p className="text-sm text-gray-500 mt-1">
-              then {runnersUp.map(f => `${f.name} (${Math.round(f.affinity * 100)}%)`).join(', ')}
+              {"Other leading matches"} &middot; {runnersUp.map(f => `${f.name} (${Math.round(f.affinity * 100)}/100)`).join(', ')}
             </p>
           )}
         </div>
       ) : (
-        <p className="text-gray-600 mb-4">Not enough answers to match a political type.</p>
+        <p className="text-gray-600 mb-4">No clear political type emerged from the available answers.</p>
       )}
 
       {(coreSentence || facetSentence || consistencySentence) && (
@@ -114,13 +114,6 @@ export function ResultsProfileHero({
           </span>
         ))}
       </div>
-
-      {consistency?.lowDirectionalSignal && (
-        <p className="text-xs text-blue-700 mt-3">
-          Both principles and practical choices sit near the midpoint. The alignment score measures
-          how close those profiles are to each other, not how strongly held the positions are.
-        </p>
-      )}
 
       {notSureCount > 0 && (
         <p className="text-xs text-gray-400 mt-3">

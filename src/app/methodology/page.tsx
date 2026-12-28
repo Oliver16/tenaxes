@@ -1,6 +1,9 @@
+import {POLITICAL_PROFILES} from '@/lib/political-families'
+import {TENDENCIES} from '@/lib/political-profile'
+import {references} from '@/lib/archetype-sources'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { AXES, FLAVOR_ARCHETYPES } from '@/lib/instrument'
+import { AXES } from '@/lib/instrument'
 import QuestionDistribution, { getBankDistribution } from '@/components/QuestionDistribution'
 
 export const metadata: Metadata = {
@@ -63,7 +66,7 @@ export default async function MethodologyPage() {
               [String(totalQuestions), 'questions'],
               ['18', 'dimensions'],
               [String(tradeoffScenarios), 'tradeoffs'],
-              [String(FLAVOR_ARCHETYPES.length), 'archetypes'],
+              [String(POLITICAL_PROFILES.length), 'archetypes'],
             ].map(([value, label]) => (
               <div key={label} className="method-stat">
                 <div className="text-4xl tracking-tight">{value}</div>
@@ -219,15 +222,34 @@ export default async function MethodologyPage() {
             </p>
           </section>
 
-          <section id="archetypes">
-            <SectionHeading number="06" kicker="Interpretation" title="Archetypes are coordinates, not cages." />
-            <p className="text-lg leading-relaxed">
-              Your combined axis scores are compared with {FLAVOR_ARCHETYPES.length} named archetypes. Each archetype is a weighted pattern across selected
-              axes; affinity is the weighted average alignment between your scores and that pattern. Several partial matches are expected.
-              The full spread is usually more informative than the winner, and no match changes your underlying scores.
-            </p>
+          <section id="archetypes" className="space-y-4">
+            <div id="expanded"><SectionHeading number="06" kicker="Interpretation" title="How political types fit" /></div>
+            <p>Explore 120 editorial profiles in 20 families, alongside 50 tendencies. These are illustrative combinations, including hybrid views. We compare current and saved v2 answers using the same model. Earlier saved matches remain available separately. <a className="underline" href="/results/sample/types">See a sample</a></p>
+            <p>People matches use shared questions separately. Opposition requires explicit opposite sides. Each eligible dimension contributes (opposite answers + 1) divided by (directional pairs + 2), averaged across dimensions. Neutral answers are excluded. The results show the original counts alongside the adjusted score.</p>
+            <h3 className="text-xl font-semibold">Adjusted hybrid and close calls</h3>
+            <p>The raw model scores each eligible match on a 100-point scale. Even unrelated positions can resemble one of 120 profiles. To set reference points, we simulated 30,000 profiles with 18 independent dimensions, each averaging four uniform draws from -1 to +1. We recorded the highest qualifying raw score, or zero for no match. A separate run of 30,000 gave similar results.</p>
+            <p>We linearly interpolate between four raw-to-adjusted score pairs. Zero stays zero, 72.5 becomes 50 (the median winning score), 85.1 becomes 75 (the 95th percentile), and 100 stays 100. Eligibility and rank order stay fixed. These are synthetic benchmarks, not population percentiles or probabilities. The original five-point close-call rule applies on the adjusted scale.</p>
+            <p>To check stability we shift each eligible dimension up and down by 15% of overall intensity, capped at five points, skipping moves outside the scale. We rescore all types and report how often the same leader remains. An unchanged rank can still be a close call. The waveform shades the dimensions compared for the selected type. Unshaded positions contribute no fit weight. Overall intensity and response evidence are checked across qualified dimensions before ranking. Its target line marks the reference levels, with a shaded interval for required middle positions.</p>
+            <h3 className="text-xl font-semibold">Raw hybrid comparison</h3>
+            <p>The hybrid combines weighted cosine similarity (40%), direction (20%), target ranges (20%), defining traits (15%) and intensity similarity (5%). Each component scores from zero to one. The resulting index measures resemblance, not membership probability.</p>
+            <p>We use at least 12 qualified dimensions, eight measured profile traits and 75% of the defined weight. Defining traits must be measured. We compare the root mean square (RMS) of the signed scores with the target RMS. Range, direction and defining-trait comparisons use scores scaled to the target RMS. The original numbers remain visible. Only the intensity term directly rewards a similar amplitude.</p>
+            <p>At least two defining directions must reach 35% of overall RMS. A defining position opposed by more than 25% of overall RMS rules out the match. A required middle position must be within 25 points of zero and within 1.25 times overall RMS. Inside that interval it contributes zero displacement. We suppress raw scores below 60 and flag leaders within five points. Overall RMS below 1.5 points is treated as flat.</p>
+            <p>For questionnaires, we also check whether repeated answers point in consistent directions. Within each dimension, divide the squared sum of keyed contributions by the sum of their squares. Count zero energy as zero, cap each ratio at six and require a mean of 2.25 across qualified dimensions. Constant responses are excluded. We adjust trait weights for coverage and consistency. Evidence bands are limited below three, moderate from three and high from four. These are experimental indicators, not statistical confidence levels.</p>
+            <p>The slider shrinks the completed profile with evidence held constant. The questionnaire trials separately simulate 100 runs per fictional voter at each level. They scale preferences before rounding to five choices, with small random variation and 5% skipped in expectation. A strong resemblance on a faint illustration does not establish that real answers would support that label.</p>
+            <p>Agreement means leaning the same way or meeting a required middle range. Opposing directions count as disagreements. We list neutral responses, missing evidence and dimensions outside the definition separately. Undefined traits carry no direct weight. A strong fit starts at 75 adjusted points.</p>
+            <p>Tendencies include both poles of the 18 dimensions and 14 combinations. The weaker component sets the strength of a pair. A combination gets a ten-point preference in ordering only. Each dimension appears once in the selected tendencies. We show up to six at 30 points or above, raising the threshold to 50 when the overall root mean square is below 22. These experimental cutoffs have only been tested on synthetic responses.</p>
+            {[...new Set(POLITICAL_PROFILES.map(t=>t.family))].map(family=><details key={family}>
+              <summary className="cursor-pointer font-semibold">{family}</summary>
+              {POLITICAL_PROFILES.filter(t=>t.family===family).map(t=><div key={t.id} className="my-4 border-t pt-3">
+                <a className="underline font-semibold" href={"/archetypes/"+t.id}>{t.name}</a><p>{t.description}</p>
+                {[1,.5,.25].map(w=><p key={w} className="text-sm mt-1"><b>{w===1?'Defining':w===.5?'Supporting':'Context'}</b> &middot; {t.components.filter(c=>c.weight===w).map(c=>c.direction===0?AXES[c.axis].name+' (middle)':c.direction>0?AXES[c.axis].pole_positive:AXES[c.axis].pole_negative).join(', ')}</p>)}
+                {t.sources.map(k=><a className="block underline text-sm" key={k} href={references[k].url}>{references[k].title}</a>)}
+              </div>)}
+            </details>)}
+            <details><summary className="cursor-pointer font-semibold">All 50 tendencies</summary>
+              {TENDENCIES.map(t=><p key={t.name} className="my-2 text-sm"><b>{t.name}</b> &middot; {t.axes.map(([id,d])=>d>0?AXES[id].pole_positive:AXES[id].pole_negative).join(' + ')}</p>)}
+            </details>
           </section>
-
           {aiAnalysisEnabled && (
             <section id="ai-analysis">
               <SectionHeading number="07" kicker="Feature-flagged & opt-in" title="AI may interpret the evidence. It never creates the score." />

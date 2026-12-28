@@ -107,7 +107,7 @@ export function FlavorList({ flavors, sessionId }: { flavors: FlavorMatch[]; ses
 }
 
 function FlavorCard({ flavor, rank, sessionId }: { flavor: FlavorMatch; rank: number; sessionId?: string }) {
-  const percent = ((flavor.affinity + 1) / 2) * 100
+  const percent = flavor.affinity * 100
   const href = sessionId
     ? `/archetypes/${flavor.flavor_id}?sessionId=${sessionId}`
     : `/archetypes/${flavor.flavor_id}`
@@ -131,7 +131,7 @@ function FlavorCard({ flavor, rank, sessionId }: { flavor: FlavorMatch; rank: nu
           >
             {(flavor.affinity * 100).toFixed(0)}%
           </span>
-          <p className="text-xs text-gray-500">{flavor.match_strength}</p>
+          <p className="text-xs text-gray-500">{flavor.match_strength}{flavor.dimensions && " / "+flavor.dimensions+" dimensions"}{flavor.close && " / Close call"}</p>
         </div>
       </div>
       <p className="text-sm text-gray-600 mb-3">{flavor.description}</p>

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {historyTiers,drivers,extremes} from './ranking.ts'
+import {historyTiers,drivers,opposition,peopleGroups} from './ranking.ts'
 import profiles from './provisional.json' with {type:'json'}
 import {loadSampleResultAnalysis} from '../results/sample-result.ts'
 import {rankCollisionPairs,buildCollisionPairViewModel} from '../results/collision-view.ts'
@@ -22,17 +22,22 @@ test('only the 53 provisional profiles are eligible and estimates have supportin
   assert.equal(rank({1:1,2:0}).length,0)
 })
 
-test('closest and farthest groups never overlap and displayed dimension means reproduce the score',()=>{
+test('closest matches and opposing views use distinct metrics and reproduce the scores',()=>{
   const ranked=rank(a.responses)
   assert.equal(ranked.length,53)
-  const [near,far]=extremes(ranked)
+  const {closest:near,opposing:far}=peopleGroups(ranked)
   assert.equal(near.length,5)
   assert.equal(far.length,5)
-  assert.equal(new Set([...near,...far].map(p=>p.name)).size,10)
+
   assert.equal(near[0].similarity,Math.max(...ranked.map(m=>m.similarity)))
-  assert.equal(far[0].similarity,Math.min(...ranked.map(m=>m.similarity)))
-  assert.deepEqual(extremes([]),[])
-  assert.deepEqual(extremes([near[0],near[0]]),[])
+  for(const {match,split} of far){
+    assert.ok(split.opposed.every(p=>p.user*p.estimate<0))
+    assert.equal(split.rate,split.opposed.length/split.total)
+    assert.equal(split.issues.reduce((n,d)=>n+d.n,0),split.opposed.length)
+    assert.ok(split.total>=12 && split.issues.length>=2)
+  }
+  assert.equal(far[0].split.score,Math.max(...ranked.map(m=>opposition(m)?.score??0)))
+  assert.deepEqual(peopleGroups([]),{closest:[],opposing:[]})
   for(const m of ranked){
     const axes=drivers(m)
     assert.equal(axes.length,m.scoredDimensions)
@@ -44,4 +49,23 @@ test('the first clear conflict has the largest stated priority reversal',()=>{
   const gaps=pairs.filter(p=>p.classification!=='inconclusive').map(p=>Math.max(0,...p.probes.filter(q=>q.contradictedLabel).map(q=>q.contradictedSupport-q.priorWinner)))
   assert.ok(gaps[0]>0)
   assert.equal(gaps[0],Math.max(...gaps))
+})
+
+test('neutral answers, differences of intensity and single-issue conflicts never qualify as opposition',()=>{
+  const m=rank(a.responses)[0]
+  const candidate=fn=>({...m,shared:Array.from({length:24},(_,i)=>({id:i,axis:'C'+(1+Math.floor(i/4)),user:2,estimate:fn(i),gap:2-fn(i)}))})
+  for(const fn of [()=>0,()=>1,i=>i<4?-1:1,i=>i%4===0?-2:0])assert.equal(opposition(candidate(fn)),null)
+  const actual=candidate(i=>i%3===0?-1:i%3===1?1:0)
+  assert.equal(opposition(actual).rate,.5)
+  assert.equal(opposition(actual).total,16)
+})
+
+test('broad opposition outweighs one densely sampled conflict',()=>{
+  const score=counts=>opposition({shared:counts.flatMap(([n,k],i)=>Array.from({length:n},(_,j)=>({
+    axis:'C'+(i+1),id:i*100+j,user:1,estimate:j<k?-1:1,gap:j<k?2:0
+  })))})
+  assert.equal(score([[20,20],[4,1],[4,0],[4,0]]),null)
+  const broad=score([[3,3],[3,3],[3,3],[3,3]])
+  assert.equal(broad.score,.8)
+  assert.ok(score([[6,6],[6,6],[6,6],[6,6]]).score>broad.score)
 })

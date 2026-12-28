@@ -1,9 +1,12 @@
+import {currentMatches} from '@/lib/calibrated-profile'
+import {responseEvidence} from '@/lib/hybrid-profile'
+import { AXES } from '@/lib/instrument'
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { fetchQuestionsWithLinks } from '@/lib/api/questions'
 import { analyzeTensions, analyzeCollisionPairs, type CollisionPairSummary } from '@/lib/tension-analyzer'
-import { calculateAxisCoverage } from '@/lib/scorer'
+import { calculateAxisScoresFromLinks, calculateAxisCoverage } from '@/lib/scorer'
 import { buildAxisSummaries, computeFlavorMatches, scoresById } from '@/lib/flavor-matcher'
 import { isSampleSession, loadSampleResultAnalysis } from '@/lib/results/sample-result'
 import { resolveRegisterScores } from '@/lib/results/register-scores'
@@ -124,9 +127,6 @@ export const loadResultAnalysis = cache(
       : buildAxisSummaries(rawScores, axes)
     const coreAxes = summaries.core_axes
     const facets = summaries.facets
-    const topFlavors = result.top_flavors
-      ? (result.top_flavors as unknown as FlavorMatch[])
-      : computeFlavorMatches(scoresById(rawScores))
 
     const responseCount = Object.keys(responses).length
     const conceptualCount = questions.filter(
@@ -144,6 +144,10 @@ export const loadResultAnalysis = cache(
     // confidence labels. Register-specific coverage keeps the ideals/practice
     // comparison from rating axes supported by too few usable answers.
     const axisCoverage = calculateAxisCoverage(responses, questions)
+    const topFlavors = bankVersion?.startsWith('v2')
+      ? currentMatches(scoresById([...coreAxes,...facets]),axisCoverage,responseEvidence(
+          calculateAxisScoresFromLinks(responses,questions,AXES).questionContributions))
+      : (result.top_flavors as unknown as FlavorMatch[]|null) ?? []
     const coverageByAxis = Object.fromEntries(axisCoverage.map(c => [c.axis_id, c]))
     const conceptualCoverage = calculateAxisCoverage(responses, conceptualQuestions)
     const appliedCoverage = calculateAxisCoverage(responses, appliedQuestions)

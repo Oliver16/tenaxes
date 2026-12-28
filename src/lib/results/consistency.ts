@@ -1,5 +1,6 @@
+import { currentMatches } from '@/lib/calibrated-profile'
 import { AxisCoverage, AxisScore } from '@/lib/database.types'
-import { computeFlavorMatches, scoresById } from '@/lib/flavor-matcher'
+import { scoresById } from '@/lib/flavor-matcher'
 import type { FlavorMatch } from '@/lib/supabase'
 
 /**
@@ -134,8 +135,8 @@ export function computeConsistency(
   const localizedGapCeiling = largestGap >= 0.75 ? 81 : largestGap >= 0.5 ? 89 : 100
   const rating = Math.min(rmsRating, localizedGapCeiling)
 
-  const conceptualFlavors = computeFlavorMatches(scoresById(conceptualScores))
-  const appliedFlavors = computeFlavorMatches(scoresById(appliedScores))
+  const conceptualFlavors = currentMatches(scoresById(conceptualScores), evidence.conceptualCoverage)
+  const appliedFlavors = currentMatches(scoresById(appliedScores), evidence.appliedCoverage)
   const sameTopArchetype = !!(
     conceptualFlavors[0] && appliedFlavors[0] &&
     conceptualFlavors[0].flavor_id === appliedFlavors[0].flavor_id
