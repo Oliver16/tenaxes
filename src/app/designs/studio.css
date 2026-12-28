@@ -154,3 +154,40 @@
   68% {transform:scale(1.045,.97)}
   83% {transform:scale(.985,1.01)}
 }
+
+.live-touch-controls,.wave-touch-select {display:none}
+@media(max-width:850px), (pointer:coarse) and (max-width:1020px) {
+  .live-controls button {min-height:44px;padding:10px 16px;font-size:14px}
+  .live-controls>div {min-width:0}
+  .live-match {overflow-wrap:anywhere}
+  .live-field {flex:none;min-height:0;height:clamp(145px,46vw,250px)}
+  .live-field button {width:calc(100% / 18)}
+  .live-caption {display:block;padding-bottom:12px}
+  .live-caption>span {display:none}
+  .live-touch-controls {display:grid;gap:8px;margin:12px var(--pad) 0;min-width:0}
+  .live-touch-controls label,.ex .wave-touch-select>span {font-size:14px;font-weight:600}
+  .live-touch-controls select,.ex .wave-touch-select select {width:100%;min-width:0;min-height:48px;font-size:16px;padding:8px 12px;border:1px solid #c5bfd7;border-radius:10px;background:white;color:#17171c}
+  .live-touch-controls input {width:100%;height:44px;accent-color:var(--tone);cursor:pointer}
+  .live-touch-controls>div {display:flex;justify-content:space-between;gap:16px;font-size:12px}
+  .live-touch-controls>div>span:last-child {text-align:right}
+  .ex .wave-touch-select {display:grid;gap:8px;margin-top:24px}
+  .ex .wave-touch-select+div {margin-top:16px}
+  .ex .wave>div:first-child select {min-height:48px;font-size:16px}
+  .ex .trial .grid-cols-3 button {min-height:44px}
+  .ex .trial button:not(:disabled) {touch-action:manipulation}
+  .ex .trial>div:last-child :is(button,a),.ex-copy summary,.ex .rank-method summary,.ex .people-link,.ex-stage .ex-section>a,.ex footer>a {min-height:44px;display:inline-flex;align-items:center}
+  .ex-actions>a {min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:600px) {
+  .ex-hero {min-height:0}
+  .ex-actions {width:100%;flex-direction:column;align-items:stretch;gap:8px;font-size:15px}
+  .ex .ex-start {font-size:15px;min-height:48px}
+  .ex .trial {padding:14px}
+  .ex .trial .grid-cols-5 {grid-template-columns:1fr;gap:8px}
+  .ex .trial .grid-cols-5 button {min-height:48px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:14px;overflow-wrap:normal}
+  .ex .trial .grid-cols-5 button>span:first-child {width:28px;flex:none;text-align:center}
+  .ex-detail {padding:12px;margin:28px 0 24px}
+  .ex .wave button span:last-child {font-size:8px}
+  .ex .rank-name {flex-wrap:wrap}
+  .ex .rank-name b {margin-left:auto}
+}

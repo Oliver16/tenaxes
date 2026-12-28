@@ -81,6 +81,12 @@ export default function Wave({axes,ideals,choices,session,samples,initialMode="a
         })}
       </div>
     </div>
+    <label className="wave-touch-select hidden">
+      <span>Inspect a dimension</span>
+      <select value={axis.axis_id} onChange={e=>setFocus(e.target.value)} aria-label="Inspect a dimension">
+        {grouped.map(g=><option key={g.axis.axis_id} value={g.axis.axis_id}>{g.axis.name}</option>)}
+      </select>
+    </label>
     <div aria-live="polite" className="mt-10 flex flex-wrap items-center justify-between gap-3 border-y border-white/15 py-5">
       <Link className="font-semibold text-white hover:underline" href={`/results/${session}/axes/${axis.axis_id}`}><span className="mr-3 font-mono text-sm text-slate-400">{axis.axis_id}</span>{axis.name} ↗</Link>
       <div className="flex flex-wrap gap-4 text-sm"><span className="text-cyan-200">{label(a)} {format(a)}</span>

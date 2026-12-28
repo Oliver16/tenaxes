@@ -35,8 +35,9 @@ export default function FloatingBegin() {
         return false
       }
       const home = bottom - rect.height
-      const target = [home, 16, 80, home - 64].find(y => !overlaps(y)) ?? home
-      pill.style.transform = target === home ? '' : 'translateY(' + (target - home) + 'px)'
+      const target = [home, 16, 80, home - 64].find(y => y >= 0 && !overlaps(y))
+      pill.style.visibility = target === undefined ? 'hidden' : ''
+      pill.style.transform = target === undefined || target === home ? '' : 'translateY(' + (target - home) + 'px)'
     }
     const schedule = () => { if (!frame) frame = requestAnimationFrame(position) }
     const resize = new ResizeObserver(schedule)
