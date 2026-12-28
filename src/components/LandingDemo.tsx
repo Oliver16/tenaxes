@@ -3,11 +3,9 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
-const cases = [
-  {title:'Privacy', questions:['I would let a stadium store my face scan to skip a long entry line.', 'I would use the faster line if the stadium had to erase my scan immediately after entry.']},
-  {title:'Delivery fees', questions:['My city should cap delivery fees even if two of the three delivery apps leave.', 'My city should cap delivery fees if all three apps will keep serving the same neighborhoods.']},
-  {title:'Water',questions:['A national law should require public water ownership even if my town votes to keep its private provider.', 'The national law should override the same vote if the provider charges twice the regional average.']}
-]
+import { cases, trialScores } from '@/lib/results/trial'
+import { signed } from '@/lib/results/wave'
+
 const ratings=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree']
 const count=cases.length*2
 const fresh=(): (number|null)[]=>Array(count).fill(null)
@@ -19,33 +17,46 @@ export default function LandingDemo() {
   const done=step===count
   const filled=answers.filter(a=>a!==null).length
   const changes=cases.filter((_,i)=>answers[i*2]!==answers[i*2+1]).length
-  const points=answers.slice(0,filled).map((v,i)=>({x:40+i*80,y:76-v!*30}))
-  const curve=points.map(({x,y},i)=>i===0?'M'+x+' '+y:
-    'C'+(x-40)+' '+points[i-1].y+' '+(x-40)+' '+y+' '+x+' '+y).join(' ')
+  const scores=trialScores(answers)
+  const y=(v:number)=>88-v*72
+  const curve=scores.map((score,i)=>{
+    if(score===null) return ''
+    const x=80+160*i
+    const previous=scores[i-1]
+    return previous==null?'M'+x+' '+y(score):'C'+(x-80)+' '+y(previous)+' '+(x-80)+' '+y(score)+' '+x+' '+y(score)
+  }).join(' ')
   return <div className="trial">
     <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-slate-300">
       <span>Your trial waveform</span><span>{filled} / {count}</span>
     </div>
-    <svg className="mt-4 w-full" viewBox="0 0 480 152" role="img" aria-label={answers.map((v,i)=>cases[Math.floor(i/2)].title+' '+(v===null?'unanswered':ratings[v+2])).join(', ')}>
-      {[16,76,136].map(y=><path key={y} d={`M0 ${y}H480`} stroke={y===76?'#607495':'#324460'} strokeDasharray={y===76?'0':'2 5'}/>)}
-      {!done && <rect x={step*80} width="80" height="152" fill="#ffffff0a" rx="8"/>}
-      {points.slice(1).map((p,i)=>Array.from({length:19},(_,j)=>{
-        const t=(j+1)/20
-        const y=points[i].y+(p.y-points[i].y)*t*t*(3-2*t)
-        const x=points[i].x+80*(1.5*t-1.5*t*t+t*t*t)
-        return <line key={j} x1={x} x2={x} y1="76" y2={y} stroke={y<76?'#73f5ec':'#c699ff'} opacity=".42" strokeWidth="2"/>
-      }))}
-      <path d={curve} stroke="#a6dafe" strokeWidth="2.6" fill="none"/>
-      {answers.map((v,i)=><g key={i} transform={'translate('+(40+80*i)+' 76)'}>
+    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-300">
+      <span><span className="mr-1 text-violet-300">▥</span> Individual ratings</span>
+      <span><span className="mr-1 text-cyan-200">━●━</span> Average per topic</span>
+    </div>
+    <svg className="mt-2 w-full" viewBox="-46 0 526 176" role="img" aria-label={cases.map((c,i)=>c.title+' '+answers.slice(i*2,i*2+2).map(v=>v===null?'unanswered':ratings[v+2]).join(', ')+', average '+(scores[i]===null?'pending':signed(scores[i]!))).join('. ')}>
+      {[-1,-.5,0,.5,1].map(v=><g key={v}>
+        <text x="-7" y={y(v)+5} textAnchor="end" fill="#a9bcd4" fontSize="14" fontFamily="monospace">{signed(v)}</text>
+        <path d={'M0 '+y(v)+'H480'} stroke={v===0?'#607495':'#324460'} strokeDasharray={v===0?'0':'2 5'}/>
+      </g>)}
+      {[160,320].map(x=><path key={x} d={'M'+x+' 4V172'} stroke="#233550"/>)}
+      {!done && <rect x={step*80} y="4" width="80" height="168" fill="#ffffff0a" rx="8"/>}
+      {answers.map((v,i)=><g key={i} transform={'translate('+(40+80*i)+' 88)'}>
         {v===null?<circle r="5" stroke={i===step?'white':'#64819e'} fill="#0b1531"/>:
-          <g key={v} className="trial-pulse" stroke={v>0?'#73f5ec':v<0?'#c699ff':'#cee0ff'}>
-            <path d={'M0 0V'+(-30*v)} strokeWidth="2.5"/>
-            <circle cy={-30*v} r="5" fill="white" strokeWidth="2"/>
+          <g key={v} className="trial-pulse" fill={v>0?'#55efe0':v<0?'#b193ff':'#cee0ff'}>
+            <rect x="-9" width="18" rx="2" y={v===0?-7:Math.min(0,-36*v)} height={Math.max(14,Math.abs(v)*36)} opacity=".8"/>
           </g>}
       </g>)}
+      <path d={curve} stroke="#93eee9" strokeWidth="2" opacity=".65" fill="none"/>
+      {scores.map((v,i)=>v===null?null:<g key={i} transform={'translate('+(80+160*i)+' '+y(v)+')'}>
+        <path d="M-65 0H65" stroke="#061327" strokeWidth="7"/>
+        <path d="M-65 0H65" stroke="#adfff8" strokeWidth="3" strokeDasharray={answers[2*i+1]===null?'6 4':undefined}/>
+        <circle r="6" fill="#cafffc" stroke="#073044" strokeWidth="2"/>
+      </g>)}
     </svg>
-    <div className="mb-6 grid grid-cols-3 divide-x divide-white/15 text-center text-xs text-slate-300">
-      {cases.map(({title},i)=><button key={title} disabled={i*2>filled} className="py-2 hover:text-white disabled:opacity-50" onClick={()=>setStep(i*2)}>{title}</button>)}
+    <div className="mb-5 ml-[8.75%] grid grid-cols-3 divide-x divide-white/15 text-center text-xs text-slate-300">
+      {cases.map(({title,axis},i)=><button key={title} disabled={i*2>filled} className="py-1 hover:text-white disabled:opacity-50" onClick={()=>setStep(i*2)}>
+        {title}<span className="mt-1 block font-mono text-cyan-200">{axis} {scores[i]===null?'—':signed(scores[i]!)}</span>
+      </button>)}
     </div>
     <div aria-live="polite">
       {done?<div>
@@ -54,7 +65,7 @@ export default function LandingDemo() {
           <span className="block font-medium">{c.title} ↗</span>
           {[0,1].map(j=>{const v=answers[2*i+j]!;return <span key={j} className={v>0?'text-cyan-200':v<0?'text-violet-200':'text-slate-200'}>{j?' → ':''}{ratings[v+2]}</span>})}
         </button>)}</div>
-        <p className="text-sm text-slate-400">Each pair shows your first choice and your response when one condition changed. These trial answers stay separate from the evaluation.</p>
+        <p className="text-sm text-slate-400">Each dot averages two equally weighted ratings. Opposite ratings can balance at zero. The full test uses more questions and weights for each dimension. Trial ratings stay separate.</p>
       </div>:<>
         <p className="mb-2 font-mono text-xs uppercase tracking-widest text-cyan-200">{scene.title} / {step%2?'Changed condition':'First choice'}</p>
         <h3 className="min-h-24 text-xl font-semibold leading-snug sm:text-2xl">{scene.questions[step%2]}</h3>
@@ -63,7 +74,7 @@ export default function LandingDemo() {
             className={'flex min-w-0 flex-col items-center gap-2 rounded-lg border px-0.5 py-3 text-[10px] leading-tight transition hover:bg-white/10 aria-pressed:ring-2 aria-pressed:ring-current sm:text-xs '+(i<2?'border-violet-300/50 text-violet-200 aria-pressed:bg-violet-400/25':i>2?'border-cyan-300/50 text-cyan-200 aria-pressed:bg-cyan-400/20':'border-slate-500 text-slate-200 aria-pressed:bg-slate-500/30')}>
             <span aria-hidden className="font-mono text-base">{i>2?'+':''}{i-2}</span><span>{answer}</span>
           </button>)}</div>
-        <p className="mt-4 text-sm text-slate-400">Agreement rises above the line. Disagreement dips below. The farther from center, the stronger your view.</p>
+        <p className="mt-4 text-sm text-slate-400">Positive scores lean toward {scene.pole.toLowerCase()}. A dashed line shows one rating. Your second rating completes the average.</p>
       </>}
     </div>
     <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-sm">

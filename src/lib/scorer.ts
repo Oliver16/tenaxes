@@ -23,7 +23,7 @@ const SECONDARY_WEIGHT_CAP_RATIO = 0.5
  */
 export function calculateAxisScoresFromLinks(
   responses: ResponsesMap,
-  questions: QuestionWithLinks[],
+  questions: Pick<QuestionWithLinks, 'id' | 'axis_id' | 'key' | 'weight' | 'question_axis_links'>[],
   axesById: Record<string, { id: string; name: string }>
 ): {
   axisScores: AxisScore[]
