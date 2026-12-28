@@ -291,7 +291,7 @@ export default function SurveyPage() {
   // Loading state
   if (loading) {
     return (
-      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+      <main className="paper evaluation min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <div className="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p className="text-gray-600">Loading survey...</p>
@@ -303,7 +303,7 @@ export default function SurveyPage() {
   // No questions loaded
   if (questions.length === 0) {
     return (
-      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+      <main className="paper evaluation min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-gray-600">No questions available. Please check back later.</p>
         </div>
@@ -312,21 +312,19 @@ export default function SurveyPage() {
   }
 
   return (
-    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
-      <div className="max-w-2xl mx-auto">
+    <main className="paper evaluation min-h-screen bg-gray-100 py-8 px-4">
+      <div className="max-w-3xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-800">Polyaxis Evaluation</h1>
-          <p className="text-gray-600">Answer honestly — there are no right or wrong answers.</p>
-          <p className="text-gray-400 text-sm mt-1">
-            Progress is saved on this device, so you can finish in more than one sitting.
-          </p>
-          <p className="text-gray-500 text-sm mt-2 max-w-xl mx-auto">
-            Choose <span className="font-medium">&ldquo;Neither / genuinely balanced&rdquo;</span> when
-            you understand the question and your view falls between the two sides. Choose{' '}
-            <span className="font-medium">&ldquo;Not sure / need more information&rdquo;</span> when you
-            would need more facts or don&apos;t understand the issue well enough to decide.
-          </p>
+        <div className="survey-heading">
+          <div><span className="paper-kicker">Political evaluation</span>
+            <h1>Your response</h1>
+          </div>
+          <div className="text-sm text-gray-600">
+            <p>Progress saves on this device.</p>
+            <details><summary>Balanced or unsure?</summary>
+              <p>Choose &ldquo;Neither&rdquo; if you understand the issue and feel balanced. Choose &ldquo;Not sure&rdquo; if you need more information.</p>
+            </details>
+          </div>
           {resumed && (
             <p className="text-sm text-blue-700 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 inline-block mt-2">
               Welcome back — your earlier answers were restored.
@@ -340,9 +338,9 @@ export default function SurveyPage() {
             <span>Progress</span>
             <span>{answeredCount} / {questions.length}</span>
           </div>
-          <div className="w-full bg-gray-300 rounded-full h-3 overflow-hidden">
+          <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
             <div 
-              className="bg-blue-600 h-full rounded-full transition-all duration-300"
+              className="bg-gradient-to-r from-teal-500 to-violet-600 h-full rounded-full transition-all duration-300"
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -350,7 +348,7 @@ export default function SurveyPage() {
 
         {/* Question Card */}
         {currentItem && (
-          <div className="bg-white rounded-xl shadow-lg p-6 mb-6 animate-fade-in" key={currentItem.id}>
+          <div className="question-sheet mb-4 animate-fade-in" key={currentItem.id}>
             <div className="flex justify-between items-center mb-4">
               <span className="text-sm font-medium text-gray-500">
                 Question {currentIndex + 1} of {questions.length}
@@ -364,7 +362,7 @@ export default function SurveyPage() {
               const { technical, plain } = splitQuestionText(currentItem.text)
               return (
                 <div className="mb-6">
-                  <p className="text-lg text-gray-800 leading-relaxed">{technical}</p>
+                  <p className="question-text">{technical}</p>
                   {plain && (
                     <p className="text-base text-gray-600 leading-relaxed mt-2">{plain}</p>
                   )}
@@ -387,10 +385,11 @@ export default function SurveyPage() {
             )}
 
             {/* Response Buttons */}
-            <div className="space-y-3">
+            <div className="response-options">
               {RESPONSE_OPTIONS.map(opt => (
                 <button
                   key={opt.value}
+                  aria-pressed={responses[currentItem.id] === opt.value}
                   onClick={() => handleResponse(opt.value)}
                   className={`w-full py-3 px-4 rounded-lg border-2 transition-all text-left flex items-center gap-3 ${
                     responses[currentItem.id] === opt.value

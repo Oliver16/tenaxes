@@ -6,18 +6,18 @@ function RegisterBar({ label, value, barClass }: { label: string; value: number;
     <div>
       <p className="text-xs text-gray-500 mb-1">{label}</p>
       <div className="flex items-center gap-2">
-        <div className="flex-1 bg-gray-200 rounded-full h-2">
+        <div className="relative flex-1 bg-gray-200 rounded-full h-2">
           <div
-            className={`${barClass} h-2 rounded-full transition-all`}
+            className={`absolute ${barClass} h-2 rounded-full transition-all`}
             style={{
-              width: `${Math.min(Math.abs(value) * 100, 100)}%`,
-              marginLeft: value < 0 ? '0' : 'auto',
-              marginRight: value < 0 ? 'auto' : '0'
+              width: Math.abs(value)*50+'%',
+              left: 50+Math.min(0,value)*50+'%'
             }}
           />
+          <span className="absolute left-1/2 -top-1 h-4 w-px bg-gray-600"/>
         </div>
         <span className="text-sm font-medium text-gray-700 w-12 text-right">
-          {value.toFixed(2)}
+          {value>0?'+'+Math.round(value*100):Math.round(value*100)}
         </span>
       </div>
     </div>
@@ -52,7 +52,7 @@ export function ConsistencyComparisonRow({
         <div className="flex items-center gap-2">
           {notable && (
             <span className="text-xs bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded-full font-medium">
-              {Math.round(comparison.difference * 100)}% register gap
+              {Math.abs(Math.round(comparison.applied_score*100)-Math.round(comparison.conceptual_score*100))} pt gap
             </span>
           )}
           <Link
@@ -65,13 +65,13 @@ export function ConsistencyComparisonRow({
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <RegisterBar label="Principles" value={comparison.conceptual_score} barClass="bg-blue-500" />
-        <RegisterBar label="Practical choices" value={comparison.applied_score} barClass="bg-green-500" />
+        <RegisterBar label="Principles" value={comparison.conceptual_score} barClass="bg-teal-700" />
+        <RegisterBar label="Practical choices" value={comparison.applied_score} barClass="bg-violet-600" />
       </div>
 
       {!notable && (
         <p className="mt-2 text-xs text-gray-400">
-          Difference: {Math.round(comparison.difference * 100)}%
+          Difference: {Math.abs(Math.round(comparison.applied_score*100)-Math.round(comparison.conceptual_score*100))} pts
         </p>
       )}
     </div>

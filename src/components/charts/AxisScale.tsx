@@ -22,20 +22,20 @@ export function AxisScale({ axis, showLabels = true, compact = false }: Props) {
           {axis.name}
         </span>
         <span className={`font-mono font-bold ${compact ? 'text-sm' : 'text-base'} ${
-          isNegative ? 'text-red-600' : 'text-green-600'
+          isNegative ? 'text-violet-800' : 'text-teal-800'
         }`}>
-          {axis.score > 0 ? '+' : ''}{(axis.score * 100).toFixed(0)}%
+          {axis.score > 0 ? '+' : ''}{(axis.score * 100).toFixed(0)}
         </span>
       </div>
       
       {/* Scale */}
       <div className="relative">
         {/* Track */}
-        <div className={`relative ${compact ? 'h-6' : 'h-8'} rounded-full overflow-hidden bg-gray-100`}>
+        <div className={`relative ${compact ? 'h-6' : 'h-8'} rounded-full bg-gray-100`}>
           {/* Gradient background */}
-          <div className="absolute inset-0 flex">
-            <div className="w-1/2 bg-gradient-to-r from-red-400 via-red-200 to-gray-100" />
-            <div className="w-1/2 bg-gradient-to-r from-gray-100 via-green-200 to-green-400" />
+          <div className="absolute inset-0 flex rounded-full overflow-hidden">
+            <div className="w-1/2 bg-gradient-to-r from-violet-400 via-violet-200 to-gray-100" />
+            <div className="w-1/2 bg-gradient-to-r from-gray-100 via-teal-200 to-teal-400" />
           </div>
           
           {/* Center line */}
@@ -55,13 +55,13 @@ export function AxisScale({ axis, showLabels = true, compact = false }: Props) {
         {/* Pole labels */}
         {showLabels && (
           <div className={`flex justify-between ${compact ? 'mt-1 text-xs' : 'mt-2 text-sm'}`}>
-            <span className={`${isNegative && isStrong ? 'font-bold text-red-600' : 'text-gray-500'}`}>
+            <span className={`${isNegative && isStrong ? 'font-bold text-violet-800' : 'text-gray-500'}`}>
               {axis.pole_negative}
             </span>
             <span className={`text-gray-400 ${compact ? 'text-xs' : 'text-sm'}`}>
               {axis.pole_label}
             </span>
-            <span className={`${!isNegative && isStrong ? 'font-bold text-green-600' : 'text-gray-500'}`}>
+            <span className={`${!isNegative && isStrong ? 'font-bold text-teal-800' : 'text-gray-500'}`}>
               {axis.pole_positive}
             </span>
           </div>
@@ -86,15 +86,15 @@ export function AxisScaleMini({ axis }: { axis: AxisScore }) {
       <span className="text-xs text-gray-500 w-20 truncate">{axis.name}</span>
       <div className="flex-1 h-2 bg-gray-200 rounded-full relative">
         <div className="absolute inset-0 flex rounded-full overflow-hidden">
-          <div className="w-1/2 bg-red-100" />
-          <div className="w-1/2 bg-green-100" />
+          <div className="w-1/2 bg-violet-100" />
+          <div className="w-1/2 bg-teal-100" />
         </div>
         <div 
           className="absolute top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-blue-600 shadow"
           style={{ left: `${position}%` }}
         />
       </div>
-      <span className={`text-xs font-mono w-10 text-right ${isNegative ? 'text-red-600' : 'text-green-600'}`}>
+      <span className={`text-xs font-mono w-10 text-right ${isNegative ? 'text-violet-800' : 'text-teal-800'}`}>
         {axis.score > 0 ? '+' : ''}{(axis.score * 100).toFixed(0)}
       </span>
     </div>

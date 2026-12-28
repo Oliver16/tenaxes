@@ -17,7 +17,7 @@ export default async function ResultsLayout({
 
   if (!analysis) {
     return (
-      <main className="instrument-page min-h-screen bg-gray-100 py-16 px-4">
+      <main className="paper results-paper min-h-screen bg-gray-100 py-16 px-4">
         <div className="max-w-md mx-auto text-center bg-white rounded-xl shadow-lg p-8">
           <h1 className="text-xl font-bold text-gray-800 mb-2">Results not found</h1>
           <p className="text-gray-500 text-sm">
@@ -29,12 +29,13 @@ export default async function ResultsLayout({
   }
 
   return (
-    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+    <main className="paper min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
         <header className="space-y-3">
+          <span className="paper-kicker">Polyaxis / 18 dimensions</span>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <h1 className="text-3xl md:text-4xl font-black tracking-tight text-center sm:text-left">
-              {isSample ? 'Sample Polyaxis Profile' : 'Your Polyaxis Profile'}
+              {isSample ? 'Sample profile' : 'Your profile'}
             </h1>
             {isSample ? (
               <Link
@@ -53,9 +54,9 @@ export default async function ResultsLayout({
             )}
           </div>
           {isSample && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+            <div className="text-sm text-slate-600">
               <span className="font-semibold">Fictional example.</span>{' '}
-              This profile demonstrates the real result experience and does not describe a real person.
+              These results use sample answers.
             </div>
           )}
           <ResultsSubnav

@@ -50,14 +50,13 @@ export default async function MethodologyPage() {
   const tensionGroups = distribution?.totals.tensionGroups ?? 24
 
   return (
-    <main className="instrument-page min-h-screen bg-slate-50 text-slate-700">
-      <section className="border-b border-slate-800 text-white">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-300">Polyaxis v2.2 · Methodology</p>
-          <h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-7xl">The machinery behind the hard test.</h1>
-          <p className="mt-7 max-w-3xl text-xl leading-relaxed text-slate-300">
-            Polyaxis is designed to be inspected, not taken on faith. Here is what the instrument measures,
-            how the live question bank is built, what the scoring code actually does, and where the results stop being certain.
+    <main className="paper method min-h-screen bg-slate-50 text-slate-700">
+      <section className="method-intro">
+        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-16">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-violet-700">Polyaxis v2.2 · Methodology</p>
+          <h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-7xl">How your answers<br/>become a <em>profile.</em></h1>
+          <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-700">
+            See what each dimension measures, how we score your answers, and where the evidence gets thin.
           </p>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -66,8 +65,8 @@ export default async function MethodologyPage() {
               [String(tradeoffScenarios), 'tradeoffs'],
               [String(FLAVOR_ARCHETYPES.length), 'archetypes'],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-xl border border-white/10 bg-white/5 px-4 py-4">
-                <div className="text-2xl font-black">{value}</div>
+              <div key={label} className="method-stat">
+                <div className="text-4xl tracking-tight">{value}</div>
                 <div className="mt-1 text-xs uppercase tracking-wider text-slate-400">{label}</div>
               </div>
             ))}
@@ -190,9 +189,8 @@ export default async function MethodologyPage() {
               It converts their root-mean-square gap to a 0&ndash;100 scale, where identical profiles score 100 and a complete pole reversal everywhere
               scores 0. Squaring each gap before averaging gives a large local divergence more influence, so it cannot vanish among many small
               differences. A single 0.50 gap caps the result below &ldquo;Highly aligned,&rdquo; while a 0.75 gap caps it below &ldquo;Broadly aligned.&rdquo;
-              The overall rating is withheld unless at least 12 dimensions have 50% coverage in both registers. Near-midpoint profiles are still
-              rated because moderation or counterbalancing convictions are valid results; they receive a note clarifying that high alignment means
-              the two aggregate profiles are similar, not that either profile is strongly directional.
+              The overall rating is withheld unless at least 12 dimensions have 50% coverage in both registers, and near-neutral profiles are
+              left unrated because proximity to zero is not evidence of a stable alignment.
             </p>
           </section>
 

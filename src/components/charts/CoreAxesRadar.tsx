@@ -37,25 +37,25 @@ export function CoreAxesRadar({ axes, height, margin }: Props) {
       style={height === undefined ? undefined : { height }}
     >
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart data={data} margin={margin ?? { top: 20, right: 30, bottom: 20, left: 30 }}>
-          <PolarGrid gridType="polygon" stroke="#40536e" />
+        <RadarChart outerRadius="72%" data={data} margin={margin ?? { top: 20, right: 30, bottom: 20, left: 30 }}>
+          <PolarGrid gridType="polygon" stroke="#c8c2de" />
           <PolarAngleAxis 
             dataKey="shortName" 
-            tick={{ fill: '#d8eaff', fontSize: 11 }}
+            tick={{ fill: '#42375b', fontSize: 11 }}
             tickLine={false}
           />
           <PolarRadiusAxis 
             angle={90} 
             domain={[0, 100]} 
-            tick={{ fill: '#9ca3af', fontSize: 10 }}
-            tickCount={5}
+            tick={{ fill: '#695e79', fontSize: 10 }}
+            tickCount={5} tickFormatter={value => String(2*value-100)}
             axisLine={false}
           />
           <Radar
             name="Your Position"
             dataKey="displayScore"
-            stroke="#5ce5e3"
-            fill="#5ce5e3"
+            stroke="#6941d9"
+            fill="#6941d9"
             fillOpacity={0.3}
             strokeWidth={2}
           />
@@ -76,14 +76,14 @@ function CustomTooltip({ active, payload }: any) {
     <div className="bg-white shadow-lg rounded-lg p-3 border border-gray-200 max-w-xs">
       <p className="font-bold text-gray-800">{data.axis}</p>
       <p className="text-sm text-gray-600 mt-1">
-        <span className={score < 0 ? 'text-red-600' : 'text-green-600'}>
+        <span className={score < 0 ? 'text-violet-700' : 'text-teal-700'}>
           {data.poleLabel}
         </span>
       </p>
       <div className="flex justify-between text-xs text-gray-500 mt-2">
         <span>{data.negative}</span>
         <span className="font-mono font-bold">
-          {score > 0 ? '+' : ''}{(score * 100).toFixed(0)}%
+          {score > 0 ? '+' : ''}{(score * 100).toFixed(0)}
         </span>
         <span>{data.positive}</span>
       </div>

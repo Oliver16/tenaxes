@@ -38,7 +38,7 @@ export default async function ProfilePage() {
   const results = await getUserResults(user.id)
 
   return (
-    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+    <main className="paper min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">

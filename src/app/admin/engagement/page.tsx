@@ -92,7 +92,7 @@ export default function EngagementPage() {
   if (loading && !data) return <PageSkeleton />
   if (error || !data) {
     return (
-      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+      <main className="paper min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-7xl mx-auto text-red-600">{error || 'No data'}</div>
       </main>
     )
@@ -114,7 +114,7 @@ export default function EngagementPage() {
   const maxAxisNotSure = Math.max(...axisSummary.map(a => a.not_sure_rate), 0.0001)
 
   return (
-    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+    <main className="paper min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

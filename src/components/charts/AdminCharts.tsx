@@ -17,7 +17,7 @@ import type { DailyCount, AxisAggregate, FlavorPopularity } from '@/lib/analytic
 
 // Color palette for flavors
 const COLORS = [
-  '#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6',
+  '#6345cc', '#8851d5', '#00867f', '#f59e0b', '#8b5cf6',
   '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1',
   '#14b8a6', '#a855f7', '#eab308', '#22c55e', '#0ea5e9'
 ]
@@ -36,12 +36,12 @@ export function ResponsesOverTimeChart({ data }: { data: DailyCount[] }) {
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
           <XAxis 
             dataKey="displayDate" 
-            tick={{ fill: '#6b7280', fontSize: 11 }}
+            tick={{ fill: '#544d65', fontSize: 11 }}
             tickLine={false}
             interval="preserveStartEnd"
           />
           <YAxis 
-            tick={{ fill: '#6b7280', fontSize: 12 }}
+            tick={{ fill: '#544d65', fontSize: 12 }}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
@@ -59,10 +59,10 @@ export function ResponsesOverTimeChart({ data }: { data: DailyCount[] }) {
           <Line 
             type="monotone" 
             dataKey="count" 
-            stroke="#3b82f6" 
+            stroke="#6345cc" 
             strokeWidth={2}
-            dot={{ fill: '#3b82f6', strokeWidth: 0, r: 3 }}
-            activeDot={{ r: 6, fill: '#2563eb' }}
+            dot={{ fill: '#6345cc', strokeWidth: 0, r: 3 }}
+            activeDot={{ r: 6, fill: '#4326a4' }}
           />
         </LineChart>
       </ResponsiveContainer>
@@ -90,8 +90,8 @@ export function AxisDistributionChart({ data }: { data: AxisAggregate[] }) {
           <XAxis 
             type="number" 
             domain={[-100, 100]}
-            tick={{ fill: '#6b7280', fontSize: 12 }}
-            tickFormatter={(v) => `${v > 0 ? '+' : ''}${v}%`}
+            tick={{ fill: '#544d65', fontSize: 12 }}
+            tickFormatter={(v) => `${v > 0 ? '+' : ''}${v}`}
           />
           <YAxis 
             type="category" 
@@ -107,7 +107,7 @@ export function AxisDistributionChart({ data }: { data: AxisAggregate[] }) {
             {formattedData.map((entry, index) => (
               <Cell 
                 key={`cell-${index}`} 
-                fill={entry.avgPercent < 0 ? '#ef4444' : '#10b981'} 
+                fill={entry.avgPercent < 0 ? '#8851d5' : '#00867f'} 
               />
             ))}
           </Bar>
@@ -126,12 +126,12 @@ function AxisTooltip({ active, payload }: any) {
     <div className="bg-white shadow-lg rounded-lg p-3 border border-gray-200">
       <p className="font-bold text-gray-800">{data.axis_name}</p>
       <p className="text-sm mt-1">
-        Average: <span className={data.avgPercent < 0 ? 'text-red-600' : 'text-green-600'}>
-          {data.avgPercent > 0 ? '+' : ''}{data.avgPercent}%
+        Average: <span className={data.avgPercent < 0 ? 'text-violet-700' : 'text-teal-700'}>
+          {data.avgPercent > 0 ? '+' : ''}{data.avgPercent} pts
         </span>
       </p>
       <p className="text-sm text-gray-500">
-        Std Dev: ±{data.stdPercent}%
+        Standard deviation {data.stdPercent} pts
       </p>
       <p className="text-xs text-gray-400 mt-1">
         n = {data.sample_size}
@@ -158,7 +158,7 @@ export function FlavorPopularityChart({ data }: { data: FlavorPopularity[] }) {
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" horizontal={true} vertical={false} />
           <XAxis 
             type="number"
-            tick={{ fill: '#6b7280', fontSize: 12 }}
+            tick={{ fill: '#544d65', fontSize: 12 }}
             tickLine={false}
           />
           <YAxis 
@@ -204,7 +204,7 @@ export function StatCard({
   trend?: { value: number; label: string }
 }) {
   return (
-    <div className="bg-white rounded-xl shadow p-6">
+    <div className="metric-tile bg-white rounded-xl shadow p-6">
       <p className="text-sm font-medium text-gray-500">{title}</p>
       <p className="text-3xl font-bold text-gray-900 mt-1">{value}</p>
       {subtitle && <p className="text-sm text-gray-400 mt-1">{subtitle}</p>}

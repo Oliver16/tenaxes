@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import './prism.css'
 import { AuthProvider } from '@/contexts/AuthContext'
 import Header from '@/components/Header'
 

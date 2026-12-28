@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
+import Brand from './Brand'
 import AuthModal from './AuthModal'
 
 export default function Header() {
@@ -21,19 +22,15 @@ export default function Header() {
 
   return (
     <>
-      <header className="launch-header border-b border-white/10 bg-slate-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 items-center justify-between">
+      <header className="launch-header">
+        <div className="site-bar">
+          <div className="site-row">
             <div className="flex items-center gap-8">
               <Link href="/" className="text-xl font-bold text-gray-900">
-                <svg className="mr-2 inline-block text-cyan-200" width="31" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                  <path d="M16 1 30 9V23L16 31 2 23V9Z M2 9 16 17 30 9 M16 17V31 M9 27V13L23 5 M9 5 23 13V20L16 24" />
-                </svg>Polyaxis
+                <Brand/>
               </Link>
-              <nav className="hidden md:flex md:gap-6">
-                <Link href="/survey" className="text-sm font-medium text-gray-700 hover:text-gray-900">
-                  Take the Evaluation
-                </Link>
+              <nav className="site-links">
+                <Link href="/results/sample">Sample profile</Link>
                 <Link href="/methodology" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                   Methodology
                 </Link>
@@ -55,7 +52,8 @@ export default function Header() {
               </nav>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="site-access flex items-center gap-2">
+              <Link href="/survey" className="site-begin">Begin &#8599;</Link>
               {!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? null : loading ? (
                 <div className="h-8 w-8 animate-pulse rounded-full bg-gray-200" />
               ) : user ? (

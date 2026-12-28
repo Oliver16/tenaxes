@@ -162,7 +162,7 @@ export default function QuestionsAdminPage() {
   if (authLoading || !user || !isAdmin) return null
 
   return (
-    <main className="instrument-page min-h-screen bg-slate-100 px-4 py-8">
+    <main className="paper min-h-screen bg-slate-100 px-4 py-8">
       <div className="mx-auto max-w-[1500px]">
         <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>

@@ -1,5 +1,6 @@
 'use client'
 
+import ComparisonDetail from './ComparisonDetail'
 type Evidence = {source:string,period:string,reason:string,basis:string,answers:Record<string,number|undefined>}
 import { useState } from 'react'
 import Link from 'next/link'
@@ -7,12 +8,13 @@ import {signed, type Dimension, type Sample} from '@/lib/results/wave'
 
 type Score = Pick<Dimension,'axis_id'|'score'>
 export type WaveProps = {
+  initialMode?: "answers" | "split"
   axes: Dimension[], ideals: Score[], choices: Score[], session:string,
-  samples: Sample[], comparisons?: {name:string, evidence?:Evidence[], answers:Record<number,number|null|undefined>}[]
+  samples: Sample[], comparisons?: {name:string, topicOnly?:boolean, evidence?:Evidence[], answers:Record<number,number|null|undefined>}[]
 }
 
-export default function Wave({axes,ideals,choices,session,samples,comparisons=[]}:WaveProps) {
-  const [mode,setMode]=useState('answers')
+export default function Wave({axes,ideals,choices,session,samples,initialMode="answers",comparisons=[]}:WaveProps) {
+  const [mode,setMode]=useState<string>(initialMode)
   const [focus,setFocus]=useState('')
   const person=comparisons.find(p=>p.name===mode)
   const grouped=axes.map(axis=>{
@@ -33,17 +35,25 @@ export default function Wave({axes,ideals,choices,session,samples,comparisons=[]
   return <div className="wave">
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
-        <span className="text-cyan-200">● {person?'You':split?'Ideals':'Overall'}</span>
-        {split && <span className="text-amber-200">◆ {person?.name??'Choices'}</span>}
+        <span className="text-cyan-200">● {person?'You':split?'Principles':'Overall'}</span>
+        {split && <span className="text-amber-200">◆ {person?.name??'Applied choices'}</span>}
         {person && <span>{grouped.reduce((n,g)=>n+g.pairs.length,0)} shared questions</span>}
       </div>
       <select aria-label="Compare profile" className="max-w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-sm text-white" value={mode} onChange={e=>{setMode(e.target.value);setFocus('')}}>
         <option value="answers">All answers</option>
-        <option value="split">Ideals vs. choices</option>
-        {comparisons.length>0 && <optgroup label="Historical estimates">{comparisons.map(p=><option key={p.name}>{p.name}</option>)}</optgroup>}
+        <option value="split">Principles vs. applied choices</option>
+        {[false,true].map(topicOnly=>{
+          const group=comparisons.filter(p=>!!p.topicOnly===topicOnly)
+          return group.length?<optgroup key={String(topicOnly)} label={(topicOnly?'Shared issues only':'Profile comparisons')+' ('+group.length+')'}>
+            {group.map(p=><option key={p.name}>{p.name}</option>)}
+          </optgroup>:null
+        })}
       </select>
     </div>
 
+    {person?.topicOnly && <p role="status" className="mt-3 rounded-lg border border-amber-300/30 bg-amber-300/5 p-3 text-sm text-amber-200">
+      Shared issues only. There’s too little evidence for an overall score. Select a column to see how many answers it represents.
+    </p>}
     <div className="mt-6 flex gap-2">
       <div aria-hidden className="flex h-48 flex-col justify-between text-right font-mono text-[10px] text-slate-400 sm:h-64"><span>+100</span><span>+50</span><span>0</span><span>−50</span><span>−100</span></div>
       <div className="relative flex min-w-0 flex-1">
@@ -58,11 +68,11 @@ export default function Wave({axes,ideals,choices,session,samples,comparisons=[]
               {!split && g.points.map((q,i)=>{
                 const v=q.value===null?null:q.value*q.key
                 const w=96/g.points.length
-                return v===null?null:<rect key={q.id} x={2+i*w} y={v===0?98:100-Math.max(0,v*45)} width={w*.72} height={Math.max(4,Math.abs(v)*45)} fill={v<0?'#b193ff':'#55efe0'} opacity={active?1:.48}/>
+                return v===null?null:<rect key={q.id} x={2+i*w} y={v===0?98:100-Math.max(0,v*45)} width={w*.72} height={Math.max(4,Math.abs(v)*45)} fill={v<0?'var(--rating-low,#b193ff)':'var(--rating-high,#55efe0)'} opacity={active?1:.48}/>
               })}
-              {g.a!==undefined && <rect x="5" width="90" y={98-90*g.a} height="4" fill="#adfff8"/>}
-              {split && g.b!==undefined && <rect x="5" width="90" y={98-90*g.b} height="4" fill="#ffce75"/>}
-              {split && g.a!==undefined && g.b!==undefined && <path d={`M50 ${100-90*g.a}V${100-90*g.b}`} stroke="#e1eaff" strokeWidth="3"/>}
+              {g.a!==undefined && <rect x="5" width="90" y={98-90*g.a} height="4" fill="var(--principle,#adfff8)"/>}
+              {split && g.b!==undefined && <rect x="5" width="90" y={98-90*g.b} height="4" fill="var(--applied,#ffce75)"/>}
+              {split && g.a!==undefined && g.b!==undefined && <path d={`M50 ${100-90*g.a}V${100-90*g.b}`} stroke="var(--connector,#e1eaff)" strokeWidth="3"/>}
             </svg>
             {g.a!==undefined && <span style={{top:50-45*g.a+'%'}} className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-100 shadow-[0_0_10px_#58f5ee]"/>}
             {g.b!==undefined && <span style={{top:50-45*g.b+'%'}} className="absolute left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-slate-900 bg-amber-200"/>}
@@ -75,22 +85,12 @@ export default function Wave({axes,ideals,choices,session,samples,comparisons=[]
       <Link className="font-semibold text-white hover:underline" href={`/results/${session}/axes/${axis.axis_id}`}><span className="mr-3 font-mono text-sm text-slate-400">{axis.axis_id}</span>{axis.name} ↗</Link>
       <div className="flex flex-wrap gap-4 text-sm"><span className="text-cyan-200">{label(a)} {format(a)}</span>
         {split && <span className="text-amber-200">{label(b)} {format(b)}</span>}
+        {mode==="split" && a!==undefined && b!==undefined && <span className="text-white">Change {signed((Math.round(b*100)-Math.round(a*100))/100)} pts</span>}
         {person && <span className="text-slate-300">{selected.pairs.length} shared here</span>}
       </div>
     </div>
-    {person && <details key={person.name} className="mt-4 rounded-lg border border-white/15 p-4 text-sm">
-      <summary className="cursor-pointer text-cyan-200">Why these estimates? · {person.evidence?.length??0} evidence records</summary>
-      {person.evidence?.map((row,i)=><article className="mt-4 space-y-1 border-t border-slate-700 pt-3" key={i}>
-        <a href={row.source} target="_blank" rel="noreferrer" className="text-cyan-200 underline underline-offset-4">{row.period} · {row.basis} ↗</a>
-        <p className="text-slate-300">{row.reason}</p>
-        {Object.keys(row.answers).map(id=>{
-          const q=samples.find(s=>s.id===Number(id))
-          const value=person.answers[Number(id)]
-          const describe=(v?:number|null)=>v==null?'Unknown':['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'][v+2]
-          return <p key={id} className="pt-2 text-xs leading-5 text-slate-300"><b>Q{id}</b> {q?.prompt}<br/>You · {describe(q?.value)} &nbsp; Estimate · {describe(value)}</p>
-        })}
-      </article>)}
-    </details>}
+    {person && <ComparisonDetail key={person.name} name={person.name} sources={person.evidence}
+      pairs={grouped.flatMap(g=>g.pairs.map(q=>({...q,user:q.value!,estimate:person.answers[q.id]!})))}/>}
     <p className="mt-4 text-sm leading-6 text-slate-400">Select a column to inspect it. {person?'Only shared answers count here. The two markers show unweighted averages on those items. Blank columns have no overlap.':split?'The longer the line between markers, the more your choices differ from your ideals.': 'Each thin bar is one answer, oriented toward its pole. Dots show weighted scores. Gaps are unanswered or unsure.'} Above zero leans toward {axis.pole_positive}, below toward {axis.pole_negative} on {axis.axis_id}.</p>
   </div>
 }

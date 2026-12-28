@@ -72,7 +72,7 @@ export default function AuthModal({ isOpen, onClose, defaultMode = 'login' }: Au
   }
 
   return (
-    <div className="instrument-page auth-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div className="paper auth-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="relative w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
         <button
           onClick={onClose}

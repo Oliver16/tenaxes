@@ -66,7 +66,7 @@ export default function UsersPage() {
 
   if (authLoading || loading) {
     return (
-      <div className="instrument-page min-h-screen bg-gray-50 p-8">
+      <div className="paper min-h-screen bg-gray-50 p-8">
         <div className="max-w-6xl mx-auto">
           <p className="text-gray-600">Loading...</p>
         </div>
@@ -79,7 +79,7 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="instrument-page min-h-screen bg-gray-50 p-8">
+    <div className="paper min-h-screen bg-gray-50 p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">User Management</h1>

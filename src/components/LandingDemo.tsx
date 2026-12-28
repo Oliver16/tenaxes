@@ -35,22 +35,22 @@ export default function LandingDemo() {
     </div>
     <svg className="mt-2 w-full" viewBox="-46 0 526 176" role="img" aria-label={cases.map((c,i)=>c.title+' '+answers.slice(i*2,i*2+2).map(v=>v===null?'unanswered':ratings[v+2]).join(', ')+', average '+(scores[i]===null?'pending':signed(scores[i]!))).join('. ')}>
       {[-1,-.5,0,.5,1].map(v=><g key={v}>
-        <text x="-7" y={y(v)+5} textAnchor="end" fill="#a9bcd4" fontSize="14" fontFamily="monospace">{signed(v)}</text>
-        <path d={'M0 '+y(v)+'H480'} stroke={v===0?'#607495':'#324460'} strokeDasharray={v===0?'0':'2 5'}/>
+        <text x="-7" y={y(v)+5} textAnchor="end" fill="#514d62" fontSize="14" fontFamily="monospace">{signed(v)}</text>
+        <path d={'M0 '+y(v)+'H480'} stroke={v===0?'#888397':'#c7c2d8'} strokeDasharray={v===0?'0':'2 5'}/>
       </g>)}
-      {[160,320].map(x=><path key={x} d={'M'+x+' 4V172'} stroke="#233550"/>)}
-      {!done && <rect x={step*80} y="4" width="80" height="168" fill="#ffffff0a" rx="8"/>}
+      {[160,320].map(x=><path key={x} d={'M'+x+' 4V172'} stroke="#dcd9e5"/>)}
+      {!done && <rect x={step*80} y="4" width="80" height="168" fill="#613fea0d" rx="8"/>}
       {answers.map((v,i)=><g key={i} transform={'translate('+(40+80*i)+' 88)'}>
-        {v===null?<circle r="5" stroke={i===step?'white':'#64819e'} fill="#0b1531"/>:
-          <g key={v} className="trial-pulse" fill={v>0?'#55efe0':v<0?'#b193ff':'#cee0ff'}>
+        {v===null?<circle r="5" stroke={i===step?'#5939df':'#9690ac'} fill="#ffffff"/>:
+          <g key={v} className="trial-pulse" fill={v>0?'#149b94':v<0?'#7959e6':'#5c5973'}>
             <rect x="-9" width="18" rx="2" y={v===0?-7:Math.min(0,-36*v)} height={Math.max(14,Math.abs(v)*36)} opacity=".8"/>
           </g>}
       </g>)}
-      <path d={curve} stroke="#93eee9" strokeWidth="2" opacity=".65" fill="none"/>
+      <path d={curve} stroke="#008279" strokeWidth="2" opacity=".65" fill="none"/>
       {scores.map((v,i)=>v===null?null:<g key={i} transform={'translate('+(80+160*i)+' '+y(v)+')'}>
-        <path d="M-65 0H65" stroke="#061327" strokeWidth="7"/>
-        <path d="M-65 0H65" stroke="#adfff8" strokeWidth="3" strokeDasharray={answers[2*i+1]===null?'6 4':undefined}/>
-        <circle r="6" fill="#cafffc" stroke="#073044" strokeWidth="2"/>
+        <path d="M-65 0H65" stroke="#fff" strokeWidth="7"/>
+        <path d="M-65 0H65" stroke="#007e79" strokeWidth="3" strokeDasharray={answers[2*i+1]===null?'6 4':undefined}/>
+        <circle r="6" fill="#fff" stroke="#00645e" strokeWidth="2"/>
       </g>)}
     </svg>
     <div className="mb-5 ml-[8.75%] grid grid-cols-3 divide-x divide-white/15 text-center text-xs text-slate-300">
@@ -65,7 +65,7 @@ export default function LandingDemo() {
           <span className="block font-medium">{c.title} ↗</span>
           {[0,1].map(j=>{const v=answers[2*i+j]!;return <span key={j} className={v>0?'text-cyan-200':v<0?'text-violet-200':'text-slate-200'}>{j?' → ':''}{ratings[v+2]}</span>})}
         </button>)}</div>
-        <p className="text-sm text-slate-400">Each dot averages two equally weighted ratings. Opposite ratings can balance at zero. The full test uses more questions and weights for each dimension. Trial ratings stay separate.</p>
+        <p className="text-sm text-slate-400">Each dot averages two equally weighted ratings. Opposite ratings can balance at zero. The full test uses more questions and weights for each dimension.</p>
       </div>:<>
         <p className="mb-2 font-mono text-xs uppercase tracking-widest text-cyan-200">{scene.title} / {step%2?'Changed condition':'First choice'}</p>
         <h3 className="min-h-24 text-xl font-semibold leading-snug sm:text-2xl">{scene.questions[step%2]}</h3>
