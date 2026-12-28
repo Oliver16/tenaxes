@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import {
   SIGNAL_THRESHOLDS,
-  buildCandidateTensions,
+  buildEngagementSignals, buildCandidateTensions,
   buildTopicSignals,
   classifyCenterShape,
   isSelectivelyEngaged
@@ -309,4 +309,13 @@ test('v2.2-style controversy probes aggregate by shared conflict across narrow p
     axisScores: { A1: 0.1 }, conceptualScores: { A1: 0.65 }
   })
   assert.ok(candidates.some(item => item.candidate_id === 'avoidance:State-Directed vs Market-Directed'))
+})
+
+test('sparse domains share one axis group without counting dense topics twice',()=>{
+  const sparse = topicEvidence([null,null,2,0]).map((q,i)=>({...q,policy_domain:'Issue '+i}))
+  const dense = topicEvidence([2,2,2,2],{startId:200})
+  const groups=buildEngagementSignals([...sparse,...dense])
+  assert.equal(groups.length,2)
+  assert.equal(groups.find(g=>g.topic.startsWith('Axis ')).classification,'possible_knowledge_gap')
+  assert.equal(groups.reduce((n,g)=>n+g.recorded_items,0),8)
 })

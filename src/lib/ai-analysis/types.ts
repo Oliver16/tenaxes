@@ -121,6 +121,7 @@ export interface PersonalizedAnalysisInput {
     archetypes: Array<{ id: string; name: string; affinity: number; description: string }>
   }
   response_summary: { total_questions: number; recorded: number; numeric: number; neutral: number; not_sure: number }
+  explicit_skips?: Array<{axis:string; skipped:number; outcomes:number}> | null
   topic_signals: TopicSignal[]
   candidate_tensions: CandidateTension[]
   collision_pairs: Array<{

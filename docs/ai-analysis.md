@@ -160,7 +160,7 @@ selective-application or self-serving-risk evidence.
 
 ## Deterministic engagement signals
 
-Topic metrics group bank-pinned evidence by `policy_domain`. A numeric answer
+Topic metrics group bank-pinned evidence by `policy_domain`. Domains with fewer than four recorded answers are pooled by primary axis, excluding answers already counted in eligible domains. Explicit final skips have separate descriptive counts and never imply a knowledge gap or unwillingness. A numeric answer
 includes neutral `0`; `null` is `Not sure` and is never converted to zero.
 `mean_intensity` is the mean of `abs(response) / 2` over numeric responses.
 
@@ -185,7 +185,7 @@ least 0.50. The model must still review whether selective neutrality actually
 reflects avoidance, ambivalence, discomfort, or deliberate moderation.
 For this candidate only, v2.2 controversy probes are collected by their shared
 `latent_conflict` label because each stress scenario can have a deliberately
-narrow `policy_domain`; ordinary topic metrics remain policy-domain based.
+narrow `policy_domain`; ordinary topic metrics use domains with the sparse-domain fallback above.
 
 Profile-level `selectively_engaged` requires at least two strongly engaged topics
 and at least two low-salience or possible-knowledge-gap topics.

@@ -1,10 +1,11 @@
 import type { ResultAnalysis } from '@/lib/results/load-result-analysis'
-import { buildCandidateTensions, buildTopicSignals, classifyCenterShape } from './signals'
+import { buildCandidateTensions, buildEngagementSignals, classifyCenterShape } from './signals'
 import type { AIQuestionEvidence, AnalysisAxisInput, PersonalizedAnalysisInput } from './types'
 
 export function buildPersonalizedAnalysisInput(args: {
   resultAnalysis: ResultAnalysis
   evidence: AIQuestionEvidence[]
+  skipSummary?: PersonalizedAnalysisInput['explicit_skips']
   promptVersion: string
   generalContext?: string | null
   clarificationAnswers?: Array<{ clarification_id: string; answer: string }>
@@ -27,7 +28,7 @@ export function buildPersonalizedAnalysisInput(args: {
     applied_score: applied.get(axis.axis_id) ?? null,
     center_shape: centerByAxis.get(axis.axis_id)?.shape ?? 'insufficient_evidence'
   })
-  const topicSignals = buildTopicSignals(evidence)
+  const topicSignals = buildEngagementSignals(evidence)
   const candidateTensions = buildCandidateTensions({
     evidence, topicSignals, centers, axisComparisons: r.axisComparisons,
     collisionPairs: r.collisionPairs.map(pair => ({
@@ -71,6 +72,7 @@ export function buildPersonalizedAnalysisInput(args: {
       total_questions: r.questions.length, recorded: r.responseCount, numeric: numeric.length,
       neutral: numeric.filter(e => e.response === 0).length, not_sure: evidence.filter(e => e.response === null).length
     },
+    explicit_skips: args.skipSummary ?? null,
     topic_signals: topicSignals, candidate_tensions: candidateTensions,
     collision_pairs: collisionPairs, questions: evidence,
     user_context: context || clarifications.length ? { general_context: context, clarification_answers: clarifications } : null

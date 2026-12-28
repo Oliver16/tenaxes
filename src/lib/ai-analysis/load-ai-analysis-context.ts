@@ -3,7 +3,7 @@ import { loadResultAnalysis, type ResultAnalysis } from '@/lib/results/load-resu
 import { isSampleSession } from '@/lib/results/sample-result'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import type { Database } from '@/lib/database.types'
-import type { AIQuestionEvidence } from './types'
+import type { AIQuestionEvidence, PersonalizedAnalysisInput } from './types'
 
 type Metadata = Database['public']['Tables']['question_metadata']['Row']
 
@@ -13,6 +13,7 @@ const responseLabels: Record<string, AIQuestionEvidence['response_label']> = {
 }
 
 export async function loadAIAnalysisContext(sessionId: string): Promise<{
+  skipSummary: PersonalizedAnalysisInput['explicit_skips']
   resultAnalysis: ResultAnalysis
   evidence: AIQuestionEvidence[]
 } | null> {
@@ -71,5 +72,21 @@ export async function loadAIAnalysisContext(sessionId: string): Promise<{
       }
     })
 
-  return { resultAnalysis, evidence }
+  const { data, error } = await supabaseAdmin.from('survey_responses').select('skipped_ids')
+    .eq('session_id', sessionId).maybeSingle()
+  if (error) throw new Error('Could not load skip tracking')
+  const ids = data?.skipped_ids
+  if (!Array.isArray(ids)) return { resultAnalysis, evidence, skipSummary:null }
+  const skipped = new Set(ids)
+  const counts = new Map<string,{axis:string; skipped:number; outcomes:number}>()
+  for (const q of resultAnalysis.questions) {
+    const answered = Object.hasOwn(resultAnalysis.responses,q.id)
+    if (!answered && !skipped.has(q.id)) continue
+    const id = q.question_axis_links.find(l=>l.role==='primary')?.axis_id ?? q.axis_id
+    const group = counts.get(id) ?? {axis:axesById.get(id)?.name ?? id, skipped:0, outcomes:0}
+    group.outcomes++
+    if (!answered) group.skipped++
+    counts.set(id,group)
+  }
+  return { resultAnalysis, evidence, skipSummary:Array.from(counts.values()).filter(group=>group.skipped) }
 }

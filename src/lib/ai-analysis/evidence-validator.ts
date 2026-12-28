@@ -1,6 +1,6 @@
 import type { PersonalizedAnalysis, PersonalizedAnalysisInput } from './types'
 import { analysisHeadlineProblem } from './headline'
-import { isSelectivelyEngaged, SIGNAL_THRESHOLDS } from './signals'
+import { engagementGroup, isSelectivelyEngaged, SIGNAL_THRESHOLDS } from './signals'
 
 export interface EvidenceValidationResult {
   valid: boolean
@@ -214,7 +214,7 @@ export function validateAnalysisEvidence(analysis: PersonalizedAnalysis, input: 
     if (item.question_ids.length === 0) errors.push(`${path}: topic findings require cited evidence`)
     item.question_ids.forEach(id => {
       const question = questions.get(id)
-      if (question && question.policy_domain !== item.topic) {
+      if (question && question.policy_domain?.trim() !== item.topic && engagementGroup(question) !== item.topic) {
         errors.push(`${path}: question ${id} is not evidence for topic ${item.topic}`)
       }
     })

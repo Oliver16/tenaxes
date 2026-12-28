@@ -47,7 +47,7 @@ export async function GET(_request: NextRequest, { params }: { params: { session
     if (!source) return NextResponse.json({ error: 'Result not found' }, { status: 404 })
     const config = currentConfig()
     const baseInput = buildPersonalizedAnalysisInput({
-      resultAnalysis: source.resultAnalysis, evidence: source.evidence, promptVersion: config.promptVersion
+      resultAnalysis: source.resultAnalysis, evidence: source.evidence, skipSummary: source.skipSummary, promptVersion: config.promptVersion
     })
     const payload = await buildReadResponse(
       params.sessionId, source.resultAnalysis.bankVersion, config, undefined, resultFingerprint(baseInput)
@@ -126,7 +126,7 @@ export async function POST(request: NextRequest, { params }: { params: { session
       ? mergeClarificationAnswers(inheritedClarificationAnswers, body.clarification_answers)
       : []
     const input = buildPersonalizedAnalysisInput({
-      resultAnalysis: source.resultAnalysis, evidence: source.evidence, promptVersion: config.promptVersion,
+      resultAnalysis: source.resultAnalysis, evidence: source.evidence, skipSummary: source.skipSummary, promptVersion: config.promptVersion,
       generalContext, clarificationAnswers
     })
     const currentResultFingerprint = resultFingerprint(input)

@@ -71,6 +71,20 @@ function topicClassification(values: Omit<TopicSignal, 'classification' | 'confi
   return 'context_dependent'
 }
 
+export function engagementGroup(item: AIQuestionEvidence) {
+  return 'Axis ' + item.primary_axis_id + ' · ' + item.primary_axis_name
+}
+
+// Pool only items from domains too small to evaluate. Each answer belongs
+// to one group, so selective engagement cannot count overlapping evidence.
+export function buildEngagementSignals(evidence: AIQuestionEvidence[]) {
+  const domains = buildTopicSignals(evidence)
+  const eligible = new Set(domains.filter(s => s.recorded_items >= SIGNAL_THRESHOLDS.topicMinRecorded).map(s=>s.topic))
+  const pooled = evidence.filter(q=>!eligible.has(q.policy_domain?.trim() ?? ''))
+    .map(q=>({...q, policy_domain:engagementGroup(q)}))
+  return [...domains.filter(s=>eligible.has(s.topic)), ...buildTopicSignals(pooled)]
+}
+
 export function buildTopicSignals(evidence: AIQuestionEvidence[]): TopicSignal[] {
   const groups = new Map<string, AIQuestionEvidence[]>()
   for (const item of evidence) {

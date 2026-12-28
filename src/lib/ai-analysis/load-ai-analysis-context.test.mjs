@@ -38,6 +38,10 @@ mock.module(new URL('../supabase-admin.ts', base), {
   namedExports: {
     supabaseAdmin: {
       from(table) {
+        if (table === 'survey_responses') return {
+          select(){return this}, eq(){return this},
+          async maybeSingle(){return {data:{skipped_ids:state.skips ?? null},error:null}}
+        }
         assert.equal(table, 'question_metadata')
         return metadataQuery
       }
@@ -67,4 +71,12 @@ test('legitimately absent historical metadata remains null-safe', async () => {
   assert.equal(result.evidence.length, 1)
   assert.equal(result.evidence[0].policy_domain, null)
   assert.equal(result.evidence[0].response, 2)
+})
+
+test('only explicit final skips enter the descriptive summary, never scored evidence',async()=>{
+  state.skips=[2]
+  resultAnalysis.questions.push({...resultAnalysis.questions[0],id:2},{...resultAnalysis.questions[0],id:3})
+  const result=await loadAIAnalysisContext('session-1')
+  assert.deepEqual(result.skipSummary,[{axis:'Axis A1',skipped:1,outcomes:2}])
+  assert.equal(result.evidence.length,1)
 })
