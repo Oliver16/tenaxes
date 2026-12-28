@@ -157,7 +157,7 @@ export default async function ProfilePage() {
           <form action="/api/auth/signout" method="POST">
             <button
               type="submit"
-              className="text-sm text-gray-500 hover:text-gray-700 underline"
+              className="sign-out text-sm font-medium"
             >
               Sign Out
             </button>
