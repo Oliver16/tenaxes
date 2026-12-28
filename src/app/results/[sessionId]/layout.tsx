@@ -29,7 +29,7 @@ export default async function ResultsLayout({
   }
 
   return (
-    <main className="paper min-h-screen bg-gray-100 py-8 px-4">
+    <main className="paper results-paper min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
         <header className="space-y-3">
           <span className="paper-kicker">Polyaxis / 18 dimensions</span>

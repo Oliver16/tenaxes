@@ -1,3 +1,4 @@
+import PeopleMatch from '@/components/PeopleMatch'
 import SignaturePreview from '@/components/SignaturePreview'
 import { waveSamples } from '@/lib/results/wave'
 import ProfileExplorer from '@/components/results/ProfileExplorer'
@@ -115,6 +116,10 @@ export default async function ResultsOverviewPage({
       />
 
 
+      {bankVersion==='v2.2' && <section>
+        <h2 className="mb-3 text-2xl">People matches</h2>
+        <PeopleMatch profile answer={analysis.responses[339]}/>
+      </section>}
       <ResultsExploreCards
         sessionId={params.sessionId}
         axisCount={coreAxes.length + facets.length}

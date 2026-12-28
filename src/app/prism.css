@@ -132,3 +132,16 @@
   .compare-detail .compare-tools select {width:100%}
   .compare-groups button {font-size:12px}
 }
+
+.people-card {background:#fff;color:#211e31;border:1px solid #ded9eb;border-radius:18px;padding:clamp(18px,3vw,44px)}
+.people-card small {color:#573be4;font:11px monospace;letter-spacing:.1em;text-transform:uppercase}
+.people-card h3 {font-size:clamp(19px,1.7vw,28px);line-height:1.22;letter-spacing:-.035em;margin:14px 0 20px}
+.people-options,.people-row>div {display:flex;justify-content:space-between;gap:8px}
+.people-options button {flex:1;border:1px solid #d6cfe6;border-radius:30px;padding:11px 4px;font-size:14px}
+.people-options button:hover {background:#f2efff}
+.people-options button[aria-pressed=true] {background:#5436ce;color:white}
+.people-row {margin-top:18px;padding-top:18px;border-top:1px solid #e1dfeb}
+.people-row span,.people-card>p {font-size:14px;color:#006c66;font-weight:600}
+.people-row p {font-size:15px;line-height:1.5;color:#514d62;margin-top:5px}
+.people-row a {color:#573be4;text-decoration:underline;white-space:nowrap}
+#people {border-bottom:1px solid #dfdae9}
