@@ -93,3 +93,16 @@ export function drivers(match: Match) {
     return [{axis:axis.id,name:axis.name,count:pairs.length,score}]
   }).sort((a,b)=>b.score-a.score||b.count-a.count)
 }
+
+// Evidence uses stable bank slots. Live database row IDs differ by bank.
+export function answersBySlot(questions:Pick<import('../database.types').QuestionWithLinks,'id'|'display_order'|'axis_id'|'text'|'key'|'question_type'>[], responses:Answers):Answers{
+  const slots=new Map(BANK_ITEMS.map(q=>[q.order,q]))
+  const mapped:Answers={}
+  for(const q of questions){
+    const item=slots.get(q.display_order)
+    if(!item||item.axis!==q.axis_id||item.key!==q.key||item.text!==q.text||item.question_type!==q.question_type)continue
+    if(Object.prototype.hasOwnProperty.call(mapped,item.id))return {}
+    mapped[item.id]=responses[q.id]
+  }
+  return mapped
+}

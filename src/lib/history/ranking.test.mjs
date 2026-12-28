@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {historyTiers,drivers,opposition,peopleGroups} from './ranking.ts'
+import {answersBySlot,historyTiers,drivers,opposition,peopleGroups} from './ranking.ts'
 import profiles from './provisional.json' with {type:'json'}
 import {loadSampleResultAnalysis} from '../results/sample-result.ts'
 import {rankCollisionPairs,buildCollisionPairViewModel} from '../results/collision-view.ts'
@@ -68,4 +68,14 @@ test('broad opposition outweighs one densely sampled conflict',()=>{
   const broad=score([[3,3],[3,3],[3,3],[3,3]])
   assert.equal(broad.score,.8)
   assert.ok(score([[6,6],[6,6],[6,6],[6,6]]).score>broad.score)
+})
+
+test('live v2.2 database IDs reproduce sample rankings without mixing changed items',()=>{
+  const questions=a.questions.map(q=>({...q,id:q.id+600})).reverse()
+  const answers=Object.fromEntries(questions.map(q=>[q.id,a.responses[q.id-600]]))
+  assert.equal(rank(answers).length,0)
+  assert.deepEqual(answersBySlot(questions,answers),a.responses)
+  assert.deepEqual(peopleGroups(rank(answersBySlot(questions,answers))),peopleGroups(rank(a.responses)))
+  questions[0].text='Changed item'
+  assert.equal(answersBySlot(questions,answers)[350],undefined)
 })
