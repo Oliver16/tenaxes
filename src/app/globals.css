@@ -26,3 +26,140 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.3s ease-out;
 }
+
+.launch-header :is(a,button,.text-gray-900) { color: #eef6ff }
+.launch-header button:hover, .launch-header .bg-gray-200 { background: #21365a }
+.launch {
+  background: radial-gradient(ellipse at 78% 48%,#14274b80,transparent 55%),#030818;
+  position: relative;
+  overflow: hidden;
+}
+.launch::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: linear-gradient(#91cbff0c 1px,transparent 1px),linear-gradient(90deg,#91cbff0c 1px,transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(100deg,transparent,#000);
+}
+.launch h1 { font-size: clamp(2.35rem, 9.65vw, 5rem); letter-spacing:-.066em; line-height:1.04 }
+@media(min-width:1024px){.launch h1 { font-size: min(5.8vw,4.7rem) }}
+.launch h1 span { background:linear-gradient(105deg,#85ffeb,#6cc8ff 48%,#c698ff); background-clip:text; color:transparent }
+.signature { background: radial-gradient(ellipse at 48% 43%,#19538c35,transparent 66%) }
+@media(prefers-reduced-motion:no-preference){
+  .signature-trace { animation:drawSignature 1s ease-out }
+}
+@keyframes drawSignature { from { clip-path:inset(-10% 100% -10% -5%) } to { clip-path:inset(-10% -5%) } }
+.landing { background:#030818; overflow:hidden }
+.landing .numbers { border-block:1px solid #b8d7ff24; background:linear-gradient(100deg,#071829,#0c0f27) }
+.numbers>div>div { padding:clamp(1rem,3vw,2.6rem); border-left:1px solid #b8d7ff1c }
+.numbers b { display:block; font-size:clamp(2.3rem,4.4vw,4rem); font-weight:400; letter-spacing:-.055em; line-height:1.15 }
+.numbers span,.kicker { font: .72rem/1.6 ui-monospace,monospace; color:#a3b8d0; text-transform:uppercase; letter-spacing:.11em }
+.landing .chapter { max-width:1220px; margin:auto; padding:clamp(4rem,9vw,9rem) 6% }
+@media(min-width:1200px){.landing .chapter{padding-inline:2rem}}
+.kicker { color:#81e9ea; margin-bottom:1.6rem; letter-spacing:.17em }
+.landing h2 { font-size:clamp(2.4rem,4.2vw,4rem); font-weight:800; line-height:1.05; letter-spacing:-.055em }
+.landing em { background:linear-gradient(110deg,#7cfdea,#86c0ff,#c7a3ff); background-clip:text; color:transparent; font-style:normal }
+.landing .lede { margin-top:1.6rem; max-width:31rem; font-size:1.1rem; line-height:1.75; color:#b8c6d9 }
+.trial { min-width:0; padding:clamp(1.35rem,3.5vw,3rem); border:1px solid #81baff48; border-radius:1.5rem; background:radial-gradient(ellipse at 60% 20%,#3a39874a,transparent 65%),#091327; box-shadow:0 0 100px #277fff12 }
+.soundstage { border-block:1px solid #99bbff22; background:radial-gradient(ellipse at 20% 68%,#0a394b,transparent 65%),radial-gradient(ellipse at 85% 35%,#221a49,transparent 65%),#060d1f }
+.timepiece { width:min(86%,460px); margin:auto; display:grid; place-items:center; background:radial-gradient(ellipse,#132547,transparent 68%) }
+.timepiece>* { grid-area:1/1 }
+.timepiece svg { width:100%; height:auto }
+.timepiece span { font-size:clamp(4rem,9vw,8rem); line-height:1; text-align:center; letter-spacing:-.08em; font-weight:300 }
+.timepiece small { font: .8rem monospace; display:block; letter-spacing:.22em; text-transform:uppercase; color:#9acce9 }
+.finale { position:relative; text-align:center; padding:clamp(5rem,10vw,10rem) 0; background:radial-gradient(ellipse,#0c1833,#060b21); border-block:1px solid #afc6ff22; overflow:hidden }
+.finale svg { position:absolute; inset:0; width:100%; height:100%; mask-image:linear-gradient(90deg,black,transparent 41%,transparent 59%,black) }
+.finale h2 { font-size:clamp(2.4rem,6vw,6rem) }
+@media(prefers-reduced-motion:no-preference){
+  .trial-pulse { animation:pulseIn .32s ease-out }
+  .finale svg { animation:drift 10s ease-in-out infinite alternate }
+  .wave rect { transition:y .3s,height .3s }
+}
+@keyframes pulseIn { from {transform:scaleY(0)} to {transform:scaleY(1)} }
+@keyframes drift { from {transform:scale(1.05)} to {transform:scale(1.25) translateY(4%)} }
+
+.instrument-page {
+  color:#e2ebfa;
+  background: radial-gradient(ellipse 80% 620px at 76% 0,#15264b99,transparent),#040a18;
+  color-scheme:dark;
+}
+.profile-lead {
+  background: radial-gradient(ellipse at 90% 40%,#18306566,transparent 60%),linear-gradient(120deg,#0b162b,#070d20);
+  border:1px solid #334766;
+  border-radius:1.25rem;
+}
+.instrument-page h1 {letter-spacing:-.045em;color:#f0f7ff}
+.instrument-page h2 {letter-spacing:-.025em}
+.instrument-page .bg-white {background-color:#0c172b;color:#deebff}
+.instrument-page :is(.shadow-lg,.shadow-md,.shadow-sm) {box-shadow:0 0 0 1px #9ebbf222,0 10px 40px #0002}
+.instrument-page :is(.bg-gray-50,.bg-slate-50,.bg-gray-100,.bg-slate-100) {background-color:#142239}
+.instrument-page :is(.bg-gray-200,.bg-slate-200) {background-color:#283957}
+.instrument-page :is(.text-gray-900,.text-gray-800,.text-slate-950,.text-slate-900,.text-slate-800) {color:#f0f7ff}
+.instrument-page :is(.text-gray-700,.text-gray-600,.text-slate-700,.text-slate-600) {color:#c7d6ef}
+.instrument-page :is(.text-gray-500,.text-slate-500,.text-gray-400) {color:#a4b6d0}
+.instrument-page :is(.border-gray-100,.border-gray-200,.border-gray-300,.border-slate-200,.border-slate-300),
+.instrument-page :is(.divide-y,.divide-gray-200)>* {border-color:#293b57}
+.instrument-page :is(.bg-blue-50,.bg-blue-100,.bg-indigo-50,.bg-cyan-50) {background-color:#0b3146}
+.instrument-page :is(.text-blue-600,.text-blue-700,.text-blue-800,.text-blue-900,.text-blue-950,.text-indigo-700,.text-indigo-900) {color:#82eff3}
+.instrument-page :is(.bg-blue-600,.bg-blue-700) {background:#93f1ef;color:#061529}
+.instrument-page :is(.bg-blue-600,.bg-blue-700):hover {background:white}
+.instrument-page :is(.border-blue-600,.border-blue-500,.border-blue-200) {border-color:#61dfeb}
+.instrument-page :is(.bg-violet-50,.bg-purple-50,.bg-purple-100) {background:#281f49}
+.instrument-page :is(.text-purple-700,.text-violet-700,.text-violet-800,.text-purple-800,.text-purple-900) {color:#d4baff}
+.instrument-page :is(.bg-amber-50,.bg-yellow-50,.bg-orange-50,.bg-amber-100) {background-color:#32271e;border-color:#695337}
+.instrument-page :is(.text-amber-950,.text-amber-900,.text-amber-800,.text-amber-700,.text-yellow-800,.text-orange-700) {color:#ffe2ab}
+.instrument-page :is(.bg-red-50,.bg-red-100,.bg-rose-50) {background-color:#371829;border-color:#794557}
+.instrument-page :is(.text-red-600,.text-red-700,.text-red-800,.text-red-900,.text-rose-700) {color:#ffa8b8}
+.instrument-page :is(.bg-green-50,.bg-emerald-50,.bg-green-100) {background-color:#0a332f;border-color:#21594b}
+.instrument-page :is(.text-green-600,.text-green-700,.text-green-800,.text-green-900,.text-emerald-700) {color:#7df2d4}
+.instrument-page :is(.hover\:bg-gray-50,.hover\:bg-gray-100,.hover\:bg-blue-50,.hover\:bg-slate-50):hover {background:#1b3353;color:white}
+.instrument-page :is(.hover\:text-gray-800,.hover\:text-gray-900,.hover\:text-blue-700,.hover\:text-blue-800):hover {color:white}
+.instrument-page :is(input,textarea,select) {background-color:#101f36;color:#edf6ff}
+.instrument-page nav [aria-current=page] {color:#81fff2;border-color:#81fff2}
+.instrument-page :focus-visible,.landing :focus-visible {outline:2px solid #88ebff;outline-offset:3px}
+.instrument-page .recharts-default-tooltip {background:#0c172b !important;color:#edf6ff}
+.instrument-page .recharts-cartesian-axis-tick-value {fill:#cad8ec}
+.instrument-page .bg-white.text-blue-800 {background:#a1f9ff;color:#041520}
+@media print {
+  .instrument-page {print-color-adjust:exact}
+}
+
+.instrument-page.auth-backdrop { background:#020614bb;backdrop-filter:blur(8px) }
+.instrument-page .recharts-tooltip-wrapper .recharts-tooltip-item {color:#d8ebff !important}
+.instrument-page .recharts-cartesian-grid line {stroke:#334766}
+.instrument-page .group:hover .group-hover\:text-blue-700 {color:#9afff4}
+.instrument-page .bg-white.hover\:bg-blue-50:hover {background:#162945}
+.instrument-page [type=checkbox] {accent-color:#83f8eb}
+.instrument-page .bg-gradient-to-r.from-blue-700 {background:linear-gradient(115deg,#12485e,#302755)}
+.instrument-page .bg-white.text-blue-800:hover {color:#031426;background:white}
+@media(max-width:640px) {
+  .instrument-page .wave button span:last-child { font-size:7px }
+  .instrument-page .signature a { font-size:1rem }
+  .instrument-page .profile-lead { grid-template-columns:minmax(0,1fr) }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .sweeping .elapsed {animation:tick-on .45s ease-out both}
+  .sweeping .minute-hand {transform-origin:200px 200px;animation:sweep-dial 1.62s linear both;filter:drop-shadow(0 0 6px #b99cff)}
+}
+@keyframes tick-on {from {stroke:#334155} 25% {stroke:#fff}}
+@keyframes sweep-dial {from {transform:rotate(0deg)} to {transform:rotate(270deg)}}
+
+.instrument-page .analysis-light {
+  background:radial-gradient(ellipse at 100% 0%,#553c9173,transparent 64%),linear-gradient(125deg,#103249,#0a152c 60%);
+  border-color:#42567a;
+}
+.instrument-page .analysis-finding {margin-top:1rem;padding:1.25rem;border-left:3px solid #62e9e6;background:linear-gradient(105deg,#103140,#0a192d);border-radius:0 .9rem .9rem 0}
+.instrument-page .analysis-finding.tradeoff {border-color:#fcd394;background:linear-gradient(105deg,#31283a,#101b31)}
+.analysis-finding h4 {font-size:1.1rem;letter-spacing:-.02em}
+.analysis-report>article,.analysis-report>section {border-radius:1.25rem}
+.instrument-page :is(.analysis-panel,.analysis-light) :is(.text-gray-950,.text-slate-950) {color:#f5faff}
+.instrument-page :is(.analysis-panel,.analysis-light) :is(.text-violet-600,.text-violet-900,.text-violet-950,.text-purple-950) {color:#dbccff}
+.instrument-page .analysis-panel :is(.text-teal-700,.text-teal-800,.text-teal-900,.text-teal-950,.text-emerald-800,.text-emerald-900,.text-emerald-950) {color:#8af6e6}
+.instrument-page .analysis-panel :is(.bg-teal-50,.bg-emerald-100) {background:#093437}
+.instrument-page .analysis-panel :is(.bg-sky-50,.bg-sky-100) {background:#12314c}
+.instrument-page .analysis-panel :is(.text-sky-900,.text-sky-800,.text-sky-950) {color:#a4eaff}
+.instrument-page .analysis-panel :is(.text-orange-950,.text-orange-900,.text-orange-800) {color:#ffd599}
+.instrument-page :is(.analysis-panel,.analysis-light) :is(.border-violet-200,.border-violet-100,.border-teal-200,.border-blue-100,.border-sky-300,.border-amber-300) {border-color:#405477}
+.instrument-page .analysis-panel summary {line-height:1.55}

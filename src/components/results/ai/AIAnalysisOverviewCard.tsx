@@ -62,7 +62,7 @@ export function AIAnalysisOverviewCard({ sessionId }: { sessionId: string }) {
 
   if (loading) {
     return (
-      <section className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-6 shadow-sm" aria-busy="true">
+      <section className="rounded-xl border border-violet-200 analysis-light p-6 shadow-sm" aria-busy="true">
         <p className="text-sm font-semibold text-violet-900">{DEEPER_ANALYSIS_LABEL}</p>
         <p className="mt-2 text-sm text-violet-700">Checking for a saved analysis&hellip;</p>
       </section>
@@ -98,7 +98,7 @@ export function AIAnalysisOverviewCard({ sessionId }: { sessionId: string }) {
     const pending = !payload?.can_generate && (payload?.remaining_generations ?? 0) > 0
     const capped = !payload?.can_generate && (payload?.remaining_generations ?? 0) === 0
     return (
-      <section className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-6 shadow-sm">
+      <section className="rounded-xl border border-violet-200 analysis-light p-6 shadow-sm">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">Optional</p>
@@ -131,7 +131,7 @@ export function AIAnalysisOverviewCard({ sessionId }: { sessionId: string }) {
   const header = analysisHeaderForDisplay(analysis.headline, analysis.executive_summary)
 
   return (
-    <section className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-6 shadow-sm">
+    <section className="rounded-xl border border-violet-200 analysis-light p-6 shadow-sm">
       <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">{AI_ASSISTED_INTERPRETATION_LABEL}</p>
       <h2 className="mt-1 text-xl font-bold text-gray-900">
         {header.headline}

@@ -59,7 +59,7 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-100 py-8 px-4">
+      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-300 rounded w-64 mb-8"></div>
@@ -77,7 +77,7 @@ export default function AdminPage() {
 
   if (error || !data) {
     return (
-      <main className="min-h-screen bg-gray-100 py-8 px-4">
+      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
             <p className="text-red-700">{error || 'No data available'}</p>
@@ -94,7 +94,7 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 py-8 px-4">
+    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-wrap gap-4 justify-between items-center mb-8">

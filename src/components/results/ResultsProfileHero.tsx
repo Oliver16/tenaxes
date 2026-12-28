@@ -66,7 +66,7 @@ export function ResultsProfileHero({
     : null
 
   const chips: { label: string; value: string }[] = []
-  if (top) chips.push({ label: 'Top type', value: top.name })
+
   if (strongestCore && Math.abs(strongestCore.score) >= MIXED_THRESHOLD) {
     chips.push({ label: 'Strongest axis', value: strongestCore.name })
   }
@@ -74,14 +74,14 @@ export function ResultsProfileHero({
   chips.push({ label: 'Coverage', value: `${answeredCount} of ${totalQuestions} answered` })
 
   return (
-    <section className="bg-white rounded-xl shadow-lg p-6">
+    <section className="min-w-0">
       {top ? (
         <div className="mb-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
             Top type
           </p>
           <div className="flex items-baseline gap-3 flex-wrap">
-            <h2 className="text-3xl font-bold" style={{ color: top.color }}>{top.name}</h2>
+            <h2 className="text-4xl font-black tracking-tight text-cyan-200">{top.name}</h2>
             <span className="text-lg font-mono font-semibold text-gray-600">
               {Math.round(top.affinity * 100)}% match
             </span>

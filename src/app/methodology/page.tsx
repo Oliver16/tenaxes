@@ -50,8 +50,8 @@ export default async function MethodologyPage() {
   const tensionGroups = distribution?.totals.tensionGroups ?? 24
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-700">
-      <section className="border-b border-slate-800 bg-slate-950 text-white">
+    <main className="instrument-page min-h-screen bg-slate-50 text-slate-700">
+      <section className="border-b border-slate-800 text-white">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-300">Polyaxis v2.2 · Methodology</p>
           <h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-7xl">The machinery behind the hard test.</h1>

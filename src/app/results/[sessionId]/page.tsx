@@ -1,3 +1,6 @@
+import SignaturePreview from '@/components/SignaturePreview'
+import { waveSamples } from '@/lib/results/wave'
+import ProfileExplorer from '@/components/results/ProfileExplorer'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { loadResultAnalysis } from '@/lib/results/load-result-analysis'
@@ -59,6 +62,7 @@ export default async function ResultsOverviewPage({
 
   return (
     <>
+      <div className="profile-lead grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[.9fr_1.1fr]">
       <ResultsProfileHero
         topFlavors={topFlavors}
         coreAxes={coreAxes}
@@ -69,6 +73,19 @@ export default async function ResultsOverviewPage({
         totalQuestions={questions.length}
         notSureCount={notSureCount}
       />
+
+      <SignaturePreview axes={[...coreAxes,...facets]} session={params.sessionId}/>
+      </div>
+
+      {isSample && <Link href="/results/sample/analysis" className="analysis-light flex items-center justify-between gap-5 rounded-2xl border p-6">
+        <span><span className="block font-mono text-xs uppercase tracking-widest text-cyan-200">Deeper analysis</span>
+        <span className="mt-2 block text-lg font-semibold text-white">See how the sample answers fit together</span></span>
+        <span aria-hidden="true" className="text-2xl text-cyan-200">→</span>
+      </Link>}
+      <ProfileExplorer axes={[...coreAxes,...facets]} session={params.sessionId}
+        samples={waveSamples(questions,analysis.responses)}
+        ideals={conceptualScores.map(({axis_id,score})=>({axis_id,score}))}
+        choices={appliedScores.map(({axis_id,score})=>({axis_id,score}))} />
 
       {/* Compact profile map: radar + defining axes */}
       {coreAxes.length > 0 && (
@@ -96,6 +113,7 @@ export default async function ResultsOverviewPage({
         largestGap={axisComparisons[0] ?? null}
         topConflict={topConflict}
       />
+
 
       <ResultsExploreCards
         sessionId={params.sessionId}

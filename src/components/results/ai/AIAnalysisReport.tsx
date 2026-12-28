@@ -67,7 +67,7 @@ function formatGeneratedAt(record: AnalysisRecordMeta) {
 function SectionHeading({ number, title, description }: { number: number; title: string; description?: string }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-violet-600">{number}</p>
+      <p className="font-mono text-xs tracking-widest text-cyan-200">{String(number).padStart(2, "0")}</p>
       <h2 className="mt-0.5 text-xl font-bold text-gray-900">{title}</h2>
       {description && <p className="mt-1 text-sm leading-relaxed text-gray-600">{description}</p>}
     </div>
@@ -116,9 +116,9 @@ export function AIAnalysisReport({
   const header = analysisHeaderForDisplay(analysis.headline, analysis.executive_summary)
 
   return (
-    <div className="space-y-6">
+    <div className="analysis-report space-y-6">
       <article className="overflow-hidden rounded-xl border border-violet-200 bg-white shadow-sm">
-        <div className="bg-gradient-to-br from-violet-50 via-white to-blue-50 p-6 md:p-8">
+        <div className="analysis-light p-6 md:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
@@ -139,7 +139,7 @@ export function AIAnalysisReport({
               <h2
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-3 text-2xl font-bold leading-tight text-gray-950 outline-none md:text-3xl"
+                className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white outline-none md:text-4xl"
               >
                 {header.headline}
               </h2>
@@ -189,7 +189,7 @@ export function AIAnalysisReport({
             {COHERENCE_LABELS[analysis.overall_assessment.ideological_coherence]}
           </span>
         </div>
-        {pattern && <div className="mt-4 border-l-4 border-teal-500 pl-4">
+        {pattern && <div className="analysis-finding">
           <h4 className="text-sm font-semibold text-teal-800">{pattern.title}</h4>
           <p className="mt-1 text-sm leading-relaxed text-slate-800">{pattern.analysis}</p>
           <details className="mt-2 text-sm">
@@ -197,7 +197,7 @@ export function AIAnalysisReport({
             <EvidenceReferences sessionId={sessionId} evidence={evidence} questionIds={pattern.question_ids} axisIds={pattern.axis_ids}/>
           </details>
         </div>}
-        {tension && <div className="mt-4 border-l-4 border-amber-400 pl-4">
+        {tension && <div className="analysis-finding tradeoff">
           <h4 className="text-sm font-semibold text-amber-900">{tension.title}</h4>
           <p className="mt-1 text-sm leading-relaxed text-slate-800">{tension.verdict}</p>
           <details className="mt-2 text-sm">

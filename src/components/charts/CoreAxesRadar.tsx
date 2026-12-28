@@ -38,10 +38,10 @@ export function CoreAxesRadar({ axes, height, margin }: Props) {
     >
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} margin={margin ?? { top: 20, right: 30, bottom: 20, left: 30 }}>
-          <PolarGrid gridType="polygon" stroke="#e5e7eb" />
+          <PolarGrid gridType="polygon" stroke="#40536e" />
           <PolarAngleAxis 
             dataKey="shortName" 
-            tick={{ fill: '#374151', fontSize: 11 }}
+            tick={{ fill: '#d8eaff', fontSize: 11 }}
             tickLine={false}
           />
           <PolarRadiusAxis 
@@ -54,8 +54,8 @@ export function CoreAxesRadar({ axes, height, margin }: Props) {
           <Radar
             name="Your Position"
             dataKey="displayScore"
-            stroke="#3b82f6"
-            fill="#3b82f6"
+            stroke="#5ce5e3"
+            fill="#5ce5e3"
             fillOpacity={0.3}
             strokeWidth={2}
           />

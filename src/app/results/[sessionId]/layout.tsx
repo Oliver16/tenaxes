@@ -13,11 +13,11 @@ export default async function ResultsLayout({
 }) {
   const analysis = await loadResultAnalysis(params.sessionId)
   const isSample = isSampleSession(params.sessionId)
-  const aiAnalysisEnabled = !isSample && process.env.AI_ANALYSIS_ENABLED === 'true'
+  const aiAnalysisEnabled = isSample || process.env.AI_ANALYSIS_ENABLED === 'true'
 
   if (!analysis) {
     return (
-      <main className="min-h-screen bg-gray-100 py-16 px-4">
+      <main className="instrument-page min-h-screen bg-gray-100 py-16 px-4">
         <div className="max-w-md mx-auto text-center bg-white rounded-xl shadow-lg p-8">
           <h1 className="text-xl font-bold text-gray-800 mb-2">Results not found</h1>
           <p className="text-gray-500 text-sm">
@@ -29,11 +29,11 @@ export default async function ResultsLayout({
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 py-8 px-4">
-      <div className="max-w-5xl mx-auto space-y-6">
+    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
+      <div className="max-w-6xl mx-auto space-y-6">
         <header className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 text-center sm:text-left">
+            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-center sm:text-left">
               {isSample ? 'Sample Polyaxis Profile' : 'Your Polyaxis Profile'}
             </h1>
             {isSample ? (

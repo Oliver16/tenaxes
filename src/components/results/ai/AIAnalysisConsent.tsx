@@ -29,7 +29,7 @@ export function AIAnalysisConsent({
 
   return (
     <section className="overflow-hidden rounded-xl border border-violet-200 bg-white shadow-sm">
-      <div className="border-b border-violet-100 bg-gradient-to-br from-violet-50 to-blue-50 p-6">
+      <div className="border-b border-violet-100 analysis-light p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">Optional analysis</p>
         <h2 className="mt-1 text-2xl font-bold text-gray-900">
           {purpose === 'refresh' ? 'Generate a current analysis' : DEEPER_ANALYSIS_LABEL}

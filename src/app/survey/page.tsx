@@ -291,7 +291,7 @@ export default function SurveyPage() {
   // Loading state
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-100 py-8 px-4">
+      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <div className="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p className="text-gray-600">Loading survey...</p>
@@ -303,7 +303,7 @@ export default function SurveyPage() {
   // No questions loaded
   if (questions.length === 0) {
     return (
-      <main className="min-h-screen bg-gray-100 py-8 px-4">
+      <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-gray-600">No questions available. Please check back later.</p>
         </div>
@@ -312,7 +312,7 @@ export default function SurveyPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 py-8 px-4">
+    <main className="instrument-page min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-6">
