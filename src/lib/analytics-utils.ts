@@ -1,6 +1,6 @@
 import type { DailyCount, AxisAggregate, FlavorPopularity } from './analytics'
 
-export function aggregateByDay(data: { created_at: string }[]): DailyCount[] {
+export function aggregateByDay(data: { created_at: string }[], now = new Date()): DailyCount[] {
   const counts: Record<string, number> = {}
 
   data.forEach(item => {
@@ -10,10 +10,8 @@ export function aggregateByDay(data: { created_at: string }[]): DailyCount[] {
 
   // Fill in missing days with 0
   const result: DailyCount[] = []
-  const thirtyDaysAgo = new Date()
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
-
-  for (let d = new Date(thirtyDaysAgo); d <= new Date(); d.setDate(d.getDate() + 1)) {
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 86400000)
     const dateStr = d.toISOString().split('T')[0]
     result.push({ date: dateStr, count: counts[dateStr] || 0 })
   }
@@ -55,14 +53,11 @@ export function computeFlavorPopularity(data: { top_flavors: any[] }[]): FlavorP
   const flavorStats: Record<string, { count: number; affinities: number[] }> = {}
 
   data.forEach(result => {
-    (result.top_flavors || []).forEach((flavor: any, index: number) => {
-      // Weight by rank (top match = 5 points, second = 4, etc.)
-      const weight = 5 - index
-      if (weight <= 0) return
+    (result.top_flavors || []).slice(0, 1).forEach((flavor: any) => {
       if (!flavorStats[flavor.name]) {
         flavorStats[flavor.name] = { count: 0, affinities: [] }
       }
-      flavorStats[flavor.name].count += weight
+      flavorStats[flavor.name].count++
       flavorStats[flavor.name].affinities.push(flavor.affinity)
     })
   })

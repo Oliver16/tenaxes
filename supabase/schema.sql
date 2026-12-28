@@ -95,6 +95,7 @@ CREATE INDEX idx_question_axis_links_role ON question_axis_links(role);
 -- SURVEY RESPONSES TABLE
 -- =====================
 CREATE TABLE survey_responses (
+  skipped_ids integer[],
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   session_id TEXT NOT NULL UNIQUE,
   user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,

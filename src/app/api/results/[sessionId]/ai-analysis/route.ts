@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { rescore } from '@/lib/ai-analysis/refinement'
+import type { Rating } from '@/lib/ai-analysis/types'
 import { createHash } from 'node:crypto'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { buildPersonalizedAnalysisInput } from '@/lib/ai-analysis/build-context'
@@ -64,12 +66,12 @@ export async function GET(_request: NextRequest, { params }: { params: { session
 export async function POST(request: NextRequest, { params }: { params: { sessionId: string } }) {
   if (!isAIAnalysisEnabled()) return NextResponse.json({ error: 'AI analysis is unavailable' }, { status: 503 })
   const contentLength = Number(request.headers.get('content-length') || 0)
-  if (contentLength > 20_000) return NextResponse.json({ error: 'Request body is too large' }, { status: 400 })
+  if (contentLength > 128_000) return NextResponse.json({ error: 'Request body is too large' }, { status: 400 })
 
   let body: ReturnType<typeof validateGenerateRequest>
   try {
     const text = await request.text()
-    if (text.length > 20_000) throw new RequestValidationError('Request body is too large')
+    if (text.length > 128_000) throw new RequestValidationError('Request body is too large')
     body = validateGenerateRequest(JSON.parse(text))
   } catch (error) {
     const message = error instanceof RequestValidationError ? error.message : 'Invalid JSON request'
@@ -84,6 +86,7 @@ export async function POST(request: NextRequest, { params }: { params: { session
     const source = await loadAIAnalysisContext(params.sessionId)
     if (!source) return NextResponse.json({ error: 'Result not found' }, { status: 404 })
 
+    const ratings = new Map<number, Rating>()
     let parent: AnalysisRow | null = null
     let priorAnalysis: PersonalizedAnalysis | null = null
     let inheritedContext: string | undefined
@@ -102,6 +105,16 @@ export async function POST(request: NextRequest, { params }: { params: { session
         return NextResponse.json({ error: 'Clarification does not belong to the parent analysis' }, { status: 400 })
       }
       const stored = isObject(parent.context_json) ? parent.context_json : {}
+      const previous = isObject(parent.deterministic_signals) ? parent.deterministic_signals : {}
+      if (isObject(previous.refinement) && Array.isArray(previous.refinement.ratings)) {
+        for (const rating of previous.refinement.ratings) ratings.set(rating.id, rating)
+      }
+      if (new Set(body.ratings.map(r => r.id)).size !== body.ratings.length ||
+        body.ratings.some(r => !clarificationIds.includes('item-' + r.id) ||
+          !source.evidence.some(q => q.question_id === r.id))) {
+        return NextResponse.json({error:'Rating must match a unique parent question'}, {status:400})
+      }
+      for (const rating of body.ratings) ratings.set(rating.id, rating)
       inheritedContext = typeof stored.general_context === 'string' ? stored.general_context : undefined
       inheritedClarificationAnswers = parseStoredClarificationAnswers(stored.clarification_answers)
     }
@@ -116,6 +129,16 @@ export async function POST(request: NextRequest, { params }: { params: { session
       resultAnalysis: source.resultAnalysis, evidence: source.evidence, promptVersion: config.promptVersion,
       generalContext, clarificationAnswers
     })
+    const currentResultFingerprint = resultFingerprint(input)
+    if (parent && (parent.prompt_version !== config.promptVersion || parent.model !== config.model ||
+      parent.provider !== config.provider || !isObject(parent.deterministic_signals) ||
+      parent.deterministic_signals.result_fingerprint !== currentResultFingerprint)) {
+      return NextResponse.json({error:'Refresh the analysis before refining'}, {status:400})
+    }
+    const refinement = ratings.size ? rescore(source.resultAnalysis, Array.from(ratings.values())) : undefined
+    if (refinement) {
+      input.user_context = {general_context: generalContext ?? null, clarification_answers: clarificationAnswers, refinement}
+    }
     const inputHash = hashAnalysisInput({
       input, provider: config.provider, model: config.model,
       prompt_version: config.promptVersion, schema_version: AI_ANALYSIS_SCHEMA_VERSION,
@@ -123,8 +146,6 @@ export async function POST(request: NextRequest, { params }: { params: { session
       // Analysis content affects the refinement prompt; the database row ID does not.
       prior_analysis: priorAnalysis
     })
-    const currentResultFingerprint = resultFingerprint(input)
-
     const cached = await findExactCachedAnalysis(params.sessionId, inputHash, config)
     if (decideGeneration({
       has_cached_analysis: !!cached, has_pending_analysis: false, remaining_generations: 0
@@ -165,6 +186,7 @@ export async function POST(request: NextRequest, { params }: { params: { session
         result_fingerprint: currentResultFingerprint,
         // Server-only requester key for the per-visitor daily cap (never the raw IP).
         ...(clientHash ? { client_hash: clientHash } : {}),
+        refinement,
         topic_signals: input.topic_signals, candidate_tensions: input.candidate_tensions
       }
     }).select('id').single()

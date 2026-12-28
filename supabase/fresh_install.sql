@@ -369,6 +369,7 @@ CREATE TABLE public.survey_responses (
     bank_version text DEFAULT 'v2.2'::text NOT NULL,
     responses jsonb NOT NULL,
     created_at timestamp with time zone DEFAULT now(),
+    skipped_ids integer[],
     question_order integer[]
 );
 

@@ -1,7 +1,6 @@
 import { generateRequestSchema } from './schema'
 import {
   contextMaxChars,
-  DEFAULT_CLARIFICATION_LINEAGE_MAX_ANSWERS,
   DEFAULT_CLARIFICATION_LINEAGE_MAX_CHARS,
   DEFAULT_CLARIFICATION_MAX_CHARS
 } from './config'
@@ -25,7 +24,7 @@ export function validateGenerateRequest(body: unknown) {
   }
   return {
     action: 'refine' as const, parent_analysis_id: request.parent_analysis_id,
-    general_context: generalContext, clarification_answers: clarificationAnswers
+    ratings: request.ratings ?? [], general_context: generalContext, clarification_answers: clarificationAnswers
   }
 }
 
@@ -58,11 +57,6 @@ export function mergeClarificationAnswers(
   const answers = [...merged.values()]
   if (answers.some(item => item.answer.length > DEFAULT_CLARIFICATION_MAX_CHARS)) {
     throw new RequestValidationError(`Clarification answers must be ${DEFAULT_CLARIFICATION_MAX_CHARS} characters or fewer`)
-  }
-  if (answers.length > DEFAULT_CLARIFICATION_LINEAGE_MAX_ANSWERS) {
-    throw new RequestValidationError(
-      `A refinement lineage can retain at most ${DEFAULT_CLARIFICATION_LINEAGE_MAX_ANSWERS} clarification answers`
-    )
   }
   const totalCharacters = answers.reduce((total, item) => total + item.answer.length, 0)
   if (totalCharacters > DEFAULT_CLARIFICATION_LINEAGE_MAX_CHARS) {

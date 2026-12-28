@@ -14,6 +14,14 @@ export function validateAnalysisEvidence(analysis: PersonalizedAnalysis, input: 
   const axisById = new Map([...input.profile.core_axes, ...input.profile.facets].map(a => [a.axis_id, a]))
   const axes = new Set(axisById.keys())
   const questions = new Map(input.questions.map(q => [q.question_id, q]))
+  if (input.prompt_version === 'v2' || input.prompt_version === 'v3') {
+    for (const q of analysis.clarifying_questions) {
+      if (!/^item-[1-9]\d*$/.test(q.clarification_id) || !questions.has(Number(q.clarification_id.slice(5)))) {
+        errors.push('Each clarification_id must have the form item-42 using an existing question_id')
+      }
+    }
+    if (analysis.executive_summary.length > 500) errors.push('Shorten the executive summary to 500 characters or fewer')
+  }
   const pairs = new Set(input.collision_pairs.map(p => p.pair_id))
   const topics = new Map(input.topic_signals.map(t => [t.topic, t]))
 

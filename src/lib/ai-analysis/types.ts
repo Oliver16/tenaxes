@@ -137,6 +137,7 @@ export interface PersonalizedAnalysisInput {
   }>
   questions: AIQuestionEvidence[]
   user_context: {
+    refinement?: Refinement
     general_context: string | null
     clarification_answers: Array<{ clarification_id: string; answer: string }>
   } | null
@@ -205,7 +206,14 @@ export interface PersonalizedAnalysis {
   limitations: string[]
 }
 
+export type Rating = { id: number; value: number }
+export type Refinement = {
+  ratings: Rating[]
+  axes: Array<{id:string; name:string; before:number | null; after:number}>
+}
+
 export interface AnalysisRecordMeta {
+  refinement?: Refinement
   id: string
   stage: 'provisional' | 'refined'
   provider: 'openai' | 'anthropic'

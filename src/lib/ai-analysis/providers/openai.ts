@@ -6,6 +6,11 @@ import { AI_ANALYSIS_SYSTEM_PROMPT, buildProvisionalRequest, buildRefinementRequ
 import type { PersonalizedAnalysisInput } from '../types'
 import { AnalysisProviderError, type AnalysisProvider, type ProviderGenerateOptions, withAbortSignal } from './provider'
 
+export function openAIModel() {
+  const configured = process.env.OPENAI_ANALYSIS_MODEL?.trim()
+  return !configured || /^gpt-5\.6(?:-|$)/.test(configured) ? 'gpt-6.1-terra' : configured
+}
+
 export class OpenAIAnalysisProvider implements AnalysisProvider {
   readonly provider = 'openai' as const
   readonly model: string
@@ -14,7 +19,7 @@ export class OpenAIAnalysisProvider implements AnalysisProvider {
 
   constructor(options?: { apiKey?: string; model?: string; timeoutMs?: number; client?: OpenAI }) {
     const apiKey = options?.apiKey ?? process.env.OPENAI_API_KEY
-    this.model = options?.model ?? process.env.OPENAI_ANALYSIS_MODEL ?? ''
+    this.model = options?.model ?? openAIModel()
     if (!apiKey || !this.model) throw new AnalysisProviderError('configuration', 'Selected AI analysis provider is not configured')
     this.timeoutMs = options?.timeoutMs ?? analysisTimeoutMs()
     this.client = options?.client ?? new OpenAI({ apiKey, timeout: this.timeoutMs })

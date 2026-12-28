@@ -1,6 +1,6 @@
 import 'server-only'
 import { AnthropicAnalysisProvider } from './anthropic'
-import { OpenAIAnalysisProvider } from './openai'
+import { OpenAIAnalysisProvider, openAIModel } from './openai'
 import { AnalysisProviderError, type AnalysisProvider } from './provider'
 
 export function isAIAnalysisEnabled(): boolean {
@@ -17,7 +17,7 @@ export function configuredProviderName(): 'openai' | 'anthropic' {
 
 export function configuredModel(): string {
   const provider = configuredProviderName()
-  const model = provider === 'openai' ? process.env.OPENAI_ANALYSIS_MODEL : process.env.ANTHROPIC_ANALYSIS_MODEL
+  const model = provider === 'openai' ? openAIModel() : process.env.ANTHROPIC_ANALYSIS_MODEL
   const apiKey = provider === 'openai' ? process.env.OPENAI_API_KEY : process.env.ANTHROPIC_API_KEY
   if (!model || !apiKey) throw new AnalysisProviderError('configuration', 'AI analysis provider is unavailable')
   return model

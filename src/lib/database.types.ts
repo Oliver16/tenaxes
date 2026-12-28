@@ -235,6 +235,7 @@ export interface Database {
           user_id: string | null
           bank_version: string
           responses: Json
+          skipped_ids: number[] | null
           question_order: number[] | null
           created_at: string
         }
@@ -244,6 +245,7 @@ export interface Database {
           user_id?: string | null
           bank_version?: string
           responses: Json
+          skipped_ids?: number[] | null
           question_order?: number[] | null
           created_at?: string
         }
@@ -253,6 +255,7 @@ export interface Database {
           user_id?: string | null
           bank_version?: string
           responses?: Json
+          skipped_ids?: number[] | null
           question_order?: number[] | null
           created_at?: string
         }

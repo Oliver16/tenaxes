@@ -267,3 +267,11 @@ Free-tier Supabase projects pause after inactivity and can be deleted
 after prolonged pausing. Cheap insurance: a weekly GitHub Action that
 runs the `pg_dump` from step 3 and stores the artifact, so respondent
 data is never hostage to project lifecycle again.
+
+## Explicit skip tracking
+
+For existing installations, run `supabase/migrations/20261228000100_explicit_skips.sql`
+before deploying the updated survey and admin dashboard. Fresh installs include
+the column. Leave historical rows NULL so only tracked submissions contribute
+to skip rates. Verify with a submission containing one skip, one unsure answer
+and one numeric neutral. Each should increment only its own category.

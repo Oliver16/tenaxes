@@ -16,14 +16,11 @@ test('generation request rejects oversized context', () => {
   assert.throws(() => validateGenerateRequest({ action: 'generate', general_context: 'x'.repeat(2001) }), RequestValidationError)
 })
 
-test('refinement accepts at most five trimmed answers and rejects oversized answers', () => {
+test('refinement accepts large sets of trimmed answers and rejects oversized answers', () => {
   const parent = '123e4567-e89b-42d3-a456-426614174000'
-  const answers = Array.from({ length: 5 }, (_, i) => ({ clarification_id: `q${i}`, answer: ' yes ' }))
-  assert.equal(validateGenerateRequest({ action: 'refine', parent_analysis_id: parent, clarification_answers: answers }).clarification_answers.length, 5)
-  assert.throws(() => validateGenerateRequest({
-    action: 'refine', parent_analysis_id: parent,
-    clarification_answers: [...answers, { clarification_id: 'q6', answer: 'six' }]
-  }), RequestValidationError)
+  const answers = Array.from({ length: 15 }, (_, i) => ({ clarification_id: `q${i}`, answer: ' yes ' }))
+  assert.equal(validateGenerateRequest({ action: 'refine', parent_analysis_id: parent, clarification_answers: answers,
+    ratings: answers.map((_,i)=>({id:i+1,value:0})) }).clarification_answers.length, 15)
   assert.throws(() => validateGenerateRequest({
     action: 'refine', parent_analysis_id: parent,
     clarification_answers: [{ clarification_id: 'q', answer: 'x'.repeat(1001) }]
@@ -54,14 +51,14 @@ test('combined refinement context remains subject to the configured maximum', ()
   assert.throws(() => mergeGeneralContext('a'.repeat(1500), 'b'.repeat(600)), RequestValidationError)
 })
 
-test('cumulative clarification lineage is bounded by unique answer count', () => {
+test('cumulative clarification lineage keeps all distinct answers', () => {
   const inherited = Array.from({ length: 10 }, (_, index) => ({
     clarification_id: `earlier-${index}`,
     answer: 'retained answer'
   }))
-  assert.throws(() => mergeClarificationAnswers(inherited, [{
+  assert.equal(mergeClarificationAnswers(inherited, [{
     clarification_id: 'new-question', answer: 'new answer'
-  }]), error => error instanceof RequestValidationError && /at most 10/.test(error.message))
+  }]).length, 11)
 
   const replacement = mergeClarificationAnswers(inherited, [{
     clarification_id: 'earlier-0', answer: 'replacement'

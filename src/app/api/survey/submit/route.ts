@@ -71,6 +71,18 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    const skipped = body.skipped_ids
+    if (skipped !== undefined && (!Array.isArray(skipped) ||
+      skipped.some(id => !knownIds.has(id) || id in responses) ||
+      new Set(skipped).size !== skipped.length ||
+      !questionOrder || new Set(questionOrder).size !== questionOrder.length ||
+      questionOrder.length !== skipped.length + Object.keys(responses).length ||
+      questionOrder.some(id => !(id in responses) && !skipped.includes(id)) ||
+      questions.some(q => q.active && !questionOrder.includes(q.id)) ||
+      !Object.values(responses).some(value => typeof value === 'number'))) {
+      return NextResponse.json({ error: 'Invalid skip list or incomplete survey' }, { status: 400 })
+    }
+
     const notSureCount = Object.values(responses).filter(v => v === null).length
     
     // Fetch axes metadata
@@ -134,6 +146,7 @@ export async function POST(request: NextRequest) {
       .insert({
         session_id: sessionId,
         responses: responses as any,
+        ...(skipped !== undefined ? { skipped_ids: skipped } : {}),
         ...(questionOrder ? { question_order: questionOrder } : {}),
         ...(bankVersion ? { bank_version: bankVersion } : {})
       })

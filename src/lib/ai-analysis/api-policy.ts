@@ -41,7 +41,17 @@ export function clarificationAnswersBelongToParent(
   return answers.every(answer => allowed.has(answer.clarification_id))
 }
 
+function publicRefinement(signals: unknown) {
+  const data = (signals as {refinement?: AnalysisRecordMeta['refinement']} | null)?.refinement
+  if (!data || !Array.isArray(data.axes) || !Array.isArray(data.ratings)) return {}
+  return {refinement: {
+    axes: data.axes.map(({id,name,before,after})=>({id,name,before,after})),
+    ratings: data.ratings.map(({id,value})=>({id,value}))
+  }}
+}
+
 export function publicAnalysisMeta(row: {
+  deterministic_signals?: unknown
   id: string
   stage: AnalysisRecordMeta['stage']
   provider: AnalysisRecordMeta['provider']
@@ -53,6 +63,7 @@ export function publicAnalysisMeta(row: {
   completed_at: string | null
 }): AnalysisRecordMeta {
   return {
+    ...publicRefinement(row.deterministic_signals),
     id: row.id,
     stage: row.stage,
     provider: row.provider,

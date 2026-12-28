@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ItemExplorer } from '@/components/admin/ItemExplorer'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
@@ -96,12 +97,12 @@ export default function AdminPage() {
     <main className="min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-800">Analytics Dashboard</h1>
-            <p className="text-gray-500">Survey response analytics and insights</p>
+            <p className="text-gray-500">Submissions by session · UTC calendar days including today</p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/admin/users"
               className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm"
@@ -146,10 +147,7 @@ export default function AdminPage() {
             title="Last 7 Days"
             value={data.responsesLast7Days.toLocaleString()}
             subtitle="responses"
-            trend={data.totalResponses > 0 ? {
-              value: Math.round((data.responsesLast7Days / data.totalResponses) * 100),
-              label: '% of total'
-            } : undefined}
+
           />
           <StatCard
             title="Last 30 Days"
@@ -158,6 +156,7 @@ export default function AdminPage() {
           />
         </div>
 
+        <ItemExplorer items={data.items} />
         {engagement && <QuestionAttention data={engagement} />}
 
         {/* Charts Row 1 */}
@@ -178,7 +177,7 @@ export default function AdminPage() {
           {/* Flavor Popularity */}
           <div className="bg-white rounded-xl shadow p-6">
             <h2 className="text-lg font-bold text-gray-800 mb-4">Most Common Political Types</h2>
-            <p className="text-sm text-gray-500 mb-4">Weighted by ranking (top match = 5 pts, etc.) · bank {data.bank}</p>
+            <p className="text-sm text-gray-500 mb-4">One first match per scored session · bank {data.bank}</p>
             {data.flavorPopularity.length > 0 ? (
               <FlavorPopularityChart data={data.flavorPopularity} />
             ) : (
@@ -193,7 +192,7 @@ export default function AdminPage() {
         <div className="bg-white rounded-xl shadow p-6 mb-6">
           <h2 className="text-lg font-bold text-gray-800 mb-4">Average Scores by Axis</h2>
           <p className="text-sm text-gray-500 mb-4">
-            Population mean for each dimension on bank {data.bank}. Red = negative pole, Green = positive pole.
+            Mean across scored sessions on each axis for bank {data.bank}, scaled from −100 to +100. The reference below shows population standard deviation and sample size.
           </p>
           {data.axisAggregates.length > 0 ? (
             <AxisDistributionChart data={data.axisAggregates} />

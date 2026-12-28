@@ -17,6 +17,7 @@ type RefineRequest = {
   action: 'refine'
   parent_analysis_id: string
   general_context?: string
+  ratings: import("@/lib/ai-analysis/types").Rating[]
   clarification_answers: Array<{ clarification_id: string; answer: string }>
 }
 
@@ -217,7 +218,7 @@ export function AIAnalysisClient({
       <div className="space-y-4">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">{DEEPER_ANALYSIS_LABEL}</h2>
-          <p className="mt-1 text-sm text-gray-500">Your Polyaxis scores remain fixed while the provider interprets the evidence.</p>
+          <p className="mt-1 text-sm text-gray-500">Your original scores stay saved. Revised answers apply only to this analysis.</p>
         </div>
         <AIAnalysisStatus kind="generating" title="Generating your candid analysis">
           The response will be schema-checked and every cited axis, question, and collision pair will be validated before it is shown.
@@ -372,10 +373,10 @@ export function AIAnalysisClient({
         refining={operation === 'refine'}
         allowRefinement={!payload.stale}
         headingRef={reportHeadingRef}
-        onRefine={({ generalContext, clarificationAnswers }) => submit({
+        onRefine={({ generalContext, clarificationAnswers, ratings }) => submit({
           action: 'refine',
           parent_analysis_id: record.id,
-          clarification_answers: clarificationAnswers,
+          ratings, clarification_answers: clarificationAnswers,
           ...(generalContext ? { general_context: generalContext } : {})
         })}
       />

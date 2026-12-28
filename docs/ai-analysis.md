@@ -51,9 +51,9 @@ name already begins with `NEXT_PUBLIC_` for the normal Supabase browser client.
 |---|---|---|
 | `AI_ANALYSIS_ENABLED` | Master feature flag; only the exact string `true` enables generation | `false` |
 | `AI_ANALYSIS_PROVIDER` | Selected adapter: `openai` or `anthropic` | `openai` |
-| `AI_ANALYSIS_PROMPT_VERSION` | Cache/provenance version for prompt behavior | `v1` |
+| `AI_ANALYSIS_PROMPT_VERSION` | Cache/provenance version for prompt behavior | `v3` |
 | `OPENAI_API_KEY` | OpenAI server credential, required when OpenAI is selected | empty |
-| `OPENAI_ANALYSIS_MODEL` | Explicit OpenAI model ID | empty |
+| `OPENAI_ANALYSIS_MODEL` | OpenAI model ID | `gpt-6.1-terra` |
 | `ANTHROPIC_API_KEY` | Anthropic server credential, required when Anthropic is selected | empty |
 | `ANTHROPIC_ANALYSIS_MODEL` | Explicit Anthropic model ID | empty |
 | `AI_ANALYSIS_MAX_REGENERATIONS` | Maximum completed generations per session in a rolling 24 hours | `3` |
@@ -64,7 +64,7 @@ name already begins with `NEXT_PUBLIC_` for the normal Supabase browser client.
 | `AI_ANALYSIS_TIMEOUT_MS` | Per-provider-attempt abort timeout in milliseconds (capped at four minutes) | `240000` |
 | `RUN_LIVE_AI_EVALS` | Opt-in switch for development-only provider evaluations | `false` |
 
-The selected provider must have both its key and model configured. Missing
+The selected provider needs an API key. OpenAI defaults to Terra and upgrades legacy GPT-5.6 IDs. Anthropic needs an explicit model. Missing
 configuration produces a safe unavailable state; it must not break deterministic
 result routes or reveal environment variable names to a visitor. Never rename
 provider credentials with a `NEXT_PUBLIC_` prefix.
@@ -97,7 +97,7 @@ Schema version `1` produces a `PersonalizedAnalysis` with:
 - up to eight classified tension findings;
 - engagement and knowledge findings by policy domain;
 - domain-specific exceptions and their analogous-case test;
-- blind spots, up to five clarifying questions, reflection questions, and
+- blind spots, targeted clarifying questions, reflection questions, and
   limitations;
 - a stage of `provisional` or `refined`.
 
@@ -210,7 +210,7 @@ generic centrism.
 
 ## Clarification and refinement
 
-A provisional analysis can ask up to five targeted clarifying questions. The
+A provisional analysis can ask a targeted question for each relevant item. The
 respondent may answer any subset and request refinement. Refinement uses the
 same deterministic context, the provisional classifications, all retained prior
 context, and the new answers, then inserts a separate `refined` row whose `parent_analysis_id` points
@@ -218,9 +218,8 @@ to the provisional row. The original is retained. Context can reconcile,
 strengthen, or leave a finding unchanged; it is not accepted automatically.
 
 Initial context is limited to 2,000 characters by default. Each clarification
-answer is limited to 1,000 characters and at most five answers are accepted per
-request. A refinement lineage retains at most ten unique clarification answers
-and 8,000 answer characters so repeated refinements cannot grow the stored or
+answer is limited to 1,000 characters. A refinement lineage retains up to
+8,000 answer characters so repeated refinements cannot grow the stored or
 provider context without bound. The refinement form explicitly discloses that
 retained prior context and answers will be resent and requires acknowledgement.
 
@@ -331,3 +330,23 @@ of cache identity and provenance.
 To disable the feature, set `AI_ANALYSIS_ENABLED=false` (or remove it) and
 redeploy. Existing deterministic results remain fully available; provider
 configuration failures must never break unrelated result routes.
+
+## Version 3 analysis and refinements
+
+The summary highlights relationships between answers. The detailed findings and targeted follow-ups remain available on demand. The prompt version invalidates prior cached interpretations.
+
+An item-N clarification anchors to one recorded question in the original evidence.
+Free text affects interpretation only. A respondent may explicitly replace that
+item's rating on the original −2 through +2 scale. The server validates the
+anchor against the saved parent and current evidence. Revisions inherit earlier
+choices by question ID, replacing each at most once per request. Each version
+reruns the original axis scorer from the base answers. Numeric zero contributes
+weight. Replacing an unsure answer adds the item to the denominator.
+The axis score is the sum of signed weighted ratings divided by twice the
+included weight. The UI multiplies by 100. Secondary weights retain the 50%
+cap and tradeoffs stay outside axis scoring. No changes propagate into base
+matches, survey analytics or collision classifications.
+
+Apply 20261228000100_explicit_skips.sql before deploying the survey or analytics
+routes. A NULL skip list indicates legacy tracking. An empty array means tracking
+was active and no items were left skipped. Only final submitted choices count.

@@ -221,8 +221,9 @@ mock.module(new URL('./load-ai-analysis-context.ts', base), {
   namedExports: {
     loadAIAnalysisContext: async () => state.sourceExists
       ? {
-          resultAnalysis: { bankVersion: state.bankVersion, result: { user_id: null } },
-          evidence: []
+          resultAnalysis: { bankVersion: state.bankVersion, result: { user_id: null },
+            axes:[], questions:[{id:7,axis_id:'A',key:1,weight:1}], responses:{7:2} },
+          evidence: [{question_id:7}]
         }
       : null
   }
@@ -243,7 +244,6 @@ mock.module(new URL('./config.ts', base), {
     analysisTimeoutMs: () => 1000,
     contextMaxChars: () => 2000,
     DEFAULT_CLARIFICATION_MAX_CHARS: 1000,
-    DEFAULT_CLARIFICATION_LINEAGE_MAX_ANSWERS: 10,
     DEFAULT_CLARIFICATION_LINEAGE_MAX_CHARS: 8000,
     generationAttemptLimit: () => 6,
     generationLimit: () => 3,
@@ -472,6 +472,25 @@ test('Next route orchestrates success, cache, repair, pending, caps, and parent 
       if (previousSecret === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY
       else process.env.SUPABASE_SERVICE_ROLE_KEY = previousSecret
     }
+  })
+
+  await t.test('ratings require a parent anchor and persist a separate score through GET', async () => {
+    reset('refined')
+    const parent = analysisRow({id:'11111111-1111-4111-8111-111111111111',input_hash:'original'})
+    parent.analysis_json.clarifying_questions=[{clarification_id:'item-7',question:'What changes?',why_it_matters:'Test',related_tension_ids:[]}]
+    state.rows.push(parent)
+    const refine = ratings => POST(request({action:'refine',parent_analysis_id:parent.id,clarification_answers:[],ratings}),{params:{sessionId:'session-1'}})
+    assert.equal((await refine([{id:9,value:2}])).status,400)
+    assert.equal((await refine([{id:7,value:2},{id:7,value:1}])).status,400)
+    assert.equal(state.providerCalls,0)
+    const response = await refine([{id:7,value:-1}])
+    assert.equal(response.status,201)
+    const payload = await response.json()
+    assert.equal(payload.record.refinement.axes[0].after,-0.5)
+    const read = await GET(new Request('http://localhost'), {params:{sessionId:'session-1'}})
+    const versions = (await read.json()).versions
+    assert.deepEqual(versions.find(v=>v.record.stage==='refined').record.refinement,payload.record.refinement)
+    assert.equal(versions.find(v=>v.record.stage==='provisional').record.refinement,undefined)
   })
 
   await t.test('a refinement parent owned by another session is rejected', async () => {

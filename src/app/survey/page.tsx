@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import { useAuth } from '@/contexts/AuthContext'
 import { AXES } from '@/lib/instrument'
 import { fetchActiveQuestions, type Question } from '@/lib/questions'
 import { nanoid } from 'nanoid'
@@ -35,6 +34,7 @@ type SurveyDraft = {
   bankVersion?: string
   /** Question ids shown on screen / passed over unanswered (for admin analytics). */
   viewedIds?: number[]
+  finalSkips?: number[]
   skippedIds?: number[]
   /** Analytics row id; renewed when a draft is reset onto a new bank. */
   trackingId?: string
@@ -94,7 +94,6 @@ function clearDraft() {
 
 export default function SurveyPage() {
   const router = useRouter()
-  const { user } = useAuth()
   // Restore an in-progress sitting if one exists; otherwise generate a
   // session ID once on mount for deterministic question randomization
   const [draft] = useState(loadDraft)
@@ -108,6 +107,7 @@ export default function SurveyPage() {
   const [currentIndex, setCurrentIndex] = useState(() => draft?.currentIndex ?? 0)
   const [resumed] = useState(() => !!draft && Object.keys(draft.responses).length > 0)
   const [viewedIds, setViewedIds] = useState<number[]>(() => draft?.viewedIds ?? [])
+  const [finalSkips, setFinalSkips] = useState<number[]>(() => draft?.finalSkips ?? [])
   const [skippedIds, setSkippedIds] = useState<number[]>(() => draft?.skippedIds ?? [])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -127,14 +127,14 @@ export default function SurveyPage() {
         currentIndex,
         bankVersion,
         viewedIds,
-        skippedIds,
+        skippedIds, finalSkips,
         trackingId,
         savedAt: new Date().toISOString()
       } satisfies SurveyDraft))
     } catch {
       // storage full/unavailable - the survey still works, just without resume
     }
-  }, [sessionId, responses, currentIndex, bankVersion, viewedIds, skippedIds, trackingId, loading])
+  }, [sessionId, responses, currentIndex, bankVersion, viewedIds, skippedIds, finalSkips, trackingId, loading])
 
   // Fetch questions from database and randomize order per session
   useEffect(() => {
@@ -155,6 +155,7 @@ export default function SurveyPage() {
         setCurrentIndex(0)
         setViewedIds([])
         setSkippedIds([])
+        setFinalSkips([])
         setTrackingId(nanoid(12))
       }
 
@@ -167,7 +168,7 @@ export default function SurveyPage() {
   }, [sessionId])
 
   const currentItem = questions[currentIndex]
-  const answeredCount = Object.keys(responses).length
+  const answeredCount = Object.keys(responses).length + finalSkips.length
   const percent = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0
   const isComplete = questions.length > 0 && answeredCount === questions.length
 
@@ -218,9 +219,10 @@ export default function SurveyPage() {
 
   const handleResponse = useCallback((value: SurveyResponseValue) => {
     if (!currentItem) return
+    setFinalSkips(ids => ids.filter(id => id !== currentItem.id))
     setResponses(prev => ({ ...prev, [currentItem.id]: value }))
     if (currentIndex < questions.length - 1) {
-      setTimeout(() => setCurrentIndex(prev => prev + 1), 150)
+      setTimeout(() => setCurrentIndex(currentIndex + 1), 150)
     }
   }, [currentIndex, currentItem, questions.length])
 
@@ -231,10 +233,17 @@ export default function SurveyPage() {
   }, [currentIndex, goTo])
 
   const handleSkip = useCallback(() => {
-    if (currentIndex < questions.length - 1) {
-      goTo(currentIndex + 1)
-    }
-  }, [currentIndex, questions.length, goTo])
+    if (!currentItem) return
+    const id = currentItem.id
+    setResponses(prev => {
+      const next = { ...prev }
+      delete next[id]
+      return next
+    })
+    setSkippedIds(ids => ids.includes(id) ? ids : [...ids,id])
+    setFinalSkips(ids => ids.includes(id) ? ids : [...ids,id])
+    setCurrentIndex(Math.min(currentIndex + 1, questions.length - 1))
+  }, [currentIndex, currentItem, questions.length])
 
   const handleSubmit = useCallback(async () => {
     if (!isComplete) return
@@ -249,7 +258,7 @@ export default function SurveyPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          responses,
+          responses, skipped_ids: finalSkips,
           // The order questions were actually presented in, for
           // randomization analysis and reproducibility
           question_order: questions.map(q => q.id),
@@ -277,7 +286,7 @@ export default function SurveyPage() {
       setError(errorMessage)
       setIsSubmitting(false)
     }
-  }, [isComplete, responses, questions, router, user, sessionId, trackingId])
+  }, [isComplete, responses, questions, router, finalSkips, sessionId, trackingId])
 
   // Loading state
   if (loading) {
@@ -408,10 +417,10 @@ export default function SurveyPage() {
           </button>
 
           <div className="flex gap-2">
-            {!isComplete && (
+            {currentItem && !finalSkips.includes(currentItem.id) && (
               <button
                 onClick={handleSkip}
-                disabled={currentIndex === questions.length - 1}
+                disabled={isSubmitting}
                 className="px-4 py-2 text-gray-500 hover:text-gray-700"
               >
                 Skip
@@ -421,7 +430,7 @@ export default function SurveyPage() {
             {isComplete && (
               <button
                 onClick={handleSubmit}
-                disabled={isSubmitting}
+                disabled={isSubmitting || !Object.values(responses).some(value => typeof value === "number")}
                 className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? 'Saving...' : 'See Results →'}
@@ -432,7 +441,8 @@ export default function SurveyPage() {
 
         {/* Remaining count */}
         <p className="text-center text-sm text-gray-500 mt-6">
-          {questions.length - answeredCount} questions remaining
+          {questions.length - answeredCount} questions remaining · {finalSkips.length} skipped (amber)
+          {isComplete && !Object.values(responses).some(value => typeof value === "number") && " · Choose at least one scored answer to see results."}
         </p>
 
         {/* Error message */}
@@ -449,7 +459,7 @@ export default function SurveyPage() {
               key={item.id}
               onClick={() => goTo(idx)}
               className={`w-6 h-6 text-xs rounded ${
-                responses[item.id] === null
+                finalSkips.includes(item.id) ? "bg-amber-200 text-amber-950" : responses[item.id] === null
                   ? 'bg-sky-300 text-sky-900'
                   : responses[item.id] !== undefined
                   ? 'bg-blue-500 text-white'
@@ -457,7 +467,7 @@ export default function SurveyPage() {
                   ? 'bg-blue-200 text-blue-800'
                   : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
               }`}
-              title={`Question ${idx + 1}${responses[item.id] === null ? ' — not sure' : ''}`}
+              title={`Question ${idx + 1}${finalSkips.includes(item.id) ? " - skipped" : responses[item.id] === null ? ' — not sure' : ''}`}
             >
               {idx + 1}
             </button>

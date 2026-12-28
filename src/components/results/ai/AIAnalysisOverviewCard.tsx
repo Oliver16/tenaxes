@@ -108,7 +108,7 @@ export function AIAnalysisOverviewCard({ sessionId }: { sessionId: string }) {
                 ? 'An analysis request is already being generated and evidence-validated for this result.'
                 : capped
                   ? 'The rolling generation allowance is currently exhausted; saved versions remain available.'
-                  : 'Get a candid, evidence-linked reading of your strongest commitments, possible blind spots, knowledge gaps, and internal tensions.'}
+                  : 'See where your answers follow the same principle, where your priorities shift, and which beliefs may conflict.'}
             </p>
           </div>
           <Link

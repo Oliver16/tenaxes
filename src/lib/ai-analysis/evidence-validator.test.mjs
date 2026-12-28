@@ -593,3 +593,29 @@ test('pair-only selective application can use an exact collision candidate', () 
   })
   assert.deepEqual(validateAnalysisEvidence(analysis, input), { valid: true, errors: [] })
 })
+
+test('v2 clarifications reference actual recorded statements and stay concise',()=>{
+  const input = makeInput({questions:[makeEvidence({id:1})]})
+  input.prompt_version='v2'
+  const analysis = makeAnalysis()
+  analysis.clarifying_questions=[{clarification_id:'item-1', question:'When?',why_it_matters:'Scope',related_tension_ids:[]}]
+  const errors=()=>validateAnalysisEvidence(analysis,input).errors.join(' ')
+  assert.doesNotMatch(errors(),/Each clarification_id/)
+  analysis.clarifying_questions[0].clarification_id='item-999'
+  assert.match(errors(),/Each clarification_id/)
+  analysis.executive_summary='x'.repeat(501)
+  assert.match(errors(),/Shorten the executive summary/)
+})
+
+test('v3 accepts a full set of distinct grounded clarifications',()=>{
+  const questions = Array.from({length:15},(_,index)=>makeEvidence({id:index+1}))
+  const input = {...makeInput({questions}),prompt_version:'v3'}
+  const analysis = makeAnalysis()
+  analysis.clarifying_questions = questions.map(q=>({
+    clarification_id:'item-'+q.question_id,question:'Does the rule apply here?',why_it_matters:'Scope',related_tension_ids:[]
+  }))
+  assert.equal(personalizedAnalysisSchema.parse(analysis).clarifying_questions.length,15)
+  assert.doesNotMatch(validateAnalysisEvidence(analysis,input).errors.join(' '),/clarif/i)
+  analysis.clarifying_questions[0].clarification_id='item-999'
+  assert.match(validateAnalysisEvidence(analysis,input).errors.join(' '),/Each clarification_id/)
+})

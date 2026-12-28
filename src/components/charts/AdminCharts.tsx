@@ -176,7 +176,7 @@ export function FlavorPopularityChart({ data }: { data: FlavorPopularity[] }) {
               borderRadius: '8px'
             }}
             formatter={(value: number, name: string) => {
-              if (name === 'count') return [`${value} points`, 'Weighted Score']
+              if (name === 'count') return [`${value} sessions`, 'First match']
               return [value, name]
             }}
           />

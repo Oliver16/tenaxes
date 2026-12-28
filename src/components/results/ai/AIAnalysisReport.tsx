@@ -107,9 +107,12 @@ export function AIAnalysisReport({
   headingRef?: Ref<HTMLHeadingElement>
   onRefine: (values: {
     generalContext: string
+    ratings: import("@/lib/ai-analysis/types").Rating[]
     clarificationAnswers: Array<{ clarification_id: string; answer: string }>
   }) => Promise<void> | void
 }) {
+  const pattern = analysis.defining_commitments.find(item => new Set(item.question_ids).size >= 2)
+  const tension = analysis.tensions.find(item => item.classification !== 'insufficient_evidence')
   const header = analysisHeaderForDisplay(analysis.headline, analysis.executive_summary)
 
   return (
@@ -167,6 +170,66 @@ export function AIAnalysisReport({
         </div>
       </article>
 
+      {record.refinement && <section className="rounded-xl border border-teal-200 bg-teal-50 p-5 text-teal-950">
+        <h3 className="font-bold">Revised axes · original → this version</h3>
+        <p className="text-sm">Scores on a −100 to +100 scale. Your original survey and matches are unchanged.</p>
+        {record.refinement.axes.map(axis=><div key={axis.id} className="mt-2 flex justify-between gap-3 border-t border-teal-200 pt-2 tabular-nums">
+          <span>{axis.name}</span><strong>{axis.before === null ? 'Unrated' : (100*axis.before).toFixed(1)} → {(100*axis.after).toFixed(1)}</strong>
+        </div>)}
+        {!record.refinement.axes.length && <p>No axis score changed.</p>}
+        <details className="mt-3 text-sm"><summary className="cursor-pointer">Review replacement answers</summary>
+          {record.refinement.ratings.map(r=><p key={r.id} className="mt-2">#{r.id} · {evidence.find(q=>q.question_id===r.id)?.text} <strong>({r.value})</strong></p>)}
+        </details>
+      </section>}
+
+      <section className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-bold text-slate-950">How your answers fit together</h3>
+          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+            {COHERENCE_LABELS[analysis.overall_assessment.ideological_coherence]}
+          </span>
+        </div>
+        {pattern && <div className="mt-4 border-l-4 border-teal-500 pl-4">
+          <h4 className="text-sm font-semibold text-teal-800">{pattern.title}</h4>
+          <p className="mt-1 text-sm leading-relaxed text-slate-800">{pattern.analysis}</p>
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer text-teal-800">Compare supporting answers</summary>
+            <EvidenceReferences sessionId={sessionId} evidence={evidence} questionIds={pattern.question_ids} axisIds={pattern.axis_ids}/>
+          </details>
+        </div>}
+        {tension && <div className="mt-4 border-l-4 border-amber-400 pl-4">
+          <h4 className="text-sm font-semibold text-amber-900">{tension.title}</h4>
+          <p className="mt-1 text-sm leading-relaxed text-slate-800">{tension.verdict}</p>
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer text-amber-900">Examine the tradeoff</summary>
+            <p className="my-2 text-slate-700">{tension.principle_or_commitment} {tension.conflicting_pattern}</p>
+            <p className="mb-2 text-slate-700">{tension.generalization_test}</p>
+            <EvidenceReferences sessionId={sessionId} evidence={evidence} questionIds={tension.question_ids} axisIds={tension.axis_ids}/>
+          </details>
+        </div>}
+        {!pattern && !tension && <p className="mt-3 text-sm text-slate-700">{analysis.overall_assessment.candor_summary}</p>}
+      </section>
+
+      {allowRefinement && (
+        <details key={record.id} className="rounded-xl border border-violet-200 bg-white">
+          <summary className="cursor-pointer p-4 font-semibold text-violet-800">
+            {analysis.clarifying_questions.length ? 'Refine your analysis · ' + analysis.clarifying_questions.length + ' optional question' + (analysis.clarifying_questions.length === 1 ? '' : 's') : 'Add context to your analysis'}
+          </summary>
+        <ClarificationForm
+          key={record.id}
+          evidence={evidence} previous={record.refinement?.ratings ?? []}
+          questions={analysis.clarifying_questions}
+          submitting={refining}
+          canGenerate={canGenerate}
+          remainingGenerations={remainingGenerations}
+          contextMaxLength={contextMaxLength}
+          onRefine={onRefine}
+        />
+        </details>
+      )}
+
+      <details className="space-y-5">
+        <summary className="cursor-pointer rounded-xl border bg-white p-4 font-semibold text-violet-800">Full assessment, evidence and methodology</summary>
       <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <SectionHeading number={1} title="Overall assessment" />
         <div className="mt-4 flex flex-wrap gap-2">
@@ -385,17 +448,7 @@ export function AIAnalysisReport({
         )}
       </section>
 
-      {allowRefinement && (
-        <ClarificationForm
-          key={record.id}
-          questions={analysis.clarifying_questions}
-          submitting={refining}
-          canGenerate={canGenerate}
-          remainingGenerations={remainingGenerations}
-          contextMaxLength={contextMaxLength}
-          onRefine={onRefine}
-        />
-      )}
+
 
       <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <SectionHeading number={8} title="Reflection questions" />
@@ -442,6 +495,7 @@ export function AIAnalysisReport({
           <div><dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">Question bank</dt><dd className="mt-1 text-gray-800">{record.bank_version ?? 'Historical / unspecified'}</dd></div>
         </dl>
       </section>
+      </details>
     </div>
   )
 }

@@ -39,7 +39,7 @@ export const personalizedAnalysisSchema = z.object({
   defining_commitments: z.array(z.object({
     title: boundedText.max(200), analysis: boundedText, axis_ids: ids,
     question_ids: questionIds, confidence: confidenceSchema
-  }).strict()).min(3).max(6),
+  }).strict()).max(6),
   center_explanations: z.array(z.object({
     axis_id: z.string().min(1), shape: centerShapeSchema, analysis: boundedText, question_ids: questionIds
   }).strict()).max(30),
@@ -73,9 +73,9 @@ export const personalizedAnalysisSchema = z.object({
   clarifying_questions: z.array(z.object({
     clarification_id: stableOutputId, question: boundedText.max(500),
     why_it_matters: boundedText.max(1000), related_tension_ids: ids
-  }).strict()).max(5),
-  reflection_questions: z.array(boundedText.max(500)).min(3).max(6),
-  limitations: z.array(boundedText.max(1000)).min(2).max(5)
+  }).strict()),
+  reflection_questions: z.array(boundedText.max(500)).max(6),
+  limitations: z.array(boundedText.max(1000)).max(5)
 }).strict()
 
 export const personalizedAnalysisJsonSchema = z.toJSONSchema(personalizedAnalysisSchema, {
@@ -86,6 +86,9 @@ export const generateRequestSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('generate'), general_context: z.string().optional() }).strict(),
   z.object({
     action: z.literal('refine'), parent_analysis_id: z.string().uuid(), general_context: z.string().optional(),
-    clarification_answers: z.array(z.object({ clarification_id: z.string().min(1).max(100), answer: z.string() }).strict()).max(5)
+    ratings: z.array(z.object({
+      id: z.number().int().positive(), value: z.number().int().min(-2).max(2)
+    }).strict()).optional(),
+    clarification_answers: z.array(z.object({ clarification_id: z.string().min(1).max(100), answer: z.string() }).strict())
   }).strict()
 ])

@@ -4,7 +4,6 @@ import { AnalysisProviderError } from './providers/provider'
 export const AI_ANALYSIS_SCHEMA_VERSION = '1'
 export const DEFAULT_CONTEXT_MAX_CHARS = 2000
 export const DEFAULT_CLARIFICATION_MAX_CHARS = 1000
-export const DEFAULT_CLARIFICATION_LINEAGE_MAX_ANSWERS = 10
 export const DEFAULT_CLARIFICATION_LINEAGE_MAX_CHARS = 8000
 export const DEFAULT_GENERATION_LIMIT = 3
 export const DEFAULT_GENERATION_ATTEMPT_LIMIT = 6
@@ -17,6 +16,7 @@ export const ANALYSIS_FINALIZATION_RESERVE_MS = 30000
 
 export function analysisPromptVersion(): string {
   const configured = process.env.AI_ANALYSIS_PROMPT_VERSION || AI_ANALYSIS_PROMPT_VERSION
+  if (configured === 'v1' || configured === 'v2') return AI_ANALYSIS_PROMPT_VERSION
   if (configured !== AI_ANALYSIS_PROMPT_VERSION) {
     throw new AnalysisProviderError('configuration', 'Configured AI analysis prompt version is not deployed')
   }
