@@ -23,12 +23,10 @@
 .method-stat {border-top:1px solid #19143140;padding-top:18px}
 .method-stat div:last-child,.method aside .text-slate-400 {color:#59556c}
 .method aside nav a:hover,.survey-heading summary {color:#573be4}
-.method :is(.bg-slate-950,.bg-slate-900),.results-paper :is(.profile-lead,.analysis-light,section.bg-slate-950,.from-blue-700) {background:linear-gradient(130deg,#291f53,#101024);color:#f5f3ff;border-color:#362a5f;border-radius:12px}
+.method :is(.bg-slate-950,.bg-slate-900),.results-paper .from-blue-700 {background:linear-gradient(130deg,#291f53,#101024);color:#f5f3ff;border-color:#362a5f;border-radius:12px}
 .results-paper header {padding-block:12px}
 .results-paper header nav a {padding-block:14px}
 .results-paper .analysis-light {border:0}
-.results-paper .analysis-report .analysis-light {background:#201a3d}
-.results-paper .analysis-report .analysis-light :is(.text-gray-600,.text-gray-700,.text-gray-800,.text-slate-700) {color:#e2dff5}
 .results-paper .analysis-finding {border-left:3px solid #745ce9;padding:1rem;margin-top:1rem;background:#f1eeff;color:#191624}
 .results-paper .profile-lead h2 {font-size:clamp(32px,3vw,52px)}
 .survey-heading {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:24px}
@@ -154,3 +152,6 @@
 .launch-header .site-row button.sign-out:is(:hover,:focus-visible),.paper button.sign-out:is(:hover,:focus-visible) {
   background:#ded6ff;color:#221743;border-color:#765abd;
 }
+
+.results-paper .analysis-panel .text-cyan-200 {color:#006760}
+.results-paper .analysis-light .text-white {color:#191722}
