@@ -12,33 +12,41 @@ import {
 
 const sideKey = (s: { axis_id: string; pole: number }) => `${s.axis_id}:${s.pole}`
 
-/**
- * Ranks collision pairs for display. Cross-pressured pairs and pairs
- * whose probes clash with stated ideals are the most informative;
- * within a class, richer/stronger probes (analyzer interestingness) win.
- */
+// Show clear reversals of stronger stated preferences before situational changes.
 export function rankCollisionPairs(
   pairs: CollisionPairSummary[],
   tensions: TensionScore[]
 ): CollisionPairSummary[] {
   const byKey = new Map(tensions.map(t => [t.pair_key, t]))
-  const score = (pair: CollisionPairSummary): number => {
-    const probes = pair.probe_keys
-      .map(k => byKey.get(k))
-      .filter((t): t is TensionScore => !!t)
-    const contradictions = probes.filter(t => t.ideals.contradicts_ideals).length
-    const interestingness = probes.reduce((s, t) => s + t.interestingness_score, 0)
-    return (
-      (pair.classification === 'cross_pressured' ? 200 : 0) +
-      (pair.classification === 'inconclusive' ? -200 : 0) +
-      contradictions * 100 +
-      interestingness
-    )
+  const priority=(pair:CollisionPairSummary)=>{
+    const probes=pair.probe_keys.flatMap(k=>byKey.get(k)??[])
+    const gaps=probes.filter(t=>t.ideals.contradicts_ideals).map(t=>
+      Math.abs((t.ideals.side_a_support??0)-(t.ideals.side_b_support??0)))
+    return [Number(pair.classification!=='inconclusive'),Math.max(0,...gaps),
+      gaps.length,Number(pair.classification==='cross_pressured'),
+      probes.reduce((sum,t)=>sum+Math.abs(t.lean),0)]
   }
-  return [...pairs]
-    .filter(p => p.probes_answered > 0)
-    .sort((a, b) => score(b) - score(a))
+  return pairs.filter(p=>p.probes_answered>0).map(pair=>({pair,key:priority(pair)}))
+    .sort((a,b)=>a.key.map((v,i)=>b.key[i]-v).find(n=>n!==0)??0)
+    .map(item=>item.pair)
 }
+
+const names:Record<string,string>={
+  'State-Directed':'Government direction','Market-Directed':'Market choice','Civil Liberties':'Civil liberties',
+  'Moral Contextualist':'Context-sensitive judgment','Tech-Accelerative':'Faster adoption of technology',
+  Gradualist:'Gradual reform',Sovereigntist:'National sovereignty',Transformative:'Rapid systemic change',
+  Skeptical:'Scrutiny of institutions',Ecocentric:'Nature for its own sake','Representative Deliberation':'Representative government',
+  Restorative:'Repairing harm',Localized:'Local control',Universalist:'Equal concern for everyone',
+  Redistributionist:'Redistribution',Dove:'Restraint in using force',Trusting:'Trust in institutions',
+  Centralized:'Central authority','Property-Rights':'Property rights',Traditionalist:'Preserving traditions',
+  Progressivist:'Cultural change','Tech-Cautious':'Caution about new technology','Value Pluralist':'Balancing multiple values',
+  Anthropocentric:'Human welfare',Constitutionalist:'Constitutional limits',Retributive:'Punishment',
+  Hawk:'Readiness to use force','Direct Democracy':'Direct public votes','Popular/Elected Judgment':'Public or elected judgment',
+  'Moral Monist':'One guiding value','Moral Objectivist':'Universal moral standards','Security/Order':'Public safety',
+  Majoritarian:'Majority rule',Integrationist:'International cooperation',Particularist:'Duties to your community',
+  'Expert Delegation':'Expert judgment'
+}
+const plain=(label:string)=>names[label]??label
 
 /** One mirrored probe of a pair, flattened for client rendering. */
 export interface ProbeViewModel {
@@ -46,6 +54,8 @@ export interface ProbeViewModel {
   opposingLabel: string
   opposingAxisName: string
   questionText: string | null
+  answerLabel: string
+  priorWinner: number | null
   outcome: 'protected' | 'traded' | 'neutral' | 'unanswered'
   /** 'strongly' | 'mildly' | '' from the single answer's intensity. */
   intensityWord: string
@@ -104,15 +114,17 @@ function buildProbeViewModels(
 
       return {
         pairKey: tension.pair_key,
-        opposingLabel: opposing.label,
+        opposingLabel: plain(opposing.label),
         opposingAxisName: opposing.axis_name,
         questionText: detail?.question.text ?? null,
+        answerLabel: detail ? ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'][detail.response+2] : 'No scored answer',
+        priorWinner: tension.lean>0?tension.ideals.side_a_support:tension.lean<0?tension.ideals.side_b_support:null,
         outcome,
         intensityWord:
           detail && detail.intensity >= 1 ? 'strongly' :
           detail && detail.intensity > 0 ? 'mildly' : '',
         genuineDilemma: tension.ideals.genuine_dilemma,
-        contradictedLabel: contradicted?.label ?? null,
+        contradictedLabel: contradicted ? plain(contradicted.label) : null,
         contradictedSupport
       }
     })
@@ -125,22 +137,12 @@ function buildProbeViewModels(
  * an axis colliding with itself.
  */
 function pairNarrative(pair: CollisionPairSummary, probes: ProbeViewModel[]): string {
-  const value = pair.shared_pole.label
-  const qualify = (p: ProbeViewModel) => `${p.opposingLabel} (${p.opposingAxisName})`
-  const protectedAgainst = probes.filter(p => p.outcome === 'protected').map(qualify)
-  const tradedFor = probes.filter(p => p.outcome === 'traded').map(qualify)
-
-  if (pair.classification === 'cross_pressured') {
-    return `You protected ${value} when it collided with ${protectedAgainst.join(' and ')}, ` +
-      `but gave it up for ${tradedFor.join(' and ')}. The framing, not the value, decided.`
-  }
-  if (pair.classification === 'aligned' && pair.direction > 0) {
-    return `Whether ${value} was priced against ${probes.map(qualify).join(' or ')}, you protected it.`
-  }
-  if (pair.classification === 'aligned' && pair.direction < 0) {
-    return `Under both framings you traded ${value} away — to ${probes.map(qualify).join(' and to ')}.`
-  }
-  return `Not enough decisive answers to read a pattern for ${value} in this collision.`
+  const value = plain(pair.shared_pole.label)
+  const win=probes.find(p=>p.outcome==='protected')
+  const loss=probes.find(p=>p.outcome==='traded')
+  if(pair.classification==='inconclusive')return 'There is no clear pattern across the two choices.'
+  if(win&&loss)return 'You chose '+value.toLowerCase()+' over '+win.opposingLabel.toLowerCase()+', but chose '+loss.opposingLabel.toLowerCase()+' over '+value.toLowerCase()+'.'
+  return value+(win?' came first in both decisions.':' gave way in both decisions.')
 }
 
 export function buildCollisionPairViewModel(
@@ -158,7 +160,7 @@ export function buildCollisionPairViewModel(
     pairId: pair.pair_id,
     axisA: pair.axis_a,
     axisB: pair.axis_b,
-    sharedLabel: pair.shared_pole.label,
+    sharedLabel: plain(pair.shared_pole.label),
     sharedAxisId: pair.shared_pole.axis_id,
     sharedAxisName: pair.shared_pole.axis_name,
     otherAxisName,

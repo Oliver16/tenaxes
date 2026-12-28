@@ -25,7 +25,7 @@ export function ResultsExploreCards({
       href: `${base}/conflicts`,
       title: 'Value conflicts',
       description: decisiveConflicts > 0
-        ? `${decisiveConflicts} decisive collision pair${decisiveConflicts !== 1 ? 's' : ''} — which value wins when two of yours collide.`
+        ? `${decisiveConflicts} clear tradeoff${decisiveConflicts !== 1 ? 's' : ''} — which value wins when two of yours collide.`
         : 'Which value wins when two of yours collide.'
     },
     {
@@ -37,13 +37,18 @@ export function ResultsExploreCards({
       href: `${base}/types`,
       title: 'Political types',
       description: 'The full archetype distribution and why each one matched.'
+    },
+    {
+      href: base+'/people',
+      title: 'People matches',
+      description: 'Compare shared answers with historical figures and see the sources.'
     }
   ]
 
   return (
     <section className="bg-white rounded-xl shadow-lg p-6">
       <h2 className="text-xl font-bold text-gray-800 mb-4">Explore deeper</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map(card => (
           <Link
             key={card.href}

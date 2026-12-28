@@ -9,7 +9,8 @@ const TABS = [
   { slug: 'axes', label: 'Axes' },
   { slug: 'conflicts', label: 'Value conflicts' },
   { slug: 'consistency', label: 'Ideals vs. practice' },
-  { slug: 'types', label: 'Political types' }
+  { slug: 'types', label: 'Political types' },
+  { slug: 'people', label: 'People matches' }
 ] as const
 
 const AI_TAB = { slug: 'analysis', label: DEEPER_ANALYSIS_LABEL } as const
@@ -32,7 +33,7 @@ export function ResultsSubnav({
 
   return (
     <nav aria-label="Result sections" className="-mx-4 px-4 overflow-x-auto">
-      <ul className="flex gap-1 border-b border-gray-200 min-w-max">
+      <ul className="flex flex-wrap gap-1 border-b border-gray-200">
         {tabs.map(tab => {
           const active = isActive(tab.slug)
           return (

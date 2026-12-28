@@ -1,0 +1,69 @@
+import {BANK_ITEMS,BANK_VERSION} from '../question-bank'
+import {AXES} from '../instrument'
+
+type Evidence={source:string,period:string,basis:string,reason:string,answers:Record<string,number|undefined>}
+type Answers = Record<number,number|null|undefined>
+type Candidate = {
+  name:string
+  context:string
+  era:string
+  answers:Answers
+  review:string
+  evidence?:Evidence[]
+}
+
+export function historicalCoverage(responses:Answers, version:string|null, pool:Candidate[], preview=false,provisional=false) {
+  if (version !== BANK_VERSION || version !== 'v2.2') return []
+  return pool.flatMap(person=>{
+    if (person.review !== 'approved' && !(provisional && person.review==='provisional') && !(preview && person.review==='pending')) return []
+    const shared = BANK_ITEMS.flatMap(({id,axis})=>{
+      const user = responses[id], estimate = person.answers[id]
+      if (typeof user!=='number' || typeof estimate!=='number' ||
+          !Number.isInteger(user) || !Number.isInteger(estimate) ||
+          Math.abs(user)>2 || Math.abs(estimate)>2) return []
+      return [{id,axis,user,estimate,gap:Math.abs(user-estimate)}]
+    })
+    const byAxis = new Map<string,number[]>()
+    for(const pair of shared) {
+      const gaps=byAxis.get(pair.axis)??[]
+      gaps.push(pair.gap)
+      byAxis.set(pair.axis,gaps)
+    }
+    const dimensions=byAxis.size
+    const supported=[...byAxis.values()].filter(gaps=>gaps.length>=2)
+    const ids=new Set(shared.map(q=>q.id))
+    const sources=new Set(person.evidence?.filter(row=>Object.keys(row.answers).some(id=>ids.has(+id))).map(row=>row.source.split('#')[0]))
+    if(shared.length<5 || dimensions<3 || sources.size<2) return []
+    const strict=shared.length>=24 && dimensions>=8 && supported.length>=6 && sources.size>=5
+    const meanGap=strict
+      ? supported.reduce((sum,gaps)=>sum+gaps.reduce((a,b)=>a+b,0)/gaps.length,0)/supported.length
+      : null
+    return [{...person,shared,dimensions,similarity:meanGap===null?null:100-25*meanGap,
+      scoredDimensions:strict?supported.length:0,sourceCount:sources.size}]
+  })
+}
+
+export function historyTiers(responses:Answers, version:string|null, pool:Candidate[], preview=false,provisional=false) {
+  const covered=historicalCoverage(responses,version,pool,preview,provisional)
+  const strict=covered.flatMap(m=>m.similarity===null?[]:[{...m,similarity:m.similarity}])
+    .sort((a,b)=>b.similarity-a.similarity || b.shared.length-a.shared.length || a.name.localeCompare(b.name))
+  const topics=covered.filter(m=>m.similarity===null).sort((a,b)=>a.name.localeCompare(b.name))
+  return {strict,topics}
+}
+
+
+export type Match=ReturnType<typeof historyTiers>['strict'][number]
+export function extremes(matches: Match[]) {
+  const count=Math.min(5,Math.floor(matches.length/2))
+  if(!count||matches[0].similarity===matches[matches.length-1].similarity)return []
+  return [matches.slice(0,count),matches.slice(-count).reverse()]
+}
+
+export function drivers(match: Match) {
+  return Object.values(AXES).flatMap(axis=>{
+    const pairs=match.shared.filter(p=>p.axis===axis.id)
+    if(pairs.length<2)return []
+    const score=100-25*pairs.reduce((sum,p)=>sum+p.gap,0)/pairs.length
+    return [{axis:axis.id,name:axis.name,count:pairs.length,score}]
+  }).sort((a,b)=>b.score-a.score||b.count-a.count)
+}

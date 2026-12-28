@@ -131,17 +131,6 @@
   .compare-groups button {font-size:12px}
 }
 
-.people-card {background:#fff;color:#211e31;border:1px solid #ded9eb;border-radius:18px;padding:clamp(18px,3vw,44px)}
-.people-card small {color:#573be4;font:11px monospace;letter-spacing:.1em;text-transform:uppercase}
-.people-card h3 {font-size:clamp(19px,1.7vw,28px);line-height:1.22;letter-spacing:-.035em;margin:14px 0 20px}
-.people-options,.people-row>div {display:flex;justify-content:space-between;gap:8px}
-.people-options button {flex:1;border:1px solid #d6cfe6;border-radius:30px;padding:11px 4px;font-size:14px}
-.people-options button:hover {background:#f2efff}
-.people-options button[aria-pressed=true] {background:#5436ce;color:white}
-.people-row {margin-top:18px;padding-top:18px;border-top:1px solid #e1dfeb}
-.people-row span,.people-card>p {font-size:14px;color:#006c66;font-weight:600}
-.people-row p {font-size:15px;line-height:1.5;color:#514d62;margin-top:5px}
-.people-row a {color:#573be4;text-decoration:underline;white-space:nowrap}
 #people {border-bottom:1px solid #dfdae9}
 
 .launch-header .site-row button.sign-out,.paper button.sign-out {
@@ -155,3 +144,61 @@
 
 .results-paper .analysis-panel .text-cyan-200 {color:#006760}
 .results-paper .analysis-light .text-white {color:#191722}
+
+.people-ranking {color:#1d192e;scroll-margin-top:24px}
+.results-paper .people-ranking {padding:clamp(16px,3vw,36px);background:white;border:1px solid #ded9eb;border-radius:14px}
+.people-ranking h2 {font-size:30px}
+.people-ranking p,.rank-caption,.rank-meta {color:#575169;font-size:14px;line-height:1.55;margin-top:8px}
+.rank-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,72px);margin-top:24px}
+.rank-columns>div {--accent:#00776f}
+.rank-columns>div+div {--accent:#613ac7}
+.rank-columns h3 {font-size:clamp(23px,2vw,34px);letter-spacing:-.045em;font-weight:500;margin-bottom:14px;color:var(--accent)}
+.rank-row {display:block;border-top:1px solid #ddd9e7;scroll-margin-top:18px}
+.rank-row summary,.ex a.rank-row {display:block;list-style:none;cursor:pointer;padding:16px 0}
+.rank-row summary::-webkit-details-marker {display:none}
+.rank-row summary:hover,.rank-row[open] summary,.ex a.rank-row:hover {color:var(--accent)}
+.rank-name,.rank-meta {display:flex;align-items:baseline;gap:10px}
+.rank-name {font-size:clamp(17px,1.4vw,23px);letter-spacing:-.03em}
+.rank-name>span,.rank-name b small {font:12px monospace;color:#655d76;letter-spacing:0}
+.rank-name b,.rank-meta b {margin-left:auto;white-space:nowrap;color:var(--accent);font-weight:600}
+.rank-scale {display:block;height:5px;background:#eae8f0;border-radius:8px;overflow:hidden;margin:9px 0}
+.rank-scale i {display:block;height:100%;background:var(--accent);border-radius:8px}
+.rank-caption,.rank-meta {font-size:13px}
+.rank-meta {margin-top:4px}
+.rank-breakdown h4 {margin:14px 0 6px;font-weight:600}
+.rank-breakdown>div {display:grid;grid-template-columns:1.6fr 1fr 28px;align-items:center;gap:10px;font-size:13px}
+.rank-breakdown b {text-align:right}
+.rank-method {border-top:1px solid #ddd9e7;padding-top:18px;margin-top:18px;font-size:14px}
+.rank-method summary {cursor:pointer;font-weight:600}
+@media(max-width:790px){.rank-columns{grid-template-columns:minmax(0,1fr)}}
+
+.people-link {display:inline-block;font-weight:600;color:#5534c2;margin:0 0 12px}
+@media(max-width:720px){.results-paper header nav a{padding:8px;font-size:13px}}
+
+.tradeoffs h2 {font-size:clamp(34px,4vw,56px)}
+.tradeoffs>p,.tradeoffs details {font-size:15px;color:#514d62;line-height:1.55}
+.tradeoffs summary {cursor:pointer;color:#5539ac;font-weight:600}
+.trade-filters,.trade-nav {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tradeoffs :is(button,select) {font-size:14px;border-radius:24px;min-height:42px;border:1px solid #d8d4e2;background:white;padding:8px 14px;max-width:100%}
+.tradeoffs button b {margin-left:4px}
+.tradeoffs button:is(:hover,[aria-pressed=true]),.trade-nav button:last-child {color:white;background:#211933}
+.tradeoffs button:disabled {opacity:.4}
+.trade-focus {padding:clamp(14px,2.6vw,32px);background:#fff;border:1px solid #e0dcea;border-radius:18px;margin-bottom:18px}
+.trade-nav {display:grid;grid-template-columns:auto minmax(0,1fr) auto;margin-top:0}
+.trade-nav select {width:100%;text-align:center;color:#493395;background:#f4f1ff}
+.trade-focus h3 {font-size:clamp(23px,2.6vw,39px);line-height:1.12;letter-spacing:-.04em;max-width:36em;margin:26px 0}
+.trade-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trade-grid article {background:#f8f7fb;border:1px solid #e8e3f6;border-radius:14px;padding:clamp(14px,2vw,26px)}
+.trade-grid small {display:block;font:12px/1.6 monospace;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px;color:#615575}
+.trade-grid dl div {display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:baseline;color:#006c66;padding:9px 0}
+.trade-grid dl div+div {color:#633bb0;border-top:1px solid #ddd9eb}
+.trade-grid dt {font-size:13px}
+.trade-grid dd {font-size:19px;font-weight:600;letter-spacing:-.025em}
+.trade-grid p,.trade-grid details {margin-top:16px;line-height:1.5}
+.trade-gap {background:#eae5ff;border-radius:9px;padding:13px;color:#42257a;font-size:14px}
+@media(max-width:760px){
+ .trade-grid {grid-template-columns:1fr}
+ .tradeoffs :is(button,select){font-size:13px;padding:7px 10px}
+ .trade-nav select {grid-row:1;grid-column:1/-1}
+ .trade-nav button:last-child {grid-column:3}
+}

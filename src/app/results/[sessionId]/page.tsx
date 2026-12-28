@@ -1,4 +1,3 @@
-import PeopleMatch from '@/components/PeopleMatch'
 import SignaturePreview from '@/components/SignaturePreview'
 import { waveSamples } from '@/lib/results/wave'
 import ProfileExplorer from '@/components/results/ProfileExplorer'
@@ -83,6 +82,9 @@ export default async function ResultsOverviewPage({
         <span className="mt-2 block text-lg font-semibold text-white">See how the sample answers fit together</span></span>
         <span aria-hidden="true" className="text-2xl text-cyan-200">→</span>
       </Link>}
+      {bankVersion==='v2.2' && <Link className="analysis-light flex items-center justify-between gap-4 p-6" href={'/results/'+params.sessionId+'/people'}>
+        <span><strong className="block text-xl">People matches</strong><span className="text-sm">Your closest and farthest historical matches, with the answers behind each score.</span></span><span aria-hidden="true">&#8599;</span>
+      </Link>}
       <ProfileExplorer axes={[...coreAxes,...facets]} session={params.sessionId}
         samples={waveSamples(questions,analysis.responses)}
         ideals={conceptualScores.map(({axis_id,score})=>({axis_id,score}))}
@@ -116,10 +118,7 @@ export default async function ResultsOverviewPage({
       />
 
 
-      {bankVersion==='v2.2' && <section>
-        <h2 className="mb-3 text-2xl">People matches</h2>
-        <PeopleMatch profile answer={analysis.responses[339]}/>
-      </section>}
+
       <ResultsExploreCards
         sessionId={params.sessionId}
         axisCount={coreAxes.length + facets.length}

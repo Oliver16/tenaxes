@@ -1,4 +1,4 @@
-import PeopleMatch from '@/components/PeopleMatch'
+import {HistoricalMatches} from '@/components/results/HistoricalMatches'
 import Link from 'next/link'
 import {loadSampleResultAnalysis} from '@/lib/results/sample-result'
 import FloatingBegin from '@/components/FloatingBegin'
@@ -67,13 +67,14 @@ export default async function Home() {
         <Link href="/results/sample/analysis">Read the sample analysis &rarr;</Link>
       </div>
     </section>
-    <section id="people" className="ex-section ex-pair">
+    <section id="people" className="ex-section">
       <div className="ex-copy">
         <small>03 &nbsp; / &nbsp; People matches</small>
         <h2>Who in history <em>agrees with you?</em></h2>
-        <p>Take a position and compare it with two thinkers who disagreed. Broader profile matches are still under review.</p>
+        <p>See where the sample profile agrees and disagrees with figures across history. Open a name to explore the evidence.</p>
       </div>
-      <PeopleMatch/>
+      <Link className="people-link" href="/results/sample/people">Explore people matches &rarr;</Link>
+      <HistoricalMatches compact responses={sample.responses} version={sample.bankVersion}/>
     </section>
     <section className="ex-section ex-pair ex-end">
       <Timepiece/>
