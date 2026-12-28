@@ -130,5 +130,15 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
       <strong>{axis.name} <b>{signed(values[active]/100)}</b></strong>
       <span>↓ {axis.pole_negative} &nbsp; ↑ {axis.pole_positive}</span>
     </div>
+    <div className="live-touch-controls">
+      <label htmlFor="live-dimension">Adjust a dimension</label>
+      <select id="live-dimension" value={active} onChange={e=>{setPlaying(false);select(Number(e.target.value))}}>
+        {axes.map((a,i)=><option key={a.axis_id} value={i}>{a.name}</option>)}
+      </select>
+      <input type="range" min={-100} max={100} value={values[active]}
+        aria-label={axis.name+' score'} aria-valuetext={signed(values[active]/100)}
+        onChange={e=>change(active,Number(e.target.value))}/>
+      <div><span>{axis.pole_negative}</span><span>{axis.pole_positive}</span></div>
+    </div>
   </div>
 }
