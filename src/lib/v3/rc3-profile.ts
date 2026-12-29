@@ -1,6 +1,7 @@
+import {original,type Bank} from './bank'
 import definition from './rc3-definition.json'
-import agendaStems from './rc3-agenda-stems.json'
-import agendaOptions from './rc3-agenda-options.json'
+
+
 import {seededShuffle,seededShuffleSpaced} from '../shuffle'
 
 export const RC3_REVISION = definition.revision
@@ -27,7 +28,7 @@ export type Evidence = {
   reasons:string[]; exceptions:string[]; contraryScopes:string[]; scopes:string[];
   disposition?:string; boundary?:string;
 }
-const scopeItems=new Map(definition.scopes.map(s=>[s.id,definition.items.filter(q=>q.claimId===s.id)]))
+
 const scopeOwners=new Map(definition.roots.flatMap(r=>r.scopes.map(s=>[s,r.id] as const)))
 const isNumeric=(v:unknown):v is -2|-1|0|1|2=>typeof v==='number'&&[-2,-1,0,1,2].includes(v)
 const mean=(x:number[])=>x.length?x.reduce((n,v)=>n+v,0)/x.length:null
@@ -48,7 +49,7 @@ function stats(items:Item[], answers:OrdinaryResponses){
   return {observed,total:items.length,unsure,skipped,score,contexts:ctx.size,positiveContexts:cp.size,negativeContexts:cn.size,
     keyMeans,conceptual:c,applied:a,gap:conceptual.length>=2&&applied.length>=2&&kp.size===2&&ka.size===2&&c!==null&&a!==null?a-c:null}
 }
-function evaluate(id:string,name:string,positive:string,negative:string,scopes:string[],answers:OrdinaryResponses,root?:Root):Evidence{
+function evaluate(id:string,name:string,positive:string,negative:string,scopes:string[],answers:OrdinaryResponses,scopeItems:Map<string,Item[]>,root?:Root):Evidence{
   const items=scopes.flatMap(s=>scopeItems.get(s)??[]),s=stats(items,answers)
   const d=direction(s.score),p=direction(s.keyMeans[0]),n=direction(s.keyMeans[1]),reasons:string[]=[]
   const structural=stats(items,Object.fromEntries(items.map(q=>[q.slot,0])))
@@ -70,15 +71,21 @@ function evaluate(id:string,name:string,positive:string,negative:string,scopes:s
   if(s.gap!==null&&Math.abs(s.gap)>=.30)reasons.push('Principle and applied readings differ; inspect the cases and their stakes.')
   return {id,name,positive,negative,...s,descriptiveDirection:d,supportedDirection:supported,status,reasons,exceptions,contraryScopes,scopes,disposition:root?.disposition,boundary:root?.boundary}
 }
-export function interpretRc3(answers:OrdinaryResponses){
-  const scopes=definition.scopes.map(s=>evaluate(s.id,s.id,s.positive,s.negative,[s.id],answers))
-  const commitments=definition.roots.map(r=>evaluate(r.id,r.name,r.positive,r.negative,r.scopes,answers,r))
+export function interpretRc3(answers:OrdinaryResponses,bank:Bank=original){
+ const scopeItems=new Map<string,Item[]>()
+ for(const q of bank.items){
+  const list=scopeItems.get(q.claimId)??[]
+  list.push(q)
+  scopeItems.set(q.claimId,list)
+ }
+  const scopes=definition.scopes.map(s=>evaluate(s.id,s.id,s.positive,s.negative,[s.id],answers,scopeItems))
+  const commitments=definition.roots.map(r=>evaluate(r.id,r.name,r.positive,r.negative,r.scopes,answers,scopeItems,r))
   const covered=new Set(definition.roots.flatMap(r=>r.scopes))
   const unpooled=scopes.filter(s=>!covered.has(s.id))
-  const numeric=definition.items.map(q=>answers[q.slot]).filter(isNumeric)
+  const numeric=bank.items.map(q=>answers[q.slot]).filter(isNumeric)
   const allSame=numeric.length>0&&numeric.every(v=>v===numeric[0])
   const agree=numeric.filter(v=>v>0).length
-  return {revision:RC3_REVISION,commitments,scopes,unpooled,quality:{observed:numeric.length,total:RC3_ORDINARY,unsure:definition.items.filter(q=>answers[q.slot]===null).length,skipped:definition.items.filter(q=>answers[q.slot]==='skip').length,agree,allSame}}
+  return {revision:RC3_REVISION,commitments,scopes,unpooled,quality:{observed:numeric.length,total:bank.items.length,unsure:bank.items.filter(q=>answers[q.slot]===null).length,skipped:bank.items.filter(q=>answers[q.slot]==='skip').length,agree,allSame}}
 }
 export type Rc3Profile=ReturnType<typeof interpretRc3>
 // Display-family membership is not always evidence of the family's named pole.
@@ -88,17 +95,17 @@ const separateAxisScopes=new Set([
   'membership.admission','membership.refugee_need','membership.naturalization','membership.deportation','membership.birthright',
   'nature.habitat','nature.animal','nature.climate','ethics.universalism','democracy.legitimacy',
 ])
-export function rc3DimensionSummary(family:string,answers:OrdinaryResponses,profile:Rc3Profile){
-  const items=definition.items.filter(q=>q.displayFamily===family&&!separateAxisScopes.has(q.claimId))
+export function rc3DimensionSummary(family:string,answers:OrdinaryResponses,profile:Rc3Profile,bank:Bank=original){
+  const items=bank.items.filter(q=>q.displayFamily===family&&!separateAxisScopes.has(q.claimId))
   const scoped=profile.scopes.filter(s=>items.some(q=>q.claimId===s.id))
   const directions=scoped.filter(s=>s.observed>0).map(s=>s.descriptiveDirection)
   return {...stats(items,answers),mixed:directions.includes(1)&&directions.includes(-1),
     separate:profile.scopes.filter(s=>definition.scopes.some(d=>d.id===s.id&&d.displayFamily===family)&&separateAxisScopes.has(s.id)).length}
 }
-export function rc3Alignment(profile:Rc3Profile,answers:OrdinaryResponses){
+export function rc3Alignment(profile:Rc3Profile,answers:OrdinaryResponses,bank:Bank=original){
   const comparable=profile.commitments.filter(e=>{
     if(e.gap===null||e.disposition==='Revise/withhold')return false
-    const items=definition.items.filter(q=>e.scopes.includes(q.claimId))
+    const items=bank.items.filter(q=>e.scopes.includes(q.claimId))
     return ['conceptual','applied'].every(type=>{
       const register=items.filter(q=>q.itemType===type)
       return register.length>0&&register.filter(q=>isNumeric(answers[q.slot])).length/register.length>=.5
@@ -136,21 +143,21 @@ export function evaluatePatterns(profile:Rc3Profile,patterns:Rc3Pattern[],includ
 }
 
 export type PriorityPrompt={id:string;source:string;kind:'agenda'|'direct';topic:string;stem:string;left:string;right:string;reversed:boolean}
-export function rc3Order(seed:string){return seededShuffleSpaced([...definition.items],seed,q=>q.displayFamily)}
-export function rc3PrioritySchedule(seed:string):PriorityPrompt[]{
+export function rc3Order(seed:string,bank:Bank=original){return seededShuffleSpaced([...bank.items],seed,q=>q.displayFamily)}
+export function rc3PrioritySchedule(seed:string,bank:Bank=original):PriorityPrompt[]{
   const groups=Array.from({length:12},(_,i)=>definition.scenarios.filter(s=>s.sourceFamily===i+1))
   const chosen=groups.flatMap((g,i)=>seededShuffle(g,seed+'family'+i).slice(0,2))
   const make=(s:typeof chosen[number],kind:'agenda'|'direct'):PriorityPrompt=>{
-    const p=kind==='agenda'?{...s.agenda,...agendaOptions[s.id as keyof typeof agendaOptions]}:s.direct, reversed=seededShuffle([true,false],seed+kind+s.id)[0]
+    const p=bank.prompts.find(q=>q.id===(kind==='agenda'?'U':'')+s.id)!, reversed=seededShuffle([true,false],seed+kind+s.id)[0]
     return {id:(kind==='agenda'?'U':'D')+s.id+(reversed?'r':''),source:s.id,kind,topic:p.topic,
-      stem:kind==='agenda'?agendaStems[s.id as keyof typeof agendaStems]:s.direct.stem,
+      stem:p.stem,
       left:reversed?p.right:p.left,right:reversed?p.left:p.right,reversed}
   }
   return [...seededShuffle(chosen,seed+'agenda').map(s=>make(s,'agenda')),...seededShuffle(chosen,seed+'direct').map(s=>make(s,'direct'))]
 }
-export function rc3PriorityReport(seed:string,answers:Record<string,PriorityAnswer|undefined>,profile:Rc3Profile){
+export function rc3PriorityReport(seed:string,answers:Record<string,PriorityAnswer|undefined>,profile:Rc3Profile,bank:Bank=original){
   const scopes=new Map(profile.scopes.map(s=>[s.id,s]))
-  return rc3PrioritySchedule(seed).map(p=>{
+  return rc3PrioritySchedule(seed,bank).map(p=>{
     const scenario=definition.scenarios.find(s=>s.id===p.source)!,a=answers[p.id]
     const normalized=p.reversed?(typeof a==='number'?-a:a==='onlyA'?'onlyB':a==='onlyB'?'onlyA':a):a
     const options=scenario.options

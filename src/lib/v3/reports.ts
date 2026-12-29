@@ -23,7 +23,7 @@ export async function loadReport(id:string){
   if(!uuid(id))return null
   const who=await owner()
   if(!who)return null
-  const {data,error}=await supabaseAdmin.from(table).select('id,revision,wording,payload,snapshot,created_at').eq('id',id).match(who).maybeSingle()
+  const {data,error}=await supabaseAdmin.from(table).select('id,bank_edition,revision,wording,payload,snapshot,created_at').eq('id',id).match(who).maybeSingle()
   if(error)throw Error('Unable to load report')
   return data
 }

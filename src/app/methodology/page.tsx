@@ -1,3 +1,4 @@
+import {loadBank} from '@/lib/v3/bank-server'
 import {POLITICAL_PROFILES} from '@/lib/political-families'
 import {TENDENCIES} from '@/lib/political-profile'
 import {references} from '@/lib/archetype-sources'
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: 'How Polyaxis measures 18 political dimensions, scores conceptual and applied answers, analyzes value tradeoffs, and reports its limits.',
 }
 
-export const revalidate = 3600
+export const dynamic='force-dynamic'
 
 const coreAxes = Object.values(AXES).filter(axis => !('is_facet' in axis))
 const facetAxes = Object.values(AXES).filter(axis => 'is_facet' in axis)
@@ -44,11 +45,15 @@ function AxisTable({ axes, label }: { axes: typeof coreAxes; label: string }) {
 }
 
 export default async function MethodologyPage({searchParams}:{searchParams?:{version?:string}}) {
+  const edition=await loadBank()
   if(searchParams?.version!=='2')return <main className="paper min-h-screen px-4 py-10">
     <article className="mx-auto max-w-3xl space-y-6 rounded-xl bg-white p-6 leading-relaxed text-slate-800 sm:p-10">
       <h1 className="text-4xl">How Polyaxis works</h1>
-      <p>The survey asks 314 position questions and 48 priority questions. The 18 dimensions organize 91 narrower topics and 37 proposed groupings. These are descriptions of the answers you gave, with no population percentile or diagnostic claim.</p>
-      <h2 className="text-2xl">From answers to positions</h2>
+      <p>The survey asks {edition?.items.length} position questions and 48 priority questions. The 18 dimensions organize 91 narrower topics and 37 proposed groupings. These are descriptions of the answers you gave, with no population percentile or diagnostic claim.</p>
+      <h2 className="text-2xl">Survey versions</h2>
+<p>New surveys use edition {edition?.edition}. A saved draft keeps its original edition, including the wording, premises, topic assignments, scoring directions, question types and priority choices. Publishing affects new attempts. Previous reports and the original fictional examples keep their original questions. Comparisons with historical figures exclude revised statements and premises.</p>
+<p>Each edition uses the same scoring rules below. The publication checks cover unique questions, valid topics, priority pairs and preservation of the original minimum context coverage. They do not establish that new wording measures the intended belief. The original panel results do not validate later edits.</p>
+<h2 className="text-2xl">From answers to positions</h2>
       <p>Each position response r runs from −2 to +2. We calculate z = k × r / 2, where the key k is +1 or −1 so opposite wording points in the same direction. We average available z values with equal weight. Zero is neutral. Skips, uncertainty and missing answers are excluded and tracked separately.</p>
       <p>Answer by answer shows each item on a −100 to +100 scale. Dots on that chart show dimension means, excluding separate topics that do not measure the named poles. The signature plots the means of 37 commitments grouped by dimension. Each dot in the split view uses only its own register. A missing mean gets no marker.</p>
       <p>The homepage shows the same 37 commitments for 24 fictional respondents. “Leading lean” names the single corroborated position farthest from zero. It describes one view, not an overall political type. The report shows up to three such positions. On the homepage only, a hollow point on the center line marks missing data. It does not count as a neutral response or enter the ranking. The animation between profiles is illustrative. Dragging a point simulates a new score without changing answers. Edited nonzero scores compete with the remaining corroborated positions, with the most recently moved point winning ties. Resume restores the example.</p>

@@ -1,3 +1,4 @@
+import {original} from './bank'
 import {rc3ConflictOrder, type PriorityAnswer} from './rc3-profile'
 
 type Group = ReturnType<typeof rc3ConflictOrder>[number]
@@ -80,9 +81,14 @@ export function preferredSide(a:PriorityAnswer|number|undefined){
   return a==='onlyA'?0:a==='onlyB'?1:null
 }
 
+function directLabels(d:Group['d']):[string,string]{
+ const initial=original.prompts.find(p=>p.id===d.source)
+ const sides:[string,string]=d.reversed?[d.right,d.left]:[d.left,d.right]
+ return initial&&initial.left===sides[0]&&initial.right===sides[1]?labels[d.source]:sides
+}
 export function summarizePriorities(groups:Group[],demo=false){
   const rows=groups.map(({d,a,changed})=>({
-    d,a,changed,conflict:d.bothBacked&&!demo,labels:labels[d.source],choice:preferredSide(d.normalized)
+    d,a,changed,conflict:d.bothBacked&&!demo,labels:directLabels(d),choice:preferredSide(d.normalized)
   }))
   const patterns=Object.entries(themes).map(([name,ids])=>{
     const options=ids.split(' ')

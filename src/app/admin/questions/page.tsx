@@ -182,10 +182,10 @@ export default function QuestionsAdminPage() {
         <div className={styles.header}>
           <nav>
             <button aria-current={browse ? 'page' : undefined} onClick={() => setBrowse(true)}>
-              Current survey
+              Live question bank
             </button>
             <button aria-current={!browse ? 'page' : undefined} onClick={() => setBrowse(false)}>
-              Bank editor
+              Legacy banks
             </button>
           </nav>
         </div>
@@ -194,8 +194,7 @@ export default function QuestionsAdminPage() {
         ) : (
           <>
             <p className={styles.notice}>
-              This editor manages database banks. Publishing here does not change the current survey, which
-              ships with the app.
+              This editor only manages earlier surveys. Use Live question bank to publish changes to the current survey.
             </p>
             <header className="mb-5 flex flex-wrap gap-3 justify-between items-center">
               <h2 className="text-2xl">Database bank · {bankVersion}</h2>

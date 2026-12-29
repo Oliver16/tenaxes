@@ -1,14 +1,16 @@
 'use client'
+import {useSurveyBank} from './SurveyBank'
 import {useState} from 'react'
 import {AXES} from '@/lib/instrument'
-import {rc3Bank,rc3DimensionSummary,type OrdinaryResponses,type Rc3Profile} from '@/lib/v3/rc3-profile'
+import {rc3DimensionSummary,type OrdinaryResponses,type Rc3Profile} from '@/lib/v3/rc3-profile'
 
 const teal='#087c76', violet='#7952c6', amber='#b65a06'
 const show=(v:number|null)=>v===null?'No data':(v>0?'+':'')+Math.round(v*100)
 export default function Rc3Answers({answers,profile,onSelect}:{answers:OrdinaryResponses;profile:Rc3Profile;onSelect:(id:string)=>void}){
+  const bank=useSurveyBank()
   const [split,setSplit]=useState(false)
   const [focus,setFocus]=useState('C2')
-  const groups=Object.values(AXES).map(axis=>({axis,stats:rc3DimensionSummary(axis.id,answers,profile),items:rc3Bank.items.filter(q=>q.displayFamily===axis.id)}))
+  const groups=Object.values(AXES).map(axis=>({axis,stats:rc3DimensionSummary(axis.id,answers,profile,bank),items:bank.items.filter(q=>q.displayFamily===axis.id)}))
   const {axis,stats}=groups.find(g=>g.axis.id===focus)??groups[0]
   return <section className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
     <h2 className="text-2xl">Answer by answer</h2>

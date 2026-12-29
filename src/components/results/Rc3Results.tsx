@@ -1,4 +1,6 @@
 'use client'
+import {SurveyBank,useSurveyBank} from './SurveyBank'
+import {original,type Bank} from '@/lib/v3/bank'
 
 import {useId,useMemo,useRef,useState} from 'react'
 import Link from 'next/link'
@@ -71,11 +73,12 @@ function Marker({score,compact=false}:{score:number|null;compact?:boolean}){
   </div>
 }
 function DimensionSummary({positions,answers,profile,onSelect}:{positions:Evidence[];answers:OrdinaryResponses;profile:Rc3Profile;onSelect:(id:string)=>void}){
+  const bank=useSurveyBank()
   return <section className="rounded-xl bg-white shadow-sm p-5 sm:p-7">
     <h2 className="text-3xl">Your 18 dimensions</h2><p className="mt-2 text-sm text-slate-600">Each score summarizes answers relevant to the two named poles. Mixed factors are flagged, and distinct positions are kept separate. Open a dimension to see all of its evidence.</p>
     <div className="mt-6 grid md:grid-cols-2 md:gap-x-9">
       {families.map(f=>{
-        const group=positions.filter(e=>inFamily(e,f.id)),summary=rc3DimensionSummary(f.id,answers,profile)
+        const group=positions.filter(e=>inFamily(e,f.id)),summary=rc3DimensionSummary(f.id,answers,profile,bank)
         return <button type="button" key={f.id} onClick={()=>onSelect(f.id)} className="min-w-0 border-t border-[#e4dfea] py-4 text-left hover:bg-violet-50/50 group">
           <div className="flex items-start gap-3"><span className="mt-0.5 text-xs font-mono font-semibold text-violet-700 w-8 shrink-0">{f.id}</span><div className="min-w-0 flex-1"><h3 className="font-semibold text-slate-900">{f.name}</h3><p className="text-xs text-slate-500 mt-1">{summary.observed}/{summary.total} summary answers · {group.length} factors</p></div><strong className={"font-mono text-2xl sm:text-3xl font-bold tabular-nums "+scoreTone(summary.score)}>{signed(summary.score)}</strong><span className="text-violet-700 text-lg group-hover:translate-x-0.5 transition-transform" aria-hidden="true">›</span></div>
           <div className="ml-11 mt-3"><p className={"mb-3 text-base font-bold "+scoreTone(summary.score)}>{summary.score===null?'No numeric answers':Math.abs(summary.score)<.15?'Near the midpoint':summary.score>0?f.pole_positive:f.pole_negative}</p><Marker score={summary.score}/><div className="mt-3 flex justify-between gap-3 text-sm"><span className={poleTone(summary.score,-1)}>{f.pole_negative}</span><span className={"text-right "+poleTone(summary.score,1)}>{f.pole_positive}</span></div><div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">{summary.mixed&&<span className="text-amber-800">Mixed factor directions</span>}{summary.separate>0&&<span className="text-slate-500">{summary.separate} distinct {summary.separate===1?'topic':'topics'} in detail</span>}</div></div>
@@ -326,6 +329,7 @@ function PatternOverlay({evaluations,commitments,preferred,onInspect}:{evaluatio
   </section>
 }
 function EvidenceRow({e,subtopics,answers,highlight=false}:{e:Evidence;subtopics:Evidence[];answers:OrdinaryResponses;highlight?:boolean}){
+  const bank=useSurveyBank()
   return <details className={'group border-b border-[#e5e0eb] last:border-b-0 '+(highlight?'bg-[#f8f6ff]':'')}>
     <summary className="list-none cursor-pointer py-4 px-1 sm:px-3 flex items-start gap-3 [&::-webkit-details-marker]:hidden">
       <div className="min-w-0 flex-1">
@@ -344,7 +348,7 @@ function EvidenceRow({e,subtopics,answers,highlight=false}:{e:Evidence;subtopics
         <summary className="cursor-pointer font-semibold text-violet-700">Specific positions and question evidence</summary>
         <p className="mt-3 text-xs text-slate-500">Oriented wording means: {e.keyMeans.map(signed).join(' / ')}. These describe answers, not confidence. Concepts {signed(e.conceptual)} · Applications {signed(e.applied)}{e.gap!==null?' · Gap '+signed(e.gap):' · No comparable gap'}</p>
         {subtopics.map(c=><div key={c.id} className="mt-4 border-t border-gray-200 pt-3"><p className="font-medium">{position(c)}</p><p className="text-xs text-slate-500">{c.observed}/{c.total} answers · {statusText[c.status]}</p>
-          <details className="mt-2"><summary className="cursor-pointer text-xs text-violet-700">Show underlying answers</summary>{rc3Bank.items.filter(q=>q.claimId===c.id).map(q=><div key={q.slot} className="mt-3 border-l-2 border-[#e5def7] pl-3"><p>{q.question}</p>{q.premise&&<p className="text-xs text-slate-500 mt-1">{q.premise}</p>}<p className="text-xs font-medium text-violet-800 mt-1">{answerLabel(answers[q.slot])}</p></div>)}</details>
+          <details className="mt-2"><summary className="cursor-pointer text-xs text-violet-700">Show underlying answers</summary>{bank.items.filter(q=>q.claimId===c.id).map(q=><div key={q.slot} className="mt-3 border-l-2 border-[#e5def7] pl-3"><p>{q.question}</p>{q.premise&&<p className="text-xs text-slate-500 mt-1">{q.premise}</p>}<p className="text-xs font-medium text-violet-800 mt-1">{answerLabel(answers[q.slot])}</p></div>)}</details>
         </div>)}
       </details>
     </div>
@@ -352,10 +356,14 @@ function EvidenceRow({e,subtopics,answers,highlight=false}:{e:Evidence;subtopics
 }
 const tabs=[['overview','Overview'],['positions','Positions'],['priorities','Value priorities'],['practice','Ideals vs. practice'],['types','Political types'],['people','People matches'],['analysis','Deeper analysis']] as const
 type Tab=typeof tabs[number][0]
-export default function Rc3Results({answers,priority,seed,patterns=rc3CandidatePatterns,sample,savedProfile,initialTab='overview'}:{answers:OrdinaryResponses;priority:Record<string,PriorityAnswer|undefined>;seed:string;patterns?:Rc3Pattern[];sample?:string;savedProfile?:Rc3Profile;initialTab?:Tab}){
-  const profile=useMemo(()=>savedProfile??interpretRc3(answers),[answers,savedProfile])
-  const alignment=useMemo(()=>rc3Alignment(profile,answers),[profile,answers])
-  const priorityReport=useMemo(()=>rc3PriorityReport(seed,priority,profile),[seed,priority,profile])
+export default function Rc3Results({bank=original,...props}:Parameters<typeof ResultBody>[0]&{bank?:Bank}){
+return <SurveyBank.Provider value={bank}><ResultBody {...props}/></SurveyBank.Provider>
+}
+function ResultBody({answers,priority,seed,patterns=rc3CandidatePatterns,sample,savedProfile,initialTab='overview'}:{answers:OrdinaryResponses;priority:Record<string,PriorityAnswer|undefined>;seed:string;patterns?:Rc3Pattern[];sample?:string;savedProfile?:Rc3Profile;initialTab?:Tab}){
+  const bank=useSurveyBank()
+  const profile=useMemo(()=>savedProfile??interpretRc3(answers,bank),[answers,savedProfile,bank])
+  const alignment=useMemo(()=>rc3Alignment(profile,answers,bank),[profile,answers,bank])
+  const priorityReport=useMemo(()=>rc3PriorityReport(seed,priority,profile,bank),[seed,priority,profile,bank])
   const priorities=priorityReport.filter(p=>p.answer!==undefined)
   const matches=useMemo(()=>evaluatePatterns(profile,patterns,true),[profile,patterns])
   const [tab,setTab]=useState<Tab>(initialTab)
@@ -472,7 +480,7 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
           <h4 className="font-semibold">{title(e)}</h4>
           <p className="mt-2 text-sm">{hasSplit(e)||e.status==='mixed'?'Your response pattern varies by context or wording. Explore the specific issues before drawing a conclusion.':position(e)}</p>
           {e.gap!==null&&Math.abs(e.gap)>=.30&&<p className="mt-2 text-sm text-slate-700">Principles {signed(e.conceptual)}; applied choices {signed(e.applied)}. The {Math.abs(Math.round(e.gap*100))}-point difference may reflect the situations or costs described.</p>}
-          <details className="mt-3 text-sm"><summary className="cursor-pointer font-semibold text-violet-700">Compare supporting answers</summary>{rc3Bank.items.filter(q=>e.scopes.includes(q.claimId)).map(q=><div key={q.slot} className="mt-3 border-l-2 border-violet-200 pl-3"><p className="text-xs text-slate-500">{q.itemType==='conceptual'?'Principle':'Applied'} · Q{q.slot}</p><p>{q.question}</p>{q.premise&&<p className="text-slate-600">{q.premise}</p>}<strong className="block mt-1 text-violet-800">{answerLabel(answers[q.slot])}</strong></div>)}</details>
+          <details className="mt-3 text-sm"><summary className="cursor-pointer font-semibold text-violet-700">Compare supporting answers</summary>{bank.items.filter(q=>e.scopes.includes(q.claimId)).map(q=><div key={q.slot} className="mt-3 border-l-2 border-violet-200 pl-3"><p className="text-xs text-slate-500">{q.itemType==='conceptual'?'Principle':'Applied'} · Q{q.slot}</p><p>{q.question}</p>{q.premise&&<p className="text-slate-600">{q.premise}</p>}<strong className="block mt-1 text-violet-800">{answerLabel(answers[q.slot])}</strong></div>)}</details>
           <details className="mt-4 border border-violet-200 rounded-lg p-3 text-sm"><summary className="cursor-pointer font-semibold text-violet-800">A follow-up question</summary><p className="mt-2">What conditions would change your answer on {title(e).toLowerCase()}? Are there circumstances where the other position would take precedence, or does your answer depend on how the question is framed?</p></details>
         </article>):<p className="mt-3 text-sm text-slate-600">No major register gap or scope-level split stood out.</p>
       })()}

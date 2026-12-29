@@ -1,8 +1,9 @@
+import {original,type Bank} from './v3/bank'
 import { empty, tally, type Item } from './item-stats'
 import { aggregateByDay, computeAxisAggregates } from './analytics-utils'
 import {
   rc3Bank,
-  RC3_REVISION,
+
   rc3Order,
   interpretRc3,
   rc3PriorityReport,
@@ -89,9 +90,9 @@ function priorities(records: Evidence[]) {
   }
 }
 export type Input = { created_at: string; payload: Submission }
-export function report(rows: Input[], now: Date) {
-  const bank = RC3_REVISION
-  const questions = rc3Bank.items.map((q) => {
+export function report(rows: Input[], now: Date,edition:Bank=original) {
+  const bank = String(edition.edition)
+  const questions = edition.items.map((q) => {
     const root = rc3Bank.roots.find((r) => r.scopes.includes(q.claimId))
     const scope = rc3Bank.scopes.find((s) => s.id === q.claimId)!
     return {
@@ -135,9 +136,9 @@ export function report(rows: Input[], now: Date) {
     for (const [id, x] of Object.entries(ordinary))
       if (x === 'skip') skipped_ids.push(+id)
       else if (x !== undefined) responses[+id] = x
-    const profile = interpretRc3(ordinary)
+    const profile = interpretRc3(ordinary,edition)
     profiles.push(profile)
-    const trace = rc3PriorityReport(seed, priority, profile)
+    const trace = rc3PriorityReport(seed, priority, profile,edition)
     const comparisons = trace.flatMap((p) => {
       if (p.kind !== 'direct' || typeof p.normalized !== 'number' || !p.normalized) return []
       const v = trace.find((a) => a.kind === 'agenda' && a.source === p.source)?.normalized
@@ -157,7 +158,7 @@ export function report(rows: Input[], now: Date) {
       skipped_ids,
       bank_version: bank,
       created_at,
-      question_order: rc3Order(seed).map((q) => q.slot),
+      question_order: rc3Order(seed,edition).map((q) => q.slot),
     }
   })
   const grouped = new Map<string, number[]>()
@@ -319,6 +320,8 @@ export function report(rows: Input[], now: Date) {
   }
 }
 export type Report = ReturnType<typeof report> & {
+  editions: number[]
+  edition: number
   total: number
   generated: string
   days: number

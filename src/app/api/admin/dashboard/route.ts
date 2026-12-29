@@ -1,3 +1,4 @@
+import { editionList, loadBank } from '@/lib/v3/bank-server'
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-auth'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -19,11 +20,16 @@ export async function GET(request: Request) {
   let total = 0,
     offset = 0
   try {
+    const editions = (await editionList()).map((r) => r.edition)
+    const edition = Number(new URL(request.url).searchParams.get('edition') || editions[0])
+    const bank = await loadBank(edition)
+    if (!bank) return NextResponse.json({ error: 'Unknown survey version' }, { status: 400 })
     do {
       const query = supabaseAdmin
         .from(table)
         .select('created_at,payload', { count: 'exact' })
         .neq('id', smokeTest)
+        .eq('bank_edition', edition)
         .eq('revision', RC3_REVISION)
         .eq('wording', RC3_PRIORITY_WORDING)
         .lte('created_at', generated)
@@ -40,12 +46,20 @@ export async function GET(request: Request) {
       total = count ?? 0
       if (!data.length) break
       for (const row of data) {
-        const payload = parseSubmission(row.payload)
+        const payload = parseSubmission(row.payload, bank)
         if (payload) rows.push({ payload, created_at: row.created_at })
       }
       offset += data.length
     } while (offset < Math.min(total, 2000))
-    const body: Report = { ...report(rows, now), generated, total, days, excluded: offset - rows.length }
+    const body: Report = {
+      ...report(rows, now, bank),
+      editions,
+      edition,
+      generated,
+      total,
+      days,
+      excluded: offset - rows.length,
+    }
     return NextResponse.json(body, { headers: { 'Cache-Control': 'private, no-store' } })
   } catch {
     return NextResponse.json({ error: 'Could not load current survey reports.' }, { status: 500 })

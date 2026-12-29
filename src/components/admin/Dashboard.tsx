@@ -486,6 +486,7 @@ export default function Dashboard({ initial = 'Overview' }: { initial?: View }) 
   const [view, setView] = useState(initial)
   const [query, setQuery] = useState('')
   const [metric, setMetric] = useState<Metric>('unsure')
+  const [edition,setEdition]=useState('')
   const [days, setDays] = useState('0')
   const [refresh, reload] = useState(0)
   const [data, setData] = useState<Report>()
@@ -501,7 +502,7 @@ export default function Dashboard({ initial = 'Overview' }: { initial?: View }) 
     const controller = new AbortController()
     setBusy(true)
     fail('')
-    fetch('/api/admin/dashboard?' + new URLSearchParams({ days }), {
+    fetch('/api/admin/dashboard?' + new URLSearchParams({ days,edition }), {
       signal: controller.signal,
       cache: 'no-store',
     })
@@ -517,7 +518,7 @@ export default function Dashboard({ initial = 'Overview' }: { initial?: View }) 
         if (!controller.signal.aborted) setBusy(false)
       })
     return () => controller.abort()
-  }, [allowed, loading, days, refresh, router])
+  }, [allowed, loading, days, edition, refresh, router])
   if (!allowed || loading) return null
   const jump: Jump = (v, q = '', m = 'unsure') => {
     setView(v)
@@ -541,7 +542,7 @@ export default function Dashboard({ initial = 'Overview' }: { initial?: View }) 
           </nav>
           {view !== 'Methodology Validation' && (
             <div className={styles.controls}>
-              <select aria-label="Date range" value={days} onChange={(e) => setDays(e.target.value)}>
+              <select aria-label="Survey version" value={edition||data?.edition||''} onChange={e=>{setEdition(e.target.value);setQuery('')}}>{data?.editions.map((n,i)=><option key={n} value={n}>Survey {n}{i===0?' · Current':''}</option>)}</select><select aria-label="Date range" value={days} onChange={(e) => setDays(e.target.value)}>
                 {[0, 7, 30, 90].map((n) => (
                   <option key={n} value={n}>
                     {n ? n + ' days' : 'All time'}

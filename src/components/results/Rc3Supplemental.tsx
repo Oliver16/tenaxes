@@ -1,17 +1,19 @@
 'use client'
+import {useSurveyBank} from './SurveyBank'
 
 import {useMemo,useState} from 'react'
 import ComparisonDetail from './ComparisonDetail'
-import {rc3People,rc3PeopleRoster,rc3PeopleGroups,comparableHistoricalItems} from '@/lib/v3/rc3-people'
+import {rc3People,rc3PeopleRoster,rc3PeopleGroups,historicalItems} from '@/lib/v3/rc3-people'
 import PriorityRelationships from './PriorityRelationships'
 import {summarizePriorities} from '@/lib/v3/rc3-priority-summary'
 import {rc3PrioritySchedule,rc3PriorityReport,rc3ConflictOrder,type OrdinaryResponses,type PriorityAnswer,type Rc3Profile} from '@/lib/v3/rc3-profile'
 
 export function Rc3Priorities({priority,seed,profile,sample}:{priority:Record<string,PriorityAnswer|undefined>;seed:string;profile:Rc3Profile;sample?:string}){
   const [demo,setDemo]=useState(false)
-  const actual=useMemo(()=>rc3PriorityReport(seed,priority,profile).filter(p=>p.answer!==undefined),[seed,priority,profile])
+  const bank=useSurveyBank()
+  const actual=useMemo(()=>rc3PriorityReport(seed,priority,profile,bank).filter(p=>p.answer!==undefined),[seed,priority,profile,bank])
   // Explicit UI-only examples, never added to the frozen panel or scored as its answers.
-  const illustrative=useMemo(()=>rc3PriorityReport(seed,Object.fromEntries(rc3PrioritySchedule(seed).map((p,i)=>[p.id,([1,-2,0,'reject',2,-1,'onlyA',null] as PriorityAnswer[])[i%8]])),profile),[seed,profile])
+  const illustrative=useMemo(()=>rc3PriorityReport(seed,Object.fromEntries(rc3PrioritySchedule(seed,bank).map((p,i)=>[p.id,([1,-2,0,'reject',2,-1,'onlyA',null] as PriorityAnswer[])[i%8]])),profile,bank),[seed,profile,bank])
   const report=summarizePriorities(rc3ConflictOrder(demo?illustrative:actual,demo),demo)
   return <section className="rounded-xl bg-white shadow-sm p-4 sm:p-7">
     <h2 className="text-3xl">Value priorities</h2>
@@ -46,7 +48,9 @@ function PeopleRow({person:p,kind='manual',onRemove}:{person:PersonComparison;ki
   </div>
 }
 export function Rc3PeopleMatches({answers,added,setAdded}:{answers:OrdinaryResponses;added:string[];setAdded:(update:(old:string[])=>string[])=>void}){
-  const people=useMemo(()=>rc3People(answers,true),[answers])
+  const bank=useSurveyBank()
+  const comparableHistoricalItems=historicalItems(bank)
+  const people=useMemo(()=>rc3People(answers,true,bank),[answers,bank])
   const {shared,opposing}=useMemo(()=>rc3PeopleGroups(people),[people])
   const [search,setSearch]=useState('')
   const term=search.trim().toLowerCase()

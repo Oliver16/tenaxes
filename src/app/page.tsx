@@ -1,3 +1,4 @@
+import {loadBank} from '@/lib/v3/bank-server'
 import HomeComparison from '@/components/HomeComparison'
 import ComparisonDetail from '@/components/results/ComparisonDetail'
 import {rc3People,rc3PeopleGroups} from '@/lib/v3/rc3-people'
@@ -27,10 +28,10 @@ export const metadata: Metadata = {
   },
 }
 
-export const revalidate = 3600
+export const dynamic='force-dynamic'
 
 export default async function Home() {
-  const totalQuestions=362
+  const totalQuestions=((await loadBank().catch(()=>null))?.items.length??314)+48
   const profile=interpretRc3(answers as OrdinaryResponses)
   const groups=rc3PeopleGroups(rc3People(answers as OrdinaryResponses))
   const demo=homeProfiles()

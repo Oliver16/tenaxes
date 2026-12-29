@@ -1,3 +1,4 @@
+import {original,type Bank} from './bank'
 import {BANK_ITEMS} from '../question-bank'
 import profiles from '../history/provisional.json'
 import roster from '../history/figures.json'
@@ -6,12 +7,14 @@ import {rc3Bank,type OrdinaryResponses} from './rc3-profile'
 // Compare only identical main prompts, premises, orientation, family and register.
 // The old explanatory gloss was removed; these are provisional issue comparisons,
 // not evidence for a new whole-profile ranking.
-export const comparableHistoricalItems=rc3Bank.items.filter(q=>BANK_ITEMS.some(b=>
+export const historicalItems=(bank:Bank)=>bank.items.filter(q=>rc3Bank.items.some(item=>item.slot===q.slot&&item.claimId===q.claimId)&&BANK_ITEMS.some(b=>
   b.id===q.slot&&b.axis===q.displayFamily&&b.key===q.key&&b.question_type===q.itemType&&
   b.text.split(' In other words,')[0]===q.question&&(b.educational_content??null)===q.premise))
 
+export const comparableHistoricalItems=historicalItems(original)
 export const rc3PeopleRoster=roster.map(({name,context,era})=>({name,context,era})).sort((a,b)=>a.name.localeCompare(b.name))
-export function rc3People(answers:OrdinaryResponses,includeLimited=false){
+export function rc3People(answers:OrdinaryResponses,includeLimited=false,bank:Bank=original){
+  const comparableHistoricalItems=historicalItems(bank)
   return profiles.filter(p=>p.review==='provisional'||p.review==='approved').flatMap(p=>{
     const estimates=p.answers as Record<number,number|undefined>
     const pairs=comparableHistoricalItems.flatMap(q=>{
