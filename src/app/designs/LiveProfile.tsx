@@ -14,6 +14,7 @@ const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
   const examples=useMemo(()=>{
     const name=(p:HomeProfiles['examples'][number])=>{
+      if(p.shared.length)return p.shared.slice(0,3).map(m=>m.id).join(',')
       const i=p.top[0]
       return i===undefined?'':leanName(axes[i].id,p.values[i]!)
     }
@@ -27,6 +28,7 @@ export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
     }
     return order
   },[axes,profiles])
+  const [detail,showDetail]=useState('')
   const [index,setIndex]=useState(0)
   const example=examples[index]
   const [edit,setEdit]=useState<{values:Values;recent:number[]}|null>(null)
@@ -105,6 +107,7 @@ export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
   const change=(i:number,n:number)=>{
     pause()
     select(i)
+    showDetail('')
     setEdit(prev=>{
       const base=prev?.values??example.values
       const value=clamp(n)
@@ -124,6 +127,8 @@ export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
   const easterEgg=settled.every(v=>(v??0)===0)&&settled.some(v=>v===0)?'Nothing Burger'
     :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
     :null
+  const matches=edit||easterEgg?[]:example.shared.slice(0,3)
+  const expanded=matches.find(m=>m.id===detail)
   const leader=top[0]
   const headline=easterEgg??(leader===undefined?'No clear lean':leanName(axes[leader].id,settled[leader]!))
   const position=(y:number)=>{
@@ -133,13 +138,17 @@ export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
   return <div className="live-profile">
     <div className="live-controls">
       <div>
-        <small>{edit?'Simulated lean':'Leading lean'}</small>
+        <small>{matches.length?'Shared positions':edit?'Simulated lean':'Leading lean'}</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          <strong data-commitment={easterEgg?undefined:axes[leader]?.id}>{headline}</strong>
+          {matches.length?matches.map(m=><button type="button" key={m.id} className="live-type"
+            aria-expanded={detail===m.id} aria-controls="hero-definition"
+            onClick={()=>{pause();showDetail(detail===m.id?'':m.id)}}>{m.label}</button>)
+            :<strong data-commitment={easterEgg?undefined:axes[leader]?.id}>{headline}</strong>}
         </div>
       </div>
-      <button type="button" onClick={()=>{if(playing)pause();else{setEdit(null);setPlaying(true)}}}>{playing?'Ⅱ  Pause':'Resume'}</button>
+      <button type="button" onClick={()=>{if(playing)pause();else{showDetail('');setEdit(null);setPlaying(true)}}}>{playing?'Ⅱ  Pause':'Resume'}</button>
     </div>
+    <div id="hero-definition" hidden={!expanded}>{expanded&&<><strong>{expanded.label}</strong> · {expanded.summary}</>}</div>
     <div className="live-field" onPointerDown={pause}>
       <canvas ref={canvas} aria-hidden="true"/>
       {axes.map((a,i)=><button key={a.id} data-id={a.id} type="button" role="slider" aria-orientation="vertical"
