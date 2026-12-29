@@ -6,6 +6,11 @@ import { references } from '@/lib/archetype-sources'
 import { MODEL, targetFor, qualifiedScores, scoresById } from '@/lib/flavor-matcher'
 import { loadResultAnalysis } from '@/lib/results/load-result-analysis'
 
+export function generateMetadata({params}:{params:{flavorId:string}}) {
+  const type = [...POLITICAL_PROFILES,...FLAVOR_ARCHETYPES].find(t=>t.id===params.flavorId)
+  return type ? {title:type.name+' | Earlier Polyaxis profiles',description:type.description} : {}
+}
+
 export default async function ArchetypePage({ params, searchParams }: {
   params: { flavorId: string }
   searchParams: { sessionId?: string }
@@ -23,7 +28,7 @@ export default async function ArchetypePage({ params, searchParams }: {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-12 space-y-7 text-slate-900">
-      <Link className="text-violet-700 font-semibold" href={id ? '/results/'+encodeURIComponent(id)+'/types' : '/methodology#archetypes'}>
+      <Link className="text-violet-700 font-semibold" href={id ? '/results/'+encodeURIComponent(id)+'/types' : '/methodology?version=2#archetypes'}>
         &larr; {id ? 'Political types' : 'Methodology'}
       </Link>
       <header>
@@ -56,7 +61,7 @@ export default async function ArchetypePage({ params, searchParams }: {
           <h2 className="text-xl font-semibold">Basis for this definition</h2>
           <p className="text-sm">These readings inform the concepts. Polyaxis chose the dimensions, weights and thresholds.</p>
           {type.sources.map(key=><a key={key} className="block underline text-violet-700" href={references[key].url}>{references[key].title}</a>)}
-          <Link className="block pt-3 font-semibold" href="/methodology#archetypes">How scoring works &rarr;</Link>
+          <Link className="block pt-3 font-semibold" href="/methodology?version=2#archetypes">How scoring works &rarr;</Link>
         </section>
       </>}
     </main>

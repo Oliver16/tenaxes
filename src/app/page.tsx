@@ -15,18 +15,16 @@ import {interpretRc3,type OrdinaryResponses} from '@/lib/v3/rc3-profile'
 
 import LiveProfile from './designs/LiveProfile'
 
-import type { Metadata } from 'next'
+import {origin,publicMetadata} from '@/lib/search'
+import {GuideLinks} from '@/components/SearchGuide'
 
 import './designs/studio.css'
 
-export const metadata: Metadata = {
-  title: 'Polyaxis — Your Politics, Under Pressure',
-  description: 'A rigorous ideological stress test across 18 dimensions, built to reveal what you believe, what you choose, and which values win when they collide.',
-  openGraph: {
-    title: 'Polyaxis — Your Politics, Under Pressure',
-    description: 'Not your grandmother’s political compass test. Measure your principles, choices, value tensions, and political archetypes.',
-    type: 'website',
-  },
+export const metadata = publicMetadata('/')
+const site = {
+  '@context':'https://schema.org', '@type':'WebSite',
+  name:'Polyaxis', url:origin+'/', inLanguage:'en',
+  description:metadata.description
 }
 
 export const dynamic='force-dynamic'
@@ -42,11 +40,12 @@ export default async function Home() {
   </div>
   const trial=<div className="ex-deck"><LandingDemo/></div>
   return <main className="ex prism">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(site)}}/>
     <FloatingBegin/>
     <section className="ex-hero">
       <div className="ex-print">
         <h1>Your politics,<br/><em>under <span className="pressure-word"><span>pressure.</span></span></em></h1>
-        <div><p>See what you believe, what you choose when the costs become real, and which values win when your principles collide.</p></div>
+        <div><p>Take a free political compass test across 18 dimensions. See which values win when your principles collide.</p></div>
       </div>
       <LiveProfile axes={demo.axes} examples={rotation(demo)}/>
       <div className="ex-baseline"><small>{totalQuestions} questions<br/>18 dimensions</small>{cta}<small>About 45 minutes<br/>No account needed</small></div>
@@ -105,11 +104,12 @@ export default async function Home() {
       <div className="ex-copy"><small>Before you begin</small><h2>Take your <em>time.</em></h2>
         <p>This isn’t your grandmother’s political compass test. It takes about 45 minutes. You might’ve spent that long on Reels before breakfast.</p>
         <p>Give these {totalQuestions} questions your full attention. A single detail can change your answer. Take a break when you need one. You can pick up where you left off in the same browser.</p>
+        <details><summary>What does the political compass test measure?</summary><p>Explore <Link className="underline" href="/political-compass#dimensions">18 political dimensions</Link> and see how your principles hold up in practical decisions. You can also compare specific views with <Link className="underline" href="/political-ideologies">political traditions</Link>.</p></details>
         <details><summary>What if I’m unsure?</summary><p>Choose “Not sure” to leave the item unscored. A neutral answer counts toward your score.</p></details>
         <details><summary>Do I need an account?</summary><p>You can view results without submitting. Sign in before saving to access results on other devices.</p></details>
         <Link href="/survey" className="ex-start">Begin the evaluation <span>↗</span></Link>
       </div>
     </section>
-    <footer><Link href="/"><Brand/></Link><Link href="/methodology">Methodology ↗</Link></footer>
+    <footer className="flex-wrap gap-5"><Link href="/"><Brand/></Link><GuideLinks current="/"/></footer>
   </main>
 }

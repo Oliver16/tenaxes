@@ -3,13 +3,15 @@ import {POLITICAL_PROFILES} from '@/lib/political-families'
 import {TENDENCIES} from '@/lib/political-profile'
 import {references} from '@/lib/archetype-sources'
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import {publicMetadata} from '@/lib/search'
+import {GuideLinks} from '@/components/SearchGuide'
 import { AXES } from '@/lib/instrument'
 import QuestionDistribution, { getBankDistribution } from '@/components/QuestionDistribution'
 
-export const metadata: Metadata = {
-  title: 'Methodology — Polyaxis',
-  description: 'How Polyaxis measures 18 political dimensions, scores conceptual and applied answers, analyzes value tradeoffs, and reports its limits.',
+export function generateMetadata({searchParams}:{searchParams?:{version?:string}}) {
+  return searchParams?.version==='2'
+    ? {title:'Earlier survey methodology | Polyaxis'}
+    : publicMetadata('/methodology')
 }
 
 export const dynamic='force-dynamic'
@@ -68,6 +70,7 @@ export default async function MethodologyPage({searchParams}:{searchParams?:{ver
       <p>Political traditions are available for manual comparison. The Political Types tab highlights up to three traditions with at least one corroborated defining position, ordered by the number corroborated out of two. Ties are alphabetical. A partial overlap does not qualify as a match. Proposed defining positions have directional requirements tied to specific source passages. Unspecified traits are omitted. We do not assign a political type or calculate a similarity percentage. Historical comparisons use source-backed estimates on unchanged questions only. Listed figures require five shared questions across three dimensions and two sources. Shared and opposed views are ordered by raw counts.</p>
       <p>Research checks use fictional cases and simulations. They do not establish validity for real respondents. Previous results retain their original scoring. Each saved report preserves the bank version, wording, seed, answers and computed evidence together.</p>
       <Link className="block text-violet-800 underline" href="/methodology?version=2">Earlier survey methodology</Link>
+      <GuideLinks current="/methodology"/>
     </article>
   </main>
   const distribution = await getBankDistribution()
