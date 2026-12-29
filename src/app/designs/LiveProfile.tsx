@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import type {HomeProfiles} from '@/lib/v3/home-profiles'
 import {leanLabels,leanName} from '@/lib/v3/lean-labels'
 import {signal} from './Artwork'
@@ -11,7 +11,22 @@ const rounded=(n:number)=>Math.sign(n)*Math.round(Math.abs(n))
 const signed=(n:number|null)=>n===null?'No data':(rounded(n)>0?'+':'')+rounded(n)
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 
-export default function LiveProfile({axes,examples}:HomeProfiles){
+export default function LiveProfile({axes,examples:profiles}:HomeProfiles){
+  const examples=useMemo(()=>{
+    const name=(p:HomeProfiles['examples'][number])=>{
+      const i=p.top[0]
+      return i===undefined?'':leanName(axes[i].id,p.values[i]!)
+    }
+    // Keep all examples, separating adjacent profiles with the same headline.
+    const order=profiles.slice()
+    for(let i=1;i<order.length;i++){
+      const previous=name(order[i-1])
+      if(name(order[i])!==previous)continue
+      const next=order.findIndex((p,j)=>j>i&&name(p)!==previous)
+      if(next>=0)order.splice(i,0,...order.splice(next,1))
+    }
+    return order
+  },[axes,profiles])
   const [index,setIndex]=useState(0)
   const example=examples[index]
   const [edit,setEdit]=useState<{values:Values;recent:number[]}|null>(null)
