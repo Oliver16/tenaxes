@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { rc3Bank } from '@/lib/v3/rc3-profile'
 import { AXES } from '@/lib/instrument'
 import { type Content, type Position, type ChoicePrompt, type Mapping } from '@/lib/v3/bank'
+import { ContextEditor } from './ContextGroups'
 import x from './author.module.css'
 type Row = Position | ChoicePrompt
 const scopes = rc3Bank.scopes
@@ -150,27 +151,7 @@ function PositionForm({ q, set, content }: { q: Position; set: (p: Position) => 
             ))}
           </div>
         </div>
-        <details>
-          <summary>Context group · {q.contextFamily}</summary>
-          <p>
-            Group variations of the same situation together. They count as one context for corroboration.
-          </p>
-          <label>
-            Group ID
-            <input
-              list="contexts"
-              required
-              maxLength={100}
-              value={q.contextFamily}
-              onChange={(e) => set({ ...q, contextFamily: e.target.value })}
-            />
-          </label>
-          <datalist id="contexts">
-            {Array.from(new Set(content.items.map((i) => i.contextFamily))).map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </datalist>
-        </details>
+        <ContextEditor items={content.items} q={q} set={set} />
       </section>
       <aside>
         <div className={x.stick}>

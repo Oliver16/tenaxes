@@ -22,6 +22,8 @@ const label = (q: Row) => ('slot' in q ? q.question : q.stem)
 const familyName = (f: string) => Object.values(AXES).find((a) => a.id === f)?.name ?? f
 const endpoint = '/api/admin/live-bank'
 
+import { ContextAudit } from './ContextGroups'
+import { contextName } from '@/lib/v3/context-audit'
 import { Edit } from './BankEditor'
 import x from './author.module.css'
 export function CurrentQuestions() {
@@ -103,7 +105,11 @@ export function CurrentQuestions() {
         label(q),
         ...Object.values(q),
         ...('slot' in q
-          ? [familyName(q.displayFamily), rc3Bank.scopes.find((s) => s.id === q.claimId)?.negative]
+          ? [
+              contextName(q.contextFamily),
+              familyName(q.displayFamily),
+              rc3Bank.scopes.find((s) => s.id === q.claimId)?.negative,
+            ]
           : [...Object.values(policy(q)), describeLink(q.mapping!.left), describeLink(q.mapping!.right)]),
       ]
         .join(' ')
@@ -111,6 +117,18 @@ export function CurrentQuestions() {
         .includes(term.trim().toLowerCase()),
   )
   const create = async (source = live.edition) => request({ action: 'create', base: live.edition, source })
+  async function applyContexts(items: Position[]) {
+    const target = draft ?? (await create())?.draft
+    if (!target) return
+    const saved = await request({
+      action: 'save',
+      token: target.token,
+      name: target.name,
+      content: { ...content, items },
+    })
+    if (saved)
+      notify('Context changes saved to draft ' + target.edition + '. The live survey is unchanged.')
+  }
   async function save(q: Row, extra: ChoicePrompt[] = [], advance = false) {
     const following = advance ? visible[visible.findIndex((r) => id(r) === id(q)) + 1] : undefined
     const target = draft ?? (await create())?.draft
@@ -172,7 +190,7 @@ export function CurrentQuestions() {
       claimId: scope.id,
       displayFamily: scope.displayFamily,
       key: 1,
-      contextFamily: 'ctx:' + slot,
+      contextFamily: '',
       itemType: 'conceptual',
       enabled: true,
     })
@@ -241,6 +259,7 @@ export function CurrentQuestions() {
           {notice}
         </p>
       )}
+      <ContextAudit items={content.items} busy={busy} apply={applyContexts} edit={start} />
       {review && draft && (
         <section className={styles.card}>
           <div className={styles.header}>
@@ -282,13 +301,13 @@ export function CurrentQuestions() {
           {changes.map((c) => (
             <div className={styles.catalog} key={c.id + c.field}>
               <b>
-                {c.id} · {c.field}
+                {c.id} · {c.field === 'contextFamily' ? 'Context group' : c.field}
               </b>
               <p>
-                <del>{c.from}</del>
+                <del>{c.field === 'contextFamily' ? contextName(c.from) : c.from}</del>
               </p>
               <p>
-                <strong>{c.to}</strong>
+                <strong>{c.field === 'contextFamily' ? contextName(c.to) : c.to}</strong>
               </p>
             </div>
           ))}
@@ -323,7 +342,7 @@ export function CurrentQuestions() {
           <input
             aria-label="Search questions"
             type="search"
-            placeholder="Find wording, topic or ID"
+            placeholder="Find wording, context, topic or ID"
             style={{ flex: '1 1 210px' }}
             value={term}
             onChange={(e) => search(e.target.value)}
@@ -387,7 +406,8 @@ export function CurrentQuestions() {
                 {label(q)}
                 <em>
                   {'slot' in q
-                    ? 'Agreement -> ' +
+                    ? contextName(q.contextFamily) +
+                      ' / Agreement toward ' +
                       (q.key === 1 ? topic(q) : rc3Bank.scopes.find((s) => s.id === q.claimId)?.negative)
                     : 'Paired with ' + policy(q).id + ' / ' + policy(q).stem}
                 </em>

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import names from './context-names.json'
 import definition from './rc3-definition.json'
 import stems from './rc3-agenda-stems.json'
 import options from './rc3-agenda-options.json'
@@ -88,10 +89,22 @@ export function checkContent(content: Content, previous: Content) {
     errors.push('Keep all existing IDs. Disable questions instead of deleting them.')
   if (launch.prompts.some((p, i) => p.id !== content.prompts[i]?.id))
     errors.push('Priority pairs must retain their original IDs and order.')
+  const aliases = new Map(Object.entries(names).map(([id, label]) => [label.toLowerCase(), id]))
   const seen = new Set<string>()
   for (const q of content.items) {
     if (!definition.scopes.some((s) => s.id === q.claimId && s.displayFamily === q.displayFamily))
       errors.push('Invalid topic for #' + q.slot)
+    const group = q.contextFamily
+    if (
+      /^ctx:/i.test(group) &&
+      !Object.hasOwn(names, group) &&
+      !previous.items.some((p) => p.contextFamily === group)
+    )
+      errors.push('Use a descriptive situation name for #' + q.slot + '.')
+    const label = group.replace(/\s+/g, ' ').toLowerCase()
+    if (aliases.has(label) && aliases.get(label) !== group)
+      errors.push('Choose the existing context group for #' + q.slot + ' instead of duplicating its name.')
+    aliases.set(label, group)
     if (!q.enabled) continue
     const key = (q.question + ' ' + (q.premise || '')).trim().replace(/\s+/g, ' ').toLowerCase()
     if (seen.has(key)) errors.push('Duplicate prompt at #' + q.slot)
