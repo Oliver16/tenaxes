@@ -1,16 +1,31 @@
 'use client'
 
-import {useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {flushSync} from 'react-dom'
 import type {HomeProfiles} from '@/lib/v3/home-profiles'
 import {leanLabels,leanName} from '@/lib/v3/lean-labels'
-import {signal} from './Artwork'
+import {amplitude,createSignal} from './Artwork'
 
 type Values=HomeProfiles['examples'][number]['values']
-const holdMs=2950,transitionMs=700
+const holdMs=2800,transitionMs=850
 const rounded=(n:number)=>Math.sign(n)*Math.round(Math.abs(n))
 const signed=(n:number|null)=>n===null?'No data':(rounded(n)>0?'+':'')+rounded(n)
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
+
+const glyphs='ABCDEFGHJKLMNPQRSTUVXYZ0123456789'
+const Decode=memo(function Decode({text,tick,slot,total}:{text:string;tick:number;slot:number;total:number}){
+  if(!tick)return <>{text}</>
+  const t=tick/20
+  return <span className="live-decode" aria-hidden="true">{Array.from(text,(ch,i)=>{
+    if(ch===' ')return ' '
+    const x=(slot+(i+.5)/text.length)/total
+    const locked=t<.25?x>t*4:x<=(t-.25)/.75
+    if(locked)return <span key={i}>{ch}</span>
+    const pool=/[ilIjtfr]/.test(ch)?'|:!·':glyphs
+    const glyph=pool[(17*i+tick*13+slot*7)%pool.length]
+    return <span key={i} className="live-code" data-glyph={ch===ch.toLowerCase()?glyph.toLowerCase():glyph}>{ch}</span>
+  })}</span>
+})
 
 export default function LiveProfile({axes,examples}:HomeProfiles){
   const [detail,showDetail]=useState('')
@@ -44,20 +59,21 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
   const canvas=useRef<HTMLCanvasElement>(null)
   const drag=useRef<{id:number,index:number,offset:number}|null>(null)
   const paint=useRef(()=>{})
-  const data=useRef({values,active,moving,playing})
+  const sweep=moving&&playing?Math.max(0,(progress-.25)/.75):null
+  const data=useRef({values,active,moving,playing,sweep})
   useLayoutEffect(()=>{
-    data.current={values,active,moving,playing}
+    data.current={values,active,moving,playing,sweep}
     paint.current()
-  },[values,active,moving,playing])
+  },[values,active,moving,playing,sweep])
   useEffect(()=>{
     const el=canvas.current!,ctx=el.getContext('2d')
     if(!ctx)return
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
     let frame=0,last=-100,visible=false
+    let signal:ReturnType<typeof createSignal>
     const draw=(now:number)=>{
       const {values,active}=data.current
-      ctx.clearRect(0,0,el.clientWidth,el.clientHeight)
-      signal(ctx,el.clientWidth,el.clientHeight,motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>(n??0)/100))
+      signal(motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>(n??0)/100),data.current.sweep)
     }
     const tick=(now:number)=>{
       if(data.current.playing&&!data.current.moving&&now-last>30){draw(now);last=now}
@@ -67,9 +83,11 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
       cancelAnimationFrame(frame)
       if(!visible)return
       const scale=Math.min(devicePixelRatio,2)
-      el.width=el.clientWidth*scale
-      el.height=el.clientHeight*scale
+      const w=el.clientWidth,h=el.clientHeight
+      el.width=w*scale
+      el.height=h*scale
       ctx?.setTransform(scale,0,0,scale,0,0)
+      signal=createSignal(ctx!,w,h)
       draw(performance.now())
       if(!motion.matches)frame=requestAnimationFrame(tick)
     }
@@ -86,7 +104,7 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
     let frame=0,previous=0
     const step=(now:number)=>{
       // Don't jump forward after a suspended tab or a slow frame.
-      if(previous)elapsed.current+=Math.min(64,now-previous)
+      if(previous)elapsed.current+=Math.min(36,now-previous)
       previous=now
       if(elapsed.current>=holdMs+transitionMs){
         elapsed.current=0
@@ -130,27 +148,25 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
   const easterEgg=settled.every(v=>(v??0)===0)&&settled.some(v=>v===0)?'Nothing Burger'
     :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
     :null
-  const display=progress>=.5?next:example
+  const decodeTick=moving&&playing?Math.max(1,Math.floor(progress*20)):0
+  const display=progress>=.25?next:example
   const matches=edit||easterEgg?[]:display.shared.slice(0,3)
   const expanded=matches.find(m=>m.id===detail)
   const leader=edit?top[0]:display.top[0]
   const headline=easterEgg??(leader===undefined?'No clear lean':leanName(axes[leader].id,(edit?settled:display.values)[leader]!))
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
-    return (0.5-(y-r.top)/r.height)*100/.39
+    return (0.5-(y-r.top)/r.height)*100/amplitude
   }
   return <div className="live-profile">
     <div className="live-controls">
-      <div className="live-headline" style={moving&&playing?{
-        opacity:Math.abs(Math.cos(Math.PI*progress)),
-        transform:'translateY('+(progress<.5?-8*blend:8*(1-blend))+'px)'
-      }:undefined}>
+      <div className="live-headline">
         <small>{matches.length?'Shared positions':edit?'Simulated lean':'Leading lean'}</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          {matches.length?matches.map(m=><button type="button" key={m.id} className="live-type"
+          {matches.length?matches.map((m,slot)=><button aria-label={m.label} type="button" key={m.id} className="live-type"
             aria-expanded={detail===m.id} aria-controls="hero-definition"
-            onClick={()=>{pause();showDetail(detail===m.id?'':m.id)}}>{m.label}</button>)
-            :<strong data-commitment={easterEgg?undefined:axes[leader]?.id}>{headline}</strong>}
+            onClick={()=>{pause();showDetail(detail===m.id?'':m.id)}}><Decode text={m.label} tick={decodeTick} slot={slot} total={matches.length}/></button>)
+            :<strong aria-label={headline} data-commitment={easterEgg?undefined:axes[leader]?.id}><Decode text={headline} tick={decodeTick} slot={0} total={1}/></strong>}
         </div>
       </div>
       <button type="button" onClick={playing?pause:resume}>{playing?'Ⅱ  Pause':'Resume'}</button>
@@ -162,8 +178,8 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
         aria-label={a.name} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={rounded(values[i]??0)}
         aria-valuetext={signed(values[i])+' '+pole(i)} data-missing={values[i]===null}
         data-active={active===i}
-        style={{width:100/axes.length+'%',left:(i+.5)*100/axes.length+'%',top:(50-(values[i]??0)*.39)+'%'}}
-        onFocus={()=>{pause();select(i)}} onPointerEnter={()=>{if(!playing&&!drag.current)select(i)}}
+        style={{width:100/axes.length+'%',left:(i+.5)*100/axes.length+'%',top:(50-(values[i]??0)*amplitude)+'%'}}
+        onFocus={()=>{pause();select(i)}}
         onPointerDown={e=>{
           if(drag.current||e.button!==0)return
           e.currentTarget.setPointerCapture(e.pointerId)
