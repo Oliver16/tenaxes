@@ -248,3 +248,11 @@
 }
 .live-controls .live-match {min-height:44px}
 @media(max-width:850px){.live-controls .live-match {min-height:132px}}
+.live-chosen output {display:inline-block;min-width:7ch;text-align:right;line-height:1.4;letter-spacing:0}
+.live-headline {min-width:0}
+@media(min-width:851px) and (max-width:1150px){
+  .live-headline .live-match {font-size:clamp(16px,1.95vw,22px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-headline {transform:none!important;opacity:1!important}
+}

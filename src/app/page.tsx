@@ -8,6 +8,7 @@ import FloatingBegin from '@/components/FloatingBegin'
 import Brand from '@/components/Brand'
 import Timepiece from '@/components/Timepiece'
 import LandingDemo from '@/components/LandingDemo'
+import {rotation} from '@/lib/v3/home-rotation'
 import {homeProfiles} from '@/lib/v3/home-profiles'
 import answers from '@/lib/v3/rc3-example.json'
 import {interpretRc3,type OrdinaryResponses} from '@/lib/v3/rc3-profile'
@@ -47,7 +48,7 @@ export default async function Home() {
         <h1>Your politics,<br/><em>under <span className="pressure-word"><span>pressure.</span></span></em></h1>
         <div><p>See what you believe, what you choose when the costs become real, and which values win when your principles collide.</p></div>
       </div>
-      <LiveProfile {...demo}/>
+      <LiveProfile axes={demo.axes} examples={rotation(demo)}/>
       <div className="ex-baseline"><small>{totalQuestions} questions<br/>18 dimensions</small>{cta}<small>About 45 minutes<br/>No account needed</small></div>
     </section>
     <div id="try" className="ex-section ex-pair">
