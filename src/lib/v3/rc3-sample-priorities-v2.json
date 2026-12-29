@@ -1,0 +1,201 @@
+{
+  "respondent": "B-M1",
+  "revision": "v3.0-rc3",
+  "seed": "B-M1",
+  "note": "Illustrative completion only. The 24 agenda responses were editorially reconsidered against the fictional story and revised priority prompts; not independent or blind. Direct choices are unchanged because those prompts were not revised. The original sample fixture remains preserved. Neither is validation.",
+  "responses": {
+    "UD29": {
+      "answer": -1,
+      "reason": "Local apprenticeship access fits his concern for working people and town-level decisions."
+    },
+    "UD3": {
+      "answer": -1,
+      "reason": "Prefers towns setting their own rules."
+    },
+    "UD35": {
+      "answer": 1,
+      "reason": "Would put immediate shelter needs ahead of an abstract fiscal boundary."
+    },
+    "UD13": {
+      "answer": 1,
+      "reason": "Habitat protection matters strongly, although he also favors local voting."
+    },
+    "UD4": {
+      "answer": 1,
+      "reason": "Favors support for poorer households and regional discretion."
+    },
+    "UD45": {
+      "answer": 2,
+      "reason": "Protecting wildlife routes is central to his established conservation priority."
+    },
+    "UD24": {
+      "answer": 1,
+      "reason": "Prefers targeted safety checks to broader international coordination."
+    },
+    "UD20": {
+      "answer": 0,
+      "reason": "Housing for working people and wildlife preservation are both important; neither clearly dominates."
+    },
+    "UD12": {
+      "answer": -1,
+      "reason": "Prefers retaining national control of rescue operations over a citizenship preference."
+    },
+    "UD21": {
+      "answer": 2,
+      "reason": "Civil privacy and limits on police access are central commitments."
+    },
+    "UD16": {
+      "answer": -1,
+      "reason": "Favors voters deciding; is also reluctant to expand farmland into habitat."
+    },
+    "UD9": {
+      "answer": -1,
+      "reason": "Dislikes distant authorities imposing decisions about local communities."
+    },
+    "UD17": {
+      "answer": -2,
+      "reason": "He has seen wetlands lost to development and prioritizes habitat protection."
+    },
+    "UD41": {
+      "answer": null,
+      "reason": "The story gives no clear basis for a patent and investment priority."
+    },
+    "UD7": {
+      "answer": 1,
+      "reason": "Prefers limited state involvement in private association."
+    },
+    "UD31": {
+      "answer": -1,
+      "reason": "Prefers helping applicants by hardship rather than reserving places by sex."
+    },
+    "UD43": {
+      "answer": 1,
+      "reason": "Protecting owners from coercive loss of property is a clear concern."
+    },
+    "UD25": {
+      "answer": 1,
+      "reason": "Prefers the town making its own redevelopment decisions."
+    },
+    "UD27": {
+      "answer": -1,
+      "reason": "Does not care how adults form relationships; equal access to facilities matters here."
+    },
+    "UD46": {
+      "answer": 0,
+      "reason": "Water access and resistance to centralized rules both matter; the story offers no clear tie-breaker."
+    },
+    "UD37": {
+      "answer": 2,
+      "reason": "Strong concern about state coercion and procedural protections."
+    },
+    "UD39": {
+      "answer": -2,
+      "reason": "Distrusts official accounts and favors independent scrutiny."
+    },
+    "UD33": {
+      "answer": -1,
+      "reason": "Would generally want voters deciding rather than delegating the policy choice."
+    },
+    "UD8": {
+      "answer": 1,
+      "reason": "Would prioritize safety in crowded public spaces over maintaining a route."
+    },
+    "DD7": {
+      "answer": 1,
+      "reason": "Dislikes exclusion but values private association autonomy."
+    },
+    "DD25": {
+      "answer": 2,
+      "reason": "Local decision-making outweighs preserving a courthouse by national order."
+    },
+    "DD41": {
+      "answer": null,
+      "reason": "Unsure about compulsory licensing and the accord's benefits."
+    },
+    "DD16": {
+      "answer": -1,
+      "reason": "Respects the vote and preserves wilderness, accepting tighter rationing."
+    },
+    "DD29": {
+      "answer": -1,
+      "reason": "Local job access takes priority in the scarce apprenticeship scenario."
+    },
+    "DD24": {
+      "answer": 1,
+      "reason": "Credible threat supports temporary targeted inspections."
+    },
+    "DD46": {
+      "answer": 1,
+      "reason": "Recurring water shortages justify a narrow local exception."
+    },
+    "DD17": {
+      "answer": -2,
+      "reason": "Losing the last marsh is unacceptable even at private economic cost."
+    },
+    "DD43": {
+      "answer": -1,
+      "reason": "Reluctant to bind future cases to a foreign tribunal, despite unfair sale."
+    },
+    "DD39": {
+      "answer": -2,
+      "reason": "Public accountability before the election outweighs a delay."
+    },
+    "DD33": {
+      "answer": 1,
+      "reason": "In the concrete disaster, equal losses outweigh the majority's exclusion."
+    },
+    "DD21": {
+      "answer": 2,
+      "reason": "Rejects routine warrantless sharing of travel records."
+    },
+    "DD13": {
+      "answer": 2,
+      "reason": "Prevent irreversible species loss even when voters favor the dam."
+    },
+    "DD12": {
+      "answer": -1,
+      "reason": "National command and rescue by danger rather than citizenship."
+    },
+    "DD35": {
+      "answer": 1,
+      "reason": "Keeps families from being left without winter shelter."
+    },
+    "DD4": {
+      "answer": 2,
+      "reason": "Local benefit discretion and targeted assistance align."
+    },
+    "DD37": {
+      "answer": -1,
+      "reason": "A documented immediate danger justifies one narrowly limited extra day."
+    },
+    "DD8": {
+      "answer": 2,
+      "reason": "Prevent a concrete risk of dangerous crowding."
+    },
+    "DD31": {
+      "answer": -1,
+      "reason": "Rank aid by hardship, not sex."
+    },
+    "DD20": {
+      "answer": -1,
+      "reason": "Preserve threatened habitat while still building subsidized homes."
+    },
+    "DD45": {
+      "answer": 1,
+      "reason": "The only viable migration route warrants an exception to local control."
+    },
+    "DD3": {
+      "answer": -1,
+      "reason": "Allows towns to protect their own housing markets."
+    },
+    "DD9": {
+      "answer": -1,
+      "reason": "Retains national veto even when allocation differs."
+    },
+    "DD27": {
+      "answer": -1,
+      "reason": "Public recreation benefits should include unmarried partners despite local resistance."
+    }
+  },
+  "priorityWording": "v3.0-rc3-priorities-2"
+}

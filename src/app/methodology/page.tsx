@@ -8,7 +8,7 @@ import QuestionDistribution, { getBankDistribution } from '@/components/Question
 
 export const metadata: Metadata = {
   title: 'Methodology — Polyaxis',
-  description: 'How Polyaxis v2.2 measures 18 political dimensions, scores conceptual and applied answers, analyzes value tradeoffs, and reports its limits.',
+  description: 'How Polyaxis V3 measures 18 political dimensions, scores conceptual and applied answers, analyzes value tradeoffs, and reports its limits.',
 }
 
 export const revalidate = 3600
@@ -43,7 +43,27 @@ function AxisTable({ axes, label }: { axes: typeof coreAxes; label: string }) {
   )
 }
 
-export default async function MethodologyPage() {
+export default async function MethodologyPage({searchParams}:{searchParams?:{version?:string}}) {
+  if(searchParams?.version!=='2')return <main className="paper min-h-screen px-4 py-10">
+    <article className="mx-auto max-w-3xl space-y-6 rounded-xl bg-white p-6 leading-relaxed text-slate-800 sm:p-10">
+      <h1 className="text-4xl">How Polyaxis V3 works</h1>
+      <p>V3 uses the v3.0-rc3 bank and v3.0-rc3-priorities-2 wording. The survey asks 314 position questions and 48 priority questions. The 18 dimensions organize 91 narrower topics and 37 proposed groupings. These are descriptions of the answers you gave, with no population percentile or diagnostic claim.</p>
+      <h2 className="text-2xl">From answers to positions</h2>
+      <p>Each position response r runs from −2 to +2. We calculate z = k × r / 2, where the key k is +1 or −1 so opposite wording points in the same direction. We average available z values with equal weight. Zero is neutral. Skips, uncertainty and missing answers are excluded and tracked separately.</p>
+      <p>Answer by answer shows each item on a −100 to +100 scale. Dots and the signature use descriptive dimension means, excluding separate topics that do not measure the named poles. Each dot in the split view uses only its own register. A missing mean gets no marker. The homepage animates between 24 fictional profiles. Interpolation and dragging are illustrations only.</p>
+      <p>For independent support we require at least 70% numeric coverage, two contexts per key and both key means at least 0.15 from zero on the same side. A narrower topic pointing the other way in at least two contexts blocks pooled support. Weak, mixed, insufficient and structurally limited evidence cannot establish a position.</p>
+      <h2 className="text-2xl">Value priorities</h2>
+      <p>A seeded schedule samples two situations from each of 12 families, from 48 available pairs. Each has one policy question and one concrete trade-off. Order and side placement are randomized reproducibly. These 48 answers do not change position scores. A value conflict requires two exact links with independent support on both sides. A reversal requires opposite nonzero numeric preferences after correcting side order.</p>
+      <p>Arrows point to the selected option. Strong preferences use thicker lines. Exclusive choices use a standard line with a separate label. Equal priority, neither option, not sure and skips remain distinct and have no direction.</p>
+      <p>For recurring editorial themes we divide selections by direct comparisons with a chosen side. Each counts once regardless of strength. A scenario may contribute to two themes. Themes with at least two comparisons appear in order of frequency, then selections, then name. These counts depend on the options offered and cannot establish a general ranking.</p>
+      <h2 className="text-2xl">Ideals and practice</h2>
+      <p>For each eligible grouping, the gap is the applied mean minus the principle mean. Both registers require at least two numeric responses covering both keys and at least half their questions. Withheld groupings are excluded. Alignment uses 100 × (1 − RMS gap / 2), rounded, across eligible groupings spanning at least 12 dimensions. A largest absolute gap of at least 0.50 caps the rating at 89, and 0.75 caps it at 81. We abstain when the RMS of register means is under 0.30 and the largest gap is below 0.75. The provisional bands begin at 65, 82 and 90. This measures alignment, not honesty.</p>
+      <h2 className="text-2xl">Comparisons and limits</h2>
+      <p>Political traditions are available for manual comparison. Proposed defining positions have directional requirements tied to specific source passages. Unspecified traits are omitted. We do not assign a political type or calculate a similarity percentage. Historical comparisons use source-backed estimates on unchanged questions only. Listed figures require five shared questions across three dimensions and two sources. Shared and opposed views are ordered by raw counts.</p>
+      <p>Research checks use fictional cases and simulations. They do not establish validity for real respondents. Previous results retain their original scoring. V3 saves the bank version, wording, seed, answers and computed evidence together.</p>
+      <Link className="block text-violet-800 underline" href="/methodology?version=2">Earlier survey methodology</Link>
+    </article>
+  </main>
   const distribution = await getBankDistribution()
   const aiAnalysisEnabled = process.env.AI_ANALYSIS_ENABLED === 'true'
   const totalQuestions = distribution?.totals.total ?? 350

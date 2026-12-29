@@ -51,7 +51,7 @@ export default async function PastSurveysPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Past Results</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Earlier results</h1><Link className="block my-4 font-bold text-violet-800 underline" href="/v3/results">View my V3 results →</Link>
           <p className="text-gray-600">
             View all surveys you've taken and revisit your results
           </p>

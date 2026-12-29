@@ -1,0 +1,43 @@
+/** Presentation-only phrasing for the canonical directional commitments.
+ * The index is the existing sign, not an independently inferred political stance.
+ * Keep this wording scoped to the measured commitment, not its wider ideology.
+ */
+export const RC3_BELIEF_COPY:Record<string,readonly [string,string]>={
+ 'commitment-01':['favor public control of productive assets and essential services','favor private control of productive assets and essential services'],
+ 'commitment-02':['favor allocating goods and services through public decisions','favor allocating goods and services through market competition'],
+ 'commitment-03':['favor public redistribution to reduce economic disparities','favor less redistribution and greater acceptance of economic disparities'],
+ 'commitment-04':['favor leaving workplace decisions and bargaining authority with owners and employers','favor giving workers a greater say in workplace decisions and collective bargaining'],
+ 'commitment-05':['favor using manageable borrowing to fund ongoing services','favor paying for ongoing services from current revenues'],
+ 'commitment-06':['favor protective tariffs to safeguard jobs','favor open competition from imports'],
+ 'commitment-07':['favor restricting expression or assembly in the cases of offense or disruption presented','favor protecting free expression even when it offends others, and peaceful assembly despite disruption'],
+ 'commitment-08':['favor broader preventive enforcement powers','favor requiring individual evidence and limiting state coercion through safeguards'],
+ 'commitment-09':['favor decisions and common standards being set at higher levels of government','favor giving local communities more authority to make their own decisions'],
+ 'commitment-10':['favor preserving inherited public customs','favor revising inherited public customs'],
+ 'commitment-11':['favor traditional family roles and forms','favor accepting diverse family roles and forms'],
+ 'commitment-12':['favor greater legal regulation of family formation and dissolution','favor fewer legal restrictions on family formation and dissolution'],
+ 'commitment-13':['favor prioritizing citizens or community members when public resources are allocated','favor allocating public resources without preference for citizens or community members'],
+ 'commitment-14':['favor more restrictive rules for migration and residence','favor more permissive rules for migration and residence'],
+ 'commitment-15':['favor narrower citizenship eligibility','favor more inclusive citizenship eligibility'],
+ 'commitment-16':['favor national courts having final jurisdiction','favor binding international adjudication'],
+ 'commitment-17':['favor keeping final policy authority at the national level','favor binding shared authority over international policy'],
+ 'commitment-18':['favor preserving established practices when the benefits of innovation are uncertain','favor adopting innovations despite some disruption and uncertainty'],
+ 'commitment-19':['favor stronger evidence and safeguards before deploying new technologies','favor proceeding with new technologies on earlier evidence'],
+ 'commitment-20':['favor competing human needs and costs over habitat and climate protections in the cases presented','favor protecting habitats and the climate even when doing so involves human costs'],
+ 'commitment-21':['view nature’s moral importance through its value to people','view nature as morally important in its own right'],
+ 'commitment-22':['regard moral truth as independent of social or cultural approval','regard social or cultural approval as relevant to what is morally true'],
+ 'commitment-23':['favor the idea that moral values derive from one ultimate principle','favor the idea that several moral values are independently important'],
+ 'commitment-24':['favor implementing agreed reforms gradually','favor implementing agreed reforms rapidly'],
+ 'commitment-25':['favor working through existing institutions and accepting compromise','favor fundamental structural change and full reform'],
+ 'commitment-26':['tend to presume institutions act in good faith when standards are met','tend to suspect institutional self-interest'],
+ 'commitment-27':['favor relying provisionally on established institutional findings','favor requiring independent verification of institutional claims'],
+ 'commitment-28':['favor deserved punishment even when harm has been repaired','favor adequate repair of harm over additional punishment'],
+ 'commitment-29':['favor elected majorities having final authority in the cases presented','favor judicial safeguards against majority decisions'],
+ 'commitment-30':['favor allowing ordinary electoral majorities to change fundamental rules','favor protecting fundamental rules through wider agreement'],
+ 'commitment-31':['favor elected officials having final authority over public goals','favor independent experts having final authority over public goals'],
+ 'commitment-32':['favor elected officials approving technical implementation decisions','favor delegating technical implementation decisions to specialists'],
+ 'commitment-33':['favor binding votes by the public on political decisions','favor elected representatives having final authority over political decisions'],
+ 'commitment-34':['favor denying lawful political opposition legitimate standing','regard lawful political opposition as legitimate, even when you disagree with it'],
+ 'commitment-35':['favor diplomacy without military threats','favor credible military deterrence'],
+ 'commitment-36':['favor avoiding entry into or armed fulfillment of defense commitments','favor entering and fulfilling collective defense commitments'],
+ 'commitment-37':['favor restraint and negotiation rather than discretionary military intervention','favor discretionary military intervention under the conditions presented']
+}

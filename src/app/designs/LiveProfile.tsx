@@ -1,15 +1,15 @@
 'use client'
 
 import {useEffect,useMemo,useRef,useState} from 'react'
-import {currentMatches} from '@/lib/calibrated-profile'
+import profiles from '@/lib/v3/rc3-wave-examples.json'
 import {signed,type Dimension} from '@/lib/results/wave'
 import {signal} from './Artwork'
 
-import {demoProfiles} from '@/lib/results/demo-profiles'
+
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 
 export default function LiveProfile({axes}:{axes:Dimension[]}){
-  const examples=useMemo(()=>demoProfiles(axes),[axes])
+  const examples=useMemo(()=>profiles.map(p=>p.values),[])
   const cursor=useRef(0)
   const [values,setValues]=useState(examples[0])
   const [playing,setPlaying]=useState(true)
@@ -81,18 +81,18 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     select(i)
     setValues(prev=>prev.map((v,k)=>i===k?clamp(n):v))
   }
-  const flat=values.every(v=>v===0)
-  const matches=currentMatches(Object.fromEntries(axes.map((a,i)=>[a.axis_id,values[i]/100])))
-  const top=matches[0],axis=axes[active]
+  const axis=axes[active]
+  const biggest=values.reduce((best,v,i)=>Math.abs(v)>Math.abs(values[best])?i:best,0)
+  const lead=axes[biggest]
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
     return (0.5-(y-r.top)/r.height)*100/.39
   }
   return <div className="live-profile">
     <div className="live-controls">
-      <div><small>Example / Closest archetype</small>
+      <div><small>V3 illustration / Strongest lean</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          {flat?<><strong>Nothing Burger</strong><b>You need to read a book.</b></>:!top?<strong>No clear match</strong>:<><strong key={top.flavor_id}>{top.name}</strong><b>{top.close?"Close call":Math.round(top.affinity*100)+" / 100"}</b></>}
+          {values[biggest]===0?<strong>Balanced</strong>:<><strong key={lead.axis_id}>{values[biggest]>0?lead.pole_positive:lead.pole_negative}</strong><b>{lead.name}</b></>}
         </div>
       </div>
       <button onClick={()=>{if(!playing)setValues(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>

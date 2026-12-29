@@ -1,0 +1,209 @@
+[
+  {
+    "id": "continuity_gradualism",
+    "name": "Gradualist Conservative",
+    "summary": "Preserve inherited civic customs and favor staged implementation of agreed reform.",
+    "scope": "No implication about family legal status, wealth, migration, intervention, or whether an obstructive institution should ever be replaced.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "culture.custom",
+        "direction": -1,
+        "source": "https://plato.stanford.edu/archives/fall2024/entries/conservatism/",
+        "locator": "1.3, Tradition and conservative change",
+        "justification": "Inherited practices retain knowledge and their continuity has presumptive worth in the Burkean tradition."
+      },
+      {
+        "id": "reform.pace",
+        "direction": -1,
+        "source": "https://plato.stanford.edu/archives/fall2024/entries/conservatism/",
+        "locator": "1.3, cautious change and imperfect knowledge",
+        "justification": "Caution about unintended consequences supports phased as opposed to rapid agreed implementation."
+      }
+    ]
+  },
+  {
+    "id": "federal_constitutionalist",
+    "name": "Federal Constitutionalist",
+    "summary": "Reserve meaningful authority at lower levels and require wider durable agreement for fundamental rule changes.",
+    "scope": "Not absolute local vetoes over cross-border harms; national rights standards and federal supremacy may coexist. The example constitution is not a nationality assignment.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "territory.standards",
+        "direction": 1,
+        "source": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html",
+        "locator": "Articles 30 and 70; compare 31",
+        "justification": "The German Basic Law allocates state and legislative responsibilities to Länder except where otherwise specified."
+      },
+      {
+        "id": "constitution.amendment",
+        "direction": 1,
+        "source": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html",
+        "locator": "Article 79(2)-(3)",
+        "justification": "Supermajorities and protection of federal division exemplify durable constitutional constraints."
+      }
+    ]
+  },
+  {
+    "id": "devolved_direct_democracy",
+    "name": "Devolved Direct Democracy",
+    "summary": "Prefer devolved authority with binding voter choices on public decisions.",
+    "scope": "Does not imply every decision must be direct, rejection of representative offices, or a local veto over external harms.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "territory.standards",
+        "direction": 1,
+        "source": "https://www.constituteproject.org/constitution/Switzerland_2014?lang=en",
+        "locator": "Arts 3, 5a, 43a",
+        "justification": "Cantonal powers and subsidiarity are an institutional example of meaningful lower-level responsibility."
+      },
+      {
+        "id": "democracy.representation",
+        "direction": -1,
+        "source": "https://www.constituteproject.org/constitution/Switzerland_2014?lang=en",
+        "locator": "Arts 140-141, 142; https://www.ch.ch/en/votes-and-elections/votes/popular-majority-and-majority-of-the-cantons/",
+        "justification": "Mandatory and optional binding votes constrain ordinary representative finality."
+      }
+    ]
+  },
+  {
+    "id": "workplace_democracy",
+    "name": "Bargaining and Workplace Democracy",
+    "summary": "Protect worker-chosen collective bargaining and give employees binding participation in major company decisions.",
+    "scope": "Not state ownership, mandatory employee shares, union membership, or worker control of every firm decision; bargaining law and board authority remain separate.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "econ.bargaining",
+        "direction": 1,
+        "source": "https://www.socialistinternational.org/our-meetings/congresses/xviii-stockholm/declaration-of-principles-of-the-socialist-international/",
+        "locator": "Economic democracy, section 60, plus NLRB Employer/Union Rights and Obligations: What rules govern collective bargaining for a contract? https://www.nlrb.gov/about-nlrb/rights-we-protect/your-rights/employer-union-rights-and-obligations",
+        "justification": "The SI declaration supports worker participation and unions together; the NLRB supplies an exact documented legal mechanism requiring good-faith bargaining with a worker-chosen union without mandatory agreement. The combination is an explicitly narrow editorial pattern, not a claim that a particular platform mandates this jurisdiction-specific legal arrangement."
+      },
+      {
+        "id": "econ.worker_voice",
+        "direction": 1,
+        "source": "https://plato.stanford.edu/entries/economic-democracy/",
+        "locator": "Co-determination and workplace democracy; SI Declaration section 60",
+        "justification": "Binding representation in corporate decisions takes worker influence beyond bargaining over contracts alone."
+      }
+    ]
+  },
+  {
+    "id": "intrinsic_habitat_conservation",
+    "name": "Intrinsic Habitat Conservation",
+    "summary": "Recognize nature's independent moral standing and protect habitats despite relevant human costs.",
+    "scope": "Neither commitment implies an absolute bar on development, animal rights, a specific climate mechanism, local governance or support for any welfare instrument.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "nature.intrinsic",
+        "direction": 1,
+        "source": "https://globalgreens.org/wp-content/uploads/2020/04/Global-Greens-Charter-2017.pdf",
+        "locator": "Ecological Wisdom, p. 4",
+        "justification": "The charter values nonhuman living forms and ecological integrity beyond human utility."
+      },
+      {
+        "id": "nature.habitat",
+        "direction": 1,
+        "source": "https://globalgreens.org/wp-content/uploads/2020/04/Global-Greens-Charter-2017.pdf",
+        "locator": "Ecological Wisdom pp. 3-4 and Sustainable Planning; contrast https://plato.stanford.edu/entries/ethics-environmental/",
+        "justification": "Maintaining biodiversity, ecological integrity and living systems constrains extractive development and other competing human uses; support is directional, not absolute."
+      }
+    ]
+  },
+  {
+    "id": "objective_value_pluralism",
+    "name": "Objective Value Pluralism",
+    "summary": "Accept some moral truth independent of cultural approval and multiple irreducible moral grounds.",
+    "scope": "Not Rossian intuitionism as a whole, realism about every moral statement, universal application independently of facts, religious belief, toleration, or a directional political ideology.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "ethics.objectivity",
+        "direction": -1,
+        "source": "https://plato.stanford.edu/entries/william-david-ross/",
+        "locator": "Moral epistemology, self-evident duties",
+        "justification": "Ross treats certain moral responsibilities as knowable and not constituted by social approval."
+      },
+      {
+        "id": "ethics.plural_value",
+        "direction": 1,
+        "source": "https://plato.stanford.edu/entries/value-pluralism/",
+        "locator": "Foundational pluralism, Ross-style plurality of duties",
+        "justification": "Ross's distinct prima facie duties do not derive their authority from a single underlying duty; rightness and goodness are distinguishable."
+      }
+    ]
+  },
+  {
+    "id": "democratic_technical_delegation",
+    "name": "Democratic Technical Delegation",
+    "summary": "Reserve value-laden public goals for elected authority and delegate technical implementation to qualified independent professionals.",
+    "scope": "A specific documented institutional model illustrates a general distinction; no inference about every regulator's remit, technocracy, staged reform or trust in all expert evidence.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "expert.goals",
+        "direction": -1,
+        "source": "https://www.bankofengland.co.uk/explainers/how-is-the-bank-of-england-independent-of-the-government",
+        "locator": "In which ways is the Bank independent? Government inflation target; compare https://plato.stanford.edu/entries/legitimacy/",
+        "justification": "Accountable government establishes the target rather than conceding the fundamental policy goal to specialist implementers."
+      },
+      {
+        "id": "expert.implementation",
+        "direction": 1,
+        "source": "https://www.bankofengland.co.uk/explainers/how-is-the-bank-of-england-independent-of-the-government",
+        "locator": "Independent rate setting to meet target",
+        "justification": "The bank chooses the technical instrument independently to achieve the stated goal."
+      }
+    ]
+  },
+  {
+    "id": "judicial_entrenchment",
+    "name": "Judicial Constitutionalism",
+    "summary": "Favor judicial constitutional review and make fundamental rules resistant to ordinary electoral majorities.",
+    "scope": "Not unlimited judicial policy authority, support for all court judgments, or political liberalism generally. Judicial decisions can be qualified by constitutional amendment mechanisms.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "constitution.review",
+        "direction": 1,
+        "source": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html",
+        "locator": "Arts 93-94, independent Constitutional Court and jurisdiction",
+        "justification": "An independent court resolves constitutional disputes including the compatibility of legislation with the constitution."
+      },
+      {
+        "id": "constitution.amendment",
+        "direction": 1,
+        "source": "https://www.gesetze-im-internet.de/englisch_gg/englisch_gg.html",
+        "locator": "Art 79, especially (2)-(3)",
+        "justification": "Legislative supermajority and unamendable constitutional principles distinguish durable constitutional rules from ordinary legislation."
+      }
+    ]
+  },
+  {
+    "id": "private_ownership_free_expression",
+    "name": "Private Ownership and Free Expression",
+    "summary": "Prefer private productive ownership and protect offensive or unpopular public expression without threats or targeted harassment.",
+    "scope": "A narrower independently named conjunction from an illustrative source, not the old Market Libertarian definition: it does not require private investment direction, privacy, self-ownership, laissez-faire or anti-welfare.",
+    "status": "candidate",
+    "terms": [
+      {
+        "id": "econ.ownership",
+        "direction": 1,
+        "source": "https://www.lp.org/wp-content/uploads/2020/08/2020-LP-Platform-0720.pdf#page=3",
+        "locator": "Statement of Principles, opposition to nationalization and government interference in private property",
+        "justification": "Private ownership rather than nationalization is explicitly defended."
+      },
+      {
+        "id": "rights.speech_offense",
+        "direction": 1,
+        "source": "https://lp.org/platform-page/",
+        "locator": "1.2 Expression and Communication, offensive language and censorship",
+        "justification": "Offense as such is expressly rejected as a ground for governmental restriction."
+      }
+    ]
+  }
+]
