@@ -1,9 +1,10 @@
 'use client'
 
-import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {memo,useMemo,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {flushSync} from 'react-dom'
 import type {HomeProfiles} from '@/lib/v3/home-profiles'
-import {leanLabels,leanName} from '@/lib/v3/lean-labels'
+import {homeMatches,heroEgg} from '@/lib/v3/home-matches'
+import {leanLabels} from '@/lib/v3/lean-labels'
 import {amplitude,createSignal} from './Artwork'
 
 type Values=HomeProfiles['examples'][number]['values']
@@ -31,7 +32,7 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
   const [detail,showDetail]=useState('')
   const [index,setIndex]=useState(0)
   const example=examples[index]
-  const [edit,setEdit]=useState<{values:Values;recent:number[]}|null>(null)
+  const [edit,setEdit]=useState<{source:typeof example;values:Values;recent:number[]}|null>(null)
   const [progress,setProgress]=useState(0)
   const elapsed=useRef(0)
   const [resumeFrom,setResumeFrom]=useState<Values|null>(null)
@@ -122,6 +123,7 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
     frame=requestAnimationFrame(step)
     return ()=>cancelAnimationFrame(frame)
   },[playing,examples.length])
+  const display=progress>=.25?next:example
   const change=(i:number,n:number)=>{
     pause()
     select(i)
@@ -134,6 +136,7 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
       const value=clamp(n)
       if(base[i]===value)return prev
       return {
+        source:prev?.source??display,
         values:base.map((v,k)=>i===k?value:v),
         recent:[i,...(prev?.recent??[]).filter(k=>k!==i)],
       }
@@ -141,19 +144,13 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
   }
   const axis=axes[active]
   const [low,high]=leanLabels[axis.id]
-  const strength=(i:number)=>Math.abs(settled[i]??0)
-  const top=edit?[...new Set([...edit.recent,...example.top,...axes.map((_,i)=>i).filter(i=>example.backed[i])])]
-    .filter(i=>strength(i)>0).sort((a,b)=>strength(b)-strength(a)).slice(0,3):example.top
   const pole=(i:number)=>values[i]===null?'No data':values[i]===0?'Neutral':leanLabels[axes[i].id][values[i]!>0?1:0]
-  const easterEgg=settled.every(v=>(v??0)===0)&&settled.some(v=>v===0)?'Nothing Burger'
-    :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
-    :null
+  const easterEgg=heroEgg(settled)
   const decodeTick=moving&&playing?Math.max(1,Math.floor(progress*20)):0
-  const display=progress>=.25?next:example
-  const matches=edit||easterEgg?[]:display.shared.slice(0,3)
+  const shared=useMemo(()=>edit?homeMatches(edit.source.topics,edit):display.shared,[edit,display])
+  const matches=easterEgg?[]:shared
   const expanded=matches.find(m=>m.id===detail)
-  const leader=edit?top[0]:display.top[0]
-  const headline=easterEgg??(leader===undefined?'No clear lean':leanName(axes[leader].id,(edit?settled:display.values)[leader]!))
+  const headline=easterEgg??'No full match'
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
     return (0.5-(y-r.top)/r.height)*100/amplitude
@@ -161,12 +158,12 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
   return <div className="live-profile">
     <div className="live-controls">
       <div className="live-headline">
-        <small>{matches.length?'Shared positions':edit?'Simulated lean':'Leading lean'}</small>
+        <small>{edit?'Simulated matches':'Shared positions'}</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
           {matches.length?matches.map((m,slot)=><button aria-label={m.label} type="button" key={m.id} className="live-type"
             aria-expanded={detail===m.id} aria-controls="hero-definition"
             onClick={()=>{pause();showDetail(detail===m.id?'':m.id)}}><Decode text={m.label} tick={decodeTick} slot={slot} total={matches.length}/></button>)
-            :<strong aria-label={headline} data-commitment={easterEgg?undefined:axes[leader]?.id}><Decode text={headline} tick={decodeTick} slot={0} total={1}/></strong>}
+            :<strong aria-label={headline}><Decode text={headline} tick={decodeTick} slot={0} total={1}/></strong>}
         </div>
       </div>
       <button type="button" onClick={playing?pause:resume}>{playing?'Ⅱ  Pause':'Resume'}</button>

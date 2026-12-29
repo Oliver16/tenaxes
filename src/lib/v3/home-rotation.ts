@@ -1,13 +1,11 @@
 import type {HomeProfiles} from './home-profiles'
-import {leanName} from './lean-labels'
 
 type Example=HomeProfiles['examples'][number]
 
 // Optimize only presentation order, never the answers, evidence or scores.
-export function rotation({examples,axes}:HomeProfiles){
+export function rotation({examples}:HomeProfiles){
   const focus=examples[0].top[0]??0
-  const names=(p:Example)=>p.shared.length?p.shared.slice(0,3).map(m=>m.label):
-    p.top.length?[leanName(axes[p.top[0]].id,p.values[p.top[0]]!)]:[]
+  const names=(p:Example)=>p.shared.length?p.shared.slice(0,3).map(m=>m.label):['No full match']
   const headlines=examples.map(names)
   const cost=examples.map((a,i)=>examples.map((b,j)=>{
     const distance=Math.sqrt(a.values.reduce<number>((sum,v,k)=>sum+((v??0)-(b.values[k]??0))**2,0)/a.values.length)

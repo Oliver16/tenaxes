@@ -1,3 +1,4 @@
+import {selectPatterns,direction,evaluatePatternEvidence,RC3_GATE} from './pattern-evidence'
 import {original,type Bank} from './bank'
 import definition from './rc3-definition.json'
 
@@ -9,7 +10,7 @@ export const RC3_ORDINARY = definition.items.length
 export const RC3_PRIORITY = 48
 export const RC3_PRIORITY_WORDING = 'v3.0-rc3-priorities-2'
 export const RC3_TOTAL = RC3_ORDINARY + RC3_PRIORITY
-export const RC3_GATE = { floor: .15, coverage: .70, contextsPerKey: 2, contraryContexts: 2 } as const
+export {RC3_GATE}
 export const rc3Bank = definition
 export type OrdinaryAnswer = -2|-1|0|1|2|null|'skip'
 export type PriorityAnswer = OrdinaryAnswer|'onlyA'|'onlyB'|'reject'
@@ -33,7 +34,7 @@ const scopeOwners=new Map(definition.roots.flatMap(r=>r.scopes.map(s=>[s,r.id] a
 const isNumeric=(v:unknown):v is -2|-1|0|1|2=>typeof v==='number'&&[-2,-1,0,1,2].includes(v)
 type Reading = {z:number,w:number}
 const mean=(x:Reading[])=>x.length?x.reduce((n,r)=>n+r.z*r.w,0)/x.reduce((n,r)=>n+r.w,0):null
-const direction=(x:number|null, floor=RC3_GATE.floor):Direction=>x===null?0:x>=floor?1:x<=-floor?-1:0
+
 function stats(items:Item[], answers:OrdinaryResponses){
   const plus:Reading[]=[],minus:Reading[]=[],conceptual:Reading[]=[],applied:Reading[]=[]
   const cp=new Set<string>(),cn=new Set<string>(),ctx=new Set<string>(),kp=new Set<number>(),ka=new Set<number>()
@@ -126,21 +127,8 @@ export type PatternTerm={id:string;direction:-1|1;source?:string;locator?:string
 export type Rc3Pattern={id:string;name:string;summary:string;terms:PatternTerm[];scope:string;status:'candidate'|'approved'}
 export function evaluatePatterns(profile:Rc3Profile,patterns:Rc3Pattern[],includeCandidate=false){
   const ev=new Map([...profile.scopes,...profile.commitments].map(x=>[x.id,x]))
-  const evaluations=patterns.filter(p=>includeCandidate||p.status==='approved').map(pattern=>{
-    const terms=pattern.terms.map(t=>{const e=ev.get(t.id);return {...t,status:!e?'unobservable':e.supportedDirection===t.direction?'supported':e.supportedDirection===-t.direction?'contrary':e.status,evidence:e}})
-    return {pattern,terms,possible:terms.length>=2&&terms.every(t=>t.evidence?.descriptiveDirection===t.direction&&t.evidence.status!=='mixed'&&t.evidence.observed>=Math.ceil(RC3_GATE.coverage*t.evidence.total))&&terms.some(t=>t.status!=='supported'),qualified:terms.length>=2&&new Set(terms.map(t=>t.id)).size===terms.length&&terms.every(t=>t.status==='supported')}
-  })
-  const qualified=evaluations.filter(e=>e.qualified)
-  const unit=(t:PatternTerm)=>(['econ.bargaining','econ.worker_voice'].includes(t.id)?'workplace-power':scopeOwners.get(t.id)??t.id)+':'+t.direction
-  let best=0,minimum=0,sets:string[][]=[[]]
-  function visit(start:number,selected:string[],covered:Set<string>){
-    if(covered.size>best||(covered.size===best&&selected.length<minimum)){best=covered.size;minimum=selected.length;sets=[selected]}
-    else if(covered.size===best&&selected.length===minimum&&selected.length)sets.push(selected)
-    if(selected.length===3)return
-    for(let i=start;i<qualified.length;i++){const q=qualified[i],next=new Set([...covered,...q.pattern.terms.map(unit)]);if(next.size>covered.size)visit(i+1,[...selected,q.pattern.id],next)}
-  }
-  visit(0,[],new Set())
-  return {evaluations,selected:sets[0],alternatives:sets,coverage:best}
+  const evaluations=evaluatePatternEvidence(ev,patterns,includeCandidate)
+  return {evaluations,...selectPatterns(evaluations,id=>scopeOwners.get(id))}
 }
 
 export type PriorityPrompt={id:string;source:string;kind:'agenda'|'direct';topic:string;stem:string;left:string;right:string;reversed:boolean}
