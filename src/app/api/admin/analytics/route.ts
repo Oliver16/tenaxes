@@ -51,7 +51,6 @@ export async function GET() {
         .lte('created_at', now.toISOString()).order('created_at',{ascending:false}).order('session_id').range(a,b),
       row => {
         totalResponses++
-        if (recentSessions.length < 10) recentSessions.push(row.session_id)
         const time = Date.parse(row.created_at)
         if (time >= start - 6*day) responsesLast7Days++
         if (time >= start - 29*day) days.push({created_at:new Date(time).toISOString()})
