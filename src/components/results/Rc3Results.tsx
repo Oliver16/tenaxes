@@ -229,7 +229,11 @@ function RegisterSignature({commitments,onInspect}:{commitments:Evidence[];onIns
 type PatternEvaluation=ReturnType<typeof evaluatePatterns>['evaluations'][number]
 function PatternOverlay({evaluations,commitments,preferred,onInspect}:{evaluations:PatternEvaluation[];commitments:Evidence[];preferred:string[];onInspect:(e:Evidence)=>void}){
   const ordered=[...evaluations].sort((a,b)=>a.pattern.name.localeCompare(b.pattern.name))
-  const [selection,choose]=useState(ordered[0]?.pattern.id??'')
+  const count=(entry:PatternEvaluation)=>entry.terms.filter(t=>t.status==='supported').length
+  const comparable=ordered.filter(entry=>count(entry)>0).sort((a,b)=>count(b)-count(a))
+  const leading=comparable.slice(0,3)
+  const remainingTies=comparable.slice(3).filter(entry=>count(entry)===count(leading[2])).length
+  const [selection,choose]=useState(leading[0]?.pattern.id??ordered[0]?.pattern.id??'')
   const [scoped,setScoped]=useState(true)
   const [focus,setFocus]=useState('')
   const active=ordered.find(p=>p.pattern.id===selection)??ordered[0]
@@ -250,12 +254,23 @@ function PatternOverlay({evaluations,commitments,preferred,onInspect}:{evaluatio
   const targets=data.map((e,i)=>({x:x(i),y:terms.has(e.id)?y(reference(terms.get(e.id)!.direction)):null}))
   const formatTerm=(t:PatternEvaluation['terms'][number])=>t.status==='supported'?'Corroborated':t.status==='contrary'?'Opposite position':t.status==='mixed'?'Mixed evidence':t.status==='insufficient'?'Incomplete evidence':t.status==='descriptive'?'Descriptive only':t.status==='weak'?'Limited corroboration':'Unobservable'
   const select=(id:string)=>{choose(id);setFocus('')}
-  const supported=active.terms.filter(t=>t.status==='supported').length
+  const supported=count(active)
   return <section className="mt-6 border-t border-[#ded9e8] pt-5">
+    {leading.length>0?<div className="mb-7">
+      <h3 className="text-xl font-semibold">Leading comparisons</h3>
+      <p className="mt-1 text-sm text-slate-600">Ordered by the number of defining positions your answers support. Ties are alphabetical.{remainingTies>0&&' '+remainingTies+' more tied at '+count(leading[2])+' of '+leading[2].terms.length+'.'}</p>
+      <div className="mt-3 grid gap-2 md:grid-cols-3">
+        {leading.map(entry=><button type="button" key={entry.pattern.id} aria-pressed={entry===active}
+          onClick={()=>select(entry.pattern.id)}
+          className="rounded-xl border border-slate-200 p-4 text-left aria-pressed:border-violet-500 aria-pressed:bg-violet-50 hover:border-violet-400">
+          <span className="block text-sm font-semibold text-teal-800">{count(entry)} of {entry.terms.length} supported</span>
+          <strong className="mt-1 block text-lg leading-tight text-slate-900">{entry.pattern.name}</strong>
+        </button>)}
+      </div>
+    </div>:<p className="mb-4 text-sm text-slate-600">No defining positions are corroborated yet. You can still inspect any tradition below.</p>}
     <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-xl font-semibold">Waveform comparison</h3><select aria-label="Compare with political type" value={active.pattern.id} onChange={e=>select(e.target.value)} className="max-w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium">{ordered.map(p=><option key={p.pattern.id} value={p.pattern.id}>{p.pattern.name}</option>)}</select></div>
     <p className="mt-3 text-sm text-slate-700">{active.pattern.summary} <strong className="text-violet-900">{supported} of {active.terms.length} defining commitments corroborated.</strong></p>
     <div className="mt-5 flex justify-between flex-wrap gap-3 text-sm font-semibold"><span className="text-violet-700">● You</span><span className="text-teal-800">◆ {active.pattern.name} — qualification floor</span></div>
-    <p className="mt-2 text-xs text-slate-600">{active.terms.length} defining commitments · {supported} corroborated</p>
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
       <div role="group" aria-label="Waveform scope" className="inline-flex max-w-full rounded-lg border border-[#ded9e8] bg-[#f7f5fb] p-1 text-sm">
         <button type="button" aria-pressed={scoped} onClick={()=>{setScoped(true);setFocus('')}} className={'rounded-md px-3 py-2 font-medium transition-colors '+(scoped?'bg-white shadow-sm text-violet-800':'text-slate-600 hover:text-violet-800')}>Defining commitments</button>
@@ -288,15 +303,26 @@ function PatternOverlay({evaluations,commitments,preferred,onInspect}:{evaluatio
         <div className="absolute inset-0" style={{bottom:(h-bottom)/h*100+'%'}}>{data.map((e,i)=><button key={e.id} type="button" aria-label={'Inspect '+title(e)+(terms.has(e.id)?', defining commitment':', not specified by this type')} aria-pressed={e.id===current.id} onMouseEnter={()=>setFocus(e.id)} onFocus={()=>setFocus(e.id)} onClick={()=>setFocus(e.id)} className="absolute inset-y-0 focus-visible:outline-violet-600" style={{left:(left+i*step)/w*100+'%',width:step/w*100+'%'}}/>)}</div>
       </div>
     </div>
-    <div className="border-y border-[#ded9e8] py-3 flex flex-wrap items-start justify-between gap-3">
-      <div><button className="font-semibold text-violet-800 hover:underline" onClick={()=>onInspect(current)}>{title(current)} ↗</button><p className="mt-1 text-sm text-slate-600">{position(current)}</p></div>
-      <div className="text-sm"><p className="text-violet-800 font-semibold">You {signed(current.score)}</p>{term?<><p className="text-teal-800">Required: {capitalize(term.direction>0?current.positive:current.negative)}</p><p className="font-semibold text-slate-700">{formatTerm(term)}</p></>:<p className="text-slate-500">This type does not take a position on this issue.</p>}</div>
+    <div className="border-y border-[#ded9e8] py-4">
+      <button className="font-semibold text-violet-800 hover:underline" onClick={()=>onInspect(current)}>{title(current)} &rarr;</button>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        <div><h4 className="text-sm font-semibold text-violet-800">Your position · {signed(current.score)}</h4>
+          <p className="mt-1 text-sm text-slate-700">{position(current)}</p></div>
+        <div><h4 className="text-sm font-semibold text-teal-800">{active.pattern.name}</h4>
+          {term?<><p className="mt-1 text-sm text-slate-700">{capitalize(term.direction>0?current.positive:current.negative)}</p>
+          <p className="mt-1 text-sm font-semibold">{formatTerm(term)}</p></>:<p className="mt-1 text-sm text-slate-600">No requirement on this issue.</p>}</div>
+      </div>
     </div>
-    <p className="mt-3 text-xs text-slate-500">Shaded columns are the actual defining terms. The teal dashed waveform marks the minimum directional gate (±15), not an archetype target or fit score. Both wording directions and all evidence requirements must still pass. A gap means the tradition takes no defined position on that belief. </p>
+    <details className="mt-3 text-sm text-slate-600">
+      <summary className="cursor-pointer font-semibold text-violet-800">How to read this comparison</summary>
+      <p className="mt-2">Shading marks the defining positions. Teal diamonds mark the minimum direction (+15 or −15). Each wording direction must meet that threshold, along with the coverage and consistency checks. A gap in the teal line means the tradition takes no defined position on that issue.</p>
+      <p className="mt-2">{active.pattern.scope}</p>
+    </details>
+    <h3 className="mt-6 text-lg font-semibold">Evidence by position</h3>
     <div className="mt-5 divide-y divide-gray-200">
       {active.terms.map((t,i)=><div key={t.id} className="py-3"><button type="button" onClick={()=>{setScoped(true);setFocus(t.id)}} className="w-full text-left flex flex-wrap items-start justify-between gap-2"><span className="font-medium text-slate-900">{i+1}. {t.evidence?title(t.evidence):t.id}</span><span className={'text-xs font-semibold '+(t.status==='supported'?'text-teal-800':t.status==='contrary'?'text-amber-800':'text-slate-500')}>{formatTerm(t)}</span></button>{t.evidence&&<p className="mt-1 text-sm text-slate-600">Requires {capitalize(t.direction>0?t.evidence.positive:t.evidence.negative)} · Your reading {signed(t.evidence.score)}</p>}{t.source&&<details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-medium text-violet-700">Sources and definition</summary><p className="mt-1">{t.justification}</p><a className="underline" href={t.source} target="_blank" rel="noreferrer">{t.locator}</a></details>}</div>)}
     </div>
-    <p className="mt-3 text-sm text-slate-600">{active.pattern.scope}</p>
+
   </section>
 }
 function EvidenceRow({e,subtopics,answers,highlight=false}:{e:Evidence;subtopics:Evidence[];answers:OrdinaryResponses;highlight?:boolean}){
@@ -454,7 +480,7 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
       <p className="mt-6 text-xs text-slate-500">This analysis uses your recorded answers. No external AI service receives your responses.</p>
     </section>}
     {tab==='types'&&<section className="rounded-xl bg-white shadow-sm p-5 sm:p-7">
-      <h2 className="text-3xl">Political types</h2><p className="mt-2 text-sm text-slate-600">Choose a tradition to inspect its proposed criteria. These comparisons are exploratory and do not assign a type.</p>
+      <h2 className="text-3xl">Political types</h2><p className="mt-2 text-sm text-slate-600">Compare your answers with each tradition’s proposed criteria. These exploratory comparisons do not assign a type.</p>
       <PatternOverlay evaluations={matches.evaluations} commitments={profile.commitments} preferred={[]} onInspect={showEvidence}/>
 
     </section>}

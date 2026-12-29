@@ -2,9 +2,11 @@
 
 import {useEffect,useRef,useState} from 'react'
 import type {HomeProfiles} from '@/lib/v3/home-profiles'
+import {leanLabels,leanName} from '@/lib/v3/lean-labels'
 import {signal} from './Artwork'
 
 type Values=HomeProfiles['examples'][number]['values']
+const holdMs=3100,transitionMs=550
 const rounded=(n:number)=>Math.sign(n)*Math.round(Math.abs(n))
 const signed=(n:number|null)=>n===null?'No data':(rounded(n)>0?'+':'')+rounded(n)
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
@@ -35,7 +37,7 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
     const draw=(now:number)=>{
       const {values,active}=data.current
       ctx.clearRect(0,0,el.clientWidth,el.clientHeight)
-      signal(ctx,el.clientWidth,el.clientHeight,motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>n===null?null:n/100))
+      signal(ctx,el.clientWidth,el.clientHeight,motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>(n??0)/100))
     }
     const tick=(now:number)=>{
       if(now-last>30){draw(now);last=now}
@@ -66,18 +68,18 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
     const step=(now:number)=>{
       if(!start)start=now
       const elapsed=now-start
-      if(elapsed>=5450){
+      if(elapsed>=holdMs+transitionMs){
         setFrameValues(null)
         setIndex(next)
         select(examples[next].top[0]??0)
         return
       }
-      if(elapsed>4800&&!motion.matches&&now-last>=30){
+      if(elapsed>holdMs&&!motion.matches&&now-last>=30){
         last=now
-        const t=(elapsed-4800)/650
+        const t=(elapsed-holdMs)/transitionMs
         setFrameValues(example.values.map((v,k)=>{
-          const target=examples[next].values[k]
-          return v===null||target===null?v:v+(target-v)*t*t*(3-2*t)
+          const from=v??0,target=examples[next].values[k]??0
+          return from+(target-from)*t*t*(3-2*t)
         }))
       }
       frame=requestAnimationFrame(step)
@@ -99,35 +101,35 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
     })
   }
   const axis=axes[active]
+  const [low,high]=leanLabels[axis.id]
   const strength=(i:number)=>Math.abs(settled[i]??0)
   const top=edit?[...new Set([...edit.recent,...example.top,...axes.map((_,i)=>i).filter(i=>example.backed[i])])]
     .filter(i=>strength(i)>0).sort((a,b)=>strength(b)-strength(a)).slice(0,3):example.top
-  const pole=(i:number)=>settled[i]===null?'No data':settled[i]===0?'Neutral':settled[i]!>0?axes[i].pole_positive:axes[i].pole_negative
-  const easterEgg=settled.every(v=>v===0)?'Nothing Burger'
+  const pole=(i:number)=>settled[i]===null?'No data':settled[i]===0?'Neutral':leanLabels[axes[i].id][settled[i]!>0?1:0]
+  const easterEgg=settled.every(v=>(v??0)===0)&&settled.some(v=>v===0)?'Nothing Burger'
     :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
     :null
+  const leader=top[0]
+  const headline=easterEgg??(leader===undefined?'No clear lean':leanName(axes[leader].id,settled[leader]!))
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
     return (0.5-(y-r.top)/r.height)*100/.39
   }
   return <div className="live-profile">
     <div className="live-controls">
-      <small>{edit?'Simulated commitments':'Clearest commitments'} · Strength / 100</small>
+      <div>
+        <small>{edit?'Simulated lean':'Leading lean'}</small>
+        <div className="live-match" aria-live={playing?'off':'polite'}>
+          <strong data-commitment={easterEgg?undefined:axes[leader]?.id}>{headline}</strong>
+        </div>
+      </div>
       <button type="button" onClick={()=>{if(playing)pause();else{setEdit(null);setPlaying(true)}}}>{playing?'Ⅱ  Pause':'Resume'}</button>
-    </div>
-    <div className="live-ranks" aria-live={playing?'off':'polite'}>
-      {easterEgg?<strong className="live-match">{easterEgg}</strong>:top.map((i,rank)=>
-        <button type="button" key={axes[i].id} data-commitment={axes[i].id}
-          onClick={()=>{pause();select(i)}} aria-label={axes[i].name+', '+pole(i)+', strength '+Math.round(strength(i))+' out of 100'}>
-          <span>0{rank+1}</span><strong>{pole(i)}</strong><b>{Math.round(strength(i))}</b>
-        </button>)}
-      {!easterEgg&&!top.length&&<span>No clear positions</span>}
     </div>
     <div className="live-field" onPointerDown={pause}>
       <canvas ref={canvas} aria-hidden="true"/>
       {axes.map((a,i)=><button key={a.id} data-id={a.id} type="button" role="slider" aria-orientation="vertical"
         aria-label={a.name} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={rounded(values[i]??0)}
-        aria-valuetext={signed(values[i])+' '+pole(i)} data-missing={values[i]===null}
+        aria-valuetext={signed(values[i])+' '+pole(i)} data-missing={settled[i]===null}
         data-active={active===i}
         style={{width:100/axes.length+'%',left:(i+.5)*100/axes.length+'%',top:(50-(values[i]??0)*.39)+'%'}}
         onFocus={()=>{pause();select(i)}} onPointerEnter={()=>{if(!drag.current)select(i)}}
@@ -151,20 +153,22 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
           if(Object.hasOwn(keys,e.key)){e.preventDefault();change(i,keys[e.key])}
         }}/>)}
     </div>
-    <div className="live-caption">
-      <span>↕ Drag a point · 37 commitments</span>
-      <strong>{axis.name} <b>{signed(settled[active])}</b></strong>
-      <span>↓ {axis.pole_negative} &nbsp; ↑ {axis.pole_positive}</span>
-    </div>
-    <div className="live-touch-controls">
-      <label htmlFor="live-dimension">Adjust a commitment</label>
+    <div className="live-inspector">
+      <div className="live-chosen">
+        <label htmlFor="live-dimension">Adjust a point</label>
+        <strong>{axis.name}</strong>
+        <output htmlFor="live-value">{signed(settled[active])}</output>
+      </div>
       <select id="live-dimension" value={active} onChange={e=>{pause();select(Number(e.target.value))}}>
         {axes.map((a,i)=><option key={a.id} value={i}>{a.name} · {a.family}</option>)}
       </select>
-      <input type="range" min={-100} max={100} value={rounded(settled[active]??0)}
-        aria-label={axis.name+' score'} aria-valuetext={signed(settled[active])}
-        onChange={e=>change(active,Number(e.target.value))}/>
-      <div><span>{axis.pole_negative}</span><span>{axis.pole_positive}</span></div>
+      <div className="live-scale">
+        <span>−100 · {low}</span>
+        <input id="live-value" type="range" min={-100} max={100} value={rounded(settled[active]??0)}
+          aria-label={axis.name+' score'} aria-valuetext={signed(settled[active])}
+          onChange={e=>change(active,Number(e.target.value))}/>
+        <span>{high} · +100</span>
+      </div>
     </div>
   </div>
 }

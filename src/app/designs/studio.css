@@ -192,27 +192,10 @@
   .ex .rank-name b {margin-left:auto}
 }
 
-.live-ranks {
-  margin:10px var(--pad) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  align-items:stretch;gap:clamp(14px,3vw,64px);min-height:84px
-}
-.live-ranks button {
-  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
-  text-align:left;line-height:1.16;border-top:1px solid var(--rule);padding:8px 0
-}
-.live-ranks button:hover strong {text-decoration:underline;text-underline-offset:4px}
-.live-ranks button span {font:12px monospace;color:#645f72}
-.live-ranks button strong {font-size:clamp(16px,1.35vw,25px);font-weight:500;letter-spacing:-.025em}
-.live-ranks strong:first-letter {text-transform:uppercase}
-.live-ranks button b {font:600 clamp(18px,1.65vw,28px) monospace;color:#006e69}
-.live-ranks .live-match {grid-column:1/-1}
 .live-field button[data-missing=true]:after {background:white;border:1px dashed #746f85;box-shadow:none}
 .live-caption {display:grid;grid-template-columns:1fr auto 1fr;min-height:60px}
 .live-caption strong {text-align:center}
 @media(max-width:1050px){
-  .live-ranks {display:flex;flex-direction:column;gap:0;min-height:144px;justify-content:center}
-  .live-ranks button {min-height:48px;gap:10px;padding:4px 0}
-  .live-ranks button strong {font-size:15px}
   .live-caption {display:block;min-height:0}
   .live-caption>span {display:none}
   .live-field button:after {width:8px;height:8px}
@@ -224,8 +207,6 @@
 }
 @media(max-width:450px){
   .live-field button:after {width:7px;height:7px}
-  .live-ranks {min-height:156px}
-  .live-ranks button {min-height:52px}
 }
 .ex .live-controls small {font-size:11px;letter-spacing:.06em;color:#51476b}
 .live-caption strong b {font-size:14px;color:inherit}
@@ -233,8 +214,24 @@
   .ex .ex-print {padding-top:32px}
   .ex .ex-print>div {margin-top:16px}
   .ex .live-profile {margin-top:20px}
-  .live-ranks {margin-top:6px}
-  .live-ranks button {min-height:48px}
-  .live-ranks {min-height:144px}
   .live-caption {padding-bottom:6px}
+}
+
+.live-inspector {margin:0 var(--pad);padding:14px 0;border-block:1px solid var(--rule);display:grid;align-items:center;grid-template-columns:minmax(240px,1fr) 2fr;gap:clamp(18px,4vw,72px)}
+.live-chosen {display:flex;align-items:center;gap:12px;justify-content:space-between}
+.live-chosen strong {font-size:17px;font-weight:550;letter-spacing:-.025em}
+.live-chosen output {font:600 15px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.live-inspector select,.live-chosen label {display:none}
+.live-scale {display:grid;align-items:center;grid-template-columns:1fr 1.3fr 1fr;gap:16px;font-size:14px}
+.live-scale span:first-child {text-align:right}
+.live-scale input {min-width:0;width:100%;height:44px;cursor:pointer;accent-color:#5935bd}
+@media(max-width:1050px),(pointer:coarse){
+  .live-inspector {grid-template-columns:minmax(0,1fr);gap:6px;padding-block:10px}
+  .live-chosen strong {display:none}
+  .live-chosen label {display:block;font-size:14px;font-weight:600}
+  .live-inspector select {display:block;min-width:0;width:100%;padding:8px 10px;min-height:46px;font-size:16px;color:inherit;background:white;border:1px solid var(--rule);border-radius:9px}
+  .live-scale {grid-template-columns:1fr 1fr;gap:0 8px;font-size:13px;align-items:start}
+  .live-scale input {grid-row:1;grid-column:1/-1}
+  .live-scale span:first-child {text-align:left}
+  .live-scale span:last-child {text-align:right}
 }
