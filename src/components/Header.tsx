@@ -43,17 +43,17 @@ export default function Header() {
               </button>
               <nav id="site-navigation" className="site-links" aria-label="Main navigation"
                 onClick={e => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false) }}>
-                <Link href="/results/sample">Sample profile</Link>
+                <Link href="/v3/results/sample">Sample profile</Link>
                 <Link href="/methodology" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                   Methodology
                 </Link>
                 {user && (
-                  <Link href="/past-surveys" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+                  <Link href="/v3/results" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                     Past Results
                   </Link>
                 )}
                 {isAdmin && (
-                  <Link href="/admin" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+                  <Link href="/admin/v3" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                     Analytics
                   </Link>
                 )}

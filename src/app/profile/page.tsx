@@ -57,7 +57,7 @@ export default async function ProfilePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t">
             <div className="bg-blue-50 rounded-lg p-4">
-              <p className="text-blue-600 text-sm font-medium">Total Tests Taken</p>
+              <p className="text-blue-600 text-sm font-medium">Earlier surveys completed</p>
               <p className="text-3xl font-bold text-blue-900 mt-1">{results.length}</p>
             </div>
             <div className="bg-green-50 rounded-lg p-4">

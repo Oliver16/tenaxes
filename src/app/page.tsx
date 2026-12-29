@@ -49,7 +49,7 @@ export default async function Home() {
     <div id="try" className="ex-section ex-pair">
       <div className="ex-copy"><small>01 &nbsp; / &nbsp; The pressure test</small>
           <h2>One change.<br/><em>Same answer?</em></h2>
-          <p>Try three illustrative decisions twice. Each time, one condition changes. Watch the bars record each choice and the line connect your scores.</p>
+          <p>Try three illustrative decisions twice. This exercise is separate from your V3 results. Each time, one condition changes. Watch the bars record each choice and the line connect your scores.</p>
         </div>
         {trial}
     </div>

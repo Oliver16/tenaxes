@@ -44,7 +44,7 @@ export default function Rc3Answers({answers,profile,onSelect}:{answers:OrdinaryR
     </div>
     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-y py-4">
       <button className="font-semibold text-violet-900" onClick={()=>onSelect(focus)}>{focus} · {axis.name} ↗</button>
-      <span className="text-sm text-teal-800">{split?'Principles '+show(stats.conceptual)+' · Applied '+show(stats.applied):stats.score===null?'No data':(stats.score===0?'Balanced':stats.score>0?axis.pole_positive:axis.pole_negative)+' '+show(stats.score)}</span>
+      <span className="text-sm text-teal-800">{split?'Principles '+show(stats.conceptual)+' · Applied '+show(stats.applied):stats.score===null?'No data':(Math.abs(stats.score)<.15?'Near center':stats.score>0?axis.pole_positive:axis.pole_negative)+' '+show(stats.score)}</span>
     </div>
     <p className="mt-3 text-sm text-slate-600">Each bar shows one position answer. Gray ticks mark neutral answers. Gaps mean skipped, unsure or missing. Dots average comparable answers only. {stats.separate>0&&'Some topics in this column are scored separately.'} Select the dimension name to inspect the questions.</p>
   </section>
