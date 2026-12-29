@@ -1,0 +1,1180 @@
+{
+  "structural": {
+    "original_current": {
+      "contexts": 255,
+      "topics": 31,
+      "commitments": 32,
+      "unreachable": [],
+      "lost": [],
+      "added": []
+    },
+    "original_proposed": {
+      "contexts": 255,
+      "topics": 33,
+      "commitments": 25,
+      "unreachable": [
+        "federal_constitutionalist",
+        "workplace_democracy",
+        "intrinsic_habitat_conservation",
+        "judicial_entrenchment"
+      ],
+      "lost": [
+        "commitment-05",
+        "commitment-06",
+        "commitment-18",
+        "commitment-21",
+        "commitment-34",
+        "commitment-35",
+        "commitment-36",
+        "econ.fiscal",
+        "econ.trade",
+        "econ.bargaining",
+        "econ.worker_voice",
+        "membership.naturalization",
+        "tech.adoption",
+        "nature.intrinsic",
+        "constitution.amendment",
+        "democracy.legitimacy"
+      ],
+      "added": [
+        "econ.investment",
+        "econ.inequality",
+        "econ.income_floor",
+        "rights.preventive_basis",
+        "rights.data_privacy",
+        "community.benefit_nationality",
+        "world.common_policy",
+        "tech.override",
+        "nature.animal",
+        "reform.ambition",
+        "justice.repair"
+      ]
+    },
+    "first_current": {
+      "contexts": 245,
+      "topics": 29,
+      "commitments": 31,
+      "unreachable": [
+        "federal_constitutionalist",
+        "judicial_entrenchment"
+      ],
+      "lost": [
+        "commitment-34",
+        "constitution.amendment",
+        "democracy.legitimacy"
+      ],
+      "added": []
+    },
+    "first_proposed": {
+      "contexts": 245,
+      "topics": 29,
+      "commitments": 25,
+      "unreachable": [
+        "federal_constitutionalist",
+        "workplace_democracy",
+        "intrinsic_habitat_conservation",
+        "judicial_entrenchment"
+      ],
+      "lost": [
+        "commitment-05",
+        "commitment-06",
+        "commitment-18",
+        "commitment-21",
+        "commitment-34",
+        "commitment-35",
+        "commitment-36",
+        "econ.fiscal",
+        "econ.trade",
+        "econ.bargaining",
+        "econ.worker_voice",
+        "membership.naturalization",
+        "tech.adoption",
+        "nature.intrinsic",
+        "constitution.amendment",
+        "democracy.legitimacy"
+      ],
+      "added": [
+        "econ.inequality",
+        "econ.income_floor",
+        "rights.preventive_basis",
+        "rights.data_privacy",
+        "world.common_policy",
+        "nature.animal",
+        "justice.repair"
+      ]
+    },
+    "revised_current": {
+      "contexts": 243,
+      "topics": 28,
+      "commitments": 31,
+      "unreachable": [
+        "federal_constitutionalist",
+        "workplace_democracy",
+        "judicial_entrenchment"
+      ],
+      "lost": [
+        "commitment-34",
+        "econ.bargaining",
+        "constitution.amendment",
+        "democracy.legitimacy"
+      ],
+      "added": []
+    },
+    "revised_proposed": {
+      "contexts": 243,
+      "topics": 29,
+      "commitments": 25,
+      "unreachable": [
+        "federal_constitutionalist",
+        "workplace_democracy",
+        "intrinsic_habitat_conservation",
+        "judicial_entrenchment"
+      ],
+      "lost": [
+        "commitment-05",
+        "commitment-06",
+        "commitment-18",
+        "commitment-21",
+        "commitment-34",
+        "commitment-35",
+        "commitment-36",
+        "econ.fiscal",
+        "econ.trade",
+        "econ.bargaining",
+        "econ.worker_voice",
+        "membership.naturalization",
+        "tech.adoption",
+        "nature.intrinsic",
+        "constitution.amendment",
+        "democracy.legitimacy"
+      ],
+      "added": [
+        "econ.inequality",
+        "econ.income_floor",
+        "rights.preventive_basis",
+        "rights.data_privacy",
+        "world.common_policy",
+        "nature.animal",
+        "justice.repair"
+      ]
+    },
+    "mirror_current": {
+      "contexts": 245,
+      "topics": 29,
+      "commitments": 31,
+      "unreachable": [
+        "workplace_democracy"
+      ],
+      "lost": [
+        "commitment-34",
+        "econ.bargaining",
+        "democracy.legitimacy"
+      ],
+      "added": []
+    },
+    "mirror_proposed": {
+      "contexts": 245,
+      "topics": 30,
+      "commitments": 25,
+      "unreachable": [
+        "workplace_democracy",
+        "intrinsic_habitat_conservation"
+      ],
+      "lost": [
+        "commitment-05",
+        "commitment-06",
+        "commitment-18",
+        "commitment-21",
+        "commitment-34",
+        "commitment-35",
+        "commitment-36",
+        "econ.fiscal",
+        "econ.trade",
+        "econ.bargaining",
+        "econ.worker_voice",
+        "membership.naturalization",
+        "tech.adoption",
+        "nature.intrinsic",
+        "democracy.legitimacy"
+      ],
+      "added": [
+        "econ.inequality",
+        "econ.income_floor",
+        "rights.preventive_basis",
+        "rights.data_privacy",
+        "world.common_policy",
+        "nature.animal",
+        "justice.repair"
+      ]
+    },
+    "candidate_current": {
+      "contexts": 246,
+      "topics": 29,
+      "commitments": 31,
+      "unreachable": [
+        "workplace_democracy"
+      ],
+      "lost": [
+        "commitment-34",
+        "econ.bargaining",
+        "democracy.legitimacy"
+      ],
+      "added": []
+    },
+    "candidate_proposed": {
+      "contexts": 246,
+      "topics": 31,
+      "commitments": 26,
+      "unreachable": [
+        "workplace_democracy",
+        "intrinsic_habitat_conservation"
+      ],
+      "lost": [
+        "commitment-05",
+        "commitment-06",
+        "commitment-18",
+        "commitment-21",
+        "commitment-35",
+        "commitment-36",
+        "econ.fiscal",
+        "econ.trade",
+        "econ.bargaining",
+        "econ.worker_voice",
+        "membership.naturalization",
+        "tech.adoption",
+        "nature.intrinsic"
+      ],
+      "added": [
+        "econ.inequality",
+        "econ.income_floor",
+        "rights.preventive_basis",
+        "rights.data_privacy",
+        "world.common_policy",
+        "nature.animal",
+        "justice.repair"
+      ]
+    }
+  },
+  "panels": {
+    "fresh": {
+      "quality": {
+        "all": {
+          "numericPairs": 425,
+          "directional": 331,
+          "bothAgree": 40,
+          "bothDisagree": 1
+        },
+        "engaged": {
+          "numericPairs": 418,
+          "directional": 324,
+          "bothAgree": 37,
+          "bothDisagree": 1
+        },
+        "min": 0.6050955414012739,
+        "max": 0.9482758620689655,
+        "above60": 24,
+        "people": [
+          {
+            "id": "A01",
+            "n": 314,
+            "agree": 0.643312101910828,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A02",
+            "n": 314,
+            "agree": 0.643312101910828,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A03",
+            "n": 314,
+            "agree": 0.6146496815286624,
+            "numericPairs": 19,
+            "directional": 18,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A04",
+            "n": 314,
+            "agree": 0.6114649681528662,
+            "numericPairs": 19,
+            "directional": 18,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A05",
+            "n": 314,
+            "agree": 0.6050955414012739,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A06",
+            "n": 314,
+            "agree": 0.6242038216560509,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A07",
+            "n": 314,
+            "agree": 0.6210191082802548,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A08",
+            "n": 314,
+            "agree": 0.6273885350318471,
+            "numericPairs": 19,
+            "directional": 17,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B01",
+            "n": 314,
+            "agree": 0.678343949044586,
+            "numericPairs": 19,
+            "directional": 9,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B02",
+            "n": 314,
+            "agree": 0.6815286624203821,
+            "numericPairs": 19,
+            "directional": 12,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B03",
+            "n": 314,
+            "agree": 0.6496815286624203,
+            "numericPairs": 19,
+            "directional": 5,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B04",
+            "n": 314,
+            "agree": 0.6273885350318471,
+            "numericPairs": 19,
+            "directional": 12,
+            "bothAgree": 1,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B05",
+            "n": 314,
+            "agree": 0.6624203821656051,
+            "numericPairs": 19,
+            "directional": 13,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B06",
+            "n": 314,
+            "agree": 0.697452229299363,
+            "numericPairs": 19,
+            "directional": 7,
+            "bothAgree": 3,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B07",
+            "n": 294,
+            "agree": 0.6394557823129252,
+            "numericPairs": 19,
+            "directional": 7,
+            "bothAgree": 2,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B08",
+            "n": 314,
+            "agree": 0.6687898089171974,
+            "numericPairs": 19,
+            "directional": 9,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C01",
+            "n": 314,
+            "agree": 0.697452229299363,
+            "numericPairs": 19,
+            "directional": 19,
+            "bothAgree": 5,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C02",
+            "n": 314,
+            "agree": 0.6719745222929936,
+            "numericPairs": 19,
+            "directional": 19,
+            "bothAgree": 5,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C03",
+            "n": 314,
+            "agree": 0.7070063694267515,
+            "numericPairs": 19,
+            "directional": 19,
+            "bothAgree": 3,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C04",
+            "n": 314,
+            "agree": 0.7006369426751592,
+            "numericPairs": 19,
+            "directional": 18,
+            "bothAgree": 4,
+            "bothDisagree": 1
+          },
+          {
+            "id": "C07",
+            "n": 314,
+            "agree": 0.6942675159235668,
+            "numericPairs": 19,
+            "directional": 18,
+            "bothAgree": 2,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C08",
+            "n": 314,
+            "agree": 0.7197452229299363,
+            "numericPairs": 19,
+            "directional": 19,
+            "bothAgree": 7,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C13",
+            "n": 58,
+            "agree": 0.9482758620689655,
+            "numericPairs": 0,
+            "directional": 0,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C14",
+            "n": 163,
+            "agree": 0.8834355828220859,
+            "numericPairs": 7,
+            "directional": 7,
+            "bothAgree": 3,
+            "bothDisagree": 0
+          }
+        ]
+      },
+      "sameCalls": {
+        "calls": 208,
+        "trials": 1678,
+        "currentChanges": 321,
+        "candidateChanges": 86
+      },
+      "historical": {
+        "correct": 110,
+        "wrong": 0,
+        "missed": 123,
+        "mixedCalled": 7,
+        "mixed": 36,
+        "asserted": 355,
+        "omissions": 2400,
+        "changed": 786,
+        "reversed": 0,
+        "fragile": 252,
+        "screened": 0,
+        "patternMatches": 37
+      },
+      "live": {
+        "correct": 92,
+        "wrong": 0,
+        "missed": 141,
+        "mixedCalled": 7,
+        "mixed": 36,
+        "asserted": 319,
+        "omissions": 2133,
+        "changed": 732,
+        "reversed": 0,
+        "fragile": 230,
+        "screened": 0,
+        "patternMatches": 37
+      },
+      "ruleOnly": {
+        "correct": 91,
+        "wrong": 3,
+        "missed": 139,
+        "mixedCalled": 11,
+        "mixed": 36,
+        "asserted": 293,
+        "omissions": 2403,
+        "changed": 166,
+        "reversed": 0,
+        "fragile": 86,
+        "screened": 1,
+        "patternMatches": 36
+      },
+      "regroup": {
+        "correct": 89,
+        "wrong": 0,
+        "missed": 144,
+        "mixedCalled": 7,
+        "mixed": 36,
+        "asserted": 296,
+        "omissions": 2041,
+        "changed": 651,
+        "reversed": 0,
+        "fragile": 207,
+        "screened": 0,
+        "patternMatches": 30
+      },
+      "regroupProposed": {
+        "correct": 91,
+        "wrong": 3,
+        "missed": 139,
+        "mixedCalled": 11,
+        "mixed": 36,
+        "asserted": 293,
+        "omissions": 2403,
+        "changed": 179,
+        "reversed": 0,
+        "fragile": 97,
+        "screened": 1,
+        "patternMatches": 36
+      },
+      "liveCommon": {
+        "correct": 89,
+        "wrong": 0,
+        "missed": 144,
+        "mixedCalled": 7,
+        "mixed": 36,
+        "asserted": 296,
+        "omissions": 2030,
+        "changed": 673,
+        "reversed": 0,
+        "fragile": 207,
+        "screened": 0,
+        "patternMatches": 37
+      },
+      "candidateCommon": {
+        "correct": 91,
+        "wrong": 3,
+        "missed": 139,
+        "mixedCalled": 11,
+        "mixed": 36,
+        "asserted": 293,
+        "omissions": 2388,
+        "changed": 235,
+        "reversed": 0,
+        "fragile": 97,
+        "screened": 1,
+        "patternMatches": 36
+      },
+      "candidateDeadband": {
+        "correct": 95,
+        "wrong": 3,
+        "missed": 135,
+        "mixedCalled": 13,
+        "mixed": 36,
+        "asserted": 328,
+        "omissions": 2852,
+        "changed": 329,
+        "reversed": 0,
+        "fragile": 120,
+        "screened": 1,
+        "patternMatches": 41
+      },
+      "replacementBounds": {
+        "commitment-30": {
+          "expected": 7,
+          "alwaysCorrect": 4,
+          "possiblyCorrect": 5,
+          "possiblyWrong": 0,
+          "undetermined": 4
+        },
+        "commitment-34": {
+          "expected": 3,
+          "alwaysCorrect": 0,
+          "possiblyCorrect": 3,
+          "possiblyWrong": 0,
+          "undetermined": 23
+        }
+      }
+    },
+    "independent": {
+      "quality": {
+        "all": {
+          "numericPairs": 375,
+          "directional": 257,
+          "bothAgree": 0,
+          "bothDisagree": 0
+        },
+        "engaged": {
+          "numericPairs": 350,
+          "directional": 239,
+          "bothAgree": 0,
+          "bothDisagree": 0
+        },
+        "min": 0.34576271186440677,
+        "max": 0.5608108108108109,
+        "above60": 0,
+        "people": [
+          {
+            "id": "A-P1a",
+            "n": 297,
+            "agree": 0.5420875420875421,
+            "numericPairs": 18,
+            "directional": 13,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-P1b",
+            "n": 297,
+            "agree": 0.531986531986532,
+            "numericPairs": 18,
+            "directional": 12,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-P2a",
+            "n": 305,
+            "agree": 0.4852459016393443,
+            "numericPairs": 17,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-P2b",
+            "n": 305,
+            "agree": 0.4786885245901639,
+            "numericPairs": 17,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-C1",
+            "n": 305,
+            "agree": 0.4819672131147541,
+            "numericPairs": 18,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-C2",
+            "n": 308,
+            "agree": 0.44155844155844154,
+            "numericPairs": 17,
+            "directional": 12,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-M1",
+            "n": 304,
+            "agree": 0.45394736842105265,
+            "numericPairs": 19,
+            "directional": 8,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "A-U1",
+            "n": 142,
+            "agree": 0.5070422535211268,
+            "numericPairs": 5,
+            "directional": 3,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-P1a",
+            "n": 296,
+            "agree": 0.5608108108108109,
+            "numericPairs": 18,
+            "directional": 15,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-P1b",
+            "n": 296,
+            "agree": 0.5540540540540541,
+            "numericPairs": 18,
+            "directional": 15,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-C1",
+            "n": 309,
+            "agree": 0.5242718446601942,
+            "numericPairs": 18,
+            "directional": 11,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-C2",
+            "n": 310,
+            "agree": 0.5129032258064516,
+            "numericPairs": 19,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-M1",
+            "n": 296,
+            "agree": 0.48986486486486486,
+            "numericPairs": 18,
+            "directional": 15,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-M2",
+            "n": 305,
+            "agree": 0.4360655737704918,
+            "numericPairs": 18,
+            "directional": 5,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-M3",
+            "n": 295,
+            "agree": 0.34576271186440677,
+            "numericPairs": 18,
+            "directional": 5,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "B-U1",
+            "n": 166,
+            "agree": 0.4819277108433735,
+            "numericPairs": 7,
+            "directional": 5,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-P1a",
+            "n": 297,
+            "agree": 0.5016835016835017,
+            "numericPairs": 16,
+            "directional": 12,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-P1b",
+            "n": 297,
+            "agree": 0.5016835016835017,
+            "numericPairs": 16,
+            "directional": 12,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-C1",
+            "n": 290,
+            "agree": 0.46206896551724136,
+            "numericPairs": 14,
+            "directional": 8,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-C2",
+            "n": 302,
+            "agree": 0.47019867549668876,
+            "numericPairs": 17,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-M1",
+            "n": 300,
+            "agree": 0.48333333333333334,
+            "numericPairs": 18,
+            "directional": 14,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-M2",
+            "n": 294,
+            "agree": 0.4965986394557823,
+            "numericPairs": 18,
+            "directional": 12,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-U1",
+            "n": 159,
+            "agree": 0.5220125786163522,
+            "numericPairs": 7,
+            "directional": 6,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          },
+          {
+            "id": "C-U2",
+            "n": 164,
+            "agree": 0.5060975609756098,
+            "numericPairs": 6,
+            "directional": 4,
+            "bothAgree": 0,
+            "bothDisagree": 0
+          }
+        ]
+      },
+      "sameCalls": {
+        "calls": 263,
+        "trials": 2039,
+        "currentChanges": 461,
+        "candidateChanges": 193
+      },
+      "historical": {
+        "correct": 153,
+        "wrong": 1,
+        "missed": 56,
+        "mixedCalled": 15,
+        "mixed": 44,
+        "asserted": 416,
+        "omissions": 2836,
+        "changed": 854,
+        "reversed": 0,
+        "fragile": 262,
+        "screened": 0,
+        "patternMatches": 42
+      },
+      "live": {
+        "correct": 133,
+        "wrong": 1,
+        "missed": 76,
+        "mixedCalled": 11,
+        "mixed": 44,
+        "asserted": 366,
+        "omissions": 2472,
+        "changed": 788,
+        "reversed": 0,
+        "fragile": 236,
+        "screened": 0,
+        "patternMatches": 42
+      },
+      "ruleOnly": {
+        "correct": 129,
+        "wrong": 0,
+        "missed": 81,
+        "mixedCalled": 14,
+        "mixed": 44,
+        "asserted": 362,
+        "omissions": 2897,
+        "changed": 282,
+        "reversed": 0,
+        "fragile": 105,
+        "screened": 0,
+        "patternMatches": 30
+      },
+      "regroup": {
+        "correct": 132,
+        "wrong": 1,
+        "missed": 77,
+        "mixedCalled": 11,
+        "mixed": 44,
+        "asserted": 346,
+        "omissions": 2392,
+        "changed": 730,
+        "reversed": 0,
+        "fragile": 235,
+        "screened": 0,
+        "patternMatches": 20
+      },
+      "regroupProposed": {
+        "correct": 129,
+        "wrong": 0,
+        "missed": 81,
+        "mixedCalled": 14,
+        "mixed": 44,
+        "asserted": 361,
+        "omissions": 2891,
+        "changed": 296,
+        "reversed": 0,
+        "fragile": 124,
+        "screened": 0,
+        "patternMatches": 30
+      },
+      "liveCommon": {
+        "correct": 132,
+        "wrong": 1,
+        "missed": 77,
+        "mixedCalled": 10,
+        "mixed": 44,
+        "asserted": 345,
+        "omissions": 2369,
+        "changed": 791,
+        "reversed": 0,
+        "fragile": 231,
+        "screened": 0,
+        "patternMatches": 30
+      },
+      "candidateCommon": {
+        "correct": 129,
+        "wrong": 0,
+        "missed": 81,
+        "mixedCalled": 14,
+        "mixed": 44,
+        "asserted": 361,
+        "omissions": 2873,
+        "changed": 368,
+        "reversed": 0,
+        "fragile": 124,
+        "screened": 0,
+        "patternMatches": 30
+      },
+      "candidateDeadband": {
+        "correct": 130,
+        "wrong": 0,
+        "missed": 80,
+        "mixedCalled": 14,
+        "mixed": 44,
+        "asserted": 375,
+        "omissions": 2997,
+        "changed": 426,
+        "reversed": 0,
+        "fragile": 132,
+        "screened": 0,
+        "patternMatches": 33
+      },
+      "replacementBounds": {
+        "commitment-30": {
+          "expected": 4,
+          "alwaysCorrect": 4,
+          "possiblyCorrect": 4,
+          "possiblyWrong": 0,
+          "undetermined": 1
+        },
+        "commitment-34": {
+          "expected": 1,
+          "alwaysCorrect": 0,
+          "possiblyCorrect": 1,
+          "possiblyWrong": 0,
+          "undetermined": 24
+        }
+      }
+    }
+  },
+  "controls": {
+    "original": {
+      "N": 100000,
+      "screened": 0,
+      "mirrorContradictionMatched": true,
+      "contradictions": 100,
+      "childVetoes": 50,
+      "productionPatterns": {
+        "any": 13168,
+        "perPattern": {
+          "continuity_gradualism": 841,
+          "federal_constitutionalist": 1666,
+          "devolved_direct_democracy": 1407,
+          "workplace_democracy": 2533,
+          "intrinsic_habitat_conservation": 1454,
+          "objective_value_pluralism": 499,
+          "democratic_technical_delegation": 1690,
+          "judicial_entrenchment": 1604,
+          "private_ownership_free_expression": 2590
+        },
+        "aboveLimit": [
+          "workplace_democracy",
+          "private_ownership_free_expression"
+        ]
+      },
+      "historicalProxies": {
+        "any": 9242,
+        "perPattern": {
+          "market_libertarian": 665,
+          "social_market_reformer": 980,
+          "civil_liberties_and_social_protection": 301,
+          "public_investment_egalitarian": 698,
+          "green_municipalist": 33,
+          "green_civil_libertarian": 548,
+          "green_progressive": 57,
+          "gradualist_conservative": 841,
+          "national_conservative": 607,
+          "federal_constitutionalist": 1666,
+          "direct_local_democracy": 1407,
+          "civic_decentralist": 382,
+          "incremental_technocrat": 1481,
+          "restorative_libertarian": 457,
+          "peace_internationalist": 449
+        },
+        "aboveLimit": []
+      }
+    },
+    "proposed": {
+      "N": 100000,
+      "screened": 0,
+      "mirrorContradictionMatched": true,
+      "contradictions": 100,
+      "childVetoes": 47,
+      "productionPatterns": {
+        "any": 30842,
+        "perPattern": {
+          "continuity_gradualism": 4915,
+          "federal_constitutionalist": 5893,
+          "devolved_direct_democracy": 5129,
+          "workplace_democracy": 0,
+          "intrinsic_habitat_conservation": 0,
+          "objective_value_pluralism": 3265,
+          "democratic_technical_delegation": 6065,
+          "judicial_entrenchment": 5972,
+          "private_ownership_free_expression": 6478
+        },
+        "aboveLimit": [
+          "continuity_gradualism",
+          "federal_constitutionalist",
+          "devolved_direct_democracy",
+          "objective_value_pluralism",
+          "democratic_technical_delegation",
+          "judicial_entrenchment",
+          "private_ownership_free_expression"
+        ]
+      },
+      "historicalProxies": {
+        "any": 29737,
+        "perPattern": {
+          "market_libertarian": 2336,
+          "social_market_reformer": 2163,
+          "civil_liberties_and_social_protection": 1008,
+          "public_investment_egalitarian": 1588,
+          "green_municipalist": 216,
+          "green_civil_libertarian": 2033,
+          "green_progressive": 256,
+          "gradualist_conservative": 4915,
+          "national_conservative": 2414,
+          "federal_constitutionalist": 5893,
+          "direct_local_democracy": 5129,
+          "civic_decentralist": 2008,
+          "incremental_technocrat": 5819,
+          "restorative_libertarian": 1846,
+          "peace_internationalist": 2311
+        },
+        "aboveLimit": [
+          "market_libertarian",
+          "social_market_reformer",
+          "green_civil_libertarian",
+          "gradualist_conservative",
+          "national_conservative",
+          "federal_constitutionalist",
+          "direct_local_democracy",
+          "civic_decentralist",
+          "incremental_technocrat",
+          "peace_internationalist"
+        ]
+      }
+    },
+    "deadband": {
+      "N": 100000,
+      "screened": 0,
+      "mirrorContradictionMatched": true,
+      "contradictions": 100,
+      "childVetoes": 47,
+      "productionPatterns": {
+        "any": 34664,
+        "perPattern": {
+          "continuity_gradualism": 6303,
+          "federal_constitutionalist": 6745,
+          "devolved_direct_democracy": 6105,
+          "workplace_democracy": 0,
+          "intrinsic_habitat_conservation": 0,
+          "objective_value_pluralism": 4240,
+          "democratic_technical_delegation": 6879,
+          "judicial_entrenchment": 6771,
+          "private_ownership_free_expression": 6478
+        },
+        "aboveLimit": [
+          "continuity_gradualism",
+          "federal_constitutionalist",
+          "devolved_direct_democracy",
+          "objective_value_pluralism",
+          "democratic_technical_delegation",
+          "judicial_entrenchment",
+          "private_ownership_free_expression"
+        ]
+      },
+      "historicalProxies": {
+        "any": 34281,
+        "perPattern": {
+          "market_libertarian": 2706,
+          "social_market_reformer": 2302,
+          "civil_liberties_and_social_protection": 1222,
+          "public_investment_egalitarian": 1763,
+          "green_municipalist": 296,
+          "green_civil_libertarian": 2475,
+          "green_progressive": 343,
+          "gradualist_conservative": 6303,
+          "national_conservative": 2972,
+          "federal_constitutionalist": 6745,
+          "direct_local_democracy": 6105,
+          "civic_decentralist": 2546,
+          "incremental_technocrat": 6615,
+          "restorative_libertarian": 2256,
+          "peace_internationalist": 2926
+        },
+        "aboveLimit": [
+          "market_libertarian",
+          "social_market_reformer",
+          "green_civil_libertarian",
+          "gradualist_conservative",
+          "national_conservative",
+          "federal_constitutionalist",
+          "direct_local_democracy",
+          "civic_decentralist",
+          "incremental_technocrat",
+          "restorative_libertarian",
+          "peace_internationalist"
+        ]
+      }
+    }
+  },
+  "legacyBlocks": [
+    "Legitimacy of lawful opposition loses the two-context minimum for at least one key.",
+    "Require recognition of worker-chosen collective bargaining loses the two-context minimum for at least one key.",
+    "Recognize competing lawful political interests as legitimate loses the two-context minimum for at least one key."
+  ]
+}

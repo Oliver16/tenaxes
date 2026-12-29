@@ -1,0 +1,26 @@
+[
+  {
+    "slot": 235,
+    "key": 1,
+    "itemType": "applied",
+    "contextFamily": "Transit consultation after a referendum",
+    "question": "A group that lost a vote on a bus route should still qualify for a public-interest seat on the city’s transit advisory panel.",
+    "premise": "The group represents affected riders, accepts the result and meets the same requirements as groups that backed the winning route. The panel advises on implementation and cannot overturn the vote."
+  },
+  {
+    "slot": 348,
+    "key": -1,
+    "itemType": "applied",
+    "contextFamily": "Official classification of opposition to a school merger",
+    "question": "Because voters approved a school merger, the district should classify objections from the losing campaign as private concerns only.",
+    "premise": "The campaign accepts the result and lawfully raises concerns about longer journeys for pupils. The district records both public and private concerns and gives both the same hearing time."
+  },
+  {
+    "slot": 210,
+    "key": 1,
+    "itemType": "applied",
+    "contextFamily": "Extending future legislative terms",
+    "question": "Changing the constitution to lengthen future legislators’ terms should require at least 60% of the public vote.",
+    "premise": "The change would apply only to future elections. In a fair referendum, 54% voted for it. The alternative is to adopt the change by simple majority."
+  }
+]

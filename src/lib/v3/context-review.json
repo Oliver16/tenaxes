@@ -51,7 +51,7 @@
   },
   {
     "title": "Moral truth and social approval",
-    "reason": "These are variations on a single abstract counterfactual about social approval. Key direction alone does not create another situation.",
+    "reason": "These are variations on a single abstract counterfactual about social approval. Key direction alone does not create another situation. #131 is the closest boundary because it compares communities rather than a change over time.",
     "groups": [
       {
         "name": "Moral truth and social approval",
@@ -74,30 +74,20 @@
     ]
   },
   {
-    "title": "Dress rules and service exemptions",
-    "reason": "The first decision concerns an employee and a dress code. The second concerns clients facing a service delay.",
+    "title": "Judicial review and entrenched rights",
+    "reason": "The majority-versus-court question recurs in #199, without a concrete dispute. #200 concerns the durability of rights regardless of who enforces them. #207 supplies a specific equal-rights violation.",
     "groups": [
       {
-        "name": "Religious dress at work",
-        "slots": [150]
+        "name": "Majority versus constitutional courts",
+        "slots": [197, 199, 201]
       },
       {
-        "name": "Conscience exemptions and service delays",
-        "slots": [151]
-      }
-    ]
-  },
-  {
-    "title": "Majority rule and minority rights",
-    "reason": "Separate the abstract limits on a majority from who prevails in a minority-rights dispute. Keep the two versions of that dispute together.",
-    "groups": [
-      {
-        "name": "Constitutional checks on majorities",
-        "slots": [197, 200, 201]
+        "name": "Protection from repeal by a majority",
+        "slots": [200]
       },
       {
-        "name": "Courts and majority votes on minority rights",
-        "slots": [199, 207]
+        "name": "Court intervention against discriminatory laws",
+        "slots": [207]
       }
     ]
   },
@@ -162,6 +152,26 @@
       {
         "name": "Reform or replace entrenched institutions",
         "slots": [158, 159]
+      }
+    ]
+  },
+  {
+    "title": "Admission levels with sufficient capacity",
+    "reason": "The labor label changes the applicant pool, but the decision is still whether to raise admissions for qualified applicants with room in public services. No binding labor shortage or new cost is specified.",
+    "groups": [
+      {
+        "name": "Admission levels with sufficient capacity",
+        "slots": [72, 75, 322]
+      }
+    ]
+  },
+  {
+    "title": "Recognition of a freely chosen union",
+    "reason": "All four ask whether an employer can bypass the chosen union. Neither the industry nor a shift from legal to normative language introduces a new bargaining decision. This is a conservative grouping.",
+    "groups": [
+      {
+        "name": "Recognition of a freely chosen union",
+        "slots": [307, 337, 351, 352]
       }
     ]
   }

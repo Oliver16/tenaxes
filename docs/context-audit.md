@@ -1,4 +1,6 @@
-# Context review for survey edition 1
+# First-pass context review for survey edition 1
+
+Archived. The [revised context study](context-gate-spec.md) supersedes these draft recommendations.
 
 The review covered all 314 active positions, including their premises, wording direction, topic and existing grouping. The 96 priority prompts are outside this gate. This is an editorial review of whether situations plausibly repeat. It is not a test of respondent-level statistical independence.
 
@@ -56,4 +58,4 @@ Each bracket is one suggested group. The editor shows the original wording, prem
 
 ## Reproduction
 
-The full naming inventory is in `src/lib/v3/context-names.json`. The proposal partitions are in `src/lib/v3/context-review.json`. Run `node --import tsx --test src/lib/v3/context-audit.test.mjs` to check inventory coverage, collisions, stale edits, the publication gate and agreement with the scorer.
+The full naming inventory is in `src/lib/v3/context-names.json`. The proposal partitions are in `docs/context-review-first-pass.json`. Run `node --import tsx --test src/lib/v3/context-audit.test.mjs` to check inventory coverage, collisions, stale edits, the publication gate and agreement with the scorer.

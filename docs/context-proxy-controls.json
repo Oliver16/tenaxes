@@ -1,0 +1,140 @@
+{
+  "branches": {
+    "b.control": ["econ.ownership", "econ.essential_control", "econ.investment"],
+    "b.market": ["econ.exchange", "econ.exit"],
+    "b.distribution": [
+      "econ.inequality",
+      "econ.income_floor",
+      "econ.property",
+      "econ.inheritance",
+      "econ.tax_progression",
+      "econ.wealth_tax"
+    ],
+    "b.liberty": [
+      "rights.preventive_basis",
+      "rights.assembly",
+      "rights.speech_offense",
+      "rights.data_privacy",
+      "rights.emergency_movement",
+      "rights.forfeiture",
+      "rights.emergency_renewal",
+      "rights.detention"
+    ],
+    "b.territory": ["territory.standards", "territory.spillovers"],
+    "b.family": [
+      "culture.family_roles",
+      "culture.divorce",
+      "culture.same_sex_marriage",
+      "culture.parent_notice",
+      "culture.adult_gender_id",
+      "culture.plural_marriage"
+    ],
+    "b.community": [
+      "community.partial_duties",
+      "community.moral_need",
+      "community.benefit_nationality",
+      "community.local_benefits",
+      "community.foreign_aid"
+    ],
+    "b.membership": [
+      "membership.admission",
+      "membership.refugee_need",
+      "membership.naturalization",
+      "membership.deportation",
+      "membership.birthright"
+    ],
+    "b.world": ["world.adjudication", "world.exit", "world.common_policy"],
+    "b.tech": ["tech.adoption", "tech.override", "tech.precaution"],
+    "b.environment": ["nature.habitat", "nature.animal", "nature.climate"],
+    "b.ethics": ["ethics.objectivity", "ethics.universalism"],
+    "b.reform": ["reform.pace", "reform.structure", "reform.ambition", "reform.tactics"],
+    "b.institutions": ["institutions.character", "institutions.verification"],
+    "b.justice": ["justice.desert", "justice.repair", "justice.peace_accountability", "justice.capital"],
+    "b.constitution": [
+      "constitution.review",
+      "constitution.entrenched_rights",
+      "constitution.amendment",
+      "constitution.elections"
+    ],
+    "b.expert": [
+      "expert.goals",
+      "expert.implementation",
+      "expert.standard_setting",
+      "expert.evidence_constraint"
+    ],
+    "b.democracy": ["democracy.representation", "democracy.recall"],
+    "b.force": [
+      "force.deterrence",
+      "force.defense_entry",
+      "force.defense_fulfill",
+      "force.nuclear_deterrent",
+      "force.intervention",
+      "force.arms_conditions",
+      "force.nuclear_use"
+    ]
+  },
+  "patterns": {
+    "market_libertarian": [
+      ["b.control", 1],
+      ["b.liberty", 1]
+    ],
+    "social_market_reformer": [
+      ["b.market", 1],
+      ["b.distribution", -1]
+    ],
+    "civil_liberties_and_social_protection": [
+      ["b.liberty", 1],
+      ["b.distribution", -1]
+    ],
+    "public_investment_egalitarian": [
+      ["b.control", -1],
+      ["b.distribution", -1]
+    ],
+    "green_municipalist": [
+      ["b.distribution", -1],
+      ["b.territory", 1],
+      ["b.environment", 1]
+    ],
+    "green_civil_libertarian": [
+      ["b.liberty", 1],
+      ["b.environment", 1]
+    ],
+    "green_progressive": [
+      ["b.environment", 1],
+      ["b.distribution", -1],
+      ["b.family", 1]
+    ],
+    "gradualist_conservative": [
+      ["culture.custom", -1],
+      ["reform.pace", -1]
+    ],
+    "national_conservative": [
+      ["b.world", -1],
+      ["b.family", -1]
+    ],
+    "federal_constitutionalist": [
+      ["territory.standards", 1],
+      ["constitution.amendment", 1]
+    ],
+    "direct_local_democracy": [
+      ["territory.standards", 1],
+      ["democracy.representation", -1]
+    ],
+    "civic_decentralist": [
+      ["b.territory", 1],
+      ["b.liberty", 1]
+    ],
+    "incremental_technocrat": [
+      ["reform.pace", -1],
+      ["expert.implementation", 1]
+    ],
+    "restorative_libertarian": [
+      ["b.liberty", 1],
+      ["b.justice", 1]
+    ],
+    "peace_internationalist": [
+      ["b.world", 1],
+      ["b.force", -1]
+    ]
+  }
+}

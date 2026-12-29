@@ -17,7 +17,7 @@ test('all published situations are named and duplicate aliases cannot simulate i
 test('audit changes are disjoint and the launch safeguards stop both false corroborations', () => {
   let items = launch.items
   const slots = reviewCases.flatMap((c) => c.groups.flatMap((g) => g.slots))
-  assert.equal(slots.length, 42)
+  assert.equal(slots.length, 47)
   assert.equal(new Set(slots).size, slots.length)
   const risks = []
   for (const r of reviewCases) {
@@ -35,8 +35,9 @@ test('audit changes are disjoint and the launch safeguards stop both false corro
   assert.deepEqual(risks, [
     [226, 235, 347, 348],
     [198, 202, 204, 210],
+    [307, 337, 351, 352],
   ])
-  assert.equal(new Set(items.map((i) => i.contextFamily)).size, 246)
+  assert.equal(new Set(items.map((i) => i.contextFamily)).size, 245)
   assert.deepEqual(checkContent({ ...launch, items }, launch), [])
   assert.deepEqual(coverageWarnings({ ...launch, items }), [])
 })
@@ -66,7 +67,12 @@ test('preview counts agree with scoring at full numeric coverage for all 128 rea
     }
     if (before.eligible !== after.eligible) changed.push(r.id)
   }
-  assert.deepEqual(changed.sort(), ['commitment-34', 'constitution.amendment', 'democracy.legitimacy'])
+  assert.deepEqual(changed.sort(), [
+    'commitment-34',
+    'constitution.amendment',
+    'democracy.legitimacy',
+    'econ.bargaining',
+  ])
 })
 test('editorial review does not silently overwrite revised questions, premises, or custom groups', () => {
   for (const property of ['premise', 'question', 'contextFamily']) {
