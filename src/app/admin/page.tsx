@@ -99,7 +99,7 @@ export default function AdminPage() {
         {/* Header */}
         <div className="flex flex-wrap gap-4 justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-800">Earlier survey analytics</h1><Link className="block py-2 font-bold text-violet-800 underline" href="/admin/v3">V3 reports and question analytics →</Link>
+            <h1 className="text-3xl font-bold text-gray-800">Earlier survey analytics</h1><Link className="block py-2 font-bold text-violet-800 underline" href="/admin/reports">Current reports and question analytics →</Link>
             <p className="text-gray-500">Submissions by session · UTC calendar days including today</p>
           </div>
           <div className="flex flex-wrap gap-3">

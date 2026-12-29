@@ -6,9 +6,9 @@ export default async function History(){
   const who=await owner()
   const {data,error}=who?await supabaseAdmin.from(table).select('id,created_at').match(who).order('created_at',{ascending:false}):{data:[],error:null}
   return <main className="paper min-h-screen p-6"><section className="mx-auto max-w-3xl space-y-5 rounded-xl bg-white p-6">
-    <h1>My V3 results</h1>
+    <h1>My results</h1>
     <p>{who?.user_id?'Saved to your account. Guest results are available when signed out in their original browser.':'Guest results are linked to this browser. Sign in to view your account results.'}</p>
-    {error?<p>Results could not be loaded. Please retry.</p>:data?.length?data.map(r=><Link key={r.id} className="block border-t py-3 text-violet-800 underline" href={'/v3/results/'+r.id}>View results · {new Date(r.created_at).toUTCString()}</Link>):<p>No V3 reports saved here yet.</p>}
+    {error?<p>Results could not be loaded. Please retry.</p>:data?.length?data.map(r=><Link key={r.id} className="block border-t py-3 text-violet-800 underline" href={'/reports/'+r.id}>View results · {new Date(r.created_at).toUTCString()}</Link>):<p>No saved results yet.</p>}
     <Link className="block underline" href="/survey">Start a new survey</Link>
     <Link className="block underline" href="/past-surveys">Earlier survey versions (sign in required)</Link>
   </section></main>

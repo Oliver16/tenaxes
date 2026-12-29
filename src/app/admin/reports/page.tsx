@@ -21,7 +21,7 @@ export default async function SurveyAnalytics(){
   let reports=0
   for(let offset=0;;offset+=200){
     const {data,error}=await supabaseAdmin.from(table).select('payload').neq('id',smokeTest).eq('revision',RC3_REVISION).eq('wording',RC3_PRIORITY_WORDING).order('created_at').order('id').range(offset,offset+199)
-    if(error)throw Error('Unable to load V3 statistics')
+    if(error)throw Error('Unable to load survey statistics')
     for(const row of data){
       const d=parseSubmission(row.payload)
       if(!d)continue
@@ -34,8 +34,8 @@ export default async function SurveyAnalytics(){
   const rate=(r:{seen:number;skip:number;unsure:number})=>(r.skip+r.unsure)/r.seen
   return <main className="mx-auto max-w-5xl p-6">
     <Link href="/admin" className="underline">Earlier survey analytics</Link>
-    <h1 className="mt-5 text-3xl">V3 · {reports} saved reports</h1>
-    <p className="my-4 text-sm">All time · {RC3_REVISION} · {RC3_PRIORITY_WORDING}. Sorted by the share skipped or marked unsure among reports shown each prompt. Neutral and equal priority remain answered.</p>
+    <h1 className="mt-5 text-3xl">Saved reports ({reports})</h1>
+    <p className="my-4 text-sm">Current survey, all dates. Sorted by the share skipped or marked unsure among reports shown each prompt. Neutral and equal priority remain answered.</p>
     <div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr>{['Prompt','Shown','Skipped','Unsure','Combined'].map(t=><th key={t} className="p-2">{t}</th>)}</tr></thead>
     <tbody>{Array.from(items).sort(([,a],[,b])=>rate(b)-rate(a)).map(([id,r])=><tr key={id} className="border-t"><td className="p-2"><strong>{id}</strong> {r.question}</td><td>{r.seen}</td><td>{r.skip}</td><td>{r.unsure}</td><td>{(100*rate(r)).toFixed(1)}%</td></tr>)}</tbody></table></div>
   </main>

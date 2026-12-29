@@ -14,7 +14,7 @@ export default async function Report({params,searchParams}:{params:{id:string};s
   const data=example?{seed:fixture.respondent,ordinary:sample as OrdinaryResponses,priority:Object.fromEntries(Object.entries(fixture.responses).map(([id,v])=>[id,v.answer as PriorityAnswer]))}:parseSubmission(saved?.payload)
   if(!data||(!example&&(saved?.revision!==RC3_REVISION||saved?.wording!==RC3_PRIORITY_WORDING)))notFound()
   return <main className="paper results-paper min-h-screen px-4 py-8"><div className="mx-auto max-w-6xl">
-    <Rc3Results savedProfile={saved?.snapshot?.profile} answers={data.ordinary} priority={data.priority} seed={data.seed} sample={example?data.seed:undefined} initialTab={searchParams.tab==='people'?'people':searchParams.tab==='priorities'?'priorities':'overview'}/>
-    <div className="mt-5 flex gap-6 text-sm underline"><Link href="/survey">{example?'Take the survey':'Take again'}</Link><Link href="/v3/results">My V3 results</Link></div>
+    <Rc3Results savedProfile={saved?.snapshot?.profile} answers={data.ordinary} priority={data.priority} seed={data.seed} sample={example?data.seed:undefined} initialTab={searchParams.tab==='practice'?'practice':searchParams.tab==='people'?'people':searchParams.tab==='priorities'?'priorities':'overview'}/>
+    <div className="mt-5 flex gap-6 text-sm underline"><Link href="/survey">{example?'Take the survey':'Take again'}</Link><Link href="/reports">My results</Link></div>
   </div></main>
 }

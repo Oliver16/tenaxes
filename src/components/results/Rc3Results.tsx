@@ -296,7 +296,7 @@ function PatternOverlay({evaluations,commitments,preferred,onInspect}:{evaluatio
       <div><button className="font-semibold text-violet-800 hover:underline" onClick={()=>onInspect(current)}>{title(current)} ↗</button><p className="mt-1 text-sm text-slate-600">{position(current)}</p></div>
       <div className="text-sm"><p className="text-violet-800 font-semibold">You {signed(current.score)}</p>{term?<><p className="text-teal-800">Required: {capitalize(term.direction>0?current.positive:current.negative)}</p><p className="font-semibold text-slate-700">{formatTerm(term)}</p></>:<p className="text-slate-500">This type does not take a position on this issue.</p>}</div>
     </div>
-    <p className="mt-3 text-xs text-slate-500">Shaded columns are the actual defining terms. The teal dashed waveform marks the minimum directional gate (±15), not an archetype target or fit score. Both wording directions and all evidence requirements must still pass. Gaps in the teal line mark undefined positions. </p>
+    <p className="mt-3 text-xs text-slate-500">Shaded columns are the actual defining terms. The teal dashed waveform marks the minimum directional gate (±15), not an archetype target or fit score. Both wording directions and all evidence requirements must still pass. A gap means the tradition takes no defined position on that belief. </p>
     <div className="mt-5 divide-y divide-gray-200">
       {active.terms.map((t,i)=><div key={t.id} className="py-3"><button type="button" onClick={()=>{setScoped(true);setFocus(t.id)}} className="w-full text-left flex flex-wrap items-start justify-between gap-2"><span className="font-medium text-slate-900">{i+1}. {t.evidence?title(t.evidence):t.id}</span><span className={'text-xs font-semibold '+(t.status==='supported'?'text-teal-800':t.status==='contrary'?'text-amber-800':'text-slate-500')}>{formatTerm(t)}</span></button>{t.evidence&&<p className="mt-1 text-sm text-slate-600">Requires {capitalize(t.direction>0?t.evidence.positive:t.evidence.negative)} · Your reading {signed(t.evidence.score)}</p>}{t.source&&<details className="mt-2 text-xs text-slate-600"><summary className="cursor-pointer font-medium text-violet-700">Sources and definition</summary><p className="mt-1">{t.justification}</p><a className="underline" href={t.source} target="_blank" rel="noreferrer">{t.locator}</a></details>}</div>)}
     </div>
@@ -360,7 +360,7 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
     <header className="space-y-3">
       <span className="paper-kicker">Polyaxis / 18 dimensions</span>
       <h1>{sample?'Sample profile':'Your profile'}</h1>
-      {sample&&<p className="text-sm text-slate-600">Fictional respondent <strong>{sample}</strong> · {priorities.length?"Complete illustrative profile; priority responses were separately authored for this demo.":"Ordinary answers only. Priority choices were not collected."}</p>}
+      {sample&&<p className="text-sm text-slate-600">{priorities.length?"This example uses fictional answers to show how a complete profile works.":"Position questions only. Priority choices were not collected."}</p>}
       <nav aria-label="Profile sections" className="overflow-x-auto"><ul className="flex gap-1 border-b border-gray-200 min-w-max">{tabs.map(([id,label])=><li key={id}><button type="button" aria-current={tab===id?'page':undefined} onClick={()=>{setTab(id);if(id==='positions')setDimensionDetail(false)}} className={'px-3 sm:px-4 py-3 min-h-[44px] text-sm font-medium whitespace-nowrap border-b-2 -mb-px '+(tab===id?'border-violet-600 text-violet-700':'border-transparent text-gray-500 hover:text-violet-700')}>{label}</button></li>)}</ul></nav>
     </header>
     {tab==='overview'&&<>
@@ -440,7 +440,7 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
     {tab==='people'&&<Rc3PeopleMatches answers={answers} added={peopleAdded} setAdded={setPeopleAdded}/>}
     {tab==='analysis'&&<section className="rounded-xl bg-white shadow-sm p-5 sm:p-7">
       <h2 className="text-3xl">Deeper analysis</h2>
-      <p className="mt-2 text-sm text-slate-600">{sample?'Illustrative report based on this sample’s actual ordinary answers. No AI request was made.':'Based on your recorded answers.'}</p>
+      <p className="mt-2 text-sm text-slate-600">{sample?'This analysis uses the fictional respondent’s answers.':'Based on your recorded answers.'}</p>
       {strongest[0]&&<article className="mt-5 bg-violet-50 rounded-xl border border-violet-200 p-5"><h3 className="text-xl font-semibold">{title(strongest[0])}</h3><p className="mt-2">{position(strongest[0])}</p><p className="mt-2 text-sm text-slate-600">Both wording directions support this reading across {strongest[0].contexts} contexts.</p><button onClick={()=>showEvidence(strongest[0])} className="mt-3 text-sm text-violet-700 font-semibold underline">See the supporting answers</button></article>}
       <h3 className="text-xl font-semibold mt-7">Where your answers fit together or pull apart</h3>
       {(() => {
@@ -462,6 +462,6 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
       <PatternOverlay evaluations={matches.evaluations} commitments={profile.commitments} preferred={[]} onInspect={showEvidence}/>
 
     </section>}
-    <footer className="text-xs text-slate-500 border-t border-[#ded9e8] pt-4">Polyaxis V3 · <Link className="text-violet-700 underline" href="/methodology">Methodology</Link></footer>
+    <footer className="text-xs text-slate-500 border-t border-[#ded9e8] pt-4">Polyaxis · <Link className="text-violet-700 underline" href="/methodology">Methodology</Link></footer>
   </section>
 }

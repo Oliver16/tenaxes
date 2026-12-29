@@ -6,10 +6,13 @@ import {signed,type Dimension} from '@/lib/results/wave'
 import {signal} from './Artwork'
 
 
+const strongest=(values:number[])=>values.reduce((best,v,i)=>Math.abs(v)>Math.abs(values[best])?i:best,0)
+const lean=(values:number[])=>{const i=strongest(values);return (i+1)*Math.sign(values[i])}
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 
 export default function LiveProfile({axes}:{axes:Dimension[]}){
-  const examples=useMemo(()=>profiles.map(p=>p.values),[])
+  const examples=useMemo(()=>profiles.map(p=>p.values)
+    .filter((values,i,all)=>!i||lean(values)!==lean(all[i-1])),[])
   const cursor=useRef(0)
   const [values,setValues]=useState(examples[0])
   const [playing,setPlaying]=useState(true)
@@ -82,7 +85,8 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     setValues(prev=>prev.map((v,k)=>i===k?clamp(n):v))
   }
   const axis=axes[active]
-  const biggest=values.reduce((best,v,i)=>Math.abs(v)>Math.abs(values[best])?i:best,0)
+  const settled=playing?examples[cursor.current]:values
+  const biggest=strongest(settled)
   const lead=axes[biggest]
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
@@ -90,9 +94,9 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
   }
   return <div className="live-profile">
     <div className="live-controls">
-      <div><small>V3 illustration / Strongest lean</small>
+      <div><small>Strongest lean</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          {values[biggest]===0?<strong>Balanced</strong>:<><strong key={lead.axis_id}>{values[biggest]>0?lead.pole_positive:lead.pole_negative}</strong><b>{lead.name}</b></>}
+          {settled[biggest]===0?<strong>Balanced</strong>:<><strong key={lead.axis_id}>{settled[biggest]>0?lead.pole_positive:lead.pole_negative}</strong></>}
         </div>
       </div>
       <button onClick={()=>{if(!playing)setValues(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>
