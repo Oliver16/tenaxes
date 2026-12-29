@@ -84,7 +84,7 @@ export function preferredSide(a:PriorityAnswer|number|undefined){
 function directLabels(d:Group['d']):[string,string]{
  const initial=original.prompts.find(p=>p.id===d.source)
  const sides:[string,string]=d.reversed?[d.right,d.left]:[d.left,d.right]
- return initial&&initial.left===sides[0]&&initial.right===sides[1]?labels[d.source]:sides
+ return !d.revised&&initial&&initial.left===sides[0]&&initial.right===sides[1]?labels[d.source]:sides
 }
 export function summarizePriorities(groups:Group[],demo=false){
   const rows=groups.map(({d,a,changed})=>({
@@ -92,7 +92,7 @@ export function summarizePriorities(groups:Group[],demo=false){
   }))
   const patterns=Object.entries(themes).map(([name,ids])=>{
     const options=ids.split(' ')
-    const cases=rows.filter(({d,choice})=>choice!==null&&options.some(id=>id.split('.')[0]===d.source))
+    const cases=rows.filter(({d,choice})=>!d.revised&&choice!==null&&options.some(id=>id.split('.')[0]===d.source))
     const wins=cases.filter(({d,choice})=>options.includes(d.source+(choice===0?'.A':'.B'))).length
     const sides=cases.map(({d})=>options.includes(d.source+'.A')?0:1)
     return {name,cases,sides,wins,total:cases.length}

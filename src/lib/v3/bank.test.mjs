@@ -98,3 +98,79 @@ test('new slots, disabled items, malformed IDs, duplicate text and lost context 
   assert.ok(coverageWarnings(next).length)
   assert.ok(!contentSchema.safeParse({ ...launch, prompts: [] }).success)
 })
+
+test('weights change pooled, topic, wording and register means without adding evidence', () => {
+  const next = structuredClone(launch)
+  const first = next.items.find((i) =>
+    next.items.some(
+      (j) => j.slot !== i.slot && i.claimId === j.claimId && i.itemType === j.itemType && i.key === j.key,
+    ),
+  )
+  const second = next.items.find(
+    (i) =>
+      i.slot !== first.slot &&
+      i.claimId === first.claimId &&
+      i.itemType === first.itemType &&
+      i.key === first.key,
+  )
+  first.weight = 3
+  const a = { [first.slot]: first.key * 2, [second.slot]: -second.key * 2 }
+  const score = (answers, b) => interpretRc3(answers, b).scopes.find((s) => s.id === first.claimId)
+  const bank = activeBank(next, 2)
+  const result = score(a, bank)
+  assert.equal(score(a, original).score, 0)
+  assert.equal(result.score, 0.5)
+  assert.equal(result.observed, 2)
+  assert.equal(result.keyMeans[first.key === 1 ? 0 : 1], 0.5)
+  assert.equal(result[first.itemType], 0.5)
+  assert.equal(score({ ...a, [first.slot]: null }, bank).score, -1)
+  assert.equal(score({ ...a, [second.slot]: 'skip' }, bank).score, 1)
+  assert.equal(score({ ...a, [second.slot]: 0 }, bank).score, 0.75)
+  assert.equal(differences(launch, next)[0].field, 'weight')
+  for (const invalid of [0, -1, 101, NaN, Infinity]) {
+    first.weight = invalid
+    assert.equal(contentSchema.safeParse(next).success, false)
+  }
+})
+test('pair reassignment, exact support, randomized order and sampling are edition-specific', () => {
+  const next = structuredClone(launch)
+  const profile = interpretRc3(payload.ordinary)
+  const [one, two] = profile.scopes.filter((s) => s.supportedDirection === 1)
+  const source = rc3PrioritySchedule(seed)[0].source
+  const direct = next.prompts.find((p) => p.id === source)
+  const other = next.prompts.find((p) => p.mapping && p.id !== source)
+  const otherId = other.mapping.agendaId
+  direct.mapping.agendaId = otherId
+  assert.ok(checkContent(next, launch).length)
+  other.mapping.agendaId = 'U' + source
+  direct.mapping.left = { claimId: one.id, direction: 1, relationship: 'exact' }
+  direct.mapping.right = { ...direct.mapping.left }
+  assert.ok(checkContent(next, launch).length)
+  direct.mapping.right.claimId = two.id
+  assert.deepEqual(checkContent(next, launch), [])
+  const bank = activeBank(contentSchema.parse(next), 2)
+  const reportFor = (b) =>
+    rc3PriorityReport(seed, payload.priority, profile, b).filter((p) => p.source === source)
+  const [policy, tradeoff] = reportFor(bank)
+  assert.equal(policy.stem, next.prompts.find((p) => p.id === otherId).stem)
+  assert.equal(tradeoff.bothBacked, true)
+  assert.equal(tradeoff.revised, true)
+  assert.equal(reportFor(original)[1].revised, false)
+  direct.mapping.right.direction = -1
+  assert.equal(reportFor(activeBank(next, 2))[1].bothBacked, false)
+  direct.mapping.right = null
+  assert.equal(reportFor(activeBank(next, 2))[1].exact, false)
+  assert.ok(differences(launch, next).some((d) => d.field === 'Option A link'))
+  const family = direct.mapping.family
+  direct.mapping.family = family === 1 ? 2 : 1
+  assert.deepEqual(coverageWarnings(next), [])
+  const schedule = rc3PrioritySchedule(seed, activeBank(next, 2))
+  assert.equal(new Set(schedule.map((p) => p.id)).size, 48)
+  for (let f = 1; f <= 12; f++)
+    assert.equal(
+      schedule.filter((p) => next.prompts.find((q) => q.id === p.source).mapping.family === f).length,
+      4,
+    )
+  next.prompts.filter((p) => p.mapping).forEach((p) => (p.mapping.family = 1))
+  assert.ok(coverageWarnings(next).length)
+})

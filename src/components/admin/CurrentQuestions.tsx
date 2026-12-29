@@ -1,9 +1,10 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { rc3Bank, RC3_PRIORITY } from '@/lib/v3/rc3-profile'
 import { AXES } from '@/lib/instrument'
 import {
   checkContent,
+  describeLink,
   coverageWarnings,
   differences,
   type Content,
@@ -21,238 +22,8 @@ const label = (q: Row) => ('slot' in q ? q.question : q.stem)
 const familyName = (f: string) => Object.values(AXES).find((a) => a.id === f)?.name ?? f
 const endpoint = '/api/admin/live-bank'
 
-function Edit({
-  item,
-  content,
-  save,
-  close,
-  busy,
-  error,
-}: {
-  item: Row
-  content: Content
-  save: (q: Row) => void
-  close: () => void
-  busy: boolean
-  error: string
-}) {
-  const [q, set] = useState(item)
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = dialog.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  const scope = 'slot' in q ? rc3Bank.scopes.find((s) => s.id === q.claimId) : null
-  const original = [...content.items, ...content.prompts].find((r) => id(r) === id(q))
-  const paired =
-    'id' in q
-      ? content.prompts.find((r) => r.id === (q.id.startsWith('U') ? q.id.slice(1) : 'U' + q.id))
-      : null
-  const cancel = () => {
-    if (!busy && (JSON.stringify(q) === JSON.stringify(item) || confirm('Discard your unsaved changes?')))
-      close()
-  }
-  return (
-    <dialog
-      ref={dialog}
-      className={styles.edit}
-      onCancel={(e) => {
-        e.preventDefault()
-        cancel()
-      }}
-      aria-label="Question editor"
-    >
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          save(q)
-        }}
-      >
-        <div className={styles.header}>
-          <h2>
-            {original ? 'Edit' : 'Add'} question {id(q)}
-          </h2>
-          <button type="button" onClick={cancel} aria-label="Close editor">
-            Close
-          </button>
-        </div>
-        {'slot' in q && scope ? (
-          <>
-            <label>
-              Question
-              <textarea
-                required
-                rows={4}
-                maxLength={2000}
-                value={q.question}
-                onChange={(e) => set({ ...q, question: e.target.value })}
-              />
-            </label>
-            <label>
-              Premise or context shown with the question
-              <textarea
-                rows={2}
-                maxLength={2000}
-                value={q.premise ?? ''}
-                onChange={(e) => set({ ...q, premise: e.target.value || null })}
-              />
-            </label>
-            <div className={styles.fields}>
-              <label>
-                Dimension
-                <select
-                  value={q.displayFamily}
-                  onChange={(e) =>
-                    set({
-                      ...q,
-                      displayFamily: e.target.value,
-                      claimId: rc3Bank.scopes.find((s) => s.displayFamily === e.target.value)!.id,
-                    })
-                  }
-                >
-                  {Array.from(new Set(rc3Bank.scopes.map((s) => s.displayFamily))).map((f) => (
-                    <option key={f} value={f}>
-                      {f} · {familyName(f)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Topic
-                <select value={q.claimId} onChange={(e) => set({ ...q, claimId: e.target.value })}>
-                  {rc3Bank.scopes
-                    .filter((s) => s.displayFamily === q.displayFamily)
-                    .map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.positive} / {s.negative}
-                      </option>
-                    ))}
-                </select>
-              </label>
-            </div>
-            <p>{scope.notes}</p>
-            <fieldset>
-              <legend>Agreement points toward</legend>
-              {([-1, 1] as const).map((k) => (
-                <label className={styles.radio} key={k}>
-                  <input
-                    type="radio"
-                    name="key"
-                    checked={q.key === k}
-                    onChange={() => set({ ...q, key: k })}
-                  />
-                  {k === 1 ? scope.positive : scope.negative} ({k === 1 ? '+1' : '−1'})
-                </label>
-              ))}
-            </fieldset>
-            <div className={styles.fields}>
-              <label>
-                Question type
-                <select
-                  value={q.itemType}
-                  onChange={(e) => set({ ...q, itemType: e.target.value as Position['itemType'] })}
-                >
-                  <option value="conceptual">Conceptual</option>
-                  <option value="applied">Applied</option>
-                </select>
-              </label>
-              <label>
-                Context group
-                <input
-                  required
-                  maxLength={100}
-                  list="contexts"
-                  value={q.contextFamily}
-                  onChange={(e) => set({ ...q, contextFamily: e.target.value })}
-                />
-              </label>
-            </div>
-            <datalist id="contexts">
-              {Array.from(new Set(content.items.map((i) => i.contextFamily))).map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </datalist>
-            <p>
-              Use the same group for variants of one situation. Each numeric answer has equal weight.
-              Question order is randomized.
-            </p>
-            <label className={styles.radio}>
-              <input
-                type="checkbox"
-                checked={q.enabled}
-                onChange={(e) => set({ ...q, enabled: e.target.checked })}
-              />
-              Include in survey
-            </label>
-          </>
-        ) : (
-          'id' in q && (
-            <>
-              <p>
-                {kind(q) === 'agenda' ? 'Agenda choice' : 'Direct trade-off'} · Keep the meaning of each
-                side consistent with the paired question. Swapping options changes how priorities are
-                interpreted.
-              </p>
-              {(['topic', 'stem', 'left', 'right'] as const).map((k, i) => (
-                <label key={k}>
-                  {['Topic', 'Question', 'Option A', 'Option B'][i]}
-                  <textarea
-                    required
-                    rows={i === 0 ? 1 : 3}
-                    maxLength={i === 0 ? 180 : 2000}
-                    value={q[k]}
-                    onChange={(e) => set({ ...q, [k]: e.target.value })}
-                  />
-                </label>
-              ))}
-              {paired && (
-                <details>
-                  <summary>Paired question · {paired.id}</summary>
-                  <p>{paired.stem}</p>
-                  <p>A. {paired.left}</p>
-                  <p>B. {paired.right}</p>
-                </details>
-              )}
-            </>
-          )
-        )}
-        <details className={styles.catalog}>
-          <summary>Preview this question</summary>
-          <section className={styles.card}>
-            <small>{kind(q)}</small>
-            <h3>{label(q)}</h3>
-            {'slot' in q ? (
-              <>
-                <p>{q.premise}</p>
-                <p>
-                  Strongly agree · Agree · Neutral / balanced · Disagree · Strongly disagree · Not sure ·
-                  Skip
-                </p>
-              </>
-            ) : (
-              <>
-                <p>A. {q.left}</p>
-                <p>B. {q.right}</p>
-                <p>Side order is randomized for respondents.</p>
-              </>
-            )}
-          </section>
-        </details>
-        <div className={styles.footer}>
-          {error && <p role="alert">{error}</p>}
-          <button className={styles.link} type="button" onClick={cancel}>
-            Cancel
-          </button>
-          <button className={styles.primary} type="submit" disabled={busy}>
-            {busy ? 'Saving…' : 'Save to draft'}
-          </button>
-        </div>
-      </form>
-    </dialog>
-  )
-}
-
+import { Edit } from './BankEditor'
+import x from './author.module.css'
 export function CurrentQuestions() {
   const [state, setState] = useState<EditorState>()
   const [term, search] = useState(''),
@@ -308,24 +79,40 @@ export function CurrentQuestions() {
   const changes = differences(live.content, content)
   const changed = new Set(changes.map((c) => c.id))
   const warnings = [...checkContent(content, live.content), ...coverageWarnings(content)]
-  const rows: Row[] = [...content.items, ...content.prompts]
+
+  const pairs = content.prompts.filter((p) => p.mapping)
+  const policy = (p: ChoicePrompt) => content.prompts.find((a) => a.id === p.mapping?.agendaId)!
+  const rows: Row[] = [...content.items, ...pairs]
+  const isChanged = (q: Row) => changed.has(id(q)) || ('id' in q && changed.has(policy(q).id))
+
   const visible = rows.filter(
     (q) =>
-      (selected === 'all' || kind(q) === selected) &&
+      (selected === 'all' ||
+        kind(q) === selected ||
+        (selected === 'weighted' && 'slot' in q && q.weight !== 1)) &&
       (!family || ('slot' in q && q.displayFamily === family)) &&
       (status === 'all' ||
         (status === 'changed'
-          ? changed.has(id(q))
+          ? isChanged(q)
           : status === 'disabled'
             ? 'slot' in q && !q.enabled
             : !('slot' in q) || q.enabled)) &&
-      [id(q), topic(q), label(q), ...Object.values(q)]
+      [
+        id(q),
+        topic(q),
+        label(q),
+        ...Object.values(q),
+        ...('slot' in q
+          ? [familyName(q.displayFamily), rc3Bank.scopes.find((s) => s.id === q.claimId)?.negative]
+          : [...Object.values(policy(q)), describeLink(q.mapping!.left), describeLink(q.mapping!.right)]),
+      ]
         .join(' ')
         .toLowerCase()
         .includes(term.trim().toLowerCase()),
   )
   const create = async (source = live.edition) => request({ action: 'create', base: live.edition, source })
-  async function save(q: Row) {
+  async function save(q: Row, extra: ChoicePrompt[] = [], advance = false) {
+    const following = advance ? visible[visible.findIndex((r) => id(r) === id(q)) + 1] : undefined
     const target = draft ?? (await create())?.draft
     if (!target) return
     const next = { ...content }
@@ -333,12 +120,39 @@ export function CurrentQuestions() {
       next.items = content.items.some((i) => i.slot === q.slot)
         ? content.items.map((i) => (i.slot === q.slot ? q : i))
         : [...content.items, q]
-    else next.prompts = content.prompts.map((i) => (i.id === q.id ? q : i))
+    else
+      next.prompts = content.prompts.map((i) => extra.find((p) => p.id === i.id) ?? (i.id === q.id ? q : i))
     const saved = await request({ action: 'save', token: target.token, name: target.name, content: next })
     if (saved) {
-      open(undefined)
+      open(
+        following &&
+          [...saved.draft!.content.items, ...saved.draft!.content.prompts].find(
+            (r) => id(r) === id(following),
+          ),
+      )
       notify('Saved ' + id(q) + ' to draft ' + target.edition + '. The live survey is unchanged.')
     }
+  }
+  async function revertPair(q: ChoicePrompt, prior: ChoicePrompt) {
+    const originalPolicy = live.content.prompts.find((p) => p.id === prior.mapping!.agendaId)!
+    const other = pairs.find((p) => p.mapping!.agendaId === originalPolicy.id)!
+    const extra = [originalPolicy]
+    if (other.id !== q.id) {
+      if (
+        !confirm(
+          'Restoring ' +
+            q.id +
+            ' also reassigns ' +
+            q.mapping!.agendaId +
+            ' to ' +
+            other.id +
+            '. Continue?',
+        )
+      )
+        return
+      extra.push({ ...other, mapping: { ...other.mapping!, agendaId: q.mapping!.agendaId } })
+    }
+    await save(prior, extra)
   }
   function start(q: Row) {
     fail('')
@@ -347,8 +161,12 @@ export function CurrentQuestions() {
   function add() {
     const slot = Math.max(...content.items.map((i) => i.slot)) + 1
     const scope = rc3Bank.scopes.find((s) => !family || s.displayFamily === family)!
+    filter('all')
+    restrict('all')
+    search('')
     start({
       slot,
+      weight: 1,
       question: '',
       premise: null,
       claimId: scope.id,
@@ -451,8 +269,8 @@ export function CurrentQuestions() {
             <button disabled={busy}>Save name</button>
           </form>
           <p>
-            Check that each edit still measures the intended belief and each priority option keeps its
-            original meaning. New surveys switch immediately. Existing answers stay with their original
+            Check each weight and belief link. Verify that A and B represent the same sides in both rounds
+            of each pair. New surveys switch immediately. Existing answers stay with their original
             questions.
           </p>
           {warnings.map((w, i) => (
@@ -476,6 +294,133 @@ export function CurrentQuestions() {
           ))}
         </section>
       )}
+
+      <section className={styles.card}>
+        <h2>Question library</h2>
+
+        <div className={x.tabs}>
+          {[
+            ['all', 'All', rows.length],
+            ['conceptual', 'Principles', content.items.filter((i) => i.itemType === 'conceptual').length],
+            ['applied', 'Applied', content.items.filter((i) => i.itemType === 'applied').length],
+            ['direct', 'Priority pairs', pairs.length],
+            ['weighted', 'Custom weights', content.items.filter((i) => i.weight !== 1).length],
+          ].map(([k, title, n]) => (
+            <button
+              key={k}
+              aria-pressed={selected === k}
+              onClick={() => {
+                filter(String(k))
+                if (k === 'direct') group('')
+                show(30)
+              }}
+            >
+              {title} &middot; {n}
+            </button>
+          ))}
+        </div>
+        <div className={styles.controls} onChange={() => show(30)}>
+          <input
+            aria-label="Search questions"
+            type="search"
+            placeholder="Find wording, topic or ID"
+            style={{ flex: '1 1 210px' }}
+            value={term}
+            onChange={(e) => search(e.target.value)}
+          />
+
+          <select
+            aria-label="Dimension"
+            value={family}
+            onChange={(e) => {
+              group(e.target.value)
+              if (e.target.value && selected === 'direct') filter('all')
+            }}
+          >
+            <option value="">All dimensions</option>
+            {Object.values(AXES).map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+          <select aria-label="Status" value={status} onChange={(e) => restrict(e.target.value)}>
+            <option value="all">All statuses</option>
+            <option value="changed">Changed</option>
+            <option value="enabled">Included</option>
+            <option value="disabled">Disabled</option>
+          </select>
+          <button
+            onClick={() => {
+              filter('all')
+              search('')
+              group('')
+              restrict('all')
+            }}
+          >
+            Clear
+          </button>
+        </div>
+        <p>{visible.length} matches</p>
+        {visible.slice(0, limit).map((q) => {
+          const prior = [...live.content.items, ...live.content.prompts].find((p) => id(p) === id(q))
+          return (
+            <div className={x.row} key={id(q)}>
+              <button className={x.copy} disabled={busy} onClick={() => start(q)}>
+                <span className={x.meta}>
+                  {id(q)} &middot;{' '}
+                  {'slot' in q
+                    ? familyName(q.displayFamily) +
+                      ' / ' +
+                      (q.itemType === 'conceptual' ? 'Principle' : 'Applied')
+                    : topic(q) + ' / ' + policy(q).topic}
+                  {'slot' in q ? (
+                    <>
+                      <b>{q.weight}&times;</b>
+                      {!q.enabled && <i>Disabled</i>}
+                    </>
+                  ) : (
+                    <b>Family {q.mapping!.family}</b>
+                  )}
+                  {isChanged(q) && <i>Edited</i>}
+                </span>
+                {label(q)}
+                <em>
+                  {'slot' in q
+                    ? 'Agreement -> ' +
+                      (q.key === 1 ? topic(q) : rc3Bank.scopes.find((s) => s.id === q.claimId)?.negative)
+                    : 'Paired with ' + policy(q).id + ' / ' + policy(q).stem}
+                </em>
+              </button>
+              <div className={styles.actions}>
+                <button disabled={busy} onClick={() => start(q)}>
+                  Edit
+                </button>
+                {'slot' in q && (
+                  <button disabled={busy} onClick={() => save({ ...q, enabled: !q.enabled })}>
+                    {q.enabled ? 'Disable' : 'Enable'}
+                  </button>
+                )}
+                {'id' in q && isChanged(q) && prior && 'id' in prior && (
+                  <button disabled={busy} onClick={() => revertPair(q, prior)}>
+                    Revert pair
+                  </button>
+                )}
+                {'slot' in q && changed.has(id(q)) && prior && (
+                  <button disabled={busy} onClick={() => save(prior)}>
+                    Revert
+                  </button>
+                )}
+              </div>
+            </div>
+          )
+        })}
+        {visible.length > limit && (
+          <button className={styles.link} onClick={() => show(limit + 50)}>
+            Show more ({visible.length - limit} left)
+          </button>
+        )}
+      </section>
       <details className={styles.card}>
         <summary>Version history · {history.length} published</summary>
         {history.map((h) => (
@@ -513,120 +458,10 @@ export function CurrentQuestions() {
           </>
         )}
       </details>
-      <section className={styles.card}>
-        <h2>Question library</h2>
-        <p>
-          {draft ? 'Editing the shared draft.' : 'Editing a question starts a new draft.'} Priority
-          questions are shown in pairs. Search across both options, premises and topics.
-        </p>
-        <div className={styles.controls} onChange={() => show(30)}>
-          <input
-            aria-label="Search questions"
-            type="search"
-            placeholder="Search wording or #ID"
-            value={term}
-            onChange={(e) => search(e.target.value)}
-          />
-          <select
-            aria-label="Question type"
-            value={selected}
-            onChange={(e) => {
-              filter(e.target.value)
-              if (['agenda', 'direct'].includes(e.target.value)) group('')
-            }}
-          >
-            {['all', 'conceptual', 'applied', 'agenda', 'direct'].map((k) => (
-              <option key={k} value={k}>
-                {k === 'all' ? 'All types' : k[0].toUpperCase() + k.slice(1)}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Dimension"
-            value={family}
-            onChange={(e) => {
-              group(e.target.value)
-              if (e.target.value && ['agenda', 'direct'].includes(selected)) filter('all')
-            }}
-          >
-            <option value="">All dimensions</option>
-            {Object.values(AXES).map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}
-              </option>
-            ))}
-          </select>
-          <select aria-label="Status" value={status} onChange={(e) => restrict(e.target.value)}>
-            <option value="all">All statuses</option>
-            <option value="changed">Changed</option>
-            <option value="enabled">Included</option>
-            <option value="disabled">Disabled</option>
-          </select>
-          <button
-            onClick={() => {
-              filter('all')
-              search('')
-              group('')
-              restrict('all')
-            }}
-          >
-            Clear
-          </button>
-        </div>
-        <p>{visible.length} matching prompts</p>
-        {visible.slice(0, limit).map((q) => {
-          const prior = [...live.content.items, ...live.content.prompts].find((p) => id(p) === id(q))
-          return (
-            <div className={styles.entry} key={id(q)}>
-              <div>
-                <small>
-                  {id(q)} · {kind(q)} · {topic(q)}{' '}
-                  {'slot' in q &&
-                    ' · ' +
-                      q.displayFamily +
-                      ' · ' +
-                      (q.key === 1 ? '+1' : '−1') +
-                      (q.enabled ? '' : ' · Disabled')}
-                  {changed.has(id(q)) ? ' · Changed' : ''}
-                </small>
-                <button disabled={busy} className={styles.stem} onClick={() => start(q)}>
-                  {label(q)}
-                </button>
-                {'slot' in q ? (
-                  q.premise && <p>{q.premise}</p>
-                ) : (
-                  <>
-                    <p>A. {q.left}</p>
-                    <p>B. {q.right}</p>
-                  </>
-                )}
-              </div>
-              <div className={styles.actions}>
-                <button disabled={busy} onClick={() => start(q)}>
-                  Edit
-                </button>
-                {'slot' in q && (
-                  <button disabled={busy} onClick={() => save({ ...q, enabled: !q.enabled })}>
-                    {q.enabled ? 'Disable' : 'Enable'}
-                  </button>
-                )}
-                {changed.has(id(q)) && prior && (
-                  <button disabled={busy} onClick={() => save(prior)}>
-                    Revert
-                  </button>
-                )}
-              </div>
-            </div>
-          )
-        })}
-        {visible.length > limit && (
-          <button className={styles.link} onClick={() => show(limit + 50)}>
-            Show more ({visible.length - limit} left)
-          </button>
-        )}
-      </section>
       {edit && (
         <Edit
+          key={id(edit)}
+          next={visible.includes(edit) ? visible[visible.indexOf(edit) + 1] : undefined}
           item={edit}
           content={content}
           close={() => {

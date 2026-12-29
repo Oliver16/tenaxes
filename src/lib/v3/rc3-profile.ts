@@ -16,7 +16,7 @@ export type PriorityAnswer = OrdinaryAnswer|'onlyA'|'onlyB'|'reject'
 export type OrdinaryResponses = Record<number,OrdinaryAnswer|undefined>
 export type Direction = -1|0|1
 export type EvidenceStatus = 'backed'|'weak'|'mixed'|'insufficient'|'descriptive'
-type Item = typeof definition.items[number]
+type Item = Bank["items"][number]
 type Scope = typeof definition.scopes[number]
 type Root = typeof definition.roots[number]
 export type Evidence = {
@@ -31,16 +31,17 @@ export type Evidence = {
 
 const scopeOwners=new Map(definition.roots.flatMap(r=>r.scopes.map(s=>[s,r.id] as const)))
 const isNumeric=(v:unknown):v is -2|-1|0|1|2=>typeof v==='number'&&[-2,-1,0,1,2].includes(v)
-const mean=(x:number[])=>x.length?x.reduce((n,v)=>n+v,0)/x.length:null
+type Reading = {z:number,w:number}
+const mean=(x:Reading[])=>x.length?x.reduce((n,r)=>n+r.z*r.w,0)/x.reduce((n,r)=>n+r.w,0):null
 const direction=(x:number|null, floor=RC3_GATE.floor):Direction=>x===null?0:x>=floor?1:x<=-floor?-1:0
 function stats(items:Item[], answers:OrdinaryResponses){
-  const plus:number[]=[],minus:number[]=[],conceptual:number[]=[],applied:number[]=[]
+  const plus:Reading[]=[],minus:Reading[]=[],conceptual:Reading[]=[],applied:Reading[]=[]
   const cp=new Set<string>(),cn=new Set<string>(),ctx=new Set<string>(),kp=new Set<number>(),ka=new Set<number>()
   let unsure=0,skipped=0
   for(const q of items){
     const r=answers[q.slot]
     if(r===null){unsure++;continue} if(r==='skip'){skipped++;continue} if(!isNumeric(r))continue
-    const z=r*q.key/2;ctx.add(q.contextFamily)
+    const z={z:r*q.key/2,w:q.weight??1};ctx.add(q.contextFamily)
     if(q.key===1){plus.push(z);cp.add(q.contextFamily)}else{minus.push(z);cn.add(q.contextFamily)}
     if(q.itemType==='conceptual'){conceptual.push(z);kp.add(q.key)}else{applied.push(z);ka.add(q.key)}
   }
@@ -145,10 +146,10 @@ export function evaluatePatterns(profile:Rc3Profile,patterns:Rc3Pattern[],includ
 export type PriorityPrompt={id:string;source:string;kind:'agenda'|'direct';topic:string;stem:string;left:string;right:string;reversed:boolean}
 export function rc3Order(seed:string,bank:Bank=original){return seededShuffleSpaced([...bank.items],seed,q=>q.displayFamily)}
 export function rc3PrioritySchedule(seed:string,bank:Bank=original):PriorityPrompt[]{
-  const groups=Array.from({length:12},(_,i)=>definition.scenarios.filter(s=>s.sourceFamily===i+1))
+  const groups=Array.from({length:12},(_,i)=>bank.prompts.filter(s=>s.mapping?.family===i+1))
   const chosen=groups.flatMap((g,i)=>seededShuffle(g,seed+'family'+i).slice(0,2))
   const make=(s:typeof chosen[number],kind:'agenda'|'direct'):PriorityPrompt=>{
-    const p=bank.prompts.find(q=>q.id===(kind==='agenda'?'U':'')+s.id)!, reversed=seededShuffle([true,false],seed+kind+s.id)[0]
+    const p=kind==='agenda'?bank.prompts.find(q=>q.id===s.mapping!.agendaId)!:s, reversed=seededShuffle([true,false],seed+kind+s.id)[0]
     return {id:(kind==='agenda'?'U':'D')+s.id+(reversed?'r':''),source:s.id,kind,topic:p.topic,
       stem:p.stem,
       left:reversed?p.right:p.left,right:reversed?p.left:p.right,reversed}
@@ -158,12 +159,15 @@ export function rc3PrioritySchedule(seed:string,bank:Bank=original):PriorityProm
 export function rc3PriorityReport(seed:string,answers:Record<string,PriorityAnswer|undefined>,profile:Rc3Profile,bank:Bank=original){
   const scopes=new Map(profile.scopes.map(s=>[s.id,s]))
   return rc3PrioritySchedule(seed,bank).map(p=>{
-    const scenario=definition.scenarios.find(s=>s.id===p.source)!,a=answers[p.id]
+    const mapping=bank.prompts.find(s=>s.id===p.source)!.mapping!,a=answers[p.id]
     const normalized=p.reversed?(typeof a==='number'?-a:a==='onlyA'?'onlyB':a==='onlyB'?'onlyA':a):a
-    const options=scenario.options
-    const exact=options.every(o=>o.ordinaryLink?.relationship==='exact')
-    const bothBacked=p.kind==='direct'&&exact&&options.every(o=>{const l=o.ordinaryLink;return l&&scopes.get(l.claimId)?.supportedDirection===l.direction})
-    return {...p,answer:a,normalized,exact,bothBacked,chosen:typeof a==='number'&&a!==0?(a>0?p.left:p.right):null}
+    const options=[mapping.left,mapping.right]
+    const exact=options.every(o=>o?.relationship==='exact')
+    const initial=original.prompts.find(s=>s.id===p.source)!
+    const direct=bank.prompts.find(s=>s.id===p.source)!
+    const revised=direct.left!==initial.left||direct.right!==initial.right||direct.stem!==initial.stem||JSON.stringify(mapping)!==JSON.stringify(initial.mapping)
+    const bothBacked=p.kind==='direct'&&exact&&options.every(l=>{return l&&scopes.get(l.claimId)?.supportedDirection===l.direction})
+    return {...p,revised,answer:a,normalized,exact,bothBacked,chosen:typeof a==='number'&&a!==0?(a>0?p.left:p.right):null}
   })
 }
 

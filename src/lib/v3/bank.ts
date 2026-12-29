@@ -6,6 +6,7 @@ import options from './rc3-agenda-options.json'
 const text = z.string().trim().min(1).max(2000)
 const item = z
   .object({
+    weight: z.number().min(0.01).max(100).default(1),
     slot: z.number().int().min(1).max(999999),
     claimId: text,
     displayFamily: text,
@@ -17,7 +18,41 @@ const item = z
     enabled: z.boolean(),
   })
   .strict()
-const prompt = z.object({ id: text, topic: text.max(180), stem: text, left: text, right: text }).strict()
+
+const link = z
+  .object({
+    claimId: text,
+    direction: z.union([z.literal(1), z.literal(-1)]),
+    relationship: z.enum(['exact', 'related']),
+  })
+  .strict()
+  .nullable()
+const mapping = z
+  .object({ agendaId: text, family: z.number().int().min(1).max(12), left: link, right: link })
+  .strict()
+export type Mapping = z.infer<typeof mapping>
+function initialMapping(id: string): Mapping | undefined {
+  const scenario = definition.scenarios.find((s) => s.id === id)
+  if (!scenario) return
+  const [left, right] = scenario.options.map((o) => {
+    const l = o.ordinaryLink
+    return l
+      ? link.parse({ claimId: l.claimId, direction: l.direction, relationship: l.relationship })
+      : null
+  })
+  return { agendaId: 'U' + id, family: scenario.sourceFamily, left, right }
+}
+const prompt = z
+  .object({
+    id: text,
+    topic: text.max(180),
+    stem: text,
+    left: text,
+    right: text,
+    mapping: mapping.optional(),
+  })
+  .strict()
+  .transform((p) => (p.mapping || p.id.startsWith('U') ? p : { ...p, mapping: initialMapping(p.id) }))
 export const contentSchema = z
   .object({ items: z.array(item).min(1).max(800), prompts: z.array(prompt).length(96) })
   .strict()
@@ -62,11 +97,22 @@ export function checkContent(content: Content, previous: Content) {
     if (seen.has(key)) errors.push('Duplicate prompt at #' + q.slot)
     seen.add(key)
   }
+
+  const used = new Set<string>()
   for (const p of content.prompts) {
+    const m = p.mapping
+    if (p.id.startsWith('U') ? !!m : !m) errors.push('Invalid mapping for ' + p.id)
+    if (m) {
+      if (used.has(m.agendaId) || !launch.prompts.some((r) => r.id.startsWith('U') && r.id === m.agendaId))
+        errors.push('Choose a unique policy question for ' + p.id)
+      used.add(m.agendaId)
+      for (const l of [m.left, m.right])
+        if (l && !definition.scopes.some((s) => s.id === l.claimId))
+          errors.push('Unknown belief for ' + p.id)
+      if (m.left && m.right && m.left.claimId === m.right.claimId && m.left.direction === m.right.direction)
+        errors.push(p.id + ' cannot assign the same belief to both sides.')
+    }
     if (p.left.toLowerCase() === p.right.toLowerCase()) errors.push(p.id + ' needs distinct options.')
-    const prior = previous.prompts.find((r) => r.id === p.id)
-    if (prior && prior.left === p.right && prior.right === p.left)
-      errors.push(p.id + ' cannot swap the meaning of its options.')
   }
   return errors
 }
@@ -76,30 +122,60 @@ export function coverageWarnings(content: Content) {
     ...definition.roots,
     ...definition.scopes.map((s) => ({ name: s.positive, scopes: [s.id] })),
   ]
-  return groups.flatMap((g) => {
-    const covers = (rows: Content['items']) =>
-      [1, -1].every(
-        (k) =>
-          new Set(
-            rows
-              .filter((q) => q.enabled && q.key === k && g.scopes.includes(q.claimId))
-              .map((q) => q.contextFamily),
-          ).size >= 2,
-      )
-    if (!items.some((q) => g.scopes.includes(q.claimId))) return [g.name + ' has no active questions.']
-    return covers(launch.items) && !covers(items)
-      ? [g.name + ' loses the two-context minimum for at least one key.']
-      : []
-  })
+
+  const families = Array.from({ length: 12 }, (_, i) => i + 1).filter(
+    (f) => content.prompts.filter((p) => p.mapping?.family === f).length < 2,
+  )
+  return [
+    ...families.map((f) => 'Family ' + f + ' needs at least two pairs.'),
+    ...groups.flatMap((g) => {
+      const covers = (rows: Content['items']) =>
+        [1, -1].every(
+          (k) =>
+            new Set(
+              rows
+                .filter((q) => q.enabled && q.key === k && g.scopes.includes(q.claimId))
+                .map((q) => q.contextFamily),
+            ).size >= 2,
+        )
+      if (!items.some((q) => g.scopes.includes(q.claimId))) return [g.name + ' has no active questions.']
+      return covers(launch.items) && !covers(items)
+        ? [g.name + ' loses the two-context minimum for at least one key.']
+        : []
+    }),
+  ]
 }
 export function differences(a: Content, b: Content) {
   const old = new Map([...a.items, ...a.prompts].map((q) => ['slot' in q ? '#' + q.slot : q.id, q]))
   return [...b.items, ...b.prompts].flatMap((q) => {
     const id = 'slot' in q ? '#' + q.slot : q.id
     const before = old.get(id)
-    return Object.entries(q).flatMap(([field, value]) => {
-      const prior = before && Object.entries(before).find(([key]) => key === field)?.[1]
+
+    const fields = (row: Position | ChoicePrompt | undefined): Record<string, unknown> => {
+      if (!row) return {}
+      if ('slot' in row) return row
+      const { mapping: m, ...rest } = row
+      if (!m) return rest
+      return {
+        ...rest,
+        'Policy question': m.agendaId,
+        'Sampling family': m.family,
+        'Option A link': describeLink(m.left),
+        'Option B link': describeLink(m.right),
+      }
+    }
+    const priorFields = fields(before)
+    return Object.entries(fields(q)).flatMap(([field, value]) => {
+      const prior = priorFields[field]
       return prior === value ? [] : [{ id, field, from: String(prior ?? '—'), to: String(value ?? '—') }]
     })
   })
+}
+
+export function describeLink(l: Mapping['left']) {
+  if (!l) return 'Unlinked'
+  const scope = definition.scopes.find((s) => s.id === l.claimId)
+  return (
+    (l.direction === 1 ? scope?.positive : scope?.negative) + ' (' + l.relationship + ', ' + l.claimId + ')'
+  )
 }
