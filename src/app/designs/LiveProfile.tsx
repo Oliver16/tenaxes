@@ -6,7 +6,11 @@ import {signed,type Dimension} from '@/lib/results/wave'
 import {signal} from './Artwork'
 
 
-const strongest=(values:number[])=>values.reduce((best,v,i)=>Math.abs(v)>Math.abs(values[best])?i:best,0)
+const strongest=(values:number[],recent:number[]=[])=>{
+  const peak=Math.max(...values.map(Math.abs))
+  const tied=(i:number)=>Math.abs(values[i])===peak
+  return recent.find(tied)??values.findIndex((_,i)=>tied(i))
+}
 const lean=(values:number[])=>{const i=strongest(values);return (i+1)*Math.sign(values[i])}
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 
@@ -14,7 +18,8 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
   const examples=useMemo(()=>profiles.map(p=>p.values)
     .filter((values,i,all)=>!i||lean(values)!==lean(all[i-1])),[])
   const cursor=useRef(0)
-  const [values,setValues]=useState(examples[0])
+  const [{values,recent},setProfile]=useState({values:examples[0],recent:[] as number[]})
+  const setExample=(values:number[])=>setProfile({values,recent:[]})
   const [playing,setPlaying]=useState(true)
   const [active,select]=useState(2)
   const canvas=useRef<HTMLCanvasElement>(null)
@@ -67,12 +72,12 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
       const next=(i+1)%examples.length
       if(elapsed>=2250){
         cursor.current=next
-        setValues(examples[next])
+        setExample(examples[next])
         start=now
       }else if(elapsed>1600&&!motion.matches&&now-last>=30){
         last=now
         const t=(elapsed-1600)/650
-        setValues(examples[i].map((v,k)=>Math.round(v+(examples[next][k]-v)*t*t*(3-2*t))))
+        setExample(examples[i].map((v,k)=>Math.round(v+(examples[next][k]-v)*t*t*(3-2*t))))
       }
       frame=requestAnimationFrame(step)
     }
@@ -82,11 +87,18 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
   const change=(i:number,n:number)=>{
     setPlaying(false)
     select(i)
-    setValues(prev=>prev.map((v,k)=>i===k?clamp(n):v))
+    setProfile(prev=>{
+      const value=clamp(n)
+      if(prev.values[i]===value)return prev
+      return {
+        values:prev.values.map((v,k)=>i===k?value:v),
+        recent:[i,...prev.recent.filter(k=>k!==i)],
+      }
+    })
   }
   const axis=axes[active]
   const settled=playing?examples[cursor.current]:values
-  const biggest=strongest(settled)
+  const biggest=strongest(settled,recent)
   const lead=axes[biggest]
   const easterEgg=settled.every(v=>v===0)?'Nothing Burger'
     :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
@@ -102,7 +114,7 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
           <strong key={easterEgg??lead.axis_id}>{easterEgg??(settled[biggest]>0?lead.pole_positive:lead.pole_negative)}</strong>
         </div>
       </div>
-      <button onClick={()=>{if(!playing)setValues(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>
+      <button onClick={()=>{if(!playing)setExample(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>
     </div>
     <div className="live-field" onPointerDown={()=>setPlaying(false)} onClick={()=>setPlaying(false)}>
       <canvas ref={canvas} aria-hidden="true"/>
