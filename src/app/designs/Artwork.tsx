@@ -19,6 +19,24 @@ export function createSignal(ctx:CanvasRenderingContext2D,w:number,h:number){
     brush.globalAlpha=.78-.36*Math.abs(row-23)/23
     brush.fillRect(0,3*row,atlas.width,2)
   }
+  // Rasterize the moving glow once. A new gradient and path on the first
+  // transition can stall GPU shader compilation on software-backed browsers.
+  const marker=document.createElement('canvas')
+  marker.width=marker.height=88
+  const pen=marker.getContext('2d',{willReadFrequently:true})!
+  const glow=pen.createRadialGradient(44,44,0,44,44,44)
+  glow.addColorStop(0,'#ffffff')
+  glow.addColorStop(.4,'#ffffff99')
+  glow.addColorStop(1,'#ffffff00')
+  pen.fillStyle=glow
+  pen.fillRect(0,0,88,88)
+  pen.beginPath()
+  pen.arc(44,44,10,0,Math.PI*2)
+  pen.fillStyle='white'
+  pen.fill()
+  pen.strokeStyle='#6041cc'
+  pen.lineWidth=4
+  pen.stroke()
   return (t:number,focus:number,scores:number[],sweep:number|null)=>{
     if(!w||!h)return
     ctx.clearRect(0,0,w,h)
@@ -46,19 +64,7 @@ export function createSignal(ctx:CanvasRenderingContext2D,w:number,h:number){
       const x=w*sweep,y=line(x)
       ctx.save()
       ctx.globalAlpha=Math.min(1,sweep*10,(1-sweep)*10)
-      const glow=ctx.createRadialGradient(x,y,0,x,y,22)
-      glow.addColorStop(0,'#ffffff')
-      glow.addColorStop(.4,'#ffffff99')
-      glow.addColorStop(1,'#ffffff00')
-      ctx.fillStyle=glow
-      ctx.fillRect(x-22,y-22,44,44)
-      ctx.beginPath()
-      ctx.arc(x,y,5,0,Math.PI*2)
-      ctx.fillStyle='white'
-      ctx.fill()
-      ctx.strokeStyle=gradient
-      ctx.lineWidth=2
-      ctx.stroke()
+      ctx.drawImage(marker,0,0,88,88,x-22,y-22,44,44)
       ctx.restore()
     }
   }

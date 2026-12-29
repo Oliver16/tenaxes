@@ -172,7 +172,13 @@ export default function LiveProfile({axes,examples}:HomeProfiles){
       <button type="button" onClick={playing?pause:resume}>{playing?'Ⅱ  Pause':'Resume'}</button>
     </div>
     <div id="hero-definition" hidden={!expanded}>{expanded&&<><strong>{expanded.label}</strong> · {expanded.summary}</>}</div>
-    <div className="live-field" onPointerDown={pause}>
+    <div className="live-field" onPointerDown={pause}
+      onPointerMove={e=>{
+        if(e.pointerType!=='mouse'||e.buttons!==0||drag.current)return
+        const {left,width}=e.currentTarget.getBoundingClientRect()
+        const i=Math.floor((e.clientX-left)*axes.length/width)
+        if(i>=0&&i<axes.length&&i!==active)select(i)
+      }}>
       <canvas ref={canvas} aria-hidden="true"/>
       {axes.map((a,i)=><button key={a.id} data-id={a.id} type="button" role="slider" aria-orientation="vertical"
         aria-label={a.name} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={rounded(values[i]??0)}
