@@ -88,6 +88,9 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
   const settled=playing?examples[cursor.current]:values
   const biggest=strongest(settled)
   const lead=axes[biggest]
+  const easterEgg=settled.every(v=>v===0)?'Nothing Burger'
+    :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
+    :null
   const position=(y:number)=>{
     const r=canvas.current!.getBoundingClientRect()
     return (0.5-(y-r.top)/r.height)*100/.39
@@ -96,7 +99,7 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     <div className="live-controls">
       <div><small>Strongest lean</small>
         <div className="live-match" aria-live={playing?'off':'polite'}>
-          {settled[biggest]===0?<strong>Balanced</strong>:<><strong key={lead.axis_id}>{settled[biggest]>0?lead.pole_positive:lead.pole_negative}</strong></>}
+          <strong key={easterEgg??lead.axis_id}>{easterEgg??(settled[biggest]>0?lead.pole_positive:lead.pole_negative)}</strong>
         </div>
       </div>
       <button onClick={()=>{if(!playing)setValues(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>
