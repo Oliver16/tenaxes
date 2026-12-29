@@ -7,9 +7,9 @@ import FloatingBegin from '@/components/FloatingBegin'
 import Brand from '@/components/Brand'
 import Timepiece from '@/components/Timepiece'
 import LandingDemo from '@/components/LandingDemo'
-import {AXES} from '@/lib/instrument'
+import {homeProfiles} from '@/lib/v3/home-profiles'
 import answers from '@/lib/v3/rc3-example.json'
-import {interpretRc3,rc3DimensionSummary,type OrdinaryResponses} from '@/lib/v3/rc3-profile'
+import {interpretRc3,type OrdinaryResponses} from '@/lib/v3/rc3-profile'
 
 import LiveProfile from './designs/LiveProfile'
 
@@ -35,7 +35,7 @@ export default async function Home() {
   const rows=profile.commitments.flatMap(({name,negative,positive,conceptual,applied,gap})=>
     gap===null||conceptual===null||applied===null?[]:[{name,negative,positive,conceptual,applied}])
   const groups=rc3PeopleGroups(rc3People(answers as OrdinaryResponses))
-  const axes=Object.values(AXES).map(axis=>({...axis,axis_id:axis.id,score:rc3DimensionSummary(axis.id,answers as OrdinaryResponses,profile).score??0}))
+  const demo=homeProfiles()
   const cta=<div className="ex-actions">
     <Link className="ex-start" href="/survey">Take the evaluation <span>&#8599;</span></Link>
     <a href="#try">Try six questions &darr;</a>
@@ -48,7 +48,7 @@ export default async function Home() {
         <h1>Your politics,<br/><em>under <span className="pressure-word"><span>pressure.</span></span></em></h1>
         <div><p>See what you believe, what you choose when the costs become real, and which values win when your principles collide.</p></div>
       </div>
-      <LiveProfile axes={axes}/>
+      <LiveProfile {...demo}/>
       <div className="ex-baseline"><small>{totalQuestions} questions<br/>18 dimensions</small>{cta}<small>About 45 minutes<br/>No account needed</small></div>
     </section>
     <div id="try" className="ex-section ex-pair">

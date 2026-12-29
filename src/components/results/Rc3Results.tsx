@@ -3,6 +3,7 @@
 import {useId,useMemo,useRef,useState} from 'react'
 import Link from 'next/link'
 import Rc3Answers from './Rc3Answers'
+import {clearest,title} from '@/lib/v3/clearest'
 import {AXES} from '@/lib/instrument'
 import {smoothWavePath} from '@/lib/results/smooth-wave'
 import {rc3CandidatePatterns} from '@/lib/v3/rc3-catalog'
@@ -17,11 +18,6 @@ const strength=(e:Evidence)=>Math.abs(e.score??0)
 const scoreTone=(score:number|null)=>score===null||Math.abs(score)<.15?'text-slate-700':score<0?'text-violet-800':'text-teal-800'
 const poleTone=(score:number|null,direction:-1|1)=>score!==null&&score*direction>=.15?'font-bold '+scoreTone(score):'font-normal text-slate-500'
 const signed=(n:number|null)=>n===null?'—':(n>0?'+':'')+Math.round(n*100)
-const shortNames:Record<string,string>={
- 'commitment-01':'Public vs. private control','commitment-03':'Economic redistribution','commitment-04':'Worker influence','commitment-08':'Limits on state power','commitment-09':'Local vs. central authority','commitment-10':'Cultural traditions','commitment-12':'Family and marriage law','commitment-13':'Priority for citizens and members','commitment-14':'Immigration and residency','commitment-17':'Shared international authority','commitment-19':'Precaution and safeguards','commitment-20':'Environmental protection','commitment-21':'Moral standing of nature','commitment-23':'Moral pluralism','commitment-25':'Structural change vs. compromise','commitment-27':'Independent verification','commitment-28':'Punishment vs. repair','commitment-29':'Judicial limits','commitment-30':'Constitutional safeguards','commitment-31':'Who sets public goals','commitment-32':'Technical decision-making','commitment-33':'Direct vs. representative democracy','commitment-34':'Legitimacy of opposition','commitment-36':'Collective defense','commitment-37':'Military intervention',
- 'econ.worker_voice':'Worker say in company decisions','econ.bargaining':'Collective bargaining rights','econ.exit':'Business failure','econ.licensing':'Occupational licensing','econ.property':'Property rights','econ.reparations':'Reparations','econ.employee_shares':'Employee share ownership','rights.medical_paternalism':'Medical autonomy','rights.public_health':'Public-health mandates','rights.drug_paternalism':'Drug possession laws','rights.firearms':'Firearm ownership','territory.indigenous':'Indigenous self-government','culture.parent_notice':'School accommodation and parent notice','culture.adult_gender_id':'Adult gender identification','culture.plural_marriage':'Plural marriage','community.partial_duties':'Duties to family and community','community.moral_need':'Equal moral weight of needs','tech.override':'Human override of automation','nature.animal':'Animal welfare','ethics.universalism':'Universal moral standards','reform.tactics':'Disruptive reform tactics','justice.peace_accountability':'Peace vs. accountability','justice.capital':'Capital punishment','expert.evidence_constraint':'Evidence and public choice','democracy.recall':'Midterm recall','force.arms_conditions':'Conditions on arms sales','force.nuclear_use':'First nuclear use'
-}
-const title=(e:Evidence)=>shortNames[e.id]??(e.name===e.id?e.positive+' / '+e.negative:e.name)
 const capitalize=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1)
 const pole=(e:Evidence)=>e.score===null||e.score===0?'Balanced':e.score>0?e.positive:e.negative
 const belief=(e:Evidence)=>e.score===null||e.score===0?null:RC3_BELIEF_COPY[e.id]?.[e.score>0?1:0]??null
@@ -344,7 +340,7 @@ export default function Rc3Results({answers,priority,seed,patterns=rc3CandidateP
 
   // A cross-family commitment is shown in each family only through that family's own narrower evidence; never duplicate its pooled score.
   const positions=[...profile.commitments.flatMap(e=>new Set(e.scopes.map(s=>scopeFamily.get(s))).size>1?profile.scopes.filter(s=>e.scopes.includes(s.id)):[e]),...profile.unpooled]
-  const strongest=profile.commitments.filter(e=>e.status==='backed').sort((a,b)=>strength(b)-strength(a)).slice(0,3)
+  const strongest=clearest(profile.commitments)
   const splits=profile.commitments.filter(e=>e.status==='mixed'||hasSplit(e)).sort((a,b)=>Number(b.status==='mixed')-Number(a.status==='mixed')||b.contraryScopes.length-a.contraryScopes.length||b.exceptions.length-a.exceptions.length)
   const unclear=profile.commitments.filter(e=>e.status==='weak'&&!hasSplit(e)).sort((a,b)=>strength(a)-strength(b))
   const incomplete=profile.commitments.filter(e=>e.observed<e.total).sort((a,b)=>Number(b.status==='insufficient')-Number(a.status==='insufficient')||a.observed/a.total-b.observed/b.total)

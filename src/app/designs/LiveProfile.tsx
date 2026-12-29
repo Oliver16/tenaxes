@@ -1,27 +1,24 @@
 'use client'
 
-import {useEffect,useMemo,useRef,useState} from 'react'
-import profiles from '@/lib/v3/rc3-wave-examples.json'
-import {signed,type Dimension} from '@/lib/results/wave'
+import {useEffect,useRef,useState} from 'react'
+import type {HomeProfiles} from '@/lib/v3/home-profiles'
 import {signal} from './Artwork'
 
-
-const strongest=(values:number[],recent:number[]=[])=>{
-  const peak=Math.max(...values.map(Math.abs))
-  const tied=(i:number)=>Math.abs(values[i])===peak
-  return recent.find(tied)??values.findIndex((_,i)=>tied(i))
-}
-const lean=(values:number[])=>{const i=strongest(values);return (i+1)*Math.sign(values[i])}
+type Values=HomeProfiles['examples'][number]['values']
+const rounded=(n:number)=>Math.sign(n)*Math.round(Math.abs(n))
+const signed=(n:number|null)=>n===null?'No data':(rounded(n)>0?'+':'')+rounded(n)
 const clamp=(n:number)=>Math.min(100,Math.max(-100,Math.round(n)))
 
-export default function LiveProfile({axes}:{axes:Dimension[]}){
-  const examples=useMemo(()=>profiles.map(p=>p.values)
-    .filter((values,i,all)=>!i||lean(values)!==lean(all[i-1])),[])
-  const cursor=useRef(0)
-  const [{values,recent},setProfile]=useState({values:examples[0],recent:[] as number[]})
-  const setExample=(values:number[])=>setProfile({values,recent:[]})
+export default function LiveProfile({axes,examples}:HomeProfiles){
+  const [index,setIndex]=useState(0)
+  const example=examples[index]
+  const [edit,setEdit]=useState<{values:Values;recent:number[]}|null>(null)
+  const [frameValues,setFrameValues]=useState<Values|null>(null)
   const [playing,setPlaying]=useState(true)
-  const [active,select]=useState(2)
+  const settled=edit?.values??example.values
+  const values=playing&&frameValues?frameValues:settled
+  const pause=()=>{setPlaying(false);setFrameValues(null)}
+  const [active,select]=useState(examples[0].top[0]??0)
   const canvas=useRef<HTMLCanvasElement>(null)
   const drag=useRef<{id:number,index:number,offset:number}|null>(null)
   const paint=useRef(()=>{})
@@ -38,7 +35,7 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     const draw=(now:number)=>{
       const {values,active}=data.current
       ctx.clearRect(0,0,el.clientWidth,el.clientHeight)
-      signal(ctx,el.clientWidth,el.clientHeight,motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>n/100))
+      signal(ctx,el.clientWidth,el.clientHeight,motion.matches?0:now/1000,(active+.5)/values.length,values.map(n=>n===null?null:n/100))
     }
     const tick=(now:number)=>{
       if(now-last>30){draw(now);last=now}
@@ -65,41 +62,47 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
     if(!playing)return
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
     let frame=0,start=0,last=-100
+    const next=(index+1)%examples.length
     const step=(now:number)=>{
       if(!start)start=now
       const elapsed=now-start
-      const i=cursor.current
-      const next=(i+1)%examples.length
-      if(elapsed>=2250){
-        cursor.current=next
-        setExample(examples[next])
-        start=now
-      }else if(elapsed>1600&&!motion.matches&&now-last>=30){
+      if(elapsed>=5450){
+        setFrameValues(null)
+        setIndex(next)
+        select(examples[next].top[0]??0)
+        return
+      }
+      if(elapsed>4800&&!motion.matches&&now-last>=30){
         last=now
-        const t=(elapsed-1600)/650
-        setExample(examples[i].map((v,k)=>Math.round(v+(examples[next][k]-v)*t*t*(3-2*t))))
+        const t=(elapsed-4800)/650
+        setFrameValues(example.values.map((v,k)=>{
+          const target=examples[next].values[k]
+          return v===null||target===null?v:v+(target-v)*t*t*(3-2*t)
+        }))
       }
       frame=requestAnimationFrame(step)
     }
     frame=requestAnimationFrame(step)
     return ()=>cancelAnimationFrame(frame)
-  },[playing,examples])
+  },[playing,examples,example,index])
   const change=(i:number,n:number)=>{
-    setPlaying(false)
+    pause()
     select(i)
-    setProfile(prev=>{
+    setEdit(prev=>{
+      const base=prev?.values??example.values
       const value=clamp(n)
-      if(prev.values[i]===value)return prev
+      if(base[i]===value)return prev
       return {
-        values:prev.values.map((v,k)=>i===k?value:v),
-        recent:[i,...prev.recent.filter(k=>k!==i)],
+        values:base.map((v,k)=>i===k?value:v),
+        recent:[i,...(prev?.recent??[]).filter(k=>k!==i)],
       }
     })
   }
   const axis=axes[active]
-  const settled=playing?examples[cursor.current]:values
-  const biggest=strongest(settled,recent)
-  const lead=axes[biggest]
+  const strength=(i:number)=>Math.abs(settled[i]??0)
+  const top=edit?[...new Set([...edit.recent,...example.top,...axes.map((_,i)=>i).filter(i=>example.backed[i])])]
+    .filter(i=>strength(i)>0).sort((a,b)=>strength(b)-strength(a)).slice(0,3):example.top
+  const pole=(i:number)=>settled[i]===null?'No data':settled[i]===0?'Neutral':settled[i]!>0?axes[i].pole_positive:axes[i].pole_negative
   const easterEgg=settled.every(v=>v===0)?'Nothing Burger'
     :settled.every(v=>v===100)||settled.every(v=>v===-100)?'Smooth Brain'
     :null
@@ -109,26 +112,30 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
   }
   return <div className="live-profile">
     <div className="live-controls">
-      <div><small>Strongest lean</small>
-        <div className="live-match" aria-live={playing?'off':'polite'}>
-          <strong key={easterEgg??lead.axis_id}>{easterEgg??(settled[biggest]>0?lead.pole_positive:lead.pole_negative)}</strong>
-        </div>
-      </div>
-      <button onClick={()=>{if(!playing)setExample(examples[cursor.current]);setPlaying(!playing)}}>{playing?'Ⅱ  Pause':'Resume'}</button>
+      <small>{edit?'Simulated commitments':'Clearest commitments'} · Strength / 100</small>
+      <button type="button" onClick={()=>{if(playing)pause();else{setEdit(null);setPlaying(true)}}}>{playing?'Ⅱ  Pause':'Resume'}</button>
     </div>
-    <div className="live-field" onPointerDown={()=>setPlaying(false)} onClick={()=>setPlaying(false)}>
+    <div className="live-ranks" aria-live={playing?'off':'polite'}>
+      {easterEgg?<strong className="live-match">{easterEgg}</strong>:top.map((i,rank)=>
+        <button type="button" key={axes[i].id} data-commitment={axes[i].id}
+          onClick={()=>{pause();select(i)}} aria-label={axes[i].name+', '+pole(i)+', strength '+Math.round(strength(i))+' out of 100'}>
+          <span>0{rank+1}</span><strong>{pole(i)}</strong><b>{Math.round(strength(i))}</b>
+        </button>)}
+      {!easterEgg&&!top.length&&<span>No clear positions</span>}
+    </div>
+    <div className="live-field" onPointerDown={pause}>
       <canvas ref={canvas} aria-hidden="true"/>
-      {axes.map((a,i)=><button key={a.axis_id} type="button" role="slider" aria-orientation="vertical"
-        aria-label={a.name} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={values[i]}
-        aria-valuetext={values[i]+' '+(values[i]>0?a.pole_positive:values[i]<0?a.pole_negative:'Neutral')}
+      {axes.map((a,i)=><button key={a.id} data-id={a.id} type="button" role="slider" aria-orientation="vertical"
+        aria-label={a.name} aria-valuemin={-100} aria-valuemax={100} aria-valuenow={rounded(values[i]??0)}
+        aria-valuetext={signed(values[i])+' '+pole(i)} data-missing={values[i]===null}
         data-active={active===i}
-        style={{left:(i+.5)*100/axes.length+'%',top:(50-values[i]*.39)+'%'}}
-        onFocus={()=>select(i)} onPointerEnter={()=>{if(!drag.current)select(i)}}
+        style={{width:100/axes.length+'%',left:(i+.5)*100/axes.length+'%',top:(50-(values[i]??0)*.39)+'%'}}
+        onFocus={()=>{pause();select(i)}} onPointerEnter={()=>{if(!drag.current)select(i)}}
         onPointerDown={e=>{
           if(drag.current||e.button!==0)return
           e.currentTarget.setPointerCapture(e.pointerId)
-          drag.current={id:e.pointerId,index:i,offset:values[i]-position(e.clientY)}
-          setPlaying(false);select(i)
+          drag.current={id:e.pointerId,index:i,offset:(settled[i]??0)-position(e.clientY)}
+          pause();select(i)
         }}
         onPointerMove={e=>{
           const d=drag.current
@@ -139,23 +146,23 @@ export default function LiveProfile({axes}:{axes:Dimension[]}){
         }}
         onLostPointerCapture={e=>{if(drag.current?.id===e.pointerId)drag.current=null}}
         onKeyDown={e=>{
-          const n=values[i],delta=e.shiftKey?10:1
+          const n=rounded(settled[i]??0),delta=e.shiftKey?10:1
           const keys:Record<string,number>={"0":0,ArrowUp:n+delta,ArrowRight:n+delta,ArrowDown:n-delta,ArrowLeft:n-delta,Home:-100,End:100,PageUp:n+10,PageDown:n-10}
           if(Object.hasOwn(keys,e.key)){e.preventDefault();change(i,keys[e.key])}
         }}/>)}
     </div>
     <div className="live-caption">
-      <span>↕ Drag any point</span>
-      <strong>{axis.name} <b>{signed(values[active]/100)}</b></strong>
+      <span>↕ Drag a point · 37 commitments</span>
+      <strong>{axis.name} <b>{signed(settled[active])}</b></strong>
       <span>↓ {axis.pole_negative} &nbsp; ↑ {axis.pole_positive}</span>
     </div>
     <div className="live-touch-controls">
-      <label htmlFor="live-dimension">Adjust a dimension</label>
-      <select id="live-dimension" value={active} onChange={e=>{setPlaying(false);select(Number(e.target.value))}}>
-        {axes.map((a,i)=><option key={a.axis_id} value={i}>{a.name}</option>)}
+      <label htmlFor="live-dimension">Adjust a commitment</label>
+      <select id="live-dimension" value={active} onChange={e=>{pause();select(Number(e.target.value))}}>
+        {axes.map((a,i)=><option key={a.id} value={i}>{a.name} · {a.family}</option>)}
       </select>
-      <input type="range" min={-100} max={100} value={values[active]}
-        aria-label={axis.name+' score'} aria-valuetext={signed(values[active]/100)}
+      <input type="range" min={-100} max={100} value={rounded(settled[active]??0)}
+        aria-label={axis.name+' score'} aria-valuetext={signed(settled[active])}
         onChange={e=>change(active,Number(e.target.value))}/>
       <div><span>{axis.pole_negative}</span><span>{axis.pole_positive}</span></div>
     </div>
