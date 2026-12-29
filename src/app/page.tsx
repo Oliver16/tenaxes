@@ -32,8 +32,6 @@ export const revalidate = 3600
 export default async function Home() {
   const totalQuestions=362
   const profile=interpretRc3(answers as OrdinaryResponses)
-  const rows=profile.commitments.flatMap(({name,negative,positive,conceptual,applied,gap})=>
-    gap===null||conceptual===null||applied===null?[]:[{name,negative,positive,conceptual,applied}])
   const groups=rc3PeopleGroups(rc3People(answers as OrdinaryResponses))
   const demo=homeProfiles()
   const cta=<div className="ex-actions">
@@ -63,9 +61,9 @@ export default async function Home() {
         <div className="ex-copy">
           <small>02 &nbsp; / &nbsp; Sample results</small>
           <h2>Do your choices <em>match your principles?</em></h2>
-          <p>Compare your stated principles with how you actually decide when you have to give something up.</p>
+          <p>See how one sample respondent’s answers shift between general principles and decisions with real trade-offs.</p>
         </div>
-        <HomeComparison rows={rows}/>
+        <HomeComparison answers={answers as OrdinaryResponses} profile={profile}/>
         <Link className="ex-start" href="/reports/sample?tab=practice">Explore the sample comparison &rarr;</Link>
       </div>
     </section>
