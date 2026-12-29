@@ -46,8 +46,8 @@ export async function GET() {
     const recentSessions: string[] = []
     const days: {created_at:string}[] = []
     let totalResponses = 0, responsesLast7Days = 0
-    await pages<Submission & {created_at:string;session_id:string}>(
-      (a,b) => supabaseAdmin.from('survey_responses').select('created_at,session_id,bank_version,responses,skipped_ids')
+    await pages<Submission & {created_at:string}>(
+      (a,b) => supabaseAdmin.from('survey_responses').select('created_at,bank_version,responses,skipped_ids')
         .lte('created_at', now.toISOString()).order('created_at',{ascending:false}).order('session_id').range(a,b),
       row => {
         totalResponses++

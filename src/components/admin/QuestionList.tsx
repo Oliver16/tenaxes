@@ -66,7 +66,7 @@ export function QuestionList({
               question.active ? 'border-gray-200 bg-white hover:border-blue-300' : 'border-gray-200 bg-gray-50'
             }`}
           >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-start">
               <button
                 type="button"
                 onClick={() => onEdit(question)}
@@ -74,11 +74,11 @@ export function QuestionList({
                 aria-label={`Edit question ${question.id}`}
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded bg-gray-900 px-2 py-1 font-mono font-semibold text-white">#{question.id}</span>
+                  <span className="rounded bg-[#211d34] px-2 py-1 font-mono font-semibold text-white">#{question.id}</span>
                   <span className="rounded bg-gray-100 px-2 py-1 font-medium text-gray-700">
                     {question.axis_id} · {axisNames[question.axis_id] || question.axis_id}
                   </span>
-                  <span className={`rounded px-2 py-1 font-medium ${question.question_type === 'applied' ? 'bg-violet-100 text-violet-700' : 'bg-sky-100 text-sky-700'}`}>
+                  <span className={`rounded px-2 py-1 font-medium ${question.question_type === 'applied' ? 'bg-violet-100 text-violet-700' : 'bg-teal-50 text-teal-800'}`}>
                     {question.question_type === 'applied' ? 'Applied' : 'Conceptual'}
                   </span>
                   <span className={`rounded px-2 py-1 font-medium ${question.active ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600'}`}>
@@ -92,14 +92,14 @@ export function QuestionList({
                 )}
               </button>
 
-              <div className="flex shrink-0 items-center gap-1 self-end sm:self-start">
+              <div className="flex flex-wrap items-center gap-1 self-end sm:self-start">
                 {canReorder && question.active && (
                   <>
                     <button type="button" onClick={() => onMoveUp(question.id)} disabled={position === 0} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-25" title="Move up" aria-label="Move up">↑</button>
                     <button type="button" onClick={() => onMoveDown(question.id)} disabled={position === questions.length - 1} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-25" title="Move down" aria-label="Move down">↓</button>
                   </>
                 )}
-                <button type="button" onClick={() => onEdit(question)} className="rounded-lg px-3 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50">Edit</button>
+                <button type="button" onClick={() => onEdit(question)} className="rounded-lg px-3 py-2 text-sm font-medium text-violet-700 hover:bg-violet-50">Edit</button>
                 <button type="button" onClick={() => onToggleActive(question.id, !question.active)} className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100">
                   {question.active ? 'Deactivate' : 'Activate'}
                 </button>

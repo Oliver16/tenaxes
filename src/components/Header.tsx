@@ -53,7 +53,7 @@ export default function Header() {
                   </Link>
                 )}
                 {isAdmin && (
-                  <Link href="/admin/reports" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+                  <Link href="/admin" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                     Analytics
                   </Link>
                 )}
@@ -62,6 +62,7 @@ export default function Header() {
                     Questions
                   </Link>
                 )}
+                {isAdmin && <Link href="/admin/users" className="text-sm font-medium text-gray-700 hover:text-gray-900">Users</Link>}
               </nav>
 
             <div id="site-account" className="site-access flex items-center gap-2">

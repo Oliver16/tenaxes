@@ -50,7 +50,7 @@ export function QuestionBankVersionDialog({ sourceVersion, sourceQuestionCount, 
       </div>
 
       <div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-900">
-        The new version starts as a draft. The source remains live and unchanged until you explicitly publish the revision; completed results stay pinned to their original bank.
+        The new version starts as a draft. The source is unchanged. Completed results stay linked to their original bank. This does not replace the current survey.
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

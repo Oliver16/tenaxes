@@ -1,0 +1,859 @@
+{
+  "revision": "v3.0-rc3",
+  "patterns": [
+    {
+      "name": "Gradualist Conservative",
+      "qualified": 3,
+      "related": 7,
+      "selected": 3
+    },
+    {
+      "name": "Federal Constitutionalist",
+      "qualified": 3,
+      "related": 2,
+      "selected": 3
+    },
+    {
+      "name": "Devolved Direct Democracy",
+      "qualified": 1,
+      "related": 0,
+      "selected": 1
+    },
+    {
+      "name": "Bargaining and Workplace Democracy",
+      "qualified": 10,
+      "related": 2,
+      "selected": 9
+    },
+    {
+      "name": "Intrinsic Habitat Conservation",
+      "qualified": 3,
+      "related": 0,
+      "selected": 3
+    },
+    {
+      "name": "Objective Value Pluralism",
+      "qualified": 3,
+      "related": 1,
+      "selected": 3
+    },
+    {
+      "name": "Democratic Technical Delegation",
+      "qualified": 2,
+      "related": 6,
+      "selected": 2
+    },
+    {
+      "name": "Judicial Constitutionalism",
+      "qualified": 9,
+      "related": 3,
+      "selected": 9
+    },
+    {
+      "name": "Private Ownership and Free Expression",
+      "qualified": 8,
+      "related": 2,
+      "selected": 7
+    }
+  ],
+  "commitments": [
+    {
+      "name": "Public/private productive control",
+      "held": false,
+      "both": 20,
+      "contrary": 2,
+      "mixed": 3,
+      "backed": 8,
+      "gaps": 11,
+      "comparable": 20
+    },
+    {
+      "name": "Market allocation",
+      "held": false,
+      "both": 23,
+      "contrary": 0,
+      "mixed": 2,
+      "backed": 11,
+      "gaps": 13,
+      "comparable": 20
+    },
+    {
+      "name": "Redistributive economic orientation",
+      "held": true,
+      "both": 24,
+      "contrary": 6,
+      "mixed": 0,
+      "backed": 0,
+      "gaps": 1,
+      "comparable": 22
+    },
+    {
+      "name": "Workplace power shared with workers",
+      "held": false,
+      "both": 24,
+      "contrary": 1,
+      "mixed": 0,
+      "backed": 20,
+      "gaps": 10,
+      "comparable": 19
+    },
+    {
+      "name": "Fiscal financing",
+      "held": false,
+      "both": 19,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 15,
+      "gaps": 4,
+      "comparable": 18
+    },
+    {
+      "name": "Trade openness",
+      "held": false,
+      "both": 20,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 16,
+      "gaps": 3,
+      "comparable": 20
+    },
+    {
+      "name": "Expression and peaceful assembly",
+      "held": false,
+      "both": 24,
+      "contrary": 1,
+      "mixed": 0,
+      "backed": 22,
+      "gaps": 10,
+      "comparable": 24
+    },
+    {
+      "name": "Limits on state coercion",
+      "held": false,
+      "both": 24,
+      "contrary": 8,
+      "mixed": 0,
+      "backed": 15,
+      "gaps": 2,
+      "comparable": 24
+    },
+    {
+      "name": "Local versus higher-level authority",
+      "held": false,
+      "both": 21,
+      "contrary": 2,
+      "mixed": 6,
+      "backed": 5,
+      "gaps": 13,
+      "comparable": 20
+    },
+    {
+      "name": "Tradition and public custom",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 2,
+      "backed": 4,
+      "gaps": 1,
+      "comparable": 23
+    },
+    {
+      "name": "Family norms and roles",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 18,
+      "gaps": 6,
+      "comparable": 24
+    },
+    {
+      "name": "Family formation/dissolution law",
+      "held": true,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 0,
+      "gaps": 0,
+      "comparable": 0
+    },
+    {
+      "name": "Membership priority in public allocation",
+      "held": false,
+      "both": 24,
+      "contrary": 7,
+      "mixed": 2,
+      "backed": 9,
+      "gaps": 12,
+      "comparable": 21
+    },
+    {
+      "name": "Migration and residence access",
+      "held": true,
+      "both": 24,
+      "contrary": 2,
+      "mixed": 0,
+      "backed": 0,
+      "gaps": 13,
+      "comparable": 20
+    },
+    {
+      "name": "Citizenship eligibility",
+      "held": false,
+      "both": 22,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 20,
+      "gaps": 0,
+      "comparable": 20
+    },
+    {
+      "name": "International adjudication",
+      "held": false,
+      "both": 20,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 6,
+      "gaps": 1,
+      "comparable": 16
+    },
+    {
+      "name": "International policy authority",
+      "held": false,
+      "both": 20,
+      "contrary": 7,
+      "mixed": 6,
+      "backed": 4,
+      "gaps": 6,
+      "comparable": 20
+    },
+    {
+      "name": "Innovation adoption",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 12,
+      "gaps": 3,
+      "comparable": 22
+    },
+    {
+      "name": "Precautionary evidence and safeguards",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 7,
+      "backed": 3,
+      "gaps": 2,
+      "comparable": 23
+    },
+    {
+      "name": "Environmental protection at human cost",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 1,
+      "backed": 5,
+      "gaps": 8,
+      "comparable": 24
+    },
+    {
+      "name": "Intrinsic standing of nature",
+      "held": false,
+      "both": 21,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 15,
+      "gaps": 0,
+      "comparable": 18
+    },
+    {
+      "name": "Moral truth",
+      "held": false,
+      "both": 23,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 14,
+      "gaps": 3,
+      "comparable": 23
+    },
+    {
+      "name": "Value monism/pluralism",
+      "held": false,
+      "both": 20,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 5,
+      "gaps": 3,
+      "comparable": 10
+    },
+    {
+      "name": "Reform pace",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 14,
+      "gaps": 11,
+      "comparable": 21
+    },
+    {
+      "name": "Structural reform versus accommodation",
+      "held": true,
+      "both": 22,
+      "contrary": 3,
+      "mixed": 0,
+      "backed": 0,
+      "gaps": 4,
+      "comparable": 20
+    },
+    {
+      "name": "Institutional motives",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 11,
+      "backed": 4,
+      "gaps": 0,
+      "comparable": 0
+    },
+    {
+      "name": "Institutional evidential deference",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 6,
+      "backed": 7,
+      "gaps": 0,
+      "comparable": 23
+    },
+    {
+      "name": "Penal purpose: desert versus repair",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 3,
+      "backed": 9,
+      "gaps": 1,
+      "comparable": 24
+    },
+    {
+      "name": "Judicial limits on majority rule",
+      "held": true,
+      "both": 20,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 0,
+      "gaps": 15,
+      "comparable": 20
+    },
+    {
+      "name": "Durable constitutional/election rules",
+      "held": false,
+      "both": 21,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 18,
+      "gaps": 7,
+      "comparable": 18
+    },
+    {
+      "name": "Expert authority over public goals",
+      "held": false,
+      "both": 21,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 8,
+      "gaps": 16,
+      "comparable": 20
+    },
+    {
+      "name": "Delegated technical implementation",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 1,
+      "backed": 16,
+      "gaps": 2,
+      "comparable": 20
+    },
+    {
+      "name": "Representation vs direct binding choice",
+      "held": false,
+      "both": 24,
+      "contrary": 0,
+      "mixed": 8,
+      "backed": 9,
+      "gaps": 1,
+      "comparable": 20
+    },
+    {
+      "name": "Legitimacy of lawful opposition",
+      "held": false,
+      "both": 22,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 20,
+      "gaps": 0,
+      "comparable": 20
+    },
+    {
+      "name": "Armed deterrence",
+      "held": false,
+      "both": 19,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 15,
+      "gaps": 0,
+      "comparable": 15
+    },
+    {
+      "name": "Collective defense commitments",
+      "held": false,
+      "both": 15,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 8,
+      "gaps": 0,
+      "comparable": 13
+    },
+    {
+      "name": "Discretionary military intervention",
+      "held": false,
+      "both": 23,
+      "contrary": 0,
+      "mixed": 0,
+      "backed": 11,
+      "gaps": 14,
+      "comparable": 22
+    }
+  ],
+  "panel": [
+    {
+      "id": "A-P1a",
+      "observed": 297,
+      "skipped": 0,
+      "unsure": 17,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Public/private productive control",
+        "Local versus higher-level authority",
+        "Tradition and public custom",
+        "International policy authority",
+        "Reform pace"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy",
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "A-P1b",
+      "observed": 297,
+      "skipped": 0,
+      "unsure": 17,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Public/private productive control",
+        "Local versus higher-level authority",
+        "Tradition and public custom",
+        "Innovation adoption"
+      ],
+      "selected": [
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "A-P2a",
+      "observed": 305,
+      "skipped": 0,
+      "unsure": 9,
+      "missing": 0,
+      "same": 7,
+      "opposite": [],
+      "withheld": [
+        "Precautionary evidence and safeguards",
+        "Institutional motives"
+      ],
+      "selected": [
+        "Intrinsic Habitat Conservation",
+        "Objective Value Pluralism",
+        "Judicial Constitutionalism"
+      ]
+    },
+    {
+      "id": "A-P2b",
+      "observed": 305,
+      "skipped": 0,
+      "unsure": 9,
+      "missing": 0,
+      "same": 6,
+      "opposite": [],
+      "withheld": [
+        "Precautionary evidence and safeguards",
+        "Environmental protection at human cost",
+        "Institutional motives"
+      ],
+      "selected": [
+        "Objective Value Pluralism",
+        "Judicial Constitutionalism"
+      ]
+    },
+    {
+      "id": "A-C1",
+      "observed": 305,
+      "skipped": 0,
+      "unsure": 9,
+      "missing": 0,
+      "same": 6,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Migration and residence access",
+        "Reform pace"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "A-C2",
+      "observed": 308,
+      "skipped": 0,
+      "unsure": 6,
+      "missing": 0,
+      "same": 8,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Family norms and roles",
+        "Migration and residence access",
+        "Institutional motives",
+        "Judicial limits on majority rule"
+      ],
+      "selected": [
+        "Federal Constitutionalist",
+        "Judicial Constitutionalism",
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "A-M1",
+      "observed": 304,
+      "skipped": 0,
+      "unsure": 10,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Market allocation",
+        "Redistributive economic orientation",
+        "Tradition and public custom",
+        "Migration and residence access",
+        "Structural reform versus accommodation"
+      ],
+      "selected": [
+        "Judicial Constitutionalism"
+      ]
+    },
+    {
+      "id": "A-U1",
+      "observed": 142,
+      "skipped": 4,
+      "unsure": 168,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [],
+      "selected": []
+    },
+    {
+      "id": "B-P1a",
+      "observed": 296,
+      "skipped": 0,
+      "unsure": 18,
+      "missing": 0,
+      "same": 5,
+      "opposite": [],
+      "withheld": [
+        "Market allocation",
+        "Redistributive economic orientation",
+        "Family formation/dissolution law"
+      ],
+      "selected": [
+        "Gradualist Conservative",
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "B-P1b",
+      "observed": 296,
+      "skipped": 0,
+      "unsure": 18,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Limits on state coercion",
+        "Local versus higher-level authority",
+        "Tradition and public custom",
+        "Family formation/dissolution law"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "B-C1",
+      "observed": 309,
+      "skipped": 0,
+      "unsure": 5,
+      "missing": 0,
+      "same": 8,
+      "opposite": [],
+      "withheld": [
+        "Local versus higher-level authority",
+        "Family formation/dissolution law",
+        "Migration and residence access",
+        "Innovation adoption"
+      ],
+      "selected": [
+        "Gradualist Conservative",
+        "Bargaining and Workplace Democracy",
+        "Democratic Technical Delegation"
+      ]
+    },
+    {
+      "id": "B-C2",
+      "observed": 310,
+      "skipped": 0,
+      "unsure": 4,
+      "missing": 0,
+      "same": 12,
+      "opposite": [],
+      "withheld": [
+        "Tradition and public custom",
+        "Family formation/dissolution law",
+        "Migration and residence access",
+        "International policy authority",
+        "Judicial limits on majority rule"
+      ],
+      "selected": [
+        "Objective Value Pluralism",
+        "Democratic Technical Delegation",
+        "Judicial Constitutionalism"
+      ]
+    },
+    {
+      "id": "B-M1",
+      "observed": 296,
+      "skipped": 0,
+      "unsure": 18,
+      "missing": 0,
+      "same": 10,
+      "opposite": [
+        "Collective defense commitments"
+      ],
+      "withheld": [
+        "Family formation/dissolution law"
+      ],
+      "selected": [
+        "Federal Constitutionalist",
+        "Devolved Direct Democracy",
+        "Intrinsic Habitat Conservation"
+      ]
+    },
+    {
+      "id": "B-M2",
+      "observed": 305,
+      "skipped": 0,
+      "unsure": 9,
+      "missing": 0,
+      "same": 3,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Innovation adoption",
+        "Structural reform versus accommodation",
+        "Institutional motives",
+        "Expert authority over public goals"
+      ],
+      "selected": [
+        "Judicial Constitutionalism",
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "B-M3",
+      "observed": 295,
+      "skipped": 0,
+      "unsure": 19,
+      "missing": 0,
+      "same": 2,
+      "opposite": [],
+      "withheld": [
+        "Institutional evidential deference"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "B-U1",
+      "observed": 166,
+      "skipped": 0,
+      "unsure": 148,
+      "missing": 0,
+      "same": 2,
+      "opposite": [],
+      "withheld": [
+        "Institutional evidential deference",
+        "Delegated technical implementation"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "C-P1a",
+      "observed": 297,
+      "skipped": 0,
+      "unsure": 17,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Market allocation",
+        "Redistributive economic orientation",
+        "Judicial limits on majority rule",
+        "Expert authority over public goals"
+      ],
+      "selected": [
+        "Judicial Constitutionalism",
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "C-P1b",
+      "observed": 297,
+      "skipped": 0,
+      "unsure": 17,
+      "missing": 0,
+      "same": 5,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Judicial limits on majority rule"
+      ],
+      "selected": [
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "C-C1",
+      "observed": 290,
+      "skipped": 0,
+      "unsure": 24,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Market allocation",
+        "Precautionary evidence and safeguards",
+        "Judicial limits on majority rule"
+      ],
+      "selected": [
+        "Bargaining and Workplace Democracy",
+        "Intrinsic Habitat Conservation"
+      ]
+    },
+    {
+      "id": "C-C2",
+      "observed": 302,
+      "skipped": 0,
+      "unsure": 12,
+      "missing": 0,
+      "same": 9,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Family norms and roles",
+        "Migration and residence access",
+        "Judicial limits on majority rule",
+        "Armed deterrence"
+      ],
+      "selected": [
+        "Federal Constitutionalist",
+        "Judicial Constitutionalism",
+        "Private Ownership and Free Expression"
+      ]
+    },
+    {
+      "id": "C-M1",
+      "observed": 300,
+      "skipped": 0,
+      "unsure": 14,
+      "missing": 0,
+      "same": 6,
+      "opposite": [],
+      "withheld": [
+        "Migration and residence access",
+        "Institutional motives"
+      ],
+      "selected": [
+        "Judicial Constitutionalism"
+      ]
+    },
+    {
+      "id": "C-M2",
+      "observed": 294,
+      "skipped": 0,
+      "unsure": 20,
+      "missing": 0,
+      "same": 9,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Migration and residence access",
+        "Discretionary military intervention"
+      ],
+      "selected": [
+        "Gradualist Conservative",
+        "Bargaining and Workplace Democracy"
+      ]
+    },
+    {
+      "id": "C-U1",
+      "observed": 159,
+      "skipped": 0,
+      "unsure": 155,
+      "missing": 0,
+      "same": 4,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation"
+      ],
+      "selected": []
+    },
+    {
+      "id": "C-U2",
+      "observed": 164,
+      "skipped": 5,
+      "unsure": 145,
+      "missing": 0,
+      "same": 3,
+      "opposite": [],
+      "withheld": [
+        "Redistributive economic orientation",
+        "Family norms and roles",
+        "Moral truth"
+      ],
+      "selected": []
+    }
+  ]
+}

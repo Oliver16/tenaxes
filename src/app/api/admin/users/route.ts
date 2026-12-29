@@ -43,10 +43,7 @@ export async function GET() {
 
     if (rolesError) {
       console.error('Error fetching user roles:', rolesError)
-      // Return profiles without roles if roles fetch fails
-      return NextResponse.json(
-        profiles.map((p: any) => ({ ...p, roles: [] }))
-      )
+      return NextResponse.json({ error: 'Could not verify user roles' }, {status: 500})
     }
 
     // Group roles by user

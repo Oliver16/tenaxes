@@ -1,9 +1,11 @@
 'use client'
 
+import { AdminHeading } from '@/components/admin/AdminHeading'
+import styles from '@/components/admin/dashboard.module.css'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
-import { getAllUsersWithRoles, getAllRoles, assignRole, removeRole } from '@/lib/roles'
+import { getAllRoles, assignRole, removeRole } from '@/lib/roles'
 import type { Profile, Role } from '@/lib/supabase'
 
 type UserWithRoles = Profile & { roles: Role[] }
@@ -33,8 +35,11 @@ export default function UsersPage() {
     setError(null)
     try {
       const [usersData, rolesData] = await Promise.all([
-        getAllUsersWithRoles(),
-        getAllRoles()
+        fetch('/api/admin/users', { cache: 'no-store' }).then(async (res) => {
+          if (!res.ok) throw Error('Unable to load accounts')
+          return res.json() as Promise<UserWithRoles[]>
+        }),
+        getAllRoles(),
       ])
       setUsers(usersData)
       setAllRoles(rolesData)
@@ -46,162 +51,173 @@ export default function UsersPage() {
     }
   }
 
-  const handleAssignRole = async (userId: string, roleId: string) => {
-    const result = await assignRole(userId, roleId, user?.id)
-    if (result.success) {
-      await loadData()
-    } else {
-      setError(result.error || 'Failed to assign role')
-    }
-  }
-
-  const handleRemoveRole = async (userId: string, roleId: string) => {
-    const result = await removeRole(userId, roleId)
-    if (result.success) {
-      await loadData()
-    } else {
-      setError(result.error || 'Failed to remove role')
-    }
-  }
-
-  if (authLoading || loading) {
-    return (
-      <div className="paper min-h-screen bg-gray-50 p-8">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-gray-600">Loading...</p>
-        </div>
-      </div>
+  const [term, search] = useState('')
+  const [role, filter] = useState('')
+  const [sort, order] = useState('Newest')
+  const [saving, setSaving] = useState(false)
+  const [notice, setNotice] = useState('')
+  if (authLoading || !user || !isAdmin) return null
+  const admin = (u: UserWithRoles) => u.is_admin || u.roles.some((r) => r.id === 'admin')
+  const visible = users
+    .filter(
+      (u) =>
+        (!role ||
+          (role === 'none'
+            ? !u.roles.length && !admin(u)
+            : role === 'admin'
+              ? admin(u)
+              : u.roles.some((r) => r.id === role))) &&
+        [u.email, u.id].join(' ').toLowerCase().includes(term.trim().toLowerCase()),
     )
+    .sort((a, b) =>
+      sort === 'Email'
+        ? (a.email ?? '').localeCompare(b.email ?? '')
+        : (sort === 'Newest' ? -1 : 1) * (Date.parse(a.created_at) - Date.parse(b.created_at)),
+    )
+  async function change(u: UserWithRoles, r: Role, remove = false) {
+    const identity = u.email || u.id
+    if (!confirm((remove ? 'Remove ' + r.name + ' from ' : 'Assign ' + r.name + ' to ') + identity + '?'))
+      return
+    setSaving(true)
+    setError(null)
+    setNotice('')
+    try {
+      const result = await (remove ? removeRole : assignRole)(u.id, r.id)
+      if (!result.success) throw Error(result.error || 'Role change failed')
+      setNotice('Roles updated for ' + identity)
+      await loadData()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Unable to update role')
+    } finally {
+      setSaving(false)
+    }
   }
-
-  if (!user || !isAdmin) {
-    return null
-  }
-
   return (
-    <div className="paper min-h-screen bg-gray-50 p-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">User Management</h1>
-          <p className="text-gray-600">Manage user roles and permissions</p>
+    <main className={'paper ' + styles.root}>
+      <div className={styles.wrap}>
+        <AdminHeading active="Users" />
+        <div className={styles.stats}>
+          {(
+            [
+              ['All accounts', '', users.length],
+              ['Administrators', 'admin', users.filter(admin).length],
+              [
+                'Moderators',
+                'moderator',
+                users.filter((u) => u.roles.some((r) => r.id === 'moderator')).length,
+              ],
+              ['No role', 'none', users.filter((u) => !u.roles.length && !admin(u)).length],
+            ] as const
+          ).map(([title, id, count]) => (
+            <button key={title} aria-pressed={role === id} onClick={() => filter(id)}>
+              {title}
+              <strong>{loading ? '…' : count}</strong>
+            </button>
+          ))}
         </div>
-
         {error && (
-          <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+          <p role="alert" className={styles.notice}>
             {error}
-          </div>
+          </p>
         )}
-
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Email
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Roles
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Joined
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {users.map((userItem) => (
-                <tr key={userItem.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">{userItem.email}</div>
-                    <div className="text-xs text-gray-500 font-mono">{userItem.id.slice(0, 8)}...</div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex flex-wrap gap-2">
-                      {userItem.roles.map((role) => (
-                        <span
-                          key={role.id}
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                            role.id === 'admin'
-                              ? 'bg-red-100 text-red-800'
-                              : role.id === 'moderator'
-                              ? 'bg-blue-100 text-blue-800'
-                              : 'bg-gray-100 text-gray-800'
-                          }`}
-                        >
-                          {role.name}
-                          <button
-                            onClick={() => handleRemoveRole(userItem.id, role.id)}
-                            className="ml-1 hover:text-red-600"
-                            title="Remove role"
-                          >
-                            ×
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm">
-                    <select
-                      onChange={(e) => {
-                        if (e.target.value) {
-                          handleAssignRole(userItem.id, e.target.value)
-                          e.target.value = ''
-                        }
-                      }}
-                      className="border border-gray-300 rounded px-2 py-1 text-sm"
-                      defaultValue=""
-                    >
-                      <option value="" disabled>
-                        Add role...
-                      </option>
-                      {allRoles
-                        .filter((role) => !userItem.roles.some((ur) => ur.id === role.id))
-                        .map((role) => (
-                          <option key={role.id} value={role.id}>
-                            {role.name}
-                          </option>
-                        ))}
-                    </select>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {new Date(userItem.created_at).toLocaleDateString()}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          {users.length === 0 && (
-            <div className="text-center py-8 text-gray-500">
-              No users found
+        {notice && !error && (
+          <p role="status" className={styles.notice}>
+            {notice}
+          </p>
+        )}
+        <section className={styles.card}>
+          <div className={styles.header}>
+            <h2>Accounts · {visible.length}</h2>
+            <div className={styles.controls}>
+              <input
+                type="search"
+                placeholder="Search email or user ID"
+                aria-label="Search accounts"
+                value={term}
+                onChange={(e) => search(e.target.value)}
+              />
+              <select aria-label="Filter roles" value={role} onChange={(e) => filter(e.target.value)}>
+                <option value="">All roles</option>
+                {[...new Set(['admin', 'moderator', ...allRoles.map((r) => r.id)])].map((id) => (
+                  <option value={id} key={id}>
+                    {allRoles.find((r) => r.id === id)?.name ?? id}
+                  </option>
+                ))}
+                <option value="none">No role</option>
+              </select>
+              <select aria-label="Account order" value={sort} onChange={(e) => order(e.target.value)}>
+                {['Newest', 'Oldest', 'Email'].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+              <button disabled={saving || loading} onClick={loadData}>
+                Refresh
+              </button>
             </div>
-          )}
-        </div>
-
-        <div className="mt-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Available Roles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {allRoles.map((role) => (
-              <div key={role.id} className="bg-white rounded-lg shadow p-4">
-                <h3 className="font-semibold text-gray-900 mb-1">{role.name}</h3>
-                <p className="text-sm text-gray-600">{role.description}</p>
-                <span className="text-xs text-gray-400 mt-2 inline-block">ID: {role.id}</span>
-              </div>
-            ))}
           </div>
-        </div>
-
-        <div className="mt-8 flex gap-4">
-          <button
-            onClick={() => router.push('/admin')}
-            className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
-          >
-            ← Back to Admin
-          </button>
-        </div>
+          {loading ? (
+            <p role="status">Loading accounts…</p>
+          ) : !visible.length ? (
+            <p>No matching accounts.</p>
+          ) : (
+            visible.map((u) => {
+              const available = allRoles.filter((r) => !u.roles.some((ur) => ur.id === r.id))
+              return (
+                <div key={u.id} className={styles.account}>
+                  <div>
+                    <b>{u.email || u.id}</b>
+                    {user.id === u.id && ' (you)'}
+                    <small>
+                      Joined {new Date(u.created_at).toLocaleDateString()} · {u.id.slice(0, 8)}
+                    </small>
+                  </div>
+                  <div className={styles.badges}>
+                    {u.is_admin && !u.roles.some((r) => r.id === 'admin') && <span>Profile admin</span>}
+                    {!u.roles.length && !u.is_admin && 'No role'}
+                    {u.roles.map((r) => (
+                      <button
+                        key={r.id}
+                        disabled={saving || (u.id === user.id && r.id === 'admin')}
+                        aria-label={'Remove ' + r.name + ' from ' + (u.email || u.id)}
+                        onClick={() => change(u, r, true)}
+                      >
+                        {r.name} ×
+                      </button>
+                    ))}
+                  </div>
+                  <select
+                    disabled={saving || !available.length}
+                    aria-label={'Add role to ' + (u.email || u.id)}
+                    value=""
+                    onChange={(e) => {
+                      const r = available.find((r) => r.id === e.target.value)
+                      if (r) void change(u, r)
+                    }}
+                  >
+                    <option value="" disabled>
+                      {available.length ? 'Add role…' : 'All roles assigned'}
+                    </option>
+                    {available.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )
+            })
+          )}
+        </section>
+        <details className={styles.card}>
+          <summary>Role descriptions</summary>
+          {allRoles.map((r) => (
+            <div key={r.id}>
+              <h3>{r.name}</h3>
+              <p>{r.description}</p>
+            </div>
+          ))}
+        </details>
       </div>
-    </div>
+    </main>
   )
 }
