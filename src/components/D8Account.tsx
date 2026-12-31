@@ -1,64 +1,163 @@
 'use client'
-import Link from 'next/link'
-import {useRouter} from 'next/navigation'
-import {useEffect,useState} from 'react'
-import {useAuth} from '@/contexts/AuthContext'
-type Draft={revision:number,date:string}
-type History={signedIn:boolean,records:{id:string,date:string,guest:boolean}[],guestDraft:Draft|null,accountDraft:Draft|null}
 
-export default function D8Account({sessionId,compact=false}:{sessionId?:string,compact?:boolean}){
- const {user,loading}=useAuth()
- const [data,setData]=useState<History|null>(null)
- const [busy,setBusy]=useState(false)
- const [notice,setNotice]=useState('')
- const [reload,refresh]=useState(0)
- const router=useRouter()
- useEffect(()=>{
-   if(loading)return
-   setData(null)
-   const c=new AbortController()
-   fetch('/api/d8/account',{cache:'no-store',signal:c.signal}).then(async res=>{
-     if(!res.ok)throw Error()
-     const result=await res.json()
-     if(!c.signal.aborted)setData(result)
-   }).catch(()=>{if(!c.signal.aborted)setNotice('Could not load saved genomes. Please reload.')})
-   return ()=>c.abort()
- },[reload,sessionId,user?.id,loading])
- async function change(action:'delete'|'attach',id?:string){
-   if(action==='delete'&&!window.confirm('Permanently delete this result and revoke its comparison link?'))return
-   setBusy(true)
-   try{
-     const res=await fetch('/api/d8/account',{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='delete'?'DELETE':'POST',
-       headers:{'content-type':'application/json','x-d8-action':action},
-       body:JSON.stringify(id?{type:'result',id}:{type:'draft',revision:data?.guestDraft?.revision})})
-     if(!res.ok)throw Error()
-     if(action==='delete'){
-       try{if(localStorage.getItem('d8.latest')===id)localStorage.removeItem('d8.latest')}catch{}
-       if(sessionId){router.replace('/d8/history');return}
-     }
-     setNotice(action==='delete'?'Result deleted.':'Saved to your account.')
-   }catch{setNotice('Could not change this record. Check your current history before retrying.')}
-   finally{refresh(v=>v+1);setBusy(false)}
- }
- if(!data)return notice?<p role="alert">{notice}</p>:null
- const records=data.records.filter(r=>!sessionId||sessionId===r.id)
- if(sessionId&&!records.length)return null
- const draft=data.signedIn?data.accountDraft:data.guestDraft
- return <section className="mx-auto my-5 max-w-5xl rounded-xl border bg-white p-5 text-slate-900">
-  <div className="flex flex-wrap justify-between gap-3">
-    <h2 className="text-xl font-semibold">{sessionId?'Manage this result':'My political genomes'}</h2>
-    {sessionId||compact?<Link href="/d8/history" className="underline">All genomes</Link>:<Link className="underline" href="/d8/survey">{draft?'Resume survey':'Start survey'}</Link>}
-  </div>
-  {!data.signedIn&&<p className="my-2 text-sm">Guest records are private to this browser. Sign in, then choose which ones to save to your account.</p>}
-  {!sessionId&&data.signedIn&&data.guestDraft&&(data.accountDraft?
-    <p className="my-2">You have two drafts. Resume the account draft here, or sign out to resume the guest draft. Neither has been overwritten.</p>:
-    <button className="py-3 font-semibold underline" disabled={busy} onClick={()=>change('attach')}>Move this browser’s guest draft to my account</button>)}
-  {!sessionId&&!records.length&&<p className="mt-2">No completed genomes yet.</p>}
-  {records.slice(0,compact?3:undefined).map(r=><div key={r.id} className="mt-3 flex flex-wrap items-center gap-4 border-t pt-3">
-    <Link className="mr-auto font-medium underline" href={'/d8/results/'+r.id}>{r.guest?'Guest':'Account'} · {new Date(r.date).toLocaleString()}</Link>
-    {r.guest&&data.signedIn&&<button type="button" disabled={busy} className="py-2 underline" onClick={()=>change('attach',r.id)}>Save to my account</button>}
-    <button type="button" disabled={busy} className="py-2 text-red-800 underline" onClick={()=>change('delete',r.id)}>Delete</button>
-  </div>)}
-  <div role="status">{notice}</div>
- </section>
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { useAuth } from '@/contexts/AuthContext'
+
+type Draft = { revision: number, date: string }
+type DraftScope = 'account' | 'guest'
+type Target = { type: 'result', id: string } | { type: 'draft', scope: DraftScope, revision: number }
+type History = {
+  signedIn: boolean
+  records: { id: string, date: string, guest: boolean }[]
+  guestDraft: Draft | null
+  accountDraft: Draft | null
+}
+
+export default function D8Account({ sessionId, compact = false }: { sessionId?: string, compact?: boolean }) {
+  const { user, loading } = useAuth()
+  const [data, setData] = useState<History | null>(null)
+  const [loadedFor, setLoadedFor] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [reload, refresh] = useState(0)
+  const router = useRouter()
+  const userId = user?.id ?? null
+
+  useEffect(() => {
+    if (loading) return
+    const controller = new AbortController()
+    fetch('/api/d8/account', { cache: 'no-store', signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error('History unavailable')
+      const result: History = await response.json()
+      if (!controller.signal.aborted) {
+        setLoadedFor(userId)
+        setData(result)
+      }
+    }).catch(() => {
+      if (!controller.signal.aborted) {
+        setData(null)
+        setNotice('Could not load your drafts and results. Please reload.')
+      }
+    })
+    return () => controller.abort()
+  }, [reload, sessionId, userId, loading])
+
+  async function change(action: 'delete' | 'attach', target: Target) {
+    if (busy) return
+    if (action === 'delete') {
+      const confirmation = target.type === 'result'
+        ? 'Permanently delete this result and revoke its comparison link?'
+        : `Discard your ${target.scope} draft and delete its saved answers?`
+      if (!window.confirm(confirmation)) return
+    }
+    setBusy(true)
+    setNotice('')
+    try {
+      const response = await fetch('/api/d8/account', {
+        referrerPolicy: 'strict-origin',
+        mode: 'same-origin',
+        redirect: 'error',
+        method: action === 'delete' ? 'DELETE' : 'POST',
+        headers: { 'content-type': 'application/json', 'x-d8-action': action },
+        body: JSON.stringify(target),
+      })
+      if (response.status === 409 && target.type === 'draft') {
+        setData(null)
+        setNotice('This draft changed. Review your current drafts before trying again.')
+        return
+      }
+      if (!response.ok) throw new Error('Change failed')
+      if (action === 'delete') {
+        if (target.type === 'draft') {
+          const key = target.scope === 'account' ? 'accountDraft' : 'guestDraft'
+          setData(current => current ? { ...current, [key]: null } : null)
+          setNotice('Draft discarded.')
+          return
+        }
+        try {
+          if (localStorage.getItem('d8.latest') === target.id) localStorage.removeItem('d8.latest')
+        } catch {}
+        if (sessionId) {
+          router.replace('/d8/history')
+          return
+        }
+        setData(current => current ? { ...current, records: current.records.filter(record => record.id !== target.id) } : null)
+        setNotice('Result deleted.')
+      } else {
+        setData(null)
+        setNotice('Saved to your account.')
+      }
+    } catch {
+      setData(null)
+      setNotice('Could not change this record. Check your current history before retrying.')
+    } finally {
+      refresh(value => value + 1)
+      setBusy(false)
+    }
+  }
+
+  if (!data || loading || loadedFor !== userId || Boolean(user) !== data.signedIn) {
+    return sessionId || compact ? null : <p role="status">{notice || 'Loading your drafts and results…'}</p>
+  }
+  const records = data.records.filter(record => !sessionId || sessionId === record.id)
+  if (sessionId && !records.length) return null
+  const activeDraft = data.signedIn ? data.accountDraft : data.guestDraft
+  const drafts = [
+    { scope: 'account' as const, draft: data.accountDraft },
+    { scope: 'guest' as const, draft: data.guestDraft },
+  ]
+
+  return (
+    <section className="mx-auto my-5 max-w-5xl rounded-xl border bg-white p-5 text-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold">{sessionId ? 'Manage this result' : 'My political genomes'}</h2>
+        {sessionId || compact
+          ? <Link href="/d8/history" className="underline">All genomes</Link>
+          : <Link className="underline" href="/d8/survey">{activeDraft ? 'Resume survey' : 'Start survey'}</Link>}
+      </div>
+      {!data.signedIn && (
+        <p className="my-2 text-sm">Guest records are private to this browser. Sign in to choose which ones to save to your account.</p>
+      )}
+      {!sessionId && !compact && drafts.map(({ scope, draft }) => draft && (
+        <div key={scope} className="mt-3 flex flex-wrap items-center gap-x-4 border-t pt-3">
+          <div className="mr-auto">
+            <p className="font-medium">{scope === 'account' ? 'Account draft' : 'Guest draft'}</p>
+            <p className="text-sm text-slate-600">Updated {new Date(draft.date).toLocaleString()}</p>
+          </div>
+          {scope === 'guest' && data.signedIn && !data.accountDraft && (
+            <button type="button" className="py-2 underline" disabled={busy}
+              onClick={() => change('attach', { type: 'draft', scope, revision: draft.revision })}>
+              Save draft to my account
+            </button>
+          )}
+          <button type="button" aria-label={`Discard ${scope} draft`} className="py-2 text-red-800 underline" disabled={busy}
+            onClick={() => change('delete', { type: 'draft', scope, revision: draft.revision })}>
+            Discard draft
+          </button>
+        </div>
+      ))}
+      {!sessionId && !compact && data.signedIn && data.accountDraft && data.guestDraft && (
+        <p className="my-2 text-sm">Resume your account draft here. Sign out to resume your guest draft in this browser.</p>
+      )}
+      {!sessionId && !records.length && <p className="mt-2">No completed genomes yet.</p>}
+      {records.slice(0, compact ? 3 : undefined).map(record => (
+        <div key={record.id} className="mt-3 flex flex-wrap items-center gap-4 border-t pt-3">
+          <Link className="mr-auto font-medium underline" href={'/d8/results/' + record.id}>
+            {record.guest ? 'Guest' : 'Account'} · {new Date(record.date).toLocaleString()}
+          </Link>
+          {record.guest && data.signedIn && (
+            <button type="button" disabled={busy} className="py-2 underline" onClick={() => change('attach', { type: 'result', id: record.id })}>
+              Save to my account
+            </button>
+          )}
+          <button type="button" disabled={busy} className="py-2 text-red-800 underline" onClick={() => change('delete', { type: 'result', id: record.id })}>
+            Delete
+          </button>
+        </div>
+      ))}
+      <div role="status">{notice}</div>
+    </section>
+  )
 }

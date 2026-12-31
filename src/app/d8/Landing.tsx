@@ -101,7 +101,7 @@ function Privacy() {
       <div className="in">
         <h2 id="p-h">Your results are private unless you choose to share them.</h2>
         <div>
-          <p>To compare with someone, you create a link. It shows your leanings, never your name, your individual answers or your matches. It expires after 30 days, and you can revoke it sooner.</p>
+          <p>Anyone with your comparison link can see your political positions, and nearly every displayed position can reveal your answer to an individual question. Your name and matches remain private. The link expires after 30 days, and you can revoke it sooner.</p>
           <p><Link href="/methodology">Read the methodology</Link></p>
         </div>
       </div>

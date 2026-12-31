@@ -1,0 +1,21 @@
+import InfoPage from '@/components/InfoPage'
+export const metadata = {title:'Privacy | Polyaxis'}
+export default function Privacy(){
+  return <InfoPage title="Privacy">
+    <p>Your survey answers can reveal sensitive political opinions. You can take the survey without an account, skip questions and keep your result private.</p>
+    <h2>What we save</h2>
+    <p>As you answer, Polyaxis sends your draft to the server so you can resume it. Submitting saves your answers, scores, a result identifier and timestamps. We use them to display your results, compare positions and evaluate how the assessment works.</p>
+    <p>For guests, this browser stores a private access cookie for each result and one for your draft. They last up to a year. Clearing cookies can permanently cut off your access without deleting the server records. Anyone with access to the same browser profile may be able to open them.</p>
+    <p>If you register, Supabase manages your email, password credentials and login sessions. Account results and drafts are associated with your account. You can choose to move guest records to your account.</p>
+    <h2>Who has access</h2>
+    <p>Vercel hosts the site and scoring service. Supabase provides authentication and database storage. These providers process requests and may log technical information such as IP addresses, request paths and times. Authorized administrators can access stored data for operations and support.</p>
+    <h2>What a comparison reveals</h2>
+    <p>Anyone with a comparison link can open it and forward it. Each of the 412 bands comes from one question. Someone reading your positions may be able to reconstruct nearly every answer shown. A preview or downloaded image may also reveal positions.</p>
+    <p>Links expire after 30 days. Revoking or replacing a link stops future access through it. Copies, screenshots and cached previews may remain. Guest friend labels and links are stored in this browser. Signed-in friend labels and references are saved to your account.</p>
+    <h2>Contact messages</h2>
+    <p>We store your reply email and message in a private admin inbox until removed. To limit spam we also store a keyed digest of the network address and submission minute.</p>
+    <h2>Managing your information</h2>
+    <p>Use <a href="/d8/history">your history</a> to discard a draft or delete a result. Completing the survey normally clears its draft. Saved results remain until deleted. Expiry of a link or cookie does not itself erase stored records. Backups and operational logs may outlast deletion.</p>
+    <p>For account deletion, older records or privacy questions, <a href="/contact">contact Polyaxis</a>. We may need to verify ownership. Do not include answers, passwords or comparison links.</p>
+  </InfoPage>
+}

@@ -186,3 +186,32 @@ test('draft transfer never overwrites an account draft or loses a stale revision
  state.user=null
  assert.equal((await fetchProgress()).revision,guest.revision)
 })
+
+test('history discards exactly the requested draft at its current revision', async () => {
+  const guest = await saveProgress(answers, 0)
+  state.user = account
+  const accountDraft = await saveProgress({}, 0)
+  const accountResult = await saveResult(answers, scores)
+  const savedCookies = new Map(jar)
+
+  assert.equal(await history.discardDraft('account', guest.revision), false)
+  assert.equal(await history.discardDraft('guest', accountDraft.revision), false)
+  assert.equal(await history.discardDraft('guest', guest.revision + 1), false)
+
+  state.user = other
+  assert.equal(await history.discardDraft('account', accountDraft.revision), false)
+  state.user = account
+  jar.clear()
+  assert.equal(await history.discardDraft('guest', guest.revision), false)
+  savedCookies.forEach((value, key) => jar.set(key, value))
+
+  assert.equal(await history.discardDraft('guest', guest.revision), true)
+  assert.equal((await history.listRecords()).guestDraft, null)
+  assert.equal((await fetchProgress()).revision, accountDraft.revision)
+
+  const updated = await saveProgress(answers, accountDraft.revision)
+  assert.equal(await history.discardDraft('account', accountDraft.revision), false)
+  assert.equal(await history.discardDraft('account', updated.revision), true)
+  assert.equal(await fetchProgress(), null)
+  assert.equal((await history.listRecords()).records[0].id, accountResult)
+})

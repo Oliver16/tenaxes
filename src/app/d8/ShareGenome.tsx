@@ -31,16 +31,20 @@ export function Accept({token}:{token:string}){
 
 export type SavedFriend={id:string,label:string,snapshot:Genome}
 type LocalFriend={id:string,label:string,code:string}
-type List={signedIn:boolean,friends:SavedFriend[],dropped:number}
+type DroppedFriend=Pick<SavedFriend,'id'|'label'>
+type List={signedIn:boolean,friends:SavedFriend[],dropped:DroppedFriend[]}
 const localKey='polyaxis.d8.friends'
 function local():LocalFriend[]{
  const entries=JSON.parse(localStorage.getItem(localKey)||'[]')
  if(!Array.isArray(entries))throw Error()
  return entries.map(({id,label,code})=>({id,label,code}))
 }
-async function request(method:string,body?:unknown):Promise<List>{
+async function request<T=List>(method:string,body?:unknown):Promise<T>{
  const r=await fetch('/api/d8/friends',{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method,cache:'no-store',headers:{'content-type':'application/json','x-d8-action':'friends'},body:body?JSON.stringify(body):undefined})
- if(!r.ok)throw Error()
+ if(!r.ok){
+   const data=await r.json().catch(()=>null)
+   throw Error(typeof data?.error==='string'?data.error:'')
+ }
  return r.json()
 }
 type Props={id:string,setFriends?:Dispatch<SetStateAction<SavedFriend[]>>,setFriend?:Dispatch<SetStateAction<Genome|null>>}
@@ -52,40 +56,45 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  const [label,labelInput]=useState('')
  const [url,setUrl]=useState('')
  const [expires,setExpires]=useState('')
+ const [recoverable,setRecoverable]=useState(false)
  const [enabled,setEnabled]=useState(false)
  const [busy,setBusy]=useState(false)
  const [message,status]=useState('')
- const [dropped,report]=useState(0)
+ const [dropped,report]=useState<DroppedFriend[]>([])
  const panel=useRef<HTMLDetailsElement>(null)
- const sequence=useRef(0)
+ const refreshScope=useRef({pending:Promise.resolve()})
  const base='/api/d8/sharing/'+encodeURIComponent(id)
- const refresh=useCallback(async()=>{
-   const run=++sequence.current
+ const refresh=useCallback(()=>{
+  const scope=refreshScope.current
+  scope.pending=scope.pending.then(async()=>{
+   if(scope!==refreshScope.current)return
    try{
      let state=await request('GET')
+     if(scope!==refreshScope.current)return
      if(!state.signedIn){
        const entries=local()
        if(entries.length){
          state=await request('POST',{resolve:entries})
-         if(run!==sequence.current)return
-         const missing=entries.filter(x=>!state.friends.some(f=>f.id===x.id))
-         if(missing.length)localStorage.setItem(localKey,JSON.stringify(local().filter(x=>!missing.some(m=>m.id===x.id))))
+         if(scope!==refreshScope.current)return
+         const missing=new Set(state.dropped.map(({id})=>id))
+         if(missing.size)localStorage.setItem(localKey,JSON.stringify(local().filter(({id})=>!missing.has(id))))
        }
      }
-     if(run!==sequence.current)return
      if(!state.friends.every(f=>validGenome(f.snapshot)))throw Error()
      account(state.signedIn);list(state.friends);setFriends?.(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
      setFriend?.(state.friends[0]?.snapshot??null)
-     if(state.dropped)report(state.dropped)
+     if(state.dropped.length)report(current=>[...current,...state.dropped.filter(f=>!current.some(c=>c.id===f.id))])
    }catch{
-     if(run!==sequence.current)return
+     if(scope!==refreshScope.current)return
      list([]);setFriends?.([]);setFriend?.(null)
      status('Unable to refresh saved friends. Reload to try again.')
    }
+  })
+  return scope.pending
  },[setFriends,setFriend])
  useEffect(()=>{
    if(loading)return
-   setFriends?.([]);setFriend?.(null);list([]);account(null);report(0);status('');setEnabled(false);setUrl('')
+   setFriends?.([]);setFriend?.(null);list([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
    const ctrl=new AbortController()
    try{
      localStorage.setItem(lastResult,id)
@@ -99,46 +108,63 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
      if(!r.ok)return
      const data=await r.json()
      if(ctrl.signal.aborted)return
-     setEnabled(true);setExpires(data.expiresAt||'');void refresh()
+     setEnabled(true);setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true);void refresh()
    }).catch(()=>{})
    const resume=()=>{if(!document.hidden)void refresh()}
    const sync=(event:StorageEvent)=>{if(event.key===localKey)void refresh()}
    window.addEventListener('pageshow',resume);window.addEventListener('storage',sync)
    document.addEventListener('visibilitychange',resume)
-   const invalidate=()=>{sequence.current+=1}
-   return ()=>{ctrl.abort();invalidate();window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
+   return ()=>{ctrl.abort();refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
  },[id,base,refresh,user?.id,loading,setFriend,setFriends])
  async function update(remove?:string){
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
    const name=label.trim()
    if(!remove&&(!name||/[<>\x00-\x1f]/.test(name)||!token)){status('Enter a name and valid comparison code or link.');return}
+   const scope=refreshScope.current
    setBusy(true)
    try{
-     if(signedIn)await request(remove?'DELETE':'POST',remove?{id:remove}:{label:name,code:token})
+     if(signedIn)await request<{ok:true}>(remove?'DELETE':'POST',remove?{id:remove}:{label:name,code:token})
      else if(remove)localStorage.setItem(localKey,JSON.stringify(local().filter(x=>x.id!==remove)))
      else if(token){
-       const entry={id:crypto.randomUUID(),code:token,label:name}
-       const test=await request('POST',{resolve:[entry]})
-       if(!test.friends.length)throw Error()
-       localStorage.setItem(localKey,JSON.stringify([entry,...local().filter(x=>x.code!==token)]))
+       if(local().some(x=>x.code===token))throw Error('This friend is already saved.')
+       await request<{ok:true}>('POST',{guest:true,code:token,label:name})
+       if(scope!==refreshScope.current)return
+       const entries=local()
+       if(entries.some(x=>x.code===token))throw Error('This friend is already saved.')
+       localStorage.setItem(localKey,JSON.stringify([{id:crypto.randomUUID(),code:token,label:name},...entries]))
      }
+     if(scope!==refreshScope.current)return
      if(!remove){codeInput('');labelInput('');try{sessionStorage.removeItem(pending)}catch{}}
      status(remove?'Friend removed.':'Friend saved. Select their name in the comparison menu.')
      await refresh()
-   }catch{status(remove?'Could not remove friend.':'Could not save this friend. Check the link and try again.')}
-   finally{setBusy(false)}
+   }catch(error){
+     if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:remove?'Could not remove friend.':'Could not save this friend. Check the link and try again.')
+   }finally{if(scope===refreshScope.current)setBusy(false)}
  }
-  async function change(action:'create'|'revoke'){
+  async function change(action:'create'|'recover'|'revoke'){
+    if(action==='create'&&expires&&!window.confirm('Replace your comparison link? Everyone with the old link will lose access.'))return
+    const scope=refreshScope.current
     setBusy(true)
     try{
-      const r=await fetch(base,{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='create'?'POST':'DELETE',headers:{'x-d8-consent':action}})
+      const r=await fetch(base,{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='revoke'?'DELETE':'POST',headers:{'x-d8-consent':action}})
+      if(scope!==refreshScope.current)return
+      if(action==='recover'&&r.status===404){
+        const current=await fetch(base,{cache:'no-store'})
+        if(!current.ok)throw Error()
+        const data=await current.json()
+        if(scope!==refreshScope.current)return
+        setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true)
+        status('Could not recover this link. Check the current link options.')
+        return
+      }
       if(!r.ok)throw Error()
       const data=await r.json()
+      if(scope!==refreshScope.current)return
       setExpires(data.expiresAt||'');setUrl(data.token?location.origin+'/d8/g/'+data.token:'')
-      status(data.token?'Link created. Anyone with the link can compare.':'Link revoked. Previously saved copies can still exist.')
-    }catch{status('Could not change sharing. Please retry.')}
-    finally{setBusy(false)}
+      status(action==='recover'?'Your existing link is ready to copy.':action==='create'?'Link created. Anyone with the link can compare.':'Link revoked. Previously saved copies can still exist.')
+    }catch{if(scope===refreshScope.current)status('Could not update the comparison link. Try again.')}
+    finally{if(scope===refreshScope.current)setBusy(false)}
   }
   async function send(native:boolean){
     try{
@@ -147,18 +173,20 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
     }catch{status('You can copy the link below.')}
   }
   return <section className="wrap py-3" aria-label="Genome sharing">
-    {dropped>0&&<p role="status">{dropped} {dropped===1?'friend is':'friends are'} no longer sharing.</p>}
+    {!!dropped.length&&<div role="status">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
     <details ref={panel} className="card">
       <summary style={{cursor:'pointer',fontWeight:600}}>Share your genome · Compare with a friend</summary>
-      <p className="note my-3">Save an image without creating a public link. Comparison links include all visible positions, including named choices. They exclude profile grades, follow-ups and cases.</p>
+      <p className="note my-3">You can download a social card without creating a link. Cards and comparison links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
       <div className="flex flex-wrap gap-2">{(['wide','story'] as const).map(f=><a key={f} className={button} download={'Polyaxis-'+f+'.png'} href={'/api/d8/card/'+encodeURIComponent(id)+'/'+f}>{f==='wide'?'Download social card':'Download story'}</a>)}</div>
       {enabled&&<>
-        <p className="note my-3">Anyone with a link can view and compare your political leanings for 30 days. Some views may be inferred from a single response. Many positions reveal your exact answer. Social platforms may keep copies.</p>
+        <p className="note my-3">Anyone with a link can view and compare your positions for 30 days. Profile grades, follow-ups and cases are private. People and social platforms may keep copies after the link expires or is revoked.</p>
         <div className="flex gap-2 flex-wrap">
+          {expires&&recoverable&&!url&&<button className={button} disabled={busy} onClick={()=>change('recover')}>Show existing link</button>}
           <button className={button} disabled={busy} onClick={()=>change('create')}>{expires?'Replace existing link':'Create comparison link'}</button>
           {expires&&<button className={button} disabled={busy} onClick={()=>change('revoke')}>Revoke link</button>}
           {url&&<><button className={button} onClick={()=>send(true)}>Invite friends</button><button className={button} onClick={()=>send(false)}>Copy link</button></>}
         </div>
+        {expires&&!url&&!recoverable&&<p className="note mt-2">This link cannot be recovered. Replacing it gives you a new link and disables the old one.</p>}
         {expires&&<p className="note mt-2">Expires {new Date(expires).toLocaleDateString()}</p>}
         {url&&<input className="w-full p-2 border rounded mt-2" aria-label="Comparison link" readOnly value={url} onFocus={e=>e.target.select()}/>}
         <h3 className="mt-5 font-semibold">Saved friends</h3>

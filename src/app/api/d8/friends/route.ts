@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {supabaseAdmin as db} from '@/lib/supabase-admin'
 import {failure,reply} from '@/lib/d8/server'
-import {claimStorage} from '@/lib/d8/storage'
+import {claimStorage,fetchResult} from '@/lib/d8/storage'
 import {sharing} from '@/lib/d8/invites'
 import {parseInvite,unpack} from '@/lib/d8/genome'
 import {privateResultId} from '@/lib/results/access-policy'
@@ -22,22 +22,23 @@ async function resolve(rows:Row[]){
     }
   }
   const friends=rows.flatMap(({id,label,token_hash})=>live.has(token_hash)?[{id,label,snapshot:live.get(token_hash)}]:[])
-  const stale=rows.filter(r=>!live.has(r.token_hash)).map(r=>r.id)
+  const stale=rows.filter(r=>!live.has(r.token_hash)).map(({id,label})=>({id,label}))
   return {friends,stale}
 }
 export async function GET(){
  if(!sharing())return denied()
  try{
   const user=await claimStorage.userId()
-  if(!user)return reply({signedIn:false,friends:[],dropped:0})
+  if(!user)return reply({signedIn:false,friends:[],dropped:[]})
   const {data,error}=await db.from('d8_friends').select('id,label,token_hash').eq('user_id',user).order('created_at')
   if(error)throw error
   const {friends,stale}=await resolve(data??[])
-  let dropped=0
+  const dropped:Pick<Row,'id'|'label'>[]=[]
   for(let i=0;i<stale.length;i+=40){
-   const deleted=await db.from('d8_friends').delete().eq('user_id',user).in('id',stale.slice(i,i+40)).select('id')
+   const ids=stale.slice(i,i+40).map(({id})=>id)
+   const deleted=await db.from('d8_friends').delete().eq('user_id',user).in('id',ids).select('id,label')
    if(deleted.error)throw deleted.error
-   dropped+=deleted.data.length
+   dropped.push(...deleted.data)
   }
   return reply({signedIn:true,friends,dropped})
  }catch{return failed()}
@@ -74,18 +75,21 @@ async function write(req:Request,remove:boolean){
       rows.push({...row,id:v.id})
     }
     const {friends,stale}=await resolve(rows)
-    return reply({signedIn:false,friends,dropped:stale.length})
+    return reply({signedIn:false,friends,dropped:stale})
   }
   const row=normalize(body)
   if(!row)return failure('Enter a valid name and invite code or link.',400)
-  if(!user)return failure('Sign in first',401)
-  if(!(await resolve([{...row,id:''}])).friends.length)return denied()
-  const table=db.from('d8_friends')
-  const result=await table.insert({...row,user_id:user})
-  if(result.error?.code==='23505'){
-    const {error}=await table.update({label:row.label}).eq('user_id',user).eq('token_hash',row.token_hash)
-    if(error)throw error
-  }else if(result.error)throw result.error
+  if(body.guest===true?user:!user)return failure('Sign-in state changed. Try again.',409)
+  const {data:invite,error}=await db.from('d8_genome_invites').select('session_id,snapshot')
+    .eq('token_hash',row.token_hash).gt('expires_at',new Date().toISOString()).maybeSingle()
+  if(error)throw error
+  if(!invite||!unpack(invite.snapshot))return failure('This comparison link is no longer available. Ask your friend for a new link.',404)
+  if(await fetchResult(invite.session_id))return failure('This is your own comparison link.',409)
+  if(user){
+   const {error}=await db.from('d8_friends').insert({...row,user_id:user})
+   if(error?.code==='23505')return failure('This friend is already saved.',409)
+   if(error)throw error
+  }
   return reply({ok:true})
  }catch{return failed()}
 }

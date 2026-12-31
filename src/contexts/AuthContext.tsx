@@ -12,6 +12,7 @@ interface AuthContextType {
   loading: boolean
   signUp: (email: string, password: string) => Promise<{ error: AuthError | null }>
   signIn: (email: string, password: string) => Promise<{ error: AuthError | null }>
+  requestPasswordReset: (email: string) => Promise<{ error: AuthError | null }>
   signOut: () => Promise<void>
   isAdmin: boolean
   roles: Role[]
@@ -99,6 +100,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { error }
   }
 
+  const requestPasswordReset = async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/recovery`,
+    })
+    return { error }
+  }
+
   const signOut = async () => {
     await supabase.auth.signOut()
   }
@@ -114,6 +122,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loading,
     signUp,
     signIn,
+    requestPasswordReset,
     signOut,
     isAdmin: (profile?.is_admin ?? false) || hasRoleCheck('admin'),
     roles,

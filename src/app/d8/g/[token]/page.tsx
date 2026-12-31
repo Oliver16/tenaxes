@@ -8,7 +8,7 @@ const get=cache(readInvite)
 type Props={params:{token:string}}
 export const dynamic='force-dynamic'
 export async function generateMetadata({params}:Props):Promise<Metadata>{
-  if(!await get(params.token))return {title:'Invite unavailable',robots:{index:false,follow:false}}
+  if(!await get(params.token))return {title:'Comparison link unavailable | Polyaxis',referrer:'no-referrer',robots:{index:false,follow:false}}
   const origin=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL:process.env.NEXT_PUBLIC_SITE_URL||'https://polyaxis.org'
   const url=new URL('/d8/g/'+params.token,origin).href
   const title='Compare our political genomes | Polyaxis'
@@ -22,7 +22,7 @@ export default async function Page({params}:Props){
   if(!await get(params.token))notFound()
   return <main className="mx-auto max-w-3xl p-6">
     <h1 className="text-3xl font-semibold my-6">Compare your political genomes</h1>
-    <p>Your friend shared a summary of their views. Only you can see your comparison. Your answers stay private.</p>
+    <p>Your friend shared their political positions. Only you can see your comparison. Your answers stay private.</p>
     <div className="my-5 overflow-hidden rounded-xl" style={{aspectRatio:'1200/630',background:'url(/d8/g/'+params.token+'/image/wide) center / cover'}} role="img" aria-label="Your friend's genome across 18 subjects"/>
     <Accept token={params.token}/>
   </main>
