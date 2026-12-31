@@ -1,3 +1,5 @@
+import D8Account from '@/components/D8Account'
+import {enabled as d8Enabled} from '@/lib/d8/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-server'
@@ -40,6 +42,7 @@ export default async function ProfilePage() {
   return (
     <main className="paper min-h-screen bg-gray-100 py-8 px-4">
       <div className="max-w-5xl mx-auto">
+        {d8Enabled() && <D8Account compact/>}
         {/* Header */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
