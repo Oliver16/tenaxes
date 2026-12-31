@@ -79,6 +79,8 @@ async function write(req:Request,remove:boolean){
   }
   const row=normalize(body)
   if(!row)return failure('Enter a valid name and invite code or link.',400)
+  if(body.transferTo!==undefined&&(!user||body.transferTo!==user||body.guest===true))
+   return failure('Sign-in state changed. Try again.',409)
   if(body.guest===true?user:!user)return failure('Sign-in state changed. Try again.',409)
   const {data:invite,error}=await db.from('d8_genome_invites').select('session_id,snapshot')
     .eq('token_hash',row.token_hash).gt('expires_at',new Date().toISOString()).maybeSingle()
@@ -87,7 +89,7 @@ async function write(req:Request,remove:boolean){
   if(await fetchResult(invite.session_id))return failure('This is your own comparison link.',409)
   if(user){
    const {error}=await db.from('d8_friends').insert({...row,user_id:user})
-   if(error?.code==='23505')return failure('This friend is already saved.',409)
+   if(error?.code==='23505')return body.transferTo===user?reply({ok:true,alreadySaved:true}):failure('This friend is already saved.',409)
    if(error)throw error
   }
   return reply({ok:true})

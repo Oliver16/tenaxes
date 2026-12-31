@@ -3,8 +3,8 @@ import { useEffect, useState, useRef, useCallback, type Dispatch, type SetStateA
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
+import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
 
-const pending='d8.compare.token'
 const lastResult='d8.latest'
 const button='inline-flex items-center rounded-full border border-slate-400 px-4 py-2 text-sm font-semibold disabled:opacity-50'
 export function Accept({token}:{token:string}){
@@ -18,7 +18,7 @@ export function Accept({token}:{token:string}){
     }catch{}
   },[])
   function go(path:string){
-    try{sessionStorage.setItem(pending,token)}catch{setProblem(true);return}
+    try{savePendingInvite(localStorage,token)}catch{setProblem(true);return}
     router.push(path)
   }
   return <div className="flex flex-wrap gap-3">
@@ -53,6 +53,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  const [friends,list]=useState<SavedFriend[]>([])
  const [signedIn,account]=useState<boolean|null>(null)
  const [code,codeInput]=useState('')
+ const [pendingToken,setPendingToken]=useState('')
  const [label,labelInput]=useState('')
  const [url,setUrl]=useState('')
  const [expires,setExpires]=useState('')
@@ -61,9 +62,27 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  const [busy,setBusy]=useState(false)
  const [message,status]=useState('')
  const [dropped,report]=useState<DroppedFriend[]>([])
+ const [browserFriends,setBrowserFriends]=useState<LocalFriend[]>([])
  const panel=useRef<HTMLDetailsElement>(null)
+ const appliedPending=useRef('')
+ const pendingTimer=useRef<ReturnType<typeof setTimeout>>()
  const refreshScope=useRef({pending:Promise.resolve()})
  const base='/api/d8/sharing/'+encodeURIComponent(id)
+ const syncPending=useCallback(function sync(){
+   clearTimeout(pendingTimer.current)
+   try{
+     const invite=readPendingInvite(localStorage)
+     const previous=appliedPending.current
+     const token=invite?.token??''
+     appliedPending.current=token
+     setPendingToken(token)
+     codeInput(current=>!current||current===previous?token:current)
+     if(invite){
+       if(token!==previous&&panel.current)panel.current.open=true
+       pendingTimer.current=setTimeout(sync,Math.max(1,invite.expiresAt-Date.now()))
+     }
+   }catch{}
+ },[])
  const refresh=useCallback(()=>{
   const scope=refreshScope.current
   scope.pending=scope.pending.then(async()=>{
@@ -82,6 +101,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
      }
      if(!state.friends.every(f=>validGenome(f.snapshot)))throw Error()
      account(state.signedIn);list(state.friends);setFriends?.(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
+     try{setBrowserFriends(state.signedIn?local():[])}catch{setBrowserFriends([])}
      setFriend?.(state.friends[0]?.snapshot??null)
      if(state.dropped.length)report(current=>[...current,...state.dropped.filter(f=>!current.some(c=>c.id===f.id))])
    }catch{
@@ -94,28 +114,25 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  },[setFriends,setFriend])
  useEffect(()=>{
    if(loading)return
-   setFriends?.([]);setFriend?.(null);list([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
+   setFriends?.([]);setFriend?.(null);list([]);setBrowserFriends([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
    const ctrl=new AbortController()
-   try{
-     localStorage.setItem(lastResult,id)
-     const invite=sessionStorage.getItem(pending)
-     if(invite&&parseInvite(invite,location.origin)){
-       codeInput(invite)
-       if(panel.current)panel.current.open=true
-     }
-   }catch{}
+   try{localStorage.setItem(lastResult,id)}catch{}
+   syncPending()
    fetch(base,{cache:'no-store',signal:ctrl.signal}).then(async r=>{
      if(!r.ok)return
      const data=await r.json()
      if(ctrl.signal.aborted)return
      setEnabled(true);setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true);void refresh()
    }).catch(()=>{})
-   const resume=()=>{if(!document.hidden)void refresh()}
-   const sync=(event:StorageEvent)=>{if(event.key===localKey)void refresh()}
+   const resume=()=>{if(!document.hidden){syncPending();void refresh()}}
+   const sync=(event:StorageEvent)=>{
+     if(event.key===localKey||event.key===null)void refresh()
+     if(event.key===pendingInviteKey||event.key===null)syncPending()
+   }
    window.addEventListener('pageshow',resume);window.addEventListener('storage',sync)
    document.addEventListener('visibilitychange',resume)
-   return ()=>{ctrl.abort();refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
- },[id,base,refresh,user?.id,loading,setFriend,setFriends])
+   return ()=>{ctrl.abort();clearTimeout(pendingTimer.current);refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
+ },[id,base,refresh,syncPending,user?.id,loading,setFriend,setFriends])
  async function update(remove?:string){
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
@@ -135,11 +152,29 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
        localStorage.setItem(localKey,JSON.stringify([{id:crypto.randomUUID(),code:token,label:name},...entries]))
      }
      if(scope!==refreshScope.current)return
-     if(!remove){codeInput('');labelInput('');try{sessionStorage.removeItem(pending)}catch{}}
+     if(!remove&&token){
+       codeInput('');labelInput('')
+       try{clearPendingInvite(localStorage,token);syncPending()}catch{}
+     }
      status(remove?'Friend removed.':'Friend saved. Select their name in the comparison menu.')
      await refresh()
    }catch(error){
      if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:remove?'Could not remove friend.':'Could not save this friend. Check the link and try again.')
+   }finally{if(scope===refreshScope.current)setBusy(false)}
+ }
+ async function moveFriend(entry:LocalFriend){
+   if(!user||!signedIn)return
+   const scope=refreshScope.current
+   setBusy(true)
+   try{
+     const result=await request<{ok:true;alreadySaved?:boolean}>('POST',{code:entry.code,label:entry.label,transferTo:user.id})
+     if(scope!==refreshScope.current)return
+     localStorage.setItem(localKey,JSON.stringify(local().filter(f=>f.id!==entry.id||f.code!==entry.code||f.label!==entry.label)))
+     try{clearPendingInvite(localStorage,entry.code);syncPending()}catch{}
+     status(result.alreadySaved?'This friend was already in your account. The browser copy was removed.':'Friend moved to your account.')
+     await refresh()
+   }catch(error){
+     if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:'Could not move this friend. Try again.')
    }finally{if(scope===refreshScope.current)setBusy(false)}
  }
   async function change(action:'create'|'recover'|'revoke'){
@@ -190,7 +225,19 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
         {expires&&<p className="note mt-2">Expires {new Date(expires).toLocaleDateString()}</p>}
         {url&&<input className="w-full p-2 border rounded mt-2" aria-label="Comparison link" readOnly value={url} onFocus={e=>e.target.select()}/>}
         <h3 className="mt-5 font-semibold">Saved friends</h3>
-        <p className="note">{signedIn?'Saved privately to your account.':'Saved in this browser only. Anyone using this browser can access these links.'}</p>
+        <p className="note">{signedIn?'Saved privately to your account and available when you sign in on another device.':'Saved in this browser only. Anyone using this browser can access these links.'}</p>
+        {!!browserFriends.length&&<details className="my-3">
+          <summary>Friends saved in this browser</summary>
+          <p className="note my-2">Move friends you recognize to your account. Friends you leave here are available in this browser when signed out.</p>
+          {browserFriends.map(friend=><div key={friend.id} className="flex items-center justify-between gap-2 py-1">
+            <span>{friend.label}</span>
+            <button type="button" className={button} disabled={busy||!user} onClick={()=>void moveFriend(friend)}>Move to my account</button>
+          </div>)}
+        </details>}
+        {pendingToken&&<p className="note my-2">A comparison invite is waiting. <button type="button" className="underline" onClick={()=>{
+          try{clearPendingInvite(localStorage,pendingToken);syncPending()}
+          catch{status('Could not remove this invite. Try again.')}
+        }}>Remove invite</button></p>}
         <form className="flex gap-2 flex-wrap my-3" onSubmit={e=>{e.preventDefault();void update()}}>
           <input aria-label="Friend label" className="min-w-0 flex-1 border rounded p-2" placeholder="Name for your list" value={label} onChange={e=>labelInput(e.target.value)} maxLength={48} required/>
           <input aria-label="Invite link or code" className="min-w-0 flex-1 border rounded p-2" autoComplete="off" placeholder="Paste link or code" value={code} onChange={e=>codeInput(e.target.value)} required/>

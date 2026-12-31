@@ -89,6 +89,31 @@ test('survey entry checks for guest proof or a whole or chunked account session'
   assert.equal(state.queries, 0)
 })
 
+test('the progress endpoint uses current cookies even after an empty survey page was rendered', async () => {
+  const routeMod = await import('../../app/api/d8/progress/route.ts')
+  const { GET } = routeMod.default ?? routeMod
+  const currentMode = process.env.D8_MODE
+  process.env.D8_MODE = 'live'
+  try {
+    state.authFailure = true
+    const fresh = await GET()
+    assert.equal(fresh.status, 200)
+    assert.equal(fresh.headers.get('cache-control'), 'private, no-store')
+    assert.deepEqual(await fresh.json(), { version: '08.9', answers: {}, revision: 0 })
+    assert.equal(state.queries, 0)
+
+    state.authFailure = false
+    const draft = await saveProgress(answers, 0)
+    const returning = await GET()
+    assert.equal(returning.status, 200)
+    assert.equal(returning.headers.get('cache-control'), 'private, no-store')
+    assert.deepEqual(await returning.json(), { version: draft.version, answers, revision: draft.revision })
+  } finally {
+    if (currentMode === undefined) delete process.env.D8_MODE
+    else process.env.D8_MODE = currentMode
+  }
+})
+
 test('guest reads cannot mint access, and UUID or another cookie alone cannot open private answers',async()=>{
   assert.equal(await fetchResult(account),null)
   assert.equal(await fetchProgress(),null)

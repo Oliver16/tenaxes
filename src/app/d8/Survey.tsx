@@ -59,18 +59,21 @@ export default function Survey({ showFirstQuestion }: { showFirstQuestion: boole
     setAnswers(a); setCursor(null)
   }, [])
 
-  const load = useCallback(async () => {
-    const res = await fetch('/api/d8/progress', { cache: 'no-store' })
-    if (res.status === 404 || res.status === 204) return adopt(null)
-    if (!res.ok) throw new Error(String(res.status))
-    adopt(await res.json().catch(() => null))
+  const load = useCallback(async (signal?: AbortSignal) => {
+    const res = await fetch('/api/d8/progress', { cache: 'no-store', signal })
+    const empty = res.status === 404 || res.status === 204
+    if (!res.ok && !empty) throw new Error(String(res.status))
+    const body: unknown = empty ? null : await res.json().catch(() => null)
+    if (!signal?.aborted) adopt(body)
   }, [adopt])
 
   useEffect(() => {
-    let live = true
+    const request = new AbortController()
     setPhase('loading')
-    load().then(() => { if (live) setPhase('ready') }).catch(() => { if (live) setPhase('failed') })
-    return () => { live = false }
+    load(request.signal)
+      .then(() => { if (!request.signal.aborted) setPhase('ready') })
+      .catch(() => { if (!request.signal.aborted) setPhase('failed') })
+    return () => request.abort()
   }, [load, attempt])
 
   /** Write the newest answers. Returns true once the server holds them. */
