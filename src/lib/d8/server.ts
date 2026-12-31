@@ -42,12 +42,14 @@ export async function scoreRouted(answers: Answers): Promise<Record<string,unkno
   const headers:Record<string,string>={'Content-Type':'application/json',Authorization:'Bearer '+secret}
   if(internal){
     if(!process.env.VERCEL_URL || !url.hostname.endsWith('.vercel.app')) throw new Error('Missing deployment domain')
-    if(process.env.VERCEL_AUTOMATION_BYPASS_SECRET){
+    if(process.env.VERCEL_OIDC_TOKEN){
+      headers['x-vercel-trusted-oidc-idp-token']=process.env.VERCEL_OIDC_TOKEN
+    }else if(process.env.VERCEL_AUTOMATION_BYPASS_SECRET){
       headers['x-vercel-protection-bypass']=process.env.VERCEL_AUTOMATION_BYPASS_SECRET
     }else if(process.env.VERCEL_ENV==='preview'){
-      const {cookies}=await import('next/headers')
-      const access=cookies().get('_vercel_jwt')
-      if(access)headers.Cookie='_vercel_jwt='+encodeURIComponent(access.value)
+      const {headers:requestHeaders}=await import('next/headers')
+      const access=requestHeaders().get('x-vercel-oidc-token')
+      if(access)headers['x-vercel-trusted-oidc-idp-token']=access
     }
   }
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && url.hostname === '127.0.0.1'))

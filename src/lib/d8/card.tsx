@@ -4,7 +4,18 @@ import { groups, type Genome } from './genome'
 import { shareFormats,type ShareFormat } from '@/lib/sharing/model'
 import { imageHeaders } from '@/lib/sharing/card'
 
-const hue=['#43e3ca','#75abff','#ac91ff','#f9a8ca','#ffc77a','#7be3a9','#58d0fc','#b6a5ff','#ff9476']
+import readings from '@/app/d8/genome-readings.json'
+const palette=['#3f3c55','#a9a5c0','#6b6788','#cdc9df','#55516f','#8d89a8','#2b2940','#bdb9d2','#77739a','#e0ddec']
+function color(id:string,v:string|number|null){
+  if(v===null)return '#323953'
+  if(typeof v==='string'){
+    const b=(readings.bands as Record<string,{codes?:string[]}>)[id]
+    return palette[(b.codes??[]).indexOf(v)%palette.length]||palette[0]
+  }
+  const stops=[[0,163,155],[26,143,224],[89,57,223],[214,51,154]]
+  const t=(v+100)*3/200,i=Math.min(2,Math.floor(t)),w=.16+.84*Math.pow(Math.abs(v)/100,.85)
+  return 'rgb('+[236,234,244].map((p,k)=>Math.round(p+(stops[i][k]+(stops[i+1][k]-stops[i][k])*(t-i)-p)*w)).join(',')+')'
+}
 export function GenomeCard({g,format}:{g:Genome;format:ShareFormat}){
   const tall=format==='story'
   const {width,height}=shareFormats[format]
@@ -19,10 +30,11 @@ export function GenomeCard({g,format}:{g:Genome;format:ShareFormat}){
         const gap=h/n
         const start=(h-gap*group.ids.length)/2
         return <g key={i}>{group.ids.map((id,j)=>{
-          const v=g.bands[id]
-          const length=step*(v===null?0.3:0.38+0.44*Math.abs(v)/100)
-          return <rect key={id} x={(i+0.5)*step-length/2} y={start+j*gap} rx={gap*0.25} width={length} height={gap*0.8}
-            fill={v===null?'#323953':hue[i]} opacity={v===null?1:v<0?0.55:1}/>
+          const v=g.positions[id]
+          const parts=typeof v==='string'?v.split('|'):[v]
+          const length=step*.8/parts.length
+          return parts.map((p,k)=><rect key={id+'-'+k} x={(i+.1)*step+k*length} y={start+j*gap}
+            rx={gap*.15} width={length} height={gap*.8} fill={color(id,p)}/>)
         })}</g>
       })}
     </svg>
