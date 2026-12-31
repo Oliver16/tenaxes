@@ -39,7 +39,7 @@ function local():LocalFriend[]{
  return entries.map(({id,label,code})=>({id,label,code}))
 }
 async function request(method:string,body?:unknown):Promise<List>{
- const r=await fetch('/api/d8/friends',{method,cache:'no-store',headers:{'content-type':'application/json','x-d8-action':'friends'},body:body?JSON.stringify(body):undefined})
+ const r=await fetch('/api/d8/friends',{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method,cache:'no-store',headers:{'content-type':'application/json','x-d8-action':'friends'},body:body?JSON.stringify(body):undefined})
  if(!r.ok)throw Error()
  return r.json()
 }
@@ -132,7 +132,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
   async function change(action:'create'|'revoke'){
     setBusy(true)
     try{
-      const r=await fetch(base,{method:action==='create'?'POST':'DELETE',headers:{'x-d8-consent':action}})
+      const r=await fetch(base,{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='create'?'POST':'DELETE',headers:{'x-d8-consent':action}})
       if(!r.ok)throw Error()
       const data=await r.json()
       setExpires(data.expiresAt||'');setUrl(data.token?location.origin+'/d8/g/'+data.token:'')

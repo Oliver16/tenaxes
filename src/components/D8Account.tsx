@@ -28,7 +28,7 @@ export default function D8Account({sessionId,compact=false}:{sessionId?:string,c
    if(action==='delete'&&!window.confirm('Permanently delete this result and revoke its comparison link?'))return
    setBusy(true)
    try{
-     const res=await fetch('/api/d8/account',{method:action==='delete'?'DELETE':'POST',
+     const res=await fetch('/api/d8/account',{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='delete'?'DELETE':'POST',
        headers:{'content-type':'application/json','x-d8-action':action},
        body:JSON.stringify(id?{type:'result',id}:{type:'draft',revision:data?.guestDraft?.revision})})
      if(!res.ok)throw Error()

@@ -84,7 +84,9 @@ export default function LandingStage() {
     if (!w || !el || !cv) return
     s.flat = flat
     if (flat) s.grow = 1
+    const mounted = () => pin.current === el && el.isConnected && [0,1,2,3,4].every(i => slotEls.current[i]?.isConnected)
     const measure = () => {
+      if (!mounted()) return
       const o = el.getBoundingClientRect()
       const box = (i: number): Box => { const r = (slotEls.current[i] as HTMLElement).getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height } }
       s.slots = { ring: box(0), strip: box(1), kar: box(2), same: box(3), cmp: box(4) }
@@ -107,7 +109,7 @@ export default function LandingStage() {
     measure(); scroll()
     if (s.goal > .5 && s.grow < 1) { s.grow = 1; s.p = s.goal }
     wake()
-    const ro = new ResizeObserver(() => { measure(); scroll(); wake() })
+    const ro = new ResizeObserver(() => { if (mounted()) { measure(); scroll(); wake() } })
     ro.observe(el); slotEls.current.forEach(x => x && ro.observe(x))
     addEventListener('scroll', scroll, { passive: true })
     return () => { ro.disconnect(); removeEventListener('scroll', scroll); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
