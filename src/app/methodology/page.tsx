@@ -9,7 +9,7 @@ import QuestionDistribution, { getBankDistribution } from '@/components/Question
 
 export const metadata: Metadata = {
   title: 'Methodology — Polyaxis',
-  description: 'How Polyaxis measures 18 political dimensions, scores conceptual and applied answers, analyzes value tradeoffs, and reports its limits.',
+  description: 'How Polyaxis routes questions, displays 412 beliefs, compares responses and evaluates 82 political profiles.',
 }
 
 export const dynamic='force-dynamic'
@@ -45,6 +45,31 @@ function AxisTable({ axes, label }: { axes: typeof coreAxes; label: string }) {
 }
 
 export default async function MethodologyPage({searchParams}:{searchParams?:{version?:string}}) {
+  if (searchParams?.version !== '2' && searchParams?.version !== '3') return (
+    <main className="paper min-h-screen px-4 py-10">
+      <article className="mx-auto max-w-3xl space-y-6 rounded-xl bg-white p-6 leading-relaxed text-slate-800 sm:p-10">
+        <p className="text-sm font-semibold uppercase tracking-widest">Polyaxis · Survey and scoring model 08.9</p>
+        <h1 className="text-4xl">How your belief genome works</h1>
+        <p>The genome shows the positions you chose. Your political matches come from a separate set of rules applied to your answers. A color change alone cannot change a match.</p>
+        <h2 className="text-2xl">Which questions you see</h2>
+        <p>Each path begins with 550 of the 701 questions. Earlier answers can open up to 151 follow-ups. If you revise an answer, the scorer excludes follow-ups that no longer apply. A skip or an unsure response supplies no evidence for or against a belief.</p>
+        <p>Connected choices show an ordered range. Choose one step. For example, less, equal and more are alternatives. A separate option lets you say that it depends. Only steps marked “Also” include earlier positive steps. The survey records the single answer you select.</p>
+        <h2 className="text-2xl">What the colors mean</h2>
+        <p>The 18 chromosomes contain 412 visible bands. Another 35 readings appear in the details. Each reading uses one question. For example, keeping a handgun at home and carrying one in public have separate bands.</p>
+        <p>For an ordered band, a lookup table assigns each eligible answer a position between −100 and +100. When several eligible codes in one answer apply, their positions have equal weight. An unmapped selection leaves the reading off the scale. Named choices instead preserve the chosen category or set of categories. Their shades imply no ranking.</p>
+        <h2 className="text-2xl">Comparing two people</h2>
+        <p>We count each visible band once when both people have a comparable position. We exclude skipped, unsure, neutral, unasked and off-scale readings. Two different positions count as one difference. On an intensity scale, two different strengths on the same side also count, and we identify them separately. Named choices match only when the selected sets are identical.</p>
+        <h2 className="text-2xl">Tensions and political matches</h2>
+        <p>We check 33 principle-and-case rules and 69 paired prompts for specific combinations of answers. A flagged pair is a reason to look closer. Context can explain why you draw a distinction.</p>
+        <p>The scorer evaluates 82 profiles. Each has its own defining conditions, supporting evidence, exceptions and conflicts. The rules distinguish full matches, qualified matches with reservations, narrower areas of agreement and shared features. A profile can be withheld when evidence is missing or conflicts with a defining condition. You may fit several profiles or none. Counts of colored bands do not determine the grade, and a grade is not a probability.</p>
+        <p>Across 354 simulated response sets, all 29,028 profile records matched the reference scorer. This checks that the implementation reproduces the rules. Accuracy for real respondents remains unestablished.</p>
+        <h2 className="text-2xl">Privacy and earlier results</h2>
+        <p>Comparison links share visible positions for up to 30 days. A position may reveal an exact answer. Revoking the link stops future access through it. Anyone who has already saved an image can keep it. Earlier survey results retain their original scoring.</p>
+        <Link className="block text-violet-800 underline" href="/methodology?version=3">Earlier survey methodology</Link>
+        <Link className="block text-violet-800 underline" href="/d8/survey">Start the survey</Link>
+      </article>
+    </main>
+  )
   const edition=await loadBank()
   if(searchParams?.version!=='2')return <main className="paper min-h-screen px-4 py-10">
     <article className="mx-auto max-w-3xl space-y-6 rounded-xl bg-white p-6 leading-relaxed text-slate-800 sm:p-10">

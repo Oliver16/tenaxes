@@ -1,3 +1,5 @@
+import D8Account from '@/components/D8Account'
+import {enabled as d8Enabled} from '@/lib/d8/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase-server'
@@ -49,6 +51,7 @@ export default async function PastSurveysPage() {
   return (
     <main className="paper min-h-screen bg-gray-50 py-8 px-4">
       <div className="max-w-4xl mx-auto">
+        {d8Enabled() && <D8Account />}
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Earlier results</h1><Link className="block my-4 font-bold text-violet-800 underline" href="/reports">View my saved results →</Link>
@@ -74,10 +77,10 @@ export default async function PastSurveysPage() {
               />
             </svg>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              No surveys yet
+              No earlier surveys
             </h2>
             <p className="text-gray-500 mb-6">
-              You haven't completed any evaluations while logged in. Take your first one to see it here.
+              Older evaluations saved to your account appear here.
             </p>
             <Link
               href="/survey"

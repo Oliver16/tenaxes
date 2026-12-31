@@ -6,10 +6,10 @@ import Header from '@/components/Header'
 
 export const metadata: Metadata = {
   title: 'Polyaxis',
-  description: 'The most rigorous ideological evaluation you can take: 362 questions measuring political orientation across 18 dimensions, including the value tensions where your beliefs collide.',
+  description: 'Map your political beliefs across 18 subjects, explore tensions in your answers and compare with friends.',
   openGraph: {
     title: 'Polyaxis',
-    description: 'A 362-question ideological evaluation across 18 dimensions — no four-quadrant shortcuts',
+    description: 'Map your political beliefs across 18 subjects, explore tensions in your answers and compare with friends.',
     type: 'website',
   },
 }

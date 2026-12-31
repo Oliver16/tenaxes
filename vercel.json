@@ -1,0 +1,10 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "functions":{
+    "api/d8_score.py":{
+      "includeFiles":"d8_runtime/**",
+      "excludeFiles":"{docs/**,research/**,scripts/**,supabase/**,src/**,**/__pycache__/**,**/test_*.py}",
+      "maxDuration":30
+    }
+  }
+}
