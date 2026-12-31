@@ -96,7 +96,7 @@ test('the progress endpoint uses current cookies even after an empty survey page
   process.env.D8_MODE = 'live'
   try {
     state.authFailure = true
-    const fresh = await GET()
+    const fresh = await GET(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':'guest'}}))
     assert.equal(fresh.status, 200)
     assert.equal(fresh.headers.get('cache-control'), 'private, no-store')
     assert.deepEqual(await fresh.json(), { version: '08.9', answers: {}, revision: 0 })
@@ -104,7 +104,7 @@ test('the progress endpoint uses current cookies even after an empty survey page
 
     state.authFailure = false
     const draft = await saveProgress(answers, 0)
-    const returning = await GET()
+    const returning = await GET(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':'guest'}}))
     assert.equal(returning.status, 200)
     assert.equal(returning.headers.get('cache-control'), 'private, no-store')
     assert.deepEqual(await returning.json(), { version: draft.version, answers, revision: draft.revision })
