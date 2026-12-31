@@ -51,6 +51,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000  # or your production URL
 ```
 
+### Password recovery
+
+Add your app’s full `/auth/recovery` URL to the Supabase Auth redirect allow list for each environment where users can request a reset. The local Supabase configuration already lists the recovery URLs for localhost and 127.0.0.1 on port 3000.
+
+The default Supabase Recovery email uses the browser that requested the reset. To support opening an email on another device, set the Recovery template link destination to `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery`.
+
 ## Features Implemented
 
 ### 1. Improved Share Functionality (`src/components/ResultsActions.tsx`)

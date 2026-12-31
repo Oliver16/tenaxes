@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { DATA } from './landing-data'
 import LandingStage from './landing-stage-view'
@@ -16,6 +16,7 @@ export default function Landing() {
   const set = useCallback((band: number, value: Mine[number]) => setMine(m => ({ ...m, [band]: value })), [])
   return (
     <main className="d8l">
+      <div className="snaps" aria-hidden="true">{[0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5].map(at => <i key={at} className={at % 1 ? 'half' : at === 5 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
       <LandingStage />
       <TryBand mine={mine} onAnswer={set} />
       <Tension />
@@ -78,7 +79,7 @@ function Matches() {
       <div className="in">
         <div className="m-head">
           <h2 id="m-h">You will probably fit more than one label.</h2>
-          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
+          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
         </div>
         <div className="m-bar">
           <div className="seg" role="group" aria-label="Whose matches to show">
@@ -89,7 +90,7 @@ function Matches() {
         <ul className="wall">
           {DATA.names.map(([n, m]) => <li key={n} className={on(m) ? 'on' : undefined}>{n}{on(m) && <span className="sr"> (full match)</span>}</li>)}
         </ul>
-        <p className="m-foot"><b>{s.name}</b> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
+        <p className="m-foot"><b>{s.name}</b> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
       </div>
     </section>
   )
@@ -101,8 +102,9 @@ function Privacy() {
       <div className="in">
         <h2 id="p-h">Your results are private unless you choose to share them.</h2>
         <div>
-          <p>To compare with someone, you create a link. It shows your leanings, never your name, your individual answers or your matches. It expires after 30 days, and you can revoke it sooner.</p>
-          <p><Link href="/methodology">Read the methodology</Link></p>
+          <p>To compare with someone, you create a link. It shares your position on each band. A band comes from one question, so nearly every displayed position can reveal your exact answer.</p>
+          <p>The link does not include your name, your follow-up answers or your profile matches. It expires after 30 days, and you can revoke it sooner.</p>
+          <p className="p-more"><Link href="/methodology">Read the methodology</Link></p>
         </div>
       </div>
     </section>
@@ -126,8 +128,9 @@ function Close({ mine }: { mine: Mine }) {
       </svg>
       <div className="c-in">
         <h2 id="c-h">This one is yours.</h2>
-        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}The survey draws on a bank of 701 questions. Your answers open the follow-ups, so nobody is asked all of them.</p>
+        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}The survey draws on a bank of 701 questions, and your answers decide which follow-ups you see.</p>
         <Link className="cta" href="/d8/survey">Start the survey</Link>
+        <p className="len">Allow about 90 minutes. Progress saves automatically, so you can stop and come back.</p>
       </div>
     </section>
   )

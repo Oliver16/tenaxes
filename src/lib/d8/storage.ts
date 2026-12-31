@@ -26,6 +26,13 @@ const prefix = (secure ? '__Host-' : '') + 'polyaxis_d8_'
 const draftCookie = prefix + 'progress'
 const resultCookie = (sessionId: string) => prefix + sessionId
 
+export async function hasPotentialDraft(): Promise<boolean> {
+  const jar = await cookies()
+  if (jar.get(draftCookie)?.value) return true
+  // Supabase SSR stores the session in a single cookie or in numbered chunks.
+  return jar.getAll().some(({ name, value }) => !!value && /^sb-.+-auth-token(?:\.\d+)?$/.test(name))
+}
+
 // Keep guest proofs server-only. The claim route uses these same cookie names
 // and verification rules so it cannot accept a UUID or a client-supplied hash.
 export const claimStorage = {
@@ -44,6 +51,14 @@ async function userId() {
   // A failed verification should never silently write an account draft as a guest.
   if (error && error.name !== 'AuthSessionMissingError') throw new Error('Unable to verify D8 owner')
   return data.user?.id ?? null
+}
+
+// Reject a queued browser save if its signed-in account changed while offline.
+export async function sameDraftOwner(request: Request) {
+  const expected = request.headers.get('x-d8-owner')
+  if (!expected) return true
+  if (!(await hasPotentialDraft())) return expected === 'guest'
+  return expected === ((await userId()) ?? 'guest')
 }
 
 function fingerprint(key: string, proof: string) {
@@ -68,16 +83,29 @@ async function expireProof(key: string) {
 }
 
 // The session ID locates a result. It is never sufficient to authorize a read.
-export async function saveResult(answers: Answers, scores: Record<string, unknown>): Promise<string> {
+export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0): Promise<string|null> {
   const sessionId = randomUUID()
   const user = await userId()
   const key = resultCookie(sessionId)
   const proof = user ? null : randomBytes(32).toString('hex')
-  const { error } = await supabaseAdmin.from('d8_results').insert({
-    session_id: sessionId, version: STORAGE_VERSION, user_id: user,
-    guest_hash: proof ? fingerprint(key, proof) : null, answers, scores,
-  })
-  if (error) throw new Error('Unable to save D8 result')
+  const resultHash = proof ? fingerprint(key, proof) : null
+  if (revision) {
+    const draftHash = user ? null : await guestHash(draftCookie)
+    if (!user && !draftHash) return null
+    const {data,error} = await supabaseAdmin.rpc('d8_finish_draft', {
+      p_revision: revision, p_version: STORAGE_VERSION, p_user: user, p_draft_hash: draftHash,
+      p_session: sessionId, p_result_hash: resultHash, p_answers: answers, p_scores: scores,
+    })
+    if (error) throw new Error('Unable to save D8 result')
+    if (data !== true) return null
+    if (draftHash) await expireProof(draftCookie)
+  } else {
+    const { error } = await supabaseAdmin.from('d8_results').insert({
+      session_id: sessionId, version: STORAGE_VERSION, user_id: user,
+      guest_hash: resultHash, answers, scores,
+    })
+    if (error) throw new Error('Unable to save D8 result')
+  }
   if (proof) await setProof(key, proof)
   return sessionId
 }

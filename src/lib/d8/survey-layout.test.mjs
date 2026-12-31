@@ -3,6 +3,12 @@ import assert from 'node:assert/strict'
 import {questions} from './bank.ts'
 import {ladder, surveyChoices} from '../../app/d8/genome-map.ts'
 
+test('traditional morality follow-ups display their own topic heading', () => {
+  for (const suffix of ['Example', 'Funding', 'Schooling']) {
+    assert.equal(questions['CU-06/Repair/' + suffix].lead, 'How should government promote traditional moral standards?')
+  }
+})
+
 test('all D8 presentation orders preserve IDs and put non-steps last', () => {
   const counts = {ladder:0, agreement:0, multi:0, other:0}
   const cumulative = []

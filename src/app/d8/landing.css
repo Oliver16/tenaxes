@@ -17,8 +17,21 @@
 .d8l .cta:hover{background:var(--ink)}
 .d8l .cta:focus-visible{border-radius:40px}
 
-/* the pinned drawing */
-.d8l .stage{height:630vh;height:630svh}
+/* The pinned drawing. Each of the five scenes rests for --hold and changes over --gap, both in hundredths of the viewport height.
+   With a mouse nothing snaps, because snapping would pull single wheel steps back; a scene plus its change is longer than one flick. */
+.d8l{position:relative;--hold:65;--gap:50;--step:calc(var(--hold) + var(--gap));--u:1vh}
+@supports(height:1svh){.d8l{--u:1svh}}
+@media(hover:none) and (pointer:coarse){.d8l{--hold:10;--gap:66}}
+.d8l .stage{height:calc((100 + 4*var(--step) + var(--hold))*var(--u))}
+/* Snap points for touch. snap-stop holds a fling at the next scene. Scenes sit further apart than a thumb travels, or the
+   drag alone would pass one; the halfway points catch a gentle swipe so it is carried on instead of pulled back.
+   The last area covers the rest of the page, so nothing pulls back there. */
+.d8l .snaps{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.d8l .snaps i{position:absolute;left:0;width:1px;height:1px;top:calc((var(--at)*var(--step) + var(--hold)/2)*var(--u));scroll-snap-align:start;scroll-snap-stop:always}
+.d8l .snaps i:first-child{top:-400px}
+.d8l .snaps .half{scroll-snap-stop:normal}
+.d8l .snaps .rest{top:calc((4*var(--step) + var(--hold)/2)*var(--u));bottom:0;height:auto;scroll-snap-stop:normal}
+@media(hover:none) and (pointer:coarse){html.d8l-snap{scroll-snap-type:y proximity}}
 .d8l .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .d8l .pin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .d8l .scene{position:absolute;inset:0;padding:76px max(clamp(20px,4vw,60px),calc(50% - 660px)) 40px;display:flex;flex-direction:column;opacity:0;pointer-events:none}
@@ -27,13 +40,16 @@
 .d8l .stage.flat,.d8l .flat .pin{height:auto}
 .d8l .flat .pin{position:relative}
 .d8l .flat .scene{position:relative;height:max(100vh,660px);height:max(100svh,660px);inset:auto;opacity:1;pointer-events:auto}
+.d8l .flat .hero{height:100vh;height:100svh;min-height:540px}
 
 .d8l .hero{flex-direction:row;align-items:center;gap:clamp(16px,2.5vw,40px);padding-block:20px 76px}
 .d8l .h-text{flex:0 1 48%;min-width:0}
-.d8l h1{font-size:clamp(50px,7vw,99px);line-height:.92;letter-spacing:-.07em;text-wrap:wrap}
+.d8l h1{font-size:clamp(50px,6.7vw,97px);line-height:.92;letter-spacing:-.07em;text-wrap:wrap}
 .d8l .h-text>p{margin-top:clamp(20px,2.4vw,34px);max-width:31em;font-size:clamp(17px,1.4vw,20px)}
 .d8l .acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(24px,2.6vw,38px)}
 .d8l .more{font-weight:600;padding-block:8px}
+.d8l .len{font-size:14.5px;line-height:1.45;color:var(--soft)}
+.d8l .h-text>.len{font-size:14.5px;margin-top:16px;max-width:30em}
 .d8l .h-ring{flex:1 1 52%;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .d8l .h-ring .slot{container-type:size;flex:0 1 auto;aspect-ratio:1;width:100%;display:grid;place-items:center}
 .d8l .core{width:43cqmin;text-align:center;display:grid;gap:.35em;font-size:clamp(11.5px,2.4cqmin,17px);line-height:1.25;overflow-wrap:break-word}
@@ -118,9 +134,9 @@
 .d8l .home svg{display:block;width:100%;height:auto;max-height:34px;margin-bottom:8px}
 .d8l .home .shell{fill:none;stroke:var(--ink);stroke-opacity:.6;stroke-width:1.1}
 .d8l .home .here{fill:none;stroke:var(--violet);stroke-width:2.6}
-.d8l .next{margin-top:24px;border:1.5px solid var(--ink);border-radius:40px;padding:12px 22px;font-weight:600;line-height:1.2}
-.d8l .next:hover{background:var(--ink);color:#fff}
-.d8l .next:focus-visible{border-radius:40px}
+.d8l .y-tip,.d8l .y-end{margin-top:18px}
+.d8l .y-tip{color:var(--soft);font-size:15px}
+.d8l .y-end a{white-space:nowrap;font-weight:600;margin-left:.3em}
 
 /* tensions */
 .d8l .tension{background:var(--tint);padding-block:clamp(80px,11vw,160px)}
@@ -160,7 +176,8 @@
 /* privacy and close */
 .d8l .privacy .in{border-top:1px solid #b9b4cc;padding-block:clamp(56px,7vw,100px);display:grid;grid-template-columns:1.35fr 1fr;gap:24px 60px;align-items:start}
 .d8l .privacy h2{font-size:clamp(30px,3.5vw,50px);letter-spacing:-.055em;line-height:1.03;max-width:13em}
-.d8l .privacy p+p{margin-top:16px;font-weight:600}
+.d8l .privacy p+p{margin-top:14px}
+.d8l .privacy .p-more{font-weight:600}
 .d8l .close{background:#fff;position:relative;display:grid;place-items:center;overflow:hidden;padding-block:clamp(20px,3vw,50px)}
 .d8l .close>*{grid-area:1/1}
 .d8l .close svg{width:min(1060px,96vw);display:block}
@@ -170,7 +187,8 @@
 .d8l .close line.set{stroke-width:4.6}
 .d8l .c-in{width:min(500px,50vw);text-align:center}
 .d8l .c-in h2{font-size:clamp(40px,5.6vw,80px)}
-.d8l .c-in p{margin:22px 0 28px}
+.d8l .c-in p{margin:22px 0 26px}
+.d8l .c-in .len{margin:18px auto 0;max-width:27em}
 
 @media(max-width:1100px){
   .d8l .m-text{gap:12px 36px}
@@ -178,8 +196,7 @@
 }
 @media(max-width:819px){
   .d8l{font-size:16.5px}
-  .d8l .stage{height:605vh;height:605svh}
-  .d8l .hero{flex-direction:column;align-items:stretch;gap:0;padding:22px 20px 70px}
+  .d8l .hero{flex-direction:column;align-items:stretch;gap:0;padding:18px 20px 82px}
   .d8l .h-text{display:contents}
   .d8l h1{order:0;font-size:clamp(40px,14vw,84px)}
   .d8l .h-ring{order:1;flex:1 1 0;padding-top:10px;min-height:150px;margin-inline:-8px}
@@ -187,6 +204,7 @@
   .d8l .acts{order:3;margin-top:16px;justify-content:space-between;gap:8px 12px}
   .d8l .cta{font-size:17px;padding:16px 20px}
   .d8l .acts .more{font-size:15px}
+  .d8l .h-text>.len{order:4;font-size:13px;line-height:1.4;margin-top:10px;max-width:none}
   .d8l .cap{font-size:13px;padding-top:0}
   .d8l :is(.v-text,.m-text,.y-head,.y-grid,.t-grid,.m-head,.privacy .in){grid-template-columns:minmax(0,1fr)}
   .d8l .versus{padding-block:76px 60px}
@@ -214,12 +232,50 @@
   .d8l .c-in p{margin:14px 0 20px;font-size:15.5px;line-height:1.45}
 }
 @media(max-width:819px) and (max-height:700px){
-  .d8l .hero{padding:14px 20px 60px}
+  .d8l .hero{padding:12px 20px 80px}
   .d8l .core{width:49cqmin}
   .d8l .core span,.d8l .core em{display:none}
   .d8l .h-text>p{font-size:15px;margin-top:6px}
   .d8l .acts{margin-top:10px}
+  .d8l .cta{padding:14px 20px}
+  .d8l .versus{padding-block:52px 20px}
+  .d8l .v-text{gap:10px}
+  .d8l .v-text h2{font-size:31px}
+  .d8l .v-text p{font-size:14.5px;line-height:1.4}
+  .d8l .v-rows{gap:8px;padding-top:14px}
+  .d8l .v-four>div{margin-top:16px}
+  .d8l .v-all .slot{min-height:130px}
   .d8l .m-text h2{font-size:32px}
   .d8l .m-text p{font-size:14px}
+}
+@media(max-width:370px){
+  .d8l .cta{font-size:16px;padding-inline:17px}
+  .d8l .acts .more{font-size:14px}
+}
+@media(max-width:819px) and (max-height:600px){
+  .d8l .cta{font-size:16px;padding:13px 17px}
+  .d8l .acts .more{font-size:14px}
+  .d8l .h-ring{min-height:0;padding-top:4px}
+  .d8l .core{display:none}
+}
+/* short laptops */
+@media(min-width:820px) and (max-height:720px){
+  .d8l .versus{padding-block:64px 24px}
+  .d8l .v-text h2{font-size:46px}
+  .d8l .v-rows{padding-top:20px;gap:14px}
+  .d8l .hero{padding-block:8px 78px}
+}
+/* phones on their side: the page is unpinned there, and the hero has to fit under the site header */
+@media(min-width:560px) and (max-height:479px){
+  .d8l .flat .hero{height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:300px;flex-direction:row;align-items:center;gap:20px;padding-block:6px 10px}
+  .d8l .h-text{display:block;flex:0 1 52%}
+  .d8l h1{font-size:clamp(34px,5.6vw,56px)}
+  .d8l .h-text>p{font-size:14.5px;line-height:1.4;margin-top:10px}
+  .d8l .h-text>.len{font-size:12.5px;margin-top:9px}
+  .d8l .acts{margin-top:12px;justify-content:flex-start}
+  .d8l .cta{font-size:16px;padding:12px 20px}
+  .d8l .h-ring{margin:0;min-height:0;padding:0}
+  .d8l .core{width:49cqmin}
+  .d8l .core span,.d8l .core em{display:none}
 }
 @media(prefers-reduced-motion:reduce){.d8l *,.d8l *::before,.d8l *::after{transition:none!important;animation:none!important}}

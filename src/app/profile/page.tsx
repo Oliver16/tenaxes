@@ -47,7 +47,7 @@ export default async function ProfilePage() {
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-800">My Profile</h1><Link className="block my-4 font-bold text-violet-800 underline" href="/reports">View my saved results →</Link>
+              <h1 className="text-3xl font-bold text-gray-800">My Profile</h1><Link className="block my-4 font-bold text-violet-800 underline" href="/d8/history">View my saved results →</Link>
               <p className="text-gray-600 mt-1">{user.email}</p>
             </div>
             <Link

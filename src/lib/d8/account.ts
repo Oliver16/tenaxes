@@ -58,3 +58,16 @@ export async function attachGuestDraft(revision: number) {
   await auth.expireProof(auth.draftCookie)
   return true
 }
+
+export async function discardDraft(scope: 'account' | 'guest', revision: number) {
+  if (!Number.isSafeInteger(revision) || revision < 1) return false
+  const user = await auth.userId()
+  const field = scope === 'account' ? 'user_id' : 'guest_hash'
+  const owner = scope === 'account' ? user : await auth.guestHash(auth.draftCookie)
+  if (!owner) return false
+
+  const { data, error } = await supabaseAdmin.from('d8_progress').delete()
+    .eq(field, owner).eq('version', STORAGE_VERSION).eq('revision', revision).select('revision')
+  if (error) throw new Error('Draft discard failed')
+  return data?.length === 1
+}

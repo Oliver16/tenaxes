@@ -1,4 +1,4 @@
-import {listRecords,attachGuestDraft,attachGuestResult} from '@/lib/d8/account'
+import {listRecords,attachGuestDraft,attachGuestResult,discardDraft} from '@/lib/d8/account'
 import {deleteResult} from '@/lib/d8/storage'
 import {enabled,reply,failure} from '@/lib/d8/server'
 
@@ -16,8 +16,11 @@ async function change(req:Request,remove:boolean){
   if(!req.headers.get('content-type')?.startsWith('application/json'))return failure('Expected JSON',415)
   const body=await req.json().catch(()=>null)
   try{
-    if(!remove&&body?.type==='draft'){
-      return await attachGuestDraft(body.revision)?reply({ok:true}):failure('Draft changed or the account already has a draft.',409)
+    if(body?.type==='draft'){
+      if(!Number.isSafeInteger(body.revision)||body.revision<1)return failure('Invalid draft revision',400)
+      if(!remove)return await attachGuestDraft(body.revision)?reply({ok:true}):failure('Draft changed or the account already has a draft.',409)
+      if(body.scope!=='guest'&&body.scope!=='account')return failure('Invalid draft owner',400)
+      return await discardDraft(body.scope,body.revision)?reply({ok:true}):failure('Draft changed or is unavailable.',409)
     }
     if(body?.type!=='result'||typeof body.id!=='string')return failure('Invalid request',400)
     const ok=remove?await deleteResult(body.id):await attachGuestResult(body.id)

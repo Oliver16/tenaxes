@@ -1,5 +1,5 @@
 import { failure, parseWrite, reply, scoreRouted } from '@/lib/d8/server'
-import { clearProgress, fetchProgress, saveResult } from '@/lib/d8/storage'
+import { sameDraftOwner, fetchProgress, saveResult } from '@/lib/d8/storage'
 
 export const maxDuration = 30
 export async function POST(request: Request) {
@@ -7,16 +7,14 @@ export async function POST(request: Request) {
   if (input instanceof Response) return input
   let stage = 'load-progress'
   try {
+    if (!await sameDraftOwner(request)) return failure('Account changed. Reload the survey.',412)
     const draft = await fetchProgress()
     if ((draft?.revision ?? 0) !== input.revision) return failure('Progress changed in another session',409)
     stage = 'score'
     const scores = await scoreRouted(input.answers)
     stage = 'save-result'
-    const sessionId = await saveResult(input.answers,scores)
-    if (input.revision) await clearProgress(input.revision).catch(() => {
-      console.warn('d8.submit', { stage: 'clear-progress' })
-      return false
-    })
+    const sessionId = await saveResult(input.answers,scores,input.revision)
+    if (!sessionId) return failure('Progress changed in another session',409)
     return reply({sessionId},201)
   } catch (error) {
     // Only emit fixed labels. Exceptions can contain answers, URLs or owner identifiers.

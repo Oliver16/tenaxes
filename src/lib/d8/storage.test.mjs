@@ -73,8 +73,46 @@ mock.module('next/headers',{namedExports:{cookies:()=>({
   set: (key,value,opts) => jar.set(key,{value,...opts})
 })}})
 const storage = await import('./storage.ts')
-const { saveResult, fetchResult, saveProgress, fetchProgress, clearProgress } =
+const { saveResult, fetchResult, saveProgress, fetchProgress, clearProgress, hasPotentialDraft, claimStorage } =
   [storage,storage.default,storage['module.exports']].find(module=>module?.saveResult)
+
+test('survey entry checks for guest proof or a whole or chunked account session', async () => {
+  assert.equal(await hasPotentialDraft(), false)
+  jar.set('sb-test-auth-token-code-verifier', { value: 'pkce' })
+  assert.equal(await hasPotentialDraft(), false)
+  for (const name of [claimStorage.draftCookie, 'sb-test-auth-token', 'sb-test-auth-token.1']) {
+    jar.set(name, { value: 'credential' })
+    assert.equal(await hasPotentialDraft(), true, name)
+    jar.delete(name)
+    assert.equal(await hasPotentialDraft(), false, name)
+  }
+  assert.equal(state.queries, 0)
+})
+
+test('the progress endpoint uses current cookies even after an empty survey page was rendered', async () => {
+  const routeMod = await import('../../app/api/d8/progress/route.ts')
+  const { GET } = routeMod.default ?? routeMod
+  const currentMode = process.env.D8_MODE
+  process.env.D8_MODE = 'live'
+  try {
+    state.authFailure = true
+    const fresh = await GET(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':'guest'}}))
+    assert.equal(fresh.status, 200)
+    assert.equal(fresh.headers.get('cache-control'), 'private, no-store')
+    assert.deepEqual(await fresh.json(), { version: '08.9', answers: {}, revision: 0 })
+    assert.equal(state.queries, 0)
+
+    state.authFailure = false
+    const draft = await saveProgress(answers, 0)
+    const returning = await GET(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':'guest'}}))
+    assert.equal(returning.status, 200)
+    assert.equal(returning.headers.get('cache-control'), 'private, no-store')
+    assert.deepEqual(await returning.json(), { version: draft.version, answers, revision: draft.revision })
+  } finally {
+    if (currentMode === undefined) delete process.env.D8_MODE
+    else process.env.D8_MODE = currentMode
+  }
+})
 
 test('guest reads cannot mint access, and UUID or another cookie alone cannot open private answers',async()=>{
   assert.equal(await fetchResult(account),null)
@@ -185,4 +223,71 @@ test('draft transfer never overwrites an account draft or loses a stale revision
  assert.equal((await fetchProgress()).revision,original.revision)
  state.user=null
  assert.equal((await fetchProgress()).revision,guest.revision)
+})
+
+test('history discards exactly the requested draft at its current revision', async () => {
+  const guest = await saveProgress(answers, 0)
+  state.user = account
+  const accountDraft = await saveProgress({}, 0)
+  const accountResult = await saveResult(answers, scores)
+  const savedCookies = new Map(jar)
+
+  assert.equal(await history.discardDraft('account', guest.revision), false)
+  assert.equal(await history.discardDraft('guest', accountDraft.revision), false)
+  assert.equal(await history.discardDraft('guest', guest.revision + 1), false)
+
+  state.user = other
+  assert.equal(await history.discardDraft('account', accountDraft.revision), false)
+  state.user = account
+  jar.clear()
+  assert.equal(await history.discardDraft('guest', guest.revision), false)
+  savedCookies.forEach((value, key) => jar.set(key, value))
+
+  assert.equal(await history.discardDraft('guest', guest.revision), true)
+  assert.equal((await history.listRecords()).guestDraft, null)
+  assert.equal((await fetchProgress()).revision, accountDraft.revision)
+
+  const updated = await saveProgress(answers, accountDraft.revision)
+  assert.equal(await history.discardDraft('account', accountDraft.revision), false)
+  assert.equal(await history.discardDraft('account', updated.revision), true)
+  assert.equal(await fetchProgress(), null)
+  assert.equal((await history.listRecords()).records[0].id, accountResult)
+})
+
+test('history discard endpoint validates intent, scope and revision before deleting', async () => {
+  const routeMod = await import('../../app/api/d8/account/route.ts')
+  const { DELETE } = routeMod.default ?? routeMod
+  const currentMode = process.env.D8_MODE
+  process.env.D8_MODE = 'live'
+  try {
+    const draft = await saveProgress(answers, 0)
+    const url = 'https://fixture.invalid/api/d8/account'
+    const remove = (body, origin = new URL(url).origin) => DELETE(new Request(url, {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json', 'x-d8-action': 'delete', origin },
+      body: JSON.stringify(body),
+    }))
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: draft.revision }, 'https://other.invalid')).status, 403)
+    assert.equal((await remove({ type: 'draft', revision: draft.revision })).status, 400)
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: 0 })).status, 400)
+    assert.equal((await remove({ type: 'draft', scope: 'account', revision: draft.revision })).status, 409)
+    assert.equal((await fetchProgress()).revision, draft.revision)
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: draft.revision })).status, 200)
+    assert.equal(await fetchProgress(), null)
+  } finally {
+    if (currentMode === undefined) delete process.env.D8_MODE
+    else process.env.D8_MODE = currentMode
+  }
+})
+
+test('queued survey requests stay with the original owner after sign in or sign out', async () => {
+  const {sameDraftOwner} = [storage,storage.default,storage['module.exports']].find(module=>module?.sameDraftOwner)
+  const check = owner => sameDraftOwner(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':owner}}))
+  assert.equal(await check('guest'),true)
+  assert.equal(await check(account),false)
+  state.user=account
+  jar.set('sb-fixture-auth-token.0',{value:'fixture'})
+  assert.equal(await check('guest'),false)
+  assert.equal(await check(other),false)
+  assert.equal(await check(account),true)
 })

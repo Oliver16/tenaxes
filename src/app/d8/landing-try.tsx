@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { CHR, DATA, GRAD_CSS, grad, INDEX, NAMED, REGION, SIZE, START } from './landing-data'
 
 /** What the visitor set: a position on a two-ended band, the index of a named answer, or neither when it stays blank. */
@@ -19,16 +20,30 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
   const t = DATA.tries[at], [title, lo, hi] = DATA.b[t.i], named = lo === undefined, m = mine[t.i], c = CHR[t.i]
   const [A, B] = DATA.people
   const colour = (x?: Mine[number]) => (!x ? undefined : x.v !== null ? grad(x.v) : x.k !== null ? NAMED[x.k] : undefined)
-  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const timer = useRef<ReturnType<typeof setTimeout>>(), arrow = useRef(false), refocus = useRef(false)
+  // An option reached with the arrow keys is only a candidate. Enter, Space or a click sets the band.
+  const [draft, setDraft] = useState<number | null>(null)
   useEffect(() => () => clearTimeout(timer.current), [])
+  // The answered question is replaced, so whoever was in it is taken to the next one instead of losing their place.
+  useEffect(() => {
+    if (!refocus.current) return
+    refocus.current = false
+    const q = ask.current?.querySelector<HTMLElement>('input:checked') ?? ask.current?.querySelector<HTMLElement>('input')
+    q?.focus({ preventScroll: true })
+  }, [at])
   // Same as the survey: choosing an answer is the whole action. The band takes its colour, then the next question arrives.
   const choose = (o: number) => {
     const v = o === UNSURE ? null : t.o[o][1]
     onAnswer(t.i, { o, v: named ? null : v, k: named ? v : null })
-    clearTimeout(timer.current)
-    if (at < DATA.tries.length - 1) timer.current = setTimeout(() => setAt(a => (a === at ? at + 1 : a)), 1500)
+    clearTimeout(timer.current); setDraft(null)
+    if (at < DATA.tries.length - 1) timer.current = setTimeout(() => { refocus.current = !!ask.current?.querySelector('fieldset')?.contains(document.activeElement); setAt(at + 1) }, 1500)
   }
-  const go = (i: number) => { clearTimeout(timer.current); setAt(i) }
+  const pick = (o: number) => {
+    if (!arrow.current) return choose(o)
+    arrow.current = false; clearTimeout(timer.current); setDraft(o)
+  }
+  const go = (i: number) => { clearTimeout(timer.current); setDraft(null); setAt(i) }
+  const done = Object.keys(mine).length
   const say = () => {
     if (!m) return 'Blank until you answer.'
     if (m.o === UNSURE) return 'Blank, because you were not sure. A blank band says why; it is never guessed.'
@@ -43,7 +58,7 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
       <div className="in">
         <div className="y-head">
           <h2 id="y-h">One question sets one band. Try it.</h2>
-          <p>These are {DATA.tries.length} real questions from the survey. Nothing you choose here is saved.</p>
+          <p>These are {['zero', 'one', 'two', 'three', 'four', 'five'][DATA.tries.length]} real questions from the survey. Nothing you choose here is saved.</p>
         </div>
         <div className="y-grid">
           <div className="y-ask" ref={ask}>
@@ -53,13 +68,19 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
                 return <button key={x.i} type="button" aria-current={i === at ? 'step' : undefined} aria-label={'Question ' + (i + 1) + ': ' + DATA.b[x.i][0] + (mine[x.i] ? ', answered' : '')} onClick={() => go(i)}><i style={f ? { background: f, borderColor: f } : undefined} /></button>
               })}
             </div>
-            <fieldset key={t.i}>
+            <p className="sr" role="status">Question {at + 1} of {DATA.tries.length}</p>
+            <fieldset key={t.i} onKeyDown={e => {
+              arrow.current = e.key.startsWith('Arrow')
+              if (e.key === 'Enter' && e.target instanceof HTMLInputElement) { e.preventDefault(); choose(Number(e.target.value)) }
+            }}>
               <legend>{t.q}</legend>
               {[...t.o.map(x => x[0]), 'Not sure'].map((label, j) => {
                 const o = j === t.o.length ? UNSURE : j
-                return <label key={label}><input type="radio" name={'try-' + t.i} checked={m?.o === o} onChange={() => choose(o)} /><span>{label}</span></label>
+                return <label key={label}><input type="radio" name={'try-' + t.i} value={o} checked={(draft ?? m?.o) === o} onChange={() => {}} onClick={() => pick(o)} /><span>{label}</span></label>
               })}
             </fieldset>
+            {draft !== null && draft !== m?.o && <p className="y-tip" role="status">Press Enter to set this band.</p>}
+            {at === DATA.tries.length - 1 && m && <p className="y-end">{done === DATA.tries.length ? 'That is all five.' : 'You have answered ' + done + ' of the five.'} <Link href="/d8/survey">Start the survey</Link></p>}
           </div>
           <div className="y-band">
             <div className={'cell' + (colour(m) ? ' full' : '')} style={{ background: colour(m), color: inkOn(colour(m)) }} aria-live="polite"><p>{say()}</p></div>

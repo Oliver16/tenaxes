@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { hasRecoveryVerifier } from '@/lib/auth-recovery'
 
 export async function middleware(request: NextRequest) {
   if (process.env.D8_MODE === 'live' || (process.env.VERCEL_ENV === 'preview' && process.env.D8_MODE === 'preview')) {
@@ -18,6 +19,17 @@ export async function middleware(request: NextRequest) {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+  // Supabase can fall back to its configured Site URL when a redirect is not allowed.
+  const code = request.nextUrl.searchParams.get('code')
+  if (request.nextUrl.pathname === '/' && code && supabaseUrl &&
+      hasRecoveryVerifier(supabaseUrl, name => request.cookies.get(name)?.value)) {
+    const destination = new URL('/auth/recovery', request.url)
+    destination.searchParams.set('code', code)
+    return NextResponse.redirect(destination, {
+      headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' },
+    })
+  }
 
   // A missing/misconfigured Supabase environment must not take down every
   // route - session refresh is best-effort. Anonymous pages work without it.

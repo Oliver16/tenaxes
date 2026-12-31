@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
@@ -9,8 +9,8 @@ import AuthModal from './AuthModal'
 
 export default function Header() {
   const { user, profile, signOut, loading, isAdmin } = useAuth()
-  const [showAuthModal, setShowAuthModal] = useState(false)
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
+  const [authModal, setAuthModal] = useState<{ mode: 'login' | 'register', opener: HTMLButtonElement } | null>(null)
+  const brand = useRef<HTMLAnchorElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   useEffect(() => setMenuOpen(false), [pathname])
@@ -19,21 +19,15 @@ export default function Header() {
     await signOut()
   }
 
-  const openAuthModal = (mode: 'login' | 'register') => {
-    setMenuOpen(false)
-    setAuthMode(mode)
-    setShowAuthModal(true)
-  }
-
   return (
     <>
       <header className="launch-header">
         <div className="site-bar">
           <div className="site-row" data-menu-open={menuOpen}>
-              <Link href="/" className="site-brand text-xl font-bold text-gray-900" onClick={() => setMenuOpen(false)}>
+              <Link ref={brand} href="/" className="site-brand text-xl font-bold text-gray-900" onClick={() => setMenuOpen(false)}>
                 <Brand/>
               </Link>
-              <Link href="/survey" className="site-begin" onClick={() => setMenuOpen(false)}>Begin &#8599;</Link>
+              {pathname !== '/d8/survey' && <Link href="/survey" className="site-begin"  onClick={() => setMenuOpen(false)}>Begin &#8599;</Link>}
               <button className="site-menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen} aria-controls="site-navigation site-account"
                 onClick={() => setMenuOpen(v => !v)}>
@@ -43,12 +37,12 @@ export default function Header() {
               </button>
               <nav id="site-navigation" className="site-links" aria-label="Main navigation"
                 onClick={e => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false) }}>
-                <Link href="/reports/sample">Sample profile</Link>
+                <Link href="/sample">Sample profile</Link>
                 <Link href="/methodology" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                   Methodology
                 </Link>
                 {user && (
-                  <Link href="/reports" className="text-sm font-medium text-gray-700 hover:text-gray-900">
+                  <Link href="/d8/history" className="text-sm font-medium text-gray-700 hover:text-gray-900">
                     Past Results
                   </Link>
                 )}
@@ -86,13 +80,13 @@ export default function Header() {
               ) : (
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => openAuthModal('login')}
+                    onClick={event => setAuthModal({ mode: 'login', opener: event.currentTarget })}
                     className="rounded-md px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
                   >
                     Sign In
                   </button>
                   <button
-                    onClick={() => openAuthModal('register')}
+                    onClick={event => setAuthModal({ mode: 'register', opener: event.currentTarget })}
                     className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
                   >
                     Sign Up
@@ -104,12 +98,14 @@ export default function Header() {
         </div>
       </header>
 
-      <AuthModal
-        key={authMode + String(showAuthModal)}
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        defaultMode={authMode}
-      />
+      {authModal && (
+        <AuthModal
+          onClose={() => setAuthModal(null)}
+          defaultMode={authModal.mode}
+          opener={authModal.opener}
+          fallbackFocus={brand.current}
+        />
+      )}
     </>
   )
 }

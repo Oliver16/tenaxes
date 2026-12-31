@@ -70,13 +70,24 @@ export function layout(box: Box, columns: boolean, wide: number) {
   return { band, whole, unit, thick }
 }
 
+/** The largest radius a corner can take before its curve would start beyond the ends of its own sides. Mid-fold, bars are
+ *  slivers with near-flat corners, and an unchecked arcTo throws a spike across the page. */
+function round(p: Pt[], i: number, r: number): number {
+  if (r <= .3) return 0
+  const a = p[i], end = p[3 - i], side = p[i ^ 1]
+  const x1 = end[0] - a[0], y1 = end[1] - a[1], x2 = side[0] - a[0], y2 = side[1] - a[1], l1 = Math.hypot(x1, y1), l2 = Math.hypot(x2, y2)
+  if (l1 < .5 || l2 < .5) return 0
+  const half = Math.acos(Math.max(-1, Math.min(1, (x1 * x2 + y1 * y2) / (l1 * l2)))) / 2
+  return Math.min(r, Math.min(l1 / 2, l2) * Math.tan(half))
+}
 /** Traces a four-cornered shape, rounding the corners it is told to. */
 function trace(g: CanvasRenderingContext2D, p: Pt[], r: number[]) {
   const m = mixPt(p[0], p[1], .5)
   g.moveTo(m[0], m[1])
   for (let i = 1; i <= 4; i++) {
     const a = p[i % 4], b = p[(i + 1) % 4]
-    if (r[i % 4] > .3) g.arcTo(a[0], a[1], b[0], b[1], r[i % 4]); else g.lineTo(a[0], a[1])
+    const q = round(p, i % 4, r[i % 4])
+    if (q > .3) g.arcTo(a[0], a[1], b[0], b[1], q); else g.lineTo(a[0], a[1])
   }
   g.closePath()
 }
@@ -110,7 +121,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
       g.lineWidth = on ? 5 : small ? 2 : 2.75; g.strokeStyle = on ? VIOLET : INK; line(q0, q1, 1.17)
       const t = P((q0 + q1) / 2, small ? 1.44 : 1.36)
       g.fillStyle = on ? VIOLET : INK; g.font = (on ? '700 ' : '400 ') + (small ? 10.5 : 13) + 'px ' + font
-      g.fillText(String(c + 1), t[0], t[1])
+      if (R > 90) g.fillText(String(c + 1), t[0], t[1])
     }
     g.globalAlpha = 1
   }
