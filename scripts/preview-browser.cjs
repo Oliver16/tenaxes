@@ -1,4 +1,4 @@
-if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='preview/d8-account-integration'||!process.env.VERCEL_OIDC_TOKEN||Date.now()>Date.parse('2026-12-31T09:04:00Z')){console.log('BROWSER unavailable');process.exit(0)}
+if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='preview/d8-account-integration'||!process.env.VERCEL_OIDC_TOKEN||Date.now()>Date.parse('2026-12-31T18:06:00Z')){console.log('BROWSER unavailable');process.exit(0)}
 process.env.TEST_ORIGIN='https://polyaxis-fc22fc037-oliver-curtis.vercel.app'
 const {execFileSync}=require('node:child_process')
 const temp=require('node:fs').mkdtempSync('/tmp/d8-ci-')
@@ -11,7 +11,7 @@ let phase=''
 const mark=x=>{phase=x;ok(x)}
 const delay=n=>new Promise(r=>setTimeout(r,n))
 async function start(){
-const browser=await chromium.launch({args:bin.args.filter(a=>a!=='--single-process'),executablePath:await bin.executablePath(),env:{PATH:process.env.PATH,HOME:'/tmp',LD_LIBRARY_PATH:process.env.LD_LIBRARY_PATH||''}})
+ok("launch");const browser=await chromium.launch({args:bin.args.filter(a=>a!=='--single-process'),executablePath:await bin.executablePath(),env:{PATH:process.env.PATH,HOME:'/tmp',LD_LIBRARY_PATH:process.env.LD_LIBRARY_PATH||''}})
 const pages=[],issues=[],users=[]
 const admin=process.env.SUPABASE_SERVICE_ROLE_KEY?require('@supabase/supabase-js').createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{autoRefreshToken:false,persistSession:false}}):null
 async function page(width){
@@ -41,7 +41,7 @@ async function api(p,path,method='GET',body,headers={}){
  return p.evaluate(async({path,method,body,headers})=>{let r=await fetch('/api/d8/'+path,{method,headers:{'content-type':'application/json',...headers},body:body?JSON.stringify(body):undefined});return {status:r.status,data:await r.json().catch(()=>null)}},{path,method,body,headers})
 }
 async function home(p){
- await wait(p,'.d8l')
+ await wait(p,'.d8l');await p.waitForTimeout(1100)
  await fit(p,'landing')
  await p.locator('.y-ask label').first().click()
  await wait(p,'.y-nav [aria-label*="answered"]')
