@@ -5,12 +5,31 @@ export const maxDuration = 30
 export async function POST(request: Request) {
   const input = await parseWrite(request,true)
   if (input instanceof Response) return input
+  let stage = 'load-progress'
   try {
     const draft = await fetchProgress()
     if ((draft?.revision ?? 0) !== input.revision) return failure('Progress changed in another session',409)
+    stage = 'score'
     const scores = await scoreRouted(input.answers)
+    stage = 'save-result'
     const sessionId = await saveResult(input.answers,scores)
-    if (input.revision) await clearProgress(input.revision).catch(() => false)
+    if (input.revision) await clearProgress(input.revision).catch(() => {
+      console.warn('d8.submit', { stage: 'clear-progress' })
+      return false
+    })
     return reply({sessionId},201)
-  } catch { return failure('Unable to complete the assessment. Your saved progress is unchanged.',503) }
+  } catch (error) {
+    // Only emit fixed labels. Exceptions can contain answers, URLs or owner identifiers.
+    const message = error instanceof Error ? error.message : ''
+    const reason = message === 'Unable to verify D8 owner' ? 'owner-verification'
+      : message === 'Unable to save D8 result' ? 'insert'
+      : message === 'Unexpected score response' ? 'invalid-scores'
+      : message === 'Scorer unavailable' ? 'scorer-unavailable'
+      : message === 'Invalid scorer URL' || message === 'Missing deployment domain' ? 'configuration'
+      : error instanceof Error && error.name === 'TimeoutError' ? 'timeout'
+      : error instanceof TypeError && message === 'fetch failed' ? 'fetch-failed'
+      : 'unknown'
+    console.error('d8.submit', { stage, reason })
+    return failure('Unable to complete the assessment. Your saved progress is unchanged.',503)
+  }
 }
