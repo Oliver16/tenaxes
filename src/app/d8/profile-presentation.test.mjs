@@ -22,8 +22,13 @@ test('comparison labels preserve the scored evidence and keep all profiles acces
   assert.equal(result['CULT.06'].grade,'hidden')
   assert.equal(result['ECON.03'].grade,'shared')
   assert.match(result['ECON.03'].policy,/competitive elections.*constitutional reform.*Open competition/)
+  assert.doesNotMatch(result['ECON.03'].policy,/democratic direction/)
   assert.deepEqual(result.other,rows.other)
   assert.deepEqual(Object.keys(result),Object.keys(rows))
+})
+test('two rules from one family cannot outvote two opposed families',()=>{
+  const rows={'ECON.03':score('shared',['ECON.03.623','ECON.03.624'],['ECON.03.610','ECON.03.617'])}
+  assert.equal(presentProfiles({},rows)['ECON.03'].grade,'hidden')
 })
 test('fictional sample takes a complete routed path and renders every band and profile',()=>{
   assert.ok(validateAnswers(example.answers))
