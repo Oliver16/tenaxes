@@ -5,8 +5,8 @@ import Link from 'next/link'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
 import { buildGenome, isSharedPositions, personFromPositions } from './genome-model'
 import { mount } from './genome-view'
-import { ShareGenome } from './ShareGenome'
-import { type Genome } from '@/lib/d8/genome'
+import { ShareGenome, type SavedFriend } from './ShareGenome'
+import { useAuth } from '@/contexts/AuthContext'
 import './genome.css'
 
 type Result = { version: string; sessionId: string; answers: Answers; scores: Record<string, unknown>; createdAt: string }
@@ -27,9 +27,11 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const host = useRef<HTMLDivElement>(null)
-  const [friend,setFriend] = useState<Genome|null>(null)
+  const [friends,setFriends] = useState<SavedFriend[]>([])
+  const {user,loading}=useAuth()
 
   useEffect(() => {
+    if(loading)return
     const stop = new AbortController()
     setState({ kind: 'loading' })
     fetch('/api/d8/results/' + encodeURIComponent(sessionId), { signal: stop.signal, cache: 'no-store' })
@@ -42,36 +44,20 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
       })
       .catch(e => { if (!stop.signal.aborted) setState({ kind: 'error', message: e instanceof Error ? e.message : 'Something went wrong.' }) })
     return () => stop.abort()
-  }, [sessionId, attempt])
+  }, [sessionId, attempt, loading, user?.id])
 
   const result = state.kind === 'ready' ? state.result : null
   useEffect(() => {
     if (!result || !host.current) return
-    // A friend snapshot made before the genome was split (one value per old characteristic) cannot be laid over the
-    // new bands. A link in the visible-positions format (see visiblePositions in genome-model) is laid over as before.
     const { D, C } = buildGenome(result.answers, result.scores)
-    const shared: unknown = friend
-    const withFriend = isSharedPositions(shared)
-    if (withFriend) D.people.push(personFromPositions(shared, 'Your friend'))
-    const unmount = mount(host.current, D, C)
-    const selector = host.current.querySelector<HTMLSelectElement>('#cmp')
-    if (withFriend && selector) {
-      selector.value = 'p:1'
-      selector.dispatchEvent(new Event('change'))
-    }
-    return unmount
-  }, [result, friend])
+    for(const f of friends) if(isSharedPositions(f.snapshot)) D.people.push(personFromPositions(f.snapshot,f.label))
+    return mount(host.current, D, C)
+  }, [result, friends])
 
   if (state.kind === 'ready') {
     return (
       <main className="d8g">
-        <ShareGenome id={sessionId} setFriend={setFriend}/>
-        {friend && !isSharedPositions(friend as unknown) ? (
-          <div className="wrap" role="status"><div className="card"><p className="note">
-            That comparison link was made with an earlier version of the genome, so it cannot be laid over these bands.
-            Ask your friend to open their results and share a new link.
-          </p></div></div>
-        ) : null}
+        <ShareGenome id={sessionId} setFriends={setFriends}/>
         <div ref={host} />
         <p className="d8g-foot">
           Results version {state.result.version}

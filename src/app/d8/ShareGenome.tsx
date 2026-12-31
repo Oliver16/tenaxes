@@ -74,7 +74,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
      }
      if(run!==sequence.current)return
      if(!state.friends.every(f=>validGenome(f.snapshot)))throw Error()
-     account(state.signedIn);list(state.friends);setFriends?.(state.friends)
+     account(state.signedIn);list(state.friends);setFriends?.(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
      setFriend?.(state.friends[0]?.snapshot??null)
      if(state.dropped)report(state.dropped)
    }catch{
@@ -85,7 +85,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  },[setFriends,setFriend])
  useEffect(()=>{
    if(loading)return
-   setFriends?.([]);setFriend?.(null);list([]);account(null);setEnabled(false);setUrl('')
+   setFriends?.([]);setFriend?.(null);list([]);account(null);report(0);status('');setEnabled(false);setUrl('')
    const ctrl=new AbortController()
    try{
      localStorage.setItem(lastResult,id)
