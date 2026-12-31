@@ -2,6 +2,14 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
+  if (process.env.VERCEL_ENV === 'preview' && process.env.D8_MODE === 'preview') {
+    const path = request.nextUrl.pathname
+    if (path === '/' || path === '/survey') {
+      const dest = request.nextUrl.clone()
+      dest.pathname = path === '/' ? '/d8' : '/d8/survey'
+      return NextResponse.redirect(dest)
+    }
+  }
   let response = NextResponse.next({
     request: {
       headers: request.headers,

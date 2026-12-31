@@ -1,0 +1,95 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { CHR, DATA, GRAD_CSS, grad, INDEX, NAMED, REGION, SIZE, START } from './landing-data'
+
+/** What the visitor set: a position on a two-ended band, the index of a named answer, or neither when it stays blank. */
+export type Mine = Record<number, { o: number; v: number | null; k: number | null }>
+const UNSURE = -1
+/** Black or white, whichever reads better on a band's colour. */
+function inkOn(c?: string): string | undefined {
+  const m = c?.startsWith('#') ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : c?.match(/\d+/g)?.map(Number)
+  if (!m) return undefined
+  const [r, g, b] = m.map(x => { const s = x / 255; return s <= .04 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4 })
+  return .2126 * r + .7152 * g + .0722 * b > .19 ? '#17171c' : '#fff'
+}
+
+export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: number, value: Mine[number]) => void }) {
+  const [at, setAt] = useState(0), ask = useRef<HTMLDivElement>(null)
+  const t = DATA.tries[at], [title, lo, hi] = DATA.b[t.i], named = lo === undefined, m = mine[t.i], c = CHR[t.i]
+  const [A, B] = DATA.people
+  const colour = (x?: Mine[number]) => (!x ? undefined : x.v !== null ? grad(x.v) : x.k !== null ? NAMED[x.k] : undefined)
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+  useEffect(() => () => clearTimeout(timer.current), [])
+  // Same as the survey: choosing an answer is the whole action. The band takes its colour, then the next question arrives.
+  const choose = (o: number) => {
+    const v = o === UNSURE ? null : t.o[o][1]
+    onAnswer(t.i, { o, v: named ? null : v, k: named ? v : null })
+    clearTimeout(timer.current)
+    if (at < DATA.tries.length - 1) timer.current = setTimeout(() => setAt(a => (a === at ? at + 1 : a)), 1500)
+  }
+  const go = (i: number) => { clearTimeout(timer.current); setAt(i) }
+  const say = () => {
+    if (!m) return 'Blank until you answer.'
+    if (m.o === UNSURE) return 'Blank, because you were not sure. A blank band says why; it is never guessed.'
+    if (named) return m.k === null ? 'Blank, because your answer is outside the listed ones.' : t.o[m.o][0] + '.'
+    if (m.v === null) return 'Blank, because neither side is not a position.'
+    if (m.v === 0) return 'The middle position.'
+    return Math.abs(m.v) === 100 ? 'All the way to “' + (m.v > 0 ? hi : lo) + '”.' : 'Toward “' + (m.v > 0 ? hi : lo) + '”.'
+  }
+  const pin = (v: number | null, who: string, cls: string) => v === null ? null : <span className={'mark ' + cls} style={{ left: (v + 100) / 2 + '%' }}>{who}</span>
+  return (
+    <section className="try" aria-labelledby="y-h">
+      <div className="in">
+        <div className="y-head">
+          <h2 id="y-h">One question sets one band. Try it.</h2>
+          <p>These are {DATA.tries.length} real questions from the survey. Nothing you choose here is saved.</p>
+        </div>
+        <div className="y-grid">
+          <div className="y-ask" ref={ask}>
+            <div className="y-nav" role="group" aria-label="Choose a question">
+              {DATA.tries.map((x, i) => {
+                const f = colour(mine[x.i])
+                return <button key={x.i} type="button" aria-current={i === at ? 'step' : undefined} aria-label={'Question ' + (i + 1) + ': ' + DATA.b[x.i][0] + (mine[x.i] ? ', answered' : '')} onClick={() => go(i)}><i style={f ? { background: f, borderColor: f } : undefined} /></button>
+              })}
+            </div>
+            <fieldset key={t.i}>
+              <legend>{t.q}</legend>
+              {[...t.o.map(x => x[0]), 'Not sure'].map((label, j) => {
+                const o = j === t.o.length ? UNSURE : j
+                return <label key={label}><input type="radio" name={'try-' + t.i} checked={m?.o === o} onChange={() => choose(o)} /><span>{label}</span></label>
+              })}
+            </fieldset>
+          </div>
+          <div className="y-band">
+            <div className={'cell' + (colour(m) ? ' full' : '')} style={{ background: colour(m), color: inkOn(colour(m)) }} aria-live="polite"><p>{say()}</p></div>
+            <h3>{title}</h3>
+            {named
+              ? <ul className="shades" aria-label="The named answers, which have no direction">{t.o.map((x, k) => x[1] !== null && <li key={k} className={m?.k === x[1] ? 'on' : undefined}><i style={{ background: NAMED[x[1]] }} />{x[0]}</li>)}</ul>
+              : <div className="scale">
+                <div className="track" style={{ background: GRAD_CSS }}>
+                  {m && (A.v[t.i] === B.v[t.i] ? pin(A.v[t.i], 'A, B', 'a') : <>{pin(A.v[t.i], 'A', 'a')}{pin(B.v[t.i], 'B', 'b')}</>)}{pin(m?.v ?? null, 'You', 'you')}
+                </div>
+                <div className="ends"><span>{lo}</span><span>{hi}</span></div>
+              </div>}
+            <p className={'others' + (m ? '' : ' wait')}>{m ? <><b>Example A:</b> {A.r[t.i]}. <b>Example B:</b> {B.r[t.i]}.</> : 'Answer to see where the two examples stand.'}</p>
+            <div className="home">
+              <svg viewBox={'0 0 ' + (SIZE[c] * 20 + 2) + ' 30'} preserveAspectRatio="xMinYMid" aria-hidden="true">
+                <defs><clipPath id="d8l-try"><rect x="1" y="4" width={SIZE[c] * 20} height="22" rx="11" /></clipPath></defs>
+                <g clipPath="url(#d8l-try)">
+                  {Array.from({ length: SIZE[c] }, (_, k) => {
+                    const n = START[c] + k, f = colour(mine[n])
+                    return <rect key={k} x={1 + k * 20} y="4" width="20" height="22" fill={f ?? '#fff'} stroke="#dcd8e8" strokeWidth=".8" />
+                  })}
+                </g>
+                <rect className="shell" x="1" y="4" width={SIZE[c] * 20} height="22" rx="11" />
+                <rect className="here" x={1 + INDEX[t.i] * 20} y="1.5" width="20" height="27" rx="2" />
+              </svg>
+              <p>Chromosome {c + 1}, {DATA.chr[c].n}. Region: {REGION[t.i]}.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

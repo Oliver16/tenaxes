@@ -2,7 +2,7 @@
 import readingsJson from './genome-readings.json'
 
 type Spec = {
-  bands: Record<string, { slot: string; host?: string }>
+  bands: Record<string, { slot: string; host?: string; k?: string; map?: Record<string, number | null> }>
   chromosomes: { id: string; name: string; regions: { id: string; name: string; bands: string[] }[] }[]
   slots: Record<string, [string | null | undefined, string]>
 }
@@ -23,4 +23,25 @@ export function whereIs(slot: string): { band: string; chromosome: string; regio
   const id = s?.[0]
   if (!id || !Object.prototype.hasOwnProperty.call(spec.bands, id)) return undefined
   return place[spec.bands[id].host ?? id]
+}
+
+const bySlot: Record<string, { map?: Record<string, number | null>; k?: string }> = {}
+for (const b of Object.values(spec.bands)) bySlot[b.slot] = b
+
+/**
+ * For a question whose answers run in order from one end to the other: which of the shown choices are steps on that
+ * ladder. Choices that are off it ("another approach") are left out. Null when the question is not an ordered ladder.
+ */
+export function ladder(slot: string, choices: string[]): Set<string> | null {
+  const b = Object.prototype.hasOwnProperty.call(bySlot, slot) ? bySlot[slot] : undefined
+  if (!b || b.k !== 'o' || !b.map) return null
+  const map = b.map
+  const rungs = choices.filter(c => typeof map[c] === 'number')
+  const vals = rungs.map(c => map[c] as number)
+  const up = vals.every((v, i) => i === 0 || v > vals[i - 1]), down = vals.every((v, i) => i === 0 || v < vals[i - 1])
+  if (rungs.length < 3 || !(up || down)) return null
+  // the steps must sit together, in order, ahead of any off-ladder choice
+  const first = choices.indexOf(rungs[0])
+  if (!rungs.every((c, i) => choices[first + i] === c)) return null
+  return new Set(rungs)
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { choicesFor, questions, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
-import { GENOME_MAP, whereIs } from './genome-map'
+import { GENOME_MAP, ladder, whereIs } from './genome-map'
 import './survey.css'
 
 const VERSION = '08.9'
@@ -123,6 +123,8 @@ export default function Survey() {
   const q = current ? questions[current] : null
   const choices = useMemo(() => (r && current ? choicesFor(current, r.used) : []), [r, current])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
+  // answers that run in order are drawn as one joined ladder, with any off-ladder answer set apart below it
+  const rungs = useMemo(() => (q && current && !q.multi && !isScale ? ladder(current, choices) : null), [q, current, choices, isScale])
 
   // A multi-select starts from what was already chosen for this question.
   useEffect(() => {
@@ -140,6 +142,23 @@ export default function Survey() {
     const at = nr.active.indexOf(slot)
     setCursor(nr.active.slice(at + 1).find(s => nr.remaining.includes(s)) ?? nr.remaining[0] ?? null)
   }, [update])
+
+  // A single-choice answer is one tap: the choice lights up for a moment so it is seen, then the next question arrives.
+  const [pending, setPending] = useState<{ slot: string; value: Answer } | null>(null)
+  const pendingTimer = useRef<ReturnType<typeof setTimeout>>()
+  useEffect(() => () => clearTimeout(pendingTimer.current), [])
+  const choose = useCallback((slot: string, value: Answer) => {
+    if (pendingTimer.current) return
+    const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setPending({ slot, value })
+    pendingTimer.current = setTimeout(() => {
+      pendingTimer.current = undefined
+      setPending(null)
+      give(slot, value)
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    }, still ? 120 : 340)
+  }, [give])
+
 
   const toggle = useCallback((code: string) => {
     if (!q) return
@@ -203,14 +222,14 @@ export default function Survey() {
       const n = Number(e.key)
       if (Number.isInteger(n) && n >= 1 && n <= choices.length) {
         e.preventDefault()
-        if (q.multi) toggle(choices[n - 1]); else give(current, choices[n - 1])
+        if (q.multi) toggle(choices[n - 1]); else choose(current, choices[n - 1])
       } else if (e.key === 'Enter' && q.multi && picked.length) {
         e.preventDefault(); give(current, picked)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [q, current, choices, picked, reviewing, give, toggle])
+  }, [q, current, choices, picked, reviewing, give, toggle, choose])
 
   // Which bands have been read so far, for the progress map.
   const map = useMemo(() => {
@@ -239,7 +258,14 @@ export default function Survey() {
   const homeBand = here?.band
   const readBands = map.reduce((n, c) => n + c.bands.filter(b => b.read).length, 0)
   const totalBands = map.reduce((n, c) => n + c.bands.length, 0)
-  const existing = current ? answers[current] : undefined
+  const flashing = pending !== null && pending.slot === current
+  const existing = flashing && pending ? pending.value : current ? answers[current] : undefined
+  // A ladder whose steps say "Also…" is cumulative: choosing a step takes in the steps before it, back to the base step.
+  const steps = rungs ? choices.filter(c => rungs.has(c)) : []
+  const firstAlso = q ? steps.findIndex(c => /^also\b/i.test(q.options[c] ?? '')) : -1
+  const stacked = firstAlso > 0
+  const chosenAt = typeof existing === 'string' ? steps.indexOf(existing) : -1
+  const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
   const position = current ? r.active.indexOf(current) + 1 : r.active.length
 
   return (
@@ -280,7 +306,7 @@ export default function Survey() {
         {notice && <div className="d8s-notice" role="alert">{notice}</div>}
 
         {q && current ? (
-          <section className="d8s-card" aria-live="polite">
+          <section className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-live="polite">
             <p className="d8s-crumb">
               Question {position}{here ? ' · ' + here.chromosome + ' › ' + here.region : ''}
             </p>
@@ -289,12 +315,13 @@ export default function Survey() {
               <legend className="d8s-stem"><Rich text={q.stem} /></legend>
               {q.help && <p className="d8s-help"><Rich text={q.help} /></p>}
               {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
-              <div className={'d8s-options' + (isScale ? ' d8s-scale' : '')}>
+              {stacked && !q.help && <p className="d8s-note">Choose the furthest step you would go. Each step includes the ones above it, so one choice covers them all.</p>}
+              <div className={'d8s-options' + (isScale ? ' d8s-scale' : '') + (rungs ? ' d8s-ladder' : '')}>
                 {choices.map((code, i) => {
                   const on = q.multi ? picked.includes(code) : existing === code
                   return (
-                    <button key={code} type="button" className="d8s-option" aria-pressed={on}
-                      onClick={() => (q.multi ? toggle(code) : give(current, code))}>
+                    <button key={code} type="button" className={'d8s-option' + (rungs ? (rungs.has(code) ? ' d8s-rung' : ' d8s-off') : '') + (included.has(code) ? ' d8s-inc' : '')} aria-pressed={on}
+                      onClick={() => (q.multi ? toggle(code) : choose(current, code))}>
                       <span className="d8s-key" aria-hidden="true">{i + 1}</span>
                       <span><Rich text={q.options[code] ?? code} /></span>
                     </button>
@@ -305,8 +332,8 @@ export default function Survey() {
             <div className="d8s-actions">
               <button type="button" className="d8s-quiet" onClick={back} disabled={position <= 1}>← Back</button>
               <span className="d8s-grow" />
-              <button type="button" className="d8s-quiet" aria-pressed={existing === 'unsure'} onClick={() => give(current, 'unsure')}>Not sure</button>
-              <button type="button" className="d8s-quiet" aria-pressed={existing === 'skip'} onClick={() => give(current, 'skip')}>Skip</button>
+              <button type="button" className="d8s-quiet" aria-pressed={existing === 'unsure'} onClick={() => choose(current, 'unsure')}>Not sure</button>
+              <button type="button" className="d8s-quiet" aria-pressed={existing === 'skip'} onClick={() => choose(current, 'skip')}>Skip</button>
               {q.multi && <button type="button" className="d8s-primary" disabled={!picked.length} onClick={() => give(current, picked)}>Continue</button>}
               {!q.multi && existing !== undefined && r.remaining.length > 0 && <button type="button" className="d8s-primary" onClick={() => setCursor(null)}>Next open question</button>}
             </div>

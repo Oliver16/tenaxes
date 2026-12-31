@@ -27,7 +27,7 @@
 .d8s-help{font-size:14.5px;color:#443e56;margin-top:10px;padding-left:12px;border-left:3px solid #c9c0f5}
 .d8s-options{display:grid;gap:8px;margin-top:18px}
 .d8s-option{font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;background:#fff;color:#17171c;border:1px solid #18153040;border-radius:12px;padding:13px 16px;transition:background .15s,border-color .15s,box-shadow .15s}
-.d8s-option:hover{border-color:#573be4;background:#f8f6ff}
+@media(hover:hover){.d8s-option:hover{border-color:#573be4;background:#f8f6ff}}
 .d8s-option[aria-pressed=true],.d8s-option[aria-pressed=true]:hover{background:#17171c;color:#fff;border-color:#17171c}
 .d8s-key{font:600 11px ui-monospace,Consolas,monospace;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;opacity:.6;margin-top:1px}
 .d8s-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -37,7 +37,7 @@
 .d8s-grow{flex:1}
 .d8s-quiet,.d8s-primary{font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;border-radius:40px;padding:10px 18px;transition:background .15s}
 .d8s-quiet{background:#fff;color:#17171c;border:1px solid #18153044}
-.d8s-quiet:hover{background:#f1eeff}
+@media(hover:hover){.d8s-quiet:hover{background:#f1eeff}}
 .d8s-quiet[aria-pressed=true]{background:#f1eeff;border-color:#573be4}
 .d8s-primary{background:#17171c;color:#fff;border:1px solid #17171c}
 .d8s-quiet:disabled,.d8s-primary:disabled{opacity:.4;cursor:default}
@@ -47,6 +47,33 @@
 .d8s-review ol{list-style:none;margin-top:10px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #19143115}
 .d8s-review li+li{border-top:1px solid #19143112}
 .d8s-review li button{font:inherit;text-align:left;cursor:pointer;background:none;border:0;width:100%;padding:11px 16px;display:grid;gap:3px;color:#17171c}
-.d8s-review li button:hover{background:#f8f6ff}
+@media(hover:hover){.d8s-review li button:hover{background:#f8f6ff}}
 .d8s-review small{color:#59556c;font-size:13px}
 @media(prefers-reduced-motion:reduce){.d8s *{transition:none!important}}
+
+.d8s-option[aria-pressed=true]{transition:background .12s ease,color .12s ease,border-color .12s ease}
+.d8s-busy .d8s-option,.d8s-busy .d8s-quiet{pointer-events:none}
+.d8s-busy .d8s-option:not([aria-pressed=true]),.d8s-busy .d8s-quiet:not([aria-pressed=true]){opacity:.45;transition:opacity .15s ease}
+.d8s-option:active{transform:scale(.99)}
+@media(prefers-reduced-motion:reduce){.d8s-option,.d8s-quiet{transition:none!important}.d8s-option:active{transform:none}}
+
+/* ordered answers: one joined ladder with a rail; an answer that is off the ladder sits apart below */
+.d8s-ladder{gap:0}
+.d8s-ladder .d8s-rung{border-radius:0;margin-top:-1px;position:relative;padding-left:34px}
+.d8s-ladder .d8s-rung:first-child{margin-top:0;border-radius:12px 12px 0 0}
+.d8s-ladder .d8s-rung:has(+ .d8s-off),.d8s-ladder .d8s-rung:last-child{border-radius:0 0 12px 12px}
+.d8s-ladder .d8s-rung::before{content:"";position:absolute;left:17px;top:0;bottom:0;width:2px;background:#cfcbe0}
+.d8s-ladder .d8s-rung:first-child::before{top:50%}
+.d8s-ladder .d8s-rung:has(+ .d8s-off)::before,.d8s-ladder .d8s-rung:last-child::before{bottom:50%}
+.d8s-ladder .d8s-rung::after{content:"";position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;border:2px solid #8a869c;box-sizing:border-box}
+.d8s-ladder .d8s-rung[aria-pressed=true]{z-index:1}
+.d8s-ladder .d8s-rung[aria-pressed=true]::before{background:#6b6788}
+.d8s-ladder .d8s-rung[aria-pressed=true]::after{background:#fff;border-color:#fff}
+.d8s-ladder .d8s-rung .d8s-key{display:none}
+.d8s-ladder .d8s-rung{grid-template-columns:minmax(0,1fr)}
+.d8s-ladder .d8s-off{margin-top:14px}
+.d8s-ladder .d8s-off + .d8s-off{margin-top:8px}
+.d8s-ladder .d8s-inc{background:#ecebf3;border-color:#18153040}
+.d8s-ladder .d8s-inc::before{background:#6b6788}
+.d8s-ladder .d8s-inc::after{background:#17171c;border-color:#17171c}
+.d8s-busy .d8s-option.d8s-inc{opacity:1!important}

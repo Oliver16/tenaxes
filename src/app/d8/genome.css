@@ -295,6 +295,82 @@
 .d8g .lgd{display:flex;flex-wrap:wrap;margin-top:6px}
 .d8g .mbw .cc{margin:0 10px 2px 0}
 .d8g .seg{flex-wrap:wrap}
+.d8g .how>summary{font-size:14px;display:flex;align-items:center;min-height:44px;gap:8px;list-style:none}
+.d8g .how>summary::-webkit-details-marker{display:none}
+.d8g .how>summary::before{content:'+';font:600 16px ui-monospace,Consolas,monospace;width:12px}
+.d8g .how[open]>summary::before{content:'–'}
+.d8g .how{margin-top:4px}
+.d8g .how .note:first-of-type{margin-top:0}
+.d8g .ckl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 14px}
+.d8g .ckl button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;font-size:13.5px;line-height:1.2;border-top:1px solid #19143118}
+.d8g .ckl b{font:600 13px ui-monospace,Consolas,monospace;min-width:18px}
+.d8g .ckl button:focus-visible{outline:3px solid #8675df}
+@media(max-width:700px){.d8g .wrap{padding:28px 12px 56px}
+.d8g .d8g-foot{padding-left:16px;padding-right:16px}
+.d8g h1{font-size:clamp(36px,10.6vw,52px)}
+.d8g .row{flex-direction:column;align-items:stretch;gap:14px;margin:20px 0 12px}
+.d8g .row label{flex:none}
+.d8g .row select,.d8g .row input{height:46px;font-size:16px;padding:0 14px;text-overflow:ellipsis}
+.d8g .row label>span+span{grid-template-columns:1fr 1fr!important}
+.d8g #seg{order:-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid #18153044;border-radius:40px;padding:3px}
+.d8g #seg button{border:0;padding:0;min-height:44px;font-size:14.5px;background:transparent}
+.d8g #seg button[aria-pressed=true]{background:#18171d}
+.d8g .card{padding:18px 12px}
+.d8g #karyo.m{min-width:0;margin-top:14px}
+.d8g .mrow{cursor:pointer;border-top:1px solid #19143118;padding:2px 0 4px;-webkit-tap-highlight-color:#573be418}
+.d8g .mrow svg{display:block;width:100%;height:auto}
+.d8g .mhd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:30px;font-size:14px;line-height:1.2}
+.d8g .mhd:focus-visible{outline:3px solid #8675df}
+.d8g .mhd b{font:600 13px ui-monospace,Consolas,monospace;min-width:18px}
+.d8g .mhd span{flex:1;font-weight:600}
+.d8g .mhd small{font-size:12px;color:#6d6982}
+.d8g .mhd i{font-style:normal;color:#8a869c;font-size:17px;line-height:1}
+.d8g #karyo.m .bd,.d8g #karyo.m .bd:hover,.d8g #karyo.m .bd.cur{stroke:#fff;stroke-width:.7;filter:none;transition:none}
+.d8g #karyo.m .bd[stroke="#8f8aa6"]{stroke:#8f8aa6;stroke-width:1}
+.d8g #karyo.m .rg .ol,.d8g #karyo.m .rg.sel .ol{stroke:#573be4;stroke-width:1.4;stroke-dasharray:3 2.5}
+.d8g #ringsvg,.d8g #tring{margin-top:4px}
+.d8g #ringsvg text{font-size:18px}
+.d8g #ringsvg text.rn,.d8g #tring text.rn{font-size:25px;letter-spacing:0;fill:#17171c}
+.d8g #ringsvg{touch-action:manipulation}
+.d8g .zbg{backdrop-filter:none;animation:none}
+.d8g .zbox{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0 16px calc(28px + env(safe-area-inset-bottom));animation:none;overscroll-behavior:contain}
+.d8g .zbar{gap:6px;margin:0 -16px 14px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 16px}
+.d8g .zbar button{width:44px;height:44px;flex:none;box-sizing:border-box}
+.d8g .zbar .crumb{font-size:11px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0}
+.d8g #zoom.l1 [data-z=back]{display:none}
+.d8g #zoom.l2 .zbar{padding-left:10px}
+.d8g #zoom .cl button,.d8g #zoom.l2 #detail,.d8g #zoom.l1.bk #cat,.d8g .tbody,.d8g .pbody,.d8g .fd{animation:none}
+.d8g #zoom #cat>.k,.d8g #zoom #detail>.crumb{display:none}
+.d8g .rtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}
+.d8g .rtabs button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 8px;border-radius:12px;border:1px solid #18153030;font-size:13px;font-weight:600;line-height:1.2}
+.d8g .rtabs button:last-child:nth-child(odd){grid-column:1/-1}
+.d8g .rtabs button[aria-pressed=true]{background:#18171d;color:#fff;border-color:#18171d}
+.d8g .rtabs button:focus-visible{outline:3px solid #8675df}
+.d8g #zoom .cl button{box-sizing:border-box;grid-template-columns:34px minmax(0,1fr);gap:6px 12px;padding:13px 6px;min-height:56px;font-size:15px}
+.d8g #zoom .cl button>.n{display:none}
+.d8g #zoom .cl .mbw{grid-column:2;padding-top:0}
+.d8g #zoom .cl .mb{display:block}
+.d8g #zoom .mbl{font-size:12.5px}
+.d8g .more>summary,.d8g .zpane summary{min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.d8g .zpane summary::-webkit-details-marker{display:none}
+.d8g .zpane summary::before{content:'+';font:600 16px ui-monospace,Consolas,monospace;width:12px;flex:none}
+.d8g .zpane details[open]>summary::before{content:'–'}
+.d8g .trow>summary{grid-template-columns:30px minmax(0,1fr) 14px;min-height:56px}
+.d8g .trow>summary>span:nth-child(3){display:none}
+.d8g .trow{scroll-margin-top:12px}
+.d8g .tt small{white-space:normal}
+.d8g .lnk{min-height:44px;display:inline-flex;align-items:center}
+.d8g .tsum{gap:8px}
+.d8g .tsum>div{padding:12px 14px}
+.d8g .tfil{gap:8px}
+.d8g .tfil>.k{width:100%}
+.d8g .tfil button{min-height:44px;padding:0 15px;font-size:14px}
+.d8g .tfil select{height:44px;font-size:16px;flex:1;min-width:150px;padding:0 14px}
+.d8g .mtiles{gap:8px}
+.d8g .mtiles button:last-child:nth-child(odd){grid-column:1/-1}
+.d8g .pgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+.d8g .pill{min-height:44px}
+.d8g .pcard>summary{min-height:44px}}
 /* page chrome that lives outside the renderer */
 .d8g .wrap{padding-top:44px}
 .d8g .d8g-foot{max-width:1180px;margin:-40px auto 0;padding:0 clamp(16px,4vw,40px) 40px;font-size:12.5px;color:#6d6982}
