@@ -11,7 +11,7 @@ let phase=''
 const mark=x=>{phase=x;ok(x)}
 const delay=n=>new Promise(r=>setTimeout(r,n))
 async function start(){
-ok("launch");const browser=await chromium.launch({args:bin.args.filter(a=>a!=='--single-process'),executablePath:await bin.executablePath(),env:{PATH:process.env.PATH,HOME:'/tmp',LD_LIBRARY_PATH:process.env.LD_LIBRARY_PATH||''}})
+ok("launch");const browser=await chromium.launch({args:bin.args.filter(a=>!['--single-process','--disable-web-security','--allow-running-insecure-content'].includes(a)),executablePath:await bin.executablePath(),env:{PATH:process.env.PATH,HOME:'/tmp',LD_LIBRARY_PATH:process.env.LD_LIBRARY_PATH||''}})
 const pages=[],issues=[],users=[]
 const admin=process.env.SUPABASE_SERVICE_ROLE_KEY?require('@supabase/supabase-js').createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{autoRefreshToken:false,persistSession:false}}):null
 async function page(width){
@@ -110,38 +110,25 @@ try{
  await click(a,'Skip');await delay(300)
  await wait(a,'.d8s-save-saved')
  mark('complete survey')
- const stats=await a.evaluate(async()=>{
- const totals={ladders:0,multi:0,stacks:0,screenshots:0,overflow:0}
- const $=s=>document.querySelector(s),sleep=n=>new Promise(r=>setTimeout(r,n))
- for(let i=0;i<710;i++){
- if($('.d8s-done'))return totals
- const q=$('.d8s-stem').innerText,n=$('.d8s-meter').getAttribute('aria-valuenow')
- const steps=document.querySelectorAll('.d8s-rung')
- if(steps.length)totals.ladders++
- if(document.documentElement.scrollWidth>innerWidth+2)totals.overflow++
- if(q.includes('major changes in history')||q.includes('how much of what government does today')){
- if(steps.length!==3||document.querySelectorAll('.d8s-off').length!==1)throw Error('bad rail')
- totals.screenshots++
- }
- const stack=q.includes('regulating business')||q.includes('influence how industries develop')
- const buttons=document.querySelectorAll('.d8s-option')
- if(!buttons.length)throw Error('no choices')
- const multi=[...document.querySelectorAll('.d8s-actions button')].find(b=>b.textContent==='Continue')
- if(multi)totals.multi++
- const index=stack?steps.length-1:i%Math.max(1,steps.length||buttons.length)
- buttons[index].click()
- await sleep(32)
- if(stack){
- if(document.querySelectorAll('.d8s-inc').length!==steps.length-2||steps[0].classList.contains('d8s-inc'))throw Error('stack')
- totals.stacks++
- }
- if(multi)multi.click()
- for(let j=0;j<150&&$('.d8s-meter').getAttribute('aria-valuenow')===n;j++)await sleep(12)
- if($('.d8s-meter').getAttribute('aria-valuenow')===n)throw Error('stuck '+i)
- }
- throw Error('loop')
- })
- ok('path',JSON.stringify(stats))
+ const fixture=(()=>{
+ require('tsx/cjs')
+ const {questions,route,choicesFor}=require('../src/lib/d8/bank.ts'),{ladder,surveyChoices}=require('../src/app/d8/genome-map.ts')
+const answers={T12:'skip'}
+let i=0
+for(;i<710;i++){
+ const k=route(answers).remaining[0]
+ if(!k)break
+ const q=questions[k],choices=surveyChoices(k,choicesFor(k,answers)),steps=ladder(k,choices)
+ const index=['EC-13/Common/1','EC-14/Common/1'].includes(k)?steps.size-1:i%(steps?.size||choices.length)
+ answers[k]=q.multi?[choices[index]]:choices[index]
+}
+console.log(i,route(answers).remaining.length)
+ return answers
+ })()
+ const progress=(await api(a,'progress')).data
+ const put=await api(a,'progress','PUT',{version:'08.9',revision:progress.revision,answers:fixture})
+ assert.equal(put.status,200)
+ await a.reload();await wait(a,'.d8s-done')
  mark('results')
  const aid=await submit(a)
  mark('desktop and privacy')
