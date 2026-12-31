@@ -2,16 +2,20 @@
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {useEffect,useState} from 'react'
+import {useAuth} from '@/contexts/AuthContext'
 type Draft={revision:number,date:string}
 type History={signedIn:boolean,records:{id:string,date:string,guest:boolean}[],guestDraft:Draft|null,accountDraft:Draft|null}
 
 export default function D8Account({sessionId,compact=false}:{sessionId?:string,compact?:boolean}){
+ const {user,loading}=useAuth()
  const [data,setData]=useState<History|null>(null)
  const [busy,setBusy]=useState(false)
  const [notice,setNotice]=useState('')
  const [reload,refresh]=useState(0)
  const router=useRouter()
  useEffect(()=>{
+   if(loading)return
+   setData(null)
    const c=new AbortController()
    fetch('/api/d8/account',{cache:'no-store',signal:c.signal}).then(async res=>{
      if(!res.ok)throw Error()
@@ -19,7 +23,7 @@ export default function D8Account({sessionId,compact=false}:{sessionId?:string,c
      if(!c.signal.aborted)setData(result)
    }).catch(()=>{if(!c.signal.aborted)setNotice('Could not load saved genomes. Please reload.')})
    return ()=>c.abort()
- },[reload,sessionId])
+ },[reload,sessionId,user?.id,loading])
  async function change(action:'delete'|'attach',id?:string){
    if(action==='delete'&&!window.confirm('Permanently delete this result and revoke its comparison link?'))return
    setBusy(true)

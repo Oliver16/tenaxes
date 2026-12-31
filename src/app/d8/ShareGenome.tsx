@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, useRef, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { useRouter } from 'next/navigation'
+import { useAuth } from '@/contexts/AuthContext'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
 
 const pending='d8.compare.token'
@@ -44,6 +45,7 @@ async function request(method:string,body?:unknown):Promise<List>{
 }
 type Props={id:string,setFriends?:Dispatch<SetStateAction<SavedFriend[]>>,setFriend?:Dispatch<SetStateAction<Genome|null>>}
 export function ShareGenome({id,setFriend,setFriends}:Props){
+ const {user,loading}=useAuth()
  const [friends,list]=useState<SavedFriend[]>([])
  const [signedIn,account]=useState<boolean|null>(null)
  const [code,codeInput]=useState('')
@@ -82,6 +84,8 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
    }
  },[setFriends,setFriend])
  useEffect(()=>{
+   if(loading)return
+   setFriends?.([]);setFriend?.(null);list([]);account(null);setEnabled(false);setUrl('')
    const ctrl=new AbortController()
    try{
      localStorage.setItem(lastResult,id)
@@ -101,8 +105,9 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
    const sync=(event:StorageEvent)=>{if(event.key===localKey)void refresh()}
    window.addEventListener('pageshow',resume);window.addEventListener('storage',sync)
    document.addEventListener('visibilitychange',resume)
-   return ()=>{ctrl.abort();sequence.current++;window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
- },[id,base,refresh])
+   const invalidate=()=>{sequence.current+=1}
+   return ()=>{ctrl.abort();invalidate();window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
+ },[id,base,refresh,user?.id,loading,setFriend,setFriends])
  async function update(remove?:string){
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
