@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/preview-browser.cjs && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "test": "node --conditions=react-server --experimental-test-module-mocks --import tsx --test",

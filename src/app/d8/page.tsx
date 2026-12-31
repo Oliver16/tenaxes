@@ -1,3 +1,11 @@
+import type { Metadata } from 'next'
 import Landing from './Landing'
-export const metadata = {title:'Polyaxis — Your belief genome',description:'Explore your political beliefs, see where they differ and compare with friends.'}
-export default function Page(){return <Landing />}
+
+const title = 'Polyaxis: map your belief genome'
+const description = 'A political assessment that reads 412 separate beliefs and draws each one, then shows you your tensions, your matches and where you differ from someone else.'
+
+export const metadata: Metadata = { title, description, openGraph: { title, description, type: 'website' } }
+
+export default function Page() {
+  return <Landing />
+}
