@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { choicesFor, questions, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
-import { GENOME_MAP, ladder, whereIs } from './genome-map'
+import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 
 const VERSION = '08.9'
@@ -121,7 +121,7 @@ export default function Survey() {
   const r = useMemo(() => tryRoute(answers), [answers])
   const current = r ? (cursor && r.active.includes(cursor) ? cursor : r.remaining[0] ?? null) : null
   const q = current ? questions[current] : null
-  const choices = useMemo(() => (r && current ? choicesFor(current, r.used) : []), [r, current])
+  const choices = useMemo(() => (r && current ? surveyChoices(current, choicesFor(current, r.used)) : []), [r, current])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
   // answers that run in order are drawn as one joined ladder, with any off-ladder answer set apart below it
   const rungs = useMemo(() => (q && current && !q.multi && !isScale ? ladder(current, choices) : null), [q, current, choices, isScale])
@@ -315,7 +315,7 @@ export default function Survey() {
               <legend className="d8s-stem"><Rich text={q.stem} /></legend>
               {q.help && <p className="d8s-help"><Rich text={q.help} /></p>}
               {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
-              {stacked && !q.help && <p className="d8s-note">Choose the furthest step you would go. Each step includes the ones above it, so one choice covers them all.</p>}
+              {stacked && !q.help && <p className="d8s-note">Choose one step. Each “Also” choice includes the basic rules and any earlier “Also” steps.</p>}
               <div className={'d8s-options' + (isScale ? ' d8s-scale' : '') + (rungs ? ' d8s-ladder' : '')}>
                 {choices.map((code, i) => {
                   const on = q.multi ? picked.includes(code) : existing === code
@@ -323,7 +323,7 @@ export default function Survey() {
                     <button key={code} type="button" className={'d8s-option' + (rungs ? (rungs.has(code) ? ' d8s-rung' : ' d8s-off') : '') + (included.has(code) ? ' d8s-inc' : '')} aria-pressed={on}
                       onClick={() => (q.multi ? toggle(code) : choose(current, code))}>
                       <span className="d8s-key" aria-hidden="true">{i + 1}</span>
-                      <span><Rich text={q.options[code] ?? code} /></span>
+                      <span><Rich text={q.options[code] ?? code} />{included.has(code) && <small className="d8s-included">Included</small>}</span>
                     </button>
                   )
                 })}

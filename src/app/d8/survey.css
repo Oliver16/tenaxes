@@ -77,3 +77,6 @@
 .d8s-ladder .d8s-inc::before{background:#6b6788}
 .d8s-ladder .d8s-inc::after{background:#17171c;border-color:#17171c}
 .d8s-busy .d8s-option.d8s-inc{opacity:1!important}
+
+.d8s-included{display:block;font-size:.78em;font-weight:600;color:#443b68}
+.d8s-ladder .d8s-off .d8s-key{visibility:hidden}
