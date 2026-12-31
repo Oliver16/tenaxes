@@ -3,7 +3,6 @@ import styles from './dashboard.module.css'
 const pages = [
   ['Analytics', '/admin', 'Survey analytics'],
   ['Users', '/admin/users', 'User management'],
-  ['Inbox', '/admin/inbox', 'Support inbox'],
   ['Questions', '/admin/questions', 'Question management'],
 ] as const
 export function AdminHeading({ active }: { active: (typeof pages)[number][0] }) {

@@ -12,10 +12,8 @@ export default function Privacy(){
     <h2>What a comparison reveals</h2>
     <p>Anyone with a comparison link can open it and forward it. Each of the 412 bands comes from one question. Someone reading your positions may be able to reconstruct nearly every answer shown. A preview or downloaded image may also reveal positions.</p>
     <p>Links expire after 30 days. Revoking or replacing a link stops future access through it. Copies, screenshots and cached previews may remain. Guest friend labels and links are stored in this browser. Signed-in friend labels and references are saved to your account.</p>
-    <h2>Contact messages</h2>
-    <p>We store your reply email and message in a private admin inbox until removed. To limit spam we also store a keyed digest of the network address and submission minute.</p>
     <h2>Managing your information</h2>
     <p>Use <a href="/d8/history">your history</a> to discard a draft or delete a result. Completing the survey normally clears its draft. Saved results remain until deleted. Expiry of a link or cookie does not itself erase stored records. Backups and operational logs may outlast deletion.</p>
-    <p>For account deletion, older records or privacy questions, <a href="/contact">contact Polyaxis</a>. We may need to verify ownership. Do not include answers, passwords or comparison links.</p>
+    <p>For account deletion, older records or privacy questions, email <a href="mailto:help@polyaxis.org">help@polyaxis.org</a>. We may need to verify ownership. Do not include answers, passwords or comparison links.</p>
   </InfoPage>
 }

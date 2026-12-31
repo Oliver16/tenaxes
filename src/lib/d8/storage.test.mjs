@@ -215,3 +215,29 @@ test('history discards exactly the requested draft at its current revision', asy
   assert.equal(await fetchProgress(), null)
   assert.equal((await history.listRecords()).records[0].id, accountResult)
 })
+
+test('history discard endpoint validates intent, scope and revision before deleting', async () => {
+  const routeMod = await import('../../app/api/d8/account/route.ts')
+  const { DELETE } = routeMod.default ?? routeMod
+  const currentMode = process.env.D8_MODE
+  process.env.D8_MODE = 'live'
+  try {
+    const draft = await saveProgress(answers, 0)
+    const url = 'https://fixture.invalid/api/d8/account'
+    const remove = (body, origin = new URL(url).origin) => DELETE(new Request(url, {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json', 'x-d8-action': 'delete', origin },
+      body: JSON.stringify(body),
+    }))
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: draft.revision }, 'https://other.invalid')).status, 403)
+    assert.equal((await remove({ type: 'draft', revision: draft.revision })).status, 400)
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: 0 })).status, 400)
+    assert.equal((await remove({ type: 'draft', scope: 'account', revision: draft.revision })).status, 409)
+    assert.equal((await fetchProgress()).revision, draft.revision)
+    assert.equal((await remove({ type: 'draft', scope: 'guest', revision: draft.revision })).status, 200)
+    assert.equal(await fetchProgress(), null)
+  } finally {
+    if (currentMode === undefined) delete process.env.D8_MODE
+    else process.env.D8_MODE = currentMode
+  }
+})

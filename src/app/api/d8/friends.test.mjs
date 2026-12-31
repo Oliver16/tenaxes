@@ -73,7 +73,8 @@ test('saved friends resolve fresh, isolate accounts, drop revoked or expired inv
  assert.deepEqual((await list()).dropped,[])
  assert.equal((await POST(req({code,label:'Alex'}))).status,404)
  invites[0].expires_at='2000-01-01'
- assert.deepEqual(await list(),{signedIn:true,dropped:[{id:friends[0].id,label:'Oliver'}],friends:[]})
+ const expiredId=friends[0].id
+ assert.deepEqual(await list(),{signedIn:true,dropped:[{id:expiredId,label:'Oliver'}],friends:[]})
  assert.equal(friends.length,0)
  account=null
  assert.deepEqual((await (await POST(req(guest))).json()).dropped,[{id:guest.resolve[0].id,label:'Alex'}])

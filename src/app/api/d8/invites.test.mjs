@@ -22,7 +22,8 @@ test('consent, owner isolation, recovery, rotation, expiry and revocation',async
  process.env.D8_MODE='preview'
  process.env.D8_SHARING='off'
  process.env.D8_INVITE_SECRET='invite-test-secret-with-32-characters'
- t.mock.method(Date,'now',()=>Date.parse('2099-01-01T00:00:00Z'))
+ let now=Date.parse('2099-01-01T00:00:00Z')
+ t.mock.method(Date,'now',()=>now)
  const create=()=>POST(req('create'),ctx)
  const recover=()=>POST(req('recover'),ctx)
  const status=async()=>await (await GET(req(''),ctx)).json()
@@ -61,12 +62,14 @@ test('consent, owner isolation, recovery, rotation, expiry and revocation',async
  assert.equal((await invite(second)).status,404)
  owner=true
  assert.equal((await recover()).status,404)
+ now+=2
  const third=(await (await create()).json()).token
- assert.notEqual(third,second)
+ assert(![first,second].includes(third))
  assert.equal((await DELETE(req('revoke'),ctx)).status,200)
  assert.equal((await recover()).status,404)
  assert.equal((await invite(third)).status,404)
  const legacy='a'.repeat(64)
+ now+=1
  await create()
  row.token_hash=createHash('sha256').update(legacy).digest('hex')
  assert.deepEqual(await status(),{expiresAt:row.expires_at,recoverable:false})
