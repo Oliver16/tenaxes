@@ -32,7 +32,7 @@ function answerLabel(slot: string, v: Answer): string {
   return (Array.isArray(v) ? v : [v]).map(c => q.options[c] ?? c).join(' · ')
 }
 
-export default function Survey() {
+export default function Survey({ showFirstQuestion }: { showFirstQuestion: boolean }) {
   const router = useRouter()
   const [phase, setPhase] = useState<'loading' | 'ready' | 'failed'>('loading')
   const [answers, setAnswers] = useState<Answers>({})
@@ -215,7 +215,7 @@ export default function Survey() {
 
   // Number keys choose an option; Enter confirms a multi-select.
   useEffect(() => {
-    if (!q || !current || reviewing) return
+    if (phase !== 'ready' || !q || !current || reviewing) return
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       if (e.metaKey || e.ctrlKey || e.altKey || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
@@ -229,7 +229,7 @@ export default function Survey() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [q, current, choices, picked, reviewing, give, toggle, choose])
+  }, [phase, q, current, choices, picked, reviewing, give, toggle, choose])
 
   // Which bands have been read so far, for the progress map.
   const map = useMemo(() => {
@@ -241,7 +241,8 @@ export default function Survey() {
     }))
   }, [r])
 
-  if (phase === 'loading') return <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1><div className="d8s-card" role="status">Loading your progress…</div></div></main>
+  const checkingProgress = phase === 'loading'
+  if (checkingProgress && !showFirstQuestion) return <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1><div className="d8s-card" role="status">Loading your progress…</div></div></main>
   if (phase === 'failed' || !r) {
     return (
       <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1>
@@ -282,7 +283,7 @@ export default function Survey() {
           <p className="d8s-count">
             <b>{answered}</b> answered · <b>{r.remaining.length}</b> open now · {readBands} of {totalBands} bands read
             <span className={'d8s-save d8s-save-' + save} aria-live="polite">
-              {save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : save === 'error' ? 'Not saved' : ''}
+              {checkingProgress ? 'Checking for saved progress…' : save === 'saving' ? 'Saving…' : save === 'saved' ? 'Saved' : save === 'error' ? 'Not saved' : ''}
               {save === 'error' && <button type="button" onClick={() => { void flush() }}>Retry</button>}
             </span>
           </p>
@@ -311,7 +312,7 @@ export default function Survey() {
               Question {position}{here ? ' · ' + here.chromosome + ' › ' + here.region : ''}
             </p>
             {q.lead && <p className="d8s-lead"><Rich text={q.lead} /></p>}
-            <fieldset>
+            <fieldset disabled={checkingProgress}>
               <legend className="d8s-stem"><Rich text={q.stem} /></legend>
               {q.help && <p className="d8s-help"><Rich text={q.help} /></p>}
               {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
@@ -330,11 +331,11 @@ export default function Survey() {
               </div>
             </fieldset>
             <div className="d8s-actions">
-              <button type="button" className="d8s-quiet" onClick={back} disabled={position <= 1}>← Back</button>
+              <button type="button" className="d8s-quiet" onClick={back} disabled={checkingProgress || position <= 1}>← Back</button>
               <span className="d8s-grow" />
-              <button type="button" className="d8s-quiet" aria-pressed={existing === 'unsure'} onClick={() => choose(current, 'unsure')}>Not sure</button>
-              <button type="button" className="d8s-quiet" aria-pressed={existing === 'skip'} onClick={() => choose(current, 'skip')}>Skip</button>
-              {q.multi && <button type="button" className="d8s-primary" disabled={!picked.length} onClick={() => give(current, picked)}>Continue</button>}
+              <button type="button" className="d8s-quiet" aria-pressed={existing === 'unsure'} disabled={checkingProgress} onClick={() => choose(current, 'unsure')}>Not sure</button>
+              <button type="button" className="d8s-quiet" aria-pressed={existing === 'skip'} disabled={checkingProgress} onClick={() => choose(current, 'skip')}>Skip</button>
+              {q.multi && <button type="button" className="d8s-primary" disabled={checkingProgress || !picked.length} onClick={() => give(current, picked)}>Continue</button>}
               {!q.multi && existing !== undefined && r.remaining.length > 0 && <button type="button" className="d8s-primary" onClick={() => setCursor(null)}>Next open question</button>}
             </div>
           </section>

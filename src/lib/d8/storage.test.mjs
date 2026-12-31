@@ -73,8 +73,21 @@ mock.module('next/headers',{namedExports:{cookies:()=>({
   set: (key,value,opts) => jar.set(key,{value,...opts})
 })}})
 const storage = await import('./storage.ts')
-const { saveResult, fetchResult, saveProgress, fetchProgress, clearProgress } =
+const { saveResult, fetchResult, saveProgress, fetchProgress, clearProgress, hasPotentialDraft, claimStorage } =
   [storage,storage.default,storage['module.exports']].find(module=>module?.saveResult)
+
+test('survey entry checks for guest proof or a whole or chunked account session', async () => {
+  assert.equal(await hasPotentialDraft(), false)
+  jar.set('sb-test-auth-token-code-verifier', { value: 'pkce' })
+  assert.equal(await hasPotentialDraft(), false)
+  for (const name of [claimStorage.draftCookie, 'sb-test-auth-token', 'sb-test-auth-token.1']) {
+    jar.set(name, { value: 'credential' })
+    assert.equal(await hasPotentialDraft(), true, name)
+    jar.delete(name)
+    assert.equal(await hasPotentialDraft(), false, name)
+  }
+  assert.equal(state.queries, 0)
+})
 
 test('guest reads cannot mint access, and UUID or another cookie alone cannot open private answers',async()=>{
   assert.equal(await fetchResult(account),null)

@@ -26,6 +26,13 @@ const prefix = (secure ? '__Host-' : '') + 'polyaxis_d8_'
 const draftCookie = prefix + 'progress'
 const resultCookie = (sessionId: string) => prefix + sessionId
 
+export async function hasPotentialDraft(): Promise<boolean> {
+  const jar = await cookies()
+  if (jar.get(draftCookie)?.value) return true
+  // Supabase SSR stores the session in a single cookie or in numbered chunks.
+  return jar.getAll().some(({ name, value }) => !!value && /^sb-.+-auth-token(?:\.\d+)?$/.test(name))
+}
+
 // Keep guest proofs server-only. The claim route uses these same cookie names
 // and verification rules so it cannot accept a UUID or a client-supplied hash.
 export const claimStorage = {

@@ -1,3 +1,4 @@
+import { presentProfiles } from './profile-presentation'
 // Turns one real result (answers + the 82 profile records) into the view model the genome renderer draws.
 // Display only: nothing here feeds scoring or matching. The reading list, chromosomes, comparison rule, tension
 // pairs and overlay routing all come from genome-readings.json, which tools/make_readings.py trims from
@@ -204,7 +205,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>) {
   }
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,
-    people: { [me01]: scores }, answers: { [me01]: answers }, questions,
+    people: { [me01]: presentProfiles(answers,scores) }, answers: { [me01]: answers }, questions,
     overlay: overlay(scores, me),
   }
   return { D, C }

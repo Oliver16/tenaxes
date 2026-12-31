@@ -26,7 +26,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...['/reports/sample','/results/sample/:path*','/v3/results/sample','/d8/sample'].map(source=>({source,destination:'/sample',permanent:true})),
+      ...['/reports/sample','/results/sample/:path*','/v3/results/sample','/d8/sample','/d8/results/sample'].map(source=>({source,destination:'/sample',permanent:true})),
       ...['/past-surveys','/reports'].map(source=>({source,destination:'/d8/history',permanent:false})),
       {source:'/d8',destination:'/',permanent:false},
       {source:'/archetypes/:path*',destination:'/methodology',permanent:true},

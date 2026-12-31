@@ -15,12 +15,16 @@ type History = {
   accountDraft: Draft | null
 }
 
-export default function D8Account({ sessionId, compact = false }: { sessionId?: string, compact?: boolean }) {
+export default function D8Account({ sessionId, compact = false, initialNotice = '' }: {
+  sessionId?: string
+  compact?: boolean
+  initialNotice?: string
+}) {
   const { user, loading } = useAuth()
   const [data, setData] = useState<History | null>(null)
   const [loadedFor, setLoadedFor] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(initialNotice)
   const [reload, refresh] = useState(0)
   const router = useRouter()
   const userId = user?.id ?? null
@@ -80,7 +84,7 @@ export default function D8Account({ sessionId, compact = false }: { sessionId?: 
           if (localStorage.getItem('d8.latest') === target.id) localStorage.removeItem('d8.latest')
         } catch {}
         if (sessionId) {
-          router.replace('/d8/history')
+          router.replace('/d8/history?deleted=result')
           return
         }
         setData(current => current ? { ...current, records: current.records.filter(record => record.id !== target.id) } : null)
@@ -120,7 +124,7 @@ export default function D8Account({ sessionId, compact = false }: { sessionId?: 
       {!data.signedIn && (
         <p className="my-2 text-sm">Guest records are private to this browser. Sign in to choose which ones to save to your account.</p>
       )}
-      {!sessionId && !compact && drafts.map(({ scope, draft }) => draft && (
+      {!sessionId && drafts.map(({ scope, draft }) => draft && (
         <div key={scope} className="mt-3 flex flex-wrap items-center gap-x-4 border-t pt-3">
           <div className="mr-auto">
             <p className="font-medium">{scope === 'account' ? 'Account draft' : 'Guest draft'}</p>
@@ -132,13 +136,15 @@ export default function D8Account({ sessionId, compact = false }: { sessionId?: 
               Save draft to my account
             </button>
           )}
-          <button type="button" aria-label={`Discard ${scope} draft`} className="py-2 text-red-800 underline" disabled={busy}
-            onClick={() => change('delete', { type: 'draft', scope, revision: draft.revision })}>
-            Discard draft
-          </button>
+          {!compact && (
+            <button type="button" aria-label={`Discard ${scope} draft`} className="py-2 text-red-800 underline" disabled={busy}
+              onClick={() => change('delete', { type: 'draft', scope, revision: draft.revision })}>
+              Discard draft
+            </button>
+          )}
         </div>
       ))}
-      {!sessionId && !compact && data.signedIn && data.accountDraft && data.guestDraft && (
+      {!sessionId && data.signedIn && data.accountDraft && data.guestDraft && (
         <p className="my-2 text-sm">Resume your account draft here. Sign out to resume your guest draft in this browser.</p>
       )}
       {!sessionId && !records.length && <p className="mt-2">No completed genomes yet.</p>}
