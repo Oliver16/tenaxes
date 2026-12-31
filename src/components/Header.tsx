@@ -27,7 +27,7 @@ export default function Header() {
               <Link ref={brand} href="/" className="site-brand text-xl font-bold text-gray-900" onClick={() => setMenuOpen(false)}>
                 <Brand/>
               </Link>
-              <Link href="/survey" className="site-begin" onClick={() => setMenuOpen(false)}>Begin &#8599;</Link>
+              {pathname !== '/d8/survey' && <Link href="/survey" className="site-begin"  onClick={() => setMenuOpen(false)}>Begin &#8599;</Link>}
               <button className="site-menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen} aria-controls="site-navigation site-account"
                 onClick={() => setMenuOpen(v => !v)}>

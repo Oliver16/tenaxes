@@ -18,7 +18,7 @@ export default async function MethodologyPage({searchParams}:{searchParams?:{ver
         <h1 className="text-4xl">How your belief genome works</h1>
         <p>The genome shows the positions you chose. Your political matches come from a separate set of rules applied to your answers. A color change alone cannot change a match.</p>
         <h2 className="text-2xl">Which questions you see</h2>
-        <p>Allow about 90–100 minutes. You can return to a saved draft from your history in the same browser or account. Each path begins with 550 of the 701 questions. Earlier answers can open up to 151 follow-ups. If you revise an answer, the scorer excludes follow-ups that no longer apply. A skip or an unsure response supplies no evidence for or against a belief.</p>
+        <p>Allow about 90 minutes. This is a reading-time estimate. You can return to a saved draft from your history in the same browser or account. Each path begins with 550 of the 701 questions. Earlier answers can open up to 151 follow-ups. If you revise an answer, the scorer excludes follow-ups that no longer apply. A skip or an unsure response supplies no evidence for or against a belief.</p>
         <p>Connected choices show an ordered range. Choose one step. For example, less, equal and more are alternatives. A separate option lets you say that it depends. Only steps marked “Also” include earlier positive steps. The survey records the single answer you select.</p>
         <h2 className="text-2xl">What the colors mean</h2>
         <p>The 18 chromosomes contain 412 visible bands. Another 35 readings appear in the details. Each reading uses one question. For example, keeping a handgun at home and carrying one in public have separate bands.</p>

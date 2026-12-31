@@ -305,17 +305,6 @@
 .d8g .ckl button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;font-size:13.5px;line-height:1.2;border-top:1px solid #19143118}
 .d8g .ckl b{font:600 13px ui-monospace,Consolas,monospace;min-width:18px}
 .d8g .ckl button:focus-visible{outline:3px solid #8675df}
-@media(max-width:700px){.d8g .wrap{padding:28px 12px 56px}
-.d8g .d8g-foot{padding-left:16px;padding-right:16px}
-.d8g h1{font-size:clamp(36px,10.6vw,52px)}
-.d8g .row{flex-direction:column;align-items:stretch;gap:14px;margin:20px 0 12px}
-.d8g .row label{flex:none}
-.d8g .row select,.d8g .row input{height:46px;font-size:16px;padding:0 14px;text-overflow:ellipsis}
-.d8g .row label>span+span{grid-template-columns:1fr 1fr!important}
-.d8g #seg{order:-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid #18153044;border-radius:40px;padding:3px}
-.d8g #seg button{border:0;padding:0;min-height:44px;font-size:14.5px;background:transparent}
-.d8g #seg button[aria-pressed=true]{background:#18171d}
-.d8g .card{padding:18px 12px}
 .d8g #karyo.m{min-width:0;margin-top:14px}
 .d8g .mrow{cursor:pointer;border-top:1px solid #19143118;padding:2px 0 4px;-webkit-tap-highlight-color:#573be418}
 .d8g .mrow svg{display:block;width:100%;height:auto}
@@ -328,6 +317,54 @@
 .d8g #karyo.m .bd,.d8g #karyo.m .bd:hover,.d8g #karyo.m .bd.cur{stroke:#fff;stroke-width:.7;filter:none;transition:none}
 .d8g #karyo.m .bd[stroke="#8f8aa6"]{stroke:#8f8aa6;stroke-width:1}
 .d8g #karyo.m .rg .ol,.d8g #karyo.m .rg.sel .ol{stroke:#573be4;stroke-width:1.4;stroke-dasharray:3 2.5}
+.d8g .row .lb{display:grid;gap:4px;flex:1 1 220px;min-width:0}
+.d8g .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.d8g #fres{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:8;max-height:330px;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #19143122,0 18px 40px -14px #17142b66;padding:6px}
+.d8g #fres[hidden]{display:none}
+.d8g #fres [role=option]{display:grid;align-content:center;min-height:44px;padding:5px 11px;border-radius:8px;cursor:pointer;font-size:14.5px;line-height:1.25}
+.d8g #fres b{font-weight:600}
+.d8g #fres small{color:#59556c;font-size:12.5px}
+.d8g #fres [role=option]:hover,.d8g #fres [aria-selected=true]{background:#f1eeff}
+.d8g #fres p{padding:10px 11px;font-size:14px;color:#443e56}
+.d8g .zbox:focus{outline:none}
+.d8g #kf{fill:none;stroke:#573be4;stroke-width:3;pointer-events:none}
+.d8g svg [data-i]:focus{outline:none}
+.d8g .chip.o{color:#17171c}
+.d8g .finding .lnk{display:inline;min-height:0}
+.d8g .why{font-weight:400;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:12.5px;line-height:1.4;color:#59556c}
+.d8g .mtiles.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.d8g .tsum.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d8g a.pill{display:inline-block;text-decoration:none}
+.d8g .sw.e-skipped{background:#fff;box-shadow:none;border:1px dashed #8f8aa6}
+.d8g #karyo.m .bd[stroke="#b9b4cc"]{stroke:#b9b4cc;stroke-width:1}
+@media print{.d8g,.d8g *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
+.d8g{background:#fff;min-height:0}
+.d8g .d8g-foot{margin:10px 0 0!important;padding:0!important;font-size:11px}
+.d8g .row,.d8g #tip,.d8g #scan,.d8g #zoom,.d8g .seg,.d8g .tfil,.d8g .how>summary,.d8g .pill,.d8g section.wrap{display:none}
+.d8g .wrap{padding:0;max-width:none}
+.d8g h1{font-size:34px}
+.d8g .wrap>.k{margin-top:10px}
+.d8g .card{box-shadow:none;padding:0;margin-top:10px;break-inside:auto}
+.d8g .note{font-size:11px;line-height:1.4}
+.d8g #karyo:not(.m){max-height:6.4in}
+.d8g #karyo.m{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.d8g .mrow,.d8g .pcard,.d8g .trow,.d8g li{break-inside:avoid}
+.d8g #kwrap{overflow:visible}
+.d8g #ringsvg,.d8g #tring{max-width:6in}
+.d8g #side{margin-top:24px}}
+@media(max-width:860px){.d8g .mtiles.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.d8g .wrap{padding:28px 12px 56px}
+.d8g .d8g-foot{padding-left:16px;padding-right:16px}
+.d8g h1{font-size:clamp(36px,10.6vw,52px)}
+.d8g .row{flex-direction:column;align-items:stretch;gap:14px;margin:20px 0 12px}
+.d8g .row label{flex:none}
+.d8g .row select,.d8g .row input{height:46px;font-size:16px;padding:0 14px;text-overflow:ellipsis}
+.d8g .row .lb{flex:none}
+.d8g .row .lb>span+span{grid-template-columns:1fr 1fr!important}
+.d8g #seg{order:-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid #18153044;border-radius:40px;padding:3px}
+.d8g #seg button{border:0;padding:0;min-height:44px;font-size:14.5px;background:transparent}
+.d8g #seg button[aria-pressed=true]{background:#18171d}
+.d8g .card{padding:18px 12px}
 .d8g #ringsvg,.d8g #tring{margin-top:4px}
 .d8g #ringsvg text{font-size:18px}
 .d8g #ringsvg text.rn,.d8g #tring text.rn{font-size:25px;letter-spacing:0;fill:#17171c}
@@ -367,6 +404,8 @@
 .d8g .tfil button{min-height:44px;padding:0 15px;font-size:14px}
 .d8g .tfil select{height:44px;font-size:16px;flex:1;min-width:150px;padding:0 14px}
 .d8g .mtiles{gap:8px}
+.d8g .mtiles.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d8g .tsum.two{grid-template-columns:1fr}
 .d8g .mtiles button:last-child:nth-child(odd){grid-column:1/-1}
 .d8g .pgrid{grid-template-columns:minmax(0,1fr);gap:10px}
 .d8g .pill{min-height:44px}

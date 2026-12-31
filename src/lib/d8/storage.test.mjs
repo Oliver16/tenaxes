@@ -279,3 +279,15 @@ test('history discard endpoint validates intent, scope and revision before delet
     else process.env.D8_MODE = currentMode
   }
 })
+
+test('queued survey requests stay with the original owner after sign in or sign out', async () => {
+  const {sameDraftOwner} = [storage,storage.default,storage['module.exports']].find(module=>module?.sameDraftOwner)
+  const check = owner => sameDraftOwner(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':owner}}))
+  assert.equal(await check('guest'),true)
+  assert.equal(await check(account),false)
+  state.user=account
+  jar.set('sb-fixture-auth-token.0',{value:'fixture'})
+  assert.equal(await check('guest'),false)
+  assert.equal(await check(other),false)
+  assert.equal(await check(account),true)
+})

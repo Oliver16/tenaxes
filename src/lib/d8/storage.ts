@@ -53,6 +53,14 @@ async function userId() {
   return data.user?.id ?? null
 }
 
+// Reject a queued browser save if its signed-in account changed while offline.
+export async function sameDraftOwner(request: Request) {
+  const expected = request.headers.get('x-d8-owner')
+  if (!expected) return true
+  if (!(await hasPotentialDraft())) return expected === 'guest'
+  return expected === ((await userId()) ?? 'guest')
+}
+
 function fingerprint(key: string, proof: string) {
   return createHash('sha256').update(key + ':' + proof).digest('hex')
 }

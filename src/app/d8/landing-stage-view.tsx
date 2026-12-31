@@ -18,10 +18,17 @@ const POSES: Pose[] = [
   { unroll: 1, fold: 1, split: 0, dim: 0, lift: 0, count: 0 }, { unroll: 1, fold: 1, split: 1, dim: 1, lift: 0, count: 0 },
   { unroll: 1, fold: 1, split: 1, dim: 0, lift: 1, count: 1 },
 ]
-const poseAt = (p: number): Pose => ({ unroll: span(p, .18, 1), fold: span(p, 1.4, 2.2), split: span(p, 2.7, 3.1), dim: span(p, 2.8, 3.15) * (1 - span(p, 3.85, 4.15)), lift: span(p, 3.85, 4.15), count: span(p, 3.92, 4.8) })
-const FADES = [[-2, -1, .12, .4], [.93, 1.08, 1.4, 1.58], [2, 2.2, 2.58, 2.74], [2.8, 3, 3.72, 3.88], [3.94, 4.12, 9, 10]]
+/** Position along the story: 0 to 4, a whole number wherever a scene is at rest. Everything below is settled at whole numbers. */
+const poseAt = (p: number): Pose => ({
+  unroll: span(p, .08, .97), fold: span(p, 1.1, 1.92), split: span(p, 2.1, 2.7), dim: span(p, 2.3, 2.92) * (1 - span(p, 3.1, 3.5)),
+  lift: span(p, 3.1, 3.5), count: span(p, 3.2, 3.97),
+})
+const FADES = [[-2, -1, .06, .32], [.8, .96, 1.04, 1.26], [1.76, 1.94, 2.04, 2.24], [2.62, 2.9, 3.02, 3.2], [3.3, 3.55, 9, 10]]
+const LAST = POSES.length - 1
 
-type Tip = { n: number; x: number; y: number; both: boolean } | null
+const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
+
+type Tip = { n: number; x: number; y: number; both: boolean; below: boolean } | null
 
 export default function LandingStage() {
   const wrap = useRef<HTMLDivElement>(null), pin = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
@@ -66,7 +73,9 @@ export default function LandingStage() {
     const step = (now: number) => {
       const dt = Math.min(50, now - last); last = now
       const gap = s.goal - s.p
-      s.p = Math.abs(gap) < .0008 ? s.goal : s.p + gap * (1 - Math.exp(-dt / 70))
+      // follow the scroll, but let each change take about half a second even when the scroll itself is a flick
+      const most = .0018 * dt * Math.max(1, gap * gap), move = gap * (1 - Math.exp(-dt / 80))
+      s.p = Math.abs(gap) < .0008 ? s.goal : s.p + Math.max(-most, Math.min(most, move))
       if (s.grow < 1) s.grow = Math.min(1, s.grow + dt / 1500)
       scenes.current.forEach((el, i) => {
         if (!el) return
@@ -87,32 +96,58 @@ export default function LandingStage() {
     const mounted = () => pin.current === el && el.isConnected && [0,1,2,3,4].every(i => slotEls.current[i]?.isConnected)
     const measure = () => {
       if (!mounted()) return
+      hold = parseFloat(css.getPropertyValue('--hold')) / 100 || 0; gap = parseFloat(css.getPropertyValue('--gap')) / 100 || 1
       const o = el.getBoundingClientRect()
       const box = (i: number): Box => { const r = (slotEls.current[i] as HTMLElement).getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height } }
       s.slots = { ring: box(0), strip: box(1), kar: box(2), same: box(3), cmp: box(4) }
       s.columns = o.width >= 820
       // keep the backing store under the size phones refuse to draw
-      const k = Math.min(devicePixelRatio || 1, 3, Math.sqrt(14e6 / (o.width * o.height)))
+      const k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(14e6 / (o.width * o.height)))
       const W = Math.round(o.width * k), H = Math.round(o.height * k)
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H }
       // resizing a canvas empties it, so redraw before the browser shows the frame
       paint()
     }
+    // Each scene holds still for a stretch of scroll, then a shorter stretch carries it to the next. landing.css sets both lengths.
+    const css = getComputedStyle(w), root = document.documentElement
+    let hold = 0, gap = 1, raw = -1, rest: number | null = null, idle = 0
+    let home = scrollY, far = 0, free: number | null = null, still = 0, seen = 0, from = 0
+    // Snapping belongs to the stage. The last snap area covers the rest of the page, so nothing pulls back there; past it, it is off.
+    const snap = () => root.classList.toggle('d8l-snap', !s.flat && free === null && (w.parentElement as HTMLElement).getBoundingClientRect().bottom > innerHeight + 2)
     const scroll = () => {
-      const o = w.getBoundingClientRect(), h = el.clientHeight || 1
-      const p = s.flat ? 0 : Math.min(o.height / h - 1, Math.max(0, -o.top / h))
-      if (p === s.goal) return
-      s.goal = p
+      const o = w.getBoundingClientRect(), h = el.clientHeight || 1, x = Math.max(0, -o.top / h)
+      const at = Math.floor(x / (hold + gap)), p = s.flat ? 0 : Math.min(LAST, at + span(x - at * (hold + gap), hold, hold + gap))
+      snap()
+      far = Math.max(far, Math.abs(scrollY - home))
+      // back on once another scene is reached
+      if (free !== null && p % 1 === 0 && p !== free) { free = null; snap() }
+      if (p === raw) return
+      const on = p > raw; raw = p
+      // If the scroll stops partway through a change, the drawing (never the scroll) finishes it in the direction of travel and
+      // picks up again without doubling back. A slight slip back, as when a swipe settles, does not undo the scene just shown.
+      clearTimeout(idle)
+      idle = window.setTimeout(() => {
+        const back = raw < from
+        if (back && from - raw < .3 && seen === Math.ceil(raw)) { rest = s.goal = seen; wake(); return }
+        if (raw % 1) { rest = s.goal = back ? Math.floor(raw + .15) : Math.ceil(raw - .15); wake() }
+        from = raw; seen = Math.round(s.goal)
+      }, 120)
+      if (rest !== null) { const g = on ? Math.max(rest, p) : Math.min(rest, p); if (g !== rest) rest = null; s.goal = g } else s.goal = p
       if (s.hover >= 0) { s.hover = -1; setTip(null); setRingHover(-1) }
       wake()
     }
-    measure(); scroll()
+    // A drag too short to leave a scene is pulled back once. Snapping then lets go until another scene is reached, so small
+    // movements add up and nobody is held in place. These only watch: the browser still does all the scrolling.
+    const down = () => { clearTimeout(still); home = scrollY; far = 0 }
+    const up = () => { clearTimeout(still); still = window.setTimeout(() => { if (far > 40 && Math.abs(scrollY - home) < 4 && raw < LAST) { free = Math.round(raw); snap() } }, 700) }
+    measure(); scroll(); seen = Math.round(s.goal); from = raw
     if (s.goal > .5 && s.grow < 1) { s.grow = 1; s.p = s.goal }
     wake()
     const ro = new ResizeObserver(() => { if (mounted()) { measure(); scroll(); wake() } })
     ro.observe(el); slotEls.current.forEach(x => x && ro.observe(x))
     addEventListener('scroll', scroll, { passive: true })
-    return () => { ro.disconnect(); removeEventListener('scroll', scroll); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
+    addEventListener('touchstart', down, { passive: true }); addEventListener('touchend', up, { passive: true })
+    return () => { root.classList.remove('d8l-snap'); clearTimeout(idle); clearTimeout(still); ro.disconnect(); removeEventListener('scroll', scroll); removeEventListener('touchstart', down); removeEventListener('touchend', up); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
   }, [flat, wake, paint])
 
   // The hero's reader moves on every few seconds until someone pauses it, points at the ring or scrolls away.
@@ -132,7 +167,7 @@ export default function LandingStage() {
     else { const p = poseAt(s.p); n = hit(x, y, s.slots, p, s.columns); which = p.lift > .5 ? 4 : p.split > .5 ? 3 : p.fold > .5 ? 2 : p.unroll > .5 ? 1 : 0 }
     if (n !== s.hover) { s.hover = n; wake() }
     setRingHover(which === 0 ? n : -1)
-    setTip(n >= 0 && which > 0 ? { n, x: Math.min(Math.max(x, 140), o.width - 140), y, both: which >= 3 } : null)
+    setTip(n >= 0 && which > 0 ? { n, x: Math.min(Math.max(x, 140), o.width - 140), y, both: which >= 3, below: y < [s.slots.ring, s.slots.strip, s.slots.kar, s.slots.same, s.slots.cmp][which].y + 130 } : null)
   }
   const leave = () => { const s = st.current; if (s.hover >= 0) { s.hover = -1; wake() } setTip(null); setRingHover(-1) }
   const top = () => { if (!st.current.flat) wrap.current?.scrollIntoView({ block: 'start' }) }
@@ -153,15 +188,19 @@ export default function LandingStage() {
               <Link className="cta" href="/d8/survey" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Start the survey</Link>
               <Link className="more" href="/methodology" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Read the methodology</Link>
             </div>
+            <p className="len">Allow about 90 minutes. Progress saves automatically, so you can stop and come back.</p>
           </div>
           <div className="h-ring">
             <div ref={slot(0)} className="slot">
-              <div className="core">
+              <div className="core" aria-hidden="true">
                 <span>{CHR[read] + 1}. {DATA.chr[CHR[read]].n}</span>
                 <b>{DATA.b[read][0]}</b>
                 <em>{A.r[read]}</em>
               </div>
             </div>
+            <ul className="sr" aria-label="One reading from each chromosome of Example genome A">
+              {STOPS.map((n, c) => <li key={c}>{c + 1}. {DATA.chr[c].n}. {DATA.b[n][0]}: {A.r[n]}</li>)}
+            </ul>
             <p className="cap">Example genome A{!flat && <button type="button" aria-pressed={paused} onClick={() => setPaused(x => !x)}>{paused ? 'Resume' : 'Pause'}</button>}</p>
           </div>
         </div>
@@ -203,7 +242,7 @@ export default function LandingStage() {
           <div className="m-text">
             <h2>Same label: {SH.name.toLowerCase()}.</h2>
             <div>
-              <p>Examples A and B are both full matches. Of its {SH.core} defining beliefs, A agrees with {SH.agree[0]} and B with {SH.agree[1]}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
+              <p>Examples A and B are both full matches. Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
               <ul className="key">
                 <li><i className="k" />supports a defining belief, shown on {SH.traits.length} bands</li>
               </ul>
@@ -229,7 +268,7 @@ export default function LandingStage() {
           <p className="hint"><span className="wide">Left half of each band: Example A. Right half: Example B.</span><span className="narrow">Top half of each band: Example A. Bottom half: Example B.</span></p>
         </div>
 
-        {tip && <div className={'tip' + (tip.y < 190 ? ' below' : '')} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
+        {tip && <div className={'tip' + (tip.below ? ' below' : '')} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
           <span>{CHR[tip.n] + 1}. {DATA.chr[CHR[tip.n]].n}, {REGION[tip.n].toLowerCase()}</span>
           <b>{DATA.b[tip.n][0]}</b>
           {tip.both ? <><p><i>A</i>{A.r[tip.n]}</p><p><i>B</i>{B.r[tip.n]}</p></> : <p>{A.r[tip.n]}</p>}

@@ -1,5 +1,5 @@
 import { failure, parseWrite, reply, scoreRouted } from '@/lib/d8/server'
-import { fetchProgress, saveResult } from '@/lib/d8/storage'
+import { sameDraftOwner, fetchProgress, saveResult } from '@/lib/d8/storage'
 
 export const maxDuration = 30
 export async function POST(request: Request) {
@@ -7,6 +7,7 @@ export async function POST(request: Request) {
   if (input instanceof Response) return input
   let stage = 'load-progress'
   try {
+    if (!await sameDraftOwner(request)) return failure('Account changed. Reload the survey.',412)
     const draft = await fetchProgress()
     if ((draft?.revision ?? 0) !== input.revision) return failure('Progress changed in another session',409)
     stage = 'score'
