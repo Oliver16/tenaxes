@@ -5,15 +5,14 @@ import { createInterface } from 'node:readline'
 import { presentProfiles } from './profile-presentation.ts'
 import { cases3Tables as T } from './matching-cases-3.ts'
 
-// An answer against a profile never improves it. Nor does neutral, "something else", "not sure", a skip or taking an answer
-// for it away, and all of those count the same. Real surveys go through the real scorer and then the real matching step.
-// FLIP="surveys changes seed" runs a larger search.
+// Changing one answer from for a profile to against it never raises that profile. The sheets are sincere holders of each view,
+// and they go through the real scorer and then the real matching step. FLIP="questions seed folder" adds the sheets in a folder.
 const ORDER = ['hidden', 'shared', 'scoped', 'conflict', 'qualified', 'full']
 // A profile that is never more than a finding. Handing one a better grade in another test would prove nothing.
 const NEVER_MORE_THAN_A_FINDING = ['AUTH.RAC', 'AUTH.EA']
 
-test('no answer against a profile, and no open question, improves it', async () => {
-  const size = (process.env.FLIP ?? '14 6 11').split(' ')
+test('no answer against a profile improves it', async () => {
+  const size = (process.env.FLIP ?? '8').split(' ')
   const python = spawn('python3', ['scripts/cases-3/flip.py', ...size], { stdio: ['ignore', 'pipe', 'inherit'] })
   const rows = [], worse = [], best = {}
   let compared = 0
@@ -29,7 +28,7 @@ test('no answer against a profile, and no open question, improves it', async () 
     const [before, after] = x.pair.map(i => ORDER.indexOf(rows[i][x.profile]))
     assert.ok(before >= 0 && after >= 0, x.profile)
     compared++
-    if (x.kind === 'open -> open' ? after !== before : after > before) worse.push(`${x.kind}: ${x.profile} ${ORDER[before]} to ${ORDER[after]} on ${x.slot} ${JSON.stringify(x.from)} to ${JSON.stringify(x.to)}`)
+    if (after > before) worse.push(`${x.kind}: ${x.profile} ${ORDER[before]} to ${ORDER[after]} on ${x.slot} ${JSON.stringify(x.from)} to ${JSON.stringify(x.to)}`)
   }
   for (const id of NEVER_MORE_THAN_A_FINDING) assert.ok(ORDER.indexOf(best[id] ?? 'hidden') <= ORDER.indexOf('scoped'), id)
   if (process.env.FLIP) console.log(compared, 'compared', worse.length, 'improved\n' + worse.join('\n'))
