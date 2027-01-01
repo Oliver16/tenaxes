@@ -59,7 +59,8 @@ test('a result scored for stances gets their group, and any other result is as i
   }
   assert.deepEqual(C.stances, ids)
   assert.deepEqual(C.beside['ST.GUNRIGHTS'], { with: 'ST.GUNCONTROL', name: 'Gun control' })
-  assert.ok(C.beside['ST.FISCAL'].label && C.beside['STANCE.ASSIMILATION'].name.startsWith('Multiculturalism'))
+  assert.ok(C.beside['ST.FISCAL'].label && C.beside['STANCE.ASSIMILATION'].name === 'Multiculturalism')
+  for (const { name } of Object.values(C.beside)) assert.doesNotMatch(name, / \([A-Z]{2}\)$/)
   const before = buildGenome({}, Object.fromEntries(profiles.map(id => [id, row('hidden')])), undefined, 'cases-3')
   for (const { D, C } of [before, buildGenome(sample.answers, sample.scores), buildGenome(sample.answers, sample.scores, undefined, 'cases-2')]) {
     assert.ok(!('stances' in C) && !('beside' in C))
@@ -67,7 +68,7 @@ test('a result scored for stances gets their group, and any other result is as i
     assert.ok(!Object.values(D.kind).includes('Issue stance'))
   }
   const view = readFileSync(new URL('./genome-view.js', import.meta.url), 'utf8')
-  for (const text of ["'Issue stance','Specific finding'", 'class="ppair"', "'Opposite: '"]) assert.ok(view.includes(text), text)
+  for (const text of ["'Issue stance','Specific finding'", 'class="ppair"', "'Opposite: '", 'Your answers do not meet its conditions.', 'Too few of its conditions are settled to compare.', "'narrow finding'"]) assert.ok(view.includes(text), text)
 })
 
 test('a finding nobody answered says “Not enough answers”, and the older racism finding does not change', () => {
