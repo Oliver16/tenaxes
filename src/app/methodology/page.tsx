@@ -49,7 +49,7 @@ const num = (x: number) => String(x).replace('-', '−')
 
 function Claims({ title, lines }: { title: string; lines: Line[] }) {
   return (
-    <div className="scroll" tabIndex={0} role="region" aria-label={title}>
+    <div className="scroll">
       <table>
         <caption>{title}</caption>
         <thead><tr><th scope="col">Claim</th><th scope="col">Question and sample answer</th><th scope="col">Weight</th><th scope="col">Result</th></tr></thead>
@@ -164,7 +164,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
 
           <Part id="grades">
             <p>Broad traditions have to show both their definition and their usual company. The other profiles are narrower, so only the core claims carry a cutoff. <M>{String.raw`\kappa_C`}</M> and <M>{String.raw`\kappa_T`}</M> are coverage of core and typical claims.</p>
-            <div className="scroll" tabIndex={0} role="region" aria-label="Cutoffs">
+            <div className="scroll">
               <table>
                 <caption>Cutoffs in the general rules</caption>
                 <thead><tr><th scope="col">Step</th><th scope="col">Political traditions</th><th scope="col">Other profiles</th></tr></thead>

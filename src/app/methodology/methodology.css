@@ -10,18 +10,18 @@
 .meth nav a:hover{color:var(--violet)}
 .meth article :is(p,ul,dl){max-width:39em;text-wrap:pretty}
 .meth article a{color:var(--violet);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-.meth :is(a,summary,.scroll,.eq):focus-visible{outline:3px solid #8675df;outline-offset:3px;border-radius:4px}
+.meth :is(a,summary):focus-visible{outline:3px solid #8675df;outline-offset:3px;border-radius:4px}
 .meth section{scroll-margin-top:20px;border-top:1px solid #b9b4cc;padding-top:22px;margin-top:56px}
 .meth section:first-child{margin-top:0}
 .meth h2{display:flex;gap:.5em;font-size:clamp(27px,2.7vw,36px);line-height:1.1}
-.meth h2 span{color:var(--violet);font-variant-numeric:tabular-nums}
+.meth h2 span{flex:none;color:var(--violet);font-variant-numeric:tabular-nums}
 .meth section>*+*{margin-top:16px}
 .meth b{font-weight:600}
 .meth section>ul:not(.stats){list-style:disc;padding-left:1.2em}
 .meth section>ul:not(.stats) li+li{margin-top:9px}
 .meth .eq{overflow-x:auto;overflow-y:hidden;padding:18px 4px;margin-block:20px;background:#fff;border:1px solid var(--line)}
 .meth .eq{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:18px 30px}
-.meth .eq>div{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:2px}
+.meth .eq>div{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 4px}
 .meth .eq .katex-display{margin:0}
 .meth .eq .katex{font-size:1.16em}
 .meth .katex{font-size:1.06em}
@@ -92,3 +92,4 @@
   .meth dd{margin-bottom:10px}
   .meth .gauges{grid-template-columns:1fr;gap:26px}
 }
+@media(max-width:360px){.meth .eq .katex{font-size:.86em}}
