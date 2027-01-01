@@ -14,6 +14,7 @@ import { catalogFor } from '@/lib/d8/catalogs'
 import { promptsForEdition } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
 import { resultQuestions, shortForm } from './question-text'
+import { plain } from './reconcile'
 import { readingsFor, type Reading, type Readings } from './readings'
 
 export const READINGS_VERSION = '08.9-display-4'
@@ -232,7 +233,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
     D.prof[id] = [...new Set(slots.map(slot => set.slots[slot]?.[0]).map(band => band ? regionOf[set.bands[band]?.host ?? band] : undefined).filter((r): r is string => !!r))]
   }
   const names = { ...catalog.names, ...all?.names }, rules = { ...catalog.rules, ...all?.rules }, texts = catalog.texts && { ...catalog.texts, ...all?.texts }
-  const beside = all ? Object.fromEntries(stances.filter(id => all.pairs[id]).map(id => [id, { ...all.pairs[id], name: names[all.pairs[id].with] }])) : undefined
+  const beside = all ? Object.fromEntries(stances.filter(id => all.pairs[id]).map(id => [id, { ...all.pairs[id], name: plain(names[all.pairs[id].with]) }])) : undefined
   const rows = withEvaluatedRules(presentProfiles(answers, scores, edition), rules, slot => has(bank!, slot))
   const C = {
     names, rules, grouping: catalog.grouping, ...(texts ? { texts } : {}), ...(beside ? { stances, beside } : {}),

@@ -64,7 +64,8 @@ const shown = (grade?: string) => grade === 'full' || grade === 'qualified'
 const unanswered = (v: unknown) => v === undefined || v === 'skip' || v === 'unsure'
 const open = (v: unknown) => unanswered(v) || v === 'n'
 const list = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
-const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
+/** A profile's name without the short code some names end with. */
+export const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
 
 export function reconcile(given: Answers, rows: Record<string, unknown>, tables: Tables, rule: PairRule = PAIR_RULE): Record<string, unknown> {
   const out = { ...rows }, answers = { ...given }, strictly = !tables.mode || tables.mode === 'minimum-three-defining', counted = tables.mode === 'irreducible-plus-evidence'

@@ -60,7 +60,7 @@ export function Matches() {
       <div className="in">
         <div className="m-head">
           <h2 id="m-h">You will probably fit more than one label.</h2>
-          <p>Your answers are compared with {compared && compared.profiles + ' '}political traditions, tendencies and positions, each on its own defining beliefs. {compared?.stances && 'Your results also cover positions on single issues, such as guns, immigration and trade. '}Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
+          <p>Your answers are compared with {compared && compared.profiles + ' '}political traditions, tendencies and positions, each on its own defining beliefs. {compared?.stances && 'Your results also cover positions on single issues, such as guns, immigration and trade. '}Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.{compared && compared.profiles !== DATA.names.length && ` The two examples below were compared with ${DATA.names.length} of the ${compared.profiles}.`}</p>
         </div>
         <div className="m-bar">
           <div className="seg" role="group" aria-label="Whose matches to show">
