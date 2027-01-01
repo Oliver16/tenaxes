@@ -40,6 +40,12 @@ function cardSet({ pairs, grids }: { pairs: Pair[]; grids: Grid[] }) {
 }
 const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = { 'cases-2': cardSet(data) }
 
+/** The pairs an edition shows, or none for an edition without cards. */
+export function pairsFor(edition?: string): Pair[] {
+  const { cards } = editionOf(edition)
+  return cards ? cardSets[cards].pairs : []
+}
+
 /** The other case of each matched pair, in any edition. Saved marks are checked without knowing the edition, so a case must keep its partner. */
 export const otherCase = new Map<string, string>()
 for (const { pairs } of Object.values(cardSets)) for (const { slots: [a, b] } of pairs) for (const [slot, other] of [[a, b], [b, a]]) {
