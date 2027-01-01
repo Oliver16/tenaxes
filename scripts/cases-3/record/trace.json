@@ -7,43 +7,43 @@
  "totals": {
   "original": {
    "questions": {
-    "ask": 311,
-    "carry": 305,
+    "ask": 322,
+    "carry": 304,
     "retired": 40,
-    "some": 45
+    "some": 35
    },
    "new_questions": 64,
    "answers": {
-    "asked again": 1557,
-    "carries": 1589,
+    "asked again": 1599,
+    "carries": 1547,
     "retired": 199
    }
   },
   "cases-1": {
    "questions": {
-    "ask": 313,
-    "carry": 299,
+    "ask": 331,
+    "carry": 298,
     "retired": 40,
-    "some": 49
+    "some": 32
    },
    "new_questions": 64,
    "answers": {
-    "asked again": 1542,
-    "carries": 1604,
+    "asked again": 1611,
+    "carries": 1535,
     "retired": 199
    }
   },
   "cases-2": {
    "questions": {
-    "ask": 234,
-    "carry": 380,
+    "ask": 252,
+    "carry": 379,
     "retired": 34,
-    "some": 57
+    "some": 40
    },
    "new_questions": 54,
    "answers": {
-    "asked again": 1208,
-    "carries": 1991,
+    "asked again": 1278,
+    "carries": 1921,
     "retired": 169
    }
   }
@@ -2898,6 +2898,7 @@
   "W-rigged/first",
   "W-rigged/second"
  ],
+ "carry_to_review": {},
  "unchanged_conditions_on_changed_questions": [
   {
    "slot": "EC-03/Common/2/Conditions",

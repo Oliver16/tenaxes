@@ -78,6 +78,31 @@ class Cases3Bank(unittest.TestCase):
         with self.assertRaisesRegex(build.Stop, 'S1.c/Clarify/1: its condition reads'):
             build.Build(copy.deepcopy(PACKET), manual, True)
 
+    def test_an_answer_never_carries_past_a_choice_nobody_saw(self):
+        def built(change):
+            manual = copy.deepcopy(MANUAL)
+            change(manual)
+            return build.Build(copy.deepcopy(PACKET), manual, True)
+        carry = {'codes': {'income': 'income'}, 'words': ''}
+        with self.assertRaisesRegex(build.Stop, '148: has a carry rule, but was ruled'):
+            built(lambda m: m['carry'].update({'148': carry}))
+        with self.assertRaisesRegex(build.Stop, 'EN-01/Common/1/Conditions: a checklist answer carries past boxes'):
+            built(lambda m: (m['ask_again']['cards'].pop('148'), m['carry'].update({'148': carry})))
+        # A card that says every answer carries is held to the same rule.
+        with self.assertRaisesRegex(build.Stop, 'EN-07.D/Explore/1: a checklist answer carries past boxes'):
+            built(lambda m: m['ask_again']['cards'].pop('175'))
+        # A new single choice is listed until someone has looked at it, and again if its words change.
+        self.assertEqual(built(lambda m: None).review, {})
+        self.assertEqual(list(built(lambda m: m['carry_reviewed']['cards'].pop('610')).review), ['610'])
+        reword = lambda m: m['carry_reviewed']['cards']['610']['choices'].update(edge='Older words')
+        self.assertEqual(list(built(reword).review), ['610'])
+        check = Check()
+        del check.manual['carry_reviewed']['cards']['610']
+        check.carry_full['cases-2']['EN-01/Common/1/Conditions']['codes']['income'] = 'income'
+        check.unseen()
+        for text in ('card 610 needs a review', 'card 148 was ruled to be asked again', 'a box nobody was shown'):
+            self.assertTrue(any(text in p for p in check.problems), text)
+
     def test_the_checks_notice_damage(self):
         def damaged(change):
             check = Check()

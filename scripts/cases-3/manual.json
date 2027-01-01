@@ -618,13 +618,69 @@
    "words": "That needs the \"what should count\" module to come after the \"how many\" module."
   }
  },
+ "ask_again": {
+  "source": "/home/claude/impl/bank/carry-rulings.md",
+  "cards": {
+   "23": "a general question became a specific case",
+   "24": "a general question became a specific case",
+   "215": "a general question became a specific case",
+   "402": "a general question became a specific case",
+   "404": "a general question became a specific case",
+   "483": "a general question became a specific case",
+   "599": "a general question became a specific case",
+   "297": "a general question became a specific case",
+   "457": "a new choice splits the only answer that carried",
+   "19": "the checklist gained a box nobody was shown",
+   "20": "the checklist gained a box nobody was shown",
+   "106": "the checklist gained a box nobody was shown",
+   "128": "the checklist gained a box nobody was shown",
+   "148": "the checklist gained a box nobody was shown",
+   "345": "the checklist gained a box nobody was shown",
+   "346": "the checklist gained a box nobody was shown",
+   "419": "the checklist gained a box nobody was shown",
+   "175": "the checklist gained a box nobody was shown. Not in the ruling by name: its own card said every old answer carries"
+  }
+ },
+ "carry_reviewed": {
+  "source": "/home/claude/impl/bank/carry-rulings.md",
+  "about": "Choices an old answer carries beside without its giver having seen them, in these words. Any change reopens the review.",
+  "cards": {
+   "134": {"choices": {"none_needed": "No one would need one, but people could still choose to work for an employer", "end": "No one would work for an employer at all"}},
+   "142": {"choices": {"retain_reduced": "It stays, but workers have much more power than they do today", "retain": "It stays, and that's fine"}},
+   "16": {"choices": {"varies": "It depends on the decision"}},
+   "195": {"choices": {"ban": "Ban it", "against": "Against it, but would not ban it", "neutral": "Neutral"}},
+   "196": {"choices": {"ban": "Ban it", "against": "Against it, but would not ban it", "neutral": "Neutral"}},
+   "199": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
+   "200": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
+   "203": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
+   "218": {"choices": {"as_is": "Leave it as it is", "keep": "Make small improvements"}},
+   "219": {"choices": {"as_is": "Leave it as it is", "keep": "Make small improvements"}},
+   "223": {"choices": {"build": "Keep and improve what we have now", "new": "Move on to new ways of living"}},
+   "224": {"choices": {"build": "Keep and improve the system we have now", "new": "Move on to a new system"}},
+   "226": {"choices": {"other": "Something else"}},
+   "228": {"choices": {"other": "Something else"}},
+   "229": {"choices": {"other": "Something else"}},
+   "296": {"choices": {"work_translate": "Do official business in English, and translate for people who need it", "english_only": "Do official business in English only"}},
+   "301": {"choices": {"assimilation": "They should give up the customs that set them apart", "integration": "They should fit in at school and at work, and keep their own customs at home"}},
+   "302": {"choices": {"assimilation": "They should give up the customs that set them apart", "integration": "They should fit in at school and at work, and keep their own customs at home"}},
+   "303": {"choices": {"ban": "Ban some minority customs, even harmless ones"}},
+   "319": {"choices": {"ceremonial": "A part in ceremonies only", "official": "Named the official national religion, but with no power over laws", "privilege": "A guaranteed say in government decisions"}},
+   "393": {"choices": {"faith": "My faith teaches it", "dignity": "Every person deserves to live with dignity, apart from any faith"}},
+   "443": {"choices": {"check_only": "Without a license, after a background check when buying it", "permitted": "Without a license or a background check"}},
+   "497": {"choices": {"limited": "It should become law unless it violates the Constitution", "compromise": "Elected officials should work out a compromise with people who disagree", "judgment": "Elected officials should decide for themselves", "other": "Something else"}},
+   "568": {"choices": {"safety_only": "Only for danger or disruption, such as a believable threat or blocking an exit", "content": "Also because of the speaker's political views, if officials find them extreme enough"}},
+   "582": {"choices": {"evidence": "Only with good reason to expect evidence of a crime", "evidence_or_threat": "For that reason, or to stop a serious threat to someone's life"}},
+   "585": {"choices": {"evidence": "Only with good reason to expect evidence of a crime", "evidence_or_threat": "For that reason, or to stop a serious threat to someone's life"}},
+   "608": {"choices": {"open": "Any party or candidate that meets basic rules, set so that serious challengers can realistically qualify", "restricted": "Only parties that have already shown wide support, even if that keeps most new ones off the ballot"}},
+   "610": {"choices": {"edge": "They may give it a small edge, as long as voters can still throw it out", "hard_to_beat": "They may make it very hard to beat, as long as other parties can still run"}},
+   "700": {"choices": {"targeted_erase": "Only while searching for a specific dangerous person, with everyone else's images erased within a day"}},
+   "88": {"choices": {"prevent": "All of that, and set safety rules before anyone is hurt, such as food inspections", "extensive": "All of that, and set rules for how businesses treat workers and customers, such as minimum pay or limits on fees"}},
+   "Qe5170e": {"choices": {"rise_all": "A larger share as income rises, with all three paying something", "rise_exempt": "A larger share as income rises, with the lowest earner paying nothing"}}
+  }
+ },
  "carry": {
   "568": {"codes": {"protect": "protect"},
    "words": "protect → protect. The card also maps content, but the new answer adds danger and \"extreme enough\", which the old tick did not say. Asked again.", "single": true},
-  "457": {
-   "codes": {"regional": "regional"},
-   "words": "regional → regional. delegated, central and shared → ask again. other → ask again."
-  },
   "608": {
    "codes": {"nominal": "nominal", "monopoly": "monopoly", "other": "other"},
    "words": "Kept: open, nominal, monopoly, other. `open` is narrower, so re-ask everyone who chose it."
@@ -669,57 +725,14 @@
    },
    "words": "Ask again only people whose saved answer includes 'varies', because that label was unclear"
   },
-  "23": {
-   "codes": {"opposed": "opposed", "steered": "steered", "permitted": "permitted", "required": "required", "other": "other"},
-   "words": "each code maps to itself, but 'preferred' now has a clear meaning it lacked"
-  },
-  "24": {
-   "codes": {
-    "opposed": "opposed",
-    "permitted": "permitted",
-    "preferred": "preferred",
-    "required": "required",
-    "other": "other"
-   },
-   "words": "opposed → opposed; permitted → permitted; preferred → preferred; required → required; other → other"
-  },
-  "19": {
-   "codes": {
-    "investors": "investors",
-    "workers": "workers",
-    "public": "public",
-    "community": "community",
-    "management": "management",
-    "another": "another"
-   },
-   "words": "each code maps to itself"
-  },
-  "20": {
-   "codes": {
-    "investors": "investors",
-    "workers": "workers",
-    "public": "public",
-    "community": "community",
-    "management": "management",
-    "another": "another"
-   },
-   "words": "each code maps to itself"
-  },
   "134": {
    "codes": {"normal": "normal", "alternative": "alternative", "open": "open", "other": "other"},
    "words": "normal→normal; alternative→alternative; end→ask again; open→open; other→other"
   },
-  "215": {"codes": {"trial": "trial", "accept": "accept"}, "words": "Kept: trial, accept. New: no_rule."},
-  "218": {"codes": {"keep": "keep", "deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is."},
-  "219": {"codes": {"keep": "keep", "deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is."},
-  "223": {
-   "codes": {"build": "build", "recover": "recover", "restore": "restore"},
-   "words": "Kept: build, recover, restore. New: new."
-  },
-  "224": {
-   "codes": {"build": "build", "recover": "recover", "restore": "restore"},
-   "words": "Kept: build, recover, restore. New: new."
-  },
+  "218": {"codes": {"deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is. The new choice \"Leave it as it is\" splits keep, so it is asked again (carry-rulings.md)."},
+  "219": {"codes": {"deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is. The new choice \"Leave it as it is\" splits keep, so it is asked again (carry-rulings.md)."},
+  "223": {"codes": {"recover": "recover", "restore": "restore"}, "words": "Kept: build, recover, restore. New: new. The new choice \"Move on to new ways of living\" splits build, so it is asked again (carry-rulings.md)."},
+  "224": {"codes": {"recover": "recover", "restore": "restore"}, "words": "Kept: build, recover, restore. New: new. The new choice \"Move on to a new system\" splits build, so it is asked again (carry-rulings.md)."},
   "226": {
    "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
    "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
@@ -753,25 +766,9 @@
    "codes": {"fair": "fair", "closed": "closed"},
    "words": "fair stays fair; closed stays closed; tilted splits into edge and hard_to_beat (ask again)."
   },
-  "106": {
-   "codes": {"public": "public", "prices": "prices", "other": "other", "none": "none"},
-   "words": "public, prices, other, none→same; split, entry→retired"
-  },
-  "128": {"codes": {"state": "state"},
-   "words": "state → same. The card also maps party, but the new label says \"ruling\" party. Asked again."},
   "142": {
    "codes": {"classless": "classless", "change": "change", "other": "other"},
    "words": "classless, change, other→same; retain→ask again"
-  },
-  "148": {
-   "codes": {
-    "income": "income",
-    "effect": "effect",
-    "distribution": "distribution",
-    "alternatives": "alternatives",
-    "another": "another"
-   },
-   "words": "each code maps to itself"
   },
   "356": {
    "codes": {"knowledge": "knowledge", "freedom": "freedom", "loyalty": "loyalty", "unity": "unity", "none": "none"},
@@ -792,36 +789,7 @@
    "codes": {"none": "none", "encourage": "encourage"},
    "words": "none, encourage→same; protect→ask again (splits in two)"
   },
-  "297": {
-   "codes": {"encourage": "encourage", "official": "official", "other": "other"},
-   "words": "encourage, official, other→same; none and protect→ask again"
-  },
-  "345": {
-   "codes": {"threat": "threat", "promise": "promise", "another": "another", "harm": "harm"},
-   "words": "threat, promise, another→same; harm→same in practice; severity→retired"
-  },
-  "346": {
-   "codes": {"threat": "threat", "promise": "promise", "another": "another"},
-   "words": "threat, promise, another→same; harm, severity→retired"
-  },
-  "419": {
-   "codes": {"religious": "religious", "family": "family", "other": "other"},
-   "words": "religious, family, other keep their meanings. military → ask again. none → ask again"
-  },
-  "483": {
-   "codes": {"independent": "independent", "joint": "joint"},
-   "words": "independent, joint, approval, other unchanged. Re-ask people who chose approval or other."
-  },
-  "497": {
-   "codes": {"binding": "binding", "limited": "limited"},
-   "words": "binding, limited, other unchanged. Re-ask people who chose compromise or other."
-  },
-  "402": {
-   "codes": {"unavailable": "unavailable"},
-   "words": "voluntary → ask again; required → removed; unavailable → unavailable"
-  },
-  "404": {"codes": {"required": "required"},
-   "words": "required → required. The card also maps voluntary, but taking part in deciding became giving views; card 402 asks again for the same change. Asked again."},
+  "497": {"codes": {"binding": "binding"}, "words": "binding, limited, other unchanged. Re-ask people who chose compromise or other. The new answer limits them only to the Constitution, so limited is asked again (carry-rulings.md)."},
   "436": {
    "codes": {"milder": "milder", "same": "same", "harsher": "harsher"},
    "words": "milder → milder; same → same; harsher → harsher; other → removed; ask again"
@@ -833,16 +801,6 @@
   "585": {
    "codes": {"prohibited": "prohibited", "unrestricted": "unrestricted"},
    "words": "prohibited → prohibited; unrestricted → unrestricted; suspicion, preventive → ask again"
-  },
-  "599": {
-   "codes": {
-    "none": "none",
-    "warning": "warning",
-    "noncustodial": "noncustodial",
-    "longer_jail": "longer_jail",
-    "other": "other"
-   },
-   "words": "short_jail, six_months → ask again; the others map to themselves"
   },
   "609": {
    "codes": {"yes": "yes", "nominal": "nominal", "no": "no", "nonparty": "nonparty", "none": "none"},
