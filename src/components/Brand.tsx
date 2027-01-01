@@ -2,49 +2,42 @@
 
 import { useEffect, useState } from 'react'
 import { logo, logoColors } from './logo-paths'
+import { backBands, cells, frontBands } from './logo-traits'
 import './brand.css'
 
 // The header outlives in-site navigation, so this only matters if it is ever mounted again: still one run per page load.
 let played = false
 
-const stroke = { fill: 'none', strokeLinecap: 'round' } as const
+const at = (seconds: number) => ({ animationDelay: `${seconds}s` })
 
-/** The header logo. On page load its two strands wind in and replace a plain x; after that it is a still drawing. */
+/** The header logo. On page load colour passes through the black word from right to left and only the x keeps it;
+    after that it is a still drawing. */
 export default function Brand() {
   const [play, setPlay] = useState(!played)
   useEffect(() => { played = true }, [])
   const { front, back } = logoColors.light
 
   return <svg className="brand-logo" role="img" aria-label="Polyaxis" viewBox={logo.viewBox}>
+    <path fill="currentColor" d={logo.before + logo.after}/>
     {play && <>
-      <g transform={logo.plainPlace}>
-        <g className="brand-old" opacity="0"><path fill="currentColor" transform={logo.plainCentre} d={logo.x}/></g>
-      </g>
-      <mask id="brand-gap" maskUnits="userSpaceOnUse" x="-80" y="-80" width="210" height="210">
-        <path fill="#fff" d="M-80-80h210v210h-210z"/>
-        <path className="brand-g" {...stroke} stroke="#000" strokeWidth={logo.cut} d={logo.frontRun}/>
-      </mask>
-      <g transform={logo.place}>
-        <g className="brand-tie"><g transform={logo.centre}>
-          <g className="brand-fly" opacity="0" mask="url(#brand-gap)">
-            <path className="brand-p" {...stroke} stroke={back} strokeWidth={logo.width} d={logo.backRun}/>
-          </g>
-        </g></g>
+      <clipPath id="brand-letters"><path d={logo.before + logo.after}/></clipPath>
+      <clipPath id="brand-front"><path d={logo.front}/></clipPath>
+      <clipPath id="brand-back"><path d={logo.back}/></clipPath>
+      <g clipPath="url(#brand-letters)">
+        {cells.map(([x, y, width, height, fill, start], i) => <rect key={i} className="brand-cell" opacity="0"
+          x={x} y={y} width={width} height={height} rx={Math.min(1, height / 2.2)} fill={fill} style={at(start)}/>)}
       </g>
     </>}
-    <path fill="currentColor" d={logo.before}/>
-    <path className={play ? 'brand-is' : undefined} fill="currentColor" d={logo.after}/>
-    <g transform={logo.place}>
-      <g className={play ? 'brand-tie' : undefined} onAnimationEnd={e => { if (e.animationName === 'brand-tie') setPlay(false) }}>
-        <g transform={logo.centre}>
-          {play && <g className="brand-fly" opacity="0">
-            <path className="brand-v" {...stroke} stroke={front} strokeWidth={logo.width} d={logo.frontRun}/>
-          </g>}
-          <g className={play ? 'brand-set' : undefined}>
-            <path fill={back} d={logo.back}/>
-            <path fill={front} d={logo.front}/>
-          </g>
-        </g>
+    <g transform={`${logo.place} ${logo.centre}`}>
+      {play && ([['back', backBands], ['front', frontBands]] as const).map(([strand, bands]) =>
+        <g key={strand} clipPath={`url(#brand-${strand})`}>
+          {bands.map(([d, , start], i) => <path key={i} className="brand-ink" opacity="0" fill="currentColor"
+            stroke="currentColor" strokeWidth="2.6" d={d} style={at(start)}/>)}
+          {bands.map(([d, fill, start], i) => <path key={i} className="brand-band" fill={fill} d={d} style={at(start)}/>)}
+        </g>)}
+      <g className={play ? 'brand-set' : undefined} onAnimationEnd={() => setPlay(false)}>
+        <path fill={back} d={logo.back}/>
+        <path fill={front} d={logo.front}/>
       </g>
     </g>
   </svg>
