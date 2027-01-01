@@ -3,7 +3,8 @@
 A belief is supported when every answer on one of its support lines is given, and opposed in the same way. Its rules:
 1. A profile needs all its irreducible beliefs supported and none opposed. One left open gives a qualified match, as long as
    more are supported than open and no usual case is opposed.
-2. A tradition also needs enough of the common beliefs that usually go with it.
+2. A tradition also needs enough of the common beliefs that usually go with it. settings.json says what its quarter is a quarter of,
+   and whether a profile that is not a tradition is lowered to qualified when its settled common beliefs are mostly against it.
 3. Below a match: shared beliefs if more defining beliefs are supported than opposed, otherwise not a match.
 Three separate answers, usual cases opposed, limits, rule-outs and contradictory pairs are read after this, across all profiles
 (src/app/d8/reconcile.ts)."""
@@ -20,6 +21,13 @@ MODES = ('minimum-three-defining', 'by-kind', 'irreducible-plus-evidence')
 MODE = os.environ.get('CASES3_MODE') or TABLES['mode']
 if MODE not in MODES:
     raise ValueError(f'Unknown CASES3_MODE: {MODE}')
+# A quarter of which common beliefs: "all" of them, those the person was "asked" about (every question of a supporting line was shown,
+# answered or not), or those their answers "settled". FOR_ALL: every profile is held to the 60 percent, and falls to qualified below it.
+QUARTERS = ('all', 'asked', 'settled')
+QUARTER_OF = os.environ.get('CASES3_QUARTER_OF') or TABLES['common_quarter_of']
+if QUARTER_OF not in QUARTERS:
+    raise ValueError(f'Unknown CASES3_QUARTER_OF: {QUARTER_OF}')
+FOR_ALL = {'': TABLES['common_for_all'], 'true': True, 'false': False}[os.environ.get('CASES3_FOR_ALL', '')]
 # What a tradition needs of its common beliefs: a quarter supported, 60 percent of the settled ones in favor, and answers to two
 # questions beyond those on its defining beliefs. A partial belief weighs half.
 SUPPORTED, IN_FAVOR, BEYOND = .25, .60, 2
@@ -48,12 +56,12 @@ def blank():
     return dict(Core=None, Typical=None, conflicts=[], evidence=[])
 
 
-def enough_in_common(beliefs, found):
-    """Does a tradition have enough of its common beliefs? A question that already speaks for a defining belief is not counted twice."""
+def settled_in_common(beliefs, found):
+    """What the settled common beliefs weigh, how much of it is in favor, and the questions behind the supported ones. A question that
+    already speaks for a defining belief is not counted twice."""
     used = {s for k, b in beliefs.items() if b['role'] == 'defining' for side in found[k][1] for s in side}
-    common = [(WEIGHT[b['strength']], *found[k]) for k, b in beliefs.items() if b['role'] == 'common']
-    supported = sum(w for w, value, _ in common if value == 1)
-    votes = [(w, value, set(sides[0] + sides[1]) - used) for w, value, sides in common if value is not None]
+    votes = [(WEIGHT[b['strength']], found[k][0], {s for side in found[k][1] for s in side} - used)
+             for k, b in beliefs.items() if b['role'] == 'common' and found[k][0] is not None]
     votes = [v for v in votes if v[2]]
     load = defaultdict(float)
     for w, _, slots in votes:
@@ -64,8 +72,21 @@ def enough_in_common(beliefs, found):
         mass = sum(w / len(slots) / max(1, load[s]) for s in sorted(slots))
         total += mass
         favor += mass * (value + 1) / 2
-    beyond = {s for _, value, slots in votes if value == 1 for s in slots}
-    return bool(total) and supported >= SUPPORTED * len(common) and favor >= IN_FAVOR * total - 1e-9 and len(beyond) >= BEYOND
+    return total, favor, {s for _, value, slots in votes if value == 1 for s in slots}
+
+
+def mostly_in_favor(total, favor):
+    return favor >= IN_FAVOR * total - 1e-9
+
+
+def enough_in_common(beliefs, found, shown):
+    """Does a tradition have enough of its common beliefs? `shown` holds every question the survey put to this person."""
+    common = {k: b for k, b in beliefs.items() if b['role'] == 'common'}
+    counted = [k for k, b in common.items() if QUARTER_OF == 'all' or QUARTER_OF == 'settled' and found[k][0] is not None
+               or QUARTER_OF == 'asked' and any(all(t[0] in shown for t in line) for line in b['support'])]
+    supported = sum(WEIGHT[b['strength']] for k, b in common.items() if found[k][0] == 1)
+    total, favor, beyond = settled_in_common(beliefs, found)
+    return bool(total) and supported >= SUPPORTED * len(counted) and mostly_in_favor(total, favor) and len(beyond) >= BEYOND
 
 
 def finding(rows, answers):
@@ -81,7 +102,7 @@ def finding(rows, answers):
     return row
 
 
-def score(profile, answers):
+def score(profile, answers, shown):
     beliefs = profile['beliefs']
     found = {k: read(b, answers) for k, b in beliefs.items()}
     needed = lambda b: b['role'] == 'defining' and (MODE == MODES[0] or b['kind'] == 'irreducible')
@@ -119,8 +140,10 @@ def score(profile, answers):
     against = [k for k, b in beliefs.items() if b['role'] == 'defining' and not needed(b) and found[k][0] in (0, -1)
                or b['role'] == 'contrary' and found[k][0] == 1]
     match = len(yes) > len(left) and not no and not both and not (left and against and MODE == MODES[2])
-    if match and (not profile.get('tradition') or enough_in_common(beliefs, found)):
+    if match and (not profile.get('tradition') or enough_in_common(beliefs, found, shown)):
         grade, policy = 'qualified' if left else 'full', ''
+        if FOR_ALL and grade == 'full' and not mostly_in_favor(*settled_in_common(beliefs, found)[:2]):
+            grade, policy = 'qualified', 'Your answers go against too many of the beliefs that usually go with this view. So this match is qualified.'
     else:
         grade = 'shared' if len(yes) > len(no) else 'hidden'
         policy = ('' if grade == 'hidden' else 'Your answers support what defines this tradition, but too few of the beliefs that usually go with it.' if match
@@ -135,5 +158,6 @@ def score(profile, answers):
 
 def evaluate89(given):
     """Called `evaluate89` because every edition's entry point has that name."""
-    answers = quiet(offered(given, TABLES['when'], TABLES['sources']), TABLES['exclusive'])
-    return {name: finding(p['finding'], answers) if 'finding' in p else score(p, answers) for name, p in TABLES['profiles'].items()}
+    shown = offered(given, TABLES['when'], TABLES['sources'])   # a skip is recorded too, so this holds every question put to the person
+    answers = quiet(shown, TABLES['exclusive'])
+    return {name: finding(p['finding'], answers) if 'finding' in p else score(p, answers, shown) for name, p in TABLES['profiles'].items()}

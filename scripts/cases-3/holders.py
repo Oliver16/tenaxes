@@ -10,6 +10,7 @@ from pathlib import Path
 W = str(Path(__file__).resolve().parents[2])
 sys.path[:0] = [W, W + '/scripts/cases-3']
 from d8_runtime import cases3  # noqa: E402
+from d8_runtime._cases3 import export89  # noqa: E402
 from route import Survey  # noqa: E402
 
 JS = """
@@ -26,6 +27,12 @@ def grades(a):
     return json.loads(P.stdout.readline())
 
 
+def alone(a, p):
+    """The grade of one profile before the matching step, which can only lower it. So anything but a full match here settles it, quickly."""
+    shown = export89.offered(a, export89.TABLES['when'], export89.TABLES['sources'])
+    return export89.score(export89.TABLES['profiles'][p], export89.quiet(shown, export89.TABLES['exclusive']), shown)['grade']
+
+
 path=Survey.built(); B=cases3.bank(); C=json.load(open(W+'/src/lib/d8/cases-3-catalog.json'))['rules']; T=json.load(open(W+'/src/app/d8/reconcile-cases-3.json')); SRC=json.load(open(W+'/scripts/cases-3/profiles.json'))
 old=json.load(open(W+'/scripts/cases-3/profile-notes.json')); out={}; sheets={}; notfull=[]
 def holder(p):
@@ -34,7 +41,7 @@ def holder(p):
     def give(line):
         new={}
         for s,cs in line:
-            cs=[c.rstrip('!') for c in cs]; have=a.get(s)
+            cs=[c.rstrip('!') for c in cs]; have=new.get(s,a.get(s))
             if B[s]['multi']:
                 if have and set(have)&set(cs): continue
                 free=[c for c in cs if (s,c) not in bad]
@@ -56,14 +63,18 @@ def holder(p):
         any(give(l) for l in R[r]['support'])
     for x in T['confirm'].get(p,[]): give([(y['slot'],y['codes']) for y in x['all']])
     for g in T['deciding'].get(p,[]): any(give([(y['slot'],y['codes'])]) for y in g)
-    while shut:=[s for s in a if not path.opens(s,a)]:
-        # open the follow-up if its opening question is still free
-        for s in shut:
+    shut=lambda:[s for s in a if not path.opens(s,a)]
+    more=True
+    while more:
+        # open each follow-up if its opening question is still free. That question may be a follow-up itself, so go on until nothing is added
+        more=False
+        for s in shut():
             for group in B[s]['when']:
                 if all(t['id'] not in a and t['values'][0]!='$unless' for t in group):
                     for t in group: a[t['id']]=[t['values'][0]] if B[t['id']]['multi'] else t['values'][0]
+                    more=True
                     break
-        gone=[s for s in a if not path.opens(s,a)]
+    while gone:=shut():
         for s in gone: a.pop(s)
     return a
 opened=lambda a: not [s for s in a if not path.opens(s,a)]
@@ -79,7 +90,7 @@ for p in SRC:
         go=False
         for s in sorted(a,reverse=True):
             b={k:v for k,v in a.items() if k!=s}
-            if opened(b) and grades(b)[p]['grade']=='full': a=b; go=True
+            if opened(b) and alone(b, p)=='full' and grades(b)[p]['grade']=='full': a=b; go=True
     out[p]=a
 old['fewest']=out; json.dump(old,open(W+'/scripts/cases-3/profile-notes.json','w'),ensure_ascii=False,indent=1); open(W+'/scripts/cases-3/profile-notes.json','a').write('\n')
 json.dump(sheets,open(W+'/scripts/cases-3/holders.json','w'),ensure_ascii=False,indent=1); open(W+'/scripts/cases-3/holders.json','a').write('\n')
