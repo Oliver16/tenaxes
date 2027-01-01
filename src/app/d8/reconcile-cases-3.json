@@ -10036,6 +10036,14 @@
    ]
   ],
   [
+   "AUTH.HUM",
+   "AUTH.RES",
+   "Humanitarian intervention would use force to stop mass killing abroad. Military restraint keeps force for defense.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
    "AUTH.INT",
    "AUTH.SOV",
    "They disagree on whether a country should have to follow international decisions.",
@@ -10317,6 +10325,14 @@
   ],
   [
    "AUTH.PA",
+   "AUTH.SOV",
+   "Political anarchism wants no state. National sovereignty gives each state the final say over its rules.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.PA",
    "AUTH.THEO",
    "One wants no government that can force people to obey. The other needs a government like that.",
    [
@@ -10481,6 +10497,14 @@
    "They disagree on whether there should be a government at all.",
    [
     "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.REST",
+   "AUTH.RET",
+   "Restorative justice says repair can be enough. Positive retributivism says a wrongdoer deserves punishment even after full repair.",
+   [
+    "O5.a/Common/2"
    ]
   ],
   [
@@ -10667,6 +10691,14 @@
    "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.TEC",
+   "SOC.03",
+   "The radical right wants officials to follow ordinary people. Technocracy gives experts the last word.",
+   [
+    "G4a.a/Common/1"
    ]
   ],
   [
@@ -11059,6 +11091,15 @@
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
     "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "CULT.09",
+   "SOC.03",
+   "The radical right puts the nation’s own people first. Cosmopolitanism gives everyone, in every country, the same claim.",
+   [
+    "BE-08/Common/1",
+    "BE-03/Common/1"
    ]
   ],
   [
@@ -11774,47 +11815,6 @@
    [
     "EN-02/D07/main-instrument",
     "EC-08/Repair/main-endpoint-mechanism"
-   ]
-  ],
-  [
-   "AUTH.HUM",
-   "AUTH.RES",
-   "Humanitarian intervention would use force to stop mass killing abroad. Military restraint keeps force for defense.",
-   [
-    "W2b.c/P87/purposes"
-   ]
-  ],
-  [
-   "AUTH.REST",
-   "AUTH.RET",
-   "Restorative justice says repair can be enough. Positive retributivism says a wrongdoer deserves punishment even after full repair.",
-   [
-    "O5.a/Common/2"
-   ]
-  ],
-  [
-   "AUTH.PA",
-   "AUTH.SOV",
-   "Political anarchism wants no state. National sovereignty gives each state the final say over its rules.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "SOC.03",
-   "CULT.09",
-   "The radical right puts the nation’s own people first. Cosmopolitanism gives everyone, in every country, the same claim.",
-   [
-    "BE-08/Common/1",
-    "BE-03/Common/1"
-   ]
-  ],
-  [
-   "SOC.03",
-   "AUTH.TEC",
-   "The radical right wants officials to follow ordinary people. Technocracy gives experts the last word.",
-   [
-    "G4a.a/Common/1"
    ]
   ]
  ],

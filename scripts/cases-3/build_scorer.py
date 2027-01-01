@@ -1,12 +1,13 @@
 """Build what the cases-3 scorer and the results page read from one table of profiles.
 
-    python3 scripts/cases-3/build_scorer.py            write d8_runtime/_cases3/tables.json and src/lib/d8/cases-3-catalog.json
+    python3 scripts/cases-3/build_scorer.py            write d8_runtime/_cases3/tables.json, src/lib/d8/cases-3-catalog.json
+                                                       and the list of contradictory pairs in src/app/d8/reconcile-cases-3.json
     python3 scripts/cases-3/build_scorer.py --check    fail if they are not what this script writes
 
 Sources: profiles.json (every belief of every profile, with its role), beliefs.json (the sentence and the answers of each belief that
 two or more profiles hold; a profile points at one with "shared"), headings.json (where the page shows a question
 whose id does not say so), settings.json (how a full match is decided), and the bank. The step that looks across profiles has its
-own table, src/app/d8/reconcile-cases-3.json. The build stops on an answer that the survey does not have.
+own table, src/app/d8/reconcile-cases-3.json. In it only `incompatible` is written here, by pairs.py. The build stops on an answer that the survey does not have.
 
 How a line in profiles.json or beliefs.json reads:
     "A = x|y AND B = agree"   both answers are needed. Each line is one way on its own.
@@ -19,10 +20,14 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pairs  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BUILT = ROOT / 'd8_runtime/_cases3/tables.json'
 CATALOG = ROOT / 'src/lib/d8/cases-3-catalog.json'
+ACROSS = ROOT / 'src/app/d8/reconcile-cases-3.json'
 SCALE = {'agree': ['a', 'sa'], 'disagree': ['d', 'sd']}
 
 
@@ -127,7 +132,9 @@ def outputs():
     need(list(source) == list(load(ROOT / 'src/lib/d8/catalog.json')['rules']) or set(source) == set(load(ROOT / 'src/lib/d8/catalog.json')['rules']), 'profiles.json does not hold the same profiles as the released catalog')
     tables = compiled(source, bank, load(HERE / 'headings.json'), load(HERE / 'settings.json')['defining'])
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
-    return {BUILT: text(tables), CATALOG: text(catalog(source, tables))}
+    across = load(ACROSS)
+    across['incompatible'] = pairs.assembled(tables['profiles'], across, bank, need)
+    return {BUILT: text(tables), CATALOG: text(catalog(source, tables)), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n'}
 
 
 if __name__ == '__main__':
