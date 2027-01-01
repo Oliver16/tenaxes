@@ -64,7 +64,9 @@
   "oppose": [
    "S3.b/Common/1 = unrestricted",
    "S3.b/Clarify/1 = unrestricted",
-   "NEW/home-search = police_decide"
+   "NEW/home-search = police_decide",
+   "S3.b/Cases/1 = agree",
+   "NEW/face-cameras = yes"
   ]
  },
  "same-legal-rights-sexes": {
@@ -238,7 +240,8 @@
  "direct-assemblies": {
   "claim": "Towns should make their main decisions at open meetings where every adult resident can vote.",
   "support": [
-   "G5.a/D07e/assembly = agree"
+   "G5.a/D07e/assembly = agree",
+   "S6.a/Common/3 = agree"
   ],
   "oppose": [
    "G5.a/D07e/assembly = disagree"
@@ -366,7 +369,8 @@
  "near-ties-first": {
   "claim": "Family can come first, even when a stranger’s need is more urgent.",
   "support": [
-   "BE-02/Common/1 = strong"
+   "BE-02/Common/1 = strong",
+   "T13 = hire_brother"
   ],
   "oppose": [
    "BE-02/Common/1 = none"
@@ -393,7 +397,8 @@
  "prefer-local": {
   "claim": "More public decisions should be made at the local level.",
   "support": [
-   "G1.a/D07b/more-local = agree"
+   "G1.a/D07b/more-local = agree",
+   "G1.a/Explore/1 = local AND G1.a/Repair/education-delivery = local"
   ],
   "oppose": [
    "G1.a/D07b/more-local = disagree"
@@ -406,15 +411,6 @@
   ],
   "oppose": [
    "BE-15/Common/1 = assimilation|none|separation"
-  ]
- },
- "more-owed-to-fellow-citizens": {
-  "claim": "We owe fellow citizens more than we owe people elsewhere.",
-  "support": [
-   "BE-03/Common/1 = bounded|strong"
-  ],
-  "oppose": [
-   "BE-03/Common/1 = none"
   ]
  },
  "private-ownership-main": {
@@ -631,10 +627,12 @@
  "small-local-producers": {
   "claim": "Small, local producers should make most goods.",
   "support": [
-   "EC-25/Common/1 = small"
+   "EC-25/Common/1 = small",
+   "EC-25/Common/1/Conditions = food AND EC-25/Common/1/Conditions = tools AND EC-25/Common/1/Conditions = medicine AND EC-25/Common/1/Conditions = clothes"
   ],
   "oppose": [
-   "EC-25/Common/1 = large"
+   "EC-25/Common/1 = large",
+   "EC-25/Common/1/Conditions = none"
   ]
  },
  "investor-title-allowed": {
@@ -697,10 +695,14 @@
  "high-caution-technology": {
   "claim": "New technologies should come into wide use only with evidence that they are safe.",
   "support": [
-   "EN-11/Common/1 = high"
+   "EN-11/Common/1 = high",
+   "EN-11/Cases/1 = high AND EN-11/Cases/2 = high",
+   "EN-11/Explore/1 = none"
   ],
   "oppose": [
-   "EN-11/Common/1 = low"
+   "EN-11/Common/1 = low",
+   "EN-11/Cases/2 = low",
+   "EN-11/Explore/1 = general"
   ]
  },
  "against-gm-crops": {
@@ -715,7 +717,9 @@
  "against-sunlight-reflection": {
   "claim": "Countries should not release particles into the sky to cool the planet.",
   "support": [
-   "EN-12/D07/sunlight-reflection-use = against|opposed"
+   "EN-12/D07/sunlight-reflection-use = against|opposed",
+   "EN-12/Repair/sunlight-reflection-research = against|opposed",
+   "EN-12/Repair/sunlight-reflection-trials = against|opposed"
   ],
   "oppose": [
    "EN-12/D07/sunlight-reflection-use = preferred"
@@ -776,6 +780,769 @@
   ],
   "oppose": [
    "EN-05/D07/main-reason = nature"
+  ]
+ },
+ "c-rights": {
+  "claim": "Rights in the Constitution should be able to stop what most voters want.",
+  "support": [
+   "G6.c/Clarify/1 = rights"
+  ],
+  "oppose": []
+ },
+ "c-standards": {
+  "claim": "Upholding religious standards is a good enough reason for the law to limit a way of life that harms no one.",
+  "support": [
+   "S4.c/Common/1/Conditions = faith"
+  ],
+  "oppose": []
+ },
+ "c-schools": {
+  "claim": "Local school districts should run the public schools day to day.",
+  "support": [
+   "G1.a/Repair/education-delivery = local"
+  ],
+  "oppose": [
+   "G1.a/Repair/education-delivery = central"
+  ]
+ },
+ "c-refuse-message": {
+  "claim": "The law should let a business turn down a custom job because it disagrees with the message.",
+  "support": [
+   "P3a = agree AND P3b = agree",
+   "N1 = agree"
+  ],
+  "oppose": [
+   "P3a = disagree AND P3b = disagree",
+   "N1 = disagree"
+  ]
+ },
+ "c-fire": {
+  "claim": "The law should not stop an employer from firing a worker for going to a political march, whichever side it is for.",
+  "support": [
+   "P4a = disagree AND P4b = disagree"
+  ],
+  "oppose": [
+   "P4a = agree AND P4b = agree"
+  ]
+ },
+ "c-consent-courts": {
+  "claim": "A court should decide a dispute only when both sides agree to take part.",
+  "support": [
+   "S1.c/Clarify/1 = voluntary"
+  ],
+  "oppose": [
+   "S1.c/Clarify/1 = compulsory"
+  ]
+ },
+ "c-emergency-work": {
+  "claim": "Government should not be allowed to order people to fill sandbags, even when a town is flooding.",
+  "support": [
+   "S1.d.labor/Common/1 = disagree"
+  ],
+  "oppose": [
+   "S1.d.labor/Common/1 = agree"
+  ]
+ },
+ "c-private-schools": {
+  "claim": "Government should not be allowed to set a math standard for private schools.",
+  "support": [
+   "S1.f/Explore/1 = disagree"
+  ],
+  "oppose": [
+   "S1.f/Explore/1 = agree"
+  ]
+ },
+ "c-pollution-tax": {
+  "claim": "Government should not be allowed to tax people to pay for cutting pollution.",
+  "support": [
+   "S1.f/Repair/environment-tax = disagree"
+  ],
+  "oppose": []
+ },
+ "c-sewage": {
+  "claim": "Government may make towns treat their sewage before it reaches a river.",
+  "support": [
+   "S1.f/Repair/environment-provision = agree"
+  ],
+  "oppose": [
+   "S1.f/Repair/environment-provision = disagree"
+  ]
+ },
+ "c-factory-limits": {
+  "claim": "Government may limit how much pollution private factories release.",
+  "support": [
+   "S1.f/Repair/environment-regulation = agree"
+  ],
+  "oppose": [
+   "S1.f/Repair/environment-regulation = disagree"
+  ]
+ },
+ "c-defense": {
+  "claim": "A private person may use force to protect someone from an immediate attack.",
+  "support": [
+   "S3.d/Repair/defense = sufficient"
+  ],
+  "oppose": [
+   "S3.d/Repair/defense = rejected"
+  ]
+ },
+ "c-extend": {
+  "claim": "A governor should not be able to extend emergency powers alone.",
+  "support": [
+   "S5b.e/Cases/1 = independent|none AND S5b.e/Cases/2 = independent|none"
+  ],
+  "oppose": [
+   "S5b.e/Cases/2 = unilateral"
+  ]
+ },
+ "c-assembly": {
+  "claim": "People can be right to set up their own voluntary assembly without the state’s permission.",
+  "support": [
+   "S6.a/Common/3 = agree"
+  ],
+  "oppose": [
+   "S6.a/Common/3 = disagree"
+  ]
+ },
+ "c-unagreed": {
+  "claim": "A country should be free to turn down new obligations it never agreed to.",
+  "support": [
+   "W1.a/D07j/consent = agree"
+  ],
+  "oppose": [
+   "W1.a/D07j/consent = disagree"
+  ]
+ },
+ "c-regime": {
+  "claim": "The United States should not use force to replace a government that has not attacked anyone or carried out mass killings.",
+  "support": [
+   "W2b.a/Explore/1 = disagree"
+  ],
+  "oppose": [
+   "W2b.a/Explore/1 = agree"
+  ]
+ },
+ "c-un": {
+  "claim": "The UN Security Council should not be able to stop the United States from using force against a mass killing.",
+  "support": [
+   "W2b.b/Common/1 = unneeded",
+   "W2b.b/Clarify/1 = agree"
+  ],
+  "oppose": []
+ },
+ "c-language": {
+  "claim": "New citizens should have to show that they know the country’s language.",
+  "support": [
+   "BE-11/Common/2/Conditions = language",
+   "BE-12/Clarify/2 = agree"
+  ],
+  "oppose": []
+ },
+ "c-penalties": {
+  "claim": "Government should be able to penalize people who do not live by religious rules.",
+  "support": [
+   "CU-06/Clarify/2/Conditions = religious",
+   "CU-06/Clarify/2 = reluctant|permitted|favored|required AND CU-06/Clarify/1 = religious"
+  ],
+  "oppose": [
+   "CU-06/Clarify/2 = opposed AND CU-06/Clarify/1 = religious"
+  ]
+ },
+ "c-slow-to-save": {
+  "claim": "Change should go more slowly when that saves a long-standing local institution.",
+  "support": [
+   "PH-03/D07g/continuity = agree"
+  ],
+  "oppose": [
+   "PH-03/D07g/continuity = disagree"
+  ]
+ },
+ "c-keep-schools": {
+  "claim": "Public schools should be kept, as they are or improved.",
+  "support": [
+   "PH-07/Common/2 = unchanged|reform"
+  ],
+  "oppose": []
+ },
+ "c-keep-schools-2": {
+  "claim": "Public schools should be kept, as they are or improved.",
+  "support": [
+   "PH-07/Common/2 = unchanged|reform"
+  ],
+  "oppose": [
+   "PH-07/Common/2 = replace"
+  ]
+ },
+ "c-keep-reforming": {
+  "claim": "Government should keep changing laws and institutions to make society more just.",
+  "support": [
+   "PH-08/Common/1 = agree"
+  ],
+  "oppose": [
+   "PH-08/Common/1 = disagree"
+  ]
+ },
+ "c-customs-priority": {
+  "claim": "The law should at least allow priority for immigrants who know American customs.",
+  "support": [
+   "BE-09/Common/2 = permitted|required|other"
+  ],
+  "oppose": [
+   "BE-09/Common/2 = opposed"
+  ]
+ },
+ "c-race-blind": {
+  "claim": "A person’s race should never count in immigration decisions.",
+  "support": [
+   "BE-09/D07g/race = agree"
+  ],
+  "oppose": [
+   "BE-09/D07g/race = disagree"
+  ]
+ },
+ "c-settle": {
+  "claim": "Immigrants who have lived here legally for many years should have a sure way to stay for good.",
+  "support": [
+   "BE-11/Repair/PermanentResidence = assured|earned"
+  ],
+  "oppose": [
+   "BE-11/Repair/PermanentResidence = unavailable"
+  ]
+ },
+ "c-self-identity": {
+  "claim": "Seeing yourself as American helps make you part of the nation.",
+  "support": [
+   "BE-13/Repair/Relevance-6 = helpful|necessary"
+  ],
+  "oppose": []
+ },
+ "c-changing-culture": {
+  "claim": "Traditions that newcomers bring can become part of the national culture.",
+  "support": [
+   "BE-14/Explore/1 = agree"
+  ],
+  "oppose": [
+   "BE-14/Explore/1 = disagree"
+  ]
+ },
+ "c-closed-culture": {
+  "claim": "Traditions that newcomers bring should not become part of the national culture.",
+  "support": [
+   "BE-14/Explore/1 = disagree"
+  ],
+  "oppose": []
+ },
+ "c-no-threat": {
+  "claim": "People born abroad do not threaten the nation’s identity just by living here.",
+  "support": [
+   "BE-18/D08/threat = no"
+  ],
+  "oppose": [
+   "BE-18/D08/threat = yes"
+  ]
+ },
+ "c-divorce-choice": {
+  "claim": "People’s freedom to decide for themselves should matter most in a divorce law.",
+  "support": [
+   "C3a.a/Explore/1 = choice"
+  ],
+  "oppose": []
+ },
+ "c-equal-protection": {
+  "claim": "Police should give people equal protection whatever their race.",
+  "support": [
+   "C4a.b/Explore/1 = agree"
+  ],
+  "oppose": [
+   "C4a.b/Explore/1 = disagree"
+  ]
+ },
+ "c-movement-say": {
+  "claim": "The people who take part in a movement should have the final say over it.",
+  "support": [
+   "C8.c/Explore/1 = movement"
+  ],
+  "oppose": [
+   "C8.c/Explore/1 = elite"
+  ]
+ },
+ "c-inherited-places": {
+  "claim": "We have a duty to preserve places inherited from earlier generations.",
+  "support": [
+   "CU-02/D07b/places = agree"
+  ],
+  "oppose": [
+   "CU-02/D07b/places = disagree"
+  ]
+ },
+ "c-trust-checks": {
+  "claim": "Checks on government officials are among the best limits on the damage from bad decisions.",
+  "support": [
+   "CU-07.N/Common/1 = officials"
+  ],
+  "oppose": []
+ },
+ "c-private-duty": {
+  "claim": "People who can spare some of their income have a moral duty to help people in poverty.",
+  "support": [
+   "CU-10/Repair/PrivateDuty = agree"
+  ],
+  "oppose": [
+   "CU-10/Repair/PrivateDuty = disagree"
+  ]
+ },
+ "c-owners-decide": {
+  "claim": "Owners or managers should be able to make a big company decision, such as moving a factory or choosing its next chief, without the approval of workers, the town or government.",
+  "support": [
+   "EC-02/Cases/1 = investors!|management!|working!",
+   "EC-02/Cases/2 = investors!|management!|working!",
+   "EC-02/Common/1/closure = investors!|management!|working!",
+   "EC-02/Common/1/leadership = investors!|management!|working!"
+  ],
+  "oppose": [
+   "EC-02/Cases/1 = workers|community|public",
+   "EC-02/Cases/2 = workers|community|public",
+   "EC-02/Common/1/closure = workers|community|public",
+   "EC-02/Common/1/leadership = workers|community|public"
+  ]
+ },
+ "c-workers-approve": {
+  "claim": "Workers should have to approve a big decision at their company, such as moving a factory or choosing its next chief.",
+  "support": [
+   "EC-02/Cases/1 = workers",
+   "EC-02/Cases/2 = workers",
+   "EC-02/Common/1/closure = workers",
+   "EC-02/Common/1/leadership = workers"
+  ],
+  "oppose": [
+   "EC-02/Cases/1 = investors AND EC-02/Cases/1 = ~workers",
+   "EC-02/Cases/2 = investors AND EC-02/Cases/2 = ~workers",
+   "EC-02/Common/1/closure = investors AND EC-02/Common/1/closure = ~workers",
+   "EC-02/Common/1/leadership = investors AND EC-02/Common/1/leadership = ~workers"
+  ]
+ },
+ "c-town-approves": {
+  "claim": "The local community should have to approve a big company decision that affects it, such as closing or moving a factory.",
+  "support": [
+   "EC-02/Cases/1 = community",
+   "EC-02/Cases/2 = community",
+   "EC-02/Common/1/closure = community"
+  ],
+  "oppose": []
+ },
+ "c-no-steering": {
+  "claim": "Government should not use tax breaks to steer private investment toward industries it picks.",
+  "support": [
+   "EC-03/Common/2 = opposed|tolerated"
+  ],
+  "oppose": [
+   "EC-03/Common/2/Conditions = energy|food|health|industry|finance|digital",
+   "EC-03/Common/2 = preferred|required"
+  ]
+ },
+ "c-no-targets": {
+  "claim": "Government should not set targets for how much businesses make.",
+  "support": [
+   "EC-08/Common/2 = opposed"
+  ],
+  "oppose": [
+   "EC-08/Common/2 = preferred|required",
+   "EC-08/Common/2/Conditions = energy|food|health|industry|finance|digital"
+  ]
+ },
+ "c-agreed-output": {
+  "claim": "In at least some industries, producers and communities should settle together how much gets made.",
+  "support": [
+   "EC-08/Common/3/Conditions = energy|food|health|industry|finance|digital",
+   "EC-08/Common/3 = preferred|required"
+  ],
+  "oppose": [
+   "EC-08/Common/3 = opposed"
+  ]
+ },
+ "c-merger-workers": {
+  "claim": "Regulators should count workers’ loss of bargaining power when they decide whether to block a merger.",
+  "support": [
+   "EC-15/Common/1/Conditions = work"
+  ],
+  "oppose": []
+ },
+ "c-breakup-court": {
+  "claim": "Regulators should need a court’s approval before they break up a company.",
+  "support": [
+   "EC-15/Common/2/Conditions = court"
+  ],
+  "oppose": []
+ },
+ "c-takeover-paid": {
+  "claim": "If government takes over a company, its owners should be paid a fair price.",
+  "support": [
+   "EC-15/Common/3/Conditions = pay"
+  ],
+  "oppose": []
+ },
+ "c-takeover-vote": {
+  "claim": "Voters should have to approve before government takes over a company.",
+  "support": [
+   "EC-15/Common/3/Conditions = vote"
+  ],
+  "oppose": []
+ },
+ "c-some-small": {
+  "claim": "Small, local producers should make most of at least some everyday goods, such as food or clothing.",
+  "support": [
+   "EC-25/Common/1/Conditions = food|tools|medicine|clothes",
+   "EC-25/Common/1 = small"
+  ],
+  "oppose": [
+   "EC-25/Common/1/Conditions = none",
+   "EC-25/Common/1 = large"
+  ]
+ },
+ "c-local-approval": {
+  "claim": "Local people’s approval should matter when a big project is planned near them.",
+  "support": [
+   "EN-12/Common/1/Conditions = local",
+   "T10 = respect_town_vote"
+  ],
+  "oppose": []
+ },
+ "c-no-shield": {
+  "claim": "Government should not help small businesses survive when bigger ones beat them fairly.",
+  "support": [
+   "EC-13/D07g/proprietors = disagree"
+  ],
+  "oppose": [
+   "EC-13/D07g/proprietors = agree"
+  ]
+ },
+ "c-no-bailout": {
+  "claim": "Government should not be allowed to use public money to rescue a failing private company.",
+  "support": [
+   "EC-04/D07c/bailout = disagree"
+  ],
+  "oppose": [
+   "EC-04/D07c/bailout = agree"
+  ]
+ },
+ "c-private-and-free": {
+  "claim": "A country cannot stay free for long unless most of its businesses are privately owned.",
+  "support": [
+   "EC-07/D07h/needed-for-freedom = agree"
+  ],
+  "oppose": [
+   "EC-07/D07h/needed-for-freedom = disagree"
+  ]
+ },
+ "c-free-without-private": {
+  "claim": "A country can stay free even if most of its businesses are not privately owned.",
+  "support": [
+   "EC-07/D07h/needed-for-freedom = disagree"
+  ],
+  "oppose": [
+   "EC-07/D07h/needed-for-freedom = agree"
+  ]
+ },
+ "c-disability-costs": {
+  "claim": "Government should help pay the extra costs that come with a disability.",
+  "support": [
+   "EC-09/Clarify/1 = agree"
+  ],
+  "oppose": [
+   "EC-09/Clarify/1 = disagree"
+  ]
+ },
+ "c-no-disability-duty": {
+  "claim": "Government should not help pay the extra costs of a disability for someone who can already cover the basics.",
+  "support": [
+   "EC-09/Clarify/1 = disagree"
+  ],
+  "oppose": [
+   "EC-09/Clarify/1 = agree"
+  ]
+ },
+ "c-recession-steady": {
+  "claim": "Even in a recession, government should not add new spending to get the economy moving.",
+  "support": [
+   "EC-17.F/Common/2 = automatic|consolidate"
+  ],
+  "oppose": [
+   "EC-17.F/Common/2 = spend|both"
+  ]
+ },
+ "c-incentives": {
+  "claim": "What businesses gain or pay when they pollute is a main thing to change in order to protect nature.",
+  "support": [
+   "EN-07.D/Explore/1 = incentives",
+   "EN-07.N/Common/2 = agree"
+  ],
+  "oppose": []
+ },
+ "c-buy-less": {
+  "claim": "For nature’s sake, people should buy less than they do now.",
+  "support": [
+   "EN-07.D/Explore/1 = consumption",
+   "EN-07.N/Explore/3 = agree"
+  ],
+  "oppose": [
+   "EN-07.N/Explore/3 = disagree"
+  ]
+ },
+ "c-growth-blocks-cuts": {
+  "claim": "A wealthy country could not cut its emissions in half in twenty years while its economy keeps growing.",
+  "support": [
+   "EN-10/Explore/1 = infeasible|partial"
+  ],
+  "oppose": []
+ },
+ "c-lasting-harm": {
+  "claim": "A risk of lasting harm calls for more caution than a risk of harm that soon passes.",
+  "support": [
+   "EN-11/Cases/1 = low AND EN-11/Cases/2 = balance|high",
+   "EN-11/Cases/1 = balance AND EN-11/Cases/2 = high"
+  ],
+  "oppose": []
+ },
+ "c-fire-for-politics": {
+  "claim": "Employers should be free to fire workers for political views they express outside work.",
+  "support": [
+   "N2 = agree"
+  ],
+  "oppose": [
+   "N2 = disagree"
+  ]
+ },
+ "c-no-firing-for-politics": {
+  "claim": "Employers should not be free to fire workers for political views they express outside work.",
+  "support": [
+   "N2 = disagree"
+  ],
+  "oppose": [
+   "N2 = agree"
+  ]
+ },
+ "c-no-ad-limits": {
+  "claim": "The law should not limit how much a group can spend on its own election ads.",
+  "support": [
+   "N3 = disagree"
+  ],
+  "oppose": [
+   "N3 = agree"
+  ]
+ },
+ "c-citizens-pay-first": {
+  "claim": "The country should not admit more foreign farmworkers if that would lower citizens’ pay.",
+  "support": [
+   "T14 = keep_current_limit"
+  ],
+  "oppose": [
+   "T14 = increase_visas"
+  ]
+ },
+ "c-no-rent-cap": {
+  "claim": "A city should not cap rent increases, even when rents have climbed fast.",
+  "support": [
+   "T2 = leave_rents_uncapped"
+  ],
+  "oppose": [
+   "T2 = cap_rents"
+  ]
+ },
+ "c-rent-cap": {
+  "claim": "A city should cap rent increases to keep tenants in their homes, even if fewer apartments get built.",
+  "support": [
+   "T2 = cap_rents"
+  ],
+  "oppose": []
+ },
+ "c-equality-over-growth": {
+  "claim": "Raising the incomes of the poorest and narrowing the gap is worth a slightly smaller economy.",
+  "support": [
+   "T3 = pass_plan"
+  ],
+  "oppose": [
+   "T3 = reject_plan"
+  ]
+ },
+ "c-no-redistribution": {
+  "claim": "Congress should not pass a tax plan that narrows the income gap but leaves the economy smaller.",
+  "support": [
+   "T3 = reject_plan"
+  ],
+  "oppose": [
+   "T3 = pass_plan"
+  ]
+ },
+ "c-no-job-tariff": {
+  "claim": "Saving jobs in one region does not justify a tariff that raises costs for every household.",
+  "support": [
+   "T4 = reject_tariff"
+  ],
+  "oppose": [
+   "T4 = pass_tariff"
+  ]
+ },
+ "c-vaccine-choice": {
+  "claim": "A state should leave vaccination to each worker, even in a nursing home.",
+  "support": [
+   "T6 = leave_choice_to_worker"
+  ],
+  "oppose": [
+   "T6 = require_vaccine"
+  ]
+ },
+ "c-minority-rights": {
+  "claim": "A court should protect a small group’s freedom even when most voters are against it.",
+  "support": [
+   "T9 = overturn_rule"
+  ],
+  "oppose": [
+   "T9 = uphold_rule"
+  ]
+ },
+ "c-customer-owned": {
+  "claim": "Businesses owned together by their customers are welcome in the economy.",
+  "support": [
+   "NEW/owners-customers = glad"
+  ],
+  "oppose": [
+   "NEW/owners-customers = ban"
+  ]
+ },
+ "c-employer-duty": {
+  "claim": "An employer shares the responsibility for helping an adult who becomes too disabled to work.",
+  "support": [
+   "NEW/employer-help = first|fallback"
+  ],
+  "oppose": []
+ },
+ "c-hiring-ban-allowed": {
+  "claim": "Lawmakers may forbid employers to turn qualified people away because of their sex.",
+  "support": [
+   "SO-04/Common/1 = agree",
+   "SO-04/Cases/1 = agree AND SO-04/Cases/2 = agree"
+  ],
+  "oppose": [
+   "SO-04/Common/1 = disagree",
+   "SO-04/Cases/1 = disagree",
+   "SO-04/Cases/2 = disagree"
+  ]
+ },
+ "c-hiring-choice": {
+  "claim": "Lawmakers should not be allowed to stop an employer from turning someone away because of sex.",
+  "support": [
+   "SO-04/Common/1 = disagree",
+   "SO-04/Cases/1 = disagree AND SO-04/Cases/2 = disagree"
+  ],
+  "oppose": [
+   "SO-04/Common/1 = agree"
+  ]
+ },
+ "c-no-board-quota": {
+  "claim": "There should be no law reserving company board seats for women.",
+  "support": [
+   "SO-04/Common/2 = disagree"
+  ],
+  "oppose": [
+   "SO-04/Common/2 = agree"
+  ]
+ },
+ "c-childcare-allowed": {
+  "claim": "Government may use tax money to help working parents pay for child care.",
+  "support": [
+   "SO-04/Common/3 = agree"
+  ],
+  "oppose": [
+   "SO-04/Common/3 = disagree"
+  ]
+ },
+ "c-no-childcare-tax": {
+  "claim": "Government should not be allowed to use tax money to help families pay for child care.",
+  "support": [
+   "SO-04/Common/3 = disagree"
+  ],
+  "oppose": [
+   "SO-04/Common/3 = agree"
+  ]
+ },
+ "c-underpaid-owners": {
+  "claim": "A city that paid owners too little for their land decades ago should pay every one of them or their children now.",
+  "support": [
+   "NEW/repair-neighborhood = underpaid"
+  ],
+  "oppose": []
+ },
+ "c-no-wall": {
+  "claim": "A town should not protect homes with a flood wall that dries out a wetland.",
+  "support": [
+   "NEW/flood-town = wetland|buyout"
+  ],
+  "oppose": [
+   "NEW/flood-town = wall"
+  ]
+ },
+ "c-homes-limit": {
+  "claim": "A city should discourage or stop large firms from buying up family homes.",
+  "support": [
+   "NEW/home-buyers = tax|cap|ban"
+  ],
+  "oppose": [
+   "NEW/home-buyers = none"
+  ]
+ },
+ "c-homes-free": {
+  "claim": "A city should do nothing when investment firms buy family homes.",
+  "support": [
+   "NEW/home-buyers = none"
+  ],
+  "oppose": [
+   "NEW/home-buyers = tax|cap|ban"
+  ]
+ },
+ "c-chain-may-open": {
+  "claim": "A town should let a chain store open even if a local store would probably close.",
+  "support": [
+   "NEW/last-store = allow|tax-break"
+  ],
+  "oppose": [
+   "NEW/last-store = refuse|size-cap"
+  ]
+ },
+ "c-loan-answer": {
+  "claim": "The law should make a bank give its reasons, or have a person review the decision, when a computer turns someone down.",
+  "support": [
+   "NEW/loan-program = reasons",
+   "NEW/loan-program = review"
+  ],
+  "oppose": [
+   "NEW/loan-program = none"
+  ]
+ },
+ "c-loan-free": {
+  "claim": "The law should require nothing of a bank whose computer program turns someone down.",
+  "support": [
+   "NEW/loan-program = none"
+  ],
+  "oppose": [
+   "NEW/loan-program = review|ban_unexplained"
+  ]
+ },
+ "c-no-right-obeyed": {
+  "claim": "No government has ever had a right to be obeyed.",
+  "support": [
+   "NEW/duty-abusive-government = none"
+  ],
+  "oppose": [
+   "NEW/duty-abusive-government = all"
+  ]
+ },
+ "c-same-court": {
+  "claim": "I would trust a court’s ruling on a close election whether my side wins or loses.",
+  "support": [
+   "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree"
+  ],
+  "oppose": [
+   "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = disagree"
   ]
  }
 }

@@ -27,6 +27,13 @@
    "workers"
   ],
   "NEW/workers-on-board": "minority",
+  "BE-09/Clarify/2": "required",
+  "C3a.d/Common/1": "sa",
+  "C3a.d/Explore/1": "sa",
+  "CU-09/Repair/Savings": "first",
+  "CU-09/Repair/Government": "fallback",
+  "CU-10/Repair/PrivateDuty": "sa",
+  "NEW/employer-help": "first",
   "CU-10/D07b/main-ground": "dignity",
   "EC-07/Common/1": [
    "natural"
@@ -50,7 +57,36 @@
   "S2.b/Common/1": "independent",
   "S2.c/D07b/viewpoint": "sd",
   "NEW/home-search": "emergency",
-  "S5b.e/Common/1": "none"
+  "S5b.e/Common/1": "none",
+  "G6.c/Clarify/1": [
+   "rights"
+  ],
+  "G5.c/Common/1": "sa",
+  "P10a": "sa",
+  "P10b": "sa",
+  "P3a": "sa",
+  "P3b": "sa",
+  "P4a": "sa",
+  "P4b": "sa",
+  "P8a": "sd",
+  "P8b": "sd",
+  "S2.c/Repair/access-response": "none",
+  "S3.a/Common/1/Detail": "sa",
+  "S3.b/Cases/1": "sd",
+  "C4a.b/Explore/1": "sa",
+  "O5.a/Clarify/1": "sd",
+  "N1": "sa",
+  "N2": "sd",
+  "N3": "sd",
+  "N5": "sa",
+  "T5": "exclude_evidence",
+  "T9": "overturn_rule",
+  "NEW/face-cameras": "targeted_erase",
+  "G6.c/Common/1": "limited",
+  "BE-16/Common/1": "a",
+  "C4a.b/Common/1": "sd",
+  "O5.a/Common/1": "sd",
+  "O5.a/Common/2": "a"
  },
  "AUTH.CL": {
   "S1.e/D07b/freedom-default": "sa",
@@ -70,6 +106,7 @@
    "independence"
   ],
   "EC-04/Common/1": [
+   "2",
    "3"
   ],
   "EC-09/Common/1": [
@@ -109,7 +146,47 @@
   "EC-19/Common/2": "individual",
   "EC-21/Common/1": "fair",
   "EC-22/Common/1": "normal",
-  "S3.c/Common/1": "specified"
+  "S3.c/Common/1": "specified",
+  "G6.c/Clarify/1": [
+   "rights"
+  ],
+  "S1.e/Common/1/Priority": [
+   "interference"
+  ],
+  "P3a": "sa",
+  "P3b": "sa",
+  "S1.e/Common/1": "sa",
+  "C3a.a/Explore/1": "choice",
+  "CU-07.N/Common/1": [
+   "officials"
+  ],
+  "EC-02/Cases/1": [
+   "working"
+  ],
+  "EC-03/Common/2": "tolerated",
+  "EC-08/Common/2": "opposed",
+  "EC-15/Common/2/Conditions": [
+   "court"
+  ],
+  "EC-15/Common/3/Conditions": [
+   "pay"
+  ],
+  "EC-13/D07g/proprietors": "sd",
+  "EC-04/D07c/bailout": "sd",
+  "EC-07/D07h/needed-for-freedom": "sa",
+  "EC-17.F/Common/2": "consolidate",
+  "N3": "sd",
+  "T2": "leave_rents_uncapped",
+  "T4": "reject_tariff",
+  "SO-04/Common/2": "sd",
+  "NEW/repair-neighborhood": "underpaid",
+  "NEW/home-buyers": "none",
+  "NEW/last-store": "tax-break",
+  "G6.c/Common/1": "limited",
+  "S1.e/Common/2": "a",
+  "S1.e/Common/3": "a",
+  "EC-15/Common/2": "other",
+  "EC-15/Common/3": "other"
  },
  "AUTH.CM": {
   "S5b.b/Common/1": "selected",
@@ -133,7 +210,25 @@
   "S5b.c/Common/1": "none",
   "S5b.f/Common/1": "accessible",
   "S5b.f/Common/2": "sa",
-  "S1.a/Common/1": "conditional"
+  "G6.c/Clarify/1": [
+   "rights",
+   "veto"
+  ],
+  "G2.b/Common/1": "judicial",
+  "S5b.e/Cases/1": "none",
+  "S5b.e/Cases/2": "none",
+  "CU-07.N/Common/1": [
+   "officials"
+  ],
+  "EC-15/Common/2/Conditions": [
+   "court"
+  ],
+  "T9": "overturn_rule",
+  "NEW/duty-abusive-government": "lost",
+  "NEW/court-ruling-pair/a": "sa",
+  "NEW/court-ruling-pair/b": "sa",
+  "S1.a/Common/1": "conditional",
+  "EC-15/Common/2": "other"
  },
  "AUTH.DD": {
   "G5.a/Common/1": "binding",
@@ -147,7 +242,9 @@
   "W2a.a/Common/1": [
    "extended"
   ],
-  "W2a.c/Common/1": "combat"
+  "W2a.c/Common/1": "combat",
+  "W2a.c/Cases/1": "noncombat",
+  "W2a.c/Repair/recommended-response": "situational"
  },
  "AUTH.FAS": {
   "C8.a/D07b/nation-first": "sa",
@@ -157,26 +254,41 @@
   "S5b.a/D07g/movement": "sa",
   "C8.c/Common/1": "mass",
   "G6.b/D07e/movement": "sa",
-  "S6.c/Common/1": "sa"
+  "S6.c/Common/1": "sa",
+  "C8.b/Clarify/1": "sa",
+  "BE-03/Clarify/1": "sa",
+  "C8.a/Common/1": "supreme",
+  "C8.a/Explore/1": "supreme",
+  "BE-03/Common/1": "strong"
  },
  "AUTH.FED": {
   "G1.a/D07b/state-decisions": "state_mostly",
   "G1.b.powers/Common/1": "sd",
   "G1.b.voice/Common/1": "weighted",
   "G1.b.powers/07/reserved": "sa",
-  "G1.a/Common/1": "floor"
+  "G1.a/Common/1": "floor",
+  "G1.a/Explore/1": "regional",
+  "G2.b/Explore/1": "judicial",
+  "P1a": "sa",
+  "P1b": "sa",
+  "N4": "sa"
  },
  "AUTH.HUM": {
   "W2b.a/Common/1": "sa",
   "W2b.c/D07/nonmilitary-first": "sa",
   "NEW/sovereignty-shield": "weighs",
-  "W2b.c/Common/2": "sa"
+  "W2b.c/Common/2": "sa",
+  "W2b.a/Explore/1": "sd"
  },
  "AUTH.INT": {
   "W1.a/Common/1": "sa",
   "W1.b/Common/1": "tribunal",
   "W1.a/D07/veto-principle": "sd",
-  "W1.a/D07k/vital-veto": "sd"
+  "W1.a/D07k/vital-veto": "sd",
+  "W1.a/D07j/consent": "sa",
+  "W2b.b/Common/1": "required",
+  "W2b.b/Repair/after-refusal-with-partners": "sd",
+  "BE-10/Repair/Policy-quota": "required"
  },
  "AUTH.LL": {
   "S1.d.body/Common/1": "sd",
@@ -192,7 +304,9 @@
   "EC-08/Repair/main-endpoint-mechanism": "market",
   "EC-16/D07b/main-tax": "land",
   "S1.d.body/D07b/principle": "sa",
-  "EC-06/D08b/value": "world"
+  "EC-06/D08b/value": "world",
+  "S1.d.labor/Common/1": "sd",
+  "T6": "leave_choice_to_worker"
  },
  "AUTH.MIN": {
   "S1.a/Common/1": "conditional",
@@ -211,13 +325,37 @@
    "3"
   ],
   "S3.a/Common/1": "sa",
-  "S3.a/Common/3": "sa"
+  "S3.a/Common/3": "sa",
+  "S1.f/Explore/1": "sd",
+  "S1.f/Cases/2": "sd",
+  "S1.f/Repair/environment-tax": "sd",
+  "EC-02/Cases/1": [
+   "working"
+  ],
+  "EC-03/Common/2": "tolerated",
+  "EC-13/D07g/proprietors": "sd",
+  "EC-04/D07c/bailout": "sd",
+  "EC-09/Clarify/1": "sd",
+  "N1": "sa",
+  "N2": "sa",
+  "T2": "leave_rents_uncapped",
+  "T3": "reject_plan",
+  "SO-04/Common/1": "sd",
+  "SO-04/Common/3": "sd",
+  "NEW/home-buyers": "none",
+  "NEW/last-store": "tax-break",
+  "NEW/loan-program": [
+   "none"
+  ]
  },
  "AUTH.MOR": {
   "S4.b/Common/1": "sufficient",
   "S4.c/Common/1": "restricted",
   "CU-06/Common/1": "encourage",
-  "S4.b/Common/1/Detail": "sa"
+  "S4.b/Common/1/Detail": "sa",
+  "S4.c/Common/1/Conditions": [
+   "morals"
+  ]
  },
  "AUTH.OP": {
   "S5a.d/D07b/one-party": "sa",
@@ -231,12 +369,18 @@
   "S1.f/Common/1": "no_functions",
   "G5.a/D07e/assembly": "sa",
   "G1.c/D07e/hierarchy": "sa",
-  "S6.b/Common/1": "sa"
+  "S6.b/Common/1": "sa",
+  "S1.d.labor/Common/1": "sd",
+  "C8.c/Explore/1": "movement",
+  "NEW/duty-abusive-government": "none",
+  "C8.c/Common/1": "mass"
  },
  "AUTH.PAT": {
   "S4.a/Common/1": "sufficient",
   "S4.a/Cases/2": "sa",
-  "S4.a/Clarify/1": "sa"
+  "S4.a/Clarify/1": "sa",
+  "S1.d.body/Common/1/Detail": "sa",
+  "S1.d.body/Common/1": "a"
  },
  "AUTH.PER": {
   "S5b.d.appointments/Common/1": "leader",
@@ -246,14 +390,20 @@
  "AUTH.PH": {
   "S1.b/Common/1": "no",
   "NEW/duty-own-government": "none",
-  "S1.b/Clarify/1": "harm_only"
+  "S1.b/Clarify/1": "harm_only",
+  "S1.a/Common/2": "sa"
  },
  "AUTH.POP": {
   "G6.a/Common/1": "sa",
   "G6.a/Common/2": "sa",
   "G6.a/Common/3": "sa",
   "G6.b/D07b/one-will": "sa",
-  "G6.c/D07e/will": "sa"
+  "G6.c/D07e/will": "sa",
+  "S5b.a/Common/2/Conditions": [
+   "vote"
+  ],
+  "T9": "uphold_rule",
+  "S5b.a/Common/2": "partial"
  },
  "AUTH.RC": {
   "C3a.c/Common/1": "sa",
@@ -268,7 +418,17 @@
    "religious"
   ],
   "C3a.a/Repair/OfficialGrounds": "sa",
-  "NEW/holiday-display-pair/a": "sa"
+  "NEW/holiday-display-pair/a": "sa",
+  "S4.c/Common/1/Conditions": [
+   "faith"
+  ],
+  "P5a": "sa",
+  "P5b": "sa",
+  "C3a.a/Clarify/1": "sd",
+  "C3a.c/Explore/1": "sd",
+  "C8.a/Explore/1": "religion",
+  "CU-06/Repair/Schooling": "required",
+  "S4.c/Common/1": "restricted"
  },
  "AUTH.RD": {
   "S5a.a/Common/1": "open",
@@ -277,7 +437,9 @@
   "G5.a/Common/1": "some_binding",
   "S2.d/Common/1": "free",
   "NEW/districts-pair/a": "sa",
-  "NEW/districts-pair/b": "sa"
+  "NEW/districts-pair/b": "sa",
+  "NEW/court-ruling-pair/a": "sa",
+  "NEW/court-ruling-pair/b": "sa"
  },
  "AUTH.REP": {
   "S1.e/Common/3": "sa",
@@ -293,7 +455,24 @@
   "S5b.a/Common/2": "binding",
   "NEW/who-draws-districts": "commission",
   "NEW/districts-pair/a": "sa",
-  "EC-05/D07g/private-power": "sa"
+  "EC-05/D07g/private-power": "sa",
+  "S1.e/Common/1/Priority": [
+   "independence"
+  ],
+  "P4a": "sa",
+  "P4b": "sa",
+  "S5b.e/Cases/1": "none",
+  "S5b.e/Cases/2": "none",
+  "BE-11/Repair/PermanentResidence": "earned",
+  "CU-07.N/Common/1": [
+   "officials"
+  ],
+  "N2": "sd",
+  "NEW/loan-program": [
+   "reasons"
+  ],
+  "S1.e/Common/1": "a",
+  "S1.e/Common/2": "a"
  },
  "AUTH.RES": {
   "W2b.c/D07e/threshold": "sa",
@@ -302,14 +481,19 @@
   "W2b.a/Common/1": "sd",
   "W2a.b/Common/1": "rejected",
   "W2b.a/Cases/1": "sd",
-  "NEW/shipping-lane": "leave"
+  "NEW/shipping-lane": "leave",
+  "W2a.c/Cases/1": "noncombat",
+  "W2b.a/Cases/2": "sd",
+  "NEW/ally-starts-war": "talks"
  },
  "AUTH.REST": {
   "O5.b/Common/1": "own_aim",
   "O5.c/Common/1": "voluntary",
   "O5.a/Common/2": "sd",
   "NEW/repaired-burglary": "reduced",
-  "O5.d/Explore/1": "sa"
+  "O5.d/Explore/1": "sa",
+  "O5.c/Common/2": "voluntary_only",
+  "O5.d/Repair/accountability": "sa"
  },
  "AUTH.RET": {
   "O5.a/Common/1": "sa",
@@ -328,6 +512,7 @@
    "none"
   ],
   "EC-04/Common/1": [
+   "2",
    "3"
   ],
   "EC-13/Common/1": "harm",
@@ -361,7 +546,41 @@
   "S2.a/Common/1": "safety_only",
   "S3.b/Common/1": "prohibited",
   "S3.b/Clarify/1": "prohibited",
-  "NEW/home-search": "emergency"
+  "NEW/home-search": "emergency",
+  "P3a": "sa",
+  "P3b": "sa",
+  "P4a": "sd",
+  "P4b": "sd",
+  "P8a": "sd",
+  "P8b": "sd",
+  "S1.d.labor/Common/1": "sd",
+  "S1.f/Explore/1": "sd",
+  "S1.f/Repair/environment-tax": "sd",
+  "S3.d/Repair/defense": "sufficient",
+  "S3.d/Repair/fraud": "sufficient",
+  "EC-02/Cases/1": [
+   "working"
+  ],
+  "EC-03/Common/2": "tolerated",
+  "EC-08/Common/2": "opposed",
+  "EC-13/D07g/proprietors": "sd",
+  "EC-04/D07c/bailout": "sd",
+  "EC-09/Clarify/1": "sd",
+  "N2": "sa",
+  "N3": "sd",
+  "T2": "leave_rents_uncapped",
+  "T3": "reject_plan",
+  "T4": "reject_tariff",
+  "T6": "leave_choice_to_worker",
+  "SO-04/Common/1": "sd",
+  "SO-04/Common/2": "sd",
+  "SO-04/Common/3": "sd",
+  "NEW/repair-neighborhood": "underpaid",
+  "NEW/home-buyers": "none",
+  "NEW/last-store": "tax-break",
+  "NEW/loan-program": [
+   "none"
+  ]
  },
  "AUTH.SEC": {
   "C3b.a/Common/1": "civil",
@@ -387,19 +606,31 @@
   "S5b.a/D07b/ruler-limits": "sa",
   "S3.c/Common/2": "sa",
   "S6.b/Common/1": "sa",
-  "EC-10/D07b/main-aim": "floor"
+  "S1.e/Common/1/Priority": [
+   "opportunity"
+  ],
+  "C3a.a/Explore/1": "choice",
+  "EC-09/Clarify/1": "sa",
+  "SO-04/Common/1": "sa",
+  "SO-04/Common/3": "sa",
+  "EC-10/D07b/main-aim": "floor",
+  "S1.e/Common/1": "a",
+  "S1.e/Common/3": "a"
  },
  "AUTH.SOV": {
   "W1.a/D07/veto-principle": "sa",
   "W1.a/D07k/vital-veto": "sa",
-  "W1.b/Common/1": "national"
+  "W1.b/Common/1": "national",
+  "W1.a/D07j/consent": "sa",
+  "W2b.b/Common/1": "unneeded"
  },
  "AUTH.SUB": {
   "G1.c/Common/1": "lowest_capable",
   "G1.c/Clarify/1": "assist",
   "CU-09/D07b/subsidiarity": "sa",
   "G1.a/Common/1": "regional",
-  "G1.c/D07b/spillover": "sa"
+  "G1.c/D07b/spillover": "sa",
+  "G1.a/Repair/education-delivery": "local"
  },
  "AUTH.TEC": {
   "G4a.a/Common/1": "experts",
@@ -412,7 +643,24 @@
   "C3b.b/Common/2": "compulsory",
   "C3b.a/Common/2": "sa",
   "NEW/religious-council": "sa",
-  "S1.c/D08/state": "other"
+  "S4.c/Common/1/Conditions": [
+   "faith"
+  ],
+  "C4a.c/Common/1/Conditions": [
+   "approval"
+  ],
+  "CU-06/Clarify/2/Conditions": [
+   "religious"
+  ],
+  "C8.a/Explore/1": "religion",
+  "S1.c/D08/state": "other",
+  "S4.c/Common/1": "restricted",
+  "C4a.c/Common/1": "differentiated",
+  "CU-06/Clarify/2": "depends",
+  "CU-06/Common/1": "encourage",
+  "CU-06/Clarify/1": [
+   "solidarity"
+  ]
  },
  "CULT.01": {
   "CU-01/Common/1": "strong",
@@ -447,7 +695,14 @@
   "EC-10/Common/1": "sd",
   "G1.a/D07b/more-local": "sa",
   "G5.a/Common/1": "some_binding",
-  "S5b.a/D07b/ruler-limits": "sa"
+  "S5b.a/D07b/ruler-limits": "sa",
+  "PH-03/D07g/continuity": "sa",
+  "PH-08/Common/2": "sa",
+  "CU-01/Clarify/1": "sa",
+  "CU-02/D07b/places": "sa",
+  "CU-07.N/Common/1": [
+   "redesign"
+  ]
  },
  "CULT.02": {
   "CU-01/Explore/1": "sa",
@@ -482,8 +737,20 @@
   "BE-15/Common/1": "integration",
   "BE-14/D07b/culture": "encourage",
   "W2a.b/Common/1": "commit",
+  "G6.c/Clarify/1": [
+   "rights"
+  ],
+  "CU-07.N/Common/1": [
+   "habits"
+  ],
+  "EC-15/Common/3/Conditions": [
+   "pay"
+  ],
+  "EC-07/D07h/needed-for-freedom": "sa",
   "EC-08/Common/1": "sa",
-  "S5a.b/Common/1": "fair"
+  "S5a.b/Common/1": "fair",
+  "G6.c/Common/1": "limited",
+  "EC-15/Common/3": "other"
  },
  "CULT.03": {
   "CU-10/Common/1": "sa",
@@ -512,6 +779,10 @@
   "BE-05/Common/1": "central",
   "BE-15/Common/1": "integration",
   "S5a.a/Common/1": "open",
+  "PH-07/Common/2": "unchanged",
+  "PH-08/Common/1": "sa",
+  "CU-10/Repair/PrivateDuty": "sa",
+  "NEW/employer-help": "first",
   "EC-20/Common/1": "balanced"
  },
  "CULT.04": {
@@ -542,6 +813,17 @@
   "BE-14/Clarify/1": "official",
   "EC-01/Common/1/Detail": "working",
   "G2.a/Common/1": "none",
+  "W1.a/D07j/consent": "sa",
+  "W2b.b/Common/1": "unneeded",
+  "BE-11/Common/2/Conditions": [
+   "language"
+  ],
+  "BE-09/Common/2": "required",
+  "BE-10/Repair/Policy-temporary": "required",
+  "BE-10/Repair/Policy-settlement": "permitted",
+  "BE-10/Repair/Policy-quota": "opposed",
+  "BE-14/Explore/1": "sd",
+  "T14": "keep_current_limit",
   "CU-06/Common/1": "encourage"
  },
  "CULT.05": {
@@ -554,6 +836,13 @@
   "BE-12/Clarify/1": "sa",
   "BE-11/Common/2": "earned",
   "S5a.a/Common/1": "open",
+  "BE-11/Common/2/Conditions": [
+   "civic"
+  ],
+  "BE-09/D07g/race": "sa",
+  "BE-11/Repair/PermanentResidence": "earned",
+  "BE-13/Repair/Relevance-6": "necessary",
+  "BE-18/D08/threat": "no",
   "BE-13/Common/3": "necessary",
   "BE-13/Common/4": "necessary"
  },
@@ -568,7 +857,8 @@
   "NEW/ethnic-neighbor": "sa",
   "BE-09/Clarify/1": "required",
   "BE-07/Common/1": "c",
-  "BE-14/D07b/culture": "protect"
+  "BE-14/D07b/culture": "protect",
+  "BE-14/Explore/1": "sd"
  },
  "CULT.07": {
   "BE-05/Common/1": "valued",
@@ -585,7 +875,26 @@
   "BE-14/Clarify/1": "none",
   "S4.c/Common/1": "protected",
   "EC-10/Common/1": "sa",
-  "S5a.b/Common/1": "fair"
+  "G6.c/Clarify/1": [
+   "rights"
+  ],
+  "W2b.a/Explore/1": "sd",
+  "BE-06/Common/1/Conditions": [
+   "rights"
+  ],
+  "BE-11/Common/2/Conditions": [
+   "language"
+  ],
+  "BE-09/D07g/race": "sa",
+  "BE-11/Repair/PermanentResidence": "earned",
+  "BE-13/Repair/Relevance-6": "necessary",
+  "BE-14/Explore/1": "sa",
+  "BE-18/D08/threat": "no",
+  "T9": "overturn_rule",
+  "S5a.b/Common/1": "fair",
+  "G6.c/Common/1": "limited",
+  "W2b.a/Common/1": "a",
+  "BE-06/Common/1": "unspecified"
  },
  "CULT.08": {
   "BE-01/D07h/unchosen": "sa",
@@ -597,7 +906,20 @@
   "CU-06/Clarify/1": [
    "solidarity"
   ],
-  "G1.a/D07b/more-local": "sa"
+  "G1.a/D07b/more-local": "sa",
+  "BE-01/Common/1/Conditions": [
+   "participation"
+  ],
+  "PH-03/D07g/continuity": "sa",
+  "EC-02/Cases/1": [
+   "community"
+  ],
+  "EN-12/Common/1/Conditions": [
+   "local"
+  ],
+  "NEW/last-store": "tax-break",
+  "BE-01/Common/1": "conditional",
+  "EN-12/Common/1": "other"
  },
  "CULT.09": {
   "BE-04/Common/1": "sa",
@@ -608,8 +930,16 @@
   "BE-11/Clarify/1": "sd",
   "W1.a/Common/1": "sa",
   "W1.a/D07/veto-principle": "sd",
+  "W2b.c/Common/2/Detail": "sa",
+  "BE-01/Common/1": "none",
+  "BE-03/Cases/1": "lottery",
+  "BE-03/Cases/2": "abroad",
+  "BE-09/D07g/race": "sa",
+  "BE-10/Repair/Policy-settlement": "required",
+  "T14": "increase_visas",
   "BE-04/Clarify/1": "sa",
-  "BE-03/Common/1": "none"
+  "BE-03/Common/1": "none",
+  "W2b.c/Common/2": "a"
  },
  "CULT.10": {
   "BE-15/Common/1": "accommodation",
@@ -621,69 +951,151 @@
   "BE-11/Common/2": "earned",
   "BE-01/Common/2": "inherited",
   "NEW/holiday-display-pair/a": "sa",
-  "NEW/holiday-display-pair/b": "sa"
+  "NEW/holiday-display-pair/b": "sa",
+  "BE-09/Common/2": "opposed",
+  "BE-12/Clarify/2": "sd",
+  "BE-14/Explore/1": "sa",
+  "BE-18/D08/threat": "no",
+  "T9": "overturn_rule"
  },
  "ECON.01": {
-  "EC-08/Repair/main-endpoint-mechanism": "market",
-  "EC-01/Common/1/Detail": "investor",
-  "EC-01/Common/1": "allow",
+  "EC-01/Common/1/Detail": "working",
+  "EC-01/Common/1": "glad",
   "EC-04/Common/1": [
    "2",
    "3"
-  ]
+  ],
+  "EC-08/Repair/main-endpoint-mechanism": "market",
+  "EC-09/Common/1": [
+   "2"
+  ],
+  "EC-22/Common/1": "normal",
+  "EC-03/D07b/main-finance": "steered",
+  "EC-05/Repair/lawful-concentration": "sa"
  },
  "ECON.03": {
-  "EC-01/Common/6": "private_mix",
+  "EC-01/Common/6": "working",
   "EC-01/D08b/public": "regular",
   "EC-01/D08b/coop": "regular",
   "EC-08/Repair/main-endpoint-mechanism": "market",
-  "EC-13/Common/1": "extensive",
+  "EC-13/Common/1": "prevent",
+  "EC-10/Common/1": "sa",
   "NEW/guaranteed-services": [
-   "emergency",
    "routine",
-   "school",
-   "college",
-   "childcare",
-   "housing",
-   "food"
+   "school"
   ],
   "EC-24/Common/1": [
    "elected"
   ],
   "S5a.a/Common/1": "open",
   "S5a.c/Common/1": "transfer",
+  "NEW/tax-base": "rise_exempt",
+  "EC-19/Common/1": [
+   "retaliation",
+   "bargain"
+  ],
+  "EC-19/D07h/industry-agreements": "sa",
+  "S6.b/Common/2": "sd",
+  "S6.b/Repair/lawful": "sa",
   "EC-03/D07b/main-finance": "steered",
   "EC-04/D07b/main-recipient": "owners",
-  "EC-05/Clarify/1": "a",
+  "EC-05/Clarify/1": "sa",
   "EC-07/Clarify/1": [
-   "workers",
-   "environment",
-   "community"
+   "workers"
   ],
   "EC-09/D07b/main-basis": "market_labor",
   "EC-09/Repair/need-endpoint-scope": "essentials",
   "EC-14/Common/1": "targeted",
+  "EC-15/Common/1/Preference": "sa",
+  "EC-15/Common/3/Preference": "sa",
+  "EC-18/Common/1": [
+   "unfair"
+  ],
+  "EC-22/Common/1": "normal",
+  "PH-03/Common/2": "gradual",
+  "SO-03/Common/1": "equal",
+  "SO-04/Common/3/Preference": "sa",
+  "SO-04/Explore/1": "sa",
+  "NEW/fed-jobs-first": "jobs_first",
+  "NEW/union-dues": "share",
+  "NEW/workers-on-board": "minority",
+  "NEW/mixed-next": "keep",
+  "PH-07/Common/2": "unchanged",
+  "PH-08/Common/1": "sa",
+  "EC-02/Cases/1": [
+   "workers"
+  ],
+  "EC-15/Common/1/Conditions": [
+   "work"
+  ],
+  "EC-09/Clarify/1": "sa",
+  "EC-17.F/Common/2": "spend",
+  "N2": "sd",
+  "T2": "cap_rents",
+  "T3": "pass_plan",
   "S5a.b/Common/1": "fair",
   "EC-07/Common/1": [
    "natural"
   ],
-  "EC-10/Clarify/1": "sa"
+  "EC-15/Common/1": "other"
  },
  "ECON.04": {
-  "PH-04/Common/2": "replace",
-  "EC-13/Common/1": "extensive",
-  "S5a.a/Common/1": "open",
-  "S5a.b/Common/1": "fair",
-  "EC-04/D07b/main-recipient": "workers",
-  "S5a.c/Common/1": "transfer",
-  "EC-01/Common/1/Detail": "social_mix",
-  "SO-01/Common/1": "throughout",
-  "SO-03/Common/1": "equal",
+  "EC-01/Common/1/Detail": "worker_coop",
   "EC-24/Common/1": [
    "elected",
-   "unions",
-   "alternatives"
-  ]
+   "unions"
+  ],
+  "S5a.a/Common/1": "open",
+  "S5a.c/Common/1": "transfer",
+  "PH-04/Common/2": "replace",
+  "EC-10/Common/1/Detail": "small",
+  "NEW/guaranteed-services": [
+   "routine",
+   "school",
+   "college",
+   "childcare"
+  ],
+  "EC-19/Common/1": [
+   "organize",
+   "retaliation",
+   "bargain"
+  ],
+  "EC-03/D07b/main-finance": "public",
+  "EC-04/D07b/main-recipient": "workers",
+  "EC-05/Repair/lawful-concentration": "sd",
+  "EC-15/D07b/size-breakup": "sa",
+  "EC-10/Common/1": "sa",
+  "EC-09/Repair/need-endpoint-scope": "essentials",
+  "EC-12/Common/1": [
+   "universal"
+  ],
+  "EC-13/Common/1": "extensive",
+  "EC-14/Common/1": "targeted",
+  "EC-15/Clarify/3": "sa",
+  "NEW/tax-base": "rise_exempt",
+  "S1.c/D08/state": "yes",
+  "S6.b/Common/2": "sd",
+  "S6.a/Repair/preferred-route": "reform",
+  "SO-01/Common/1": "throughout",
+  "SO-03/Common/1": "equal",
+  "NEW/school-voucher": "no",
+  "EC-11/D08b/school": "nonprofit",
+  "NEW/equal-start": "sd",
+  "NEW/workers-on-board": "majority",
+  "PH-07/Common/2": "unchanged",
+  "EC-02/Cases/1": [
+   "workers"
+  ],
+  "EC-15/Common/1/Conditions": [
+   "work"
+  ],
+  "EC-07/D07h/needed-for-freedom": "sd",
+  "EC-09/Clarify/1": "sa",
+  "T2": "cap_rents",
+  "T3": "pass_plan",
+  "NEW/owners-customers": "glad",
+  "S5a.b/Common/1": "fair",
+  "EC-15/Common/1": "other"
  },
  "ECON.05": {
   "EC-01/Common/1/Detail": "worker_coop",
@@ -697,12 +1109,15 @@
   ],
   "EC-10/D07b/main-aim": "narrow",
   "NEW/guaranteed-services": [
+   "routine",
    "food"
   ],
   "S1.c/D08/state": "yes",
   "S5a.a/Common/1": "open",
   "S5a.b/Common/1": "fair",
-  "S5a.c/Common/1": "transfer"
+  "S5a.c/Common/1": "transfer",
+  "EC-07/D07h/needed-for-freedom": "sd",
+  "NEW/owners-customers": "glad"
  },
  "ECON.06": {
   "EC-01/Common/1": "ban",
@@ -818,6 +1233,12 @@
   "PH-04/Common/2": "replace",
   "NEW/inspection-fee": "lighter_fee",
   "NEW/cashier-pay": "ownership",
+  "G1.a/Repair/education-delivery": "local",
+  "EC-13/D07g/proprietors": "sa",
+  "EC-07/D07h/needed-for-freedom": "sa",
+  "NEW/owners-customers": "glad",
+  "NEW/home-buyers": "tax",
+  "NEW/last-store": "tax-break",
   "EC-07/Common/1": [
    "natural"
   ],
@@ -855,7 +1276,16 @@
   "PH-04/Common/2": "replace",
   "EC-03/D07e/communes": "sa",
   "EC-25/Common/1": "small",
-  "G5.a/D07e/assembly": "sa"
+  "G5.a/D07e/assembly": "sa",
+  "C8.c/Explore/1": "movement",
+  "EC-02/Cases/1": [
+   "workers"
+  ],
+  "EC-08/Common/3/Conditions": [
+   "industry"
+  ],
+  "C8.c/Common/1": "mass",
+  "EC-08/Common/3": "other"
  },
  "ECON.11": {
   "EC-01/Common/1/Detail": "community",
@@ -867,13 +1297,22 @@
   "EC-06/D07b/main-title": "common",
   "EC-21/Common/1": "inherent",
   "EC-24/Common/1": [
+   "direct",
    "unions"
   ],
   "CU-11/Common/1": "voluntary",
   "PH-04/Common/2": "replace",
   "EC-08/Repair/main-endpoint-mechanism": "association",
   "EC-22/Common/1": "end",
-  "S6.a/Repair/preferred-route": "break"
+  "S6.a/Repair/preferred-route": "break",
+  "S6.a/Common/3": "sa",
+  "EC-02/Cases/1": [
+   "workers"
+  ],
+  "EC-08/Common/3/Conditions": [
+   "industry"
+  ],
+  "EC-08/Common/3": "other"
  },
  "ECON.12": {
   "EC-01/Common/1/Detail": "working",
@@ -900,7 +1339,15 @@
   "S6.b/Common/2": "sd",
   "CU-11/Common/1": "voluntary",
   "PH-03/Common/2": "gradual",
-  "PH-04/Common/2": "replace"
+  "PH-04/Common/2": "replace",
+  "S6.a/Common/3": "sa",
+  "EC-02/Cases/1": [
+   "workers"
+  ],
+  "EC-25/Common/1/Conditions": [
+   "tools"
+  ],
+  "EC-25/Common/1": "varies"
  },
  "ECON.13": {
   "EC-06/Common/1": [
@@ -930,6 +1377,7 @@
   "EC-01/Common/3": "glad",
   "EC-01/Common/5": "glad",
   "EC-04/Common/1": [
+   "2",
    "3"
   ],
   "EC-10/Common/1": "sd",
@@ -951,7 +1399,33 @@
    "organize"
   ],
   "EC-21/Common/1": "fair",
-  "EC-22/Common/1": "normal"
+  "EC-22/Common/1": "normal",
+  "P3a": "sa",
+  "P3b": "sa",
+  "P4a": "sd",
+  "P4b": "sd",
+  "S1.d.labor/Common/1": "sd",
+  "S3.d/Repair/defense": "sufficient",
+  "S6.a/Common/3": "sa",
+  "EC-02/Cases/1": [
+   "working"
+  ],
+  "EC-13/D07g/proprietors": "sd",
+  "EC-04/D07c/bailout": "sd",
+  "EC-09/Clarify/1": "sd",
+  "N2": "sa",
+  "T2": "leave_rents_uncapped",
+  "T3": "reject_plan",
+  "T4": "reject_tariff",
+  "SO-04/Common/1": "sd",
+  "SO-04/Common/2": "sd",
+  "SO-04/Common/3": "sd",
+  "NEW/home-buyers": "none",
+  "NEW/last-store": "tax-break",
+  "NEW/loan-program": [
+   "none"
+  ],
+  "NEW/duty-abusive-government": "none"
  },
  "ECON.14": {
   "EC-01/Common/1": "ban",
@@ -968,7 +1442,10 @@
   "EC-08/Repair/main-endpoint-mechanism": "association",
   "EC-21/Common/1": "inherent",
   "S6.a/Common/1": "sd",
-  "PH-04/Common/1": "replace"
+  "PH-04/Common/1": "replace",
+  "EC-02/Cases/1": [
+   "workers"
+  ]
  },
  "ECON.15": {
   "EC-06/07/rent": "sa",
@@ -977,6 +1454,7 @@
   "EC-06/D07b/equal-resource-claim": "sa",
   "EC-01/Common/1/Detail": "working",
   "EC-04/Common/1": [
+   "2",
    "3"
   ],
   "EC-07/Common/1": [
@@ -991,7 +1469,8 @@
    "strategic"
   ],
   "EC-22/Common/1": "normal",
-  "EC-24/D07b/main-route": "elected"
+  "EC-24/D07b/main-route": "elected",
+  "T4": "reject_tariff"
  },
  "ECON.16": {
   "EC-01/Common/1/Detail": "working",
@@ -1012,7 +1491,19 @@
   "EC-18/Common/1": [
    "unfair"
   ],
-  "EC-13/Common/1": "fraud_only"
+  "EC-03/Common/2": "tolerated",
+  "EC-08/Common/2": "opposed",
+  "EC-15/Common/1/Conditions": [
+   "price"
+  ],
+  "EC-13/D07g/proprietors": "sd",
+  "EC-04/D07c/bailout": "sd",
+  "EC-17.F/Common/2": "consolidate",
+  "T2": "leave_rents_uncapped",
+  "T4": "reject_tariff",
+  "NEW/last-store": "allow",
+  "EC-13/Common/1": "fraud_only",
+  "EC-15/Common/1": "other"
  },
  "ECON.17": {
   "EC-08/Repair/main-endpoint-mechanism": "market",
@@ -1033,9 +1524,12 @@
    "strategic"
   ],
   "EC-19/Common/1": [
+   "organize",
    "retaliation"
   ],
-  "EC-24/D07b/main-route": "elected"
+  "EC-24/D07b/main-route": "elected",
+  "T4": "reject_tariff",
+  "SO-04/Common/3": "sa"
  },
  "OUT.01": {
   "EN-06/Common/1": "joint",
@@ -1072,7 +1566,34 @@
   "SO-10/Clarify/1": "regulated",
   "SO-10/Explore/1": "regulated",
   "NEW/coal-and-gas": "renewables",
-  "NEW/who-pays-cleanup": "require"
+  "NEW/who-pays-cleanup": "require",
+  "S1.f/Repair/environment-tax": "sa",
+  "S1.f/Repair/environment-provision": "sa",
+  "S1.f/Repair/environment-regulation": "sa",
+  "W2a.d/Common/1": "unilateral",
+  "W2a.d/Repair/present-posture": "smaller",
+  "C8.c/Explore/1": "movement",
+  "EC-02/Cases/1": [
+   "community"
+  ],
+  "EC-15/Common/3/Conditions": [
+   "vote"
+  ],
+  "EN-12/Common/1/Conditions": [
+   "local"
+  ],
+  "EN-02/Common/2/Preference": "sa",
+  "EN-07.D/Explore/1": [
+   "hierarchy",
+   "incentives",
+   "consumption"
+  ],
+  "T3": "pass_plan",
+  "NEW/flood-town": "wetland",
+  "NEW/ally-starts-war": "talks",
+  "C8.c/Common/1": "mass",
+  "EC-15/Common/3": "other",
+  "EN-12/Common/1": "other"
  },
  "OUT.02": {
   "EN-03/Clarify/1": "sa",
@@ -1092,7 +1613,15 @@
   "EN-12/Common/1": "ban",
   "EN-12/Common/2": "ban",
   "EN-12/D07/sunlight-reflection-use": "opposed",
-  "G1.a/D07b/more-local": "sa"
+  "G1.a/D07b/more-local": "sa",
+  "EN-03/Common/1": "sa",
+  "EN-07.D/Explore/1": [
+   "human",
+   "population",
+   "consumption"
+  ],
+  "EN-10/Explore/1": "partial",
+  "NEW/flood-town": "wetland"
  },
  "OUT.03": {
   "EC-01/Common/1/Detail": "worker_coop",
@@ -1101,6 +1630,10 @@
   "EN-09/D07/production-limit": "sa",
   "EN-06/Common/1": "joint",
   "EN-01/Common/1": "serious",
+  "EN-07.D/Explore/1": [
+   "accumulation"
+  ],
+  "EN-07.N/Common/1": "sa",
   "EC-10/D07b/main-aim": "narrow",
   "EC-10/Common/1": "sa",
   "EC-10/Clarify/1": "sa",
@@ -1109,6 +1642,7 @@
   "EN-02/Explore/1": "sa",
   "EN-02/D07/tradable-permits": "sd",
   "EN-05/Common/1": [
+   "present",
    "future"
   ],
   "EN-08/D07/main-approach": "managed",
@@ -1124,7 +1658,13 @@
   "S5a.a/Common/1": "open",
   "S5a.b/Common/1": "fair",
   "S5a.c/Common/1": "transfer",
-  "NEW/coal-and-gas": "renewables"
+  "NEW/coal-and-gas": "renewables",
+  "S1.f/Repair/environment-regulation": "sa",
+  "EC-08/Common/3/Conditions": [
+   "industry"
+  ],
+  "EN-10/Explore/1": "partial",
+  "EC-08/Common/3": "other"
  },
  "OUT.04": {
   "EN-08/D07/main-approach": "intensive",
@@ -1139,7 +1679,13 @@
   "EN-11/Common/1": "low",
   "EN-05/D07/main-reason": "users",
   "EN-04/Clarify/1": "ordinary_need",
-  "EN-06/Common/1": "joint"
+  "EN-06/Common/1": "joint",
+  "EN-07.D/Explore/1": [
+   "technology"
+  ],
+  "EN-07.N/Explore/3": "sd",
+  "EN-10/Explore/1": "adequate",
+  "T10": "build_power_line"
  },
  "OUT.05": {
   "EN-08/Common/1": "managed",
@@ -1152,7 +1698,19 @@
   "EN-01/D07/general-cost": "some",
   "EN-02/D07/main-instrument": "rules",
   "EN-02/Common/1": "sa",
-  "EN-06/Common/1": "important"
+  "EN-06/Common/1": "important",
+  "S1.f/Repair/environment-provision": "sa",
+  "S1.f/Repair/environment-regulation": "sa",
+  "CU-06/Clarify/2/Conditions": [
+   "waste"
+  ],
+  "EN-11/Cases/1": "low",
+  "EN-11/Cases/2": "high",
+  "CU-06/Clarify/2": "depends",
+  "CU-06/Common/1": "encourage",
+  "CU-06/Clarify/1": [
+   "solidarity"
+  ]
  },
  "OUT.06": {
   "EN-05/D07/main-reason": "inheritance",
@@ -1169,7 +1727,12 @@
   "G1.a/D07b/more-local": "sa",
   "PH-03/Common/1": "small",
   "PH-03/Clarify/1": "trial",
-  "PH-06/Common/1": "recover"
+  "PH-06/Common/1": "recover",
+  "CU-02/D07b/places": "sa",
+  "EN-07.D/Explore/1": [
+   "stewardship"
+  ],
+  "NEW/flood-town": "wetland"
  },
  "OUT.07": {
   "EN-02/D07/main-instrument": "liability",
@@ -1185,7 +1748,13 @@
   "EN-12/Common/1": "support",
   "NEW/nuclear-subsidy": "no_company",
   "EN-12/Common/2": "support",
-  "G1.a/D07b/more-local": "sa"
+  "G1.a/D07b/more-local": "sa",
+  "S1.f/Repair/environment-tax": "sd",
+  "EN-07.D/Explore/1": [
+   "incentives",
+   "rights"
+  ],
+  "EN-07.N/Common/1": "sd"
  },
  "OUT.08": {
   "PH-03/Common/1": "small",
@@ -1193,12 +1762,19 @@
   "PH-03/Common/2": "gradual",
   "PH-03/Cases/1": "sd",
   "S6.a/Repair/preferred-route": "reform",
-  "S5a.a/Common/1": "open"
+  "S5a.a/Common/1": "open",
+  "EN-11/Cases/1": "low",
+  "EN-11/Cases/2": "high",
+  "EN-11/Explore/1": [
+   "trial"
+  ],
+  "EN-11/Common/1": "high"
  },
  "OUT.09": {
   "PH-04/Common/2": "replace",
   "PH-07/D07k/continuity": "sd",
-  "PH-05/Common/2": "replace"
+  "PH-05/Common/2": "replace",
+  "PH-07/Common/2": "replace"
  },
  "OUT.10": {
   "S6.a/Repair/preferred-route": "break",
@@ -1257,7 +1833,9 @@
   "CU-02/Common/1": "none",
   "CU-04/D07b/varied-families": "sa",
   "SO-05/Common/1": "shared",
-  "CU-03/Common/1": "4"
+  "CU-03/Common/1": "4",
+  "SO-04/Common/1": "sa",
+  "SO-04/Common/2": "sa"
  },
  "SOC.02": {
   "CU-06/Common/1": "encourage",
@@ -1270,7 +1848,10 @@
   "SO-05/Common/1": "sex_roles",
   "CU-06/Repair/Funding": "required",
   "S4.c/Common/1": "protected",
-  "CU-01/Common/1": "strong"
+  "CU-01/Common/1": "strong",
+  "C3a.a/Clarify/1": "sa",
+  "C3a.a/Explore/1": "effects",
+  "C3a.a/Common/2": "a"
  },
  "SOC.03": {
   "BE-07/Common/1": "c",
@@ -1283,7 +1864,24 @@
   "S5a.a/Common/1": "restricted",
   "S5a.c/Common/1": "transfer",
   "G6.c/D07e/will": "sa",
-  "BE-15/Common/1": "assimilation"
+  "BE-15/Common/1": "assimilation",
+  "P10a": "sa",
+  "P10b": "sa",
+  "S3.e/Repair/sanction-range": "longer_jail",
+  "BE-07/Clarify/1": "near",
+  "BE-11/Clarify/1/Detail": "sa",
+  "BE-11/Common/2/Conditions": [
+   "language"
+  ],
+  "BE-10/Repair/Policy-settlement": "opposed",
+  "BE-11/Repair/PermanentResidence": "unavailable",
+  "BE-14/Explore/1": "sd",
+  "N6": "sa",
+  "T14": "keep_current_limit",
+  "SO-08/Common/1": "harsher",
+  "SO-08/D08/authority": "yes",
+  "BE-11/Clarify/1": "a",
+  "BE-11/Common/2": "earned"
  },
  "SOC.04": {
   "S5a.a/Common/1": "open",
@@ -1291,14 +1889,6 @@
   "EC-10/Common/3": "equalize",
   "EC-11/D07b/main-guarantor": "public",
   "SO-03/Common/1": "equal",
-  "EC-13/Common/1": "extensive",
-  "NEW/governor-women": "pattern",
-  "S5a.b/Common/1": "fair",
-  "S6.a/Repair/preferred-route": "reform",
-  "EC-24/D07b/main-route": "elected",
-  "EC-15/Common/1/Preference": "sa",
-  "EC-08/Repair/main-endpoint-mechanism": "market",
-  "EN-01/D07/general-cost": "serious",
-  "G4b.a/Common/1": "independent"
+  "S5a.b/Common/1": "fair"
  }
 }
