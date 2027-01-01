@@ -11,7 +11,8 @@ import './survey.css'
 import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
 import { newest, drawOrder } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
-import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
+import GroupedSurveyCard, { Given, Rich } from './GroupedSurveyCard'
+import { splitHelp } from './card-help'
 import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
 import {
   VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, sameLayout,
@@ -490,6 +491,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const screenKey = screen?.key
   cursorNow.current = current
   const q = current && screen?.kind === 'single' ? questions[current] : null
+  const aid = splitHelp(q?.help, edition, 'slots', current ?? '')
   const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition)) : []), [r, current, edition, q])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
   const rungs = useMemo(() => (q && current && !q.multi && !isScale && !(modern && current === 'S1.b/P87/duty')
@@ -1047,8 +1049,8 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
             <div className="d8s-in" key={current}>
               {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {!modern && <>{done} answers recorded. </>}<button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
               <fieldset disabled={!!blocked || submitting}>
-                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /></h2></legend>
-                {q.help && <Help text={q.help} fold={choices.length > 8} />}
+                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /><Given text={aid.given} /></h2></legend>
+                {aid.help && <Help text={aid.help} fold={choices.length > 8} />}
                 {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
                 {!q.multi && !isScale && !stacked && <p className="d8s-note">Choose one answer.</p>}
                 {stacked && !q.help && <p className="d8s-note">Choose one step. Each “Also” step adds to the ones above it, starting from “{plain(q.options[steps[firstAlso - 1]] ?? '')}”.</p>}

@@ -55,6 +55,7 @@
 .d8s-trouble button:disabled{color:#59556c;cursor:default}
 .d8s-rest{margin-top:14px}
 .d8s-lead{display:block;margin-bottom:.45em}
+.d8s-given{display:block;margin-top:.45em}
 .d8s-stem{font-size:clamp(20px,2.3vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:500;display:block;width:100%;text-wrap:pretty;overflow-wrap:break-word}
 .d8s legend{width:100%}
 .d8s-stem:focus,.d8s-done h2:focus{outline:none}

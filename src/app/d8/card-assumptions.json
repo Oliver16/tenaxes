@@ -1,0 +1,21 @@
+{
+  "cases-2": {
+    "slots": {
+      "EC-19/D07h/industry-agreements": "Individual companies could still pay more than the industry agreement.",
+      "PH-03/Cases/1": "Both schedules are feasible and cost the same.",
+      "PH-03/Cases/2": "Both schedules are feasible and cost the same.",
+      "S1.d.body/Common/1": "Assume she understands the consequences and can make her own medical decisions.",
+      "S1.f/Cases/1": "Assume households can afford the tax.",
+      "S1.f/Cases/2": "Assume households can afford the tax.",
+      "S2.c/Repair/access-response": "Assume the disruption is the only reason for intervening.",
+      "S2.c/Repair/traffic-response": "Assume the disruption is the only reason for intervening.",
+      "S4.a/Common/1": "Assume the adult understands the risk and that their decision poses no risk to anyone else.",
+      "S4.b/Common/1": "Assume everyone involved is a willing adult.",
+      "SO-02/Repair/FinalAct": "The person has repeatedly requested assistance and is able to make medical decisions."
+    },
+    "grids": {
+      "outside-providers": "Public agencies can still provide these services.",
+      "pay-hours": "A worker’s contract, the agreement at her workplace and the agreement for her industry offer different terms."
+    }
+  }
+}
