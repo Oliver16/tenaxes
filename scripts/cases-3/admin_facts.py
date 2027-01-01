@@ -22,7 +22,7 @@ for p, x in {**source, **stances}.items():
     beliefs = {k: {**v, **{side: lines(v[side], k) for side in ('support', 'oppose')}} for k, v in x.get('beliefs', {}).items()}
     firm = [v for v in beliefs.values() if v['role'] == 'defining']
     behind = {t[0] for v in firm for line in v['support'] for t in line if len(t) == 2} or {t[0] for line in lines(x.get('finding', []), p) for t in line}
-    profiles[p] = {'defining': len(firm), 'irreducible': sum(v['kind'] == 'irreducible' for v in firm), 'questions': len(behind), 'beliefs': len(beliefs),
+    profiles[p] = {'defining': len(firm), 'irreducible': sum(v['kind'] == 'irreducible' for v in firm), 'questions': len(behind), 'beliefs': len(beliefs), 'never_open': [k for k, v in beliefs.items() if v.get('never_open')],
                    'finding': sorted({f'{t[0]} {c}' for line in lines(x.get('finding', []), p) for t in line for c in t[1]})}
     used = [(side, t) for v in beliefs.values() for side in ('support', 'oppose') for line in v[side] for t in line] + [('finding', t) for line in lines(x.get('finding', []), p) for t in line]
     used += [(kind, [t['slot'], t['codes']]) for kind in ('blocks', 'limits', 'confirm') for rule in across[kind].get(p, []) for t in rule['all']]

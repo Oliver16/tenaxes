@@ -65,8 +65,8 @@ test('every table names only questions and answers the bank has', () => {
     }
   }
   for (const groups of Object.values(T.deciding)) for (const g of groups) for (const { slot, codes } of g) assert.ok(codes.length && codes.every(c => Q[slot].ids.includes(c)), slot)
-  assert.equal(T.incompatible.length, 303)
-  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 303)
+  assert.equal(T.incompatible.length, 329)
+  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 329)
   for (const [a, b, why, slots] of T.incompatible) {
     assert.ok(catalog.names[a] && catalog.names[b] && why && slots.length, a + b)
     for (const s of slots) assert.ok(Q[s], s)
@@ -89,7 +89,7 @@ test('neutral, skipped, unsure and missing answers, and an unticked box, never b
   for (const id of ids) assert.equal(out[id].grade, shownAs(id, 'qualified'), id)
 })
 
-test('the step only lowers grades, keeps all 82 and does not change what it was given', () => {
+test('the step only lowers grades, keeps all 83 and does not change what it was given', () => {
   for (let i = 0; i < 60; i++) {
     const answers = survey(), before = Object.fromEntries(ids.map(id => [id, row(upTo(id, ['full', 'full', 'qualified', 'scoped', 'shared', 'hidden'][next(6)]))])), copy = structuredClone(before)
     const after = matchCases3(answers, before)
@@ -190,7 +190,7 @@ test('profiles that can be held together stay full, except the three named mixes
   const listed = new Set([...T.incompatible, ...T.mixes].map(p => [p[0], p[1]].sort().join()))
   const tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
   for (let i = 0; i < 300; i++) {
-    const a = ids[next(82)], b = ids[next(82)]
+    const a = ids[next(ids.length)], b = ids[next(ids.length)]
     if (a === b || shownAs(a) !== 'full' || shownAs(b) !== 'full') continue
     const out = reconcile({}, only(a, b), tables)
     assert.equal(out[a].grade === 'full' && out[b].grade === 'full', !listed.has([a, b].sort().join()), a + b)
@@ -293,13 +293,14 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles adds 27 sourced typical beliefs and 376 from the question review, and two are rebuilt', () => {
-  assert.deepEqual(catalog.names, frozenCatalog.names)
-  const rebuilt = ['OUT.09', 'SOC.03']
+test('the cases-3 catalog adds one profile, 27 sourced typical beliefs and 376 from the question review, and two are rebuilt', () => {
+  assert.deepEqual(catalog.names, { ...frozenCatalog.names, 'AUTH.NS': 'National Socialism (neo-Nazism)' })
+  // The added profile has no earlier rules to compare with. natsoc-cases-3.test.mjs covers it.
+  const rebuilt = ['OUT.09', 'SOC.03'], old = Object.entries(catalog.rules).filter(([p]) => p !== 'AUTH.NS')
   for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.kind).length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
-  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining && x.source).map(([, x]) => x.role))
+  const added = old.filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining && x.source).map(([, x]) => x.role))
   assert.deepEqual([added.length, new Set(added)], [27, new Set(['Typical'])])
-  const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
+  const news = old.flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
   // The beliefs from the question review have no source passage yet, and none of them is required for a match.
   const reviewed = news.filter(x => !x.source && !x.defining)
   assert.equal(reviewed.length, 376); assert.ok(reviewed.every(x => x.kind !== 'irreducible' && x.role !== 'Core'))
@@ -538,7 +539,7 @@ test('the other two ways to decide a full match: what is required, what lowers i
 
 test('a pair that no answers can show together is not in the table of contradictory pairs', () => {
   const listed = new Set(tables.incompatible.map(([a, b]) => [a, b].sort().join(' ')))
-  assert.deepEqual([tables.incompatible.length, tables.impossible.length], [303, 43])
+  assert.deepEqual([tables.incompatible.length, tables.impossible.length], [329, 43])
   for (const pair of tables.impossible) assert.ok(pair.every(id => ids.includes(id)) && !listed.has([...pair].sort().join(' ')), pair.join())
   // Every rule-out that took the place of a pair names the passage of the profile's own description that it rests on.
   assert.ok(Object.values(tables.blocks).flat().filter(r => r.for === 'pair').every(r => r.source))

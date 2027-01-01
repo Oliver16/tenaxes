@@ -55,6 +55,11 @@
   "description": "Fascists want the nation reborn through a mass movement that demands unity and puts the nation above every other loyalty. They reject liberal democracy and rival parties, and they praise struggle, including war, as a source of national strength. Other authoritarian governments may ask only for obedience, while fascism wants people actively involved in remaking the country.",
   "matches_when": "You match when you put the nation above other loyalties, want it reborn through a sweeping break, and reject lasting competition between parties."
  },
+ "AUTH.NS": {
+  "name": "National Socialism (neo-Nazism)",
+  "description": "National Socialists join fascism to a ranking of races. They hold that some racial groups are worth more than others, that shared ancestry makes a nation, and that the nation must be reborn under one movement without rivals. Neo-Nazis have carried these ideas on since 1945. Historical National Socialism centered on antisemitism, and this survey has no question about it. So this result rests only on fascism, racial hierarchy and nationhood by ancestry.",
+  "matches_when": "You match when you put the nation above every other loyalty, want it reborn through a complete break, would give rival movements no real chance at power, say some racial groups are worth more than others, and see shared ancestry as the main test of belonging."
+ },
  "AUTH.FED": {
   "name": "Federalism",
   "description": "Federalists want power divided between a national government and states or provinces, each with the final say on some matters. The national government cannot take the states’ powers back on its own, and the states have a voice in national lawmaking. Subsidiarity is a rule about which level should act, while federalism guarantees each level its own powers.",

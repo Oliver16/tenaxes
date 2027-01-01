@@ -35,7 +35,7 @@ export const editable = () =>
 type RawTerm = [string, string[]] | [string, string[], boolean]
 type RawLine = RawTerm[]
 type Side = 'support' | 'oppose'
-type Table = { tradition?: boolean; finding?: RawLine[]; beliefs?: Record<string, { role: 'defining' | 'common' | 'contrary'; kind?: string; support: RawLine[]; oppose: RawLine[] }> }
+type Table = { tradition?: boolean; finding?: RawLine[]; beliefs?: Record<string, { role: 'defining' | 'common' | 'contrary'; kind?: string; never_open?: boolean; support: RawLine[]; oppose: RawLine[] }> }
 type Question = {
   slot: string; lead: string | null; stem: string; help: string | null; multi: boolean; ids: string[]; options: Record<string, string>
   exclusive: string[]; when?: { id: string; values: string[] }[][]; endorsedFrom?: Record<string, string>
@@ -75,7 +75,7 @@ export const asked = (slot: string) => (Object.hasOwn(bank, slot) ? bank[slot] :
 export const readOnly = isStance
 export const isProfile = (id: string) => Object.hasOwn(tables, id)
 export const plain = (s: string | null | undefined) => (s ?? '').replaceAll('**', '').trim()
-export const profileName = (id: string) => names[id] ?? id
+export const profileName = (id: string) => (names[id] ?? id).replace(/ \([A-Z]{2}\)$/, '')
 const gridOf = (slot: string) => cards.grids.find(g => g.rows.some(r => r.slot === slot))
 const rowOf = (slot: string) => gridOf(slot)?.rows.find(r => r.slot === slot)
 /** Setup and question. Some rows of a grid carry only its heading, so the row is added. */
@@ -316,7 +316,7 @@ export function profileView(id: string) {
     beliefs: Object.entries(t.beliefs ?? {}).map(([belief, b]) => {
       const w = written(id, belief)!
       return {
-        id: belief, claim: plain(w.claim), role: roleOf(b), strength: w.strength, why: w.why ?? '', sources: (w.cites ?? []).map(c => c.author + ', ' + c.title),
+        id: belief, claim: plain(w.claim), role: roleOf(b), neverOpen: !!b.never_open, strength: w.strength, why: w.why ?? '', sources: (w.cites ?? []).map(c => c.author + ', ' + c.title),
         sharedWith: w.shared ? sharers(w.shared).filter(s => s.profile !== id).map(s => s.name) : [],
         support: b.support.map(showLine), oppose: b.oppose.map(showLine), value: beliefValue(id, belief)!,
       }

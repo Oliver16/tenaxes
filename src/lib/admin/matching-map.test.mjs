@@ -16,7 +16,7 @@ test('the admin pages show what the sources say, and the built files are not sta
   assert.deepEqual(profiles.filter(p => map.readOnly(p.id)).map(p => p.id).sort(), facts.stances)
   for (const p of profiles) {
     const view = map.profileView(p.id)
-    assert.deepEqual({ defining: p.defining, irreducible: p.irreducible, questions: p.questions, beliefs: view.beliefs.length,
+    assert.deepEqual({ defining: p.defining, irreducible: p.irreducible, questions: p.questions, beliefs: view.beliefs.length, never_open: view.beliefs.filter(b => b.neverOpen).map(b => b.id),
       finding: [...new Set(view.finding.flat().flatMap(t => t.choices.map(c => t.slot + ' ' + c.code)))].sort() }, facts.profiles[p.id], p.id)
     if (p.group === 'finding') assert.ok(p.triggers > 0 && p.questions > 0, p.id + ' reads as empty')
     if (view.finding.length) assert.equal(p.triggers, facts.profiles[p.id].finding.length, p.id)

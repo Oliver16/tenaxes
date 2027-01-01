@@ -15,7 +15,7 @@ const ids = Object.keys(stances.names), profiles = Object.keys(catalogFor('cases
 const row = grade => ({ kind: 'profile', grade, policy: '', evidence: [], split: { support: ['x'], oppose: [] } })
 const rows = (grade = 'hidden', more = {}) => Object.fromEntries([...profiles, ...ids].map(id => [id, more[id] ?? row(grade)]))
 
-test('the 82 profiles come out the same whatever the stances are', () => {
+test('the 83 profiles come out the same whatever the stances are', () => {
   for (const grade of ['full', 'qualified', 'shared', 'hidden']) {
     const alone = matchCases3({}, Object.fromEntries(profiles.map(id => [id, row(grade)])))
     for (const other of ['full', 'qualified', 'hidden']) {
@@ -63,7 +63,7 @@ test('a result scored for stances gets their group, and any other result is as i
   const before = buildGenome({}, Object.fromEntries(profiles.map(id => [id, row('hidden')])), undefined, 'cases-3')
   for (const { D, C } of [before, buildGenome(sample.answers, sample.scores), buildGenome(sample.answers, sample.scores, undefined, 'cases-2')]) {
     assert.ok(!('stances' in C) && !('beside' in C))
-    assert.equal(Object.keys(C.names).length, 82)
+    assert.equal(Object.keys(C.names).length, C === before.C ? 83 : 82)
     assert.ok(!Object.values(D.kind).includes('Issue stance'))
   }
   const view = readFileSync(new URL('./genome-view.js', import.meta.url), 'utf8')
@@ -74,11 +74,11 @@ test('the web server expects every stance from the cases-3 scorer and none from 
   const { scoreRouted } = await load('../../lib/d8/server.ts'), was = [globalThis.fetch, process.env.D8_SCORER_SECRET, process.env.D8_SCORER_URL]
   process.env.D8_SCORER_SECRET = 'x'.repeat(40); process.env.D8_SCORER_URL = 'http://127.0.0.1:1/score'
   const ask = (scores, edition) => { globalThis.fetch = async () => Response.json({ version: '08.9', scores }); return scoreRouted({}, edition) }
-  const old = Object.fromEntries(profiles.map(id => [id, row('hidden')]))
+  const old = Object.fromEntries(profiles.map(id => [id, row('hidden')])), released = Object.fromEntries(Object.keys(catalogFor('cases-2').names).map(id => [id, row('hidden')]))
   try {
-    assert.equal(Object.keys(await ask(rows(), 'cases-3')).length, 82 + ids.length)
+    assert.equal(Object.keys(await ask(rows(), 'cases-3')).length, 83 + ids.length)
     await assert.rejects(ask(old, 'cases-3')); await assert.rejects(ask(rows(), 'cases-2')); await assert.rejects(ask(rows(), undefined))
-    assert.equal(Object.keys(await ask(old, 'cases-2')).length, 82)
+    assert.equal(Object.keys(await ask(released, 'cases-2')).length, 82)
   } finally {
     globalThis.fetch = was[0]
     for (const [i, key] of [[1, 'D8_SCORER_SECRET'], [2, 'D8_SCORER_URL']]) if (was[i] === undefined) delete process.env[key]; else process.env[key] = was[i]

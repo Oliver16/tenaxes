@@ -1707,20 +1707,12 @@
   "tradition": true,
   "beliefs": {
    "FAS.1": {
-    "claim": "The nation should come before every other loyalty.",
+    "shared": "nation-before-every-loyalty",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up. Ranking family or a religious duty level with the country is not counted against it, because several historical fascist movements fused nation and church.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "C8.a/D07b/nation-first = agree"
-    ],
-    "oppose": [
-     "C8.a/D07b/nation-first = disagree",
-     "C8.a/Common/1 = family",
-     "C8.a/Explore/1 = religion"
-    ]
+    "provisional": true
    },
    "FAS.14": {
     "claim": "Rivals should be able to win elections and take office.",
@@ -1759,18 +1751,12 @@
     ]
    },
    "FAS.3": {
-    "claim": "The nation can be reborn only through a complete break with the present.",
+    "shared": "rebirth-by-complete-break",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "C8.b/D07b/rebirth = agree"
-    ],
-    "oppose": [
-     "C8.b/D07b/rebirth = disagree"
-    ]
+    "provisional": true
    },
    "FAS.4": {
     "claim": "The country needs a national rebirth, and as many ordinary people as possible should take part.",
@@ -1784,18 +1770,11 @@
     ]
    },
    "FAS.5": {
-    "claim": "Rival political movements should not have a real chance to win power.",
+    "shared": "rivals-no-real-chance",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "S5a.a/Common/1 = monopoly",
-     "S5a.b/Common/1 = closed"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = open"
-    ]
+    "strength": "partial"
    },
    "FAS.6": {
     "claim": "One political movement should have a special right to speak for the whole nation.",
@@ -1877,6 +1856,178 @@
      "C8.a/Explore/1 = supreme"
     ],
     "oppose": []
+   }
+  }
+ },
+ "AUTH.NS": {
+  "name": "National Socialism (neo-Nazism)",
+  "beliefs": {
+   "NS.nation-first": {
+    "shared": "nation-before-every-loyalty",
+    "role": "defining",
+    "why": "National Socialism is treated here as a form of fascism, so it needs the three beliefs that Fascism needs, with the same answers. Ultranationalism is among the traits it shares with fascism.",
+    "strength": "partial",
+    "kind": "irreducible",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+      "title": "What is Nazism?",
+      "year": "2021, rev. 2025",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html",
+      "part": true
+     }
+    ]
+   },
+   "NS.rebirth": {
+    "shared": "rebirth-by-complete-break",
+    "role": "defining",
+    "why": "As for Fascism. National rebirth is the core of a leading definition of fascism, and the source counts German Nazism as one of its national forms.",
+    "strength": "full",
+    "kind": "irreducible",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "Elisabetta Cassina Wolff, C-REX, University of Oslo",
+      "title": "What is fascism?",
+      "year": "2020, rev. 2025",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html",
+      "part": true
+     }
+    ]
+   },
+   "NS.no-rivals": {
+    "shared": "rivals-no-real-chance",
+    "role": "defining",
+    "why": "As for Fascism. Violent authoritarian solutions are named as a lasting part of neo-Nazism.",
+    "strength": "partial",
+    "kind": "irreducible",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+      "title": "What is Nazism?",
+      "year": "2021, rev. 2025",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html",
+      "part": true
+     }
+    ]
+   },
+   "NS.racial-rank": {
+    "claim": "Members of some racial groups are inherently worth more than members of others.",
+    "role": "defining",
+    "why": "The ranking of races is what separates National Socialism from other fascism. Without it the profile is not shown as a match, even a qualified one.",
+    "strength": "full",
+    "kind": "irreducible",
+    "never_open": true,
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "United States Holocaust Memorial Museum",
+      "title": "Nazi Racism (Holocaust Encyclopedia)",
+      "year": "2025 rev.",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism"
+     },
+     {
+      "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+      "title": "What is Nazism?",
+      "year": "2021, rev. 2025",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html",
+      "part": true
+     }
+    ],
+    "support": [
+     "C4a.a/Common/1 = agree",
+     "BE-16/D07b/principle = race"
+    ],
+    "oppose": [
+     "C4a.a/Common/1 = disagree"
+    ]
+   },
+   "NS.ancestry": {
+    "shared": "ancestry-makes-the-nation",
+    "role": "defining",
+    "why": "Point 4 of the 1920 program limits the nation to people of German blood.",
+    "strength": "full",
+    "kind": "irreducible",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "National Socialist German Workers’ Party",
+      "title": "NSDAP Party Program (German History in Documents and Images)",
+      "year": "1920",
+      "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625"
+     },
+     {
+      "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+      "title": "What is Nazism?",
+      "year": "2021, rev. 2025",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html",
+      "part": true
+     }
+    ]
+   },
+   "NS.vote-by-race": {
+    "claim": "Voting rights may depend on a person’s race.",
+    "role": "defining",
+    "why": "The 1920 program limits citizenship by blood in point 4 and the vote to citizens in point 6.",
+    "strength": "full",
+    "kind": "application",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "National Socialist German Workers’ Party",
+      "title": "NSDAP Party Program (German History in Documents and Images)",
+      "year": "1920",
+      "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625"
+     }
+    ],
+    "support": [
+     "C4a.b/Common/1 = disagree"
+    ],
+    "oppose": [
+     "C4a.b/Common/1 = agree"
+    ]
+   },
+   "NS.immigrant-ancestry": {
+    "shared": "priority-for-majority-ancestry",
+    "role": "defining",
+    "why": "Point 8 of the 1920 program would stop all immigration by non-Germans. Priority by ancestry is a weaker measure of the same kind.",
+    "strength": "partial",
+    "kind": "application",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "National Socialist German Workers’ Party",
+      "title": "NSDAP Party Program (German History in Documents and Images)",
+      "year": "1920",
+      "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625",
+      "part": true
+     }
+    ]
+   },
+   "NS.return": {
+    "claim": "People abroad who share the ancestry of a country’s main ethnic group should have a special right to move there.",
+    "role": "defining",
+    "why": "Point 1 of the 1920 program would unite all Germans in one state. A right to move there is a case of the same idea.",
+    "strength": "partial",
+    "kind": "application",
+    "source": "sourced",
+    "cites": [
+     {
+      "author": "National Socialist German Workers’ Party",
+      "title": "NSDAP Party Program (German History in Documents and Images)",
+      "year": "1920",
+      "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625",
+      "part": true
+     }
+    ],
+    "support": [
+     "BE-12/D07g/return = agree"
+    ],
+    "oppose": [
+     "BE-12/D07g/return = disagree"
+    ]
    }
   }
  },
@@ -6405,20 +6556,12 @@
     ]
    },
    "CULT.06.578": {
-    "claim": "Shared ancestry is the main thing that makes someone part of the nation.",
+    "shared": "ancestry-makes-the-nation",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "NEW/american-claim = ancestry_person AND BE-13/Common/1 = helpful|necessary",
-     "BE-17/D08b/membership = no AND BE-13/Common/1 = necessary"
-    ],
-    "oppose": [
-     "BE-13/Common/1 = irrelevant",
-     "NEW/american-claim = civic_person|culture_person"
-    ]
+    "provisional": true
    },
    "CULT.06.579": {
     "claim": "Ancestry should make no difference to who belongs to the American nation.",
@@ -6433,15 +6576,9 @@
     ]
    },
    "CULT.06.581": {
-    "claim": "Immigration officials should give priority to people with the same ethnic background as the country’s historic majority.",
+    "shared": "priority-for-majority-ancestry",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-09/Clarify/1 = favored|required"
-    ],
-    "oppose": [
-     "BE-09/Clarify/1 = opposed|reluctant"
-    ]
+    "strength": "full"
    },
    "CULT.06.582": {
     "claim": "Immigration should be reduced, with special preference for people who share the historic majority’s ancestry.",

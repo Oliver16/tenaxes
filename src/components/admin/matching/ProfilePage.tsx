@@ -37,6 +37,7 @@ export function ProfilePage({ id }: { id: string }) {
             <h4>{b.claim}</h4>
             <div className={styles.metadata}>
               <span className={styles.chip}>{roleNames[b.role]}</span>
+              {b.neverOpen && <span className={styles.chip + ' ' + m.warn}>Must be supported for any match</span>}
               {b.strength === 'partial' && <span className={styles.chip}>Weighs half</span>}
               {open && <Link className={styles.chip + ' ' + m.warn} href="/admin/drafts">{open.status === 'approved' ? 'Approved draft' : 'Open draft'}</Link>}
               <span className={m.code}>{b.id}</span>
