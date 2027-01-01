@@ -1,0 +1,20 @@
+// What if every root sat next to its topic? Same traversal rules as bank.ts route(), different root order.
+import data from '/home/claude/qb/main2/src/lib/d8/bank.generated.json'
+import fs from 'fs'
+const D:any=data,by:any=Object.fromEntries(D.questions.map((q:any)=>[q.slot,q])),order=D.questions.map((q:any)=>q.slot)
+const sig=(q:any,v:any)=>v==='skip'||v==='unsure'?[]:Array.isArray(v)?v:!q.states?[v]:q.states[v]?[q.states[v]]:[]
+function run(roots:string[],ans:any){const active:string[]=[],used:any={},ev:any={},seen=new Set<string>()
+ const visit=(s:string,x=false)=>{if(seen.has(s))return;const q=by[s];if(q.endorsedFrom&&!Object.values(q.endorsedFrom).every((k:any)=>k in used))return
+  if(!x&&q.when&&!q.when.some((g:any)=>g.every(({id,values}:any)=>id in used&&(values.includes('$notAffirmed')?!ev[id].includes('affirmed'):ev[id].some((e:string)=>values.includes('*')||values.includes(e))))))return
+  seen.add(s);active.push(s);used[s]=ans[s]??'unsure';ev[s]=sig(q,used[s]);for(const c of D.children[s]??[])visit(c)}
+ roots.forEach(s=>visit(s));const ag=(v:any)=>v==='a'||v==='sa';if(ag(used[order[484]])&&used[order[477]]!=='experts')order.slice(479,484).forEach((s:string)=>visit(s,true));order.slice(698).forEach((s:string)=>visit(s));return active}
+const topic=(s:string)=>s.split('/')[0],apart=(s:string)=>/^[PTN]\d/.test(s)||s.includes('/Cases/')
+const seen0=new Set<string>(),first:string[]=[];D.roots.forEach((s:string)=>{if(!apart(s)&&!seen0.has(topic(s))){seen0.add(topic(s));first.push(topic(s))}})
+const grouped:string[]=[];for(const t of first)grouped.push(...D.roots.filter((s:string)=>!apart(s)&&topic(s)===t))
+D.roots.forEach((s:string,i:number)=>{if(apart(s))grouped.splice(i,0,s)}) // stand-alone cases keep their place
+const ret=(a:string[])=>{let c=0,l='';const S=new Set();for(const s of a){if(apart(s))continue;const t=topic(s);if(t!==l&&S.has(t))c++;S.add(t);l=t}return c}
+const out:any={grouped,paths:{}}
+for(const n of JSON.parse(fs.readFileSync('paths/_index.json','utf8')).paths.map((p:any)=>p.name)){const ans=JSON.parse(fs.readFileSync(`paths/${n}.json`,'utf8')).answers,a=run(D.roots,ans),b=run(grouped,ans),A=new Set(a),B=new Set(b)
+ out.paths[n]={returnsNow:ret(a),returnsGrouped:ret(b),lost:a.filter(x=>!B.has(x)),gained:b.filter(x=>!A.has(x)),order:b}
+ console.log(n,a.length,'->',b.length,'returns',ret(a),'->',ret(b),'lost',out.paths[n].lost,'gained',out.paths[n].gained)}
+fs.writeFileSync('_regroup.json',JSON.stringify(out))

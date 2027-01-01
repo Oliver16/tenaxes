@@ -1,0 +1,42 @@
+/* Checks root-order.json against the real bank. Run: tsx check-order.ts */
+import fs from 'fs'
+import {route,order} from '/home/claude/qb/main2/src/lib/d8/bank'
+import data from '/home/claude/qb/main2/src/lib/d8/bank.generated.json'
+const D:any=data,by:any=Object.fromEntries(D.questions.map((q:any)=>[q.slot,q])),P='/home/claude/qb/pass2/paths/'
+const J=JSON.parse(fs.readFileSync('/home/claude/qb/pass2/root-order.json','utf8'))
+const sig=(q:any,v:any)=>v==='skip'||v==='unsure'?[]:Array.isArray(v)?v:!q.states?[v]:q.states[v]?[q.states[v]]:[]
+const ag=(v:any)=>v==='a'||v==='sa',dom=order.slice(479,484),pil=order.slice(698),AUTH=order[484],PAR=order[477]
+const inv=Object.fromEntries(Object.entries(J.placeInModule.alwaysAsked).map(([a,b])=>[b,a])) as Record<string,string>
+/** bank.ts route() with the root list as an argument. inline=true also applies placeInModule. */
+function run(roots:string[],ans:any,inline:boolean){const active:string[]=[],used:any={},ev:any={},seen=new Set<string>()
+ const late=(f:(s:string,x?:boolean)=>void)=>{if(ag(used[AUTH])&&used[PAR]!=='experts')dom.forEach(s=>f(s,true))}
+ const visit=(s:string,x=false)=>{if(seen.has(s))return;const q=by[s]
+  if(q.endorsedFrom&&!Object.values(q.endorsedFrom).every((k:any)=>k in used))return
+  if(!x&&q.when&&!q.when.some((g:any)=>g.every(({id,values}:any)=>id in used&&(values.includes('$notAffirmed')?!ev[id].includes('affirmed'):ev[id].some((e:string)=>values.includes('*')||values.includes(e))))))return
+  seen.add(s);active.push(s);used[s]=ans[s]??'unsure';ev[s]=sig(q,used[s]);for(const c of D.children[s]??[])visit(c)
+  if(inline){if(s===AUTH)late(visit);if(inv[s])visit(inv[s])}}
+ roots.forEach(s=>visit(s));late(visit);pil.forEach(s=>visit(s));return active}
+const set=(a:string[])=>[...a].sort().join('|')
+let bad=0;const ok=(n:string,v:boolean)=>{if(!v)bad++;if(!v||!n.startsWith('.'))console.log((v?'ok   ':'FAIL ')+n)}
+ok('exactly 128 different orders',J.orders.list.length===128&&new Set(J.orders.list.map((o:string[])=>o.join())).size===128)
+ok('file holds the same 547 roots, none repeated',J.roots.length===547&&new Set(J.roots).size===547&&set(J.roots)===set(D.roots))
+ok('"current" matches the bank',J.current.join()===D.roots.join())
+ok('follow-up lists: nothing in the file changes "children"',!('children' in J))
+ok('modules joined in order give the root list',J.modules.flatMap((m:any)=>m.roots).join()===J.roots.join())
+ok('leads are under 60 characters and all different',J.modules.every((m:any)=>m.lead.length<60)&&new Set(J.modules.map((m:any)=>m.lead)).size===J.modules.length)
+const mods=Object.fromEntries(J.modules.map((m:any)=>[m.id,m])) as any
+J.orders.list.forEach((o:string[],i:number)=>{const p=Object.fromEntries(o.map((m,k)=>[m,k]));const last:any={}
+ ok('.order '+i+' complete',set(o)===set(Object.keys(mods)));ok('.order '+i+' prerequisites',J.prerequisites.every(([b,a]:any)=>p[a]<p[b]))
+ o.forEach((m,k)=>{const c=mods[m].chapter;ok('.order '+i+' chapter gap at '+m,last[c]===undefined||k-last[c]>4);last[c]=k})})
+console.log('ok   128 orders checked: complete, prerequisites first, at least four modules between returns to a chapter')
+const topic=(s:string)=>s.split('/')[0],loose=(s:string)=>/^[TPN]\d/.test(s)||s.includes('/Cases/')
+const modOf=(roots:string[],ans:any)=>{/* module each shown question falls in */const m:any={};let cur='';const R=new Map<string,string>();J.modules.forEach((x:any)=>x.roots.forEach((r:string)=>R.set(r,x.id)));for(const s of run(roots,ans,true)){if(R.has(s))cur=R.get(s)!;m[s]=cur}return m}
+const jumps=(a:string[],announced?:any)=>{let c=0,l='',lm='';const S=new Set();for(const s of a){if(loose(s))continue;const t=topic(s),m=announced?.[s]??'';if(t!==l&&S.has(t)&&!(announced&&m!==lm))c++;if(announced&&m!==lm)S.clear();S.add(t);l=t;lm=m}return c}
+const rows:any={}
+for(const f of fs.readdirSync(P).filter(f=>f.endsWith('.json')&&!f.includes('rendered')&&!f.startsWith('_'))){const ans=JSON.parse(fs.readFileSync(P+f,'utf8')).answers,a=route(ans).active
+ ok('.'+f+' copy of route() matches bank.ts',run(D.roots,ans,false).join()===a.join())
+ const A=run(J.roots,ans,true);ok('.'+f+' same questions, roots moved only',set(run(J.roots,ans,false))===set(a));ok('.'+f+' same questions, late eight placed too',set(A)===set(a))
+ J.orders.list.forEach((o:string[],i:number)=>ok('.'+f+' same questions in order '+i,set(run(o.flatMap(m=>mods[m].roots),ans,true))===set(a)))
+ rows[f.replace('.json','')]={questions:a.length,returnsNow:jumps(a),returnsProposed_noLead:jumps(A,modOf(J.roots,ans))}}
+console.log('ok   ten paths: same questions in the current order, the proposed order and all 128 orders');console.table(rows)
+console.log(bad?bad+' CHECKS FAILED':'ALL CHECKS PASSED');process.exit(bad?1:0)

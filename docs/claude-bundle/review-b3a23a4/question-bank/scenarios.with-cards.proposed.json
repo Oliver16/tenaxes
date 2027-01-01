@@ -1,0 +1,691 @@
+{
+  "EC-01/Common/1": {
+    "lead": "",
+    "help": "An outside investor owns a share of a business without working there. If you like the economy much as it is now, answer for that."
+  },
+  "EC-01/D08b/majority": {
+    "stem": "In the United States today, what share of businesses should be controlled by private investors or by owners who work in them? Count both groups together."
+  },
+  "EC-02/Common/1": {
+    "stem": "Before a large company can make a major decision, whose sign-off should it normally need?",
+    "help": "Major decisions include moving a factory or changing who runs the company. Choose every party whose consent should be required."
+  },
+  "EC-02/Common/1/closure": {
+    "stem": "A company plans to stop making a product whose sales have fallen and close the factory that makes it. Whose approval should it need to close the plant?"
+  },
+  "EC-02/D07b/main-control": {
+    "stem": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold **final authority** over major decisions?",
+    "help": "Choose who should have the last word when the parties that usually participate disagree."
+  },
+  "EC-02/D08b/title": {
+    "stem": "In your ideal economy, suppose the workers at a factory run it from day to day. Who should **own** the machines and equipment? The owner can sell them or decide who uses them.",
+    "options": {
+      "workers": "The workers together",
+      "union": "A union for the whole industry",
+      "community": "The wider community, which lets the workers use them",
+      "state": "Government",
+      "investors": "Outside investors",
+      "none": "No one",
+      "other": "Another arrangement",
+      "varies": "It depends on the factory",
+      "oppose": "I don’t think workers should run factories, even by choice"
+    }
+  },
+  "EC-03/Common/1": {
+    "stem": "Investors have two proposals to fund and want to choose for themselves where their money goes. What should the rules say about private investors making such decisions independently of government?",
+    "help": "Public steering uses taxes, subsidies or lending rules to guide where private investment goes while leaving investors the final choice."
+  },
+  "EC-03/Common/2": {
+    "stem": "A government wants more capital to flow to industries it considers important. What should the rules say about offering tax breaks or other incentives to steer private investment toward them?"
+  },
+  "EC-03/Common/1/Conditions": {
+    "stem": "In which industries should private investors be free to choose which businesses or projects they fund?",
+    "help": "Choose every industry where the lender should make that choice free of government direction."
+  },
+  "EC-03/Common/2/Conditions": {
+    "stem": "In which industries should government offer tax breaks or other incentives to attract private investment that might otherwise go elsewhere?"
+  },
+  "EC-03/D07e/communes": {
+    "stem": "Local communities and their federations should decide which businesses and projects get the money to start up, including projects that serve more than one community."
+  },
+  "EC-04/Clarify/1": {
+    "stem": "Lending money is reason enough to be paid interest, even when the lender is certain to be repaid."
+  },
+  "EC-04/D07b/main-recipient": {
+    "stem": "A company has more orders than expected and ends the year with a surplus. In your ideal economy, which **payout rule** should it follow?",
+    "help": "Consider the money left after covering its expenses."
+  },
+  "EC-05/Repair/market-power-limit": {
+    "stem": "One owner buys most of the firms in an industry and can raise prices across them without losing many customers. Government should limit concentrated business ownership in cases like this."
+  },
+  "EC-06/07/rent": {
+    "stem": "Two otherwise identical lots would rent for different amounts because one has a better location. The rental value of the land itself should belong to the community as a whole.",
+    "help": "Set aside the value of buildings and other work done by the owner."
+  },
+  "EC-06/D07e/exclusive": {
+    "stem": "A company claims exclusive access to a natural spring. Its right to exclude others should come with a duty to respect everyone else’s equal share of the spring’s value."
+  },
+  "EC-06/D08b/value": {
+    "stem": "A previously unclaimed mineral deposit is granted for one person’s exclusive use. Who should receive the rental value of the deposit before any work to develop it?",
+    "help": "Consider the value of the deposit itself, before the holder invests labor or money."
+  },
+  "EC-09/Clarify/1": {
+    "stem": "Two people earn the same wage and can both cover the basics. One has ongoing disability-related expenses. That person should end up with more income."
+  },
+  "EC-09/Clarify/2": {
+    "stem": "Suppose the economy is changing and people can no longer rely on the same sources of income. During the transition, what should determine what each person receives?"
+  },
+  "EC-10/D07g/priority": {
+    "stem": "Suppose giving people more chances to get ahead meant doing less to narrow income gaps. I would still choose more chances to get ahead."
+  },
+  "EC-11/Common/1": {
+    "stem": "If families in a region can no longer reach basic medical care through the usual providers, which groups should be responsible for making sure they can get it?"
+  },
+  "EC-11/Clarify/1": {
+    "stem": "Patients are already receiving essential medical services. Which sources of money should generally cover the bills, whoever delivers the care?"
+  },
+  "EC-12/Common/1/Conditions": {
+    "stem": "An applicant for cash assistance meets just one condition. Which conditions should each be sufficient on their own?"
+  },
+  "EC-13/Clarify/1": {
+    "stem": "When government regulates business, should it set rules across the whole economy, industry by industry, or decide company by company?",
+    "help": "For example, a regulator might apply the same refund rule to all businesses, set a rule for airlines, or handle a refund decision for one airline."
+  },
+  "EC-13/Clarify/1/Conditions": {
+    "stem": "What factors should determine whether businesses face one uniform rule, different rules by industry or decisions made case by case?"
+  },
+  "EC-15/Common/1": {
+    "stem": "The two largest suppliers of commercial elevators want to merge. The remaining suppliers would be too small to stop the combined firm from setting its own prices. What should the law say about regulators blocking the deal?"
+  },
+  "EC-15/Common/1/Preference": {
+    "stem": "A merger between two wholesale seed suppliers would leave the combined company enough market power to largely set its own prices. I would **favor** blocking the deal.",
+    "help": null
+  },
+  "EC-15/Clarify/1": {
+    "stem": "When a company has a monopoly, government should confine its response to opening the market to new competitors."
+  },
+  "EC-15/Clarify/2": {
+    "stem": "A company has the only government license to sell a service in its market. Government should take away exclusive legal privileges like this when they keep competitors out."
+  },
+  "EC-15/Clarify/3": {
+    "stem": "A single supplier makes the replacement parts that customers need to keep their existing equipment working. Regulators should limit monopoly prices when customers have no practical alternative."
+  },
+  "EC-16/D07g/transition": {
+    "stem": "While the economy is moving away from capitalism, income tax rates should rise steeply as people earn more."
+  },
+  "EC-16/D07g/endpoint": {
+    "stem": "Once the transition away from capitalism is complete, higher earners should still face much steeper income tax rates."
+  },
+  "EC-24/Clarify/1": {
+    "stem": "While the country is moving to a different economic system, I would accept a government that uses its power on behalf of workers as a group."
+  },
+  "EC-24/D07b/main-route": {
+    "stem": "A coalition wants the same economic changes you do. It has volunteers and a budget, but members disagree about where to concentrate their efforts. What strategy, if any, should get top priority?"
+  },
+  "EC-25/D07c/equal-terms": {
+    "stem": "Two lamps are equally well made and cost the same. I would prefer to buy the one made by a small local producer."
+  },
+  "EN-01/Clarify/1": {
+    "stem": "Suppose a construction project would make a species die out. Saving the species should come first, however much money the project would bring in."
+  },
+  "EN-01/Common/1/Conditions": {
+    "stem": "What would you need to know before setting a ceiling on your annual contribution to save a threatened habitat permanently? Select all that apply.",
+    "options": {
+      "income": "What my household can afford each year",
+      "effect": "How certain the program is to protect the habitat permanently",
+      "distribution": "Who else would share the cost",
+      "alternatives": "Whether another method could protect the habitat at lower cost",
+      "another": "Something else"
+    }
+  },
+  "EN-01/Explore/1/Conditions": {
+    "stem": "A plan calls for cutting national emissions in half over ten years. Which factors would affect what you think your household should pay toward it?",
+    "options": {
+      "income": "What my household can afford each year",
+      "effect": "How likely the plan is to meet the emissions target",
+      "distribution": "Who else would pay toward the plan",
+      "alternatives": "What it would cost to meet the target another way",
+      "another": "Something else"
+    }
+  },
+  "EN-01/D07/general-cost": {
+    "stem": "A nature protection policy could reduce the country’s overall economic output. How much economic cost should the country as a whole accept to protect nature?"
+  },
+  "EN-02/Common/2": {
+    "stem": "Glass factories release a pollutant that regulators can measure by the ton. Should the law **forbid, allow or require** regulators to charge factories a fee for each ton they release?"
+  },
+  "EN-02/Common/2/Preference": {
+    "stem": "A paper mill can upgrade its equipment or keep releasing its current amount of pollution. I **favor** charging the mill a fee for each ton it releases."
+  },
+  "EN-02/Common/3/Preference": {
+    "stem": "Air pollution from a metalworks damages a nearby greenhouse. I **favor** letting the greenhouse owner sue the polluter for compensation."
+  },
+  "EN-02/Explore/1": {
+    "stem": "I favor using public funds to build shared treatment facilities that reduce pollution from industrial sites."
+  },
+  "EN-03/Common/1": {
+    "stem": "A wild animal suffers in a place no person will ever visit. Its suffering matters morally even if it has no effect on human wellbeing."
+  },
+  "EN-03/Common/2": {
+    "stem": "A forest has moral value of its own as a living system, apart from any benefit to people or individual animals."
+  },
+  "EN-03/Repair/species-standing": {
+    "stem": "A rare cave species brings no benefit to people or individual animals. It still has moral value in its own right."
+  },
+  "EN-04/Clarify/1": {
+    "stem": "A construction project would permanently fill in a wetland. What is the least serious human need that could justify the loss?"
+  },
+  "EN-04/Clarify/1/Conditions": {
+    "stem": "Before deciding whether the wetland should be filled, what else would you want to know?"
+  },
+  "EN-04/D07/vital-needs": {
+    "stem": "People should harm nature only when doing so meets a vital human need, such as obtaining enough food or shelter."
+  },
+  "EN-05/D07g/places": {
+    "stem": "Families in a valley use its landscape for gatherings and seasonal traditions. Keeping local traditions like these alive is an important reason to protect the places that shaped them."
+  },
+  "EN-05/D08/inherit": {
+    "stem": "We inherited natural landscapes from people who came before us. We owe future generations a duty to pass those places on protected."
+  },
+  "EN-07.N/Explore/1": {
+    "stem": "Developing cleaner ways to make goods should be a priority for reducing harm to the environment."
+  },
+  "EN-08/Clarify/1": {
+    "stem": "A person owns a large piece of wilderness and is considering development. In general, which rule should govern the use of privately owned wild land?"
+  },
+  "EN-09/D07/production-limit": {
+    "stem": "If producing more would put the economy beyond environmental limits, those limits should cap how much it produces."
+  },
+  "EN-09/D08/habitat": {
+    "stem": "A company wants to build resorts on an island. They would raise average living standards a little. They would also permanently destroy the only habitat of a native lizard. No one’s basic needs are at stake. Should the resorts be built?"
+  },
+  "EN-09/D08/prosperity": {
+    "stem": "Raising living standards should stay a major goal in poorer countries, even if wealthy countries already have enough."
+  },
+  "EN-11/Explore/1": {
+    "stem": "Developers say a new pesticide could protect orchards. Its long-term effects on birds are still uncertain. Which activities should be allowed while that question remains open?"
+  },
+  "EN-12/Common/1/Conditions": {
+    "stem": "A utility has proposed a new nuclear plant. Which facts about the project would affect whether you support it?"
+  },
+  "EN-12/Common/2/Conditions": {
+    "stem": "A grower is considering a particular genetically modified crop for commercial sale. Which facts about that crop would affect your support for growing it?"
+  },
+  "EN-12/D07j/phaseout": {
+    "stem": "A utility operates a nuclear plant that still meets safety standards. A national policy should gradually close all existing nuclear plants, including this one."
+  },
+  "PH-01/Clarify/1": {
+    "stem": "Two people disagree about whether a practice is wrong. If no moral rule applies to everyone, what could make either person’s judgment right?"
+  },
+  "PH-02/Clarify/1": {
+    "stem": "A transit agency weighs passengers’ freedom of movement against security. Risks differ at a neighborhood stop and a busy terminal. Whenever the same values conflict, they should take priority in the same fixed order.",
+    "help": null
+  },
+  "PH-03/Common/1": {
+    "stem": "A public system needs changes to funding, staffing and oversight. In a reform like this, how much should change at once?"
+  },
+  "PH-03/Common/2": {
+    "stem": "A reform has been approved and its details are settled. How quickly should the organizations affected usually have to put it into practice?"
+  },
+  "PH-03/Clarify/1": {
+    "stem": "A regional government is weighing a major administrative reform. When the outcome is uncertain, which approach is better **as a rule**?"
+  },
+  "PH-03/D07/replacement-path": {
+    "stem": "A country has decided to replace its basic economic or political system. How should the new system take the place of the old one?"
+  },
+  "PH-03/D07g/continuity": {
+    "stem": "I would slow down a reform I support if moving quickly could cause a long-standing civic institution, such as an independent local court, to disappear."
+  },
+  "PH-06/Common/1": {
+    "stem": "When you consider the way families and communities live and the moral standards they share, how much should society look to earlier ways of life?"
+  },
+  "PH-06/Clarify/1": {
+    "stem": "Some Americans would revive earlier practices in US government, while others would restore an earlier system or build on the present one. Which direction would you take?"
+  },
+  "PH-07/D07k/continuity": {
+    "stem": "If the goal is to reduce divisions between social classes, I would pursue that goal by reforming existing institutions rather than building a different system."
+  },
+  "PH-08/Common/2": {
+    "stem": "A community has shared a commons under the same rules for generations. That long history is usually good evidence that the arrangement is fair."
+  },
+  "BE-01/D07g/ethnicity": {
+    "stem": "My ethnic community and my religious community both ask me to take on commitments I cannot do at the same time. I should usually honor the commitment to my ethnic community first."
+  },
+  "BE-01/D07h/unchosen": {
+    "stem": "After an apartment fire, I owe extra help to neighbors I was raised alongside, even if I never agreed to look after them."
+  },
+  "BE-01/D08/identity": {
+    "stem": "Even if I move away and build a life elsewhere, the communities that raised me still shape how I think of myself."
+  },
+  "BE-03/Clarify/1": {
+    "stem": "It can be right to harm innocent people in other countries on purpose if that protects the interests of our own citizens."
+  },
+  "BE-04/Common/2": {
+    "stem": "People in another country have what they need to live, but they are being treated unjustly. We have a duty to help correct that treatment."
+  },
+  "BE-04/Clarify/1": {
+    "stem": "People in another country already have the necessities of life. We still have a moral duty to help improve their living conditions."
+  },
+  "BE-06/Explore/1": {
+    "stem": "A region sees itself as a distinct nation. Its residents vote decisively for independence. What right does the vote give them?"
+  },
+  "BE-06/Common/1/Conditions": {
+    "stem": "Suppose a nation inside a larger country claims the right to leave, before any referendum has taken place. Which conditions should determine whether it has that right?"
+  },
+  "BE-06/Explore/1/Conditions": {
+    "stem": "The region has voted to leave. What, if anything, should still be needed before it has a right to become independent?"
+  },
+  "BE-06/D07b/every-nation": {
+    "stem": "Every nation has a right to its own independent country, including nations whose members live across more than one existing state."
+  },
+  "BE-06/D07k/own-nation": {
+    "stem": "Think of the nation or people you most feel part of. It should govern itself in its own independent country, whatever is decided for other nations."
+  },
+  "BE-09/Common/2/Preference": {
+    "stem": "Two people apply for permanent residence and are alike in other ways. I would give priority to the one who already knows American customs."
+  },
+  "BE-09/Common/2/Conditions": {
+    "stem": "An immigration officer wants to give an applicant credit for knowing local customs. Which safeguards would you insist on? Select all that apply."
+  },
+  "BE-11/Common/1": {
+    "stem": "A citizen and a lawful resident each lose their source of income. The resident has lived lawfully in the United States for ten years. How should the resident's eligibility for public income support compare to the citizen's?"
+  },
+  "BE-11/Common/2": {
+    "stem": "Someone has lived lawfully in the United States for ten years and wants citizenship, including the right to vote in national elections. What path should be open to them?"
+  },
+  "BE-11/Clarify/1": {
+    "stem": "A company eliminates the job of a woman who has lived in the country lawfully for ten years. Immigration officials should be **allowed** to deport her for that reason alone."
+  },
+  "BE-11/Clarify/1/Detail": {
+    "stem": "In that case, the law should **require** deportation for the job loss alone, leaving officials no discretion."
+  },
+  "BE-11/Common/1/Conditions": {
+    "stem": "What additional conditions should the ten-year lawful resident have to meet, beyond those for the citizen, to receive income support?"
+  },
+  "BE-11/Repair/PermanentResidence": {
+    "stem": "Someone has renewed temporary U.S. permits for ten years and wants the security of being allowed to stay indefinitely. What path to permanent residence should be open?"
+  },
+  "BE-11/D07b/without-status": {
+    "stem": "Someone has built a life in the United States over ten years without legal permission to live here. They have no criminal record. What should the government do about their status?"
+  },
+  "BE-12/Clarify/1": {
+    "stem": "Having one US citizen parent should be enough for a newborn anywhere in the world to acquire US citizenship automatically."
+  },
+  "BE-14/Explore/1": {
+    "stem": "People who have recently moved to the United States introduce traditions that their neighbors begin to take up as well. Those traditions should be able to become part of America's shared national culture."
+  },
+  "BE-14/D07b/culture": {
+    "stem": "What role should public institutions play in keeping a common national culture alive?"
+  },
+  "BE-14/D07g/inheritance": {
+    "stem": "If fewer people keep a tradition handed down through American history, the government should take active steps to preserve it."
+  },
+  "BE-15/D07e/rights": {
+    "stem": "A country may want to preserve its national identity. Individual rights should limit what it can do to achieve that."
+  },
+  "BE-18/D08/threat": {
+    "stem": "Imagine all new immigration ends and people who were born abroad continue to live and work in the United States. Does their presence by itself threaten American national identity?"
+  },
+  "C3a.a/Explore/1": {
+    "stem": "In deciding whether to support a law changing how separated parents share child-care responsibilities, I would rely mainly on how it would affect families and society in practice."
+  },
+  "C3b.a/Clarify/1": {
+    "stem": "A civil registrar says a couple qualifies for a civil marriage license. A religious authority says the license must be refused. If negotiations fail, whose decision should be legally binding?"
+  },
+  "C4a.c/Common/1/Conditions": {
+    "stem": "Which additional steps, if any, should that minority-faith candidate need to complete to get on the mayoral ballot?"
+  },
+  "C4a.c/Clarify/1/Conditions": {
+    "stem": "If the charter places extra requirements on candidates with no religion, which requirements should it impose?",
+    "options": {
+      "oath": "An extra oath to uphold civil law",
+      "disclosure": "A declaration of whether the candidate has any religious affiliations",
+      "approval": "Approval from a religious body",
+      "support": "Additional signatures from local voters",
+      "another": "Something else"
+    }
+  },
+  "C4b.a/Cases/1": {
+    "stem": "A city barred members of one racial group from its job training program decades ago. How should it decide who qualifies for compensation today?"
+  },
+  "C4b.a/Cases/2": {
+    "stem": "A city barred members of one racial group from its public housing decades ago. How should it decide who qualifies for compensation today?"
+  },
+  "C8.a/Common/1": {
+    "stem": "An important public duty to your nation conflicts with a commitment to care for a relative. Which duty should generally come first?"
+  },
+  "C8.a/Explore/1": {
+    "stem": "A public duty to your nation falls on a day when your faith requires you to refrain from such duties. Which obligation should generally come first?"
+  },
+  "C8.a/Common/1/Conditions": {
+    "stem": "Which circumstances should matter when deciding between serving the nation and keeping a family caregiving commitment?"
+  },
+  "C8.a/Explore/1/Conditions": {
+    "stem": "In deciding how to handle that conflict between public duty and religious observance, which facts should you take into account?"
+  },
+  "C8.b/Clarify/1": {
+    "stem": "To achieve the national renewal I want, the United States would have to replace the institutions that determine who can govern and how leaders are chosen."
+  },
+  "C8.c/Explore/1": {
+    "stem": "The campaign to redefine the country’s ideals needs to set priorities and decide its next move. Who should have the final say?"
+  },
+  "CU-01/Clarify/1": {
+    "stem": "A town proposes replacing a local institution that has handled neighborhood disputes for generations. The people proposing the replacement should have to show why the change is justified."
+  },
+  "CU-01/D07h/presumption": {
+    "stem": "A district has followed the same custom for marking the end of the school year for generations. I would give that history considerable weight in deciding whether to keep it, but would change it if evidence showed it caused harm."
+  },
+  "CU-02/Common/1": {
+    "stem": "A town has kept a public reading room open for generations. The people who created it are long gone. What duty do current residents have to preserve institutions they inherited like this one?"
+  },
+  "CU-03/Common/1/Care": {
+    "stem": "Two adults have cared for each other for years but are not a couple. They should be able to register for the same legal protections as spouses."
+  },
+  "CU-04/D07b/varied-families": {
+    "stem": "Families raising children should qualify for the same public support for those children whether or not the parents are married."
+  },
+  "CU-04/D07e/marriage": {
+    "stem": "When family programs offer support to parents, public policy should favor couples who are married and raising their children together."
+  },
+  "CU-04/D07k/public-reasons": {
+    "stem": "A city is debating whether to encourage parents to marry. Even without a religious argument, I would favor public policies encouraging marriage among parents."
+  },
+  "CU-09/D07b/subsidiarity": {
+    "stem": "Some tasks, such as running a food bank, can be done well by families, local groups or charities. Government should leave those tasks to them."
+  },
+  "CU-10/Common/1": {
+    "stem": "People with more wealth, power or status than others have a special moral duty to help people living in poverty."
+  },
+  "CU-10/Repair/PrivateDuty": {
+    "stem": "A person could give a small share of their income to people living in poverty without struggling to meet their own needs. They have a moral duty to help."
+  },
+  "O5.a/Common/2": {
+    "stem": "Even if someone has already put right every harm caused by their crime and no future crime would be prevented, the court should still impose punishment."
+  },
+  "SO-04/Common/1": {
+    "stem": "Lawmakers should be **allowed** to prohibit employers from rejecting qualified applicants because of their sex."
+  },
+  "SO-04/Common/1/Preference": {
+    "stem": "If a bill banning employers from rejecting qualified applicants because of their sex came to a vote, I would **support** it."
+  },
+  "SO-04/Common/3/Preference": {
+    "stem": "A county can help parents returning to paid work cover early-morning or evening child care. I favor public funding for child care like this to narrow the gap in job opportunities between women and men."
+  },
+  "SO-05/Clarify/1": {
+    "stem": "Parents should be legally free to choose how to divide paid work and day-to-day childcare."
+  },
+  "SO-05/D07b/sex-decides-role": {
+    "stem": "When a family decides who will mainly earn an income and who will mainly care for the children, the deciding factor should be the parents' sex."
+  },
+  "SO-08/D08/authority": {
+    "stem": "A judge can choose between two sentences for the same crime. Both are fair for what was done, and both would prevent future crime equally well. One is harsher. Should the judge usually choose the harsher one, to show that the law must be respected?",
+    "options": {
+      "yes": "Yes, as a general rule",
+      "some": "Only for some crimes",
+      "no": "No"
+    }
+  },
+  "SO-08.capital/Common/1/Detail": {
+    "stem": "A person is convicted of planning and intentionally killing one adult. The judge hears evidence about the circumstances that might normally influence the sentence. The law should still **require** the death penalty."
+  },
+  "SO-09/Common/1/Conditions": {
+    "stem": "Suppose adults can own a handgun at home only under an exception. Which circumstances should qualify them for ownership?"
+  },
+  "SO-09/Clarify/1/Conditions": {
+    "stem": "An adult already lawfully owns a handgun and asks for an exception to carry it outside the home. Which circumstances should qualify them to carry it in public?"
+  },
+  "SO-09/Repair/HomeLicense": {
+    "stem": "A licensing office is drawing up a checklist for anyone seeking a standard license to own a handgun at home. Which requirements belong on it?"
+  },
+  "SO-09/Repair/CarryLicense": {
+    "stem": "A lawful handgun owner applies for a standard license to carry it in public. Which requirements should apply specifically to that license?"
+  },
+  "SO-10/Explore/1": {
+    "stem": "Police discover a small amount of cocaine intended for an adult's personal use in the adult's home. What legal response should follow?"
+  },
+  "SO-12/Common/2": {
+    "stem": "A society's institutions routinely let a husband veto his wife's decisions about work and money. That pattern of putting women under men's authority should end."
+  },
+  "SO-12/D07j/action": {
+    "stem": "In a community with equal legal rights, an entrenched custom still unfairly shuts women out of influential local roles. Residents should work together to change the custom."
+  },
+  "G1.a/Common/1": {
+    "stem": "Schools must decide what graduation requirements to apply and which public bodies will run classes. How should those responsibilities be divided between states and the federal government?"
+  },
+  "G1.a/Explore/1": {
+    "stem": "A public transit network needs to coordinate routes and operating rules across city boundaries. How should states and the federal government divide responsibility for running and regulating it?"
+  },
+  "G1.a/Repair/education-delivery": {
+    "stem": "Set aside who decides graduation requirements. Which level of government should be responsible for hiring staff and operating public schools?"
+  },
+  "G1.a/D07b/state-decisions": {
+    "stem": "When states choose different policies for their own public institutions, each state should be free to make the final decision in at least some policy areas."
+  },
+  "G1.b.powers/Common/1": {
+    "stem": "Even outside an emergency, the federal government should be able to take over any area of state authority it chooses without the consent of the states."
+  },
+  "G1.b.powers/07/reserved": {
+    "stem": "Some policy areas should be specifically reserved to the states in the Constitution, giving states the final say in those areas."
+  },
+  "G1.c/D07b/spillover": {
+    "stem": "A problem that began in one town is now affecting neighboring towns. A higher level of government should be **allowed** to address the problem."
+  },
+  "G1.c/D07e/hierarchy": {
+    "stem": "A regional transit director makes decisions affecting several towns. People in authority should always be answerable to those subject to their decisions."
+  },
+  "G2.b/Common/1": {
+    "stem": "A president claims the power to change a law without the legislature. Which safeguard should matter most if the president exceeds the powers of the office?"
+  },
+  "G2.b/Explore/1": {
+    "stem": "Congress claims the constitution lets it set rules for a matter reserved to the states. If Congress has gone beyond its constitutional powers, what should be the main check?"
+  },
+  "G4a.a/D07e/authority": {
+    "stem": "In at least one policy area, such as health or the environment, specialists should have the final say on what the country is trying to achieve, because of their expertise."
+  },
+  "G4b.a/D07g/management": {
+    "stem": "Public officials have decided that a public forest should support recreation and protect wildlife. Trained specialists should decide how to manage the forest to meet those goals."
+  },
+  "G5.a/D07b/more-direct": {
+    "stem": "Compared with today, voters should decide more policy questions directly. For example, more decisions about local taxes or public services could go on the ballot."
+  },
+  "G5.a/D07e/assembly": {
+    "stem": "Imagine residents meeting in person or online to decide how services in their town should be run. Local assemblies of residents should make the main decisions for their communities."
+  },
+  "G5.c/Common/1": {
+    "stem": "An official threatens to shut down a lawful neighborhood meeting. People should be encouraged to speak up when officials abuse their authority to threaten someone else’s freedom."
+  },
+  "G6.b/D07e/movement": {
+    "stem": "One political movement should have a special right to speak for the whole nation."
+  },
+  "G6.c/D07e/will": {
+    "stem": "Government should carry out what ordinary people want in common, even when organized interest groups disagree."
+  },
+  "N6": {
+    "stem": "If a peaceful protest deliberately shuts down a public highway for two hours, police should make arrests for blocking the highway."
+  },
+  "P9a": {
+    "stem": "A mill closes in a rural county where there are few other employers. The people it laid off qualify for a federal unemployment cash benefit. To keep receiving it, workers who can work should have to look for a job."
+  },
+  "P9b": {
+    "stem": "A mill closes in a large city where there are many other employers. The people it laid off qualify for a federal unemployment cash benefit. To keep receiving it, workers who can work should have to look for a job."
+  },
+  "S1.a/D07k/limits": {
+    "stem": "Suppose a government repeatedly spends public money in ways its constitution forbids. A government that persistently disregards binding constitutional limits loses the moral right to demand obedience."
+  },
+  "S1.c/Common/1": {
+    "help": "Think of laws that people must follow even if they disagree. For example, a court can order someone to repay a debt. If you like things much as they are now, answer for that."
+  },
+  "S1.d.body/Common/1": {
+    "stem": "After an operation, an adult patient is losing blood. She understands that she will die without a transfusion, but she refuses it. The law should **allow** doctors to give it anyway.",
+    "help": "Assume she understands the consequences and can make her own medical decisions."
+  },
+  "S1.d.body/Common/1/Detail": {
+    "stem": "The law should **require** the doctors to give the lifesaving transfusion despite the adult’s informed refusal."
+  },
+  "S1.e/Common/2": {
+    "stem": "A legal right does little for a person’s freedom if that person has no real chance to use it."
+  },
+  "S1.e/Common/3": {
+    "stem": "A landlord can end a tenant’s lease for any reason but has never done so. Depending on someone else’s unchecked goodwill makes a person less free, even if that person never interferes.",
+    "help": null
+  },
+  "S1.e/D07b/freedom-default": {
+    "stem": "Imagine residents want to start a peaceful community project. As a general rule, people should be free to act as they choose without needing government’s permission."
+  },
+  "S1.e/D07g/private-dependence": {
+    "stem": "An employer can change a worker’s schedule and pay at will. Depending on a private employer with that power can threaten a worker’s freedom in the same way as depending on an unchecked public official."
+  },
+  "S1.e/D07i/public-duty": {
+    "stem": "Government has a duty to give people the practical means to exercise their freedoms, such as making public meetings accessible to people with disabilities."
+  },
+  "S2.a/D07e/regeneration": {
+    "stem": "Restoring the nation to greatness should take priority over letting people speak out against the government."
+  },
+  "S2.c/D07b/viewpoint": {
+    "stem": "A peaceful demonstration calls for the mayor to resign. Officials should be allowed to shut down a peaceful protest **solely because of its political message**."
+  },
+  "S3.a/Common/1/Detail": {
+    "stem": "Within 48 hours of being taken into police custody, a person should be able to ask a court to review the detention."
+  },
+  "S3.a/Common/2": {
+    "stem": "A police department orders someone held in custody. The person deciding whether the detention is legal should be independent of the agency that ordered it."
+  },
+  "S3.a/Common/3": {
+    "stem": "A review finds that police have no legal grounds to continue holding someone. Officials should have to release anyone found to be held illegally."
+  },
+  "S3.c/Common/1": {
+    "stem": "Public officials, such as those who decide on building permits, work by published rules. When should they be allowed to depart from those rules?"
+  },
+  "S3.c/Common/2": {
+    "stem": "A public office wrongly denies someone a benefit using a criterion it applies only to certain applicants. People harmed by an arbitrary government decision should have an enforceable remedy."
+  },
+  "S3.e/Repair/sanction-range": {
+    "stem": "An adult deliberately ignores a lawful police order to move out of a cleared curb lane during street maintenance. No one is harmed. What sanction should normally apply?"
+  },
+  "S4.b/Common/1/Detail": {
+    "stem": "Consenting adults make a private agreement that harms no one else. Its moral wrongness alone can justify a legal ban."
+  },
+  "S5a.c/Clarify/1": {
+    "stem": "A certified election winner holds beliefs that an independent electoral authority strongly opposes. That authority should be allowed to block the winner from taking office solely because of those beliefs."
+  },
+  "S5a.e/Common/1": {
+    "stem": "An organized movement is trying to replace the political system and the process of change is about to begin. What role should the movement play in the transition?",
+    "help": null
+  },
+  "S5a.e/Explore/1": {
+    "stem": "The transition is over. The new system is running, and the movement that led the change wants to retain influence. What role should the movement have now?",
+    "help": null
+  },
+  "S5b.a/Common/1/Conditions": {
+    "stem": "Suppose the legislature has lawfully blocked the president’s order. Which circumstances, if any, should give the president the power to override that decision?"
+  },
+  "S5b.a/Common/2/Conditions": {
+    "stem": "The country’s highest court has given its final ruling against a presidential order. What grounds, if any, should let the president set that ruling aside?"
+  },
+  "S5b.a/D07b/ruler-limits": {
+    "stem": "Even the country’s top leader should be bound by laws that another body has the power to enforce against them."
+  },
+  "S5b.a/D07g/movement": {
+    "stem": "A movement that promises to restore the nation wins power. The movement should be free to shield its leaders from independent oversight."
+  },
+  "S5b.a/D07g/party": {
+    "stem": "The governing party controls the legislature. A body outside the party, such as a court or an election commission, should still be able to make the party obey the law."
+  },
+  "S5b.c/D07k/monarch-review": {
+    "stem": "A monarch issues an order that the country’s basic law forbids, and the order is challenged. An independent court should have the power to overturn it."
+  },
+  "S5b.e/Clarify/1": {
+    "stem": "Emergency powers should end on their own after thirty days unless someone with the authority to extend them has done so."
+  },
+  "S5b.f/Common/2": {
+    "stem": "A business permit is wrongly denied because the agency used the wrong zoning rule. An independent body should have the power to reverse a wrongful denial."
+  },
+  "S5b.f/D07k/challenge": {
+    "stem": "A street vendor’s livelihood depends on a licensing official who has always acted fairly. A person in that position should still have an independent way to challenge the official’s decisions."
+  },
+  "S6.a/Common/1": {
+    "stem": "Voters want to change how their leaders are chosen. Changing how the country is governed through the steps in its constitution can be justified."
+  },
+  "S6.a/Common/3": {
+    "stem": "Residents set up their own institutions to make decisions about community affairs independently of the existing government. Establishing community institutions that govern independently can be justified."
+  },
+  "S6.b/Common/1": {
+    "stem": "People peacefully stay in a government office after closing to protest a policy, deliberately breaking a law. Breaking a law in a peaceful political protest can be morally justified."
+  },
+  "S6.b/Explore/1": {
+    "stem": "Protesters deliberately damage an empty government building to make a political point, without putting anyone at risk. Damaging property during a political protest can be morally justified under those conditions."
+  },
+  "S6.b/Repair/lawful": {
+    "stem": "Residents hold a permitted march for political change, breaking no laws and threatening no one. Lawful, peaceful protest can be a morally justified way to advocate for political change."
+  },
+  "T7": {
+    "stem": "A nine-year-old with a blood disorder will die without a transfusion. Her parents refuse the transfusion because of their faith, and she says she agrees with them. What should a judge do?"
+  },
+  "W1.a/Common/1": {
+    "stem": "Members of a trade organization vote to adopt a rule on how they inspect imported goods. The United States belongs to the organization but voted against the rule. It should **have** to follow the rule adopted by the majority."
+  },
+  "W1.a/Explore/1": {
+    "stem": "An international environmental organization adopts limits on pollution that rivers carry across borders. The United States is a member and voted against the limits. It should have to follow them anyway."
+  },
+  "W1.a/D07/veto-principle": {
+    "stem": "The United States joined an international organization and agreed to follow its rules. It should still be free to reject a rule the organization makes."
+  },
+  "W1.a/D07j/consent": {
+    "stem": "An international agreement on shipping does not cover control of major U.S. ports. On matters vital to the country, the United States should retain the right to refuse new international obligations outside its existing commitments."
+  },
+  "W1.a/D07k/vital-veto": {
+    "stem": "The United States has agreed that an international organization can make decisions by majority vote. It should still insist on a national veto for decisions that affect vital interests such as the reliability of the country’s energy supply."
+  },
+  "W1.a/D08/delegated": {
+    "stem": "By treaty, the United States agreed to accept majority decisions on international fishing quotas. Other members approve a quota within the treaty’s scope over a U.S. objection. Should the U.S. be bound by that decision?"
+  },
+  "W1.b/Common/1": {
+    "stem": "The United States and a neighboring country disagree over what a treaty requires them to do during droughts on a shared river. Who should have the final say about what the treaty requires?"
+  },
+  "W2a.b/Common/1": {
+    "stem": "A longtime ally asks the United States to sign a treaty promising help if another country attacks it. Should the United States make that commitment in advance?"
+  },
+  "W2a.b/D07/ally-duty": {
+    "stem": "An ally covered by a U.S. defense treaty comes under attack while the United States itself is safe. The United States has a **duty** to help defend that ally."
+  },
+  "W2a.c/Clarify/1": {
+    "stem": "After an attack on a treaty ally, U.S. military aid has failed to help the ally hold out. Defeat is imminent. The United States should now send its own forces to fight."
+  },
+  "W2a.c/Repair/recommended-response": {
+    "stem": "An attack by another country has left a treaty ally asking the United States for help. Which response should the United States **choose**?"
+  },
+  "W2b.b/Clarify/1": {
+    "stem": "The UN Security Council refuses approval for military action to stop the mass killing of civilians. My country may still intervene on its own by force."
+  },
+  "W2b.b/Repair/after-refusal-with-partners": {
+    "stem": "My country may join a coalition using force to halt a massacre of civilians even after the UN Security Council has denied permission."
+  },
+  "W2b.c/Common/2/Detail": {
+    "stem": "In that case, where intervening would very probably stop the massacre and would also kill some civilians, our country would have a **duty** to intervene by force."
+  },
+  "W2b.c/D07e/threshold": {
+    "stem": "The United States should use military force abroad only when the reasons for it are exceptionally strong."
+  },
+  "W2b.c/D07g/negotiation": {
+    "stem": "When a dispute with another country threatens to turn violent, such as a standoff over a disputed border, I generally prefer trying negotiations before military force."
+  },
+  "S1.b/P87/duty": {
+    "stem": "Think of all the governments in the world today. Does at least one of them have a real right to be obeyed, so that people there have a moral duty to follow its laws just because they are laws?",
+    "options": {
+      "yes": "Yes, even for people who never agreed to be governed by it",
+      "consent": "Only for people who personally agreed to obey it",
+      "none": "No government today has that right, though a personal promise can still bind someone",
+      "other": "Another view"
+    }
+  },
+  "W2b.c/P87/purposes": {
+    "stem": "Suppose peaceful options have failed and military action would probably succeed. For what purposes should the United States use force abroad?",
+    "options": {
+      "never": "None",
+      "defense": "Only defense against an attack",
+      "rare": "Only a few exceptional purposes, which could include protecting civilians",
+      "broad": "A wide range of important foreign policy goals",
+      "other": "Another view"
+    }
+  }
+}

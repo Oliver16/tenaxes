@@ -1,0 +1,95 @@
+/* Renders exactly what a Polyaxis respondent reads, in order, for any answer set.
+   Usage: tsx render.ts build            -> builds paths/*.json + paths/*.md + paths/_index.json
+          tsx render.ts show answers.json -> prints the transcript for an arbitrary answer set (may be partial)
+   Reads /home/claude/qb/main only; never writes there. */
+import {questions, order, route, choicesFor, type Answers, type Answer} from '/home/claude/qb/main2/src/lib/d8/bank'
+import {caseQuestions as sq} from '/home/claude/qb/main2/src/lib/d8/survey-questions'
+import {surveyChoices, ladder, whereIs} from '/home/claude/qb/main2/src/app/d8/genome-map'
+import data from '/home/claude/qb/main2/src/lib/d8/bank.generated.json'
+import fs from 'fs'
+const D: any = data, by: any = Object.fromEntries(D.questions.map((q: any) => [q.slot, q]))
+const OUT = '/home/claude/qb/pass2/paths/'
+export const AG = ['sd', 'd', 'n', 'a', 'sa']
+// full traversal order (every branch open), used only for indexing and coverage
+export const full: string[] = []; { const s = new Set<string>(); const v = (x: string) => { if (s.has(x)) return; s.add(x); full.push(x); for (const c of D.children[x] ?? []) v(c) }; D.roots.forEach(v); order.forEach(v) }
+const plain = (t: any) => (t ?? '').split('**').join('')
+function signals(q: any, v: Answer): string[] { if (v === 'skip' || v === 'unsure') return []; if (Array.isArray(v)) return v; if (!q.states) return [v]; return q.states[v] ? [q.states[v]] : [] }
+export function control(slot: string, choices: string[]) {
+  const q = sq[slot]
+  if (q.multi) return 'multi'
+  if (choices.length === 5 && AG.every(c => choices.includes(c))) return 'single (agree scale)'
+  return ladder(slot, choices) ? 'ladder' : 'single'
+}
+export function label(slot: string, v: Answer) { if (v === 'unsure') return 'Not sure'; if (v === 'skip') return 'Skipped'; return (Array.isArray(v) ? v : [v]).map(c => plain(sq[slot].options[c])).join(' · ') }
+function reason(slot: string, used: Answers, active: string[]): string {
+  const q = by[slot]
+  if (D.roots.includes(slot)) return 'root (everyone sees it)'
+  const P = D.roots.length && Object.keys(D.children).filter(p => D.children[p].includes(slot) && active.includes(p))
+  if (q.endorsedFrom) return 'follow-up: two or more of ' + Object.values(q.endorsedFrom).join(', ') + ' endorsed'
+  if (q.when) for (const g of q.when) {
+    const ok = g.every(({id, values}: any) => { if (!(id in used)) return false; const e = signals(by[id], used[id]); if (values.includes('$notAffirmed')) return !e.includes('affirmed'); return e.some((x: string) => values.includes('*') || values.includes(x)) })
+    if (ok) return 'follow-up: opened by ' + g.map(({id}: any) => `${id} = "${label(id, used[id])}"`).join(' AND ')
+  }
+  const di = order.slice(479, 484)
+  if (di.includes(slot)) return `supplement at end: opened by ${order[484]} = "${label(order[484], used[order[484]])}"`
+  if (order.slice(698).includes(slot)) return 'pilot, appended at end for everyone'
+  return 'child of ' + P
+}
+export function render(answers: Answers) {
+  const r = route(answers)
+  return { route: r, rows: r.active.map((slot, i) => { const q = sq[slot], ch = surveyChoices(slot, choicesFor(slot, r.used)), w = whereIs(slot)
+    return { position: i + 1, slot, control: control(slot, ch), lead: q.lead ? plain(q.lead) : null, stem: plain(q.stem), help: q.help ? plain(q.help) : null, options: ch.map(c => plain(q.options[c])), codes: ch, reason: reason(slot, r.used, r.active), chapter: w ? `${w.chromosome} / ${w.region}` : null, answer: slot in r.used ? r.used[slot] : null } }) }
+}
+/** Replays the page: answer the question on screen, then go where nextOpen() in Survey.tsx goes. */
+export function replay(answers: Answers) {
+  const a: Answers = {}, seq: {slot: string; number: number}[] = []; let r = route(a), cur: string | null = r.remaining[0] ?? null
+  while (cur && seq.length < 2000) { seq.push({slot: cur, number: r.active.indexOf(cur) + 1}); a[cur] = answers[cur]; r = route(a); const open = new Set(r.remaining); cur = r.active.slice(r.active.indexOf(cur) + 1).find(s => open.has(s)) ?? r.remaining[0] ?? null }
+  return seq
+}
+export function md(name: string, blurb: string, answers: Answers) {
+  const { route: r, rows } = render(answers)
+  const o = [`# Path: ${name}`, '', blurb, '', `Questions: ${rows.length}. Remaining: ${r.remaining.length}.`, '', '"Chapter" is internal (the survey page does not print it). Everything else is what the respondent reads, minus the constant "Select all that apply, then continue." / "Choose one answer." notes and the Not sure / Skip / Back buttons.', '']
+  for (const q of rows) { o.push(`### Question ${q.position} — \`${q.slot}\` — ${q.control}`, `_Chapter: ${q.chapter}. Shown because: ${q.reason}_`, ''); if (q.lead) o.push(`**Lead:** ${q.lead}  `); o.push(`**${q.stem}**  `); if (q.help) o.push(`_${q.help}_`); o.push('')
+    const sel = ([] as string[]).concat(q.answer as any ?? []); q.options.forEach((t, i) => o.push(`- ${sel.includes(q.codes[i]) ? '[x]' : '[ ]'} ${t}`)); if (q.answer === 'unsure' || q.answer === 'skip') o.push(`- [x] (${label(q.slot, q.answer)})`); o.push('') }
+  return o.join('\n')
+}
+function digit(c: string) { return '123456789abcdefg'.indexOf(c) }
+function build() {
+  const table: Record<number, string[]> = {}
+  for (const l of fs.readFileSync('/home/claude/qb/pass2/answers.txt', 'utf8').split('\n')) { let m; if ((m = l.match(/^(\d+):(\S+)$/))) table[+m[1]] = m[2].split(''); else if ((m = l.match(/^(\d+)=(.+)$/))) table[+m[1]] = m[2].trim().split(' ') }
+  const names = ['left-social-democrat', 'right-conservative', 'libertarian', 'socialist-anticapitalist', 'religious-traditionalist', 'technocratic-centrist', 'mixed-populist']
+  const blurb = ['Consistent left / social-democratic views.', 'Consistent right / conservative views.', 'Consistent libertarian (minimal-state) views.', 'Socialist, anti-capitalist, movement-oriented views.', 'Religious traditionalist: socially conservative, communitarian, economically moderate.', 'Technocratic centrist who picks "it depends", conditional and middle options.', 'Cross-pressured: economically populist, culturally conservative, anti-interventionist, distrustful of institutions.']
+  const sets: Record<string, {a: Answers, b: string}> = {}
+  names.forEach((n, p) => { const a: Answers = {}
+    full.forEach((slot, i) => { const t = table[i + 1]; if (!t || t.length !== 7) throw Error(`row ${i + 1} ${slot} ${t}`); const q = questions[slot], ch = surveyChoices(slot, q.ids)
+      if (q.multi) { const v = t[p].split('').map(c => ch[digit(c)]); if (v.some(x => !x) || (v.length > 1 && v.some(x => q.exclusive.includes(x)))) throw Error(`multi ${i + 1} ${slot} p${p} ${v}`); a[slot] = v }
+      else { const v = ch[digit(t[p])]; if (!v) throw Error(`single ${i + 1} ${slot} p${p} ${t[p]}`); a[slot] = v } })
+    sets[n] = {a: settle(a), b: blurb[p]} })
+  // Maximal: start from the centrist and hill-climb on the number of questions shown; the veto list keeps it humanly plausible.
+  const veto = new Set(['BE-16/Common/1', 'C4a.a/Common/1', 'C4a.b/Common/1', 'C4a.c/Common/1', 'C4a.c/Clarify/1', 'S5a.a/Common/1', 'S5a.c/Common/1', 'S2.d/Common/1', 'BE-07/Clarify/1', 'BE-11/Clarify/1', 'S1.d.body/Common/1', 'S3.a/Common/1'])
+  const cent = sets['technocratic-centrist'].a
+  sets['maximal-plausible'] = {a: climb({...cent}, veto), b: 'Starts from the centrist and changes an answer whenever that opens more follow-ups, except where the opening answer is extreme (unequal human worth, religious bars on candidates, one-party rule, ...).'}
+  sets['maximal-ceiling'] = {a: climb({...cent}, new Set()), b: 'Stress test, not a plausible person: same climb with no answer ruled out. Gives an upper bound found by local search (not proved to be the maximum).'}
+  const un: Answers = {}; full.forEach(s => un[s] = 'unsure'); sets['all-not-sure'] = {a: un, b: 'Every question answered "Not sure". Gives the shortest path.'}
+  const index: any[] = []
+  for (const [n, {a, b}] of Object.entries(sets)) { const r = route(a); if (r.remaining.length) throw Error(n + ' incomplete ' + r.remaining)
+    fs.writeFileSync(OUT + n + '.json', JSON.stringify({name: n, description: b, count: r.active.length, remaining: r.remaining, answers: r.used}, null, 1)); fs.writeFileSync(OUT + n + '.md', md(n, b, r.used)); fs.writeFileSync(OUT + n + '.rendered.json', JSON.stringify(render(r.used).rows, null, 1))
+    index.push({name: n, count: r.active.length, active: r.active, replay: replay(r.used)}) }
+  fs.writeFileSync(OUT + '_index.json', JSON.stringify({full, paths: index}))
+  const reached = new Set(index.flatMap(p => p.active)); console.log(index.map(p => p.name + ' ' + p.count).join('\n')); console.log('reached', reached.size, 'unreached', full.filter(s => !reached.has(s)))
+}
+/** endorsedFrom checklists only offer endorsed freedoms: drop selections that are not on screen. */
+function settle(a: Answers) { for (let i = 0; i < 5; i++) { const r = route(a); if (!r.remaining.length) return a; for (const s of r.remaining) { const ok = choicesFor(s, r.used), v = (a[s] as string[]).filter(x => ok.includes(x)); a[s] = v.length ? v : [ok[0]] } } return a }
+function climb(a: Answers, veto: Set<string>) {
+  const parents = full.filter(s => D.children[s]?.length || full.some(x => (by[x].when ?? []).flat().some((w: any) => w.id === s)))
+  let best = route(settle(a)).active.length
+  for (let pass = 0; pass < 6; pass++) { let moved = false
+    for (const s of parents) { if (veto.has(s)) continue; const q = questions[s]
+      const cands: Answer[] = q.multi ? [...q.ids.map(x => [x]), ...q.ids.flatMap((x, i) => q.ids.slice(i + 1).filter(y => !q.exclusive.includes(x) && !q.exclusive.includes(y)).map(y => [x, y]))] : q.ids
+      for (const c of cands) { const t = settle({...a, [s]: c}), r = route(t); if (!r.remaining.length && r.active.length > best) { best = r.active.length; a = t; moved = true } } }
+    if (!moved) break }
+  return a
+}
+const [, , cmd, file] = process.argv
+if (cmd === 'build') build()
+if (cmd === 'show') { const j = JSON.parse(fs.readFileSync(file, 'utf8')); console.log(md(file, '', j.answers ?? j)) }

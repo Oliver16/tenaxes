@@ -1,0 +1,702 @@
+bank_no,slot,control,conditional,root_index,class,grade_evidence_from,baselines_reached,baselines_with_grade_change,only_via_routing,profiles_grade_changed,targeted_sets_with_grade_change,hybrid_sets_with_grade_change,wider_sets_tested,visible_band,bands_changed,followup_reading,case_of_band,profile_rules,policy_checks,profiles_detail_changed,tension_partners,distinct_tensions_changed,gates,changes_a_comparison,no_live_scorer_reader
+1,EC-01/Common/1,likert5,0,67,A,10 baselines,10,9,0,ECON.01 CULT.02 ECON.06 AUTH.CL ECON.07 ECON.11,,,,,,,,AUTH.CL:ECON.02.552(Core) AUTH.MIN:MIN.11(Typical) AUTH.RL:ECON.19.1256(Typical) AUTH.RL:RL.7(Typical) CULT.02:CULT.02.376(Core) CULT.03:CULT.03.431(Contradictory) ECON.01:ECON.01.515(Core) ECON.01:ECON.01.518(Contradictory) ECON.04:ECON.04.652(Core) ECON.04:ECON.04.654(Contradictory) ECON.06:ECON.06.740(Core) ECON.06:ECON.06.741(Contradictory) ECON.07:ECON.07.775(Core) ECON.07:ECON.07.776(Contradictory) ECON.08:ECON.08.820(Core) ECON.09:ECON.09.872(Contradictory) ECON.10:ECON.10.918(Core) ECON.10:ECON.10.920(Contradictory) ECON.11:ECON.11.967(Contradictory) ECON.12:ECON.12.1005(Contradictory) ECON.12:ECON.12.1013(Typical) ECON.13:ECON.13.1051(Core) ECON.13:ECON.13.1053(Contradictory) ECON.14:ECON.14.1096(Core) ECON.16:ECON.16.1162(Core) OUT.03:OUT.03.332(Contradictory),AUTH.CL CULT.02 ECON.01 ECON.07 ECON.14 ECON.16,AUTH.CL AUTH.MIN AUTH.RL CULT.02 CULT.03 ECON.01 ECON.04 ECON.06 ECON.07 ECON.08 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.16,EC-01/Common/1/Detail,1,,0,
+2,EC-01/Common/2,likert5,0,68,A,10 baselines,10,3,0,ECON.09 ECON.06,,,,,,,,AUTH.MIN:MIN.11(Typical) AUTH.RL:ECON.19.1256(Typical) CULT.03:CULT.03.431(Contradictory) ECON.06:ECON.06.741(Contradictory) ECON.09:ECON.09.870(Core) ECON.12:ECON.12.1004(Core) ECON.12:ECON.12.1006(Contradictory) ECON.13:ECON.13.1051(Core) ECON.13:ECON.13.1053(Contradictory) ECON.16:ECON.16.1162(Core),ECON.16,AUTH.MIN AUTH.RL CULT.03 ECON.06 ECON.09 ECON.12 ECON.13 ECON.16,,0,,0,
+3,EC-01/Common/3,likert5,0,69,A,wider sets,10,0,0,ECON.13,2,7,382,,,,,ECON.13:ECON.13.1051(Core),ECON.11 ECON.12,ECON.13,,0,,0,
+4,EC-01/Common/4,likert5,0,70,A,wider sets,10,0,0,ECON.13,1,0,382,,,,,CULT.02:CULT.02.377(Typical) ECON.13:ECON.13.1053(Contradictory) ECON.17:ECON.17.1196(Contradictory),,CULT.02 ECON.13,,0,,0,
+5,EC-01/Common/5,likert5,0,71,A,wider sets,10,0,0,ECON.13,2,13,382,,,,,ECON.13:ECON.13.1051(Core),,ECON.13,,0,,0,
+6,EC-01/Common/1/Preference,multi,0,72,A,10 baselines,10,2,0,ECON.07,,,,,,,,ECON.07:ECON.07.776(Contradictory) ECON.09:ECON.09.874(Typical) ECON.11:ECON.11.965(Core) ECON.12:ECON.12.1004(Core) ECON.12:ECON.12.1011(Typical),,ECON.07 ECON.09 ECON.11 ECON.12,,0,,0,
+7,EC-01/Common/1/Detail,single,0,73,A,10 baselines,10,10,0,CULT.03 ECON.05 ECON.09 ECON.04 CULT.02 ECON.01 ECON.11 AUTH.CL OUT.03 ECON.06 ECON.07 ECON.16 ECON.14,,,,EC-01~2,EC-01~2,,,AUTH.CL:ECON.02.552(Core) AUTH.RL:ECON.19.1256(Typical) CULT.02:CULT.02.376(Core) CULT.02:CULT.02.377(Typical) CULT.02:CULT.02.378(Contradictory) CULT.03:CULT.03.429(Core) CULT.04:CULT.04.500(Typical) ECON.01:ECON.01.515(Core) ECON.01:ECON.01.518(Contradictory) ECON.04:ECON.04.652(Core) ECON.04:ECON.04.654(Contradictory) ECON.05:ECON.05.702(Core) ECON.05:ECON.05.707(Contradictory) ECON.06:ECON.06.740(Core) ECON.06:ECON.06.741(Contradictory) ECON.06:ECON.06.751(Typical) ECON.07:ECON.07.775(Core) ECON.07:ECON.07.776(Contradictory) ECON.08:ECON.08.820(Core) ECON.09:ECON.09.870(Core) ECON.09:ECON.09.872(Contradictory) ECON.09:ECON.09.873(Contradictory) ECON.10:ECON.10.918(Core) ECON.10:ECON.10.920(Contradictory) ECON.11:ECON.11.965(Core) ECON.11:ECON.11.967(Contradictory) ECON.12:ECON.12.1004(Core) ECON.12:ECON.12.1006(Contradictory) ECON.12:ECON.12.1011(Typical) ECON.13:ECON.13.1053(Contradictory) ECON.14:ECON.14.1096(Core) ECON.15:ECON.15.1129(Typical) ECON.16:ECON.16.1162(Core) ECON.17:ECON.17.1195(Typical) ECON.17:ECON.17.1196(Contradictory) OUT.03:OUT.03.303(Core) OUT.03:OUT.03.332(Contradictory) OUT.07:OUT.07.470(Typical),AUTH.CL CULT.02 CULT.03 ECON.01 ECON.04 ECON.05 ECON.06 ECON.07 ECON.14 ECON.16,AUTH.CL AUTH.RL CULT.02 CULT.03 CULT.04 ECON.01 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.03 OUT.07,EC-01/Common/1,1,,1,
+8,EC-01/Common/6,single,0,74,A,10 baselines,10,3,0,ECON.03,,,,,,,,ECON.03:ECON.03.600(Core) ECON.03:ECON.03.602(Contradictory),ECON.03,ECON.03,,0,,0,
+9,EC-01/Explore/1,single,1,,A,wider sets,9,0,0,ECON.08,1,11,359,,,,,ECON.08:ECON.08.820(Core),,ECON.08,,0,,0,
+10,EC-01/D07c/today-investor,likert5,0,462,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+11,EC-01/D07c/today-working,likert5,0,463,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+12,EC-01/D07c/today-coop,likert5,0,464,A,10 baselines,10,1,0,ECON.03,,,,,,,,ECON.03:ECON.03.600(Core),ECON.03,ECON.03,,0,,0,
+13,EC-01/D07c/today-public,likert5,0,465,A,10 baselines,10,1,0,ECON.03,,,,,,,,ECON.03:ECON.03.600(Core),ECON.03,ECON.03,,0,,0,
+14,EC-01/D08b/majority,single,0,528,A,10 baselines,10,2,0,ECON.03,,,,EC-01~1,EC-01~1,,,,ECON.03,ECON.03,,0,,1,
+15,EC-01/D08b/public,single,0,529,A,10 baselines,10,1,0,ECON.03,,,,,,,,,ECON.03,ECON.03,,0,,0,
+16,EC-01/D08b/coop,single,0,530,A,10 baselines,10,1,0,ECON.03,,,,,,,,,ECON.03,ECON.03,,0,,0,
+17,EC-02/Common/1,multi,0,76,A,10 baselines,10,1,0,ECON.11,,,,EC-02~2,EC-02~2,,,ECON.10:ECON.10.921(Core) ECON.11:ECON.11.968(Core) ECON.12:ECON.12.1007(Core),,ECON.10 ECON.11 ECON.12,,0,EC-02/Common/1/closure EC-02/Common/1/leadership,1,
+18,EC-02/Cases/1,multi,0,46,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+19,EC-02/Cases/2,multi,0,322,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+20,EC-02/Common/1/closure,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+21,EC-02/Common/1/leadership,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+22,EC-02/D07b/main-control,single,0,402,A,10 baselines,10,6,0,ECON.14 ECON.11 ECON.12 ECON.04,,,,EC-02~1,EC-02~1,,,ECON.04:ECON.04.656(Contradictory) ECON.07:ECON.07.777(Typical) ECON.09:ECON.09.874(Typical) ECON.10:ECON.10.921(Core) ECON.11:ECON.11.968(Core) ECON.12:ECON.12.1007(Core) ECON.14:ECON.14.1097(Core) ECON.14:ECON.14.1098(Contradictory) ECON.14:ECON.14.1100(Typical),ECON.11,ECON.04 ECON.07 ECON.09 ECON.10 ECON.11 ECON.12 ECON.14,,0,,1,
+23,EC-02/D08b/title,single,0,532,A,10 baselines,10,1,0,ECON.11,,,,EC-02~3,EC-02~3,,,,ECON.11,ECON.11,,0,,1,
+24,EC-03/Common/1,single,0,77,A,10 baselines,10,1,1,ECON.08,,,,EC-03~2,EC-03~2,,,ECON.08:ECON.08.823(Core) ECON.13:ECON.13.1055(Typical),,ECON.08 ECON.13,,0,EC-03/Common/1/Conditions,1,
+25,EC-03/Common/2,single,0,78,B,,10,0,0,,0,0,382,EC-03~3,EC-03~3,,,,,,,0,EC-03/Common/2/Conditions,1,yes
+26,EC-03/Common/3,likert5,0,79,A,10 baselines,10,1,0,ECON.08,,,,,,,,ECON.08:ECON.08.823(Core),,ECON.08,,0,,0,
+27,EC-03/Common/4,likert5,0,80,A,10 baselines,10,2,0,ECON.09 ECON.12,,,,,,,,ECON.09:ECON.09.875(Typical) ECON.12:ECON.12.1008(Core),,ECON.09 ECON.12,,0,,0,
+28,EC-03/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+29,EC-03/Common/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+30,EC-03/D07b/main-finance,single,0,403,A,wider sets,10,0,0,ECON.09 ECON.03,0,5,382,EC-03~1,EC-03~1,,,AUTH.CL:ECON.02.553(Typical) ECON.01:ECON.01.520(Typical) ECON.03:ECON.03.604(Typical) ECON.04:ECON.04.657(Typical) ECON.09:ECON.09.875(Typical) ECON.13:ECON.13.1055(Typical),,AUTH.CL ECON.01 ECON.03 ECON.04 ECON.09 ECON.13,,0,,1,
+31,EC-03/D07e/communes,likert5,0,481,A,wider sets,10,0,0,ECON.10,1,0,382,,,,,ECON.10:ECON.10.922(Typical),,ECON.10,,0,,0,
+32,EC-04/Common/1,multi,0,81,A,10 baselines,10,9,0,AUTH.RL ECON.16 ECON.06 ECON.07 AUTH.CL ECON.01 ECON.11 ECON.12,,,,,,,,AUTH.CL:ECON.02.554(Core) AUTH.RL:ECON.19.1257(Core) ECON.01:ECON.01.521(Core) ECON.01:ECON.01.522(Contradictory) ECON.05:ECON.05.711(Typical) ECON.06:ECON.06.743(Core) ECON.07:ECON.07.778(Core) ECON.10:ECON.10.923(Core) ECON.11:ECON.11.969(Core) ECON.12:ECON.12.1009(Core) ECON.12:ECON.12.1010(Contradictory) ECON.13:ECON.13.1056(Core) ECON.15:ECON.15.1130(Typical) ECON.16:ECON.16.1163(Core),ECON.01 ECON.06 ECON.10,AUTH.CL AUTH.RL ECON.01 ECON.05 ECON.06 ECON.07 ECON.10 ECON.11 ECON.12 ECON.13 ECON.15 ECON.16,,0,,0,
+33,EC-04/Clarify/1,likert5,0,82,A,10 baselines,10,3,0,ECON.07 ECON.12,,,,EC-04~3,EC-04~3,,,ECON.07:ECON.07.778(Core) ECON.09:ECON.09.876(Typical) ECON.12:ECON.12.1009(Core) ECON.12:ECON.12.1010(Contradictory),,ECON.07 ECON.09 ECON.12,,0,,1,
+34,EC-04/D07b/main-recipient,single,0,405,A,10 baselines,10,6,0,ECON.05 ECON.01 AUTH.CL ECON.11,,,,EC-04~2,EC-04~2,,,ECON.03:ECON.03.605(Typical) ECON.04:ECON.04.658(Typical) ECON.05:ECON.05.706(Core) ECON.05:ECON.05.707(Contradictory) ECON.09:ECON.09.876(Typical) ECON.14:ECON.14.1099(Typical),AUTH.CL ECON.01 ECON.11,AUTH.CL ECON.01 ECON.03 ECON.04 ECON.05 ECON.09 ECON.11 ECON.14,,0,,1,
+35,EC-04/D07b/ownership-income,likert5,0,406,A,10 baselines,10,4,0,ECON.01 ECON.12,,,,EC-04~1,EC-04~1,,,ECON.15:ECON.15.1130(Typical),AUTH.CL AUTH.RL ECON.01 ECON.12 ECON.16,ECON.01 ECON.12 ECON.15,,0,,1,
+36,EC-04/D07b/loss-liability,likert5,0,407,A,10 baselines,10,1,0,ECON.16,,,,,,,,,ECON.16,ECON.16,,0,,0,
+37,EC-04/D07c/bailout,likert5,0,470,D,,10,0,0,,0,0,382,,,,,,ECON.16,,,0,,0,
+38,EC-05/Common/1,likert5,0,83,A,wider sets,10,0,0,ECON.09,1,19,382,EC-05~2,EC-05~2,,,ECON.05:ECON.05.708(Typical) ECON.09:ECON.09.877(Core) ECON.09:ECON.09.878(Typical) ECON.09:ECON.09.881(Typical) ECON.12:ECON.12.1011(Typical),,ECON.05 ECON.09 ECON.12,,0,,1,
+39,EC-05/Clarify/1,likert5,0,303,A,wider sets,10,0,0,AUTH.SL ECON.16,0,11,382,,,,,AUTH.RL:ECON.19.1258(Typical) AUTH.SL:SL.15(Typical) ECON.03:ECON.03.606(Typical) ECON.13:ECON.13.1057(Typical) ECON.16:ECON.16.1164(Typical),,AUTH.RL ECON.03 ECON.13 ECON.16,,0,,0,
+40,EC-05/Repair/market-power-limit,likert5,0,359,A,wider sets,10,0,0,AUTH.SL ECON.16,0,11,382,,,,,AUTH.RL:ECON.19.1258(Typical) AUTH.SL:SL.15(Typical) ECON.03:ECON.03.606(Typical) ECON.13:ECON.13.1057(Typical) ECON.16:ECON.16.1164(Typical),,AUTH.RL ECON.03 ECON.13 ECON.16,,0,,0,
+41,EC-05/Repair/lawful-concentration,likert5,0,360,A,wider sets,10,0,0,AUTH.CL,1,1,382,EC-05~1,EC-05~1,,,AUTH.CL:ECON.02.555(Typical) AUTH.RL:ECON.19.1258(Typical) ECON.01:ECON.01.523(Typical) ECON.04:ECON.04.659(Typical) ECON.13:ECON.13.1057(Typical),,AUTH.CL AUTH.RL ECON.01 ECON.04 ECON.13,,0,,1,
+42,EC-05/D07g/private-power,likert5,0,486,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+43,EC-06/Common/1,multi,0,85,A,10 baselines,10,8,3,AUTH.RL ECON.11 AUTH.CL ECON.15 ECON.06,,,,,,,,AUTH.CL:ECON.02.556(Typical) AUTH.RL:ECON.19.1259(Core) ECON.06:ECON.06.744(Core) ECON.10:ECON.10.924(Core) ECON.11:ECON.11.970(Core) ECON.13:ECON.13.1058(Core) ECON.15:ECON.15.1131(Core),ECON.15,AUTH.CL AUTH.RL ECON.06 ECON.10 ECON.11 ECON.13 ECON.15,,1,EC-06/Common/1/Rent,0,
+44,EC-06/07/rent,likert5,0,86,A,10 baselines,10,1,1,ECON.15,,,,EC-06~2,EC-06~2,,,ECON.15:ECON.15.1131(Core) ECON.15:ECON.15.1133(Contradictory),ECON.15,ECON.15,EC-06/Common/1/Rent,1,EC-06/07/conditional-title,1,
+45,EC-06/07/conditional-title,likert5,1,,A,10 baselines,3,2,0,ECON.15,,,,,,,,ECON.15:ECON.15.1131(Core),ECON.15,ECON.15,,0,,0,
+46,EC-06/Common/2,multi,0,87,A,10 baselines,10,5,0,AUTH.RL,,,,,,,,AUTH.LL:LL.11(Contradictory) AUTH.RL:RL.12(Contradictory) AUTH.RL:RL.3(Core) ECON.06:ECON.06.744(Core) ECON.10:ECON.10.924(Core) ECON.13:ECON.13.1058(Core),,AUTH.LL AUTH.RL ECON.06 ECON.10 ECON.13,,0,,0,
+47,EC-06/Common/1/Rent,single,1,,C,,9,0,0,,0,0,345,,,,EC-06~2,ECON.15:ECON.15.1133(Contradictory),,,EC-06/07/rent,1,,0,
+48,EC-06/D07b/main-title,single,0,408,A,wider sets,10,0,0,ECON.09,0,8,382,EC-06~1,EC-06~1,,,AUTH.CL:ECON.02.556(Typical) ECON.07:ECON.07.779(Typical) ECON.08:ECON.08.825(Typical) ECON.09:ECON.09.878(Typical),,AUTH.CL ECON.07 ECON.08 ECON.09,,0,,1,
+49,EC-06/D07b/equal-resource-claim,likert5,0,409,A,10 baselines,10,5,0,AUTH.LL AUTH.RL,,,,EC-06~3,EC-06~3,,,AUTH.LL:ECON.18.1233(Typical) AUTH.LL:LL.2(Core) ECON.15:ECON.15.1134(Typical),AUTH.LL AUTH.RL,AUTH.LL AUTH.RL ECON.15,,0,,1,
+50,EC-06/D07e/exclusive,likert5,0,479,A,10 baselines,10,6,0,AUTH.LL AUTH.RL,,,,,,,,AUTH.LL:LL.2(Core),AUTH.LL AUTH.RL,AUTH.LL AUTH.RL,,0,,0,
+51,EC-06/D08b/value,single,0,535,A,10 baselines,10,1,0,AUTH.RL,,,,,,,,,AUTH.LL AUTH.RL,AUTH.RL,,0,,0,
+52,EC-07/Common/1,multi,0,88,A,10 baselines,10,3,3,AUTH.CD AUTH.CL AUTH.RL,,,,,,,,AUTH.CL:CL.4(Core) AUTH.RL:ECON.19.1261(Typical) CULT.01:CULT.01.332(Typical) ECON.09:ECON.09.879(Typical),,AUTH.CD AUTH.CL AUTH.RL CULT.01 ECON.09,,0,EC-07/Clarify/1,0,
+53,EC-07/Clarify/1,multi,1,,A,10 baselines,10,1,0,AUTH.CD,,,,,,,,AUTH.CD:CD.8(Typical) CULT.01:CULT.01.332(Typical) ECON.03:ECON.03.607(Typical) ECON.09:ECON.09.879(Typical),,AUTH.CD CULT.01 ECON.03 ECON.09,,0,,0,
+54,EC-07/D07b/main-reason,single,0,410,A,10 baselines,10,3,0,ECON.09 AUTH.RL,,,,,,,,AUTH.LL:ECON.18.1233(Typical) AUTH.RL:ECON.19.1261(Typical) CULT.01:CULT.01.332(Typical) ECON.09:ECON.09.879(Typical) ECON.12:ECON.12.1013(Typical) ECON.15:ECON.15.1134(Typical),,AUTH.LL AUTH.RL ECON.09 ECON.12 ECON.15,,0,,0,
+55,EC-07/D07h/needed-for-freedom,likert5,0,510,B,,10,0,0,,,,,EC-07~1,EC-07~1,,,,,,,0,,1,yes
+56,EC-08/Common/1,likert5,0,89,A,10 baselines,10,4,0,AUTH.CD ECON.09 ECON.05 AUTH.MIN,,,,EC-08~2,EC-08~2,,,AUTH.CD:CD.8(Typical) AUTH.LL:ECON.18.1235(Typical) AUTH.MIN:MIN.12(Typical) AUTH.SL:SL.13(Typical) ECON.05:ECON.05.709(Core) ECON.05:ECON.05.710(Contradictory) ECON.06:ECON.06.746(Contradictory) ECON.09:ECON.09.880(Typical) ECON.13:ECON.13.1060(Core) ECON.15:ECON.15.1135(Typical) ECON.16:ECON.16.1165(Core) ECON.17:ECON.17.1197(Core),ECON.05 ECON.13 ECON.17,AUTH.CD AUTH.LL AUTH.MIN AUTH.SL ECON.05 ECON.09 ECON.13 ECON.15,,0,,1,
+57,EC-08/Common/2,single,0,90,A,wider sets,10,0,0,ECON.13,1,0,382,EC-08~3,EC-08~3,,,AUTH.CL:ECON.02.560(Contradictory) ECON.05:ECON.05.710(Contradictory) ECON.13:ECON.13.1061(Contradictory) ECON.16:ECON.16.1166(Contradictory),,ECON.13,,0,EC-08/Clarify/1 EC-08/Common/2/Conditions EC-19/Clarify/1,1,
+58,EC-08/Common/3,single,0,91,A,10 baselines,10,2,0,ECON.07 ECON.11,,,,EC-08~4,EC-08~4,,,ECON.07:ECON.07.780(Typical) ECON.11:ECON.11.971(Typical) ECON.14:ECON.14.1100(Typical),,ECON.07 ECON.11 ECON.14,,0,EC-08/Clarify/1 EC-08/Common/3/Conditions,1,
+59,EC-08/Clarify/1,multi,1,,D,,4,0,0,,0,0,156,,,,,ECON.08:ECON.08.829(Typical),,,,0,,0,
+60,EC-08/Common/2/Conditions,multi,1,,D,,0,0,0,,,,,,,,,,,,,0,,0,yes
+61,EC-08/Common/3/Conditions,multi,1,,D,,0,0,0,,,,,,,,,,,,,0,,0,yes
+62,EC-08/Repair/main-endpoint-mechanism,single,0,361,A,10 baselines,10,10,0,OUT.07 ECON.17 AUTH.RL CULT.02 ECON.03 AUTH.CL ECON.16 ECON.01 ECON.05 ECON.06 ECON.12,,,,EC-08~1,EC-08~1,,,AUTH.CL:ECON.02.559(Core) AUTH.CL:ECON.02.560(Contradictory) AUTH.LL:ECON.18.1235(Typical) AUTH.MIN:MIN.12(Typical) AUTH.RL:ECON.19.1262(Core) CULT.02:CULT.02.375(Core) CULT.02:CULT.02.378(Contradictory) ECON.01:ECON.01.524(Core) ECON.01:ECON.01.525(Contradictory) ECON.03:ECON.03.608(Core) ECON.05:ECON.05.709(Core) ECON.05:ECON.05.710(Contradictory) ECON.06:ECON.06.745(Core) ECON.06:ECON.06.746(Contradictory) ECON.07:ECON.07.780(Typical) ECON.08:ECON.08.829(Typical) ECON.09:ECON.09.880(Typical) ECON.10:ECON.10.926(Core) ECON.11:ECON.11.971(Typical) ECON.12:ECON.12.1014(Core) ECON.13:ECON.13.1060(Core) ECON.13:ECON.13.1061(Contradictory) ECON.14:ECON.14.1100(Typical) ECON.15:ECON.15.1135(Typical) ECON.16:ECON.16.1165(Core) ECON.16:ECON.16.1166(Contradictory) ECON.17:ECON.17.1197(Core) OUT.07:OUT.07.469(Core) SOC.04:SOC.04.370(Typical),AUTH.CL AUTH.RL CULT.02 ECON.01 ECON.03 ECON.05 ECON.06 ECON.10 ECON.13 ECON.17 OUT.07,AUTH.CL AUTH.LL AUTH.MIN AUTH.RL CULT.02 ECON.01 ECON.03 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.15 ECON.16 ECON.17 OUT.07 SOC.04,,0,,1,
+63,EC-09/Common/1,multi,0,93,A,10 baselines,10,4,0,AUTH.CL ECON.01,,,,,,,,AUTH.CL:ECON.02.561(Core) ECON.01:ECON.01.526(Core),,AUTH.CL ECON.01,,0,,0,
+64,EC-09/Clarify/1,likert5,0,94,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+65,EC-09/Clarify/2,multi,1,,A,10 baselines,9,1,0,ECON.06,,,,,,,,ECON.06:ECON.06.747(Core) ECON.07:ECON.07.782(Typical) ECON.08:ECON.08.827(Typical),,ECON.06 ECON.07 ECON.08,,0,,0,
+66,EC-09/Repair/need-endpoint-scope,single,0,363,A,10 baselines,10,4,0,AUTH.CL ECON.01,,,,EC-09~1,EC-09~1,,,AUTH.CL:ECON.02.561(Core) ECON.01:ECON.01.526(Core) ECON.03:ECON.03.609(Typical) ECON.04:ECON.04.661(Typical) ECON.07:ECON.07.782(Typical) ECON.08:ECON.08.827(Typical) ECON.10:ECON.10.928(Core),,AUTH.CL ECON.01 ECON.03 ECON.04 ECON.07 ECON.08 ECON.10,,0,,1,
+67,EC-09/D07b/main-basis,single,0,411,A,10 baselines,10,3,0,ECON.06 ECON.10 ECON.11,,,,EC-09~2,EC-09~2,,,AUTH.RL:ECON.19.1263(Typical) ECON.03:ECON.03.609(Typical) ECON.05:ECON.05.711(Typical) ECON.06:ECON.06.747(Core) ECON.06:ECON.06.748(Contradictory) ECON.10:ECON.10.929(Contradictory) ECON.11:ECON.11.972(Core) ECON.12:ECON.12.1016(Core) ECON.13:ECON.13.1062(Typical),ECON.01,AUTH.RL ECON.03 ECON.05 ECON.06 ECON.10 ECON.11 ECON.12 ECON.13,,0,,1,
+68,EC-10/Common/1,likert5,0,95,A,10 baselines,10,7,4,SOC.04 ECON.04 OUT.01 ECON.03 ECON.17 AUTH.RL,,,,EC-10~1,EC-10~1,,,AUTH.MIN:MIN.14(Typical) AUTH.RL:ECON.19.1264(Typical) CULT.01:CULT.01.334(Typical) CULT.07:CULT.07.635(Typical) ECON.03:ECON.03.610(Core) ECON.04:ECON.04.661(Typical) ECON.04:ECON.04.662(Core) ECON.05:ECON.05.712(Typical) ECON.13:ECON.13.1063(Core) OUT.01:OUT.01.211(Core) OUT.03:OUT.03.311(Typical) SOC.04:SOC.04.365(Core),ECON.03 ECON.17 OUT.01 SOC.04,AUTH.MIN AUTH.RL CULT.01 CULT.07 ECON.03 ECON.04 ECON.05 ECON.13 ECON.17 OUT.01 OUT.03 SOC.04,T3,1,EC-10/Common/1/Detail,1,
+69,EC-10/Common/2,likert5,0,96,A,10 baselines,10,1,0,AUTH.CL,,,,EC-10~3,EC-10~3,,,AUTH.CL:ECON.02.562(Typical) ECON.13:ECON.13.1063(Core),,AUTH.CL ECON.13,,0,,1,
+70,EC-10/Common/3,likert5,0,97,A,10 baselines,10,4,0,SOC.04 ECON.17,,,,,,,,AUTH.SL:SL.14(Typical) AUTH.SL:SL.16(Typical) ECON.17:ECON.17.1198(Core) SOC.04:SOC.04.365(Core),ECON.17 SOC.04,AUTH.SL ECON.17 SOC.04,,0,,0,
+71,EC-10/Clarify/1,likert5,0,98,A,10 baselines,10,5,2,ECON.04 OUT.01 ECON.03 AUTH.RL,,,,EC-10~2,EC-10~2,,,AUTH.MIN:MIN.14(Typical) AUTH.RL:ECON.19.1264(Typical) ECON.03:ECON.03.610(Core) ECON.04:ECON.04.662(Core) ECON.05:ECON.05.712(Typical) ECON.09:ECON.09.881(Typical) ECON.13:ECON.13.1063(Core) OUT.01:OUT.01.211(Core) OUT.03:OUT.03.311(Typical),ECON.17 OUT.01,AUTH.MIN AUTH.RL ECON.03 ECON.04 ECON.05 ECON.09 ECON.13 ECON.17 OUT.01 OUT.03,,0,EC-10/Clarify/1/Detail,1,
+72,EC-10/Common/1/Detail,likert5,1,,A,10 baselines,7,2,0,ECON.17,,,,,,,,ECON.04:ECON.04.662(Core) ECON.17:ECON.17.1198(Core),ECON.17,ECON.04 ECON.17,,0,,0,
+73,EC-10/Clarify/1/Detail,likert5,1,,A,wider sets,5,0,0,ECON.17 ECON.04 ECON.09,1,39,171,,,,,ECON.04:ECON.04.662(Core) ECON.09:ECON.09.881(Typical) ECON.17:ECON.17.1198(Core),ECON.17,ECON.04 ECON.09 ECON.17,,0,,0,
+74,EC-10/D07b/main-aim,single,0,413,A,10 baselines,10,4,0,AUTH.MIN ECON.09 AUTH.CL ECON.17,,,,EC-10~5,EC-10~5,,,AUTH.CL:ECON.02.562(Typical) AUTH.MIN:MIN.14(Typical) AUTH.RL:ECON.19.1264(Typical) CULT.01:CULT.01.334(Typical) CULT.02:CULT.02.387(Typical) CULT.07:CULT.07.635(Typical) ECON.05:ECON.05.712(Typical) ECON.09:ECON.09.881(Typical) ECON.17:ECON.17.1198(Core) OUT.03:OUT.03.311(Typical),ECON.17,AUTH.CL AUTH.MIN AUTH.RL CULT.01 CULT.02 CULT.07 ECON.05 ECON.09 ECON.17 OUT.03,,0,,1,
+75,EC-10/D07e/strike,likert5,0,478,A,10 baselines,10,4,0,ECON.14,,,,,,,,ECON.14:ECON.14.1109(Core),ECON.14,ECON.14,,0,,0,
+76,EC-10/D07g/priority,likert5,0,505,A,10 baselines,10,2,0,ECON.17,,,,EC-10~4,EC-10~4,,,ECON.17:ECON.17.1198(Core),ECON.17,ECON.17,,0,,1,
+77,EC-11/Common/1,multi,0,99,A,10 baselines,10,10,0,ECON.04 ECON.03 OUT.01 CULT.03,,,,,,,,CULT.03:CULT.03.427(Core) ECON.03:ECON.03.611(Core) ECON.04:ECON.04.663(Core) ECON.05:ECON.05.713(Typical) ECON.10:ECON.10.930(Core) ECON.12:ECON.12.1017(Typical) ECON.13:ECON.13.1064(Core) OUT.01:OUT.01.231(Typical),CULT.03 ECON.03 ECON.17 SOC.04,CULT.03 ECON.03 ECON.04 ECON.05 ECON.10 ECON.12 ECON.13 OUT.01,,0,,0,
+78,EC-11/Common/2,multi,0,101,A,10 baselines,10,1,0,ECON.17,,,,EC-11~3,EC-11~3,,,AUTH.MIN:MIN.7(Typical) ECON.08:ECON.08.828(Typical) ECON.10:ECON.10.930(Core) ECON.13:ECON.13.1064(Core) ECON.17:ECON.17.1199(Core),ECON.17,AUTH.MIN ECON.08 ECON.10 ECON.13 ECON.17,,0,,1,
+79,EC-11/Common/3,multi,0,102,A,wider sets,10,0,0,ECON.13,2,12,382,EC-11~4,EC-11~4,,,AUTH.MIN:MIN.7(Typical) ECON.08:ECON.08.828(Typical) ECON.13:ECON.13.1064(Core),ECON.17,AUTH.MIN ECON.08 ECON.13,,0,,1,
+80,EC-11/Clarify/1,multi,0,304,A,10 baselines,10,1,0,ECON.17,,,,EC-11~2,EC-11~2,,,ECON.17:ECON.17.1199(Core),ECON.17,ECON.17,,0,,1,
+81,EC-11/D07b/main-guarantor,single,0,414,A,10 baselines,10,7,0,SOC.04 ECON.04,,,,EC-11~1,EC-11~1,,,AUTH.CL:ECON.02.564(Typical) AUTH.RL:ECON.19.1266(Typical) ECON.05:ECON.05.713(Typical) ECON.08:ECON.08.828(Typical) ECON.12:ECON.12.1017(Typical) OUT.01:OUT.01.231(Typical) SOC.04:SOC.04.366(Core),ECON.03 ECON.04 ECON.17 SOC.04,AUTH.CL AUTH.RL ECON.04 ECON.05 ECON.08 ECON.12 ECON.17 OUT.01 SOC.04,,0,,1,
+82,EC-11/D07c/private-courts,likert5,0,468,B,,10,0,0,,,,,EC-11~5,EC-11~5,,,,,,,0,,1,yes
+83,EC-11/D07c/private-police,likert5,0,469,A,wider sets,10,0,0,AUTH.MIN,0,6,382,EC-11~6,EC-11~6,,,AUTH.MIN:MIN.3(Typical),,AUTH.MIN,,0,,1,
+84,EC-11/D08b/health,single,0,533,A,wider sets,10,0,0,ECON.17,1,0,382,,,,,,ECON.17,,,0,,0,
+85,EC-11/D08b/school,single,0,534,C,,10,0,0,,0,0,382,,,,,,ECON.17,ECON.17,,0,,0,
+86,EC-12/Common/1,multi,0,103,A,wider sets,10,0,0,ECON.17,1,23,382,EC-12~1,EC-12~1,,,AUTH.CL:ECON.02.565(Typical) ECON.04:ECON.04.664(Typical) ECON.17:ECON.17.1200(Core),ECON.17,AUTH.CL ECON.04 ECON.17,,0,EC-12/Common/1/Conditions,1,
+87,EC-12/Clarify/1,likert5,0,305,A,wider sets,10,0,0,ECON.17,4,12,382,EC-12~2,EC-12~2,,,ECON.17:ECON.17.1200(Core),ECON.17,ECON.17,P9a P9b,2,,1,
+88,EC-12/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+89,EC-13/Common/1,single,0,104,A,10 baselines,10,8,0,ECON.03 AUTH.RL AUTH.CL ECON.16,,,,EC-13~1,EC-13~1,,,AUTH.CL:ECON.02.566(Core) AUTH.MIN:MIN.5(Typical) AUTH.RL:ECON.19.1267(Core) AUTH.SL:SL.13(Typical) ECON.03:ECON.03.608(Core) ECON.03:ECON.03.613(Core) ECON.03:ECON.03.614(Contradictory) ECON.04:ECON.04.665(Typical) ECON.09:ECON.09.880(Typical) ECON.13:ECON.13.1065(Core) ECON.15:ECON.15.1137(Typical) ECON.16:ECON.16.1169(Core) ECON.17:ECON.17.1201(Typical) ECON.17:ECON.17.1202(Contradictory) SOC.04:SOC.04.367(Typical) SOC.04:SOC.04.370(Typical),AUTH.CL AUTH.RL ECON.03,AUTH.CL AUTH.MIN AUTH.RL AUTH.SL ECON.03 ECON.04 ECON.09 ECON.13 ECON.15 ECON.16 ECON.17 SOC.04,,0,EC-13/Clarify/1,1,
+90,EC-13/Clarify/1,single,1,,A,10 baselines,10,1,0,ECON.16,,,,,,,,ECON.16:ECON.16.1169(Core),ECON.16,ECON.16,,0,EC-13/Clarify/1/Conditions,0,
+91,EC-13/Clarify/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+92,EC-13/D07g/proprietors,likert5,0,497,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+93,EC-14/Common/1,single,0,105,A,10 baselines,10,2,0,ECON.17 ECON.16 AUTH.CL,,,,EC-14~1,EC-14~1,,,AUTH.CL:ECON.02.567(Typical) AUTH.RL:ECON.19.1268(Typical) ECON.03:ECON.03.615(Typical) ECON.04:ECON.04.666(Typical) ECON.08:ECON.08.829(Typical) ECON.13:ECON.13.1066(Core) ECON.16:ECON.16.1170(Core) ECON.17:ECON.17.1203(Core),ECON.16 ECON.17,AUTH.CL AUTH.RL ECON.03 ECON.04 ECON.08 ECON.13 ECON.16 ECON.17,,0,,1,
+94,EC-14/D07g/innovation,likert5,0,502,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+95,EC-15/Common/1,single,0,106,A,10 baselines,10,1,0,ECON.16,,,,EC-15~1,EC-15~1,,,ECON.16:ECON.16.1171(Core) ECON.16:ECON.16.1172(Contradictory) SOC.04:SOC.04.368(Typical),ECON.16,ECON.16 SOC.04,,0,EC-15/Common/1/Conditions,1,
+96,EC-15/Common/1/Preference,likert5,0,107,A,10 baselines,10,2,0,ECON.16,,,,,,,,ECON.03:ECON.03.616(Typical) ECON.16:ECON.16.1171(Core) ECON.16:ECON.16.1172(Contradictory) SOC.04:SOC.04.368(Typical),ECON.16,ECON.03 ECON.16,,0,,0,
+97,EC-15/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+98,EC-15/Common/2,single,0,108,A,10 baselines,10,4,0,ECON.09 ECON.16,,,,EC-15~2,EC-15~2,,,ECON.09:ECON.09.884(Core) ECON.16:ECON.16.1171(Core) ECON.16:ECON.16.1172(Contradictory) SOC.04:SOC.04.368(Typical),ECON.16,ECON.09 ECON.16 SOC.04,,0,EC-15/Common/2/Conditions,1,
+99,EC-15/Common/2/Preference,likert5,0,109,A,10 baselines,10,4,0,ECON.09 ECON.16,,,,,,,,ECON.09:ECON.09.884(Core) ECON.16:ECON.16.1171(Core) ECON.16:ECON.16.1172(Contradictory) SOC.04:SOC.04.368(Typical),ECON.16,ECON.09 ECON.16,,0,,0,
+100,EC-15/Common/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+101,EC-15/Common/3,single,0,110,A,wider sets,10,0,0,ECON.03,2,0,382,EC-15~3,EC-15~3,,,ECON.03:ECON.03.616(Typical) ECON.16:ECON.16.1172(Contradictory),,ECON.03 ECON.16,,0,EC-15/Common/3/Conditions,1,
+102,EC-15/Common/3/Preference,likert5,0,111,D,,10,0,0,,0,0,382,,,,,ECON.03:ECON.03.616(Typical) ECON.04:ECON.04.667(Typical),,,,0,,0,
+103,EC-15/Common/3/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+104,EC-15/Clarify/1,likert5,0,307,A,10 baselines,10,1,0,ECON.04,,,,EC-15~4,EC-15~4,,,ECON.04:ECON.04.667(Typical),,ECON.04,,0,,1,
+105,EC-15/Clarify/2,likert5,0,308,A,wider sets,10,0,0,AUTH.RL,0,1,382,,,,,AUTH.RL:ECON.19.1269(Typical) ECON.12:ECON.12.1018(Typical),,AUTH.RL ECON.12,,0,,0,
+106,EC-15/Clarify/3,likert5,0,309,B,,10,0,0,,0,0,382,EC-15~5,EC-15~5,,,ECON.04:ECON.04.667(Typical),,ECON.04,,0,,1,
+107,EC-15/Clarify/4,multi,0,310,C,,10,0,0,,0,0,382,,,,,ECON.15:ECON.15.1138(Typical),,ECON.15,,0,,0,
+108,EC-15/D07b/size-breakup,likert5,0,415,A,10 baselines,10,2,0,ECON.09,,,,,,,,ECON.04:ECON.04.659(Typical),ECON.09,ECON.04 ECON.09,,0,,0,
+109,EC-16/Common/1,single,0,113,A,10 baselines,10,4,0,ECON.03,,,,EC-16~1,EC-16~1,,,AUTH.SL:SL.16(Typical) ECON.03:ECON.03.617(Core) ECON.04:ECON.04.668(Typical) ECON.13:ECON.13.1068(Core),,AUTH.SL ECON.03 ECON.04 ECON.13,,0,,1,
+110,EC-16/Common/2,likert5,0,114,A,wider sets,10,0,0,ECON.13 ECON.09,4,3,382,EC-16~2,EC-16~2,,,ECON.09:ECON.09.885(Typical) ECON.13:ECON.13.1068(Core),,ECON.09 ECON.13,,0,EC-16/Common/2/Duty EC-16/Common/2/Preference,1,
+111,EC-16/Clarify/1,likert5,0,115,A,wider sets,10,0,0,ECON.13 AUTH.LL,5,0,382,EC-16~3,EC-16~3,,,AUTH.LL:ECON.18.1237(Typical) ECON.13:ECON.13.1068(Core),,AUTH.LL ECON.13,,0,EC-16/Clarify/1/Duty EC-16/Clarify/1/Preference,1,
+112,EC-16/Common/1/Other,likert5,0,321,A,wider sets,10,0,0,ECON.13,4,10,382,,,,,ECON.13:ECON.13.1068(Core),,ECON.13,,0,,0,
+113,EC-16/Common/2/Duty,likert5,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+114,EC-16/Clarify/1/Duty,likert5,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+115,EC-16/Common/2/Preference,likert5,1,,A,wider sets,10,0,0,ECON.09,0,3,382,,,,,ECON.09:ECON.09.885(Typical),,,,0,,0,
+116,EC-16/Clarify/1/Preference,likert5,1,,A,wider sets,10,0,0,AUTH.LL,0,1,382,,,,,AUTH.LL:ECON.18.1237(Typical),,,,0,,0,
+117,EC-16/Repair/estate-tax,single,0,364,A,wider sets,10,0,0,ECON.13 ECON.09,4,7,382,EC-16~4,EC-16~4,,,ECON.09:ECON.09.885(Typical) ECON.13:ECON.13.1068(Core),,ECON.09 ECON.13,,0,,1,
+118,EC-16/Repair/consumption-tax,single,0,365,A,wider sets,10,0,0,ECON.13,4,0,382,EC-16~5,EC-16~5,,,ECON.13:ECON.13.1068(Core),,ECON.13,,0,,1,
+119,EC-16/Repair/low-total-burden,likert5,0,366,B,,10,0,0,,0,0,382,EC-16~6,EC-16~6,,,AUTH.CL:ECON.02.569(Typical) CULT.02:CULT.02.389(Typical),,AUTH.CL CULT.02,,0,,1,
+120,EC-16/D07b/main-tax,single,0,416,A,10 baselines,10,10,0,ECON.15,,,,EC-16~7,EC-16~7,,,AUTH.LL:ECON.18.1237(Typical) ECON.09:ECON.09.885(Typical) ECON.15:ECON.15.1139(Core),ECON.15,AUTH.LL ECON.09 ECON.15,,0,,1,
+121,EC-16/D07g/transition,likert5,0,498,B,,10,0,0,,0,0,382,EC-16~8,EC-16~8,,,ECON.07:ECON.07.783(Typical),,ECON.07,,0,,1,
+122,EC-16/D07g/endpoint,likert5,0,500,B,,10,0,0,,0,0,382,EC-16~9,EC-16~9,,,ECON.07:ECON.07.783(Typical),,ECON.07,,0,,1,
+123,EC-17.F/Common/1,single,0,116,A,10 baselines,10,1,0,ECON.16,,,,EC-17.F~1,EC-17.F~1,,,CULT.02:CULT.02.389(Typical) ECON.16:ECON.16.1173(Core) ECON.17:ECON.17.1205(Typical),ECON.16,CULT.02 ECON.16 ECON.17,,0,,1,
+124,EC-17.F/Common/2,single,0,117,B,,10,0,0,,,,,EC-17.F~2,EC-17.F~2,,,,,,,0,,1,yes
+125,EC-17.M/Common/1,single,0,118,A,10 baselines,10,1,0,ECON.16,,,,EC-17.M~1,EC-17.M~1,,,ECON.16:ECON.16.1173(Core),ECON.16,ECON.16,,0,,1,
+126,EC-18/Common/1,single,0,120,A,10 baselines,10,2,0,AUTH.CL,,,,EC-18~1,EC-18~1,,,AUTH.CL:ECON.02.571(Core) AUTH.RL:ECON.19.1271(Typical) CULT.02:CULT.02.390(Typical) ECON.03:ECON.03.619(Typical) ECON.12:ECON.12.1019(Typical) ECON.13:ECON.13.1069(Typical) ECON.15:ECON.15.1141(Typical) ECON.16:ECON.16.1174(Typical) ECON.17:ECON.17.1206(Typical) OUT.03:OUT.03.325(Typical),AUTH.CL,AUTH.CL AUTH.RL CULT.02 ECON.03 ECON.12 ECON.13 ECON.15 ECON.16 ECON.17 OUT.03,T4,1,EC-18/Common/1/Conditions,1,
+127,EC-18/Common/1/Conditions,multi,1,,D,,5,0,0,,,,,,,,,,,,,0,,0,yes
+128,EC-19/Common/1,multi,0,121,A,10 baselines,10,8,0,AUTH.CL ECON.04 ECON.03 ECON.07,,,,EC-19~3,EC-19~3,,,AUTH.CL:ECON.02.572(Typical) CULT.02:CULT.02.391(Typical) CULT.03:CULT.03.439(Typical) ECON.03:ECON.03.620(Core) ECON.03:ECON.03.622(Typical) ECON.04:ECON.04.671(Core) ECON.07:ECON.07.784(Typical) ECON.13:ECON.13.1070(Typical) ECON.17:ECON.17.1207(Typical),ECON.03 ECON.04,AUTH.CL CULT.02 CULT.03 ECON.03 ECON.04 ECON.07 ECON.13 ECON.17,,0,,1,
+129,EC-19/Common/2,single,0,122,A,wider sets,10,0,0,AUTH.RL,0,1,382,EC-19~1,EC-19~1,,,AUTH.CL:ECON.02.572(Typical) AUTH.RL:ECON.19.1272(Typical) CULT.02:CULT.02.391(Typical) ECON.13:ECON.13.1070(Typical),,AUTH.CL AUTH.RL CULT.02 ECON.13,,0,EC-19/Common/2/Pay EC-19/Common/2/Hours,1,
+130,EC-19/Clarify/1,multi,1,,C,,6,0,0,,0,0,190,,,,,ECON.08:ECON.08.831(Typical),,ECON.08,,0,,0,
+131,EC-19/Common/2/Pay,single,1,,C,,1,0,0,,0,0,30,,,,,AUTH.RL:ECON.19.1272(Typical),,AUTH.RL,,0,,0,
+132,EC-19/Common/2/Hours,single,1,,C,,1,0,0,,0,0,30,,,,,AUTH.RL:ECON.19.1272(Typical),,AUTH.RL,,0,,0,
+133,EC-19/D07h/industry-agreements,likert5,0,511,A,10 baselines,10,3,0,ECON.03,,,,EC-19~2,EC-19~2,,,ECON.03:ECON.03.620(Core),ECON.03,ECON.03,,0,,1,
+134,EC-20/Common/1,single,0,123,B,,10,0,0,,,,,EC-20~1,EC-20~1,,,,,,,0,,1,yes
+135,EC-21/Common/1,single,0,124,A,10 baselines,10,3,0,ECON.11 ECON.07 ECON.08 ECON.12,,,,EC-21~1,EC-21~1,,,AUTH.CL:ECON.02.574(Typical) ECON.07:ECON.07.786(Core) ECON.07:ECON.07.787(Contradictory) ECON.08:ECON.08.833(Core) ECON.10:ECON.10.932(Core) ECON.11:ECON.11.976(Core) ECON.12:ECON.12.1020(Core) ECON.13:ECON.13.1071(Typical) ECON.14:ECON.14.1103(Typical),ECON.07 ECON.08 ECON.10 ECON.11,AUTH.CL ECON.07 ECON.08 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14,,0,,1,
+136,EC-22/Common/1,single,0,125,A,10 baselines,10,9,0,ECON.14 ECON.09 ECON.01 ECON.07 ECON.11 ECON.06 AUTH.CL,,,,EC-22~1,EC-22~1,,,AUTH.CL:ECON.02.575(Typical) AUTH.RL:ECON.19.1273(Typical) ECON.01:ECON.01.531(Core) ECON.03:ECON.03.622(Typical) ECON.06:ECON.06.749(Core) ECON.07:ECON.07.788(Core) ECON.08:ECON.08.834(Typical) ECON.09:ECON.09.889(Core) ECON.10:ECON.10.933(Core) ECON.11:ECON.11.977(Typical) ECON.13:ECON.13.1072(Typical) ECON.14:ECON.14.1104(Core) ECON.15:ECON.15.1143(Typical),ECON.01 ECON.06 ECON.07 ECON.09 ECON.10 ECON.14,AUTH.CL AUTH.RL ECON.01 ECON.03 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.13 ECON.14 ECON.15,,0,,1,
+137,EC-23/Common/1,single,0,126,B,,10,0,0,,0,0,382,EC-23~1,EC-23~1,,,,,,,0,EC-23/Common/1/Conditions,1,yes
+138,EC-23/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+139,EC-24/Common/1,multi,0,128,A,10 baselines,10,5,0,ECON.11 ECON.03 ECON.08 ECON.04 ECON.14,,,,,,,,ECON.03:ECON.03.623(Core) ECON.03:ECON.03.624(Core) ECON.04:ECON.04.674(Core) ECON.07:ECON.07.784(Typical) ECON.08:ECON.08.836(Core) ECON.08:ECON.08.837(Contradictory) ECON.10:ECON.10.934(Core) ECON.10:ECON.10.935(Contradictory) ECON.11:ECON.11.978(Core) ECON.11:ECON.11.979(Contradictory) ECON.12:ECON.12.1022(Typical) ECON.12:ECON.12.1025(Contradictory) ECON.14:ECON.14.1105(Core) ECON.15:ECON.15.1144(Typical),ECON.04 ECON.14,ECON.03 ECON.04 ECON.08 ECON.10 ECON.11 ECON.12 ECON.14 ECON.15,,0,EC-01/Explore/1 EC-09/Clarify/2 EC-19/Clarify/1 EC-24/Clarify/1,0,
+140,EC-24/Clarify/1,likert5,1,,A,10 baselines,5,1,0,ECON.11,,,,,,,,ECON.08:ECON.08.836(Core) ECON.08:ECON.08.837(Contradictory) ECON.10:ECON.10.935(Contradictory) ECON.11:ECON.11.979(Contradictory) ECON.12:ECON.12.1025(Contradictory),,ECON.08 ECON.10 ECON.11,,0,,0,
+141,EC-24/D07b/main-route,single,0,417,A,10 baselines,10,1,0,ECON.04,,,,EC-24~1,EC-24~1,,,ECON.12:ECON.12.1022(Typical) ECON.14:ECON.14.1107(Typical) ECON.15:ECON.15.1144(Typical) ECON.17:ECON.17.1209(Typical) SOC.04:SOC.04.360(Typical),ECON.03 ECON.04,ECON.04 ECON.12 ECON.14 ECON.15 ECON.17 SOC.04,,0,,1,
+142,EC-25/Common/1,single,0,129,A,10 baselines,10,4,0,ECON.09,,,,EC-25~1,EC-25~1,,,ECON.06:ECON.06.751(Typical) ECON.07:ECON.07.791(Typical) ECON.09:ECON.09.891(Core) ECON.10:ECON.10.936(Typical),,ECON.06 ECON.07 ECON.09 ECON.10,,0,EC-25/Common/1/Conditions,1,
+143,EC-25/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+144,EC-25/D07c/equal-terms,likert5,0,466,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+145,EC-26/Common/1,single,0,130,A,10 baselines,10,4,0,ECON.07 ECON.08 ECON.06,,,,EC-26~1,EC-26~1,,,ECON.06:ECON.06.endpoint(Core) ECON.07:ECON.07.endpoint(Core) ECON.08:ECON.08.endpoint(Core),,ECON.06 ECON.07 ECON.08,,0,,1,
+146,EN-01/Common/1,single,0,131,A,10 baselines,10,5,2,OUT.01 OUT.03,,,,EN-01~1,EN-01~1,,,OUT.01:OUT.01.210(Core) OUT.03:OUT.03.309(Core),,OUT.01 OUT.03,,0,EN-01/Common/1/Conditions EN-10/Explore/1,1,
+147,EN-01/Cases/1,likert5,0,188,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+148,EN-01/Cases/2,likert5,0,467,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+149,EN-01/Clarify/1,likert5,0,311,A,wider sets,10,0,0,OUT.03 OUT.01,0,4,382,EN-01~4,EN-01~4,,,OUT.01:OUT.01.210(Core) OUT.02:OUT.02.268(Typical) OUT.03:OUT.03.309(Core),,OUT.01 OUT.02 OUT.03,,0,,1,
+150,EN-01/Explore/1,single,0,328,A,wider sets,10,0,0,OUT.01 OUT.03,0,10,382,EN-01~2,EN-01~2,,,OUT.01:OUT.01.210(Core) OUT.03:OUT.03.309(Core),,OUT.01 OUT.03,,0,EN-01/Explore/1/Conditions,1,
+151,EN-01/Common/1/Conditions,multi,1,,D,,0,0,0,,,,,,,,,,,,,0,,0,yes
+152,EN-01/Explore/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+153,EN-01/D07/general-cost,single,0,446,B,,10,0,0,,0,0,382,EN-01~3,EN-01~3,,,OUT.02:OUT.02.268(Typical) OUT.04:OUT.04.355(Typical) OUT.05:OUT.05.398(Typical) OUT.06:OUT.06.431(Typical) SOC.04:SOC.04.389(Typical),,OUT.02 OUT.04 OUT.05 OUT.06 SOC.04,,0,,1,
+154,EN-02/Common/1,likert5,0,132,B,,10,0,0,,0,0,382,EN-02~1,EN-02~1,,,OUT.01:OUT.01.222(Typical) OUT.03:OUT.03.313(Typical) OUT.05:OUT.05.399(Typical),,OUT.01 OUT.03 OUT.05,,0,,1,
+155,EN-02/Common/2,single,0,133,B,,10,0,0,,0,0,382,EN-02~2,EN-02~2,,,OUT.01:OUT.01.222(Typical) OUT.04:OUT.04.361(Typical),,OUT.01 OUT.04,,0,EN-02/Common/2/Conditions,1,
+156,EN-02/Common/2/Preference,likert5,0,134,B,,10,0,0,,,,,EN-02~3,EN-02~3,,,,,,,0,,1,yes
+157,EN-02/Common/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+158,EN-02/Common/3,single,0,135,B,,10,0,0,,0,0,382,EN-02~4,EN-02~4,,,,,,,0,EN-02/Common/3/Conditions,1,yes
+159,EN-02/Common/3/Preference,likert5,0,136,A,10 baselines,10,1,0,OUT.07,,,,EN-02~5,EN-02~5,,,OUT.07:OUT.07.466(Core) OUT.07:OUT.07.475(Typical),,OUT.07,,0,,1,
+160,EN-02/Common/3/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+161,EN-02/Explore/1,likert5,0,329,B,,10,0,0,,0,0,382,EN-02~6,EN-02~6,,,OUT.01:OUT.01.222(Typical) OUT.03:OUT.03.313(Typical) OUT.04:OUT.04.361(Typical),,OUT.01 OUT.03 OUT.04,,0,,1,
+162,EN-02/Explore/2,likert5,0,331,B,,10,0,0,,0,0,382,EN-02~7,EN-02~7,,,OUT.01:OUT.01.222(Typical) OUT.03:OUT.03.316(Typical),,OUT.01 OUT.03,,0,,1,
+163,EN-02/D07/main-instrument,single,0,447,A,10 baselines,10,2,0,OUT.07,,,,EN-02~9,EN-02~9,,,OUT.01:OUT.01.222(Typical) OUT.01:OUT.01.231(Typical) OUT.03:OUT.03.313(Typical) OUT.04:OUT.04.361(Typical) OUT.05:OUT.05.399(Typical) OUT.07:OUT.07.466(Core),OUT.07,OUT.01 OUT.03 OUT.04 OUT.05 OUT.07,,0,,1,
+164,EN-02/D07/tradable-permits,likert5,0,448,A,10 baselines,10,1,0,OUT.07,,,,EN-02~8,EN-02~8,,,OUT.03:OUT.03.313(Typical),OUT.07,OUT.03 OUT.07,,0,,1,
+165,EN-03/Common/1,likert5,0,138,B,,10,0,0,,0,0,382,EN-03~1,EN-03~1,,,,,,,0,EN-03/Clarify/1,1,yes
+166,EN-03/Common/2,likert5,0,139,A,10 baselines,10,2,0,OUT.02,,,,EN-03~2,EN-03~2,,,OUT.01:OUT.01.223(Typical) OUT.02:OUT.02.263(Core) OUT.02:OUT.02.283(Contradictory),OUT.02,OUT.01 OUT.02,,0,EN-03/Clarify/1,1,
+167,EN-03/Clarify/1,likert5,1,,A,10 baselines,10,1,0,OUT.02,,,,,,EN-03~3 under EN-03~1,,OUT.01:OUT.01.223(Typical) OUT.02:OUT.02.263(Core),OUT.02,OUT.02,,0,,0,
+168,EN-03/Repair/species-standing,likert5,0,367,A,10 baselines,10,2,0,OUT.02,,,,EN-03~4,EN-03~4,,,OUT.02:OUT.02.263(Core) OUT.02:OUT.02.283(Contradictory),OUT.02,OUT.02,,0,,1,
+169,EN-03/Repair/humans-only,likert5,0,368,A,10 baselines,10,4,0,OUT.02 OUT.01,,,,EN-03~5,EN-03~5,,,OUT.01:OUT.01.223(Typical) OUT.02:OUT.02.263(Core) OUT.02:OUT.02.283(Contradictory) OUT.04:OUT.04.364(Typical) OUT.05:OUT.05.396(Typical),,OUT.01 OUT.02 OUT.04 OUT.05,,0,,1,
+170,EN-04/Clarify/1,single,0,312,B,,10,0,0,,0,0,382,EN-04~2,EN-04~2,,,OUT.04:OUT.04.366(Typical),,OUT.04,,0,EN-04/Clarify/1/Conditions,1,
+171,EN-04/Clarify/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+172,EN-04/D07/vital-needs,likert5,0,449,A,10 baselines,10,9,0,OUT.02,,,,EN-04~1,EN-04~1,,,OUT.02:OUT.02.264(Core),OUT.02,OUT.02,,0,,1,
+173,EN-05/Common/1,multi,0,140,A,10 baselines,10,10,0,OUT.05 OUT.06 OUT.03,,,,EN-05~3,EN-05~3,,,OUT.01:OUT.01.226(Typical) OUT.02:OUT.02.267(Typical) OUT.03:OUT.03.315(Typical) OUT.05:OUT.05.395(Core) OUT.06:OUT.06.427(Core),OUT.05 OUT.06,OUT.01 OUT.02 OUT.03 OUT.05 OUT.06,,0,,1,
+174,EN-05/D07/main-reason,single,0,450,A,10 baselines,10,10,0,OUT.06 OUT.05 OUT.04,,,,EN-05~4,EN-05~4,,,OUT.04:OUT.04.364(Typical) OUT.05:OUT.05.396(Typical) OUT.06:OUT.06.427(Core) OUT.06:OUT.06.429(Core),OUT.05 OUT.06,OUT.04 OUT.05 OUT.06,,0,,1,
+175,EN-05/D07g/places,likert5,0,506,A,10 baselines,10,8,0,OUT.06,,,,EN-05~2,EN-05~2,,,OUT.06:OUT.06.428(Core),OUT.06,OUT.06,,0,,1,
+176,EN-05/D08/inherit,likert5,0,537,A,10 baselines,10,4,0,OUT.06,,,,EN-05~1,EN-05~1,,,,OUT.06,OUT.06,,0,,1,
+177,EN-06/Common/1,single,0,141,A,10 baselines,10,9,0,OUT.01 OUT.06 OUT.03,,,,EN-06~1,EN-06~1,,,OUT.01:OUT.01.209(Core) OUT.01:OUT.01.242(Contradictory) OUT.02:OUT.02.269(Typical) OUT.03:OUT.03.308(Core) OUT.04:OUT.04.367(Typical) OUT.05:OUT.05.401(Typical) OUT.06:OUT.06.429(Core),OUT.01 OUT.03 OUT.06,OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06,,0,,1,
+178,EN-07.D/Explore/1,multi,0,332,B,,10,0,0,,,,,EN-07.D~1,EN-07.D~1,,,,,,,0,,1,yes
+179,EN-07.N/Common/1,likert5,0,142,A,wider sets,10,0,0,OUT.03,0,39,382,EN-07.N~1,EN-07.N~1,,,,OUT.03,,,0,,1,
+180,EN-07.N/Common/2,likert5,0,143,B,,10,0,0,,,,,EN-07.N~2,EN-07.N~2,,,,,,,0,,1,yes
+181,EN-07.N/Explore/1,likert5,0,333,B,,10,0,0,,0,0,382,EN-07.N~3,EN-07.N~3,,,OUT.04:OUT.04.361(Typical),,OUT.04,,0,,1,
+182,EN-07.N/Explore/2,likert5,0,334,B,,10,0,0,,,,,EN-07.N~4,EN-07.N~4,,,,,,,0,,1,yes
+183,EN-07.N/Explore/3,likert5,0,335,B,,10,0,0,,,,,EN-07.N~5,EN-07.N~5,,,,,,,0,,1,yes
+184,EN-08/Common/1,single,0,144,A,10 baselines,10,10,0,OUT.05,,,,EN-08~2,EN-08~2,,,OUT.05:OUT.05.393(Core) OUT.05:OUT.05.409(Contradictory) OUT.07:OUT.07.470(Typical),OUT.05,OUT.05 OUT.07,,0,,1,
+185,EN-08/Clarify/1,single,0,313,A,10 baselines,10,8,0,OUT.05,,,,EN-08~3,EN-08~3,,,OUT.02:OUT.02.270(Typical) OUT.05:OUT.05.393(Core) OUT.07:OUT.07.472(Typical),OUT.05,OUT.02 OUT.05 OUT.07,,0,,1,
+186,EN-08/D07/main-approach,single,0,452,A,10 baselines,10,10,0,OUT.04 OUT.05,,,,EN-08~1,EN-08~1,,,OUT.01:OUT.01.228(Typical) OUT.02:OUT.02.270(Typical) OUT.03:OUT.03.316(Typical) OUT.04:OUT.04.352(Core) OUT.05:OUT.05.398(Typical) OUT.06:OUT.06.435(Typical) OUT.07:OUT.07.472(Typical),OUT.05,OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07,,0,,1,
+187,EN-09/Common/1,single,0,145,A,10 baselines,10,1,0,OUT.04,,,,EN-09~1,EN-09~1,,,OUT.02:OUT.02.284(Contradictory) OUT.04:OUT.04.353(Core) OUT.04:OUT.04.373(Contradictory) OUT.06:OUT.06.436(Typical) OUT.07:OUT.07.473(Typical),OUT.03,OUT.02 OUT.04 OUT.06 OUT.07,,0,EN-09/Clarify/1 EN-10/Explore/1,1,
+188,EN-09/Common/2,single,0,147,A,10 baselines,10,7,0,OUT.02 OUT.03,,,,EN-09~2,EN-09~2,,,OUT.02:OUT.02.266(Core) OUT.02:OUT.02.284(Contradictory) OUT.03:OUT.03.306(Core) OUT.04:OUT.04.353(Core) OUT.04:OUT.04.373(Contradictory) OUT.06:OUT.06.436(Typical),,OUT.02 OUT.03 OUT.04 OUT.06,,0,,1,
+189,EN-09/Clarify/1,single,1,,A,wider sets,2,0,0,OUT.04,0,2,62,,,,,OUT.04:OUT.04.373(Contradictory),,OUT.04,,0,,0,
+190,EN-09/D07/production-limit,likert5,0,453,A,10 baselines,10,1,0,OUT.03,,,,EN-09~3,EN-09~3,,,,OUT.03,OUT.03,,0,,1,
+191,EN-09/D08/habitat,single,0,544,A,10 baselines,10,1,0,OUT.02,,,,,,,,,OUT.02,OUT.02,,0,,0,
+192,EN-09/D08/prosperity,likert5,0,545,A,10 baselines,10,1,0,OUT.04,,,,EN-09~4,EN-09~4,,,,OUT.04,OUT.04,,0,,1,
+193,EN-10/Explore/1,single,1,,C,,5,0,0,,,,,,,EN-10~1 under EN-09~1,,,,,,0,,0,yes
+194,EN-11/Common/1,single,0,148,A,10 baselines,10,1,0,OUT.03,,,,EN-11~1,EN-11~1,,,OUT.01:OUT.01.215(Typical) OUT.02:OUT.02.271(Typical) OUT.03:OUT.03.318(Typical) OUT.04:OUT.04.363(Typical) OUT.07:OUT.07.475(Typical),,OUT.01 OUT.02 OUT.03 OUT.04 OUT.07,EN-11/Cases/1 EN-11/Cases/2,2,EN-11/Explore/1,1,
+195,EN-11/Cases/1,single,0,244,C,,10,0,0,,,,,,,,EN-11~1,,,,EN-11/Common/1,1,,0,yes
+196,EN-11/Cases/2,single,0,515,C,,10,0,0,,,,,,,,EN-11~1,,,,EN-11/Common/1,1,,0,yes
+197,EN-11/Explore/1,multi,1,,D,,8,0,0,,,,,,,,,,,,,0,,0,yes
+198,EN-12/Common/1,single,0,149,A,10 baselines,10,1,0,OUT.03,,,,EN-12~1,EN-12~1,,,OUT.02:OUT.02.272(Typical) OUT.03:OUT.03.319(Typical) OUT.04:OUT.04.356(Typical) OUT.06:OUT.06.437(Typical) OUT.07:OUT.07.476(Typical),,OUT.02 OUT.03 OUT.04 OUT.06 OUT.07,,0,EN-12/Common/1/Conditions,1,
+199,EN-12/Common/2,single,0,150,A,10 baselines,10,1,0,OUT.03,,,,EN-12~3,EN-12~3,,,OUT.01:OUT.01.218(Typical) OUT.02:OUT.02.273(Typical) OUT.03:OUT.03.321(Typical) OUT.04:OUT.04.358(Typical) OUT.07:OUT.07.477(Typical),,OUT.01 OUT.02 OUT.03 OUT.04 OUT.07,,0,EN-12/Common/2/Conditions,1,
+200,EN-12/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+201,EN-12/Common/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+202,EN-12/Repair/hiring-ai-research,single,0,369,B,,10,0,0,,,,,EN-12~4,EN-12~4,,,,,,,0,,1,yes
+203,EN-12/Repair/hiring-ai-trials,single,0,370,B,,10,0,0,,,,,EN-12~5,EN-12~5,,,,,,,0,,1,yes
+204,EN-12/Repair/sunlight-reflection-research,single,0,371,B,,10,0,0,,,,,EN-12~7,EN-12~7,,,,,,,0,,1,yes
+205,EN-12/Repair/sunlight-reflection-trials,single,0,372,B,,10,0,0,,,,,EN-12~8,EN-12~8,,,,,,,0,,1,yes
+206,EN-12/D07/hiring-ai-routine,single,0,454,B,,10,0,0,,,,,EN-12~6,EN-12~6,,,,,,,0,,1,yes
+207,EN-12/D07/sunlight-reflection-use,single,0,455,A,10 baselines,10,1,0,OUT.03,,,,EN-12~9,EN-12~9,,,OUT.01:OUT.01.221(Typical) OUT.02:OUT.02.275(Typical) OUT.03:OUT.03.323(Typical),,OUT.01 OUT.02 OUT.03,,0,,1,
+208,EN-12/D07j/phaseout,likert5,0,519,A,wider sets,10,0,0,OUT.01,0,3,382,EN-12~2,EN-12~2,,,OUT.01:OUT.01.216(Typical),,OUT.01,,0,,1,
+209,PH-01/Common/1,single,0,182,A,10 baselines,10,10,3,OUT.12 OUT.13,,,,PH-01~1,PH-01~1,,,OUT.12:OUT.12.613(Core) OUT.12:OUT.12.617(Contradictory) OUT.13:OUT.13.634(Core) OUT.13:OUT.13.638(Contradictory),OUT.13,OUT.12 OUT.13,,0,PH-01/Clarify/1,1,
+210,PH-01/Clarify/1,single,1,,A,10 baselines,3,3,0,OUT.13,,,,,,,,OUT.12:OUT.12.617(Contradictory) OUT.13:OUT.13.634(Core) OUT.13:OUT.13.638(Contradictory),OUT.13,OUT.12 OUT.13,,0,,0,
+211,PH-02/Common/1,single,0,183,A,10 baselines,10,10,4,OUT.15 OUT.14,,,,PH-02~1,PH-02~1,,,OUT.14:OUT.14.655(Core) OUT.15:OUT.15.676(Core) OUT.15:OUT.15.679(Contradictory),OUT.15,OUT.14 OUT.15,,0,PH-02/Clarify/1,1,
+212,PH-02/Clarify/1,likert5,1,,A,10 baselines,4,4,0,OUT.14,,,,,,PH-02~2 under PH-02~1,,OUT.14:OUT.14.655(Core) OUT.15:OUT.15.679(Contradictory),,OUT.14 OUT.15,,0,,0,
+213,PH-02/D07/values-conflict,likert5,0,456,A,10 baselines,10,3,0,OUT.15,,,,PH-02~3,PH-02~3,,,OUT.15:OUT.15.679(Contradictory),OUT.15,OUT.15,,0,,1,
+214,PH-03/Common/1,single,0,184,A,10 baselines,10,6,0,OUT.08 CULT.01,,,,PH-03~1,PH-03~1,,,CULT.01:CULT.01.314(Core) CULT.03:CULT.03.435(Typical) OUT.06:OUT.06.443(Typical) OUT.08:OUT.08.502(Core) OUT.08:OUT.08.512(Contradictory),OUT.08,CULT.01 CULT.03 OUT.06 OUT.08,,0,,1,
+215,PH-03/Common/2,single,0,185,A,10 baselines,10,6,0,OUT.08 CULT.01 ECON.09,,,,PH-03~2,PH-03~2,,,CULT.01:CULT.01.314(Core) CULT.03:CULT.03.435(Typical) ECON.03:ECON.03.629(Typical) ECON.09:ECON.09.896(Typical) ECON.12:ECON.12.1028(Typical),OUT.08,CULT.01 CULT.03 ECON.03 ECON.09 ECON.12 OUT.08,PH-03/Cases/1 PH-03/Cases/2,2,,1,
+216,PH-03/Cases/1,likert5,0,373,C,,10,0,0,,,,,,,,PH-03~2,,,,PH-03/Common/2,1,,0,yes
+217,PH-03/Cases/2,likert5,0,92,C,,10,0,0,,,,,,,,PH-03~2,,,,PH-03/Common/2,1,,0,yes
+218,PH-03/Clarify/1,single,0,315,A,10 baselines,10,9,0,OUT.08,,,,PH-03~3,PH-03~3,,,OUT.06:OUT.06.443(Typical) OUT.08:OUT.08.502(Core),OUT.08,OUT.06 OUT.08,,0,,1,
+219,PH-03/D07/replacement-path,single,1,,A,10 baselines,6,1,0,ECON.09,,,,,,PH-03~4 under PH-03~1,,ECON.09:ECON.09.896(Typical) OUT.10:OUT.10.556(Typical),,ECON.09 OUT.10,,0,,0,
+220,PH-03/D07g/continuity,likert5,0,488,A,10 baselines,10,1,0,OUT.08,,,,PH-03~5,PH-03~5,,,,OUT.08,OUT.08,,0,,1,
+221,PH-04/Common/1,single,0,186,A,10 baselines,10,5,5,OUT.09 ECON.14,,,,PH-04~1,PH-04~1,,,ECON.08:ECON.08.848(Core) ECON.10:ECON.10.944(Core) ECON.11:ECON.11.985(Core) ECON.14:ECON.14.1111(Core) OUT.10:OUT.10.563(Contradictory),ECON.08 ECON.10 ECON.11 ECON.14 OUT.09 OUT.10,ECON.08 ECON.10 ECON.11 ECON.14 OUT.09 OUT.10,,0,EC-01/Explore/1 EC-09/Clarify/2 EC-24/Clarify/1 PH-03/D07/replacement-path,1,
+222,PH-04/Common/2,single,0,187,A,10 baselines,10,10,3,OUT.03 ECON.04 ECON.05 OUT.09 ECON.07 ECON.06,,,,PH-04~2,PH-04~2,,,ECON.04:ECON.04.681(Core) ECON.05:ECON.05.720(Core) ECON.06:ECON.06.754(Core) ECON.07:ECON.07.797(Core) ECON.08:ECON.08.848(Core) ECON.09:ECON.09.897(Typical) ECON.10:ECON.10.944(Core) ECON.11:ECON.11.985(Core) ECON.12:ECON.12.1029(Typical) ECON.14:ECON.14.1111(Core) OUT.03:OUT.03.304(Core) OUT.10:OUT.10.563(Contradictory),ECON.04 ECON.06 ECON.08 ECON.10 ECON.11 ECON.14 OUT.03 OUT.09,ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.14 OUT.03 OUT.09 OUT.10,,0,EC-01/Explore/1 EC-09/Clarify/2 EC-24/Clarify/1 PH-03/D07/replacement-path,1,
+223,PH-05/Common/1,single,0,189,A,10 baselines,10,4,4,OUT.09,,,,PH-05~1,PH-05~1,,,OUT.10:OUT.10.563(Contradictory),OUT.09 OUT.10,OUT.09 OUT.10,,0,PH-03/D07/replacement-path PH-05/Clarify/1,1,
+224,PH-05/Common/2,single,0,190,A,10 baselines,10,4,4,OUT.09,,,,PH-05~2,PH-05~2,,,OUT.10:OUT.10.563(Contradictory),OUT.09,OUT.09 OUT.10,,0,PH-03/D07/replacement-path PH-05/Clarify/1,1,
+225,PH-05/Clarify/1,single,1,,D,,5,0,0,,,,,,,,,,,,,0,,0,yes
+226,PH-06/Common/1,single,0,191,A,10 baselines,10,9,0,OUT.11,,,,PH-06~1,PH-06~1,,,OUT.06:OUT.06.446(Typical) OUT.11:OUT.11.582(Core) OUT.11:OUT.11.594(Contradictory),,OUT.06 OUT.11,,0,,1,
+227,PH-06/Clarify/1,single,0,192,A,10 baselines,10,9,0,OUT.11,,,,PH-06~2,PH-06~2,,,OUT.11:OUT.11.582(Core) OUT.11:OUT.11.594(Contradictory),,OUT.11,,0,,1,
+228,PH-07/Common/1,single,0,193,A,10 baselines,10,10,0,CULT.01 CULT.02 OUT.09 CULT.03,,,,PH-07~1,PH-07~1,,,CULT.01:CULT.01.316(Core) CULT.01:CULT.01.317(Contradictory) CULT.02:CULT.02.379(Core) CULT.03:CULT.03.428(Core),CULT.03 OUT.09,CULT.01 CULT.02 CULT.03 OUT.09,,0,,1,
+229,PH-07/Common/2,single,0,194,B,,10,0,0,,,,,PH-07~2,PH-07~2,,,,,,,0,,1,yes
+230,PH-07/Repair/family,single,0,378,B,,10,0,0,,,,,PH-07~3,PH-07~3,,,,,,,0,,1,yes
+231,PH-07/Repair/religion,single,0,379,B,,10,0,0,,,,,PH-07~4,PH-07~4,,,,,,,0,,1,yes
+232,PH-07/Repair/local-community,single,0,380,B,,10,0,0,,,,,PH-07~5,PH-07~5,,,,,,,0,,1,yes
+233,PH-07/D07/unity-reason,likert5,0,457,A,10 baselines,10,2,0,CULT.03,,,,PH-07~6,PH-07~6,,,CULT.03:NEW:CULT.03:social-unity(Core),CULT.03,CULT.03,,0,,1,
+234,PH-07/D07k/continuity,likert5,0,522,A,10 baselines,10,2,0,CULT.03,,,,PH-07~7,PH-07~7,,,,CULT.03,CULT.03,,0,,1,
+235,PH-08/Common/1,likert5,0,195,B,,10,0,0,,,,,PH-08~1,PH-08~1,,,,,,,0,,1,yes
+236,PH-08/Common/2,likert5,0,196,B,,10,0,0,,,,,PH-08~2,PH-08~2,,,,,,,0,,1,yes
+237,BE-01/Common/1,single,0,1,A,10 baselines,10,4,2,CULT.01 CULT.08,,,,BE-01~1,BE-01~1,,,CULT.01:CULT.01.313(Core) CULT.03:CULT.03.426(Core) CULT.04:CULT.04.484(Core),CULT.08,CULT.01 CULT.03 CULT.04 CULT.08,,0,BE-01/Common/1/Conditions,1,
+238,BE-01/Common/1/Conditions,multi,1,,A,wider sets,3,0,0,CULT.03,0,11,102,,,,,CULT.03:CULT.03.426(Core),,CULT.03,,0,,0,
+239,BE-01/Common/2,single,0,2,A,10 baselines,10,6,0,CULT.08 CULT.10,,,,,,,,CULT.02:CULT.02.392(Typical) CULT.08:CULT.08.659(Core) CULT.10:CULT.10.741(Typical),CULT.08,CULT.02 CULT.08 CULT.10,,0,,0,
+240,BE-01/D07g/ethnicity,likert5,0,493,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+241,BE-01/D07h/unchosen,likert5,0,509,A,10 baselines,10,10,0,CULT.08,,,,BE-01~2,BE-01~2,,,CULT.08:CULT.08.659(Core) CULT.08:CULT.08.660(Contradictory),CULT.01 CULT.03 CULT.08,CULT.03 CULT.08,,0,,1,
+242,BE-01/D08/identity,likert5,0,536,A,10 baselines,10,4,0,CULT.08,,,,BE-01~3,BE-01~3,,,,CULT.08,CULT.08,,0,,1,
+243,BE-02/Common/1,single,0,3,A,wider sets,10,0,0,CULT.01 CULT.08,0,17,382,BE-02~1,BE-02~1,,,CULT.01:CULT.01.325(Typical) CULT.08:CULT.08.663(Typical),CULT.08,CULT.01 CULT.08,,0,,1,
+244,BE-02/Repair/EqualNeed,single,0,340,B,,10,0,0,,,,,BE-02~2,BE-02~2,,,,,,,0,,1,yes
+245,BE-03/Common/1,single,0,4,A,10 baselines,10,10,5,CULT.04 CULT.05 CULT.07 CULT.06,,,,BE-03~1,BE-03~1,,,CULT.03:CULT.03.444(Typical) CULT.04:CULT.04.476(Contradictory) CULT.04:CULT.04.478(Core) CULT.05:CULT.05.535(Core) CULT.05:CULT.05.536(Contradictory) CULT.06:CULT.06.575(Core) CULT.06:CULT.06.576(Contradictory) CULT.07:CULT.07.618(Core) CULT.07:CULT.07.619(Contradictory),CULT.04 CULT.05 CULT.07,CULT.03 CULT.04 CULT.05 CULT.06 CULT.07,,0,BE-03/Clarify/1,1,
+246,BE-03/Cases/1,single,0,388,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+247,BE-03/Cases/2,single,0,100,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+248,BE-03/Clarify/1,likert5,1,,C,,3,0,0,,,,,,,BE-03~2 under BE-03~1,,,,,,0,,0,yes
+249,BE-04/Common/1,likert5,0,5,A,10 baselines,10,9,0,CULT.09,,,,BE-04~1,BE-04~1,,,CULT.07:CULT.07.628(Typical) CULT.09:CULT.09.698(Core),CULT.09,CULT.07 CULT.09,,0,,1,
+250,BE-04/Common/2,likert5,0,6,A,10 baselines,10,8,0,CULT.09,,,,BE-04~2,BE-04~2,,,CULT.09:CULT.09.698(Core) OUT.03:OUT.03.325(Typical),CULT.09,CULT.09 OUT.03,,0,,1,
+251,BE-04/Clarify/1,likert5,0,291,A,10 baselines,10,1,0,CULT.09,,,,BE-04~3,BE-04~3,,,CULT.09:CULT.09.698(Core),,CULT.09,,0,,1,
+252,BE-05/Common/1,single,0,8,A,10 baselines,10,9,7,CULT.05 CULT.07 CULT.04 CULT.06,,,,BE-05~1,BE-05~1,,,CULT.01:CULT.01.326(Typical) CULT.02:CULT.02.393(Typical) CULT.03:CULT.03.445(Typical) CULT.04:CULT.04.475(Core) CULT.04:CULT.04.476(Contradictory) CULT.05:CULT.05.534(Core) CULT.06:CULT.06.574(Core) CULT.07:CULT.07.617(Core) OUT.06:OUT.06.430(Typical),CULT.05 CULT.07,CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 OUT.06,,0,BE-05/Clarify/1,1,
+253,BE-05/Clarify/1,multi,1,,C,,6,0,0,,0,0,200,,,,,CULT.06:CULT.06.574(Core),,CULT.06,,0,,0,
+254,BE-05/D07b/main-loyalty,single,0,439,A,10 baselines,10,2,0,CULT.04,,,,BE-05~2,BE-05~2,,,,CULT.04,CULT.04,,0,,1,
+255,BE-06/Common/1,single,0,9,A,10 baselines,10,7,3,CULT.05 CULT.07 CULT.06 CULT.10,,,,BE-06~1,BE-06~1,,,CULT.05:CULT.05.537(Core) CULT.06:CULT.06.577(Core) CULT.07:CULT.07.620(Core) CULT.10:CULT.10.736(Typical),CULT.05 CULT.06 CULT.07,CULT.05 CULT.06 CULT.07 CULT.10,BE-06/Explore/1,1,BE-06/Explore/1 BE-06/Common/1/Conditions,1,
+256,BE-06/Explore/1,single,1,,C,,4,0,0,,0,0,131,,,,BE-06~1,,,,BE-06/Common/1,1,BE-06/Explore/1/Conditions,0,yes
+257,BE-06/Common/1/Conditions,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+258,BE-06/Explore/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+259,BE-06/D07b/every-nation,likert5,0,440,A,10 baselines,10,1,0,CULT.07,,,,BE-06~2,BE-06~2,,,,CULT.07,CULT.07,,0,,1,
+260,BE-06/D07k/own-nation,likert5,0,524,A,10 baselines,10,6,0,CULT.04,,,,BE-06~3,BE-06~3,,,CULT.04:CULT.04.477(Core),CULT.04 CULT.05 CULT.07,CULT.04,,0,,1,
+261,BE-07/Common/1,single,0,10,B,,10,0,0,,0,0,382,BE-07~1,BE-07~1,,,CULT.04:CULT.04.485(Typical) CULT.06:CULT.06.582(Typical) OUT.01:OUT.01.235(Typical),,CULT.04 CULT.06 OUT.01,,0,BE-07/Clarify/1,1,
+262,BE-07/Clarify/1,single,1,,E,,3,0,0,,0,0,92,,,,,,,,,0,BE-07/Clarify/2,0,yes
+263,BE-07/Clarify/2,single,1,,D,,1,0,0,,0,0,18,,,,,,,,,0,,0,yes
+264,BE-08/Common/1,single,0,11,B,,10,0,0,,0,0,382,BE-08~1,BE-08~1,,,CULT.04:CULT.04.487(Typical) CULT.07:CULT.07.629(Typical) OUT.01:OUT.01.235(Typical),,CULT.04 CULT.07 OUT.01,,0,,1,
+265,BE-09/Common/1,single,0,12,B,,10,0,0,,0,0,382,BE-09~1,BE-09~1,,,CULT.04:CULT.04.488(Typical),,CULT.04,,0,BE-09/Common/1/Conditions,1,
+266,BE-09/Common/1/Preference,likert5,0,13,B,,10,0,0,,,,,BE-09~2,BE-09~2,,,,,,,0,,1,yes
+267,BE-09/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+268,BE-09/Common/2,single,0,14,B,,10,0,0,,0,0,382,BE-09~3,BE-09~3,,,,,,,0,BE-09/Common/2/Conditions,1,yes
+269,BE-09/Common/2/Preference,likert5,0,15,B,,10,0,0,,0,0,382,BE-09~4,BE-09~4,,,CULT.04:CULT.04.488(Typical),,CULT.04,,0,,1,
+270,BE-09/Common/2/Conditions,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+271,BE-09/Clarify/1,single,0,292,B,,10,0,0,,0,0,382,BE-09~5,BE-09~5,,,CULT.06:CULT.06.581(Typical) CULT.06:CULT.06.582(Typical),,CULT.06,,0,,1,
+272,BE-09/Clarify/2,single,0,293,B,,10,0,0,,,,,BE-09~6,BE-09~6,,,,,,,0,,1,yes
+273,BE-09/D07g/race,likert5,0,494,B,,10,0,0,,0,0,382,BE-09~7,BE-09~7,,,,,,,0,,1,yes
+274,BE-10/Common/1,single,0,16,B,,10,0,0,,0,0,382,BE-10~1,BE-10~1,,,CULT.04:CULT.04.489(Typical) CULT.09:CULT.09.705(Typical),,CULT.04 CULT.09,,0,BE-10/Common/1/Conditions,1,
+275,BE-10/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+276,BE-10/Repair/Policy-elsewhere,single,0,341,B,,10,0,0,,0,0,382,BE-10~2,BE-10~2,,,CULT.04:CULT.04.489(Typical),,CULT.04,,0,,1,
+277,BE-10/Repair/Policy-settlement,single,0,342,B,,10,0,0,,,,,BE-10~3,BE-10~3,,,,,,,0,,1,yes
+278,BE-10/Repair/Policy-temporary,single,0,343,B,,10,0,0,,,,,BE-10~4,BE-10~4,,,,,,,0,,1,yes
+279,BE-10/Repair/Policy-quota,single,0,344,B,,10,0,0,,,,,BE-10~5,BE-10~5,,,,,,,0,,1,yes
+280,BE-11/Common/1,single,0,18,A,wider sets,10,0,0,CULT.10,0,6,382,BE-11~1,BE-11~1,,,CULT.09:CULT.09.706(Typical) CULT.10:CULT.10.739(Typical),,CULT.09 CULT.10,,0,BE-11/Common/1/Conditions,1,
+281,BE-11/Common/2,single,0,19,A,wider sets,10,0,0,CULT.10,0,2,382,BE-11~2,BE-11~2,,,CULT.04:CULT.04.490(Typical) CULT.05:CULT.05.540(Typical) CULT.05:CULT.05.543(Typical) CULT.07:CULT.07.632(Typical) CULT.10:CULT.10.739(Typical),,CULT.04 CULT.05 CULT.07 CULT.10,,0,BE-11/Common/2/Conditions,1,
+282,BE-11/Clarify/1,likert5,0,20,A,wider sets,10,0,0,CULT.10,0,4,382,BE-11~3,BE-11~3,,,CULT.09:CULT.09.706(Typical) CULT.10:CULT.10.739(Typical),,CULT.09 CULT.10,,0,BE-11/Clarify/1/Detail,1,
+283,BE-11/Clarify/1/Detail,likert5,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+284,BE-11/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+285,BE-11/Common/2/Conditions,multi,1,,D,,6,0,0,,,,,,,,,,,,,0,,0,yes
+286,BE-11/Repair/PermanentResidence,single,0,345,B,,10,0,0,,,,,BE-11~4,BE-11~4,,,,,,,0,,1,yes
+287,BE-11/D07b/without-status,single,0,441,B,,10,0,0,,0,0,382,BE-11~5,BE-11~5,,,CULT.04:CULT.04.490(Typical),,CULT.04,,0,,1,
+288,BE-12/Common/1,likert5,0,21,B,,10,0,0,,0,0,382,BE-12~1,BE-12~1,,,CULT.05:CULT.05.540(Typical),,CULT.05,,0,,1,
+289,BE-12/Clarify/1,likert5,0,294,B,,10,0,0,,0,0,382,BE-12~2,BE-12~2,,,CULT.05:CULT.05.540(Typical),,CULT.05,,0,,1,
+290,BE-12/Clarify/2,likert5,0,295,B,,10,0,0,,,,,BE-12~3,BE-12~3,,,,,,,0,,1,yes
+291,BE-12/D07g/return,likert5,0,495,B,,10,0,0,,,,,BE-12~4,BE-12~4,,,,,,,0,,1,yes
+292,BE-13/Common/1,single,0,22,A,10 baselines,10,4,0,CULT.06 CULT.05 CULT.07,,,,BE-13~1,BE-13~1,,,CULT.05:CULT.05.538(Core) CULT.05:CULT.05.539(Contradictory) CULT.06:CULT.06.578(Core) CULT.06:CULT.06.579(Contradictory) CULT.07:CULT.07.622(Contradictory) CULT.10:CULT.10.738(Typical),CULT.05,CULT.05 CULT.06 CULT.07 CULT.10,,0,,1,
+293,BE-13/Common/2,single,0,23,A,10 baselines,10,5,0,CULT.07,,,,BE-13~2,BE-13~2,,,CULT.07:CULT.07.621(Core),CULT.07,CULT.07,,0,,1,
+294,BE-13/Common/3,single,0,24,A,10 baselines,10,2,0,CULT.05,,,,BE-13~3,BE-13~3,,,CULT.05:CULT.05.538(Core),,CULT.05,,0,,1,
+295,BE-13/Common/4,single,0,25,A,10 baselines,10,5,0,CULT.05 CULT.07,,,,BE-13~4,BE-13~4,,,CULT.05:CULT.05.538(Core) CULT.07:CULT.07.621(Core),CULT.05 CULT.07,CULT.05 CULT.07,,0,,1,
+296,BE-13/Clarify/1,multi,0,296,A,10 baselines,10,5,0,CULT.05 CULT.06 CULT.07,,,,,,,,CULT.05:CULT.05.538(Core) CULT.06:CULT.06.578(Core) CULT.06:CULT.06.579(Contradictory) CULT.07:CULT.07.621(Core),CULT.05,CULT.05 CULT.06 CULT.07,,0,,0,
+297,BE-13/Repair/Relevance-5,single,0,26,B,,10,0,0,,,,,BE-13~5,BE-13~5,,,,,,,0,,1,yes
+298,BE-13/Repair/Relevance-6,single,0,27,B,,10,0,0,,,,,BE-13~6,BE-13~6,,,,,,,0,,1,yes
+299,BE-14/Common/1,single,0,28,A,wider sets,10,0,0,CULT.04,0,5,382,BE-14~1,BE-14~1,,,CULT.06:CULT.06.584(Typical),,CULT.04 CULT.06,,0,,1,
+300,BE-14/Clarify/1,single,0,297,A,wider sets,10,0,0,CULT.04,0,12,382,BE-14~2,BE-14~2,,,CULT.04:CULT.04.498(Typical) CULT.07:CULT.07.633(Typical),,CULT.04 CULT.07,,0,,1,
+301,BE-14/Explore/1,likert5,0,323,A,constructed case,10,0,0,CULT.07,,,,BE-14~3,BE-14~3,,,,CULT.07,,,0,,1,
+302,BE-14/D07b/culture,single,0,442,A,wider sets,10,0,0,CULT.01,0,12,382,BE-14~4,BE-14~4,,,CULT.01:CULT.01.327(Typical) CULT.02:CULT.02.396(Typical) CULT.04:CULT.04.497(Typical) CULT.06:CULT.06.584(Typical) CULT.07:CULT.07.633(Typical),,CULT.01 CULT.02 CULT.04 CULT.06 CULT.07,,0,,1,
+303,BE-14/D07g/inheritance,likert5,0,504,A,10 baselines,10,3,0,CULT.04,,,,BE-14~5,BE-14~5,,,CULT.04:CULT.04.481(Core),CULT.04,CULT.04,,0,,1,
+304,BE-15/Common/1,single,0,29,A,10 baselines,10,8,5,CULT.10,,,,BE-15~1,BE-15~1,,,CULT.01:CULT.01.328(Typical) CULT.02:CULT.02.395(Typical) CULT.03:CULT.03.447(Typical) CULT.04:CULT.04.491(Typical) CULT.07:CULT.07.624(Typical) CULT.07:CULT.07.625(Contradictory) CULT.10:CULT.10.734(Core) CULT.10:CULT.10.735(Contradictory),CULT.10,CULT.01 CULT.02 CULT.03 CULT.04 CULT.07 CULT.10,,0,BE-15/Explore/1,1,
+305,BE-15/Clarify/1,single,0,299,A,10 baselines,10,7,0,CULT.10,,,,BE-15~2,BE-15~2,,,CULT.10:CULT.10.734(Core),CULT.10,CULT.10,,0,,1,
+306,BE-15/Explore/1,multi,1,,A,wider sets,3,0,0,CULT.07,0,1,100,,,,,CULT.07:CULT.07.625(Contradictory),,CULT.07,,0,,0,
+307,BE-15/D07e/rights,likert5,0,477,A,10 baselines,10,2,0,CULT.07,,,,BE-15~3,BE-15~3,,,CULT.07:CULT.07.626(Core),CULT.07,CULT.07,,0,,1,
+308,BE-16/Common/1,likert5,0,31,A,10 baselines,10,10,3,CULT.09 AUTH.RAC,,,,BE-16~1,BE-16~1,,,CULT.09:CULT.09.699(Core) CULT.09:CULT.09.700(Contradictory),CULT.09,AUTH.RAC CULT.09,,0,BE-16/D07b/principle C4a.b/Explore/1,1,
+309,BE-16/D07b/principle,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+310,BE-17/Common/1,likert5,0,32,A,wider sets,10,0,0,SOC.03,1,0,382,BE-17~1,BE-17~1,,,,SOC.03,SOC.03,,0,,1,
+311,BE-17/D08b/residence,single,0,540,A,wider sets,10,0,0,SOC.03,1,0,382,BE-17~2,BE-17~2,,,,SOC.03,SOC.03,,0,,1,
+312,BE-17/D08b/membership,single,0,541,B,,10,0,0,,,,,BE-17~3,BE-17~3,,,,,,,0,,1,yes
+313,BE-18/Common/1,likert5,0,33,A,wider sets,10,0,0,SOC.03,1,0,382,BE-18~1,BE-18~1,,,,SOC.03,SOC.03,,0,,1,
+314,BE-18/Common/2,likert5,0,34,A,wider sets,10,0,0,SOC.03,1,0,382,BE-18~2,BE-18~2,,,,SOC.03,SOC.03,,0,,1,
+315,BE-18/Repair/LargeMigration,likert5,0,346,B,,10,0,0,,,,,BE-18~3,BE-18~3,,,,,,,0,,1,yes
+316,BE-18/D08/threat,single,0,542,B,,10,0,0,,0,0,382,BE-18~4,BE-18~4,,,,SOC.03,SOC.03,,0,,1,
+317,C3a.a/Common/1,likert5,0,35,A,10 baselines,10,1,0,SOC.02,,,,C3a.a~1,C3a.a~1,,,ECON.08:ECON.08.847(Typical) SOC.02:SOC.02.246(Core),,ECON.08 SOC.02,,0,,1,
+318,C3a.a/Common/2,likert5,0,36,B,,10,0,0,,0,0,382,C3a.a~2,C3a.a~2,,,,,,,0,C3a.a/Clarify/1 C3a.d/Explore/1,1,yes
+319,C3a.a/Clarify/1,likert5,1,,A,constructed case,5,0,0,SOC.02,,,,,,C3a.a~3 under C3a.a~2,,,SOC.02,,,0,,0,
+320,C3a.a/Explore/1,likert5,0,324,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+321,C3a.a/Repair/OfficialGrounds,likert5,0,347,A,10 baselines,10,5,0,SOC.02 AUTH.RC,,,,C3a.a~4,C3a.a~4,,,AUTH.RC:RC.8(Typical) ECON.07:ECON.07.796(Typical) ECON.08:ECON.08.847(Typical) SOC.02:SOC.02.246(Core),AUTH.CL SOC.02,AUTH.RC ECON.07 ECON.08 SOC.02,,0,,1,
+322,C3a.b/Common/1,single,0,37,A,10 baselines,10,7,3,AUTH.SEC,,,,C3a.b~1,C3a.b~1,,,AUTH.SEC:SEC.2(Core),AUTH.SEC,AUTH.SEC,,0,C3a.b/Clarify/1,1,
+323,C3a.b/Clarify/1,likert5,1,,A,10 baselines,6,3,0,AUTH.SEC,,,,,,,,AUTH.SEC:SEC.2(Core),AUTH.SEC,AUTH.SEC,,0,,0,
+324,C3a.c/Common/1,likert5,0,39,A,10 baselines,10,10,0,AUTH.RC,,,,C3a.c~1,C3a.c~1,,,AUTH.RC:RC.1(Core) ECON.07:ECON.07.796(Typical),AUTH.RC,AUTH.RC ECON.07,,0,,1,
+325,C3a.c/Explore/1,likert5,0,325,B,,10,0,0,,,,,C3a.c~2,C3a.c~2,,,,,,,0,,1,yes
+326,C3a.c/D07e/christian,likert5,0,471,A,10 baselines,10,5,0,AUTH.CD SOC.02 AUTH.RC,,,,C3a.c~3,C3a.c~3,,,AUTH.CD:CD.1(Core),AUTH.CD AUTH.RC SOC.02,AUTH.CD AUTH.RC SOC.02,,0,,1,
+327,C3a.d/Common/1,likert5,0,40,A,wider sets,10,0,0,AUTH.CD,0,1,382,C3a.d~1,C3a.d~1,,,,,,,0,C3a.d/Explore/1,1,yes
+328,C3a.d/Explore/1,likert5,1,,A,wider sets,6,0,0,AUTH.CD,0,4,220,,,C3a.d~2 under C3a.d~1,,AUTH.CD:CD.4(Typical),,AUTH.CD,,0,,0,
+329,C3b.a/Common/1,single,0,41,A,10 baselines,10,10,3,AUTH.THEO AUTH.SEC,,,,C3b.a~1,C3b.a~1,,,AUTH.SEC:SEC.1(Core) AUTH.SEC:SEC.6(Contradictory) AUTH.THEO:THEO.1(Core) AUTH.THEO:THEO.2(Core) AUTH.THEO:THEO.3(Core) AUTH.THEO:THEO.9(Contradictory),AUTH.SEC AUTH.THEO,AUTH.SEC AUTH.THEO,C3b.a/Clarify/1,0,C3b.a/Clarify/1 C3b.a/Common/1/Conditions,1,
+330,C3b.a/Common/2,likert5,0,42,A,10 baselines,10,3,0,AUTH.THEO,,,,C3b.a~2,C3b.a~2,,,AUTH.THEO:THEO.4(Core),AUTH.THEO,AUTH.THEO,,0,,1,
+331,C3b.a/Clarify/1,single,1,,D,,3,0,0,,,,,,,,C3b.a~1,,,,C3b.a/Common/1,0,,0,yes
+332,C3b.a/Common/1/Conditions,multi,1,,A,constructed case,0,0,0,AUTH.SEC,,,,,,,,,AUTH.SEC,,,0,,0,
+333,C3b.b/Common/1,single,0,43,A,wider sets,10,0,0,AUTH.THEO,0,8,382,C3b.b~1,C3b.b~1,,,AUTH.SEC:SEC.6(Contradictory) AUTH.THEO:THEO.2(Core),,AUTH.SEC AUTH.THEO,,0,,1,
+334,C3b.b/Common/2,single,0,44,A,wider sets,10,0,0,AUTH.THEO,0,10,382,C3b.b~2,C3b.b~2,,,AUTH.SEC:SEC.6(Contradictory) AUTH.THEO:THEO.2(Core),,AUTH.SEC AUTH.THEO,,0,,1,
+335,C4a.a/Common/1,likert5,0,45,A,10 baselines,10,8,0,AUTH.RAC SOC.04,,,,C4a.a~1,C4a.a~1,,,,AUTH.RAC SOC.01 SOC.04,AUTH.RAC SOC.04,,0,,1,
+336,C4a.b/Common/1,likert5,0,47,A,10 baselines,10,10,5,AUTH.RAC SOC.04,,,,C4a.b~1,C4a.b~1,,,SOC.04:SOC.04.384(Core),AUTH.RAC SOC.01 SOC.04,AUTH.RAC SOC.04,,0,C4a.b/Explore/1,1,
+337,C4a.b/Explore/1,likert5,1,,A,10 baselines,3,2,0,AUTH.RAC,,,,,,C4a.b~2 under C4a.b~1,,,AUTH.RAC SOC.01 SOC.04,AUTH.RAC,,0,,0,
+338,C4a.c/Common/1,single,0,48,A,10 baselines,10,4,1,AUTH.SEC,,,,C4a.c~1,C4a.c~1,,,AUTH.SEC:SEC.3(Typical),AUTH.SEC,AUTH.SEC,,0,C4a.c/Common/1/Conditions,1,
+339,C4a.c/Clarify/1,single,0,300,B,,10,0,0,,0,0,382,C4a.c~2,C4a.c~2,,,AUTH.SEC:SEC.3(Typical),,AUTH.SEC,,0,C4a.c/Clarify/1/Conditions,1,
+340,C4a.c/Common/1/Conditions,multi,1,,D,,7,0,0,,,,,,,,,,,,,0,,0,yes
+341,C4a.c/Clarify/1/Conditions,multi,1,,D,,4,0,0,,,,,,,,,,,,,0,,0,yes
+342,C4b.a/Common/1,single,0,49,B,,10,0,0,,0,0,382,C4b.a~1,C4b.a~1,,,,,,,0,C4b.a/Common/1/Conditions,1,yes
+343,C4b.a/Cases/1,single,0,273,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+344,C4b.a/Cases/2,single,0,539,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+345,C4b.a/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+346,C8.a/Common/1,single,0,50,B,,10,0,0,,0,0,382,C8.a~2,C8.a~2,,,,,,,0,C8.a/Explore/1 C8.a/Common/1/Conditions,1,yes
+347,C8.a/Explore/1,single,1,,C,,4,0,0,,0,0,110,,,C8.a~3 under C8.a~2,,,,,,0,C8.a/Explore/1/Conditions,0,yes
+348,C8.a/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+349,C8.a/Explore/1/Conditions,multi,1,,D,,0,0,0,,,,,,,,,,,,,0,,0,yes
+350,C8.a/D07b/nation-first,likert5,0,419,A,10 baselines,10,1,0,AUTH.FAS,,,,C8.a~1,C8.a~1,,,AUTH.FAS:FAS.1(Core),,AUTH.FAS,,0,,1,
+351,C8.b/Common/1,single,0,51,A,10 baselines,10,1,0,CULT.03,,,,C8.b~1,C8.b~1,,,,CULT.03,CULT.03,,0,,1,
+352,C8.b/Clarify/1,likert5,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+353,C8.b/D07b/rebirth,likert5,0,418,A,10 baselines,10,2,2,AUTH.FAS,,,,C8.b~2,C8.b~2,,,AUTH.FAS:FAS.3(Core) AUTH.FAS:FAS.4(Typical),,AUTH.FAS,,0,C8.b/Clarify/1,1,
+354,C8.c/Common/1,single,0,52,B,,10,0,0,,0,0,382,C8.c~1,C8.c~1,,,AUTH.FAS:FAS.4(Typical),,AUTH.FAS,,0,C8.c/Explore/1,1,
+355,C8.c/Explore/1,single,1,,C,,6,0,0,,,,,,,C8.c~2 under C8.c~1,,,,,,0,,0,yes
+356,CU-01/Common/1,single,0,53,A,10 baselines,10,7,2,CULT.01 AUTH.RC CULT.03 SOC.02,,,,CU-01~1,CU-01~1,,,CULT.01:CULT.01.309(Core) CULT.01:CULT.01.311(Contradictory) CULT.02:CULT.02.370(Contradictory) CULT.03:CULT.03.432(Core) CULT.04:CULT.04.483(Typical) SOC.02:SOC.02.251(Typical),AUTH.RC CULT.01 CULT.02,AUTH.RC CULT.01 CULT.02 CULT.03 CULT.04 SOC.02,,0,CU-01/Clarify/1,1,
+357,CU-01/Clarify/1,likert5,1,,A,10 baselines,8,2,0,AUTH.RC,,,,,,CU-01~2 under CU-01~1,,,AUTH.RC,AUTH.RC,,0,,0,
+358,CU-01/Explore/1,likert5,0,326,A,10 baselines,10,6,0,CULT.02,,,,CU-01~3,CU-01~3,,,CULT.02:CULT.02.369(Core),CULT.02,CULT.02,,0,,1,
+359,CU-01/D07b/main-reason,single,0,433,A,10 baselines,10,3,0,CULT.02,,,,CU-01~4,CU-01~4,,,,CULT.02,CULT.02,,0,,1,
+360,CU-01/D07h/presumption,likert5,0,508,A,10 baselines,10,3,0,OUT.06 AUTH.RC,,,,,,,,CULT.03:CULT.03.432(Core),AUTH.RC CULT.01 CULT.03 OUT.06,AUTH.RC CULT.03 OUT.06,,0,,0,
+361,CU-02/Common/1,single,0,55,A,10 baselines,10,9,0,CULT.01 OUT.06 CULT.04,,,,CU-02~1,CU-02~1,,,CULT.01:CULT.01.310(Core) CULT.01:CULT.01.311(Contradictory) CULT.02:CULT.02.370(Contradictory) CULT.02:CULT.02.371(Typical) CULT.03:CULT.03.433(Typical) CULT.04:CULT.04.482(Core) SOC.01:SOC.01.192(Typical),CULT.01 OUT.06,CULT.01 CULT.02 CULT.03 CULT.04 OUT.06 SOC.01,,0,,1,
+362,CU-02/D07b/places,likert5,0,434,A,constructed case,10,0,0,OUT.06,,,,CU-02~2,CU-02~2,,,,OUT.06,,,0,,1,
+363,CU-03/Common/1,single,0,56,A,wider sets,10,0,0,CULT.01 SOC.01,0,34,382,CU-03~1,CU-03~1,,,CULT.01:CULT.01.321(Typical) CULT.04:CULT.04.494(Typical) SOC.01:SOC.01.194(Typical),,CULT.01 CULT.04 SOC.01,,0,CU-03/Common/1/Status,1,
+364,CU-03/Common/1/Care,likert5,0,57,B,,10,0,0,,,,,CU-03~2,CU-03~2,,,,,,,0,,1,yes
+365,CU-03/Common/1/Status,likert5,1,,C,,6,0,0,,,,,,,CU-03~3 under CU-03~1,,,,,,0,,0,yes
+366,CU-04/Common/1,single,0,58,A,10 baselines,10,1,0,AUTH.RC,,,,CU-04~1,CU-04~1,,,AUTH.RC:RC.14(Typical) CULT.01:CULT.01.323(Typical) CULT.02:CULT.02.383(Typical) CULT.03:CULT.03.442(Typical) CULT.04:CULT.04.493(Typical) OUT.11:OUT.11.586(Typical),,AUTH.RC CULT.01 CULT.02 CULT.03 CULT.04 OUT.11,,0,,1,
+367,CU-04/Common/2,single,0,59,B,,10,0,0,,0,0,382,CU-04~2,CU-04~2,,,CULT.03:CULT.03.442(Typical) CULT.04:CULT.04.493(Typical),,CULT.03 CULT.04,,0,,1,
+368,CU-04/Clarify/1,single,0,301,B,,10,0,0,,0,0,382,CU-04~3,CU-04~3,,,SOC.02:SOC.02.234(Typical),,SOC.02,,0,,1,
+369,CU-04/D07b/varied-families,likert5,0,435,A,wider sets,10,0,0,SOC.01,0,3,382,CU-04~4,CU-04~4,,,SOC.01:SOC.01.193(Typical),,SOC.01,,0,,1,
+370,CU-04/D07e/marriage,likert5,0,472,A,10 baselines,10,8,0,SOC.02,,,,,,,,SOC.02:SOC.02.230(Core),SOC.02,SOC.02,,0,,0,
+371,CU-04/D07g/birth,likert5,0,496,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+372,CU-04/D07k/public-reasons,likert5,0,521,A,10 baselines,10,3,0,SOC.02,,,,,,,,SOC.02:SOC.02.246(Core),SOC.02,SOC.02,,0,,0,
+373,CU-05/Common/1,single,0,60,A,10 baselines,10,1,0,AUTH.RC,,,,CU-05~1,CU-05~1,,,AUTH.RC:RC.15(Typical) CULT.01:CULT.01.324(Typical) CULT.04:CULT.04.496(Typical),,AUTH.RC CULT.01 CULT.04,,0,,1,
+374,CU-06/Common/1,single,0,61,A,10 baselines,10,7,5,SOC.02 AUTH.RC,,,,CU-06~1,CU-06~1,,,AUTH.RC:RC.16(Typical) CULT.01:CULT.01.320(Typical) CULT.04:CULT.04.497(Typical) CULT.08:CULT.08.661(Typical) SOC.02:SOC.02.228(Core),AUTH.RC SOC.02,AUTH.RC CULT.01 CULT.04 CULT.08 SOC.02,,0,CU-06/Clarify/1 CU-06/Clarify/2,1,
+375,CU-06/Clarify/1,multi,1,,A,10 baselines,7,2,0,AUTH.RC,,,,,,,,AUTH.RC:RC.16(Typical) CULT.01:CULT.01.320(Typical) CULT.04:CULT.04.497(Typical) CULT.08:CULT.08.661(Typical),AUTH.RC,AUTH.RC CULT.01 CULT.04 CULT.08,,0,CU-06/Clarify/2,0,
+376,CU-06/Clarify/2,single,1,,C,,7,0,0,,0,0,221,,,CU-06~2 under CU-06~1,,,,,,0,CU-06/Clarify/2/Conditions,0,yes
+377,CU-06/Clarify/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+378,CU-06/Repair/Example,single,0,349,A,10 baselines,10,2,0,AUTH.RC,,,,CU-06~3,CU-06~3,,,,AUTH.RC,AUTH.RC,,0,,1,
+379,CU-06/Repair/Funding,single,0,350,A,10 baselines,10,3,0,SOC.02 AUTH.RC,,,,CU-06~4,CU-06~4,,,SOC.02:SOC.02.250(Typical),AUTH.RC,AUTH.RC SOC.02,,0,,1,
+380,CU-06/Repair/Schooling,single,0,351,A,10 baselines,10,2,0,AUTH.RC,,,,CU-06~5,CU-06~5,,,,AUTH.RC,AUTH.RC,,0,,1,
+381,CU-07.D/Explore/1,single,0,327,B,,10,0,0,,,,,CU-07.D~1,CU-07.D~1,,,,,,,0,,1,yes
+382,CU-07.N/Common/1,multi,0,63,B,,10,0,0,,,,,CU-07.N~1,CU-07.N~1,,,,,,,0,,1,yes
+383,CU-08/Common/1,single,0,64,A,wider sets,10,0,0,CULT.01,0,8,382,CU-08~1,CU-08~1,,,CULT.01:CULT.01.319(Typical) CULT.02:CULT.02.385(Typical) CULT.03:CULT.03.430(Typical) CULT.03:CULT.03.431(Contradictory),,CULT.01 CULT.02 CULT.03,,0,CU-08/Clarify/1 CU-08/Common/1/Conditions,1,
+384,CU-08/Clarify/1,single,1,,C,,6,0,0,,0,0,184,,,CU-08~2 under CU-08~1,,CULT.03:CULT.03.431(Contradictory),,,,0,,0,
+385,CU-08/Common/1/Conditions,multi,1,,A,wider sets,4,0,0,CULT.01,1,5,123,,,,,CULT.01:CULT.01.319(Typical) CULT.02:CULT.02.385(Typical) CULT.03:CULT.03.430(Typical),,CULT.01 CULT.02 CULT.03,,0,,0,
+386,CU-08/Repair/Origin,single,0,352,B,,10,0,0,,,,,CU-08~3,CU-08~3,,,,,,,0,,1,yes
+387,CU-09/Repair/Family,single,0,353,A,wider sets,10,0,0,ECON.09,0,2,382,CU-09~2,CU-09~2,,,ECON.09:ECON.09.882(Typical),,ECON.09,,0,,1,
+388,CU-09/Repair/Charity,single,0,354,A,wider sets,10,0,0,ECON.09,0,4,382,CU-09~3,CU-09~3,,,CULT.02:CULT.02.386(Typical) CULT.03:CULT.03.443(Typical) ECON.09:ECON.09.882(Typical),,CULT.02 CULT.03 ECON.09,,0,,1,
+389,CU-09/Repair/Government,single,0,355,B,,10,0,0,,0,0,382,CU-09~4,CU-09~4,,,CULT.02:CULT.02.386(Typical) CULT.03:CULT.03.443(Typical),CULT.03,CULT.02 CULT.03,,0,,1,
+390,CU-09/Repair/Savings,single,0,356,B,,10,0,0,,,,,CU-09~5,CU-09~5,,,,,,,0,,1,yes
+391,CU-09/Repair/Insurance,single,0,357,B,,10,0,0,,,,,CU-09~6,CU-09~6,,,,,,,0,,1,yes
+392,CU-09/D07b/subsidiarity,likert5,0,437,A,10 baselines,10,3,0,AUTH.CD,,,,CU-09~1,CU-09~1,,,AUTH.CD:CD.6(Typical) CULT.01:CULT.01.318(Typical) CULT.02:CULT.02.386(Typical) CULT.08:CULT.08.662(Typical),,AUTH.CD CULT.01 CULT.02 CULT.08,,0,,1,
+393,CU-10/Common/1,likert5,0,65,A,10 baselines,10,1,0,CULT.01,,,,CU-10~1,CU-10~1,,,CULT.01:CULT.01.319(Typical) CULT.03:CULT.03.424(Typical) CULT.03:CULT.03.430(Typical),CULT.03,CULT.01 CULT.03,,0,,1,
+394,CU-10/Clarify/1,likert5,0,302,A,10 baselines,10,3,0,CULT.03,,,,CU-10~2,CU-10~2,,,AUTH.CD:CD.4(Typical) AUTH.SL:SL.14(Typical) CULT.03:CULT.03.425(Contradictory) CULT.03:NEW:CULT.03:social-unity(Core),CULT.03,AUTH.CD AUTH.SL CULT.03,,0,,1,
+395,CU-10/Repair/PrivateDuty,likert5,0,358,B,,10,0,0,,,,,CU-10~3,CU-10~3,,,,,,,0,,1,yes
+396,CU-10/D07b/main-ground,single,0,438,A,10 baselines,10,2,0,CULT.03,,,,,,,,,CULT.03,CULT.03,,0,,0,
+397,CU-11/Common/1,single,0,66,A,10 baselines,10,2,0,ECON.11,,,,CU-11~1,CU-11~1,,,ECON.10:ECON.10.940(Core) ECON.11:ECON.11.983(Core) ECON.12:ECON.12.1027(Typical),,ECON.10 ECON.11 ECON.12,,0,,1,
+398,O5.a/Common/1,likert5,0,174,A,10 baselines,10,10,0,AUTH.RET,,,,O5.a~1,O5.a~1,,,AUTH.RET:RET.1(Core),AUTH.RET,AUTH.RET,,0,O5.a/Clarify/1,1,
+399,O5.a/Common/2,likert5,0,175,A,10 baselines,10,10,1,AUTH.RET,,,,O5.a~2,O5.a~2,,,AUTH.RET:RET.2(Core),AUTH.RET,AUTH.RET,O5.a/Cases/1 O5.a/Cases/2,2,O5.a/Clarify/1,1,
+400,O5.a/Common/3,likert5,0,176,A,wider sets,10,0,0,AUTH.RET,0,5,382,O5.a~3,O5.a~3,,,AUTH.RET:RET.3(Typical),AUTH.RET,AUTH.RET,O5.a/Clarify/1,1,O5.a/Clarify/1,1,
+401,O5.a/Cases/1,likert5,0,7,A,constructed case,10,0,0,AUTH.RET,,,,,,,O5.a~2,,AUTH.RET,,O5.a/Common/2,1,,0,
+402,O5.a/Cases/2,likert5,0,290,A,constructed case,10,0,0,AUTH.RET,,,,,,,O5.a~2,,AUTH.RET,,O5.a/Common/2,1,,0,
+403,O5.a/Clarify/1,likert5,1,,C,,5,0,0,,,,,,,,O5.a~3,,,,O5.a/Common/3,1,,0,yes
+404,O5.b/Common/1,single,0,177,A,10 baselines,10,10,0,AUTH.REST,,,,O5.b~1,O5.b~1,,,AUTH.REST:REST.1(Core),AUTH.REST,AUTH.REST,,0,,1,
+405,O5.c/Common/1,single,0,178,A,10 baselines,10,2,0,AUTH.REST,,,,O5.c~1,O5.c~1,,,AUTH.REST:REST.2(Core),AUTH.REST,AUTH.REST,,0,O5.c/Clarify/1,1,
+406,O5.c/Common/2,single,0,180,B,,10,0,0,,,,,O5.c~2,O5.c~2,,,,,,,0,,1,yes
+407,O5.c/Clarify/1,single,1,,A,10 baselines,7,4,0,AUTH.REST,,,,,,O5.c~3 under O5.c~1,,,AUTH.REST,AUTH.REST,,0,,0,
+408,O5.d/Common/1,multi,0,181,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+409,O5.d/Explore/1,likert5,0,338,B,,10,0,0,,0,0,382,O5.d~1,O5.d~1,,,AUTH.REST:REST.4(Typical),,AUTH.REST,,0,,1,
+410,O5.d/Repair/prevention,likert5,0,375,B,,10,0,0,,,,,O5.d~2,O5.d~2,,,,,,,0,,1,yes
+411,O5.d/Repair/accountability,likert5,0,376,B,,10,0,0,,,,,O5.d~3,O5.d~3,,,,,,,0,,1,yes
+412,O5.d/Repair/denunciation,likert5,0,377,B,,10,0,0,,,,,O5.d~4,O5.d~4,,,,,,,0,,1,yes
+413,O5.d/D07g/acknowledge,likert5,0,487,B,,10,0,0,,,,,O5.d~5,O5.d~5,,,,,,,0,,1,yes
+414,SO-01/Common/1,single,0,257,A,10 baselines,10,1,0,AUTH.RC,,,,SO-01~1,SO-01~1,,,AUTH.RC:AUTH.RC.SO-01.add1(Typical) ECON.04:ECON.04.SO-01.add1(Typical) OUT.01:OUT.01.SO-01.add1(Typical) SOC.01:SOC.01.185(Typical),,AUTH.RC ECON.04 OUT.01 SOC.01,,0,SO-01/Clarify/1 SO-01/Common/1/Conditions SO-01/Common/1/AfterCutoff,1,
+415,SO-01/Clarify/1,single,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+416,SO-01/Common/1/Conditions,multi,1,,C,,0,0,0,,,,,,,SO-01~2 under SO-01~1,,,,,,0,,0,yes
+417,SO-01/Common/1/AfterCutoff,multi,1,,C,,2,0,0,,,,,,,SO-01~3 under SO-01~1,,,,,,0,,0,yes
+418,SO-02/Common/1,single,0,258,A,10 baselines,10,1,0,AUTH.RC,,,,SO-02~1,SO-02~1,,,AUTH.RC:AUTH.RC.SO-02.add1(Typical),,AUTH.RC,,0,SO-02/Repair/FinalAct SO-02/Repair/Safeguards,1,
+419,SO-02/Repair/FinalAct,single,1,,C,,7,0,0,,,,,,,SO-02~2 under SO-02~1,,,,,,0,,0,yes
+420,SO-02/Repair/Safeguards,multi,1,,D,,7,0,0,,,,,,,,,,,,,0,,0,yes
+421,SO-03/Common/1,single,0,259,A,10 baselines,10,10,1,SOC.01 SOC.04 AUTH.CL,,,,SO-03~1,SO-03~1,,,AUTH.CL:AUTH.CL.SO-03.add1(Typical) AUTH.RL:AUTH.RL.SO-03.add1(Typical) ECON.03:ECON.03.SO-03.add1(Typical) ECON.04:ECON.04.SO-03.add1(Typical) ECON.07:ECON.07.SO-03.add1(Typical) OUT.01:OUT.01.SO-03.add1(Typical) SOC.01:SOC.01.177(Core) SOC.04:SOC.04.373(Core),SOC.01 SOC.04,AUTH.CL AUTH.RL ECON.03 ECON.04 ECON.07 OUT.01 SOC.01 SOC.04,,0,SO-03/Clarify/1,1,
+422,SO-03/Clarify/1,multi,1,,A,10 baselines,1,1,0,SOC.01,,,,,,,,SOC.01:SOC.01.177(Core),SOC.01 SOC.04,SOC.01,,0,,0,
+423,SO-04/Common/1,likert5,0,260,B,,10,0,0,,,,,SO-04~1,SO-04~1,,,,,,SO-04/Cases/1 SO-04/Cases/2,2,,1,yes
+424,SO-04/Common/2,likert5,0,262,B,,10,0,0,,,,,SO-04~3,SO-04~3,,,,,,,0,,1,yes
+425,SO-04/Common/3,likert5,0,263,B,,10,0,0,,,,,SO-04~4,SO-04~4,,,,,,,0,,1,yes
+426,SO-04/Clarify/1,likert5,0,266,B,,10,0,0,,0,0,382,SO-04~6,SO-04~6,,,ECON.07:ECON.07.SO-03.add1(Typical),,ECON.07,,0,,1,
+427,SO-04/Explore/1,likert5,0,267,A,wider sets,10,0,0,SOC.01,0,7,382,SO-04~7,SO-04~7,,,ECON.03:ECON.03.SO-04.add1(Typical) SOC.01:SOC.01.181(Typical),,ECON.03 SOC.01,,0,,1,
+428,SO-04/Cases/1,likert5,0,451,C,,10,0,0,,,,,,,,SO-04~1,,,,SO-04/Common/1,1,,0,yes
+429,SO-04/Cases/2,likert5,0,170,C,,10,0,0,,,,,,,,SO-04~1,,,,SO-04/Common/1,1,,0,yes
+430,SO-04/Common/1/Preference,likert5,0,261,A,wider sets,10,0,0,SOC.01,0,7,382,SO-04~2,SO-04~2,,,SOC.01:SOC.01.181(Typical),,SOC.01,,0,,1,
+431,SO-04/Common/3/Preference,likert5,0,264,B,,10,0,0,,0,0,382,SO-04~5,SO-04~5,,,ECON.03:ECON.03.SO-04.add1(Typical),,ECON.03,,0,,1,
+432,SO-05/Common/1,single,0,268,A,wider sets,10,0,0,SOC.01 SOC.02,0,6,382,SO-05~1,SO-05~1,,,SOC.01:SOC.01.183(Typical) SOC.01:SOC.01.193(Typical) SOC.02:SOC.02.234(Typical),,SOC.01 SOC.02,,0,,1,
+433,SO-05/Clarify/1,likert5,0,318,A,wider sets,10,0,0,SOC.01,0,22,382,SO-05~2,SO-05~2,,,SOC.01:SOC.01.183(Typical),,SOC.01,,0,,1,
+434,SO-05/D07b/sex-decides-role,likert5,0,443,A,wider sets,10,0,0,SOC.01,0,10,382,SO-05~3,SO-05~3,,,SOC.01:SOC.01.183(Typical) SOC.02:SOC.02.234(Typical),,SOC.01 SOC.02,,0,,1,
+435,SO-06/Common/1,single,0,269,B,,10,0,0,,0,0,382,SO-06~1,SO-06~1,,,OUT.01:OUT.01.SO-06.add1(Typical),,OUT.01,,0,SO-06/Common/1/Conditions,1,
+436,SO-06/Common/1/Conditions,multi,1,,C,,3,0,0,,0,0,152,,,,,OUT.01:OUT.01.SO-06.add1(Typical),,OUT.01,,0,,0,
+437,SO-07/Common/1,multi,0,270,B,,10,0,0,,,,,SO-07~1,SO-07~1,,,,,,,0,,1,yes
+438,SO-07/Explore/1,multi,0,339,B,,10,0,0,,,,,SO-07~2,SO-07~2,,,,,,,0,,1,yes
+439,SO-08/Common/1,single,0,271,C,,10,0,0,,0,0,382,,,,SO-08~1,,,,SO-08/D07b/general,1,SO-08/D07b/other-severity,0,yes
+440,SO-08/Explore/1,single,1,,D,,1,0,0,,,,,,,,SO-08~1,,,,SO-08/D07b/general,0,,0,yes
+441,SO-08/D07b/general,single,0,445,A,wider sets,10,0,0,SOC.03,1,0,382,SO-08~1,SO-08~1,,,,SOC.03,SOC.03,SO-08/Common/1 SO-08/D07b/other-severity SO-08/Explore/1,2,,1,
+442,SO-08/D07b/other-severity,single,1,,D,,1,0,0,,,,,,,,SO-08~1,,,,SO-08/D07b/general,0,,0,yes
+443,SO-08/D08/authority,single,0,543,B,,10,0,0,,0,0,382,SO-08~2,SO-08~2,,,,SOC.03,SOC.03,,0,,1,
+444,SO-08.capital/Common/1,likert5,0,272,B,,10,0,0,,0,0,382,SO-08.capital~1,SO-08.capital~1,,,AUTH.CIV:AUTH.CIV.SO-08.add1.capital(Typical) OUT.01:OUT.01.SO-08.add1.capital(Typical),,AUTH.CIV OUT.01,,0,SO-08.capital/Common/1/Detail,1,
+445,SO-08.capital/Common/1/Detail,likert5,1,,C,,1,0,0,,,,,,,SO-08.capital~2 under SO-08.capital~1,,,,,,0,,0,yes
+446,SO-09/Common/1,single,0,274,B,,10,0,0,,0,0,382,SO-09~1,SO-09~1,,,AUTH.RL:AUTH.RL.SO-09.add1(Typical),,AUTH.RL,,0,SO-09/Common/1/Conditions SO-09/Repair/HomeLicense,1,
+447,SO-09/Clarify/1,single,0,319,B,,10,0,0,,0,0,382,SO-09~2,SO-09~2,,,AUTH.RL:AUTH.RL.SO-09.add1(Typical),,AUTH.RL,,0,SO-09/Clarify/1/Conditions SO-09/Repair/CarryLicense,1,
+448,SO-09/Common/1/Conditions,multi,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+449,SO-09/Clarify/1/Conditions,multi,1,,D,,4,0,0,,,,,,,,,,,,,0,,0,yes
+450,SO-09/Repair/HomeLicense,multi,1,,D,,0,0,0,,,,,,,,,,,,,0,,0,yes
+451,SO-09/Repair/CarryLicense,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+452,SO-10/Common/1,single,0,275,A,wider sets,10,0,0,AUTH.RL,0,1,382,SO-10~1,SO-10~1,,,AUTH.CIV:AUTH.CIV.SO-10.add1(Typical) AUTH.RL:AUTH.RL.SO-10.add1(Typical) OUT.01:OUT.01.SO-10.add1(Typical),,AUTH.CIV AUTH.RL OUT.01,,0,SO-10/Explore/1,1,
+453,SO-10/Clarify/1,single,0,320,B,,10,0,0,,0,0,382,SO-10~2,SO-10~2,,,OUT.01:OUT.01.SO-10.add1(Typical),,OUT.01,,0,,1,
+454,SO-10/Explore/1,single,1,,A,wider sets,10,0,0,AUTH.RL,0,1,382,,,SO-10~3 under SO-10~1,,AUTH.CIV:AUTH.CIV.SO-10.add1(Typical) AUTH.RL:AUTH.RL.SO-10.add1(Typical) OUT.01:OUT.01.SO-10.add1(Typical),,AUTH.CIV AUTH.RL OUT.01,,0,,0,
+455,SO-11/Explore/1,multi,1,,C,,4,0,0,,,,,,,SO-11~1 under SO-12~1,,,,,,0,,0,yes
+456,SO-12/Common/1,likert5,0,276,A,10 baselines,10,4,3,SOC.01,,,,SO-12~1,SO-12~1,,,SOC.01:SOC.01.review.SO-12(Core),SOC.01,SOC.01,,0,SO-11/Explore/1,1,
+457,SO-12/Common/2,likert5,0,277,A,10 baselines,10,4,0,SOC.01,,,,SO-12~2,SO-12~2,,,SOC.01:SOC.01.192(Typical) SOC.01:SOC.01.review.SO-12(Core),SOC.01,SOC.01,,0,,1,
+458,SO-12/D07i/custom,likert5,0,514,B,,10,0,0,,0,0,382,SO-12~3,SO-12~3,,,,SOC.01,,,0,,1,
+459,SO-12/D07j/action,likert5,0,518,A,wider sets,10,0,0,SOC.01,0,16,382,SO-12~4,SO-12~4,,,SOC.01:NEW:SOC.01:persisting-injustice(Typical),SOC.01,SOC.01,,0,,1,
+460,G1.a/Common/1,single,0,151,B,,10,0,0,,0,0,382,G1.a~1,G1.a~1,,,,,,,0,G1.a/Explore/1,1,yes
+461,G1.a/Explore/1,single,1,,C,,3,0,0,,,,,,,G1.a~2 under G1.a~1,,,,,,0,,0,yes
+462,G1.a/Repair/education-delivery,single,0,374,B,,10,0,0,,,,,G1.a~3,G1.a~3,,,,,,,0,,1,yes
+463,G1.a/D07b/state-decisions,likert5,0,421,A,10 baselines,10,9,0,AUTH.FED,,,,G1.a~4,G1.a~4,,,AUTH.FED:FED.1(Core) ECON.08:ECON.08.846(Typical),AUTH.FED,AUTH.FED ECON.08,,0,,1,
+464,G1.a/D07b/more-local,likert5,0,422,A,10 baselines,10,1,0,CULT.08,,,,G1.a~5,G1.a~5,,,CULT.01:CULT.01.337(Typical) CULT.08:CULT.08.671(Typical) OUT.01:OUT.01.233(Typical) OUT.02:OUT.02.278(Typical) OUT.06:OUT.06.440(Typical) OUT.07:OUT.07.479(Typical),,CULT.01 CULT.08 OUT.01 OUT.02 OUT.06 OUT.07,,0,,1,
+465,G1.b.powers/Common/1,likert5,0,152,A,10 baselines,10,10,0,AUTH.FED,,,,,,,,AUTH.FED:FED.3(Core),AUTH.FED,AUTH.FED,,0,,0,
+466,G1.b.powers/07/reserved,likert5,0,153,B,,10,0,0,,,,,G1.b.powers~1,G1.b.powers~1,,,,,,,0,,1,yes
+467,G1.b.voice/Common/1,likert5,0,155,A,10 baselines,10,8,0,AUTH.FED,,,,G1.b.voice~1,G1.b.voice~1,,,AUTH.FED:FED.2(Core),AUTH.FED,AUTH.FED,,0,,1,
+468,G1.c/Common/1,single,0,156,A,10 baselines,10,10,9,AUTH.SUB ECON.09 AUTH.CD,,,,G1.c~1,G1.c~1,,,AUTH.CD:CD.7(Typical) AUTH.SUB:SUB.1(Core) ECON.08:ECON.08.846(Typical) ECON.09:ECON.09.893(Core),AUTH.SUB ECON.09,AUTH.CD AUTH.SUB ECON.08 ECON.09,,0,G1.c/Clarify/1,1,
+469,G1.c/Clarify/1,single,1,,A,10 baselines,9,8,0,AUTH.SUB AUTH.CD,,,,,,,,AUTH.CD:CD.7(Typical) AUTH.SUB:SUB.2(Core),AUTH.SUB,AUTH.CD AUTH.SUB,,0,,0,
+470,G1.c/D07b/spillover,likert5,0,423,A,10 baselines,10,4,0,AUTH.SUB,,,,G1.c~2,G1.c~2,,,,AUTH.SUB,AUTH.SUB,,0,,1,
+471,G1.c/D07e/hierarchy,likert5,0,482,A,10 baselines,10,1,0,AUTH.PA,,,,,,,,AUTH.PA:PA.5(Typical) AUTH.REP:REP.5(Typical),,AUTH.PA AUTH.REP,,0,,0,
+472,G2.a/Common/1,single,0,157,B,,10,0,0,,0,0,382,G2.a~1,G2.a~1,,,CULT.04:CULT.04.505(Typical),,CULT.04,,0,,1,
+473,G2.b/Common/1,single,0,158,B,,10,0,0,,0,0,382,G2.b~1,G2.b~1,,,,,,,0,G2.b/Explore/1,1,yes
+474,G2.b/Explore/1,single,1,,C,,4,0,0,,0,0,123,,,G2.b~2 under G2.b~1,,,,,,0,,0,yes
+475,G3.a/Common/1,multi,0,159,B,,10,0,0,,,,,G3.a~2,G3.a~2,,,,,,,0,,1,yes
+476,G3.a/Common/2,likert5,0,160,B,,10,0,0,,,,,G3.a~1,G3.a~1,,,,,,,0,,1,yes
+477,G3.a/Explore/1,likert5,0,336,A,10 baselines,10,3,0,ECON.16,,,,,,,,ECON.16:ECON.16.1176(Core),ECON.16,ECON.16,,0,,0,
+478,G4a.a/Common/1,single,0,161,A,10 baselines,10,2,2,AUTH.TEC,,,,G4a.a~1,G4a.a~1,,,AUTH.TEC:TEC.1(Core),AUTH.RD AUTH.TEC,AUTH.TEC,,0,G4a.a/Clarify/1 G4a.a/Common/1/budget G4a.a/Common/1/health G4a.a/Common/1/education G4a.a/Common/1/defense G4a.a/Common/1/climate,1,
+479,G4a.a/Clarify/1,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+480,G4a.a/Common/1/budget,single,1,,A,10 baselines,4,1,0,AUTH.TEC,,,,,,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,,0,
+481,G4a.a/Common/1/health,single,1,,A,10 baselines,4,1,0,AUTH.TEC,,,,,,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,,0,
+482,G4a.a/Common/1/education,single,1,,A,10 baselines,4,1,0,AUTH.TEC,,,,,,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,,0,
+483,G4a.a/Common/1/defense,single,1,,A,10 baselines,4,1,0,AUTH.TEC,,,,,,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,,0,
+484,G4a.a/Common/1/climate,single,1,,A,10 baselines,4,1,0,AUTH.TEC,,,,,,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,,0,
+485,G4a.a/D07e/authority,likert5,0,476,A,10 baselines,10,10,1,AUTH.TEC,,,,G4a.a~2,G4a.a~2,,,AUTH.TEC:TEC.1(Core),AUTH.TEC,AUTH.TEC,,0,G4a.a/Common/1/budget G4a.a/Common/1/health G4a.a/Common/1/education G4a.a/Common/1/defense G4a.a/Common/1/climate,1,
+486,G4b.a/Common/1,single,0,163,B,,10,0,0,,0,0,382,G4b.a~1,G4b.a~1,,,SOC.04:SOC.04.390(Typical),,SOC.04,G4b.a/D07g/management,1,,1,
+487,G4b.a/D07g/management,likert5,0,503,C,,10,0,0,,,,,,,,G4b.a~1,,,,G4b.a/Common/1,1,,0,yes
+488,G5.a/Common/1,single,0,164,A,10 baselines,10,10,0,AUTH.DD AUTH.RD OUT.01,,,,G5.a~1,G5.a~1,,,AUTH.DD:DD.1(Core) AUTH.DD:DD.2(Core) AUTH.RD:RD.3(Core) CULT.01:CULT.01.338(Typical) OUT.01:OUT.01.212(Core),AUTH.DD AUTH.RD,AUTH.DD AUTH.RD CULT.01 OUT.01,,0,,1,
+489,G5.a/D07b/more-direct,likert5,0,424,A,10 baselines,10,4,0,OUT.01,,,,,,,,OUT.01:OUT.01.212(Core),,OUT.01,,0,,0,
+490,G5.a/D07e/assembly,likert5,0,480,A,10 baselines,10,1,0,AUTH.PA,,,,G5.a~3,G5.a~3,,,AUTH.PA:PA.4(Typical) ECON.10:ECON.10.941(Typical),,AUTH.PA ECON.10,,0,,1,
+491,G5.a/D07i/regular,likert5,0,512,A,10 baselines,10,3,0,AUTH.DD,,,,G5.a~2,G5.a~2,,,AUTH.DD:DD.1(Core),AUTH.DD,AUTH.DD,,0,,1,
+492,G5.b/Common/1,multi,0,165,A,constructed case,10,0,0,AUTH.DD,,,,G5.b~1,G5.b~1,,,,AUTH.DD,,,0,,1,
+493,G5.c/Common/1,likert5,0,166,B,,10,0,0,,,,,G5.c~1,G5.c~1,,,,,,,0,,1,yes
+494,G6.a/Common/1,likert5,0,167,A,10 baselines,10,4,0,AUTH.POP,,,,,,,,AUTH.POP:POP.1(Core),AUTH.POP SOC.03,AUTH.POP SOC.03,,0,,0,
+495,G6.a/Common/2,likert5,0,168,A,10 baselines,10,3,0,AUTH.POP,,,,G6.a~1,G6.a~1,,,AUTH.POP:POP.1(Core),SOC.03,AUTH.POP SOC.03,,0,,1,
+496,G6.a/Common/3,likert5,0,169,A,10 baselines,10,3,0,AUTH.POP,,,,G6.a~2,G6.a~2,,,AUTH.POP:POP.1(Core),SOC.03,AUTH.POP SOC.03,,0,,1,
+497,G6.b/Common/1,likert5,0,171,B,,10,0,0,,0,0,382,G6.b~1,G6.b~1,,,,SOC.03,,,0,,1,
+498,G6.b/D07b/one-will,likert5,0,425,A,10 baselines,10,3,0,AUTH.POP,,,,G6.b~2,G6.b~2,,,AUTH.POP:POP.2(Core),AUTH.POP SOC.03,AUTH.POP SOC.03,,0,,1,
+499,G6.b/D07e/movement,likert5,0,484,B,,10,0,0,,0,0,382,G6.b~3,G6.b~3,,,AUTH.FAS:FAS.6(Typical),,AUTH.FAS,,0,,1,
+500,G6.c/Common/1,single,0,172,A,wider sets,10,0,0,SOC.03,1,0,382,G6.c~1,G6.c~1,,,,SOC.03,SOC.03,,0,G6.c/Clarify/1,1,
+501,G6.c/Clarify/1,multi,1,,D,,4,0,0,,,,,,,,,,,,,0,,0,yes
+502,G6.c/D07e/will,likert5,0,473,A,10 baselines,10,4,0,AUTH.POP,,,,G6.c~2,G6.c~2,,,AUTH.POP:POP.3(Core),AUTH.POP SOC.03,AUTH.POP,,0,,1,
+503,G7.a/Common/1,single,0,173,B,,10,0,0,,,,,G7.a~1,G7.a~1,,,,,,,0,,1,yes
+504,N1,likert5,0,395,B,,10,0,0,,,,,X.1~1,X.1~1,,,,,,P3a P3b,2,,1,yes
+505,N2,likert5,0,397,B,,10,0,0,,,,,X.2~1,X.2~1,,,,,,P4a P4b,2,,1,yes
+506,N3,likert5,0,398,B,,10,0,0,,,,,X.3~1,X.3~1,,,,,,P8a P8b,2,,1,yes
+507,N4,likert5,0,399,B,,10,0,0,,,,,X.4~1,X.4~1,,,,,,P1a P1b,2,,1,yes
+508,N5,likert5,0,400,B,,10,0,0,,,,,X.5~1,X.5~1,,,,,,P7a P7b,2,,1,yes
+509,N6,likert5,0,401,B,,10,0,0,,,,,X.6~1,X.6~1,,,,,,P10a P10b,2,,1,yes
+510,P10a,likert5,0,531,C,,10,0,0,,,,,,,,X.6~1,,,,N6 P10b,2,,0,yes
+511,P10b,likert5,0,265,C,,10,0,0,,,,,,,,X.6~1,,,,N6 P10a,2,,0,yes
+512,P1a,likert5,0,499,C,,10,0,0,,,,,,,,X.4~1,,,,N4 P1b,2,,0,yes
+513,P1b,likert5,0,228,C,,10,0,0,,,,,,,,X.4~1,,,,N4 P1a,2,,0,yes
+514,P2a,likert5,0,84,A,10 baselines,10,7,0,AUTH.CON CULT.02 AUTH.CL AUTH.REP,,,,,,,S5b.a~1,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.REP:REP.7(Typical) CULT.02:CULT.02.372(Core),,AUTH.CL AUTH.CON AUTH.REP CULT.02,P2b S5b.a/Common/1,2,,0,
+515,P2b,likert5,0,362,A,10 baselines,10,7,0,AUTH.CON CULT.02 AUTH.CL AUTH.REP,,,,,,,S5b.a~1,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.REP:REP.7(Typical) CULT.02:CULT.02.372(Core),,AUTH.AUTH AUTH.CL AUTH.CON AUTH.REP CULT.02,P2a S5b.a/Common/1,2,,0,
+516,P3a,likert5,0,491,C,,10,0,0,,,,,,,,X.1~1,,,,N1 P3b,2,,0,yes
+517,P3b,likert5,0,219,C,,10,0,0,,,,,,,,X.1~1,,,,N1 P3a,2,,0,yes
+518,P4a,likert5,0,337,C,,10,0,0,,,,,,,,X.2~1,,,,N2 P4b,2,,0,yes
+519,P4b,likert5,0,62,C,,10,0,0,,,,,,,,X.2~1,,,,N2 P4a,2,,0,yes
+520,P5a,likert5,0,146,C,,10,0,0,,,,,,,,CU-05~1,,,,P5b,1,,0,yes
+521,P5b,likert5,0,428,C,,10,0,0,,,,,,,,CU-05~1,,,,P5a,1,,0,yes
+522,P6a,likert5,0,444,A,10 baselines,10,7,0,AUTH.CON CULT.02 AUTH.CL AUTH.REP,,,,,,,S5b.a~2,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.REP:REP.7(Typical) CULT.02:CULT.02.372(Core),,AUTH.CL AUTH.CON AUTH.REP CULT.02,P6b S5b.a/Common/2,2,,0,
+523,P6b,likert5,0,162,A,10 baselines,10,8,0,AUTH.CON CULT.02 AUTH.CL AUTH.REP,,,,,,,S5b.a~2,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.REP:REP.7(Typical) CULT.02:CULT.02.372(Core),,AUTH.CL AUTH.CON AUTH.REP CULT.02,P6a S5b.a/Common/2,2,,0,
+524,P7a,likert5,0,137,A,10 baselines,10,9,0,AUTH.CIV AUTH.CL AUTH.SL AUTH.RL,,,,,,,X.5~1,AUTH.AUTH:AUTH.9(Typical) AUTH.CIV:CIV.1(Core) AUTH.CL:CL.8(Typical) AUTH.RL:RL.14(Typical) AUTH.SL:SL.18(Typical),,AUTH.AUTH AUTH.CIV AUTH.CL AUTH.RL AUTH.SL,N5 P7b S2.a/Common/1,2,,0,
+525,P7b,likert5,0,420,A,10 baselines,10,8,0,AUTH.CIV AUTH.CL AUTH.SL AUTH.RL,,,,,,,X.5~1,AUTH.AUTH:AUTH.9(Typical) AUTH.CIV:CIV.1(Core) AUTH.CL:CL.8(Typical) AUTH.RL:RL.14(Typical) AUTH.SL:SL.18(Typical),,AUTH.CIV AUTH.CL AUTH.RL AUTH.SL,N5 P7a S2.a/Common/1,2,,0,
+526,P8a,likert5,0,127,C,,10,0,0,,,,,,,,X.3~1,,,,N3 P8b,2,,0,yes
+527,P8b,likert5,0,412,C,,10,0,0,,,,,,,,X.3~1,,,,N3 P8a,2,,0,yes
+528,P9a,likert5,0,17,C,,10,0,0,,,,,,,,EC-12~2,,,,EC-12/Clarify/1 P9b,2,,0,yes
+529,P9b,likert5,0,298,C,,10,0,0,,,,,,,,EC-12~2,,,,EC-12/Clarify/1 P9a,2,,0,yes
+530,S1.a/Common/1,single,0,197,A,10 baselines,10,10,10,AUTH.PA AUTH.MIN AUTH.CON AUTH.CL,,,,S1.a~1,S1.a~1,,,AUTH.CL:ECON.02.576(Core) AUTH.CON:CON.1(Core) AUTH.MIN:MIN.1(Core) AUTH.PA:PA.1(Core) ECON.10:ECON.10.937(Core) ECON.13:ECON.13.1073(Core),AUTH.CON AUTH.MIN AUTH.PA ECON.13,AUTH.CL AUTH.CON AUTH.MIN AUTH.PA ECON.10 ECON.13,,0,S1.a/Clarify/1 S1.a/Common/1/Consent,1,
+531,S1.a/Common/2,likert5,0,199,B,,10,0,0,,,,,S1.a~2,S1.a~2,,,,,,,0,,1,yes
+532,S1.a/Clarify/1,multi,1,,C,,7,0,0,,0,0,282,,,,,AUTH.CON:CON.1(Core),,AUTH.CON,,0,,0,
+533,S1.a/Common/1/Consent,single,1,,A,wider sets,3,0,0,ECON.13 ECON.10,1,14,100,,,,,ECON.10:ECON.10.937(Core) ECON.13:ECON.13.1073(Core),ECON.13,ECON.10 ECON.13,,0,,0,
+534,S1.a/D07k/limits,likert5,0,520,A,10 baselines,10,9,0,AUTH.CON,,,,S1.a~3,S1.a~3,,,AUTH.CON:CON.1(Core),AUTH.CON CULT.02 ECON.16,AUTH.CON,,0,,1,
+535,S1.b/Common/1,likert5,0,200,A,10 baselines,10,4,0,AUTH.PH,,,,S1.b~1,S1.b~1,,,AUTH.PH:PH.1(Core) AUTH.PH:PH.6(Contradictory),AUTH.PH,AUTH.PH,S1.b/Clarify/1,0,S1.b/Clarify/1,1,
+536,S1.b/Clarify/1,likert5,1,,C,,1,0,0,,,,,,,,S1.b~1,,,,S1.b/Common/1,1,,0,yes
+537,S1.c/Common/1,single,0,201,A,10 baselines,10,10,6,AUTH.PA AUTH.RD ECON.11 ECON.07 ECON.12 AUTH.MIN ECON.16 ECON.06 AUTH.CL,,,,S1.c~1,S1.c~1,,,AUTH.CL:ECON.02.576(Core) AUTH.MIN:MIN.10(Contradictory) AUTH.MIN:MIN.2(Core) AUTH.PA:PA.12(Contradictory) AUTH.PA:PA.2(Core) ECON.04:ECON.04.675(Typical) ECON.05:ECON.05.717(Typical) ECON.06:ECON.06.752(Core) ECON.06:ECON.06.753(Contradictory) ECON.07:ECON.07.792(Core) ECON.07:ECON.07.793(Contradictory) ECON.08:ECON.08.839(Core) ECON.08:ECON.08.840(Contradictory) ECON.10:ECON.10.938(Contradictory) ECON.11:ECON.11.980(Core) ECON.11:ECON.11.981(Contradictory) ECON.12:ECON.12.1024(Core) ECON.12:ECON.12.1025(Contradictory) ECON.13:ECON.13.1074(Contradictory) ECON.16:ECON.16.1175(Core),AUTH.RD ECON.04 ECON.06 ECON.12,AUTH.CL AUTH.MIN AUTH.PA AUTH.RD ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.10 ECON.11 ECON.12 ECON.13 ECON.16,,0,S1.c/Clarify/1,1,
+538,S1.c/Clarify/1,single,1,,C,,6,0,0,,0,0,240,,,S1.c~2 under S1.c~1,,AUTH.MIN:MIN.2(Core),,AUTH.MIN,,0,,0,
+539,S1.c/D08/state,single,0,546,A,10 baselines,10,2,0,ECON.07,,,,S1.c~3,S1.c~3,,,,AUTH.PA ECON.04 ECON.07,AUTH.PA ECON.07,,0,,1,
+540,S1.d.body/Common/1,likert5,0,202,A,10 baselines,10,7,3,AUTH.LL AUTH.RL,,,,,,,S1.d.body~1,AUTH.LL:LL.1(Core) AUTH.RL:RL.1(Core),AUTH.LL,AUTH.LL AUTH.RL,S1.d.body/D07b/principle,1,S1.d.body/Common/1/Detail,0,
+541,S1.d.body/Common/1/Detail,likert5,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+542,S1.d.body/D07b/principle,likert5,0,426,A,wider sets,10,0,0,AUTH.LL SOC.01,1,5,382,S1.d.body~1,S1.d.body~1,,,AUTH.LL:LL.8(Typical) SOC.01:SOC.01.189(Typical),AUTH.LL,AUTH.LL SOC.01,S1.d.body/Common/1 T6,2,,1,
+543,S1.d.labor/Common/1,likert5,0,203,B,,10,0,0,,0,0,382,S1.d.labor~2,S1.d.labor~2,,,,AUTH.LL,AUTH.LL,S1.d.labor/Common/1/Detail,0,S1.d.labor/Common/1/Detail,1,
+544,S1.d.labor/Common/1/Detail,likert5,1,,D,,7,0,0,,,,,,,,,,,,S1.d.labor/Common/1,0,,0,yes
+545,S1.d.labor/D07j/control,likert5,0,516,A,10 baselines,10,4,0,AUTH.LL,,,,S1.d.labor~1,S1.d.labor~1,,,AUTH.LL:LL.1(Core),AUTH.LL,AUTH.LL,,0,,1,
+546,S1.e/Common/1,likert5,0,204,B,,10,0,0,,0,0,382,S1.e~1,S1.e~1,,,,,,,0,S1.e/Common/1/Priority,1,yes
+547,S1.e/Common/2,likert5,0,205,A,10 baselines,10,7,4,AUTH.SL,,,,S1.e~2,S1.e~2,,,AUTH.SL:SL.2(Core),AUTH.SL,AUTH.SL,,0,S1.e/Common/1/Priority,1,
+548,S1.e/Common/3,likert5,0,207,A,10 baselines,10,10,1,AUTH.REP,,,,S1.e~3,S1.e~3,,,AUTH.REP:REP.1(Core) AUTH.REP:REP.2(Core),AUTH.REP,AUTH.REP,S1.e/D07g/private-dependence,1,S1.e/Common/1/Priority,1,
+549,S1.e/07/default,likert5,0,208,B,,10,0,0,,0,0,382,S1.e~4,S1.e~4,,,AUTH.CL:CL.2(Typical),,AUTH.CL,,0,,1,
+550,S1.e/Common/1/Priority,multi,1,,D,,6,0,0,,,,,,,,,,,,,0,,0,yes
+551,S1.e/D07b/freedom-default,likert5,0,427,A,10 baselines,10,2,0,AUTH.CL,,,,S1.e~5,S1.e~5,,,AUTH.CL:CL.1(Core),AUTH.CL AUTH.SL,AUTH.CL AUTH.SL,,0,,1,
+552,S1.e/D07g/private-dependence,likert5,0,489,A,10 baselines,10,2,0,AUTH.REP,,,,,,,,AUTH.REP:REP.3(Typical),AUTH.REP,AUTH.REP,S1.e/Common/3,1,,0,
+553,S1.e/D07i/public-duty,likert5,0,513,A,10 baselines,10,9,0,AUTH.SL,,,,S1.e~6,S1.e~6,,,AUTH.SL:NEW:AUTH.SL:public-duty(Core),AUTH.SL,AUTH.SL,,0,,1,
+554,S1.f/Common/1,single,0,209,A,10 baselines,10,6,2,AUTH.MIN AUTH.CL,,,,S1.f~1,S1.f~1,,,AUTH.CL:ECON.02.576(Core) AUTH.MIN:MIN.2(Core) AUTH.MIN:MIN.3(Typical) AUTH.MIN:MIN.6(Core),AUTH.LL AUTH.MIN ECON.04,AUTH.CL AUTH.LL AUTH.MIN,,0,S1.f/Clarify/1 S1.f/Common/1/Conditions,1,
+555,S1.f/Common/2,likert5,0,210,B,,10,0,0,,0,0,382,S1.f~2,S1.f~2,,,AUTH.MIN:MIN.3(Typical),AUTH.MIN,AUTH.MIN,,0,S1.f/Common/2/Duty,1,
+556,S1.f/Common/3,likert5,0,211,A,wider sets,10,0,0,AUTH.MIN,0,14,382,S1.f~3,S1.f~3,,,AUTH.MIN:MIN.4(Typical),,AUTH.MIN,,0,S1.f/Common/3/Duty,1,
+557,S1.f/Common/4,likert5,0,212,B,,10,0,0,,0,0,382,S1.f~4,S1.f~4,,,AUTH.CL:ECON.02.564(Typical),AUTH.MIN,AUTH.CL,S1.f/Cases/1 S1.f/Cases/2,2,S1.f/Clarify/1 S1.f/Common/4/Duty,1,
+558,S1.f/Clarify/2,likert5,0,213,A,wider sets,10,0,0,AUTH.MIN,0,13,382,S1.f~5,S1.f~5,,,AUTH.MIN:MIN.5(Typical),,AUTH.MIN,,0,S1.f/Clarify/2/Duty,1,
+559,S1.f/Explore/1,likert5,0,214,B,,10,0,0,,0,0,382,S1.f~6,S1.f~6,,,,AUTH.MIN,,,0,S1.f/Explore/1/Duty,1,
+560,S1.f/Explore/2,likert5,0,215,A,10 baselines,10,2,2,AUTH.MIN,,,,S1.f~7,S1.f~7,,,AUTH.SL:SL.7(Typical),AUTH.MIN,AUTH.MIN AUTH.SL,,0,S1.f/Explore/2/Duty,1,
+561,S1.f/Cases/1,likert5,0,523,C,,10,0,0,,,,,,,,S1.f~4,,,,S1.f/Common/4,1,,0,yes
+562,S1.f/Cases/2,likert5,0,255,C,,10,0,0,,,,,,,,S1.f~4,,,,S1.f/Common/4,1,,0,yes
+563,S1.f/Clarify/1,single,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+564,S1.f/Common/2/Duty,likert5,1,,D,,5,0,0,,,,,,,,,,,,,0,,0,yes
+565,S1.f/Common/3/Duty,likert5,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+566,S1.f/Common/4/Duty,likert5,1,,D,,6,0,0,,,,,,,,,,,,,0,,0,yes
+567,S1.f/Clarify/2/Duty,likert5,1,,D,,5,0,0,,,,,,,,,,,,,0,,0,yes
+568,S1.f/Explore/1/Duty,likert5,1,,D,,6,0,0,,,,,,,,,,,,,0,,0,yes
+569,S1.f/Explore/2/Duty,likert5,1,,D,,3,0,0,,,,,,,,,,,,,0,,0,yes
+570,S1.f/Common/1/Conditions,multi,1,,A,10 baselines,6,2,0,AUTH.MIN,,,,,,,,,AUTH.MIN,AUTH.MIN,,0,,0,
+571,S1.f/Repair/environment-tax,likert5,0,381,B,,10,0,0,,,,,S1.f~8,S1.f~8,,,,,,,0,,1,yes
+572,S1.f/Repair/environment-provision,likert5,0,382,B,,10,0,0,,,,,S1.f~9,S1.f~9,,,,,,,0,,1,yes
+573,S1.f/Repair/environment-regulation,likert5,0,383,B,,10,0,0,,,,,S1.f~10,S1.f~10,,,,,,,0,,1,yes
+574,S2.a/Common/1,multi,0,216,A,10 baselines,10,8,0,AUTH.CIV AUTH.CL AUTH.SL AUTH.RL,,,,,,,,AUTH.AUTH:AUTH.9(Typical) AUTH.CIV:CIV.1(Core) AUTH.CL:CL.8(Typical) AUTH.RL:RL.14(Typical) AUTH.SL:SL.18(Typical) ECON.08:ECON.08.844(Typical),,AUTH.CIV AUTH.CL AUTH.RL AUTH.SL ECON.08,P7a P7b,2,,0,
+575,S2.a/Clarify/1,likert5,0,316,A,10 baselines,10,9,0,AUTH.CIV AUTH.CL AUTH.SL AUTH.RL,,,,S2.a~1,S2.a~1,,,AUTH.AUTH:AUTH.9(Typical) AUTH.CIV:CIV.1(Core) AUTH.CL:CL.8(Typical) AUTH.RL:RL.14(Typical) AUTH.SL:SL.18(Typical),AUTH.CIV,AUTH.AUTH AUTH.CIV AUTH.CL AUTH.RL AUTH.SL,,0,,1,
+576,S2.a/D07e/regeneration,likert5,0,485,B,,10,0,0,,0,0,382,S2.a~2,S2.a~2,,,AUTH.FAS:FAS.15(Typical),,AUTH.FAS,,0,,1,
+577,S2.b/Common/1,single,0,217,B,,10,0,0,,0,0,382,S2.b~1,S2.b~1,,,AUTH.CIV:CIV.2(Typical),,AUTH.CIV,,0,,1,
+578,S2.c/Common/1,multi,0,218,A,10 baselines,10,6,0,AUTH.CIV,,,,,,,,AUTH.CIV:CIV.3(Typical),,AUTH.CIV,,0,,0,
+579,S2.c/Repair/access-response,single,0,384,B,,10,0,0,,,,,S2.c~2,S2.c~2,,,,,,,0,,1,yes
+580,S2.c/Repair/traffic-response,single,0,385,B,,10,0,0,,,,,S2.c~3,S2.c~3,,,,,,,0,,1,yes
+581,S2.c/D07b/viewpoint,likert5,0,430,A,wider sets,10,0,0,AUTH.CIV,1,0,382,S2.c~1,S2.c~1,,,AUTH.CIV:CIV.3(Typical),,AUTH.CIV,,0,,1,
+582,S2.d/Common/1,single,0,220,B,,10,0,0,,0,0,382,S2.d~1,S2.d~1,,,AUTH.AUTH:AUTH.3(Typical) AUTH.CIV:CIV.4(Typical) AUTH.RD:RD.4(Typical),,AUTH.AUTH AUTH.CIV AUTH.RD ECON.13 ECON.17,,0,S2.d/Explore/1,1,
+583,S2.d/Explore/1,single,1,,C,,2,0,0,,0,0,64,,,S2.d~2 under S2.d~1,,ECON.13:ECON.13.1070(Typical) ECON.17:ECON.17.1207(Typical),,ECON.13 ECON.17,,0,,0,
+584,S3.a/Common/1,likert5,0,221,A,10 baselines,10,6,6,AUTH.CIV,,,,S3.a~1,S3.a~1,,,AUTH.CIV:CIV.5(Typical) AUTH.CL:CL.9(Typical) AUTH.MIN:MIN.9(Typical),AUTH.CIV,AUTH.CIV AUTH.CL AUTH.MIN,,0,S3.a/Common/1/Detail,1,
+585,S3.a/Common/1/Detail,likert5,1,,C,,10,0,0,,,,,,,S3.a~2 under S3.a~1,,,,,,0,,0,yes
+586,S3.a/Common/2,likert5,0,222,A,10 baselines,10,6,0,AUTH.CIV,,,,S3.a~3,S3.a~3,,,AUTH.CIV:CIV.5(Typical) AUTH.CL:CL.9(Typical),AUTH.CIV,AUTH.CIV AUTH.CL,,0,,1,
+587,S3.a/Common/3,likert5,0,223,A,10 baselines,10,6,0,AUTH.CIV,,,,S3.a~4,S3.a~4,,,AUTH.CIV:CIV.5(Typical) AUTH.CL:CL.9(Typical) AUTH.MIN:MIN.9(Typical),AUTH.CIV,AUTH.CIV AUTH.CL AUTH.MIN,,0,,1,
+588,S3.b/Common/1,single,0,224,A,10 baselines,10,8,0,AUTH.CIV,,,,S3.b~1,S3.b~1,,,AUTH.CIV:CIV.6(Typical) AUTH.RL:RL.15(Typical),AUTH.CIV,AUTH.CIV AUTH.RL,,0,,1,
+589,S3.b/Cases/1,likert5,0,306,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+590,S3.b/Cases/2,likert5,0,30,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+591,S3.b/Clarify/1,single,0,317,A,10 baselines,10,8,0,AUTH.CIV,,,,S3.b~2,S3.b~2,,,AUTH.CIV:CIV.6(Typical) AUTH.RL:RL.15(Typical),AUTH.CIV,AUTH.CIV AUTH.RL,,0,,1,
+592,S3.c/Common/1,single,0,225,B,,10,0,0,,0,0,382,S3.c~1,S3.c~1,,,AUTH.CL:CL.7(Typical) AUTH.CL:ECON.02.578(Typical),,AUTH.CL,,0,S3.c/Common/1/Conditions,1,
+593,S3.c/Common/2,likert5,0,226,A,wider sets,10,0,0,AUTH.SL,0,14,382,S3.c~2,S3.c~2,,,AUTH.SL:SL.9(Typical),,AUTH.SL,,0,,1,
+594,S3.c/Common/1/Conditions,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+595,S3.d/Common/1,single,0,227,A,10 baselines,10,3,1,AUTH.RL,,,,S3.d~1,S3.d~1,,,AUTH.MIN:MIN.13(Typical) AUTH.RL:ECON.19.1275(Core) ECON.13:ECON.13.1075(Core),AUTH.RL,AUTH.MIN AUTH.RL ECON.13,,0,S3.d/Explore/1 S3.d/Repair/welfare S3.d/Repair/moral S3.d/Repair/public,1,
+596,S3.d/Explore/1,likert5,1,,D,,3,0,0,,0,0,101,,,,,ECON.13:ECON.13.1075(Core),,,,0,,0,
+597,S3.d/Repair/defense,single,0,386,B,,10,0,0,,,,,S3.d~2,S3.d~2,,,,,,,0,,1,yes
+598,S3.d/Repair/fraud,single,0,387,B,,10,0,0,,,,,S3.d~3,S3.d~3,,,,,,,0,,1,yes
+599,S3.d/Repair/welfare,single,1,,A,wider sets,5,0,0,AUTH.RL,0,3,162,,,S3.d~4 under S3.d~1,,AUTH.RL:ECON.19.1275(Core) ECON.13:ECON.13.1075(Core),AUTH.RL,AUTH.RL ECON.13,,0,,0,
+600,S3.d/Repair/moral,single,1,,A,10 baselines,5,1,0,AUTH.RL,,,,,,S3.d~5 under S3.d~1,,AUTH.RL:ECON.19.1275(Core) ECON.13:ECON.13.1075(Core),AUTH.RL,AUTH.RL ECON.13,,0,,0,
+601,S3.d/Repair/public,single,1,,A,wider sets,5,0,0,AUTH.RL,0,3,162,,,S3.d~6 under S3.d~1,,AUTH.RL:ECON.19.1275(Core) ECON.13:ECON.13.1075(Core),AUTH.RL,AUTH.RL ECON.13,,0,,0,
+602,S3.d/D07b/only-defense,likert5,0,429,A,10 baselines,10,1,0,AUTH.RL,,,,,,,,AUTH.MIN:MIN.13(Typical),AUTH.RL,AUTH.MIN AUTH.RL,,0,,0,
+603,S3.e/Common/1,likert5,0,229,A,wider sets,10,0,0,SOC.03,1,0,382,S3.e~1,S3.e~1,,,,SOC.03,SOC.03,,0,,1,
+604,S3.e/Common/2,single,0,230,E,,10,0,0,,0,0,382,,,,,,,,,0,SO-08/Explore/1,0,yes
+605,S3.e/Repair/sanction-range,single,0,389,B,,10,0,0,,,,,S3.e~2,S3.e~2,,,,,,,0,,1,yes
+606,S4.a/Common/1,single,0,231,A,10 baselines,10,10,0,AUTH.PAT,,,,S4.a~1,S4.a~1,,,AUTH.PAT:PAT.3(Core) AUTH.RL:RL.13(Typical),AUTH.PAT,AUTH.PAT AUTH.RL,S4.a/Cases/1 S4.a/Cases/2 S4.a/Clarify/1,3,S4.a/Clarify/1,1,
+607,S4.a/Cases/1,likert5,0,179,C,,10,0,0,,,,,,,,S4.a~1,,,,S4.a/Common/1,1,,0,yes
+608,S4.a/Cases/2,likert5,0,459,C,,10,0,0,,0,0,382,,,,S4.a~1,,AUTH.PAT,AUTH.PAT,S4.a/Common/1,1,,0,
+609,S4.a/Clarify/1,likert5,1,,C,,6,0,0,,,,,,,,S4.a~1,,AUTH.PAT,,S4.a/Common/1,1,,0,
+610,S4.b/Common/1,likert5,0,232,A,10 baselines,10,10,2,AUTH.MOR,,,,S4.b~1,S4.b~1,,,AUTH.MOR:MOR.1(Core) AUTH.MOR:MOR.2(Core) AUTH.RL:RL.9(Typical),AUTH.MOR,AUTH.MOR AUTH.RL,,0,S4.b/Common/1/Detail,1,
+611,S4.b/Common/1/Detail,likert5,1,,A,wider sets,2,0,0,AUTH.SL AUTH.RL AUTH.CL,1,4,55,,,S4.b~2 under S4.b~1,,AUTH.RL:RL.9(Typical),AUTH.CL AUTH.SL,AUTH.CL AUTH.RL,,0,,0,
+612,S4.c/Common/1,single,0,233,A,10 baselines,10,6,1,AUTH.SL SOC.02,,,,S4.c~1,S4.c~1,,,AUTH.CL:CL.3(Typical) AUTH.SL:SL.1(Core) AUTH.SL:SL.12(Contradictory) CULT.07:CULT.07.633(Typical) OUT.01:OUT.01.236(Typical) SOC.02:SOC.02.250(Typical),AUTH.SL,AUTH.CL AUTH.SL CULT.07 OUT.01 SOC.02,,0,S4.c/Common/1/Conditions,1,
+613,S4.c/Common/1/Conditions,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+614,S5a.a/Common/1,single,0,234,A,10 baselines,10,10,1,AUTH.AUTH AUTH.RD AUTH.CD AUTH.EA SOC.04 ECON.03 AUTH.SL ECON.04 CULT.07 AUTH.OP CULT.02 OUT.01 AUTH.CL ECON.17 OUT.03 AUTH.FAS,,,,S5a.a~1,S5a.a~1,,,AUTH.AUTH:AUTH.7(Core) AUTH.CD:CD.13(Contradictory) AUTH.CD:CD.3(Core) AUTH.CL:CL.13(Typical) AUTH.EA:EA.1(Core) AUTH.EA:EA.2(Core) AUTH.FAS:FAS.14(Contradictory) AUTH.FAS:FAS.5(Core) AUTH.OP:OP.2(Core) AUTH.RD:RD.1(Core) AUTH.SL:SL.17(Typical) CULT.02:CULT.02.374(Core) CULT.03:CULT.03.449(Typical) CULT.05:CULT.05.547(Typical) CULT.07:CULT.07.627(Core) ECON.03:ECON.03.626(Core) ECON.03:ECON.03.627(Contradictory) ECON.04:ECON.04.675(Typical) ECON.04:ECON.04.677(Core) ECON.04:ECON.04.678(Contradictory) ECON.05:ECON.05.719(Typical) ECON.17:ECON.17.1210(Core) OUT.03:OUT.03.326(Typical) OUT.08:OUT.08.507(Typical) SOC.04:SOC.04.361(Core),AUTH.ABS AUTH.AUTH AUTH.CD AUTH.CIV AUTH.CL AUTH.CM AUTH.CON AUTH.DD AUTH.DEF AUTH.EA AUTH.FAS AUTH.FED AUTH.HUM AUTH.INT AUTH.LL AUTH.MIN AUTH.MOR AUTH.OP AUTH.PA AUTH.PAT AUTH.PER AUTH.PH AUTH.RC AUTH.RD AUTH.REP AUTH.RES AUTH.REST AUTH.RET AUTH.RL AUTH.SEC AUTH.SL AUTH.SOV AUTH.SUB AUTH.TEC AUTH.THEO CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 CULT.08 CULT.09 CULT.10 ECON.01 ECON.03 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07 OUT.08 OUT.10 OUT.11 OUT.12 OUT.13 OUT.14 OUT.15 SOC.01 SOC.02 SOC.03 SOC.04,AUTH.AUTH AUTH.CD AUTH.CL AUTH.EA AUTH.FAS AUTH.OP AUTH.RD AUTH.SL CULT.02 CULT.03 CULT.05 CULT.07 ECON.03 ECON.04 ECON.05 ECON.17 OUT.01 OUT.03 OUT.08 SOC.03 SOC.04,S5a.c/Common/1,1,S5a.a/D08b/rivals,1,
+615,S5a.a/D08b/rivals,single,1,,A,10 baselines,1,1,0,AUTH.AUTH,,,,,,S5a.a~2 under S5a.a~1,,,AUTH.ABS AUTH.AUTH AUTH.CD AUTH.CIV AUTH.CL AUTH.CM AUTH.CON AUTH.DD AUTH.DEF AUTH.EA AUTH.FED AUTH.HUM AUTH.INT AUTH.LL AUTH.MIN AUTH.MOR AUTH.OP AUTH.PA AUTH.PAT AUTH.PER AUTH.PH AUTH.RC AUTH.RD AUTH.REP AUTH.RES AUTH.REST AUTH.RET AUTH.RL AUTH.SEC AUTH.SL AUTH.SOV AUTH.SUB AUTH.TEC AUTH.THEO CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 CULT.08 CULT.09 CULT.10 ECON.01 ECON.03 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07 OUT.08 OUT.10 OUT.11 OUT.12 OUT.13 OUT.14 OUT.15 SOC.01 SOC.02 SOC.04,AUTH.AUTH,,0,,0,
+616,S5a.b/Common/1,single,0,235,A,10 baselines,10,9,0,AUTH.AUTH AUTH.CD AUTH.EA AUTH.RD AUTH.OP SOC.04 AUTH.SL ECON.17 OUT.01 CULT.02 AUTH.CL ECON.03 CULT.07 OUT.03 ECON.04,,,,S5a.b~1,S5a.b~1,,,AUTH.AUTH:AUTH.7(Core) AUTH.CD:CD.13(Contradictory) AUTH.CD:CD.3(Core) AUTH.EA:EA.2(Core) AUTH.FAS:FAS.14(Contradictory) AUTH.FAS:FAS.5(Core) AUTH.OP:OP.2(Core) AUTH.RD:RD.1(Core) ECON.05:ECON.05.719(Typical) OUT.03:OUT.03.326(Typical),AUTH.ABS AUTH.AUTH AUTH.CD AUTH.CIV AUTH.CL AUTH.CM AUTH.CON AUTH.DD AUTH.DEF AUTH.EA AUTH.FED AUTH.HUM AUTH.INT AUTH.LL AUTH.MIN AUTH.MOR AUTH.OP AUTH.PA AUTH.PAT AUTH.PER AUTH.PH AUTH.RC AUTH.RD AUTH.REP AUTH.RES AUTH.REST AUTH.RET AUTH.RL AUTH.SEC AUTH.SL AUTH.SOV AUTH.SUB AUTH.TEC AUTH.THEO CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 CULT.08 CULT.09 CULT.10 ECON.01 ECON.03 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07 OUT.08 OUT.10 OUT.11 OUT.12 OUT.13 OUT.14 OUT.15 SOC.01 SOC.02 SOC.03 SOC.04,AUTH.AUTH AUTH.CD AUTH.CL AUTH.EA AUTH.FAS AUTH.OP AUTH.RD AUTH.SL CULT.02 CULT.07 ECON.03 ECON.04 ECON.05 ECON.17 OUT.01 OUT.03 SOC.04,,0,,1,
+617,S5a.c/Common/1,single,0,237,A,10 baselines,10,9,1,AUTH.CD AUTH.AUTH AUTH.RD AUTH.EA ECON.17 SOC.04 AUTH.SL AUTH.CL ECON.04 AUTH.OP ECON.03 OUT.01 CULT.02 CULT.07 OUT.03,,,,S5a.c~1,S5a.c~1,,,AUTH.AUTH:AUTH.7(Core) AUTH.CD:CD.13(Contradictory) AUTH.CD:CD.3(Core) AUTH.EA:EA.2(Core) AUTH.FAS:FAS.14(Contradictory) AUTH.OP:OP.2(Core) AUTH.RD:RD.2(Core) ECON.03:ECON.03.626(Core) ECON.04:ECON.04.675(Typical) ECON.04:ECON.04.677(Core) ECON.05:ECON.05.719(Typical) OUT.03:OUT.03.326(Typical),AUTH.ABS AUTH.AUTH AUTH.CD AUTH.CIV AUTH.CL AUTH.CM AUTH.CON AUTH.DD AUTH.DEF AUTH.EA AUTH.FED AUTH.HUM AUTH.INT AUTH.LL AUTH.MIN AUTH.MOR AUTH.OP AUTH.PA AUTH.PAT AUTH.PER AUTH.PH AUTH.RC AUTH.RD AUTH.REP AUTH.RES AUTH.REST AUTH.RET AUTH.RL AUTH.SEC AUTH.SL AUTH.SOV AUTH.SUB AUTH.TEC AUTH.THEO CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 CULT.08 CULT.09 CULT.10 ECON.01 ECON.03 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07 OUT.08 OUT.10 OUT.11 OUT.12 OUT.13 OUT.14 OUT.15 SOC.01 SOC.02 SOC.03 SOC.04,AUTH.AUTH AUTH.CD AUTH.CL AUTH.EA AUTH.FAS AUTH.OP AUTH.RD AUTH.SL CULT.02 CULT.07 ECON.03 ECON.04 ECON.05 ECON.17 OUT.01 OUT.03 SOC.04,S5a.a/Common/1,1,S5a.c/Clarify/1,1,
+618,S5a.c/Clarify/1,likert5,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+619,S5a.d/Common/1,multi,0,238,A,10 baselines,10,1,0,AUTH.AUTH,,,,S5a.d~1,S5a.d~1,,,,AUTH.AUTH SOC.03,AUTH.AUTH,,0,,1,
+620,S5a.d/D07b/one-party,likert5,0,431,A,10 baselines,10,10,0,AUTH.OP AUTH.CD AUTH.RD AUTH.SL ECON.17 OUT.01 CULT.02 AUTH.CL ECON.03 SOC.04 CULT.07 ECON.04,,,,S5a.d~2,S5a.d~2,,,AUTH.CL:CL.13(Typical) AUTH.OP:OP.1(Core) ECON.04:ECON.04.678(Contradictory),AUTH.ABS AUTH.AUTH AUTH.CD AUTH.CIV AUTH.CL AUTH.CM AUTH.CON AUTH.DD AUTH.DEF AUTH.EA AUTH.FED AUTH.HUM AUTH.INT AUTH.LL AUTH.MIN AUTH.MOR AUTH.PA AUTH.PAT AUTH.PER AUTH.PH AUTH.RC AUTH.RD AUTH.REP AUTH.RES AUTH.REST AUTH.RET AUTH.RL AUTH.SEC AUTH.SL AUTH.SOV AUTH.SUB AUTH.TEC AUTH.THEO CULT.01 CULT.02 CULT.03 CULT.04 CULT.05 CULT.06 CULT.07 CULT.08 CULT.09 CULT.10 ECON.01 ECON.03 ECON.04 ECON.05 ECON.06 ECON.07 ECON.08 ECON.09 ECON.10 ECON.11 ECON.12 ECON.13 ECON.14 ECON.15 ECON.16 ECON.17 OUT.01 OUT.02 OUT.03 OUT.04 OUT.05 OUT.06 OUT.07 OUT.08 OUT.10 OUT.11 OUT.12 OUT.13 OUT.14 OUT.15 SOC.01 SOC.02 SOC.03 SOC.04,AUTH.CD AUTH.CL AUTH.OP AUTH.RD AUTH.SL CULT.02 CULT.07 ECON.03 ECON.04 ECON.17 OUT.01 SOC.03 SOC.04,,0,,1,
+621,S5a.e/Common/1,single,0,239,A,wider sets,10,0,0,ECON.08,3,50,382,S5a.e~1,S5a.e~1,,,ECON.08:ECON.08.841(Core) ECON.08:ECON.08.842(Contradictory),,ECON.08,,0,S5a.e/Explore/1,1,
+622,S5a.e/Explore/1,single,1,,C,,7,0,0,,,,,,,S5a.e~2 under S5a.e~1,,,,,,0,,0,yes
+623,S5b.a/Common/1,single,0,240,A,10 baselines,10,9,1,AUTH.CON AUTH.REP AUTH.CL CULT.01 CULT.02,,,,S5b.a~1,S5b.a~1,,,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.CON:CON.8(Contradictory) AUTH.REP:REP.7(Typical) CULT.01:CULT.01.340(Typical) CULT.02:CULT.02.372(Core) CULT.02:CULT.02.373(Contradictory),AUTH.CON,AUTH.AUTH AUTH.CL AUTH.CON AUTH.REP CULT.01 CULT.02,P2a P2b,2,S5b.a/Common/1/Conditions,1,
+624,S5b.a/Common/2,single,0,241,A,10 baselines,10,9,1,AUTH.CON AUTH.REP AUTH.CL CULT.01 CULT.02,,,,S5b.a~2,S5b.a~2,,,AUTH.AUTH:AUTH.8(Typical) AUTH.CL:ECON.02.577(Core) AUTH.CON:CON.2(Core) AUTH.CON:CON.8(Contradictory) AUTH.REP:REP.7(Typical) CULT.01:CULT.01.340(Typical) CULT.02:CULT.02.372(Core) CULT.02:CULT.02.373(Contradictory),AUTH.CON,AUTH.AUTH AUTH.CL AUTH.CON AUTH.REP CULT.01 CULT.02,P6a P6b,2,S5b.a/Common/2/Conditions,1,
+625,S5b.a/Common/1/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+626,S5b.a/Common/2/Conditions,multi,1,,D,,1,0,0,,,,,,,,,,,,,0,,0,yes
+627,S5b.a/D07b/ruler-limits,likert5,0,432,A,10 baselines,10,9,0,AUTH.CON AUTH.CL CULT.02,,,,S5b.a~3,S5b.a~3,,,AUTH.SL:SL.9(Typical) CULT.01:CULT.01.340(Typical),AUTH.CL AUTH.CON CULT.02,AUTH.CL AUTH.CON AUTH.SL CULT.01 CULT.02,,0,,1,
+628,S5b.a/D07g/movement,likert5,0,490,A,10 baselines,10,9,0,AUTH.CON AUTH.CL CULT.02,,,,S5b.a~4,S5b.a~4,,,AUTH.FAS:FAS.16(Typical),AUTH.CL AUTH.CON CULT.02,AUTH.CL AUTH.CON AUTH.FAS CULT.02,,0,,1,
+629,S5b.a/D07g/party,likert5,0,501,B,,10,0,0,,0,0,382,S5b.a~5,S5b.a~5,,,ECON.08:ECON.08.843(Typical),,ECON.08,,0,,1,
+630,S5b.b/Common/1,single,0,242,A,10 baselines,10,10,1,AUTH.CM AUTH.ABS,,,,S5b.b~1,S5b.b~1,,,AUTH.ABS:ABS.1(Core) AUTH.ABS:ABS.2(Core) AUTH.ABS:ABS.3(Core) AUTH.ABS:ABS.4(Core) AUTH.ABS:ABS.5(Typical) AUTH.ABS:ABS.9(Contradictory) AUTH.CM:CM.1(Core) AUTH.CM:CM.2(Core) AUTH.CM:CM.6(Contradictory),AUTH.ABS,AUTH.ABS AUTH.CM,,0,S5b.c/D08/royal,1,
+631,S5b.c/Common/1,single,0,243,A,10 baselines,10,1,0,AUTH.CM AUTH.ABS,,,,S5b.c~1,S5b.c~1,,,AUTH.ABS:ABS.1(Core) AUTH.ABS:ABS.2(Core) AUTH.ABS:ABS.3(Core) AUTH.ABS:ABS.4(Core) AUTH.ABS:ABS.9(Contradictory) AUTH.CM:CM.2(Core) AUTH.CM:CM.6(Contradictory),AUTH.ABS,AUTH.ABS AUTH.CM,,0,,1,
+632,S5b.c/D07k/monarch-review,likert5,0,527,A,wider sets,10,0,0,AUTH.ABS,1,0,382,,,,,AUTH.ABS:ABS.4(Core),AUTH.ABS,AUTH.ABS,,0,,0,
+633,S5b.c/D08/royal,single,1,,A,wider sets,1,0,0,AUTH.ABS,1,0,30,,,,,,AUTH.ABS,,,0,,0,
+634,S5b.d.appointments/Common/1,single,0,245,A,10 baselines,10,10,0,AUTH.PER,,,,S5b.d.appointments~1,S5b.d.appointments~1,,,AUTH.OP:OP.3(Typical) AUTH.PER:PER.1(Core),,AUTH.OP AUTH.PER,,0,,1,
+635,S5b.d.policy/Common/1,single,0,246,A,10 baselines,10,10,0,AUTH.PER,,,,S5b.d.policy~1,S5b.d.policy~1,,,AUTH.PER:PER.2(Core),,AUTH.PER,,0,,1,
+636,S5b.e/Common/1,single,0,247,B,,10,0,0,,0,0,382,S5b.e~1,S5b.e~1,,,AUTH.CIV:CIV.7(Typical),,AUTH.CIV,S5b.e/Cases/1 S5b.e/Cases/2,2,S5b.e/Clarify/1,1,
+637,S5b.e/Cases/1,single,0,483,C,,10,0,0,,,,,,,,S5b.e~1,,,,S5b.e/Common/1,1,,0,yes
+638,S5b.e/Cases/2,single,0,206,C,,10,0,0,,,,,,,,S5b.e~1,,,,S5b.e/Common/1,1,,0,yes
+639,S5b.e/Clarify/1,likert5,1,,D,,4,0,0,,,,,,,,,,,,,0,,0,yes
+640,S5b.f/Common/1,single,0,248,A,wider sets,10,0,0,AUTH.REP,1,2,382,S5b.f~1,S5b.f~1,,,AUTH.CON:CON.3(Typical) AUTH.REP:REP.6(Typical),AUTH.CON AUTH.REP,AUTH.CON AUTH.REP,,0,S5b.f/Common/1/Conditions,1,
+641,S5b.f/Common/2,likert5,0,249,B,,10,0,0,,0,0,382,S5b.f~2,S5b.f~2,,,AUTH.CON:CON.3(Typical),AUTH.CON,AUTH.CON,,0,,1,
+642,S5b.f/Common/1/Conditions,multi,1,,D,,2,0,0,,,,,,,,,,,,,0,,0,yes
+643,S5b.f/D07k/challenge,likert5,0,525,A,10 baselines,10,1,0,AUTH.REP,,,,S5b.f~3,S5b.f~3,,,AUTH.REP:REP.6(Typical),AUTH.REP,AUTH.REP,,0,,1,
+644,S6.a/Common/1,likert5,0,250,B,,10,0,0,,0,0,382,S6.a~1,S6.a~1,,,ECON.14:ECON.14.1107(Typical),,ECON.14,,0,S6.a/Clarify/1,1,
+645,S6.a/Common/2,likert5,0,251,A,10 baselines,10,3,1,OUT.10 ECON.11,,,,S6.a~2,S6.a~2,,,ECON.08:ECON.08.845(Core) ECON.11:ECON.11.982(Typical) OUT.10:OUT.10.555(Core),,ECON.08 ECON.11 OUT.10,S6.a/Repair/preferred-route,1,S6.a/Clarify/1,1,
+646,S6.a/Common/3,likert5,0,252,B,,10,0,0,,0,0,382,S6.a~3,S6.a~3,,,,,,,0,S6.a/Clarify/1,1,yes
+647,S6.a/Clarify/1,likert5,1,,C,,2,0,0,,0,0,60,,,S6.a~4 under S6.a~1,,ECON.14:ECON.14.1107(Typical),,,,0,,0,
+648,S6.a/Repair/preferred-route,single,0,390,A,10 baselines,10,9,0,OUT.10 ECON.04,,,,S6.a~5,S6.a~5,,,ECON.04:ECON.04.679(Typical) ECON.08:ECON.08.845(Core) ECON.11:ECON.11.982(Typical) OUT.08:OUT.08.503(Typical) OUT.10:OUT.10.555(Core) SOC.04:SOC.04.360(Typical),ECON.04 OUT.10,ECON.04 ECON.08 ECON.11 OUT.08 OUT.10 SOC.04,S6.a/Common/2,1,,1,
+649,S6.b/Common/1,likert5,0,253,B,,10,0,0,,0,0,382,S6.b~1,S6.b~1,,,,,,,0,S6.b/Explore/1,1,yes
+650,S6.b/Common/2,likert5,0,254,A,10 baselines,10,3,2,ECON.03 OUT.01,,,,S6.b~2,S6.b~2,,,ECON.03:ECON.03.628(Core) ECON.04:ECON.04.679(Typical) ECON.12:ECON.12.1026(Typical) OUT.01:OUT.01.213(Typical),OUT.01,ECON.03 ECON.04 ECON.12 OUT.01,,0,S6.b/Explore/1,1,
+651,S6.b/Explore/1,likert5,1,,C,,4,0,0,,,,,,,S6.b~3 under S6.b~1,,,,,,0,,0,yes
+652,S6.b/Repair/lawful,likert5,0,391,A,10 baselines,10,1,0,ECON.03,,,,S6.b~4,S6.b~4,,,ECON.03:ECON.03.628(Core),,ECON.03,,0,,1,
+653,S6.c/Common/1,likert5,0,256,B,,10,0,0,,,,,S6.c~1,S6.c~1,,,,,,,0,,1,yes
+654,T1,single,0,436,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+655,T10,single,0,38,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+656,T11,single,0,404,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+657,T12,single,0,0,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+658,T13,single,0,198,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+659,T14,single,0,154,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+660,T2,single,0,507,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+661,T3,single,0,314,C,,10,0,0,,,,,,,,,,,,EC-10/Common/1,1,,0,yes
+662,T4,single,0,236,C,,10,0,0,,,,,,,,,,,,EC-18/Common/1,1,,0,yes
+663,T5,single,0,75,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+664,T6,single,0,348,C,,10,0,0,,,,,,,,,,,,S1.d.body/D07b/principle,1,,0,yes
+665,T7,single,0,119,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+666,T8,single,0,282,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+667,T9,single,0,475,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+668,W1.a/Common/1,likert5,0,278,A,10 baselines,10,5,4,AUTH.INT AUTH.SOV CULT.04,,,,,,,W1.a~1,AUTH.INT:INT.2(Core) CULT.04:CULT.04.479(Core) CULT.09:CULT.09.708(Typical) OUT.01:OUT.01.237(Typical),AUTH.INT AUTH.SOV,AUTH.INT CULT.04 CULT.09 OUT.01,W1.a/D08/delegated,1,W1.a/Explore/1,0,
+669,W1.a/Explore/1,likert5,1,,A,10 baselines,4,4,0,AUTH.INT,,,,,,,W1.a~1,AUTH.INT:INT.2(Core) CULT.04:CULT.04.479(Core),AUTH.INT,CULT.04,W1.a/D08/delegated,1,,0,
+670,W1.a/D07/veto-principle,likert5,0,458,A,10 baselines,10,1,0,AUTH.SOV,,,,,,,,CULT.09:CULT.09.708(Typical),AUTH.INT AUTH.SOV,CULT.09,,0,,0,
+671,W1.a/D07j/consent,likert5,0,517,A,10 baselines,10,5,0,AUTH.SOV,,,,W1.a~3,W1.a~3,,,AUTH.SOV:SOV.1(Core),AUTH.SOV,,,0,,1,
+672,W1.a/D07k/vital-veto,likert5,0,526,A,10 baselines,10,10,0,AUTH.SOV AUTH.INT,,,,W1.a~2,W1.a~2,,,AUTH.SOV:SOV.1(Core),AUTH.INT AUTH.SOV,AUTH.INT AUTH.SOV,W1.a/D08/delegated,1,,1,
+673,W1.a/D08/delegated,single,0,538,A,10 baselines,10,8,0,AUTH.INT AUTH.SOV,,,,W1.a~1,W1.a~1,,,,AUTH.INT AUTH.SOV,AUTH.INT AUTH.SOV,W1.a/Common/1 W1.a/D07k/vital-veto W1.a/Explore/1,3,,1,
+674,W1.b/Common/1,single,0,279,A,10 baselines,10,5,0,AUTH.INT,,,,W1.b~1,W1.b~1,,,AUTH.INT:INT.1(Typical) OUT.01:OUT.01.237(Typical),AUTH.INT,AUTH.INT OUT.01,,0,,1,
+675,W2a.a/Common/1,multi,0,280,B,,10,0,0,,,,,W2a.a~1,W2a.a~1,,,,,,,0,,1,yes
+676,W2a.b/Common/1,single,0,281,A,10 baselines,10,10,0,AUTH.DEF,,,,W2a.b~1,W2a.b~1,,,AUTH.DEF:DEF.1(Core) AUTH.DEF:DEF.2(Core) CULT.02:CULT.02.397(Typical),AUTH.DEF,AUTH.DEF CULT.02,,0,,1,
+677,W2a.b/D07/ally-duty,likert5,0,460,B,,10,0,0,,0,0,382,W2a.b~2,W2a.b~2,,,,AUTH.DEF,AUTH.DEF,W2a.c/Common/1,1,,1,
+678,W2a.c/Common/1,single,0,283,B,,10,0,0,,0,0,382,W2a.c~1,W2a.c~1,,,,,,W2a.b/D07/ally-duty W2a.c/Cases/1 W2a.c/Cases/2,2,W2a.c/Clarify/1,1,yes
+679,W2a.c/Cases/1,single,0,330,C,,10,0,0,,,,,,,,W2a.c~1,,,,W2a.c/Common/1,1,,0,yes
+680,W2a.c/Cases/2,single,0,54,C,,10,0,0,,,,,,,,W2a.c~1,,,,W2a.c/Common/1,1,,0,yes
+681,W2a.c/Clarify/1,likert5,1,,D,,5,0,0,,,,,,,,,,,,,0,,0,yes
+682,W2a.c/Repair/recommended-response,single,0,392,B,,10,0,0,,,,,W2a.c~2,W2a.c~2,,,,,,,0,,1,yes
+683,W2a.d/Common/1,single,0,284,B,,10,0,0,,,,,W2a.d~1,W2a.d~1,,,,,,,0,,1,yes
+684,W2a.d/Repair/present-posture,single,0,393,B,,10,0,0,,,,,W2a.d~2,W2a.d~2,,,,,,,0,,1,yes
+685,W2b.a/Common/1,likert5,0,285,A,10 baselines,10,10,3,AUTH.HUM,,,,W2b.a~1,W2b.a~1,,,AUTH.HUM:HUM.1(Core),AUTH.HUM,AUTH.HUM,W2b.a/Cases/1 W2b.a/Cases/2,2,W2b.a/Explore/1,1,
+686,W2b.a/Common/2,likert5,0,286,B,,10,0,0,,0,0,382,W2b.a~2,W2b.a~2,,,AUTH.RES:RES.2(Typical),,AUTH.RES,,0,W2b.a/Explore/1,1,
+687,W2b.a/Cases/1,likert5,0,396,A,10 baselines,10,3,0,AUTH.HUM,,,,,,,W2b.a~1,,AUTH.HUM,AUTH.HUM,W2b.a/Common/1,1,,0,
+688,W2b.a/Cases/2,likert5,0,112,A,10 baselines,10,1,0,AUTH.HUM,,,,,,,W2b.a~1,,AUTH.HUM,AUTH.HUM,W2b.a/Common/1,1,,0,
+689,W2b.a/Explore/1,likert5,1,,C,,4,0,0,,,,,,,W2b.a~3 under W2b.a~1,,,,,,0,,0,yes
+690,W2b.b/Common/1,single,0,287,B,,10,0,0,,0,0,382,W2b.b~1,W2b.b~1,,,,,,W2b.b/Clarify/1 W2b.b/Repair/after-refusal-with-partners,1,W2b.b/Clarify/1,1,yes
+691,W2b.b/Clarify/1,likert5,1,,D,,4,0,0,,,,,,,,W2b.b~1,,,,W2b.b/Common/1,0,,0,yes
+692,W2b.b/Repair/after-refusal-with-partners,likert5,0,394,C,,10,0,0,,,,,,,,W2b.b~1,,,,W2b.b/Common/1,1,,0,yes
+693,W2b.c/Common/1,single,0,288,A,10 baselines,10,4,0,AUTH.RES,,,,W2b.c~1,W2b.c~1,,,,AUTH.RES,AUTH.RES,,0,,1,
+694,W2b.c/Common/2,likert5,0,289,A,10 baselines,10,3,3,AUTH.HUM,,,,,,,,AUTH.HUM:HUM.1(Core),AUTH.HUM,AUTH.HUM,W2b.c/Common/2/Detail,0,W2b.c/Common/2/Detail,0,
+695,W2b.c/Common/2/Detail,likert5,1,,D,,4,0,0,,,,,,,,,,,,W2b.c/Common/2,0,,0,yes
+696,W2b.c/D07/nonmilitary-first,likert5,0,461,B,,10,0,0,,0,0,382,W2b.c~2,W2b.c~2,,,AUTH.HUM:HUM.2(Typical),,AUTH.HUM,,0,,1,
+697,W2b.c/D07e/threshold,likert5,0,474,A,10 baselines,10,10,0,AUTH.RES,,,,W2b.c~3,W2b.c~3,,,AUTH.RES:RES.1(Core),AUTH.RES,AUTH.RES,,0,,1,
+698,W2b.c/D07g/negotiation,likert5,0,492,D,,10,0,0,,,,,,,,,,,,,0,,0,yes
+699,BE-01/P87/sustain,likert5,0,,A,10 baselines,10,3,0,CULT.08,,,,BE-01~4,BE-01~4,,,,CULT.08,CULT.08,,0,,1,
+700,S1.b/P87/duty,single,0,,A,10 baselines,10,10,0,AUTH.PH,,,,S1.b~2,S1.b~2,,,,AUTH.PH,AUTH.PH,,0,,1,
+701,W2b.c/P87/purposes,single,0,,A,10 baselines,10,4,0,AUTH.RES,,,,W2b.c~4,W2b.c~4,,,,AUTH.RES,AUTH.RES,,0,,1,
