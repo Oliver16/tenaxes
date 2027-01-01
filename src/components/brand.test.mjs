@@ -8,7 +8,7 @@ test('the logo animation runs once per page load and respects reduced motion', (
   const css = read('./brand.css'), brand = read('./Brand.tsx')
   assert.doesNotMatch(css, /infinite/)
   const animated = [...css.matchAll(/^\.(brand-\w+) \{.*animation:/gm)].map(m => m[1])
-  assert.equal(animated.length, 4)
+  assert.equal(animated.length, 5)
   const stilled = css.slice(css.indexOf('prefers-reduced-motion'))
   for (const name of animated) {
     assert.match(brand, new RegExp(`\\b${name}\\b`), name)

@@ -8,13 +8,10 @@ import Logo from '@/components/Logo'
 export const metadata: Metadata = {
   metadataBase: new URL('https://polyaxis.org'),
   twitter: {card:'summary_large_image',images:['/social-preview']},
+  applicationName: 'Polyaxis',
+  // pages without their own words; public ones set theirs with page() in lib/seo
   title: 'Polyaxis',
-  description: 'Map your political beliefs across 18 subjects, explore tensions in your answers and compare with friends.',
-  openGraph: {
-    title: 'Polyaxis',
-    description: 'Map your political beliefs across 18 subjects, explore tensions in your answers and compare with friends.',
-    type: 'website', images:[{url:'/social-preview',width:1200,height:630,alt:'Polyaxis political assessment'}],
-  },
+  description: 'A political test that maps 412 of your beliefs across 18 subjects.',
 }
 
 export default function RootLayout({

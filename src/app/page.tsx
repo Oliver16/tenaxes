@@ -1,11 +1,13 @@
-import type { Metadata } from 'next'
+import { page, structuredData } from '@/lib/seo'
 import Landing from './d8/Landing'
 
-const title = 'Polyaxis: map your belief genome'
-const description = 'A political assessment that reads 412 separate beliefs and draws each one, then shows you your tensions, your matches and where you differ from someone else.'
+const description = 'An in-depth political test that goes beyond the political compass. See where you stand on 412 beliefs, where your answers conflict and which ideologies fit.'
 
-export const metadata: Metadata = { title, description, alternates: { canonical: 'https://polyaxis.org/' }, openGraph: { title, description, type: 'website', images:[{url:'/social-preview',width:1200,height:630}] } }
+export const metadata = page('/', 'Political test: map 412 of your beliefs | Polyaxis', description)
 
 export default function Page() {
-  return <Landing />
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(description)) }} />
+    <Landing />
+  </>
 }
