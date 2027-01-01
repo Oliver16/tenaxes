@@ -2,6 +2,7 @@
 // Run with: npx tsx scripts/landing-tension.ts
 import { writeFileSync } from 'node:fs'
 import { buildGenome } from '../src/app/d8/genome-model'
+import { questions } from '../src/lib/d8/bank'
 import fixture from '../src/app/sample/example.json'
 
 /** Pairs in the order the page shows them: one for each band, opening with the easiest to picture. */
@@ -21,7 +22,7 @@ export function landingTension() {
     pairs: [...new Set(split.map(r => r.left.bi))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)).map(i => {
       const r = split.find(x => x.left.bi === i)!
       const at = (x: Side) => ev[i].find(e => e[0] === x.slot)?.[5] ?? null
-      return { i, v: [at(r.left), at(r.right)], lo: D.chars[i].lo, hi: D.chars[i].hi, q: [plain(r.left.question), plain(r.right.question)], a: [plain(r.left.answer), plain(r.right.answer)] }
+      return { i, v: [at(r.left), at(r.right)], lo: D.chars[i].lo, hi: D.chars[i].hi, q: [r.left, r.right].map(x => plain(questions[x.slot].stem)), a: [plain(r.left.answer), plain(r.right.answer)] }
     }),
   }
 }
