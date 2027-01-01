@@ -498,7 +498,7 @@ function SharingPane({ overview: o }: { overview: Overview }) {
     <>
       <div className={styles.stats}>
         <Stat label="Live genome links" value={s.live} hint="Current across all editions" />
-        <Stat label="Saved account friends" value={s.friends} hint="Current across all editions" />
+        <Stat label="Active account friends" value={s.friends} hint="Current across all editions" />
         <Stat label="Links created or rotated" value={s.created} hint="Tracked events in this date range" />
         <Stat label="Friends added" value={s.added} hint="Tracked account saves in this date range" />
       </div>

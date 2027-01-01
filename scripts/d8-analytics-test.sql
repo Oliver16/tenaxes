@@ -19,8 +19,11 @@ declare
   share_after record;
   observed record;
   initial_session_count bigint;
+  stock record;
 begin
-  if has_table_privilege('anon', 'public.d8_analytics_sessions', 'SELECT')
+  select * into strict stock from public.d8_analytics_live;
+  if has_table_privilege('authenticated', 'public.d8_analytics_live', 'SELECT')
+    or has_table_privilege('anon', 'public.d8_analytics_sessions', 'SELECT')
     or has_table_privilege('authenticated', 'public.d8_analytics_sharing', 'SELECT')
     or not has_table_privilege('service_role', 'public.d8_analytics_sessions', 'SELECT')
     or has_table_privilege('service_role', 'public.d8_analytics_sessions', 'INSERT')
@@ -66,6 +69,9 @@ begin
   insert into public.d8_friends (user_id, token_hash, label) values (friend_user, invite_token, 'Duplicate')
   on conflict (user_id, token_hash) do nothing;
   insert into public.d8_friends (user_id, token_hash, label) values (test_user, invite_token, 'Excluded');
+  if not exists (select from public.d8_analytics_live where live = stock.live + 1 and friends = stock.friends + 1) then
+    raise exception 'Live totals did not exclude the test account';
+  end if;
   update public.d8_genome_invites set token_hash = replacement_token where session_id = result_id;
   delete from public.d8_genome_invites where session_id = result_id;
 
@@ -77,6 +83,9 @@ begin
   end if;
   insert into public.d8_genome_invites (session_id, token_hash, snapshot, expires_at)
   values (synthetic_result_id, invite_token, snapshot, statement_timestamp() + interval '1 day');
+  if not exists (select from public.d8_analytics_live where live = stock.live and friends = stock.friends) then
+    raise exception 'Live totals counted revoked or synthetic invitations';
+  end if;
   if (select count(*) from public.d8_analytics_sessions) <> initial_session_count + 1 then
     raise exception 'A flagged fixture entered the session cohort';
   end if;

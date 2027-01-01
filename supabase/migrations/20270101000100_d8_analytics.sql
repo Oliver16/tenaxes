@@ -328,3 +328,22 @@ begin
   end if;
 end;
 $$;
+
+-- Count usable relationships only. A revoked or expired token may still have
+-- a pending removal notice in d8_friends. Keep identities inside the view.
+create view public.d8_analytics_live with (security_barrier = true) as
+with live as (
+  select i.token_hash
+  from public.d8_genome_invites i
+  join public.d8_results r using (session_id)
+  left join auth.users u on u.id = r.user_id
+  where i.expires_at > statement_timestamp() and not r.analytics_test
+    and (u.raw_app_meta_data -> 'd8_analytics_excluded') is distinct from 'true'::jsonb
+)
+select (select count(*) from live) as live,
+       (select count(*) from public.d8_friends f
+        join live using (token_hash)
+        join auth.users u on u.id = f.user_id
+        where (u.raw_app_meta_data -> 'd8_analytics_excluded') is distinct from 'true'::jsonb) as friends;
+revoke all on public.d8_analytics_live from public, anon, authenticated, service_role;
+grant select on public.d8_analytics_live to service_role;

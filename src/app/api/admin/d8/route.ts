@@ -37,7 +37,7 @@ async function dashboard(edition: string, days: number) {
   const now = Date.now(),
     generated = new Date(now).toISOString()
   const since = days ? date(now - (days - 1) * day) : ''
-  const [counts, tests, live, friends, config] = await Promise.all([
+  const [counts, tests, stock, config] = await Promise.all([
     Promise.all(
       editions.map(async (e) => {
         const [results, drafts] = await Promise.all(
@@ -47,10 +47,7 @@ async function dashboard(edition: string, days: number) {
       }),
     ),
     Promise.all([true, false].map((r) => total(source(r, edition, since, true, true)))),
-    total(
-      db.from('d8_genome_invites').select('*', { head: true, count: 'exact' }).gt('expires_at', generated),
-    ),
-    total(db.from('d8_friends').select('*', { head: true, count: 'exact' })),
+    db.from('d8_analytics_live').select('live,friends').single().throwOnError(),
     db.from('d8_analytics_config').select('*').single().throwOnError(),
   ])
   const retention = config.data.retention_days
@@ -71,7 +68,7 @@ async function dashboard(edition: string, days: number) {
     if (data.length < 500) break
   }
   const events = await db.from('d8_analytics_sharing').select('*').gte('day', start).throwOnError()
-  const sharing = { live, friends, created: 0, revoked: 0, added: 0 }
+  const sharing = { live: stock.data.live, friends: stock.data.friends, created: 0, revoked: 0, added: 0 }
   for (const row of events.data) {
     sharing.created += row.invite_creations
     sharing.revoked += row.invite_revocations
