@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import ProfileContext from './ProfileContext'
-import { validPresentation, newest, type Carry } from '@/lib/d8/edition'
+import { validPresentation, editionOf, hasUpdate, type Carry } from '@/lib/d8/edition'
+import { editions } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
@@ -105,20 +106,20 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
               <button type="button" aria-expanded={panel === 'manage'} aria-controls="d8g-manage" onClick={() => toggle('manage')}>Save, explore, edit</button>
             </div>
           </div>
-          {state.result.edition !== newest && panel !== 'manage' &&
+          {hasUpdate(state.result.edition) && panel !== 'manage' &&
             <button className="d8g-btn" type="button" onClick={() => setPanel('manage')}>Review my survey update</button>}
           {/* Both panels stay mounted while closed: sharing keeps saved friends in sync with the view below. */}
           <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
           <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
             <div className="d8g-account">{account}</div>
-            {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {state.result.carried.from === 'original' ? 'original' : 'first scenario'} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
+            {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {editions[state.result.carried.from].carriedAs} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
             <ProfileContext result={state.result} />
             <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
           </section>
         </div>
         <div ref={host} className="d8g-view" />
         <p className="d8g-foot">
-          Results version {state.result.version} · {state.result.edition === newest ? 'Module edition' : state.result.edition ? 'Scenario edition 1' : 'Original edition'}
+          Results version {state.result.version} · {editionOf(state.result.edition).label}
           {state.result.createdAt ? ' · saved ' + new Date(state.result.createdAt).toLocaleDateString() : ''}
           {' · '}Each band is read from one answer. The genome is a display and does not affect matches.
         </p>

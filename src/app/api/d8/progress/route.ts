@@ -1,4 +1,4 @@
-import { carriedForward, newest, drawOrder } from '@/lib/d8/edition'
+import { carriedForward, newest, drawOrder, isModular } from '@/lib/d8/edition'
 import { enabled, failure, parseWrite, reply, VERSION } from '@/lib/d8/server'
 import { sameDraftOwner, fetchProgress, saveProgress, clearProgress, hasPotentialDraft } from '@/lib/d8/storage'
 
@@ -16,7 +16,7 @@ export async function PUT(request: Request) {
   if (input instanceof Response) return input
   try {
     if (!await sameDraftOwner(request)) return failure('Account changed. Reload the survey.',412)
-    const prior = input.edition === newest && input.revision ? await fetchProgress() : null
+    const prior = isModular(input.edition) && input.revision ? await fetchProgress() : null
     const saved = await saveProgress(input.answers,input.revision,input.edition,{
       ...input, carried:carriedForward(prior,input.answers),
     })

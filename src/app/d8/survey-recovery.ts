@@ -1,4 +1,5 @@
 import { validateAnswers, type Answer, type Answers } from '@/lib/d8/bank'
+import { validPresentation } from '@/lib/d8/edition'
 import { deviceKey, devicePreference, dropUnsent, readUnsent, writeUnsent } from '@/lib/d8/browser-storage'
 import { otherCase, same } from './survey-path'
 
@@ -32,13 +33,8 @@ type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: Int
 
 const BACKUP_AGE = 30 * 24 * 3600 * 1000
 
-function validOrder(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 128
-}
-
 function validLayout(edition: unknown, orderIndex: unknown) {
-  if (edition === 'cases-2') return validOrder(orderIndex)
-  return (edition === undefined || edition === 'cases-1') && orderIndex === undefined
+  return validPresentation(edition, orderIndex, undefined)
 }
 
 /** Answers changed here since the last server confirmation. */
