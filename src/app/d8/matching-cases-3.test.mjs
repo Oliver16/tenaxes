@@ -415,6 +415,7 @@ test('a match that turns on few questions is still a match, and says which answe
   assert.deepEqual([out.grade, out.rests], ['full', ['PH-01/Common/1', 'SO-12/Common/2']])
 })
 
+const scored = answers => JSON.parse(execFileSync('python3', ['-c', "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps(cases3.score(json.load(sys.stdin))))"], { input: JSON.stringify(answers), maxBuffer: 2 ** 28 }).toString())
 /** Real surveys, through the real scorer and the step the page runs. */
 const shown = surveys => {
   const code = "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps([cases3.score(a) for a in json.load(sys.stdin)]))"
@@ -439,8 +440,9 @@ test('the faults the two reviews proved stay fixed, from the answers to the page
   }
   // One answer about a court is no match for a view that turns on following joint decisions.
   assert.ok(grades('AUTH.INT', { 'W1.b/Common/1': 'tribunal' }, { 'W1.a/D08/delegated': 'bind' }).every(g => ['shared', 'hidden'].includes(g)))
-  // "Some laws by binding vote" supports Direct democracy and holds it at a qualified match. It is never a finding nobody designed.
-  const some = { 'G5.a/Common/1': 'some_binding', 'G5.b/Common/1': ['initiative'] }
+  // "Some laws by binding vote" supports Direct democracy only beside wanting more questions decided directly, and holds it at a qualified match.
+  assert.notEqual(grades('AUTH.DD', { 'G5.a/Common/1': 'some_binding', 'G5.b/Common/1': ['initiative'], 'G5.a/D07i/regular': 'final' })[0], 'qualified')
+  const some = { 'G5.a/Common/1': 'some_binding', 'G5.a/D07b/more-direct': 'a', 'G5.b/Common/1': ['initiative'] }
   assert.deepEqual(grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' }, { 'G5.a/D07i/regular': 'final' }), ['shared', 'qualified', 'qualified'])
   // "Except when a vital national interest is at stake" keeps a veto, so it never lifts the view that gives it up. It limits it.
   const [full, vital] = shown([profileNotes.fewest['AUTH.INT'], { ...profileNotes.fewest['AUTH.INT'], 'W1.a/D08/delegated': 'vital' }]).map(r => r['AUTH.INT'].grade)
@@ -459,6 +461,35 @@ test('a box that counts only when ticked alone is still an open question beside 
   for (const x of [alone, open]) assert.ok(!x.unsettled.includes('ECON.02.571') && !x.conflict?.slots.includes(slot), JSON.stringify(x.conflict))
   for (const x of [two, other]) { assert.ok(x.unsettled.includes('ECON.02.571')); assert.ok(x.conflict.slots.includes(slot), JSON.stringify(x.conflict)) }
   assert.deepEqual([alone, two, other, open].map(x => x.grade), ['full', 'qualified', 'qualified', 'full'])
+})
+
+test('an answer that keeps a belief from counting leaves its question open, and the catalog names that answer', () => {
+  assert.deepEqual(catalog.rules['OUT.04']['OUT.04.353'].unless, { support: [[['EN-09/Common/2', ['reject']]]] })
+  // Ties you chose count against only when you do not also agree that you owe your hometown. The line before that has no such condition.
+  assert.deepEqual(catalog.rules['CULT.08']['CULT.08.659'].unless, { oppose: [[], [['BE-01/D07h/unchosen', ['a', 'sa']]]] })
+  const slot = 'EN-09/Common/2', claim = 'OUT.04.353', base = { ...JSON.parse(readFileSync('scripts/cases-3/holders.json', 'utf8'))['OUT.04'], 'EN-09/Common/1': 'growth' }
+  const real = [{}, { [slot]: 'means' }, { [slot]: 'reject' }].map(x => scored({ ...base, ...x })['OUT.04'])
+  assert.deepEqual(real.map(r => [r.grade, r.unsettled.includes(claim)]), [['full', false], ['full', false], ['shared', true]])
+  // This profile has two irreducible beliefs, so one left open is no match and its card asks nothing. A row that is still a match asks.
+  const asks = answers => reconcile(answers, { ...only('OUT.04'), 'OUT.04': { ...row('qualified'), unsettled: [claim] } }, cases3Tables)['OUT.04'].conflict.slots
+  assert.deepEqual(asks({ ...base, [slot]: 'reject' }), [slot])
+  assert.deepEqual(asks({ [slot]: 'reject' }), ['EN-09/D08/prosperity', slot])
+  assert.deepEqual(asks({ [slot]: 'means' }), ['EN-09/D08/prosperity'])
+})
+
+test('the choices added to older questions count only where their card says', () => {
+  const both = { 'S5b.d.appointments/Common/1': 'voters', 'S5b.d.policy/Common/1': 'voters' }
+  const reads = (id, claim, answers) => { const e = scored(answers)[id].evidence.filter(x => x.claim === claim); return e.map(x => Math.sign(x.value)) }
+  assert.deepEqual([['AUTH.PER', 'PER.1'], ['AUTH.PER', 'PER.2'], ['AUTH.OP', 'OP.3']].map(([id, claim]) => reads(id, claim, both)), [[-1], [-1], [-1]])
+  // The rest are evidence for nothing, and the step across profiles reads them nowhere.
+  for (const [slot, code] of [['EC-03/Common/1', 'members'], ['EC-24/Common/1', ['ballot']], ['EC-24/D07b/main-route', 'ballot'], ['BE-11/Common/1', 'neither'], ['NEW/coal-and-gas', 'nuclear']]) {
+    assert.ok(Q[slot].ids.includes([code].flat()[0]), slot)
+    assert.ok(Object.values(scored({ [slot]: code })).every(r => !(r.evidence ?? []).some(e => e.slot === slot)), slot)
+    assert.ok(![T.blocks, T.limits, T.confirm].flatMap(t => Object.values(t).flat()).some(r => r.all.some(x => x.slot === slot && x.codes.includes([code].flat()[0]))), slot)
+  }
+  // Syndicalism needs unions or direct action as the main route. A ballot measure leaves that open and is not an answer against it.
+  const route = code => reconcile({ ...ready('ECON.14'), 'EC-24/D07b/main-route': code }, only('ECON.14'), cases3Tables)['ECON.14'].conflict?.kind === 'confirm'
+  assert.deepEqual(['unions', 'ballot', 'other', 'elected'].map(route), [false, false, false, true])
 })
 
 test('the smallest example recorded for each profile gives a full match, and only the two findings have none', () => {

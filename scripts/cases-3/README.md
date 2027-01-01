@@ -62,6 +62,7 @@ without writing, and pytest runs that. They stop the build when:
 3. a contradictory pair has no answer behind it and no written reason, or an edit adds or removes a pair;
 4. a question is read by no rule and is not in `unscored.json`, or is in it and is read;
 5. two beliefs of one profile rest on exactly the same answers;
-6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`.
+6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`;
+7. the catalog loses an “anything but this answer” condition (`A != x`). The catalog lists those answers in `unless`, line by line.
 
 `apply_sentences.py FILE --check` shows what a list of approved sentences would change, and without `--check` writes them where they belong.
