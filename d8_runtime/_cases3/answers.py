@@ -44,6 +44,7 @@ MORE_NO_POSITION = {
     'NEW/bribe-abroad': ['harm'],
     'NEW/districts-pair/a': ['no_party'],
     'NEW/districts-pair/b': ['no_party'],
+    'NEW/kennedy': ['else'],
     'NEW/permit-pollution': ['something_else'],
     'PH-01/Clarify/1': ['other_account'],
     'PH-03/Clarify/1': ['no_rule'],
