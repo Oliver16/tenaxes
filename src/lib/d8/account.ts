@@ -28,12 +28,12 @@ export async function listRecords() {
   return {signedIn:!!user,records:[...guest,...account],accountDraft,guestDraft}
 }
 
-export async function attachGuestResult(id: string) {
+export async function attachGuestResult(id: string, account?: string) {
   if (!privateResultId.test(id)) return false
   const user = await auth.userId()
   const key = auth.resultCookie(id)
   const hash = await auth.guestHash(key)
-  if (!user || !hash) return false
+  if (!user || !hash || (account !== undefined && account !== user)) return false
   const {data,error}=await supabaseAdmin.from('d8_results')
     .update({user_id:user,guest_hash:null}).eq('guest_hash',hash)
     .eq('session_id',id).eq('version',STORAGE_VERSION).select('session_id')
@@ -43,11 +43,11 @@ export async function attachGuestResult(id: string) {
   return true
 }
 
-export async function attachGuestDraft(revision: number) {
+export async function attachGuestDraft(revision: number, account?: string) {
   if (!Number.isSafeInteger(revision)||revision<1) return false
   const user=await auth.userId()
   const hash=await auth.guestHash(auth.draftCookie)
-  if (!user||!hash) return false
+  if (!user || !hash || (account !== undefined && account !== user)) return false
   // Unique (version,user_id) keeps an existing account draft intact even across concurrent requests.
   const {data,error}=await supabaseAdmin.from('d8_progress')
     .update({user_id:user,guest_hash:null}).eq('guest_hash',hash)
