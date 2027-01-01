@@ -3,13 +3,13 @@
 .site-row,.site-links {display:flex;align-items:center;justify-content:space-between}
 .site-row {min-height:81px;gap:12px;font-size:14px;font-weight:600}
 .site-brand {order:0;flex-shrink:0}
+.brand-logo {display:block;width:auto;height:31px;overflow:visible;color:#17171c}
 .site-links {order:1;margin:auto;gap:clamp(12px,2vw,42px)}
 .site-begin {order:2}
 .site-access {order:3}
 .site-access:empty {display:none}
 .site-menu-toggle {display:none}
-.launch-header .site-row :is(a,button,.text-gray-900),.site-row a span {color:#17171c;font-weight:600}
-.site-row a span {font-weight:800}
+.launch-header .site-row :is(a,button,.text-gray-900) {color:#17171c;font-weight:600}
 .launch-header .site-row :is(a,button):hover {color:#573be4;background:transparent}
 .site-begin,.site-access button {padding:10px 17px;border-radius:40px;border:1px solid #18153044;white-space:nowrap}
 .site-access .bg-blue-600 {background:#ebe8ff}
@@ -51,14 +51,12 @@
   .results-paper .profile-lead {grid-template-columns:minmax(0,1fr)}
   .results-paper .signature a {font-size:1rem}
   .paper .wave button span:last-child,.ex-detail .wave button span:last-child {font-size:7px}
-  .site-row a span {gap:4px}
-  .site-row a img {width:26px}
+  .brand-logo {height:27px}
 }
 @media(max-width:1200px){
   .site-row {display:grid;grid-template-columns:minmax(0,1fr) auto auto;min-height:65px;padding:10px 0;gap:8px}
   .site-brand,.site-begin,.site-menu-toggle {display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap}
   .site-brand {justify-self:start;justify-content:start}
-  .site-brand span {font-size:18px}
   .site-begin {order:1;font-size:14px;padding:8px 12px}
   .site-menu-toggle {order:2;width:44px;border:1px solid #18153044;border-radius:40px}
   .site-links,.site-access {display:none;grid-column:1/-1;margin:0;min-width:0}

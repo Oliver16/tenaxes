@@ -24,7 +24,7 @@ export default function Header() {
       <header className="launch-header">
         <div className="site-bar">
           <div className="site-row" data-menu-open={menuOpen}>
-              <Link ref={brand} href="/" className="site-brand text-xl font-bold text-gray-900" onClick={() => setMenuOpen(false)}>
+              <Link ref={brand} href="/" className="site-brand" onClick={() => setMenuOpen(false)}>
                 <Brand/>
               </Link>
               {pathname !== '/d8/survey' && <Link href="/survey" className="site-begin"  onClick={() => setMenuOpen(false)}>Begin &#8599;</Link>}

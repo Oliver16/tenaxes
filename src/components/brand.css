@@ -1,0 +1,22 @@
+/* Colour passing through the logo once per page load (see Brand.tsx). Each cell and band carries its own start time.
+   Every part's own style is its finished state, so the logo is right with motion off. */
+.brand-cell {transform-box:fill-box;transform-origin:center;animation:brand-cell .55s both}
+.brand-band {animation:brand-band .1s linear both}
+.brand-ink {animation:brand-ink .1s linear both}
+.brand-set {animation:brand-set .5s 1.5s ease-in-out both}
+
+/* opens like a slit, holds its colour, then closes back to solid lettering */
+@keyframes brand-cell {
+  0% {opacity:0;transform:scale(.4,0)}
+  2% {opacity:1;transform:scale(.4,0);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  29%,62% {opacity:1;transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+  98% {opacity:1;transform:scale(1,0)}
+  100% {opacity:0;transform:scale(1,0)}
+}
+@keyframes brand-band {from {opacity:0}}
+@keyframes brand-ink {from {opacity:1}}
+@keyframes brand-set {from {opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  .brand-cell,.brand-band,.brand-ink,.brand-set {animation:none}
+}
