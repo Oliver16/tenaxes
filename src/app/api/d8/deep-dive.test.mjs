@@ -93,14 +93,19 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
       answer = {
         title: 'Revised',
         reading:
-          packet.finding.section === 'philosophy' ? [packet.reply, 'Test case', 'Limit'] : packet.reply,
+          packet.finding.section === 'philosophy'
+            ? [packet.reply, 'Scope', 'Freedom', 'Test case', 'Limit']
+            : packet.reply,
         ...(bad ? { id: 'unrelated' } : {}),
       }
     } else {
       const make = (i) => ({
         title: 'Finding ' + i,
-        reading: i === 1 ? ['Thesis', 'Test case', 'Limit'] : 'Original ' + i,
-        support: [primary.id, other.id],
+        reading: i === 1 ? ['Thesis', 'Scope', 'Freedom', 'Test case', 'Limit'] : 'Original ' + i,
+        support:
+          i === 1
+            ? [...new Set([primary.id, other.id, ...packet.moralEvidence.slice(0, 8).map((x) => x.id)])]
+            : [primary.id, other.id],
         counter: [],
         question:
           i === 1 || i === 3
@@ -160,8 +165,8 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal(calls, 6)
   const [original, updated] = state.history
   assert.equal(original.findings.length, 6)
-  assert.equal(original.findings[0].reading, 'Thesis\n\nTest case\n\nLimit')
-  assert.equal(updated.findings[0].reading, 'Context one\n\nTest case\n\nLimit')
+  assert.equal(original.findings[0].reading, 'Thesis\n\nScope\n\nFreedom\n\nTest case\n\nLimit')
+  assert.equal(updated.findings[0].reading, 'Context one\n\nScope\n\nFreedom\n\nTest case\n\nLimit')
   assert.equal(updated.findings[2].reading, 'Context two')
   assert.equal(new Set(original.findings.map((f) => f.id)).size, 6)
   assert.deepEqual(updated.questions, original.questions)
@@ -203,4 +208,39 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     200,
   )
   assert.equal(JSON.stringify(result), initial)
+})
+
+test('a wide-ranging essay still needs direct ethical evidence where available', async () => {
+  const { accept, prepare } = await import('../../../lib/d8/deep-dive.ts')
+  const packet = prepare(result, undefined, {})
+  const essay = {
+    title: 'Test',
+    reading: ['Claim', 'Scope', 'Limits', 'Application', 'Boundary'],
+    question: null,
+    support: [],
+    counter: [],
+  }
+  const raw = { philosophy: [essay], principles: [], tensions: [], convention: [], relationships: [] }
+  const other = [
+    ...new Map(
+      packet.sources
+        .filter((s) => s.kind === 'answer' && !packet.moralEvidence.some((m) => m.id === s.id))
+        .map((s) => [s.topic, s.id]),
+    ).values(),
+  ]
+  const moral = [...new Map(packet.moralEvidence.map((m) => [m.topic, m.id])).values()]
+  const run = () => accept(raw, packet, undefined, {}, 'fixture')
+  essay.support = other.slice(0, 5)
+  assert.throws(run, /Missing moral evidence/)
+  essay.support = moral.slice(0, 2)
+  assert.throws(run, /Narrow synthesis/)
+  essay.support.push(...other.slice(0, 2))
+  assert.equal(run().findings[0].reading.split('\n\n').length, 5)
+  const thin = {
+    ...packet,
+    moralEvidence: [],
+    sources: packet.sources.filter((s) => other.slice(0, 2).includes(s.id)),
+  }
+  essay.support = other.slice(0, 2)
+  assert.equal(accept(raw, thin, undefined, {}, 'fixture').findings.length, 1)
 })

@@ -1,0 +1,386 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-4",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "8d81f810-06f8-4935-b6f4-ea8f0ff847f8",
+      "revision": 1,
+      "createdAt": "2027-01-01T07:14:00.512Z",
+      "rubric": "deep-dive-4",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "Equal worth, unequal duties",
+          "support": [
+            "answer:BE-04/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:EN-03/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:BE-02/Common/1",
+            "answer:C8.a/D07b/nation-first",
+            "answer:EC-10/Common/1",
+            "answer:EC-02/D07b/main-control",
+            "answer:S5a.a/Common/1"
+          ],
+          "counter": [
+            "answer:PH-01/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:EC-11/Common/1",
+            "answer:EC-09/Repair/need-endpoint-scope"
+          ],
+          "reading": "Preventing starvation abroad at little cost seems to be a moral duty for you, even when the people in need are strangers. That fits your view that every human being has the same fundamental worth. Your concern reaches beyond people, too: animal suffering matters to you even when human wellbeing is unaffected. These are commitments you hold, though you also reject the idea that any moral rule applies everywhere.\n\nEqual worth does not mean every tie counts the same. When helping people in need, you give fellow citizens some priority, but not over anyone’s basic needs; family ties, by contrast, carry no weight in deciding whom to help. You also place loyalty to the nation before other loyalties. That leaves a question about what national loyalty requires when it conflicts with a stranger’s basic need, rather than settling it in favor of citizens.\n\nA moral duty to help does not necessarily give government a duty to provide. You reject a government duty to help people in poverty even when private charity is available, and reject a collective guarantee of essential services when usual providers fall short. This could mean you favor help without a public guarantee, or that you distinguish emergency needs from an ongoing entitlement. The answers do not tell us which explains both choices.\n\nPublic policy still has a role in your account: reducing income differences should be an explicit goal. In your ideal economy, government bodies answerable to elected representatives would have final authority over major decisions at large companies. Yet only the governing party would be allowed to compete to run the country. Officials could direct companies toward a public goal, while people who disagree would lack a competing party through which to seek power.\n\nYour concern for people’s basic needs therefore reaches across borders, but it does not by itself settle who must meet those needs. The strongest limit on that reading is your rejection of a collective guarantee when usual providers fall short; in your ideal economy, you also give different needs no special role in determining what people receive. If private help were unavailable during a preventable food shortage, a duty for government to step in would suggest a public backstop; leaving help voluntary would place a sharper limit on public responsibility."
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "A reason is not always enough",
+          "support": [
+            "answer:S4.a/Common/1",
+            "answer:S4.b/Common/1"
+          ],
+          "counter": [
+            "answer:S4.c/Common/1"
+          ],
+          "reading": "You distinguish having a reason to restrict someone from having enough reason to use force. An adult’s freely chosen, serious risk to themselves can count in favor of stopping them, but not by itself. You also reject treating moral wrongness alone as a reason to ban an adult’s choice that harms no one else. Neither answer rules out every restriction for other reasons."
+        },
+        {
+          "id": "tensions-3",
+          "section": "tensions",
+          "title": "A sentence beyond what is deserved",
+          "support": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ],
+          "counter": [],
+          "reading": "You reject punishment more severe than a crime deserves, even if it would prevent more crime. Yet you would allow a judge to give a first-time shoplifter five years when the case explicitly says that exceeds what the offense deserves and would sharply reduce shoplifting. The first answer states a moral limit; the second gives a judge legal permission. It remains unclear whether permission also means the sentence would be right."
+        },
+        {
+          "id": "tensions-4",
+          "section": "tensions",
+          "title": "When the court rules against a president",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ],
+          "counter": [],
+          "reading": "In a government with a president and a highest court, you would require the president to follow a final ruling against an order. You also require that after a ruling against a gun-sales restriction, but not after a ruling against an abortion restriction. The cases differ in subject, so they leave open whether the kind of order changes the president’s duty."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "Who can extend an emergency?",
+          "support": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ],
+          "counter": [],
+          "reading": "You would let a president extend a 30-day emergency alone. In the flood case, though, no one should extend a governor’s evacuation power once homes are no longer in immediate danger, even though transport remains disrupted. The offices and powers differ as well as the danger, so the two choices do not reveal which difference matters most."
+        },
+        {
+          "id": "convention-6",
+          "section": "convention",
+          "title": "Private ownership, public targets",
+          "support": [
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-07/D07h/needed-for-freedom"
+          ],
+          "counter": [
+            "answer:EC-03/D07b/main-finance"
+          ],
+          "reading": "Your preferred economy combines outside investors as the most common business owners with government targets as the main way to decide production. You also hold that a society cannot stay free unless most productive property is privately owned. Ownership would remain private in much of the economy, while government would set the main production targets; the answers do not specify how disputes between owners and planners would be resolved."
+        },
+        {
+          "id": "relationships-7",
+          "section": "relationships",
+          "title": "National choice and shared decisions",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D07k/vital-veto",
+            "answer:W1.a/D08/delegated"
+          ],
+          "counter": [],
+          "reading": "The supplied definitions give both institutional internationalism and national sovereignty a qualified fit. You want a national veto over decisions affecting vital interests, even under agreed majority voting. You would also generally bind the United States to a decision within a treaty’s agreed scope, even after it voted against it. That second answer supports the shared-decision profile while qualifying the sovereignty profile; it does not say whether the particular decision affects vital interests."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Should government provide food, or should help remain voluntary?",
+          "why": "You see helping prevent starvation abroad as a moral duty. You reject a public guarantee of essential services when usual providers fall short.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:BE-04/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:EN-03/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:BE-02/Common/1",
+            "answer:C8.a/D07b/nation-first",
+            "answer:EC-10/Common/1",
+            "answer:EC-02/D07b/main-control",
+            "answer:S5a.a/Common/1",
+            "answer:PH-01/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:EC-11/Common/1",
+            "answer:EC-09/Repair/need-endpoint-scope"
+          ]
+        },
+        {
+          "text": "Can preventing crime ever justify the extra time?",
+          "why": "You reject sentences longer than a crime deserves, even to prevent crime. You would allow a judge to give a shoplifter five years in such a case.",
+          "id": "q2",
+          "findingId": "tensions-3",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What makes it different for the president to follow each ruling?",
+          "why": "You would require a president to follow a final court ruling against a gun-sales restriction. You wouldn’t require it for a ruling against an abortion restriction.",
+          "id": "q3",
+          "findingId": "tensions-4",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What matters to you about who can extend each power?",
+          "why": "You’d let a president extend a 30-day emergency alone. You wouldn’t extend a governor’s flood evacuation power once homes are no longer in immediate danger.",
+          "id": "q4",
+          "findingId": "tensions-5",
+          "refs": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:S5b.e/Common/1",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "The president is given emergency powers for thirty days. Who should be able to extend them? The president may extend them alone"
+        },
+        {
+          "id": "answer:S5b.e/Cases/2",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "Thirty days after severe flooding, transportation is still disrupted, but homes are no longer in immediate danger. Who should be able to extend the governor’s emergency power to order evacuations? No one should be able to extend it"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-11/Common/1",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care? No collective guarantee"
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-07/D07h/needed-for-freedom",
+          "kind": "answer",
+          "topic": "EC-07",
+          "text": "A society cannot stay free unless most productive property is privately owned. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:EC-09/Repair/need-endpoint-scope",
+          "kind": "answer",
+          "topic": "EC-09",
+          "text": "In your ideal economy, two people have different needs. How much of what each receives should depend on those needs? Selected — Needs should play no special role"
+        },
+        {
+          "id": "answer:S4.a/Common/1",
+          "kind": "answer",
+          "topic": "S4.a",
+          "text": "An adult understands and freely takes a serious risk that affects only them. Should protecting them from that risk count as a reason for government to stop them by force? Selected — It's one good reason, but not enough alone"
+        },
+        {
+          "id": "answer:S4.b/Common/1",
+          "kind": "answer",
+          "topic": "S4.b",
+          "text": "If something an adult freely chooses to do is morally wrong, that should count as a reason to ban it, even when it harms no one else. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:S4.c/Common/1",
+          "kind": "answer",
+          "topic": "S4.c",
+          "text": "How much legal freedom should adults have to live in ways that go against social custom but harm no one else? Selected — Freedom to choose only some of them"
+        },
+        {
+          "id": "answer:BE-02/Common/1",
+          "kind": "answer",
+          "topic": "BE-02",
+          "text": "When deciding whom you ought to help, how much priority should a relative receive over a stranger? Selected — Family ties carry no weight"
+        },
+        {
+          "id": "answer:CU-10/Clarify/1",
+          "kind": "answer",
+          "topic": "CU-10",
+          "text": "Government has a duty to help people living in poverty even when private charity is available. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:C8.a/D07b/nation-first",
+          "kind": "answer",
+          "topic": "C8.a",
+          "text": "Loyalty to the nation should come before every other loyalty. Selected — Agree"
+        },
+        {
+          "id": "answer:EN-03/Common/1",
+          "kind": "answer",
+          "topic": "EN-03",
+          "text": "The suffering of animals matters morally even when it has no effect on human wellbeing. Selected — Agree"
+        },
+        {
+          "id": "answer:PH-01/Common/1",
+          "kind": "answer",
+          "topic": "PH-01",
+          "text": "Which moral rules, if any, apply to everyone regardless of where they live? Selected — No moral rule applies to everyone"
+        }
+      ]
+    }
+  ],
+  "generation": "8d81f810-06f8-4935-b6f4-ea8f0ff847f8",
+  "upgradeAvailable": false
+}

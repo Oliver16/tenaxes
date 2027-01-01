@@ -2,17 +2,21 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
-See [the six-section UI contract](deep-dive-claude.md) and [the paired example](deep-dive-sample.json).
+See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v4-sample.json) and [the earlier paired example](deep-dive-sample.json).
 
-## Writing rubric for deep-dive-3
+## Writing rubric for deep-dive-4
 
-The philosophy section is an argument a reader can test against their own choices. Give it a short, specific title. The opening sentence should make a claim that another reasonable person could disagree with. Use three connected paragraphs, usually 160–230 words in total when the evidence is there.
+Write one argument about the person's moral priorities and how those priorities play out in public life. Use five connected paragraphs, usually 300–420 words when the evidence warrants it. A political label, a collection of matching answers or a moral score cannot substitute for an explanation.
 
-1. **What guides the choice?** Explain which value seems to take priority, who gets to decide, and what that arrangement protects. Use an actual answer.
-2. **Does the idea travel?** Show the same rule at work in a different area. Compare it with a plausible competing explanation. Identify the answer that helps tell them apart and a concrete cost of the approach.
-3. **Where does it break down?** Take the best counterexample seriously. Explain the remaining choice and how different answers would change the interpretation. Keep the exception tied to the original claim. Leave genuine contradictions unresolved if the evidence cannot settle them.
+1. **Whose claims matter?** Lead with a concrete choice about what people owe each other. Compare stated values with the choice. Distinguish a personal commitment from a rule the person believes everyone must follow. Preserve conditional wording. Choosing an administrator for a hypothetical program does not establish support for that program.
+2. **Where do obligations change?** Test the same idea against distance, need, family, citizenship, cost or concern for future people or animals. Equal worth and identical treatment are distinct.
+3. **Who can enforce that duty?** Examine the line between moral disapproval and coercion, or between a personal duty and a duty for public institutions. Use an applied case.
+4. **How should power be used?** Connect policy and institutional design. Identify whose interests the arrangement protects, who has discretion and who bears a cost. Weigh another reading of the evidence.
+5. **Where is the limit?** Return to the opening claim with the strongest relevant exception. End on a concrete unresolved choice that could distinguish two interpretations. Keep unrelated contradictions in their own section.
 
-A thin record warrants a narrower interpretation. A profile grade supplies no independent evidence for the essay. Keep separate what the person chose, what the interpretation suggests, and what a hypothetical case would test.
+These are prompts for interpretation, never a diagnosis or a fixed moral typology. The same answers can sustain different explanations. The model should make uncertainty explicit and use fewer words when evidence is thin.
+
+The evidence index points to directly relevant answers already selected for the report. It adds no new questionnaire data. The server checks that the essay cites at least four distinct available topics and two distinct available moral topics, lowering each floor to the available count. These checks enforce breadth only. Reviewers must still judge whether the interpretation follows from the cited material.
 
 **Follow-ups.** State one concrete choice in ordinary speech. Aim for fewer than 20 words, with one short reason explaining what would change. Keep the decisive detail. A longer sentence might still be fair, so “harsher” alone loses the point of a question about an unfair sentence. Ask about a missing reason or boundary, avoiding a second vote on a settled question. Read the short setup and question together. Can someone answer it without looking up a term, decoding “the former” or remembering a case several hundred questions ago?
 
