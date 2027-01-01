@@ -1,8 +1,8 @@
 {
  "source": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "221f6f5c970af8dad07d0666d74681df34d97cee81be1101afae398e1f3f60b8",
-  "owner-authorized-fixes.json": "2a23ead3ccedd15e2dbb22d103a6c6a282ccc2719ecb94e0208ceb62d762fd14"
+  "site/items.json": "7e81888eb0172ccca5349d80fbab68d55a24a8b8884c4fd775f0a7b90a918cab",
+  "owner-authorized-fixes.json": "2f627f7c8c43ecc16e3acec1ca4a8e12d5cb25afc63f8e7eaaf7b32182830d3d"
  },
  "generated": "2027-01-01T06:45Z",
  "decisions": [
@@ -4345,6 +4345,97 @@
    "slot": "NEW/unfair-but-happier",
    "status": "build",
    "rev": "2fc6e150"
+  },
+  {
+   "id": "QD-01",
+   "part": 14,
+   "slot": "PH-04/Common/1",
+   "status": "build",
+   "rev": "a1117f47"
+  },
+  {
+   "id": "QD-02",
+   "part": 14,
+   "slot": "EC-03/Common/1",
+   "status": "build",
+   "rev": "57cb88b2"
+  },
+  {
+   "id": "QD-03",
+   "part": 14,
+   "slot": "EC-24/Common/1",
+   "status": "build",
+   "rev": "ef410974"
+  },
+  {
+   "id": "QD-04",
+   "part": 14,
+   "slot": "S5b.d.policy/Common/1",
+   "status": "build",
+   "rev": "bf1d2df5"
+  },
+  {
+   "id": "QD-05",
+   "part": 14,
+   "slot": "S6.a/Clarify/1",
+   "status": "build",
+   "rev": "55e531c0"
+  },
+  {
+   "id": "QD-06",
+   "part": 14,
+   "slot": "EN-10/Explore/1",
+   "status": "build",
+   "rev": "c6d13cb5"
+  },
+  {
+   "id": "QD-07",
+   "part": 14,
+   "slot": "S6.b/Explore/1",
+   "status": "build",
+   "rev": "da2f6fe2"
+  },
+  {
+   "id": "QD-08",
+   "part": 14,
+   "slot": "BE-11/Common/1",
+   "status": "build",
+   "rev": "79640f72"
+  },
+  {
+   "id": "QD-09",
+   "part": 14,
+   "slot": "NEW/coal-and-gas",
+   "status": "build",
+   "rev": "02aed082"
+  },
+  {
+   "id": "QD-10",
+   "part": 14,
+   "slot": "SO-12/Common/2",
+   "status": "build",
+   "rev": "440e49ec"
+  },
+  {
+   "id": "QD-11",
+   "part": 14,
+   "slot": "NEW/guaranteed-services",
+   "status": "build",
+   "rev": "c6ee1db7"
+  },
+  {
+   "id": "QD-12",
+   "part": 14,
+   "slot": "C3a.d/Explore/1",
+   "status": "build",
+   "rev": "b5c33ab3"
+  },
+  {
+   "id": "QD-13",
+   "part": 14,
+   "slot": "EC-24/D07b/main-route",
+   "status": "build",
+   "rev": "4b9311f3"
   }
  ],
  "fixes": {
@@ -29206,6 +29297,602 @@
      {
       "code": "other",
       "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-01",
+   "part": 14,
+   "row": null,
+   "slot": "PH-04/Common/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "a1117f47",
+   "kind": "question",
+   "proposed": {
+    "setup": "Today most American businesses are privately owned and compete in markets, with government rules and programs on top.",
+    "prompt": "What should happen to America’s economic system? Now",
+    "context": "Reforms could mean more government or less. Replacing the system means changing one or both of its foundations: most businesses would belong to workers, communities or the public instead of private owners, or markets would no longer decide most of what gets made.",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "as_is",
+      "label": "Leave it as it is"
+     },
+     {
+      "code": "keep",
+      "label": "Make small improvements"
+     },
+     {
+      "code": "deep",
+      "label": "Make major reforms, but keep the basic system"
+     },
+     {
+      "code": "replace",
+      "label": "Replace it with a different system"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-02",
+   "part": 14,
+   "row": null,
+   "slot": "EC-03/Common/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "57cb88b2",
+   "kind": "question",
+   "proposed": {
+    "setup": "Investors want to put their money into luxury hotels. Government leaders think the country needs that money to go into lower-cost housing instead.",
+    "prompt": "In your ideal economy, how should disagreements like this be settled?",
+    "context": "Steering means using taxes, subsidies or lending rules to make some investments more attractive than others.",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "opposed",
+      "label": "A public body should decide. Private investors shouldn't control where money goes"
+     },
+     {
+      "code": "members",
+      "label": "The workers and communities involved should decide, not investors or government",
+      "new": true
+     },
+     {
+      "code": "steered",
+      "label": "Investors should decide, but government should steer them"
+     },
+     {
+      "code": "permitted",
+      "label": "Investors should decide, and I have no view on government steering"
+     },
+     {
+      "code": "preferred",
+      "label": "Investors should decide, and government should rarely try to steer them"
+     },
+     {
+      "code": "required",
+      "label": "Investors should decide, and the law should ban government from steering them"
+     },
+     {
+      "code": "other",
+      "label": "It depends on the industry"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-03",
+   "part": 14,
+   "row": null,
+   "slot": "EC-24/Common/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "ef410974",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Which of these would you support as ways to bring about the economic changes you want? Select all that apply.",
+    "context": "Leaving a choice blank doesn’t count as disagreement.",
+    "control": "Select all that apply",
+    "answers": [
+     {
+      "code": "elected",
+      "label": "Electing representatives who pass new laws"
+     },
+     {
+      "code": "ballot",
+      "label": "Putting the changes to a direct vote of the people, such as a ballot measure",
+      "new": true
+     },
+     {
+      "code": "workers_state",
+      "label": "Having a workers’ government take power and run the country until the change is complete, without facing competing parties in elections"
+     },
+     {
+      "code": "unions",
+      "label": "Strikes and other action by workers and unions"
+     },
+     {
+      "code": "alternatives",
+      "label": "Building alternatives, such as worker-owned businesses and credit unions"
+     },
+     {
+      "code": "direct",
+      "label": "Workers or residents taking over workplaces or land themselves, without the permission of the owners or the government"
+     },
+     {
+      "code": "other",
+      "label": "Another method"
+     },
+     {
+      "code": "none",
+      "label": "No economic change is needed"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-04",
+   "part": 14,
+   "row": null,
+   "slot": "S5b.d.policy/Common/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "bf1d2df5",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Who should have the final say on each of these? Major national policies",
+    "context": "For example, taxes, health care or immigration. The head of government is the president or prime minister.",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "leader",
+      "label": "The head of government, even if the legislature objects"
+     },
+     {
+      "code": "party",
+      "label": "Leaders of the governing party"
+     },
+     {
+      "code": "military",
+      "label": "Military leaders"
+     },
+     {
+      "code": "collective",
+      "label": "The elected legislature"
+     },
+     {
+      "code": "voters",
+      "label": "The voters, in a direct vote",
+      "new": true
+     },
+     {
+      "code": "divided",
+      "label": "The head of government and the legislature must both agree"
+     },
+     {
+      "code": "other",
+      "label": "Someone else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-05",
+   "part": 14,
+   "row": null,
+   "slot": "S6.a/Clarify/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "55e531c0",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "The political system I want will never come about through elections and constitutional amendments. Getting there would take a break with the current Constitution.",
+    "context": "",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-06",
+   "part": 14,
+   "row": null,
+   "slot": "EN-10/Explore/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "c6d13cb5",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Could a wealthy country cut its greenhouse gas emissions in half over twenty years while continuing to increase total economic output?",
+    "context": "This asks what you think is possible, regardless of which policy you prefer.",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "adequate",
+      "label": "Yes, it could reach that target"
+     },
+     {
+      "code": "partial",
+      "label": "No, some reduction is possible but not that much"
+     },
+     {
+      "code": "infeasible",
+      "label": "No, emissions cannot fall at all while output grows"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-07",
+   "part": 14,
+   "row": null,
+   "slot": "S6.b/Explore/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "da2f6fe2",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Protesters deliberately damage an empty government building to make a political point, without putting anyone at risk. Damaging property during a political protest can be morally justified under those conditions.",
+    "context": "",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-08",
+   "part": 14,
+   "row": null,
+   "slot": "BE-11/Common/1",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "79640f72",
+   "kind": "question",
+   "proposed": {
+    "setup": "A citizen and a legal immigrant each lose their source of income. The immigrant has lived lawfully in the United States for ten years.",
+    "prompt": "Should the immigrant get the same public income support as the citizen?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "equal",
+      "label": "Yes, on the same terms as the citizen"
+     },
+     {
+      "code": "conditional",
+      "label": "Yes, but under stricter rules than the citizen"
+     },
+     {
+      "code": "different",
+      "label": "Yes, and under easier rules than the citizen"
+     },
+     {
+      "code": "excluded",
+      "label": "No. That help should be for citizens only"
+     },
+     {
+      "code": "neither",
+      "label": "Neither should get it. Government should not give income support to anyone",
+      "new": true
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-09",
+   "part": 14,
+   "row": null,
+   "slot": "NEW/coal-and-gas",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "02aed082",
+   "kind": "question",
+   "proposed": {
+    "setup": "A utility has to decide what to do about an old coal plant that employs 400 people. Suppose the choices come out like this.",
+    "prompt": "What should the utility do?",
+    "context": "The figures are given for the sake of the question. You do not need to agree that they would come out this way.",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "keep_coal",
+      "label": "**Keep the coal plant.** All 400 jobs stay. Electric rates and carbon emissions stay where they are."
+     },
+     {
+      "code": "gas",
+      "label": "**Replace it with a natural gas plant.** The cheapest choice, with the lowest rates. About half the carbon. A few dozen jobs."
+     },
+     {
+      "code": "renewables",
+      "label": "**Replace it with solar, wind and batteries.** Costs much more and raises rates. Almost no carbon. Almost no permanent jobs."
+     },
+     {
+      "code": "nuclear",
+      "label": "**Replace it with a nuclear plant.** Costs the most and takes the longest to build. Almost no carbon. A few hundred permanent jobs.",
+      "new": true
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-10",
+   "part": 14,
+   "row": null,
+   "slot": "SO-12/Common/2",
+   "cls": "Confirmed defect",
+   "carry": "",
+   "codes": "",
+   "rev": "440e49ec",
+   "kind": "question",
+   "proposed": {
+    "setup": "Some countries let a husband legally stop his wife from taking a job or traveling abroad.",
+    "prompt": "A law like that is unjust.",
+    "context": "",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-11",
+   "part": 14,
+   "row": null,
+   "slot": "NEW/guaranteed-services",
+   "cls": "Judgment call",
+   "carry": "",
+   "codes": "",
+   "rev": "c6ee1db7",
+   "kind": "question",
+   "proposed": {
+    "setup": "A parent of two loses a job and has almost no savings.",
+    "prompt": "Which of these should government make sure the family still has, using tax money if they cannot pay?",
+    "context": "Answer for the kind of society you would like to live in. Choose everything that should be guaranteed. Government could provide it directly or pay someone else to.",
+    "control": "Select all that apply",
+    "answers": [
+     {
+      "code": "emergency",
+      "label": "Emergency medical care"
+     },
+     {
+      "code": "routine",
+      "label": "Routine medical care"
+     },
+     {
+      "code": "school",
+      "label": "School for the children through 12th grade"
+     },
+     {
+      "code": "college",
+      "label": "College or job training"
+     },
+     {
+      "code": "childcare",
+      "label": "Child care"
+     },
+     {
+      "code": "housing",
+      "label": "A place to live"
+     },
+     {
+      "code": "food",
+      "label": "Enough food"
+     },
+     {
+      "code": "no_guarantee",
+      "label": "None of these"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-12",
+   "part": 14,
+   "row": null,
+   "slot": "C3a.d/Explore/1",
+   "cls": "Judgment call",
+   "carry": "",
+   "codes": "",
+   "rev": "b5c33ab3",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "The Christian teaching to love your neighbor is one reason I feel responsible for helping people in need.",
+    "context": "If you are not Christian, or your reasons are different, choose \"Disagree\" or \"Strongly disagree\".",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "QD-13",
+   "part": 14,
+   "row": null,
+   "slot": "EC-24/D07b/main-route",
+   "cls": "Judgment call",
+   "carry": "",
+   "codes": "",
+   "rev": "4b9311f3",
+   "kind": "question",
+   "proposed": {
+    "setup": "The economic changes you want have been blocked in Congress for ten years, even though your side has won some elections.",
+    "prompt": "What should people who want those changes put most of their effort into next?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "elected",
+      "label": "Keep trying to win elections and pass laws"
+     },
+     {
+      "code": "ballot",
+      "label": "Putting the changes to a direct vote of the people, such as a ballot measure",
+      "new": true
+     },
+     {
+      "code": "workers_state",
+      "label": "Having a workers’ government take power and run the country until the change is complete, without facing competing parties in elections"
+     },
+     {
+      "code": "unions",
+      "label": "Strikes and other action by workers and unions"
+     },
+     {
+      "code": "alternatives",
+      "label": "Building alternatives, such as worker-owned businesses and credit unions"
+     },
+     {
+      "code": "direct",
+      "label": "Workers or residents taking over workplaces or land themselves, without the permission of the owners or the government"
+     },
+     {
+      "code": "shared",
+      "label": "A mix, with none of them in the lead"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     },
+     {
+      "code": "none",
+      "label": "I don’t want major economic change"
      }
     ],
     "when_second": null,

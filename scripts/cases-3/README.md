@@ -7,7 +7,7 @@ The bank is generated. Nothing in these files is edited by hand:
 | | |
 | --- | --- |
 | `packet/packet.json` | Approved cards and decisions, and the wording fixes and cards the owner approved later, copied from the review folder |
-| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which old answers carry, which are always asked again, and which were reviewed. Each entry names its card |
+| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which questions a later card corrects (`revises`), which old answers carry, which are always asked again, and which were reviewed. Each entry names its card |
 | `build.py` | Builds the files. Stops with a list if anything does not fit, or if a card is undecided |
 | `check_bank.py` | Compares the files with the approved cards, independently of the build |
 | `burden.py` | What an update asks of one person, and time estimates |

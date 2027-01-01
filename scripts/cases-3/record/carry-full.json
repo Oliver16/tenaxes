@@ -11647,14 +11647,14 @@
    }
   },
   "BE-11/Common/1": {
-   "result": "carry",
+   "result": "some",
    "codes": {
     "equal": "equal",
     "conditional": "conditional",
-    "excluded": "excluded",
+    "excluded": null,
     "different": "different",
-    "skip": "skip",
-    "unsure": "unsure"
+    "skip": null,
+    "unsure": null
    }
   },
   "BE-11/Common/2": {
@@ -19894,14 +19894,14 @@
    }
   },
   "BE-11/Common/1": {
-   "result": "carry",
+   "result": "some",
    "codes": {
     "different": "different",
     "equal": "equal",
     "conditional": "conditional",
-    "excluded": "excluded",
-    "skip": "skip",
-    "unsure": "unsure"
+    "excluded": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "BE-11/Common/2": {
