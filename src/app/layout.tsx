@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import './prism.css'
 import { AuthProvider } from '@/contexts/AuthContext'
-import { BANDS } from '@/lib/d8/bands'
+import { BANDS, SUBJECTS } from '@/lib/d8/bands'
 import Header from '@/components/Header'
 import Logo from '@/components/Logo'
 import { catalogFor } from '@/lib/d8/catalogs'
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   applicationName: 'Polyaxis',
   // pages without their own words; public ones set theirs with page() in lib/seo
   title: 'Polyaxis',
-  description: `A political test that maps ${BANDS} of your beliefs across 18 subjects.`,
+  description: `A political test that maps ${BANDS} of your beliefs across ${SUBJECTS} subjects.`,
 }
 
 const { names, stances } = catalogFor(newest)

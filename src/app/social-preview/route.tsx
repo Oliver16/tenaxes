@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { BANDS } from '@/lib/d8/bands'
+import { BANDS, SUBJECTS } from '@/lib/d8/bands'
 import Logo from '@/components/Logo'
 import { logo, logoColors } from '@/components/logo-paths'
 export const runtime = 'edge'
@@ -12,7 +12,7 @@ export function GET() {
     {Logo({height:92,on:'dark'})}
     <div style={{display:'flex',flexDirection:'column'}}>
       <div style={{display:'flex',flexDirection:'column',fontSize:80,fontWeight:700,letterSpacing:-4,lineHeight:1.05}}><span>Map your</span><span>political beliefs</span></div>
-      <div style={{display:'flex',marginTop:26,fontSize:33,color:'#c9c5e4'}}>{BANDS + ' positions across 18 subjects'}</div>
+      <div style={{display:'flex',marginTop:26,fontSize:33,color:'#c9c5e4'}}>{BANDS + ' positions across ' + SUBJECTS + ' subjects'}</div>
     </div>
   </div>,{width:1200,height:630,headers:{'Cache-Control':'public,max-age=86400'}})
 }

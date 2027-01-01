@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
-import { BANDS } from '@/lib/d8/bands'
+import { BANDS, SUBJECTS } from '@/lib/d8/bands'
 import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
 import { contact, draw, FEW, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
 import { CAPTIONS, Formats } from './landing-formats'
@@ -277,7 +277,7 @@ export default function LandingStage() {
 
         <div ref={scene(3)} className="scene map">
           <div className="m-text">
-            <h2>Your worldview has 18 chromosomes.</h2>
+            <h2>Your worldview has {SUBJECTS} chromosomes.</h2>
             <div>
               <p>Each chromosome is a subject, divided into regions. Each band is one belief, recorded as a trait. The order is the same for everyone, so you can hold your genome up against anyone else&rsquo;s.</p>
               <ul className="key">
