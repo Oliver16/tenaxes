@@ -9,6 +9,8 @@ export default function Privacy(){
     <p>We keep your edition, question order and which answers carried over. For grouped questions we can also record when you reuse an answer, apply one choice to several rows or revise the first case. These details are private. Comparison links include the survey edition and visible positions.</p>
     <p>For guests, this browser stores a private access cookie for each result and one for your draft. They last up to a year. Clearing cookies can permanently cut off your access without deleting the server records. Anyone with access to the same browser profile may be able to open them.</p>
     <p>If you register, Supabase manages your email, password credentials and login sessions. Account results and drafts are associated with your account. You can choose to move guest records to your account.</p>
+    <h2>Survey analytics</h2>
+    <p>Administrators review aggregate patterns in saved answers, scores and drafts to improve the survey. We also count sharing activity and track survey starts, edits, pauses and completions using a random session identifier. We estimate active time from saves. These activity summaries omit answer text, account identifiers and sharing links. Reports cover up to 90 days of activity summaries. Older summaries are cleared during routine cleanup.</p>
     <h2>Who has access</h2>
     <p>Vercel hosts the site and scoring service. Supabase provides authentication and database storage. These providers process requests and may log technical information such as IP addresses, request paths and times. Authorized administrators can access stored data for operations and support.</p>
     <h2>What a comparison reveals</h2>

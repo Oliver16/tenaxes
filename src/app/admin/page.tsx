@@ -1,4 +1,4 @@
-import Dashboard from '@/components/admin/Dashboard'
+import D8Dashboard from '@/components/admin/D8Dashboard'
 export default function Admin() {
-  return <Dashboard />
+  return <D8Dashboard />
 }
