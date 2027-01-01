@@ -227,7 +227,7 @@
   "card_says": "sd → ask again; d → ask again; n → ask again; a → ask again; sa → ask again"
  },
  "EC-11/Common/1": {
-  "card": "76",
+  "card": "QD-11",
   "removed": [
    "public",
    "mutual",

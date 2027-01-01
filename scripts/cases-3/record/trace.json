@@ -1,8 +1,8 @@
 {
  "packet": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "221f6f5c970af8dad07d0666d74681df34d97cee81be1101afae398e1f3f60b8",
-  "owner-authorized-fixes.json": "2a23ead3ccedd15e2dbb22d103a6c6a282ccc2719ecb94e0208ceb62d762fd14"
+  "site/items.json": "7e81888eb0172ccca5349d80fbab68d55a24a8b8884c4fd775f0a7b90a918cab",
+  "owner-authorized-fixes.json": "2f627f7c8c43ecc16e3acec1ca4a8e12d5cb25afc63f8e7eaaf7b32182830d3d"
  },
  "totals": {
   "original": {
@@ -22,28 +22,28 @@
   "cases-1": {
    "questions": {
     "ask": 331,
-    "carry": 298,
+    "carry": 297,
     "retired": 40,
-    "some": 32
+    "some": 33
    },
    "new_questions": 72,
    "answers": {
-    "asked again": 1611,
-    "carries": 1535,
+    "asked again": 1612,
+    "carries": 1534,
     "retired": 199
    }
   },
   "cases-2": {
    "questions": {
     "ask": 252,
-    "carry": 379,
+    "carry": 378,
     "retired": 34,
-    "some": 40
+    "some": 41
    },
    "new_questions": 62,
    "answers": {
-    "asked again": 1278,
-    "carries": 1921,
+    "asked again": 1279,
+    "carries": 1920,
     "retired": 169
    }
   }
@@ -165,9 +165,9 @@
    "text": "d167f3320870d31d"
   },
   "EC-03/Common/1": {
-   "card": "23",
-   "rev": "876784bd",
-   "text": "692b0f8cd9945492"
+   "card": "QD-02",
+   "rev": "57cb88b2",
+   "text": "a029464c8c8f78e2"
   },
   "EC-03/Common/2": {
    "card": "24",
@@ -370,9 +370,9 @@
    "text": "fe79782017c5826d"
   },
   "NEW/guaranteed-services": {
-   "card": "76",
-   "rev": "5cfa6b51",
-   "text": "52f8be8fec925778"
+   "card": "QD-11",
+   "rev": "c6ee1db7",
+   "text": "5f2fa51ea25bdee9"
   },
   "EC-11/Clarify/1": {
    "card": "79",
@@ -595,9 +595,9 @@
    "text": "c95f5a52574faa92"
   },
   "EC-24/Common/1": {
-   "card": "137",
-   "rev": "1cc77596",
-   "text": "2798ce6f74cd4ca4"
+   "card": "QD-03",
+   "rev": "ef410974",
+   "text": "ef7acd88e2c888b9"
   },
   "EC-24/Clarify/1": {
    "card": "138",
@@ -605,9 +605,9 @@
    "text": "25270ea89d44ec9c"
   },
   "EC-24/D07b/main-route": {
-   "card": "139",
-   "rev": "afa96f6c",
-   "text": "5d7a996732da9495"
+   "card": "QD-13",
+   "rev": "4b9311f3",
+   "text": "74682d25fdb2b46c"
   },
   "EC-26/Common/1": {
    "card": "142",
@@ -784,6 +784,11 @@
    "rev": "05e6786a",
    "text": "168cab68f1b5da16"
   },
+  "EN-10/Explore/1": {
+   "card": "QD-06",
+   "rev": "c6d13cb5",
+   "text": "b9550dacc580faee"
+  },
   "EN-11/Common/1": {
    "card": "191",
    "rev": "2bc0717a",
@@ -905,14 +910,14 @@
    "text": "5f644e66b3b4713f"
   },
   "PH-04/Common/1": {
-   "card": "218",
-   "rev": "cc31ad6a",
-   "text": "a3e293463d594823"
+   "card": "QD-01",
+   "rev": "a1117f47",
+   "text": "5dfc46e42de21493"
   },
   "PH-04/Common/2": {
-   "card": "219",
-   "rev": "3e137099",
-   "text": "a602f90e3db128c4"
+   "card": "QD-01",
+   "rev": "a1117f47",
+   "text": "feadab189a8e6e46"
   },
   "PH-05/Common/1": {
    "card": "220",
@@ -1115,9 +1120,9 @@
    "text": "c1c5cdd32c25fe3e"
   },
   "BE-11/Common/1": {
-   "card": "277",
-   "rev": "5c15369f",
-   "text": "f0ef110a1a9b5805"
+   "card": "QD-08",
+   "rev": "79640f72",
+   "text": "d035a26c7ff2688b"
   },
   "BE-11/Common/2": {
    "card": "278",
@@ -1278,6 +1283,11 @@
    "card": "324",
    "rev": "5530b664",
    "text": "0e9f809127b2c7fc"
+  },
+  "C3a.d/Explore/1": {
+   "card": "QD-12",
+   "rev": "b5c33ab3",
+   "text": "2886214f568360c4"
   },
   "C3b.a/Common/2": {
    "card": "327",
@@ -1775,9 +1785,9 @@
    "text": "aa48b64dac41042d"
   },
   "SO-12/Common/2": {
-   "card": "454",
-   "rev": "b5824a83",
-   "text": "b0be1f49288c7f64"
+   "card": "QD-10",
+   "rev": "440e49ec",
+   "text": "067bcaeec5f8e6a7"
   },
   "SO-12/D07i/custom": {
    "card": "455",
@@ -2430,14 +2440,14 @@
    "text": "94e7e56dd60f09de"
   },
   "S5b.d.appointments/Common/1": {
-   "card": "628",
-   "rev": "b3d3e260",
-   "text": "84f010459f7ff95d"
+   "card": "QD-04",
+   "rev": "bf1d2df5",
+   "text": "03e505747abd0351"
   },
   "S5b.d.policy/Common/1": {
-   "card": "629",
-   "rev": "6f1d9433",
-   "text": "6201520f71b3c583"
+   "card": "QD-04",
+   "rev": "bf1d2df5",
+   "text": "6a76b6bde702b7d4"
   },
   "NEW/unused-power": {
    "card": "633",
@@ -2480,8 +2490,8 @@
    "text": "97567db10eca8d05"
   },
   "S6.a/Clarify/1": {
-   "card": "641",
-   "rev": "07c97bc5",
+   "card": "QD-05",
+   "rev": "55e531c0",
    "text": "ae0ffd059289a11a"
   },
   "S6.a/Repair/preferred-route": {
@@ -2498,6 +2508,11 @@
    "card": "644",
    "rev": "8cdd5c8d",
    "text": "7cba2e9677959408"
+  },
+  "S6.b/Explore/1": {
+   "card": "QD-07",
+   "rev": "da2f6fe2",
+   "text": "242143771ea9a71f"
   },
   "T10": {
    "card": "649",
@@ -2710,9 +2725,9 @@
    "text": "1a88a03872e9aa4a"
   },
   "NEW/coal-and-gas": {
-   "card": "W-coal",
-   "rev": "21c41699",
-   "text": "4b1100867ae43bec"
+   "card": "QD-09",
+   "rev": "02aed082",
+   "text": "61a5e1e8d898d600"
   },
   "NEW/school-voucher": {
    "card": "Q091fa5",
@@ -2949,6 +2964,16 @@
  "carry_to_review": {},
  "unchanged_conditions_on_changed_questions": [
   {
+   "slot": "EC-03/Common/1/Conditions",
+   "reads": "EC-03/Common/1",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "members"
+   ]
+  },
+  {
    "slot": "EC-03/Common/2/Conditions",
    "reads": "EC-03/Common/2",
    "opens_on": [
@@ -2956,6 +2981,16 @@
    ],
    "new_answers_that_do_not": [
     "tolerated"
+   ]
+  },
+  {
+   "slot": "EC-19/Clarify/1",
+   "reads": "EC-24/Common/1",
+   "opens_on": [
+    "workers_state"
+   ],
+   "new_answers_that_do_not": [
+    "ballot"
    ]
   },
   {
@@ -2990,6 +3025,16 @@
    ],
    "new_answers_that_do_not": [
     "manageable"
+   ]
+  },
+  {
+   "slot": "BE-11/Common/1/Conditions",
+   "reads": "BE-11/Common/1",
+   "opens_on": [
+    "conditional"
+   ],
+   "new_answers_that_do_not": [
+    "neither"
    ]
   },
   {

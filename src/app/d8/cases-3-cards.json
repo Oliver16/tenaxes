@@ -1208,7 +1208,7 @@
     "deep": "Make major reforms, but keep the basic system",
     "replace": "Replace it with a different system"
    },
-   "help": "Reforms could mean more government or less. Replacing the system means the economy would no longer mainly work through private ownership and markets."
+   "help": "Reforms could mean more government or less. Replacing the system means changing one or both of its foundations: most businesses would belong to workers, communities or the public instead of private owners, or markets would no longer decide most of what gets made."
   },
   {
    "id": "gov-now-later",
@@ -1283,6 +1283,7 @@
     "party": "Leaders of the governing party",
     "military": "Military leaders",
     "collective": "The elected legislature",
+    "voters": "The voters, in a direct vote",
     "divided": "The head of government and the legislature must both agree",
     "other": "Someone else"
    }

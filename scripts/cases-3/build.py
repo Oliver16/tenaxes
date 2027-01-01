@@ -18,7 +18,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from common import CATCH_ALL, HERE, OUT, ROOT, Live, dump, load, revision, write
+from common import CATCH_ALL, HERE, OUT, ROOT, WITH_CONDITION, Live, dump, load, on_screen, revision, wording, write
 from sync_packet import read, save
 
 USED = {'build', 'retire', 'pending'}
@@ -45,7 +45,7 @@ def choose(packet, manual):
         if status not in USED:
             problems.append(f"{card['id']}: unknown status {status}")
             continue
-        if decision['rev'] != card['rev'] or revision(card) != card['rev']:
+        if decision['rev'] != card['rev'] or card['part'] not in WITH_CONDITION and revision(card) != card['rev']:
             problems.append(f"{card['id']}: the text is not the revision that was decided")
         for slot in covers(card, manual):
             before = winner.get(slot)
@@ -62,6 +62,8 @@ def covers(card, manual):
     split = manual['split'].get(card['id'])
     if split:
         return split['slots'] + split['retire']
+    if card['id'] in manual['revises']:
+        return list(manual['revises'][card['id']]['rows'])
     if card['id'] in manual['retires']:
         return manual['retires'][card['id']]['slots']
     if card['id'] in manual['acts_on']:
@@ -90,6 +92,7 @@ class Build:
         self.problems, self.pending, self.bank = [], [], {}
         self.trace, self.text, self.renamed, self.cut = {}, {}, {}, {}
         self.auto_gates = []
+        self.by_id = {c['id']: c for c in packet['cards']}
         # A fix names its card and, for a card that holds both cases, which half.
         self.fixes = {(f['card'], f.get('half', 'first').split()[0]): f['setup'] for f in packet['fixes']['when_second']}
         self.fixed = set()
@@ -159,7 +162,7 @@ class Build:
                     self.renamed[slot] = name
                     self.add(name, card, card['proposed'], was=slot)
                 else:
-                    self.add(slot, card, card['proposed'])
+                    self.add(slot, card, self.revised(card, slot))
             else:
                 self.keep(slot, q)
         for slot, (card, status) in self.winner.items():
@@ -177,6 +180,13 @@ class Build:
                 else:
                     self.add(slot, card, card['proposed'])
         self.pending.sort(key=lambda p: (p['slot'], p['card']))
+
+    def revised(self, card, slot):
+        """The text of a question. Where a later card corrects several, its own question must come out exactly as the card shows it."""
+        text = wording(self.by_id, self.manual, card, slot)
+        if slot == card['slot'] and on_screen(text) != on_screen(card['proposed']):
+            self.fail(f"{card['id']}: changes more of {slot} than manual.json says")
+        return text
 
     def keep(self, slot, q, pending=None):
         self.bank[slot] = {
@@ -247,6 +257,11 @@ class Build:
                     self.auto_gates.append({'slot': slot, 'reads': test['id'], 'opens_on': codes,
                                             'new_answers_that_do_not': [c for c in target['ids'] if c not in codes and
                                                                         c not in live.questions[test['id']]['ids']]})
+        for slot, traced in self.trace.items():
+            card = self.by_id[traced['card']]
+            own = slot == card['slot'] or self.renamed.get(self.manual['acts_on'].get(card['id'], {}).get('slot')) == slot
+            if card['part'] in WITH_CONDITION and own and revision(card, when[slot]) != card['rev']:
+                self.fail(f"{card['id']}: the text and the condition of {slot} are not the revision that was decided")
         for slot in gates:
             if slot not in self.bank and not any(slot == p['slot'] for p in self.pending):
                 self.fail(f'manual.json has a condition for {slot}, which is not in the bank')
@@ -469,7 +484,7 @@ class Build:
             rule = rules.get(card['id']) if card else None
             if card and card['id'] in ruled:
                 codes = nothing
-            elif status != 'build' or card['carry'] in ('yes', 'n/a'):
+            elif status != 'build' or card['carry'] in ('yes', 'n/a') or rule and rule.get('all'):
                 codes = {c: to if to in self.bank[target]['ids'] or c in ('skip', 'unsure') else None for c, to in own.items()}
             elif rule:
                 codes = {**nothing, **rule['codes']}
@@ -575,7 +590,7 @@ class Build:
 
     def removed(self):
         """Every answer code that no longer exists, with what the card says about it. Rules that read one must change."""
-        cards = {c['id']: c for c in self.packet['cards']}
+        cards = self.by_id
         self.gone = {}
         for slot, q in self.live.questions.items():
             now = self.bank.get(slot)
@@ -592,7 +607,9 @@ class Build:
                 entry['added'] = [c for c in now['ids'] if c not in q['ids']]
                 if now['multi'] != q['multi']:
                     entry['control'] = 'checklist to single choice' if q['multi'] else 'single choice to checklist'
-            entry['card_says'] = cards[card]['codes']
+            # A later correction says nothing about removed codes. The card it corrects does.
+            earlier = [c for c in self.packet['cards'] if cards[card]['part'] in WITH_CONDITION and c['slot'] == slot and c['codes']]
+            entry['card_says'] = cards[card]['codes'] or (max(earlier, key=lambda c: c['part'])['codes'] if earlier else '')
             self.gone[slot] = entry
 
     # Files ----------------------------------------------------------------------------------------------------------

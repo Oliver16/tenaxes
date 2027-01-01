@@ -13,7 +13,7 @@ import random
 import re
 import sys
 
-from common import AGREE, CATCH_ALL, HERE, OUT, ROOT, Live, load
+from common import AGREE, CATCH_ALL, HERE, OUT, ROOT, WITH_CONDITION, Live, load, on_screen, revision
 from route import Survey
 
 COUNT = re.compile(r'\b(\d+|two|three|four|five|six|seven|eight|nine|ten|hundreds? of) (more |short |quick )?(questions?|decisions|items|screens)\b', re.I)
@@ -74,17 +74,32 @@ class Check:
                 counts['cut' if old in self.manual['cut'] else 'overridden'] += 1
                 continue
             counts['built'] += 1
+            if card['part'] in WITH_CONDITION:
+                self.need(card['slot'] in slots and revision(card, self.questions[card['slot']].get('when')) == decision['rev'],
+                          f"{card['id']}: not the text and the condition that were approved together")
             if card['id'] in self.manual['split']:
                 self.whole_grid(card, slots, row_of)
                 continue
             for slot in slots:
-                text = card['pair'] if slot.endswith('/b') else card['proposed']
+                text = self.text(card, slot, by_id)
                 self.exact(card, slot, text, row_of.get(slot), pair_of.get(slot))
         self.facts['approved cards'] = counts
         self.need(self.facts.get('second cases fixed') == len(self.packet['fixes']['when_second']), 'a second-case fix is missing')
         leads = [m['lead'] for m in self.order['modules']]
         for heading in self.packet['fixes']['headings']:
             self.need(leads.count(heading['new']) == 1 and heading['old'] not in leads, f"heading {heading['new']}")
+
+    def text(self, card, slot, by_id):
+        """A card that corrects several questions must match each in the fields it changes, and the earlier card in all others."""
+        entry = self.manual['revises'].get(card['id'])
+        if not entry:
+            return card['pair'] if slot.endswith('/b') else card['proposed']
+        before, now = by_id[entry['rows'][slot]]['proposed'], card['proposed']
+        self.need(set(entry['rows']) == {s for s, t in self.trace['cards'].items() if t['card'] == card['id']}, f"{card['id']}: questions it corrects")
+        if slot == card['slot']:
+            old, new = on_screen(before), on_screen(now)
+            self.need({k for k in new if new[k] != old[k]} == set(entry['takes']), f"{card['id']}: fields it changes")
+        return {k: now[k] if k in entry['takes'] else before[k] for k in before}
 
     def exact(self, card, slot, text, row, pair):
         q, where = self.questions[slot], f"{card['id']} {slot}"

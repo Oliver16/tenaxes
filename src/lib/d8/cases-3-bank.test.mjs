@@ -12,6 +12,7 @@ const carry = require('../../../scripts/cases-3/record/carry-full.json')
 const cards = require('../../app/d8/cases-3-cards.json')
 const packet = require('../../../scripts/cases-3/packet/packet.json')
 const trace = require('../../../scripts/cases-3/record/trace.json')
+const { revises } = require('../../../scripts/cases-3/manual.json')
 const { questions, children, roots } = bank
 
 test('approved wording is on screen character for character', () => {
@@ -24,7 +25,10 @@ test('approved wording is on screen character for character', () => {
   let compared = 0
   for (const [slot, { card: id }] of Object.entries(trace.cards)) {
     const card = byId.get(id)
-    const text = slot.endsWith('/b') ? card.pair : card.proposed
+    // A card that corrects several questions changes only the fields it names. The rest is the earlier card's text.
+    const text = revises[id]
+      ? { ...byId.get(revises[id].rows[slot]).proposed, ...Object.fromEntries(revises[id].takes.map(field => [field, card.proposed[field]])) }
+      : slot.endsWith('/b') ? card.pair : card.proposed
     if (text.grid?.row.includes('\n')) continue // One card for a whole grid: checked in test_cases3_bank.py.
     const q = questions[slot]
     assert.deepEqual([q.lead ?? '', q.stem, q.help ?? ''], [text.setup, text.prompt, text.context], slot)
