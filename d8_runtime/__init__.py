@@ -71,6 +71,11 @@ def score(answers, edition=None):
         for slot, answer in answers.items():
             if slot not in _SCHEMA:
                 continue
+            # Only the collective-title checks use this slot. Both alternatives
+            # specify private title. Preserve the actual choice in the band and
+            # never infer support for nonworking investors on other questions.
+            if slot == 'EC-02/D08b/title' and answer in ('working', 'private'):
+                answer = 'investors'
             allowed = _SCHEMA[slot][1]
             if isinstance(answer, list):
                 answer = [code for code in answer if code in allowed]

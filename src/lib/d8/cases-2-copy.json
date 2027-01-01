@@ -18,18 +18,21 @@
     "help": "Choose who should have the last word when the parties that usually participate disagree."
   },
   "EC-02/D08b/title": {
-    "stem": "In your ideal economy, suppose the workers at a factory run it from day to day. Who should **own** the machines and equipment? The owner can sell them or decide who uses them.",
+    "stem": "In your ideal economy, who should **own the factory’s equipment**?",
     "options": {
-      "workers": "The workers together",
+      "workers": "The entire workforce together",
       "union": "A union for the whole industry",
       "community": "The wider community, which lets the workers use them",
       "state": "Government",
-      "investors": "Outside investors",
+      "investors": "Private owners who don’t work there, such as an individual, partners or shareholders",
       "none": "No separate owner",
       "other": "Another arrangement",
       "varies": "It depends on the factory",
-      "oppose": "I don’t think workers should run factories, even by choice"
-    }
+      "oppose": "I don’t think workers should run factories, even by choice",
+      "working": "A private owner or partners who work at the factory",
+      "private": "Private owners, with no preference about whether they work there"
+    },
+    "lead": "The workers at a factory make the day-to-day decisions. Whoever owns the equipment can sell it or decide who may use it."
   },
   "EC-03/Common/1": {
     "stem": "Investors have two proposals to fund and want to choose for themselves where their money goes. What should the rules say about private investors making such decisions independently of government?",
@@ -160,7 +163,8 @@
     "stem": "A paper mill can upgrade its equipment or keep releasing its current amount of pollution. I **favor** charging the mill a fee for each ton it releases."
   },
   "EN-02/Common/3/Preference": {
-    "stem": "Air pollution from a metalworks damages a nearby greenhouse. I **favor** letting the greenhouse owner sue the polluter for compensation."
+    "lead": "Soot from a metal plant coats the glass roof of a nearby greenhouse and blocks sunlight. The greenhouse owner pays a crew to clean the roof.",
+    "stem": "I **favor** letting the greenhouse owner sue the plant to recover the cleaning costs."
   },
   "EN-02/Explore/1": {
     "stem": "I favor using public funds to build shared treatment facilities that reduce pollution from industrial sites."
@@ -454,13 +458,24 @@
     "stem": "In a community with equal legal rights, an entrenched custom still unfairly shuts women out of influential local roles. Residents should work together to change the custom."
   },
   "G1.a/Common/1": {
-    "stem": "Schools must decide what graduation requirements to apply and which public bodies will run classes. How should those responsibilities be divided between states and the federal government?"
+    "stem": "Who should set graduation requirements and who should run public schools?",
+    "help": "Choose how you would divide these responsibilities between the states and the federal government.",
+    "options": {
+      "regional": "Each state should set its own rules",
+      "delegated": "The federal government should set the rules and the states should run the schools",
+      "central": "The federal government should set the rules and run the schools",
+      "shared": "The states and the federal government should have to agree",
+      "other": "Another arrangement"
+    }
   },
   "G1.a/Explore/1": {
-    "stem": "A public transit network needs to coordinate routes and operating rules across city boundaries. How should states and the federal government divide responsibility for running and regulating it?"
+    "stem": "How should the states and the federal government divide responsibility for setting the rules and running the service?",
+    "lead": "A public transit system serves several cities.",
+    "help": null
   },
   "G1.a/Repair/education-delivery": {
-    "stem": "Set aside who decides graduation requirements. Which level of government should be responsible for hiring staff and operating public schools?"
+    "stem": "Regardless of who sets graduation requirements, who should hire staff and run public schools day to day?",
+    "help": null
   },
   "G1.a/D07b/state-decisions": {
     "stem": "When states choose different policies for their own public institutions, each state should be free to make the final decision in at least some policy areas."

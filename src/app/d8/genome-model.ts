@@ -80,7 +80,12 @@ function status(slot: string, v: Answer | undefined): Status {
 }
 
 /** One reading's position. Only its own question decides it; missing, unsure, skipped, neutral and unlisted answers stay distinct. */
-function position(b: Reading, answers: Answers): { v: number | null; held: number[]; cv: Comparable; st: string } {
+function positionCodes(b: Reading, modern: boolean) {
+  const codes = b.codes ?? []
+  return modern && b.slot === 'EC-02/D08b/title' ? [...codes, 'working', 'private'] : codes
+}
+
+function position(b: Reading, answers: Answers, modern = false): { v: number | null; held: number[]; cv: Comparable; st: string } {
   const none = (st: string) => ({ v: null, held: [], cv: null, st })
   const a = has(answers, b.slot) ? answers[b.slot] : undefined
   const s = status(b.slot, a)
@@ -95,7 +100,7 @@ function position(b: Reading, answers: Answers): { v: number | null; held: numbe
     const v = mean(xs) as number
     return { v, held: [], cv: v, st: 'value' }
   }
-  const list = b.codes ?? []
+  const list = positionCodes(b, modern)
   if (!codes.length || codes.some(c => (b.ex ?? []).includes(c) || !list.includes(c))) return none('offscale')
   return { v: null, held: codes.map(c => list.indexOf(c)).sort((x, y) => x - y), cv: [...codes].sort().join('|'), st: 'position' }
 }
@@ -116,7 +121,7 @@ export function readPerson(answers: Answers, name: string, bank?: typeof questio
     return [slot, a === undefined ? '' : label(slot, a, bank), status(slot, a), tag, decides, pos, isCase, heading]
   }
   VISIBLE_IDS.forEach((id, i) => {
-    const b = spec.bands[id], p = position(b, answers)
+    const b = spec.bands[id], p = position(b, answers, edition === 'cases-2')
     const caseVals: number[] = [], rows: Evidence[] = [row(b.slot, null, 1, p.v, 0)]
     for (const c of b.cases ?? []) {
       const a = has(answers, c.slot) ? answers[c.slot] : undefined
@@ -219,7 +224,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
       id, t: b.t, lo: b.lo ?? '', hi: b.hi ?? '', fam: spec.groups[b.g]?.name ?? '', scaled: b.k === 'o', review: false,
       kind: '', form: b.k === 'o' ? 'two-ended' : 'named', rel: [] as string[],
       strong: b.strong ?? null, stops: b.stops ?? null,
-      pos: b.k === 'c' ? { type: b.multi ? 'set' : 'named', labels: (b.codes ?? []).map(c => (q && has(q.options, c) ? q.options[c] : c)) } : null,
+      pos: b.k === 'c' ? { type: b.multi ? 'set' : 'named', labels: positionCodes(b, edition === 'cases-2').map(c => (q && has(q.options, c) ? q.options[c] : c)) } : null,
     }
   })
   const regionOf: Record<string, string> = {}
@@ -258,7 +263,7 @@ export function isSharedPositions(x: unknown): x is SharedPositions {
     const v = g.positions[id], b = spec.bands[id]
     if (v === null) return true
     if (b.k === 'o') return typeof v === 'number' && Number.isInteger(v) && Math.abs(v) <= 100
-    return typeof v === 'string' && v.length > 0 && v.split('|').every(c => (b.codes ?? []).includes(c) && !(b.ex ?? []).includes(c))
+    return typeof v === 'string' && v.length > 0 && v.split('|').every(c => positionCodes(b, g.version === comparisonVersion('cases-2')).includes(c) && !(b.ex ?? []).includes(c))
   })
 }
 /** Lays a shared snapshot beside the respondent. It carries positions only, so a blank band has no stated reason. */
@@ -267,7 +272,7 @@ export function personFromPositions(g: SharedPositions, name: string): Person {
   VISIBLE_IDS.forEach((id, i) => {
     const v = g.positions[id], b = spec.bands[id]
     if (typeof v === 'number') w.push([v, v, null, 'value'])
-    else if (typeof v === 'string') { w.push([null, null, null, 'position']); ps[i] = v.split('|').map(c => (b.codes ?? []).indexOf(c)).sort((x, y) => x - y) }
+    else if (typeof v === 'string') { w.push([null, null, null, 'position']); ps[i] = v.split('|').map(c => positionCodes(b, g.version === comparisonVersion('cases-2')).indexOf(c)).sort((x, y) => x - y) }
     else { w.push([null, null, null, 'noshare']); if (b.k === 'c') ps[i] = [] }
     cv.push(v ?? null)
   })

@@ -108,7 +108,9 @@ test('scored mirrors retain both original vignettes and their answer meanings',(
     assert.deepEqual(case2Questions[slot].options,questions[slot].options)
   }
   assert.equal(case2Questions['EC-02/D08b/title'].options.none,'No separate owner')
-  for (const slot of ['EC-02/D08b/title','G4a.a/D07e/authority','CU-10/Common/1','S2.a/D07e/regeneration']) {
+  const title='EC-02/D08b/title'
+  assert.deepEqual(case2Questions[title].ids.filter(c=>!['working','private'].includes(c)),questions[title].ids)
+  for (const slot of ['G4a.a/D07e/authority','CU-10/Common/1','S2.a/D07e/regeneration']) {
     assert.deepEqual(case2Questions[slot].ids,questions[slot].ids)
   }
 })
