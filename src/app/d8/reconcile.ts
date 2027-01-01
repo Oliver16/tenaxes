@@ -27,6 +27,8 @@ export type Tables = {
   confirm: Record<string, Rule[]>
   /** A full match needs a real answer to one question of each group. Neutral is an answer. */
   deciding: Record<string, string[][]>
+  /** Answers such as “Another view” to a deciding question. They settle nothing, so the question counts as open. */
+  noSide: Record<string, string[]>
   incompatible: Pair[]
   mixes: [a: string, b: string, note: string][]
 }
@@ -78,9 +80,11 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
       mark(id, { kind: 'confirm', slots: slotsOf(missing) }, notes(missing), 'qualified')
       continue
     }
-    const undecided = (tables.deciding[id] ?? []).filter(group => group.every(slot => unanswered(answers[slot]))).map(group => group[0])
-    if (undecided.length) mark(id, { kind: 'unanswered', slots: undecided },
-      `You have not answered ${undecided.length > 1 ? 'some questions' : 'one question'} that could decide this match. Until you do, it stays qualified.`, 'qualified')
+    const takesNoSide = (slot: string) => holds({ slot, codes: tables.noSide[slot] ?? [] })
+    const undecided = (tables.deciding[id] ?? []).filter(group => group.every(slot => unanswered(answers[slot]) || takesNoSide(slot)))
+    if (undecided.length) mark(id, { kind: 'unanswered', slots: undecided.map(group => group[0]) }, undecided.some(group => group.some(takesNoSide))
+      ? 'Your answer to a question that could decide this match takes no side. So it stays qualified.'
+      : `You have not answered ${undecided.length > 1 ? 'some questions' : 'one question'} that could decide this match. Until you do, it stays qualified.`, 'qualified')
   }
   // Collect first, so the result does not depend on the order of the tables.
   const grades = Object.fromEntries(Object.keys(out).map(id => [id, at(id)?.grade]))

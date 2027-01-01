@@ -189,6 +189,17 @@ test('a full match needs its confirming answers and an answer to its deciding qu
   }
 })
 
+test('an answer that takes no side does not settle a deciding question', () => {
+  for (const [slot, codes] of Object.entries(T.noSide)) {
+    assert.ok(codes.every(c => Q[slot].ids.includes(c)), slot)
+    assert.ok(Object.values(T.deciding).flat(2).includes(slot), slot)
+  }
+  const fits = purposes => reconcile({ ...ready('AUTH.RES'), 'W2b.c/P87/purposes': purposes }, only('AUTH.RES'), T)['AUTH.RES']
+  assert.equal(fits('us_only').grade, 'full')
+  assert.deepEqual([fits('other').grade, fits('other').conflict.kind], ['qualified', 'unanswered'])
+  assert.match(fits('other').policy, /takes no side/)
+})
+
 test('restricted ballot access and a small edge limit the democratic profiles and block none', () => {
   for (const [slot, code] of [['S5a.a/Common/1', 'restricted'], ['S5a.b/Common/1', 'edge']]) {
     for (const id of ['AUTH.RD', 'AUTH.CD', 'AUTH.CL', 'AUTH.SL', 'CULT.02', 'CULT.07', 'ECON.03', 'ECON.04', 'ECON.17', 'SOC.04', 'OUT.01']) {

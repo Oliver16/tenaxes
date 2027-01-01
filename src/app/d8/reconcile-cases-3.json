@@ -9500,5 +9500,22 @@
    "OUT.08",
    "You want a clean break in who holds power, and small, tested steps for other changes. Each view describes part of that."
   ]
- ]
+ ],
+ "noSide": {
+  "G5.a/Common/1": [
+   "other"
+  ],
+  "S1.f/Common/1": [
+   "different"
+  ],
+  "S5a.a/Common/1": [
+   "other"
+  ],
+  "S5a.a/D08b/rivals": [
+   "other"
+  ],
+  "W2b.c/P87/purposes": [
+   "other"
+  ]
+ }
 }
