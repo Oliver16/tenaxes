@@ -614,17 +614,6 @@
      "EC-07/Common/1 = none"
     ]
    },
-   "CL.7": {
-    "claim": "Government operates through publicly known rules",
-    "role": "common",
-    "strength": "partial",
-    "support": [
-     "S3.c/Common/1 = binding|specified"
-    ],
-    "oppose": [
-     "S3.c/Common/1 = discretion"
-    ]
-   },
    "CL.8": {
     "claim": "Independent expression protects criticism of government",
     "role": "common",
@@ -1100,7 +1089,7 @@
     "why": "One case: a popular majority.",
     "strength": "full",
     "support": [
-     "G6.c/Common/1 = limited|compromise"
+     "G6.c/Common/1 = limited"
     ],
     "oppose": [
      "G6.c/Common/1 = binding"
@@ -1986,7 +1975,6 @@
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "family": "AUTH.MOR/S4.b",
     "strength": "full",
     "provisional": true,
     "support": [
@@ -2001,11 +1989,10 @@
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "family": "AUTH.MOR/S4.b",
     "strength": "full",
     "provisional": true,
     "support": [
-     "S4.b/Common/1 = relevant|sufficient"
+     "S4.b/Common/1 = sufficient"
     ],
     "oppose": [
      "S4.b/Common/1 = rejected"
@@ -2765,27 +2752,11 @@
   "name": "Civic republicanism",
   "tradition": true,
   "beliefs": {
-   "REP.1": {
-    "claim": "People are less free when someone else holds power over them that nothing checks.",
-    "role": "defining",
-    "kind": "irreducible",
-    "why": "Judged from the approved description. No separate passage was looked up.",
-    "family": "AUTH.REP/S1.e",
-    "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.e/Common/3 = agree"
-    ],
-    "oppose": [
-     "S1.e/Common/3 = disagree"
-    ]
-   },
    "REP.2": {
     "claim": "Power that nobody has misused can still make people less free.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "family": "AUTH.REP/S1.e",
     "strength": "full",
     "provisional": true,
     "support": [
@@ -3023,7 +2994,7 @@
     "why": "America does not go abroad to fight for others",
     "strength": "full",
     "support": [
-     "W2b.c/P87/purposes = never|us_only|allies"
+     "W2b.c/P87/purposes = us_only|allies"
     ],
     "oppose": [
      "W2b.c/P87/purposes = rare|broad"
@@ -4741,8 +4712,7 @@
     "strength": "partial",
     "provisional": true,
     "support": [
-     "CU-10/Common/1 = agree",
-     "BE-01/Common/1 = conditional AND BE-01/Common/1/Conditions = reciprocity"
+     "CU-10/Common/1 = agree"
     ],
     "oppose": [
      "CU-10/Common/1 = disagree"
@@ -5315,8 +5285,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "BE-13/Common/1 = necessary",
-     "NEW/american-claim = ancestry_person"
+     "BE-13/Common/1 = necessary"
     ],
     "oppose": [
      "BE-13/Common/1 = helpful|irrelevant"
@@ -5558,8 +5527,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "BE-13/Common/1 = necessary",
-     "NEW/american-claim = ancestry_person"
+     "BE-13/Common/1 = necessary"
     ],
     "oppose": [
      "BE-13/Common/1 = helpful|irrelevant"
@@ -6407,19 +6375,6 @@
      "C10"
     ]
    },
-   "ECON.03.624": {
-    "claim": "Change should come through elected representatives who pass laws.",
-    "role": "defining",
-    "kind": "irreducible",
-    "why": "Judged from the approved description. No separate passage was looked up.",
-    "family": "ECON.03.623",
-    "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-24/Common/1 = elected"
-    ],
-    "oppose": []
-   },
    "ECON.03.626": {
     "claim": "Elections should be open to rivals, and losers should leave office.",
     "role": "defining",
@@ -7245,8 +7200,8 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "EC-01/Common/1 = allow|allow_not|glad",
-     "EC-01/Common/2 = allow|allow_not|glad",
+     "EC-01/Common/1 = allow|glad",
+     "EC-01/Common/2 = allow|glad",
      "EC-01/Common/1/Detail = investor|private_mix|working"
     ],
     "oppose": [
@@ -7449,9 +7404,8 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "EC-01/Common/1 = allow|allow_not|glad",
-     "EC-01/Common/1/Detail = investor",
-     "EC-01/Common/1 = glad"
+     "EC-01/Common/1 = allow|glad",
+     "EC-01/Common/1/Detail = investor"
     ],
     "oppose": [
      "EC-01/Common/1 = ban"
@@ -8184,8 +8138,7 @@
     "why": "One tool.",
     "strength": "partial",
     "support": [
-     "EC-15/D07b/size-breakup = agree",
-     "EC-13/D07g/proprietors = agree"
+     "EC-15/D07b/size-breakup = agree"
     ],
     "oppose": [
      "EC-15/Common/2/Preference = disagree",
@@ -8351,7 +8304,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "EC-01/Common/1 = allow|allow_not|glad",
+     "EC-01/Common/1 = allow|glad",
      "EC-01/Common/1/Detail = investor|private_mix|working"
     ],
     "oppose": [
@@ -8638,7 +8591,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "EC-01/Common/1 = allow|allow_not|glad",
+     "EC-01/Common/1 = allow|glad",
      "EC-01/Common/1/Detail = investor|private_mix|working"
     ],
     "oppose": [
@@ -8683,7 +8636,8 @@
     "why": "Follows from common ownership.",
     "strength": "partial",
     "support": [
-     "EC-06/Common/1 = 4"
+     "EC-06/D07b/main-title = common",
+     "EC-06/Common/1 = 4 AND NEW/farm-land = common"
     ],
     "oppose": [
      "EC-06/Common/1 = 1",
@@ -9078,14 +9032,27 @@
     "strength": "partial",
     "provisional": true,
     "support": [
-     "S1.c/D08/state = yes",
+     "S1.c/D08/state = yes"
+    ],
+    "oppose": [
+     "S1.c/D08/state = no"
+    ]
+   },
+   "ECON.12.transition": {
+    "claim": "A workers' state on the way",
+    "role": "contrary",
+    "strength": "partial",
+    "provisional": true,
+    "support": [
      "EC-24/Common/1 = workers_state",
      "NEW/until-then = seize"
     ],
     "oppose": [
-     "S1.c/D08/state = no AND EC-24/Clarify/1 = no_state",
-     "S1.c/D08/state = no AND NEW/until-then = outside"
-    ]
+     "EC-24/Clarify/1 = no_state",
+     "NEW/until-then = outside"
+    ],
+    "added": "split",
+    "source": "provisional"
    },
    "ECON.12.1026": {
     "claim": "Peaceful",
@@ -9158,7 +9125,7 @@
     "provisional": true,
     "support": [
      "EC-01/Common/1/Detail = public",
-     "EC-01/Common/4 = allow|allow_not|glad"
+     "EC-01/Common/4 = allow|glad"
     ],
     "oppose": [
      "EC-01/Common/4 = ban AND EC-01/Common/1 = allow|allow_not|glad AND EC-01/Common/2 = allow|allow_not|glad"

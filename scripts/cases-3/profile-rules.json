@@ -2423,7 +2423,7 @@
     "irreducible": 7,
     "usual_cases": 4,
     "questions_that_can_count": 19,
-    "separate_answers_in_the_smallest_full_match": 20
+    "separate_answers_in_the_smallest_full_match": 18
    },
    "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Most businesses should be privately owned, and outside investors may own them; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Trade with other countries should be open; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
    "defining": [
@@ -3183,33 +3183,6 @@
         "question": "How much legal freedom should adults have to live in ways that go against social custom but harm no one else?",
         "answers": [
          "None. The law should require people to follow social custom"
-        ]
-       }
-      ]
-     ],
-     "source": "No passage recorded for this belief."
-    },
-    {
-     "id": "CL.7",
-     "belief": "Government operates through publicly known rules",
-     "strength": "partial",
-     "supported_by": [
-      [
-       {
-        "question": "Public officials, such as those who decide on building permits, work under published rules. When should they be able to make an exception?",
-        "answers": [
-         "Never",
-         "Only for exceptions written into the law"
-        ]
-       }
-      ]
-     ],
-     "opposed_by": [
-      [
-       {
-        "question": "Public officials, such as those who decide on building permits, work under published rules. When should they be able to make an exception?",
-        "answers": [
-         "Whenever they think it is appropriate"
         ]
        }
       ]
@@ -4175,7 +4148,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 20,
+    "count": 18,
     "example": [
      {
       "question": "When something new comes along that no law covers, as electric scooters once did, people should be free to use it without waiting for government's permission.",
@@ -4283,18 +4256,6 @@
       "question": "In peacetime, how far should government go to influence the country's industries?",
       "answers": [
        "Set the same basic rules for every industry, and nothing more"
-      ]
-     },
-     {
-      "question": "Which of these should the law guarantee? Select all that apply.",
-      "answers": [
-       "Workers can form or join a union"
-      ]
-     },
-     {
-      "question": "A worker's own contract sets one wage. Her workplace union's contract sets another. A contract for her whole industry sets a third. Which one should count?",
-      "answers": [
-       "Her own contract, even if it pays less"
       ]
      }
     ]
@@ -4716,8 +4677,7 @@
        {
         "question": "After a long public debate, most voters want a new national policy. How much should that decide the matter?",
         "answers": [
-         "It should become law unless it violates the Constitution",
-         "Elected officials should work out a compromise with people who disagree"
+         "It should become law unless it violates the Constitution"
         ]
        }
       ]
@@ -8914,13 +8874,13 @@
     "John Stanton-Ife, The Limits of Law (Stanford Encyclopedia of Philosophy) (2022)"
    ],
    "counts": {
-    "defining_beliefs": 3,
-    "irreducible": 1,
+    "defining_beliefs": 4,
+    "irreducible": 2,
     "usual_cases": 2,
     "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: That something is immoral is itself a reason to ban it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law may limit ways of life that harm no one; Government should uphold a shared way of life and not leave it all to individuals. Each of its deciding questions must be answered in its favor. None of its 3 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: That something is immoral is itself a reason to ban it; An act can be banned as immoral even when it harms no one else. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law may limit ways of life that harm no one; Government should uphold a shared way of life and not leave it all to individuals. Each of its deciding questions must be answered in its favor. None of its 3 rule-outs may apply.",
    "defining": [
     {
      "id": "MOR.1",
@@ -8949,38 +8909,35 @@
      ],
      "source": "No passage recorded for this belief.",
      "kind": "irreducible",
-     "kind_why": "Judged from the approved description. No separate passage was looked up.",
-     "also_read_as": [
-      {
-       "id": "MOR.2",
-       "belief": "An act can be banned as immoral even when it harms no one else.",
-       "strength": "full, provisional",
-       "supported_by": [
-        [
-         {
-          "question": "A town wants to ban strip clubs because many residents think they are immoral. The dancers and customers are all willing adults, and no one else is harmed. Should immorality be a good enough reason for the ban?",
-          "answers": [
-           "It counts, but the town would need another reason too",
-           "Yes, it is enough on its own"
-          ]
-         }
+     "kind_why": "Judged from the approved description. No separate passage was looked up."
+    },
+    {
+     "id": "MOR.2",
+     "belief": "An act can be banned as immoral even when it harms no one else.",
+     "strength": "full, provisional",
+     "supported_by": [
+      [
+       {
+        "question": "A town wants to ban strip clubs because many residents think they are immoral. The dancers and customers are all willing adults, and no one else is harmed. Should immorality be a good enough reason for the ban?",
+        "answers": [
+         "Yes, it is enough on its own"
         ]
-       ],
-       "opposed_by": [
-        [
-         {
-          "question": "A town wants to ban strip clubs because many residents think they are immoral. The dancers and customers are all willing adults, and no one else is harmed. Should immorality be a good enough reason for the ban?",
-          "answers": [
-           "No, it should not count as a reason"
-          ]
-         }
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "A town wants to ban strip clubs because many residents think they are immoral. The dancers and customers are all willing adults, and no one else is harmed. Should immorality be a good enough reason for the ban?",
+        "answers": [
+         "No, it should not count as a reason"
         ]
-       ],
-       "source": "No passage recorded for this belief.",
-       "kind": "irreducible",
-       "kind_why": "Judged from the approved description. No separate passage was looked up."
-      }
-     ]
+       }
+      ]
+     ],
+     "source": "No passage recorded for this belief.",
+     "kind": "irreducible",
+     "kind_why": "Judged from the approved description. No separate passage was looked up."
     },
     {
      "id": "MOR.life",
@@ -9146,7 +9103,7 @@
    ],
    "mixes": [],
    "doubts": [
-    "Defining beliefs with no source passage on record: 2 of 3."
+    "Defining beliefs with no source passage on record: 3 of 4."
    ]
   },
   {
@@ -11694,11 +11651,11 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 7
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: People are less free when someone else holds power over them that nothing checks. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A worker who depends on a manager’s goodwill is less free; People need an independent way to challenge officials, even fair ones; People are less free under a leader nothing could stop, even one who never misuses that power; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits or 10 rule-outs may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Power that nobody has misused can still make people less free. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A worker who depends on a manager’s goodwill is less free; People need an independent way to challenge officials, even fair ones; People are less free under a leader nothing could stop, even one who never misuses that power; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits or 10 rule-outs may apply.",
    "defining": [
     {
-     "id": "REP.1",
-     "belief": "People are less free when someone else holds power over them that nothing checks.",
+     "id": "REP.2",
+     "belief": "Power that nobody has misused can still make people less free.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -11720,51 +11677,19 @@
          "Strongly disagree"
         ]
        }
+      ],
+      [
+       {
+        "question": "A popular leader has gained control of a country’s courts and police. So far, the leader has never misused that power against anyone. Are the people of that country free?",
+        "answers": [
+         "Yes, as long as that power is not used against them"
+        ]
+       }
       ]
      ],
      "source": "No passage recorded for this belief.",
      "kind": "irreducible",
-     "kind_why": "Judged from the approved description. No separate passage was looked up.",
-     "also_read_as": [
-      {
-       "id": "REP.2",
-       "belief": "Power that nobody has misused can still make people less free.",
-       "strength": "full, provisional",
-       "supported_by": [
-        [
-         {
-          "question": "A landlord can end a renter's lease at any time without giving a reason, but has never done so. Just having to depend on the landlord's goodwill makes the renter less free.",
-          "answers": [
-           "Agree",
-           "Strongly agree"
-          ]
-         }
-        ]
-       ],
-       "opposed_by": [
-        [
-         {
-          "question": "A landlord can end a renter's lease at any time without giving a reason, but has never done so. Just having to depend on the landlord's goodwill makes the renter less free.",
-          "answers": [
-           "Disagree",
-           "Strongly disagree"
-          ]
-         }
-        ],
-        [
-         {
-          "question": "A popular leader has gained control of a country’s courts and police. So far, the leader has never misused that power against anyone. Are the people of that country free?",
-          "answers": [
-           "Yes, as long as that power is not used against them"
-          ]
-         }
-        ]
-       ],
-       "source": "No passage recorded for this belief.",
-       "kind": "irreducible",
-       "kind_why": "Judged from the approved description. No separate passage was looked up."
-      }
-     ]
+     "kind_why": "Judged from the approved description. No separate passage was looked up."
     },
     {
      "id": "REP.3",
@@ -12483,7 +12408,6 @@
        {
         "question": "Suppose peaceful options have failed and military action would probably work. When is it acceptable for the United States to use force abroad?",
         "answers": [
-         "Never",
          "Only to defend the United States from attack",
          "To defend the United States or its allies from attack"
         ]
@@ -12600,7 +12524,6 @@
       {
        "question": "Suppose peaceful options have failed and military action would probably work. When is it acceptable for the United States to use force abroad?",
        "answers": [
-        "Never",
         "Only to defend the United States from attack",
         "To defend the United States or its allies from attack"
        ]
@@ -19441,7 +19364,7 @@
     "defining_beliefs": 6,
     "irreducible": 3,
     "usual_cases": 3,
-    "questions_that_can_count": 11,
+    "questions_that_can_count": 9,
     "separate_answers_in_the_smallest_full_match": 4
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: People in one society owe each other help, and the better-off owe more; Government should make sure that families in need still have the basics; Narrowing the gap between rich and poor helps hold the country together. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Easing divisions between classes helps the country’s order last; Most businesses should be privately owned; A long tradition is a strong reason to keep a practice. None of its 2 limits or 8 rule-outs may apply.",
@@ -19457,20 +19380,6 @@
         "answers": [
          "Agree",
          "Strongly agree"
-        ]
-       }
-      ],
-      [
-       {
-        "question": "A woman was born in Ireland, but her family moved to the United States when she was a baby and she has never been back. Does she owe the people of Ireland more help than any other American would?",
-        "answers": [
-         "Only if she has kept some other tie to Ireland"
-        ]
-       },
-       {
-        "question": "You said being born in a country is not enough by itself. What else would give someone an extra duty to help the people there?",
-        "answers": [
-         "Belonging to a community whose members look out for one another"
         ]
        }
       ]
@@ -21349,7 +21258,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Citizenship and shared political values make someone American. Ancestry does not. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more than we owe people elsewhere; The nation should keep the power to govern itself, even at a cost. Each of its deciding questions must be answered in its favor. None of its 2 limits or 6 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Citizenship and shared political values make someone American. Ancestry does not. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more than we owe people elsewhere; The nation should keep the power to govern itself, even at a cost. Each of its deciding questions must be answered in its favor. None of its 3 limits or 6 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.05.534",
@@ -21660,14 +21569,6 @@
          "Essential"
         ]
        }
-      ],
-      [
-       {
-        "question": "Three people each say they are American. Whose claim do you find the strongest?",
-        "answers": [
-         "A woman born and raised abroad whose ancestors were among the country's early European settlers"
-        ]
-       }
       ]
      ],
      "opposed_by": [
@@ -21748,6 +21649,17 @@
       }
      ],
      "shown": "You would have immigration officials give priority to people of the historic majority’s ethnic background."
+    },
+    {
+     "answers": [
+      {
+       "question": "Three people each say they are American. Whose claim do you find the strongest?",
+       "answers": [
+        "A woman born and raised abroad whose ancestors were among the country's early European settlers"
+       ]
+      }
+     ],
+     "shown": "Of three people who say they are American, you find the claim of the one descended from early settlers the strongest."
     }
    ],
    "rule_outs": [
@@ -22332,7 +22244,7 @@
     "questions_that_can_count": 13,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Every nation has the same claim to govern itself; Newcomers can join the nation by learning its culture and taking part in its public life; Individual rights limit what may be done in the nation’s name. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more, but we also have duties to everyone; Any serious party should be able to compete for power on equal terms. Each of its deciding questions must be answered in its favor. None of its 9 limits or 12 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Every nation has the same claim to govern itself; Newcomers can join the nation by learning its culture and taking part in its public life; Individual rights limit what may be done in the nation’s name. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more, but we also have duties to everyone; Any serious party should be able to compete for power on equal terms. Each of its deciding questions must be answered in its favor. None of its 10 limits or 12 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.07.617",
@@ -22813,14 +22725,6 @@
          "Essential"
         ]
        }
-      ],
-      [
-       {
-        "question": "Three people each say they are American. Whose claim do you find the strongest?",
-        "answers": [
-         "A woman born and raised abroad whose ancestors were among the country's early European settlers"
-        ]
-       }
       ]
      ],
      "opposed_by": [
@@ -23014,6 +22918,17 @@
       }
      ],
      "shown": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
+    },
+    {
+     "answers": [
+      {
+       "question": "Three people each say they are American. Whose claim do you find the strongest?",
+       "answers": [
+        "A woman born and raised abroad whose ancestors were among the country's early European settlers"
+       ]
+      }
+     ],
+     "shown": "Of three people who say they are American, you find the claim of the one descended from early settlers the strongest."
     }
    ],
    "rule_outs": [
@@ -25196,27 +25111,6 @@
      "kind_why": "Judged from the approved description. No separate passage was looked up.",
      "review_ids": [
       "C10"
-     ],
-     "also_read_as": [
-      {
-       "id": "ECON.03.624",
-       "belief": "Change should come through elected representatives who pass laws.",
-       "strength": "partial, provisional",
-       "supported_by": [
-        [
-         {
-          "question": "Which of these would you support as ways to bring about the economic changes you want? Select all that apply.",
-          "answers": [
-           "Electing representatives who pass new laws"
-          ]
-         }
-        ]
-       ],
-       "opposed_by": [],
-       "source": "No passage recorded for this belief.",
-       "kind": "irreducible",
-       "kind_why": "Judged from the approved description. No separate passage was looked up."
-      }
      ]
     },
     {
@@ -28918,7 +28812,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }
@@ -28928,7 +28821,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? The people who run them: one person, partners or a family",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }
@@ -29908,7 +29800,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }
@@ -29918,14 +29809,6 @@
         "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
         "answers": [
          "Private owners who don't work there, such as shareholders or one person who hires others to run it"
-        ]
-       }
-      ],
-      [
-       {
-        "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
-        "answers": [
-         "Allow it, and I'd be glad to see it"
         ]
        }
       ]
@@ -31470,7 +31353,7 @@
     "defining_beliefs": 6,
     "irreducible": 2,
     "usual_cases": 4,
-    "questions_that_can_count": 7,
+    "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 13
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Most businesses should belong to the people or families who run them; Most people should own something they can earn a living from. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Very large companies should be broken up so that small ones can survive; Most people should be able to live without a paycheck from an employer; Small, local producers should make most goods; A job should be done by the most local level that can do it. As a tradition it must also have enough of its common beliefs supported. None of its 2 rule-outs may apply.",
@@ -31544,15 +31427,6 @@
       [
        {
         "question": "Government should break up very large companies even when they face strong competition.",
-        "answers": [
-         "Agree",
-         "Strongly agree"
-        ]
-       }
-      ],
-      [
-       {
-        "question": "Government should help small, independent businesses survive, even when bigger companies are beating them fairly with lower prices or better service.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -33024,7 +32898,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }
@@ -33440,7 +33313,7 @@
     "defining_beliefs": 10,
     "irreducible": 4,
     "usual_cases": 6,
-    "questions_that_can_count": 14,
+    "questions_that_can_count": 16,
     "separate_answers_in_the_smallest_full_match": 7
    },
    "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Workplaces should be owned in common and used by the workers’ own associations; Workers should run their own workplaces; What people receive should depend on the work they do; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The people who do the work should share what it earns; Land should be held in common and used by those who work it; Profit made from someone else’s work is exploitation; Workers should bring about the change themselves, through strikes and by taking over workplaces; Local groups should work together in free federations; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 11 rule-outs may apply.",
@@ -33604,9 +33477,23 @@
      "supported_by": [
       [
        {
+        "question": "In your ideal economy, how should most land be owned?",
+        "answers": [
+         "In common, with no private owner"
+        ]
+       }
+      ],
+      [
+       {
         "question": "Which kinds of land ownership should the law allow?",
         "answers": [
          "Shared by a local community"
+        ]
+       },
+       {
+        "question": "A family clears land that no one has ever owned, builds a farm and works it for years. Other families arrive later and find little good land left. Who should the farm's land belong to?",
+        "answers": [
+         "No one. The families should hold it in common"
         ]
        }
       ]
@@ -33962,7 +33849,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }
@@ -35182,7 +35068,25 @@
          "Yes"
         ]
        }
-      ],
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+        "answers": [
+         "No. People would run things together without one"
+        ]
+       }
+      ]
+     ],
+     "source": "No passage recorded for this belief."
+    },
+    {
+     "id": "ECON.12.transition",
+     "belief": "A workers' state on the way",
+     "strength": "partial, provisional",
+     "supported_by": [
       [
        {
         "question": "Which of these would you support as ways to bring about the economic changes you want? Select all that apply.",
@@ -35203,12 +35107,6 @@
      "opposed_by": [
       [
        {
-        "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
-        "answers": [
-         "No. People would run things together without one"
-        ]
-       },
-       {
         "question": "Replacing a country’s economic system could take many years, and voters might turn against the change before it is finished. Who should run the country during those years?",
         "answers": [
          "No government. Workers and communities should manage the change themselves"
@@ -35216,12 +35114,6 @@
        }
       ],
       [
-       {
-        "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
-        "answers": [
-         "No. People would run things together without one"
-        ]
-       },
        {
         "question": "You said you would like a society without government. Getting there could take a long time. Until then, what should people who want that do about the government they have?",
         "answers": [
@@ -36472,7 +36364,6 @@
         "question": "In my ideal economy, what should the law say about businesses owned by each of these? The government",
         "answers": [
          "Allow it. No preference",
-         "Allow it, though I'd rather not see it",
          "Allow it, and I'd be glad to see it"
         ]
        }

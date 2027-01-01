@@ -6805,6 +6805,17 @@
      }
     ],
     "note": "You would have immigration officials give priority to people of the historic majority’s ethnic background."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/american-claim",
+      "codes": [
+       "ancestry_person"
+      ]
+     }
+    ],
+    "note": "Of three people who say they are American, you find the claim of the one descended from early settlers the strongest."
    }
   ],
   "CULT.06": [
@@ -6930,6 +6941,17 @@
      }
     ],
     "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/american-claim",
+      "codes": [
+       "ancestry_person"
+      ]
+     }
+    ],
+    "note": "Of three people who say they are American, you find the claim of the one descended from early settlers the strongest."
    }
   ],
   "CULT.09": [
@@ -9033,7 +9055,6 @@
     {
      "slot": "W2b.c/P87/purposes",
      "codes": [
-      "never",
       "us_only",
       "allies"
      ]

@@ -1416,11 +1416,7 @@
    "EC-12/Common/1": [
     "need"
    ],
-   "EC-14/Common/1": "rules",
-   "EC-19/Common/1": [
-    "organize"
-   ],
-   "EC-19/Common/2": "individual"
+   "EC-14/Common/1": "rules"
   },
   "AUTH.CM": {
    "S5b.b/Common/1": "selected",

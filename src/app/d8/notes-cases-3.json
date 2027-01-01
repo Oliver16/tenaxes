@@ -868,6 +868,21 @@
     "sd": "You do not think the US would have a duty to use force to stop this massacre. Whether it would be justified was a separate question."
    },
    "topic": "W2b.c"
+  },
+  "BE-01/Common/1/Conditions": {
+   "title": "What ties you to a place",
+   "topic": "BE-01",
+   "start": "Being born in a country is not enough for you. What would add a duty to its people is ",
+   "word": "or",
+   "parts": {
+    "residence": "still living there",
+    "benefits": "having benefited from its schools, roads or other services",
+    "participation": "choosing to stay part of the community",
+    "reciprocity": "belonging to a community whose members look out for one another",
+    "another": "something not on the list"
+   },
+   "end": ".",
+   "alone": {}
   }
  }
 }
