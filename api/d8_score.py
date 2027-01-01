@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import hmac
 import json
 import os
-from d8_runtime import VERSION, score
+from d8_runtime import EDITIONS, VERSION, score
 
 class handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -29,7 +29,16 @@ class handler(BaseHTTPRequestHandler):
             obj = json.loads(self.rfile.read(size))
             if not isinstance(obj,dict) or obj.get('version') != VERSION:
                 return self.reply(409,{})
-            results = score(obj.get('answers'))
+            edition = obj.get('edition')
+            if 'edition' in obj and (not isinstance(edition, str) or edition not in EDITIONS):
+                return self.reply(409,{})
+            if edition == 'cases-2':
+                order_index = obj.get('orderIndex')
+                if type(order_index) is not int or not 0 <= order_index < 128:
+                    return self.reply(400,{})
+            elif 'orderIndex' in obj:
+                return self.reply(400,{})
+            results = score(obj.get('answers'), edition=edition)
         except (ValueError, RecursionError):
             return self.reply(400,{})
         except Exception:

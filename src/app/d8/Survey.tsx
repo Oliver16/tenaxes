@@ -5,13 +5,20 @@ import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
-import { choicesFor, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
+import { choicesFor, route, type Answer, type Answers, type Route } from '@/lib/d8/bank'
 import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
-import { surveyQuestions, caseQuestions, caseEdits } from '@/lib/d8/survey-questions'
+import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
+import { newest, drawOrder } from '@/lib/d8/edition'
+import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPrefix } from '@/lib/d8/browser-storage'
+import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
+import { nextOpenScreen, surveyScreens } from './survey-path'
+import {
+  VERSION, changes, dropBackup, optedIn, parseDraft, readBackups, readDeviceCopy, same, sameLayout, writeBackup, writeDeviceCopy,
+  type BackupRef, type Change, type Draft, type Interaction, type Interactions,
+} from './survey-recovery'
 import originalEdits from '@/lib/d8/survey-copy.json'
 
-const VERSION = '08.9'
 const AGREEMENT = ['sd', 'd', 'n', 'a', 'sa']
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 
@@ -23,15 +30,11 @@ type Save = 'idle' | 'pending' | 'saving' | 'saved'
 type Trouble = null | 'offline' | 'error'
 /** Saving has stopped until the person decides: the survey changed version, or the draft on the server is gone. */
 type Blocked = null | 'version' | 'gone'
-type Draft = { edition?: string; answers: Answers; revision: number }
-type Change = { slot: string; to: Answer; from?: Answer }
 type Clash = { slot: string; kept: Answer; dropped: Answer }
 type Notice = { text: string; clashes?: Clash[] }
-
-/** Stems mark emphasis as **word**. Render it as bold without touching HTML. */
-function Rich({ text }: { text: string }) {
-  return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <span key={i}>{part}</span>))}</>
-}
+const PACE = 'polyaxis-d8-pace'
+const HISTORY_FINISHED = 'polyaxisD8Finished'
+const blank = (): Draft => ({ edition: newest, orderIndex: drawOrder(), answers: {}, revision: 0 })
 
 const plain = (text: string) => text.split('**').join('')
 const plural = (n: number, one: string, many = one + 's') => n + ' ' + (n === 1 ? one : many)
@@ -39,17 +42,6 @@ const passed = (v: Answer | undefined) => v === 'unsure' || v === 'skip'
 
 /** Number keys reach the first nine answers; the few longer lists go on with letters. */
 const keyFor = (i: number) => (i < 9 ? String(i + 1) : String.fromCharCode(65 + i - 9))
-
-function same(a: Answer | undefined, b: Answer | undefined): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(x => b.includes(x))
-  return a === b
-}
-
-/** What has been answered here that the server has not confirmed. */
-function changes(from: Answers, to: Answers): Change[] {
-  if (from === to) return []
-  return Object.keys(to).filter(k => !same(from[k], to[k])).map(k => ({ slot: k, to: to[k], from: from[k] }))
-}
 
 /** Put unsent changes on top of the server's answers. If both sides changed one question, the saved answer stays. */
 function merge(server: Answers, mine: Change[]): { answers: Answers; clashes: Clash[] } {
@@ -63,49 +55,6 @@ function merge(server: Answers, mine: Change[]): { answers: Answers; clashes: Cl
   return { answers, clashes }
 }
 
-/* Unsent answers are also kept in this browser until the server confirms them, so a reload or a crash cannot lose them.
-   Each open page writes its own entry. An entry holds only the unsent changes, and is removed once they are saved. */
-const BACKUP = 'polyaxis-d8-unsent:', PACE = 'polyaxis-d8-pace'
-const BACKUP_AGE = 30 * 24 * 3600 * 1000
-type Backup = { edition?: string; v: string; rev: number; at: number; mine: Change[]; check: [string, Answer][] }
-
-function readBackups(server: Draft, prefix: string): { key: string; raw: string; mine: Change[] }[] {
-  const found: { key: string; raw: string; at: number; mine: Change[] }[] = []
-  try {
-    for (const key of Object.keys(window.localStorage).filter(k => k.startsWith(prefix))) {
-      const raw = window.localStorage.getItem(key) ?? ''
-      let b: Backup | null = null
-      try { b = JSON.parse(raw) as Backup } catch { /* unreadable: drop it below */ }
-      if (!b || b.v !== VERSION || !Array.isArray(b.mine) || !Array.isArray(b.check) || !(Date.now() - b.at < BACKUP_AGE)) {
-        window.localStorage.removeItem(key); continue
-      }
-      // Only for the draft it was made from: a draft that has since been submitted, or someone else's, must not receive it.
-      const fits = b.check.filter(([slot, v]) => same(server.answers[slot], v)).length
-      if (!server.revision && b.rev === 0 && !found.length) server.edition = b.edition
-      if (b.edition !== server.edition) continue
-      if (b.rev > server.revision || fits < b.check.length * 0.6) continue
-      const mine = b.mine.filter(c => c && typeof c.slot === 'string' && validateAnswers({ [c.slot]: c.to }))
-      found.push({ key, raw, at: b.at, mine })
-    }
-  } catch { /* storage is blocked */ }
-  return found.sort((a, b) => a.at - b.at)
-}
-
-function writeBackup(key: string, stored: Draft, latest: Answers): boolean {
-  try {
-    const mine = changes(stored.answers, latest)
-    if (!mine.length) { window.localStorage.removeItem(key); return true }
-    const check = Object.entries(stored.answers).slice(-10)
-    const b: Backup = { v: VERSION, edition: stored.edition, rev: stored.revision, at: Date.now(), mine, check }
-    window.localStorage.setItem(key, JSON.stringify(b))
-    return true
-  } catch { return false }
-}
-
-function dropBackup(key: string, raw?: string) {
-  try { if (raw === undefined || window.localStorage.getItem(key) === raw) window.localStorage.removeItem(key) } catch { /* blocked */ }
-}
-
 /** Fetch that gives up, so a hung connection turns into a retry. */
 async function timed(url: string, init: RequestInit, ms: number): Promise<Response> {
   const stop = new AbortController()
@@ -113,15 +62,11 @@ async function timed(url: string, init: RequestInit, ms: number): Promise<Respon
   try { return await fetch(url, { ...init, signal: stop.signal }) } finally { clearTimeout(t) }
 }
 
-async function readDraft(owner:string): Promise<Draft> {
-  const res = await timed('/api/d8/progress', { cache: 'no-store', headers:{'x-d8-owner':owner} }, SAVE_TIMEOUT)
-  if (res.status === 404 || res.status === 204) return { answers: {}, revision: 0, edition: 'cases-1' }
+async function readDraft(owner: string): Promise<Draft | null> {
+  const res = await timed('/api/d8/progress', { cache: 'no-store', headers: { 'x-d8-owner': owner } }, SAVE_TIMEOUT)
+  if (res.status === 404) return null
   if (!res.ok) throw new Error(String(res.status))
-  const b = (await res.json()) as { answers?: unknown; revision?: unknown; edition?: string } | null
-  const raw = b && b.answers && typeof b.answers === 'object' ? (b.answers as Record<string, unknown>) : {}
-  // One answer that no longer fits the survey must not cost the person all the others.
-  const answers = (validateAnswers(raw) ? raw : Object.fromEntries(Object.entries(raw).filter(([k, v]) => validateAnswers({ [k]: v })))) as Answers
-  return { answers, edition: b?.revision ? b.edition : 'cases-1', revision: b && typeof b.revision === 'number' ? b.revision : 0 }
+  return parseDraft(await res.json())
 }
 
 /** Rough time left, from this person's own pace. Rounded coarsely because it is only an estimate. */
@@ -140,8 +85,8 @@ async function errorText(res: Response): Promise<string> {
   return body && typeof body.error === 'string' ? body.error : ''
 }
 
-function tryRoute(answers: Answers): Route | null {
-  try { return route(answers) } catch { return null }
+function tryRoute(answers: Answers, edition?: string, orderIndex?: number): Route | null {
+  try { return route(answers, edition, orderIndex) } catch { return null }
 }
 
 function answerLabel(questions: typeof surveyQuestions, slot: string, v: Answer): string {
@@ -151,19 +96,16 @@ function answerLabel(questions: typeof surveyQuestions, slot: string, v: Answer)
   return (Array.isArray(v) ? v : [v]).map(c => q.options[c] ?? c).join(' · ')
 }
 
-/** The next question without an answer after this one, or the first one anywhere. */
-function nextOpen(r: Route, slot: string | null): string | null {
-  const open = new Set(r.remaining)
-  return r.active.slice(slot ? r.active.indexOf(slot) + 1 : 0).find(s => open.has(s)) ?? r.remaining[0] ?? null
-}
-
 const SECTION: Record<string, string> = {}
 const sectionOf = (slot: string) => (SECTION[slot] ??= whereIs(slot)?.chromosome ?? 'Other questions')
 const SECTIONS = [...GENOME_MAP.map(c => c.name), 'Other questions']
 
 /** Every answer so far, by section. A section's rows are drawn only once it is opened or a search asks for them. */
-const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised, questions }: { questions: typeof surveyQuestions; revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void }) {
-  const revisions = questions === caseQuestions ? caseEdits : originalEdits
+const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised, questions, edition }:
+  { questions: typeof surveyQuestions; revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void; edition?: string }) {
+  const revisions = edition === newest ? case2Edits : edition === 'cases-1' ? caseEdits : originalEdits
+  const modules = useMemo(() => new Map(r.modules?.flatMap(module => module.slots.map(slot => [slot, module.id] as const))), [r])
+  const sections = r.modules?.map(module => [module.id, module.lead] as const) ?? SECTIONS.map(name => [name, name] as const)
   const [find, setFind] = useState('')
   const [only, setOnly] = useState(false)
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -175,6 +117,7 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
   const filtering = revised || only || words !== ''
   const shown = rows.filter(x => (!revised || own(revisions, x.slot)) && (!only || x.pass) && x.text.includes(words))
   const passes = rows.filter(x => x.pass).length
+  const modern = edition === newest
   const list = (items: typeof rows) => (
     <ol>
       {items.map(x => (
@@ -195,17 +138,17 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
       <div className="d8s-find">
         <label><span className="d8s-sr">Search your answers</span>
           <input type="search" value={find} onChange={e => setFind(e.target.value)} placeholder="Search your answers" autoComplete="off" /></label>
-        <button type="button" className="d8s-quiet" aria-pressed={revised} onClick={toggleRevised}>Rewritten questions ({rows.filter(x => own(revisions, x.slot)).length})</button>
-        <button type="button" className="d8s-quiet" aria-pressed={only} onClick={() => setOnly(v => !v)}>Not sure or skipped ({passes})</button>
+        <button type="button" className="d8s-quiet" aria-pressed={revised} onClick={toggleRevised}>Rewritten questions{!modern && ' (' + rows.filter(x => own(revisions, x.slot)).length + ')'}</button>
+        <button type="button" className="d8s-quiet" aria-pressed={only} onClick={() => setOnly(v => !v)}>Not sure or skipped{!modern && ' (' + passes + ')'}</button>
       </div>
-      <p className="d8s-note" role="status">{filtering ? (shown.length ? plural(shown.length, 'answer') + ' found' : 'No answers match.') : 'Open a section, then choose an answer to change it.'}</p>
-      {SECTIONS.map(name => {
-        const items = shown.filter(x => sectionOf(x.slot) === name)
+      <p className="d8s-note" role="status">{filtering ? (shown.length ? modern ? 'Matching answers' : plural(shown.length, 'answer') + ' found' : 'No answers match.') : 'Open a section, then choose an answer to change it.'}</p>
+      {sections.map(([id, name]) => {
+        const items = shown.filter(x => (modules.get(x.slot) ?? sectionOf(x.slot)) === id)
         if (!items.length) return null
-        const isOpen = filtering || !!open[name]
+        const isOpen = filtering || !!open[id]
         return (
-          <details key={name} className="d8s-group" open={isOpen}>
-            <summary onClick={e => { e.preventDefault(); if (!filtering) setOpen(o => ({ ...o, [name]: !o[name] })) }}><span>{name}</span><small>{items.length}</small></summary>
+          <details key={id} className="d8s-group" open={isOpen}>
+            <summary onClick={e => { e.preventDefault(); if (!filtering) setOpen(o => ({ ...o, [id]: !o[id] })) }}><span>{name}</span>{!modern && <small>{items.length}</small>}</summary>
             {isOpen && list(items)}
           </details>
         )
@@ -229,23 +172,33 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
   )
 }
 
-export default function Survey({showFirstQuestion}: {showFirstQuestion:boolean}) {
-  const {user,loading}=useAuth()
-  const owner=user?.id ?? 'guest'
-  const survey = <SurveySession key={owner} owner={owner} initializing={loading} showFirstQuestion={!user && showFirstQuestion}/>
+export default function Survey() {
+  const { user, loading } = useAuth()
+  const owner = user?.id ?? 'guest'
+  const previous = useRef(owner)
+  const signedOut = owner === 'guest' && previous.current !== 'guest'
+  useEffect(() => { previous.current = owner }, [owner])
+  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} />
   return user ? <D8Account key={owner}>{survey}</D8Account> : survey
 }
 
-function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;initializing:boolean;showFirstQuestion:boolean}) {
-  const prefix = BACKUP + owner + ':'
-  const [edition, setEdition] = useState<string | undefined>('cases-1')
-  const questions = edition === 'cases-1' ? caseQuestions : surveyQuestions
+function SurveySession({ owner, initializing, signedOut }: { owner: string; initializing: boolean; signedOut: boolean }) {
+  const prefix = unsentPrefix(owner)
+  const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
+  const { edition, orderIndex } = layout
+  const modern = edition === newest
+  const questions = questionsForEdition(edition)
   const paceKey = PACE + ':' + owner
   const [completed,setCompleted] = useState('')
+  const [signedOutNotice] = useState(signedOut)
   const [initialized,setInitialized] = useState(false)
   useEffect(()=>{ if(!initializing)setInitialized(true) },[initializing])
   const router = useRouter()
-  const [phase, setPhase] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [phase, setPhase] = useState<'loading' | 'ready' | 'failed' | 'missing'>('loading')
+  const [deviceCopy, setDeviceCopy] = useState(false)
+  const [localDraft, setLocalDraft] = useState<Draft | null>(null)
+  const [deviceMessage, setDeviceMessage] = useState('')
+  const [rechecking, setRechecking] = useState(false)
   const [answers, setAnswers] = useState<Answers>({})
   const [cursor, setCursor] = useState<string | null>(null)
   const [picked, setPicked] = useState<string[]>([])
@@ -253,8 +206,9 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const [trouble, setTrouble] = useState<Trouble>(null)
   const [blocked, setBlocked] = useState<Blocked>(null)
   const [backedUp, setBackedUp] = useState(true)
-  const [spoken, setSpoken] = useState('')
+  const [spoken, setSpoken] = useState(signedOut ? 'Signed out. Sign in again to resume your account survey.' : '')
   const [notice, setNotice] = useState<Notice | null>(null)
+  const [followUp, setFollowUp] = useState<string | null>(null)
   const [showClashes, setShowClashes] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [failure, setFailure] = useState<null | 'server' | 'offline' | 'unsaved'>(null)
@@ -273,8 +227,10 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const [paces, setPaces] = useState<number[]>([])
 
   // What the server last confirmed, and the newest answers here. They are the same object once everything is saved.
-  const stored = useRef<Draft>({ edition: 'cases-1', answers: {}, revision: 0 })
+  const stored = useRef<Draft>({ answers: {}, revision: 0 })
   const latest = useRef<Answers>(stored.current.answers)
+  const marks = useRef<Interactions>({})
+  const suppressed = useRef(false)
   const running = useRef<Promise<boolean> | null>(null)
   const halted = useRef<Blocked>(null)
   const troubled = useRef(false)
@@ -284,31 +240,45 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const retry = useRef<ReturnType<typeof setTimeout>>()
   const backupKey = useRef('')
   const backupOk = useRef(true)
-  const adopted = useRef<{ key: string; raw: string }[]>([])
+  const adopted = useRef<BackupRef[]>([])
   const cursorNow = useRef<string | null>(null)
-  const dirty = () => stored.current.answers !== latest.current
+  const dirty = useCallback(() => stored.current.answers !== latest.current ||
+    Object.entries(marks.current).some(([slot, mark]) => stored.current.interactions?.[slot] !== mark), [])
+  const setDraftLayout = useCallback(({ edition, orderIndex }: Draft) => {
+    setLayout({ edition, orderIndex })
+  }, [])
 
   const backup = useCallback(() => {
+    if (suppressed.current) return
     backupKey.current ||= prefix + Math.random().toString(36).slice(2)
-    backupOk.current = writeBackup(backupKey.current, stored.current, latest.current)
+    backupOk.current = writeBackup(backupKey.current, stored.current, latest.current, marks.current)
     setBackedUp(backupOk.current)
-  }, [prefix])
+    if (optedIn(owner) && Object.keys(latest.current).length &&
+        !writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current })) {
+      setDeviceMessage('The browser could not update its recovery copy.')
+    }
+  }, [owner, prefix])
 
   /** Take the server's draft and put unsent changes back on top of it. */
-  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean): Clash[] => {
+  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: Interactions = {}): Clash[] => {
     const merged = merge(server.answers, mine)
     const clean = !changes(server.answers, merged.answers).length
     stored.current = server
     latest.current = clean ? server.answers : merged.answers
+    marks.current = { ...server.interactions, ...interactions }
+    setDraftLayout(server)
     setAnswers(latest.current)
     if (fresh) setCursor(null)
     else {
-      // If another page has just answered the question on screen, go on to one that is still open.
-      const r = tryRoute(latest.current), at = cursorNow.current
-      if (r && (!at || !r.active.includes(at) || (own(r.used, at) && !mine.some(c => c.slot === at)))) { moved.current = true; setCursor(nextOpen(r, at)) }
+      const r = tryRoute(latest.current, server.edition, server.orderIndex)
+      const at = cursorNow.current
+      if (r && (!at || !r.active.includes(at) || (own(r.used, at) && !mine.some(c => c.slot === at)))) {
+        moved.current = true
+        setCursor(nextOpenScreen(r, surveyScreens(r, server.orderIndex), at))
+      }
     }
     return merged.clashes
-  }, [])
+  }, [setDraftLayout])
 
   const clashNotice = (clashes: Clash[]): Notice => ({
     text: 'You answered this survey in another tab or on another device too. We combined the answers. '
@@ -322,29 +292,41 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     const clashes: Clash[] = []
     let merged = false
     try {
-      while (stored.current.answers !== latest.current) {
+      while (dirty()) {
         const sending = latest.current
+        const sentMarks = marks.current
         setSave('saving')
-        const body = JSON.stringify({ answers: sending, edition: stored.current.edition, revision: stored.current.revision, version: VERSION })
+        const body = JSON.stringify({
+          ...stored.current, answers: sending, version: VERSION,
+          interactions: stored.current.edition === newest ? sentMarks : undefined,
+        })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
         const res = await timed('/api/d8/progress', {
           method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner }, body, keepalive: body.length < 60000,
         }, SAVE_TIMEOUT)
+        if (res.status === 404) { halted.current = 'gone'; break }
+        if (res.status === 412) { halted.current = 'version'; break }
         if (res.status === 409) {
           if (/refresh/i.test(await errorText(res))) { halted.current = 'version'; break }
           if (++tries > 5) throw new Error('409')
           const server = await readDraft(owner)
-          if (server.revision < stored.current.revision) { halted.current = 'gone'; break }
-          if (server.edition !== stored.current.edition) { halted.current = 'version'; break }
-          clashes.push(...absorb(server, changes(stored.current.answers, latest.current), false))
+          if (!server || server.revision < stored.current.revision) { halted.current = 'gone'; break }
+          if (server.edition !== stored.current.edition || (stored.current.revision > 0 && !sameLayout(server, stored.current))) {
+            halted.current = 'version'; break
+          }
+          const mine = changes(stored.current.answers, latest.current)
+          const changed = Object.fromEntries(Object.entries(marks.current).filter(([slot, mark]) =>
+            stored.current.interactions?.[slot] !== mark))
+          clashes.push(...absorb(server, mine, false, changed))
           merged = true
           backup()
           continue
         }
         if (!res.ok) throw new Error(String(res.status))
-        const saved = (await res.json().catch(() => null)) as { revision?: unknown } | null
-        if (!saved || typeof saved.revision !== 'number') throw new Error('revision')
-        stored.current = { edition: stored.current.edition, answers: sending, revision: saved.revision }
+        const saved = parseDraft(await res.json())
+        if (!sameLayout(saved, stored.current)) { halted.current = 'version'; break }
+        stored.current = { ...saved, answers: sending, interactions: sentMarks }
+        if (!suppressed.current) rememberSurveyDraft(owner)
         backup()
       }
       if (clashes.length) setNotice(clashNotice(clashes))
@@ -366,25 +348,29 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
       retry.current = setTimeout(() => { void flushRef.current() }, Math.min(30000, 2000 * 2 ** fails.current++) * (0.8 + Math.random() * 0.4))
       return false
     }
-  }, [absorb, backup, owner])
+  }, [absorb, backup, dirty, owner])
 
   /** Write the newest answers. Resolves true once the server holds them. One save runs at a time. */
   const flush = useCallback((): Promise<boolean> => {
     if (running.current) return running.current
     clearTimeout(timer.current); timer.current = undefined
     clearTimeout(retry.current)
-    if (stored.current.answers === latest.current) return Promise.resolve(true)
     if (halted.current) return Promise.resolve(false)
+    if (!dirty()) return Promise.resolve(true)
     const p = run().finally(() => { running.current = null })
     running.current = p
     return p
-  }, [run])
+  }, [run, dirty])
   const flushRef = useRef(flush)
   flushRef.current = flush
 
-  const update = useCallback((next: Answers) => {
-    latest.current = next
-    setAnswers(next)
+  const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
+    const draft = stored.current
+    const routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    latest.current = routed?.draftAnswers ?? next
+    if (interaction) marks.current = { ...marks.current, ...Object.fromEntries(affected.map(slot => [slot, interaction])) }
+    if (routed) marks.current = Object.fromEntries(Object.entries(marks.current).filter(([slot]) => own(latest.current, slot)))
+    setAnswers(latest.current)
     setSave('pending')
     backup()
     if (!timer.current && !troubled.current) timer.current = setTimeout(() => { timer.current = undefined; void flush() }, SAVE_DELAY)
@@ -392,20 +378,41 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
 
   useEffect(() => {
     if (!initialized) return
+    const finish = window.history.state?.[HISTORY_FINISHED]
+    if (finish?.owner === owner && typeof finish.id === 'string') {
+      setCompleted(finish.id)
+      setPhase('ready')
+      return
+    }
     let live = true
     setPhase('loading')
+    setDeviceCopy(optedIn(owner))
+    const local = readDeviceCopy(owner)
+    setLocalDraft(local)
     readDraft(owner).then(server => {
       if (!live) return
-      const kept = readBackups(server, prefix)
-      setEdition(server.edition)
+      if (!server) { setPhase('missing'); return }
+      const { draft, found, missing } = readBackups(owner, server)
+      const restoredLayout = !server.revision && !found.length && local?.revision === 0 ? local : draft
+      if (!server.revision && (hadSurveyDraft(owner) || missing || (local && local.revision > 0))) { setPhase('missing'); return }
+      if (server.revision) rememberSurveyDraft(owner)
       let mine: Change[] = []
-      for (const b of kept) mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
-      adopted.current = kept.map(({ key, raw }) => ({ key, raw }))
-      const clashes = absorb(server, mine, true)
+      let interactions: Interactions = {}
+      for (const b of found) {
+        mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
+        interactions = { ...interactions, ...b.interactions }
+      }
+      if (!server.revision && local?.revision === 0 && sameLayout(local, restoredLayout)) {
+        mine = [...changes({}, local.answers).filter(c => !mine.some(d => d.slot === c.slot)), ...mine]
+        interactions = { ...local.interactions, ...interactions }
+      }
+      adopted.current = found.map(({ key, raw }) => ({ key, raw }))
+      const clashes = absorb({ ...draft, edition: restoredLayout.edition, orderIndex: restoredLayout.orderIndex }, mine, true, interactions)
       if (clashes.length) setNotice(clashNotice(clashes))
       if (dirty()) { backup(); setSave('pending'); void flush() }
       else {
-        kept.forEach(b => dropBackup(b.key, b.raw)); adopted.current = []
+        found.forEach(b => dropBackup(b.key, b.raw)); adopted.current = []
+        if (local) backup()
         setSave(Object.keys(server.answers).length ? 'saved' : 'idle')
       }
       try {
@@ -415,7 +422,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
       setPhase('ready')
     }).catch(() => { if (live) setPhase('failed') })
     return () => { live = false }
-  }, [attempt, absorb, backup, flush, prefix, paceKey, initialized, owner])
+  }, [attempt, absorb, backup, dirty, flush, paceKey, initialized, owner])
 
   // Send at once when the page is hidden or closed, and again as soon as the connection or the page comes back.
   useEffect(() => {
@@ -438,22 +445,27 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
       send()
       clearTimeout(retry.current)
     }
-  }, [])
+  }, [dirty])
   useEffect(() => {
-    if (phase !== 'failed') return
+    if (phase !== 'failed' && phase !== 'missing') return
     const again = () => setAttempt(n => n + 1)
     window.addEventListener('online', again)
     return () => window.removeEventListener('online', again)
   }, [phase])
 
-  const r = useMemo(() => tryRoute(answers), [answers])
-  const current = r ? (cursor && r.active.includes(cursor) ? cursor : r.remaining[0] ?? null) : null
+  const r = useMemo(() => tryRoute(answers, edition, orderIndex), [answers, edition, orderIndex])
+  const screens = useMemo(() => r ? surveyScreens(r, orderIndex) : [], [r, orderIndex])
+  const resume = r ? nextOpenScreen(r, screens, null) : null
+  const current = r ? (cursor && r.active.includes(cursor) ? cursor : resume) : null
+  const screenIndex = screens.findIndex(screen => current !== null && screen.slots.includes(current))
+  const screen = screens[screenIndex]
+  const screenKey = screen?.key
   cursorNow.current = current
-  const q = current ? questions[current] : null
-  const choices = useMemo(() => (r && current ? surveyChoices(current, choicesFor(current, r.used)) : []), [r, current])
+  const q = current && screen?.kind === 'single' ? questions[current] : null
+  const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition)) : []), [r, current, edition, q])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
-  // answers that run in order are drawn as one joined ladder, with any off-ladder answer set apart below it
-  const rungs = useMemo(() => (q && current && !q.multi && !isScale ? ladder(current, choices) : null), [q, current, choices, isScale])
+  const rungs = useMemo(() => (q && current && !q.multi && !isScale && !(modern && current === 'S1.b/P87/duty')
+    ? ladder(current, choices) : null), [q, current, choices, isScale, modern])
 
   // A multi-select starts from what was already chosen for this question.
   useEffect(() => {
@@ -485,7 +497,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     if (document.activeElement?.tagName === 'INPUT') return // typing in the review search: a merge from another tab must not pull focus away
     heading.current?.focus({ preventScroll: true })
     place()
-  }, [current, phase, place])
+  }, [screenKey, phase, place])
   useEffect(() => {
     const box = noticeBox.current?.getBoundingClientRect()
     if (box && (box.top < 0 || box.bottom > window.innerHeight)) window.scrollBy({ top: box.top - 12, behavior: 'instant' as ScrollBehavior })
@@ -508,23 +520,37 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     return settled() && (byKey || !p || p.ok || performance.now() - p.at > 2000)
   }, [])
 
-  /** Record an answer now; the move to the next question may follow a moment later. */
-  const commit = useCallback((slot: string, value: Answer) => {
+  /** Record a screen edit and surface any follow-up it opened behind the cursor. */
+  const commit = useCallback((values: Answers, interaction?: Interaction) => {
+    const slots = Object.keys(values)
     const now = performance.now(), took = now - arrived.current
-    if (!own(latest.current, slot) && !away.current && took < 180000) setPaces(p => {
+    if (slots.some(slot => !own(latest.current, slot)) && !away.current && took < 180000) setPaces(p => {
       const next = [...p, Math.round(took + 340)].slice(-60)
-      try { window.localStorage.setItem(paceKey, JSON.stringify(next)) } catch { /* blocked */ }
+      try { window.localStorage.setItem(paceKey, JSON.stringify(next)) } catch { /* unavailable */ }
       return next
     })
+    const previous = latest.current
     acted.current = now
-    update({ ...latest.current, [slot]: value })
+    update({ ...previous, ...values }, interaction, slots)
+    if (modern && r) {
+      const next = tryRoute(latest.current, edition, orderIndex)
+      if (next) {
+        const after = surveyScreens(next, orderIndex)
+        const existing = new Set(r.active)
+        const at = after.findIndex(card => card.key === screenKey)
+        const reopened = after.slice(0, Math.max(at, 0)).flatMap(card => card.slots)
+          .find(slot => !existing.has(slot) && next.remaining.includes(slot))
+        if (reopened) setFollowUp(reopened)
+      }
+    }
     setNotice(n => (n?.clashes ? n : null))
-  }, [update, paceKey])
+  }, [update, paceKey, modern, r, edition, orderIndex, screenKey])
+
   const advance = useCallback((slot: string) => {
-    const nr = tryRoute(latest.current)
-    if (nr) go(nextOpen(nr, slot))
-  }, [go])
-  const give = useCallback((slot: string, value: Answer) => { commit(slot, value); advance(slot) }, [commit, advance])
+    const nr = tryRoute(latest.current, edition, orderIndex)
+    if (nr) go(nextOpenScreen(nr, surveyScreens(nr, orderIndex), slot))
+  }, [edition, orderIndex, go])
+  const give = useCallback((slot: string, value: Answer) => { commit({ [slot]: value }); advance(slot) }, [commit, advance])
 
   // A single-choice answer is one tap: the choice lights up for a moment so it is seen, then the next question arrives.
   const [pending, setPending] = useState<string | null>(null)
@@ -535,7 +561,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setCursor(slot); setPicked([])
     setPending(slot)
-    commit(slot, value)
+    commit({ [slot]: value })
     pendingTimer.current = setTimeout(() => {
       pendingTimer.current = undefined
       setPending(null)
@@ -553,26 +579,31 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   }, [q])
 
   const back = useCallback(() => {
-    if (!r || !r.active.length || pendingTimer.current) return
-    const at = current ? r.active.indexOf(current) : r.active.length
-    if (at > 0) go(r.active[at - 1])
-  }, [r, current, go])
+    if (!screens.length || pendingTimer.current) return
+    const at = current ? screenIndex : screens.length
+    if (at > 0) go(screens[at - 1].slots[0])
+  }, [screens, current, screenIndex, go])
 
   const submit = useCallback(async () => {
-    if (submitting) return
+    if (submitting || halted.current || completed) return
     setSubmitting(true); setFailure(null)
     try {
       if (dirty() && !(await flush())) { if (!halted.current) setFailure('unsaved'); return }
       const res = await timed('/api/d8/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
-        body: JSON.stringify({ version: VERSION, edition: stored.current.edition, answers: latest.current, revision: stored.current.revision }),
+        body: JSON.stringify({
+          ...stored.current, version: VERSION, answers: latest.current,
+          interactions: stored.current.edition === newest ? marks.current : undefined,
+        }),
       }, SUBMIT_TIMEOUT)
+      if (res.status === 404) { halted.current = 'gone'; setBlocked('gone'); return }
+      if (res.status === 412) { halted.current = 'version'; setBlocked('version'); return }
       if (res.status === 409) {
         if (/refresh/i.test(await errorText(res))) { halted.current = 'version'; setBlocked('version'); return }
         const server = await readDraft(owner)
-        if (server.revision < stored.current.revision) { halted.current = 'gone'; setBlocked('gone'); return }
-        if (server.edition !== stored.current.edition) { halted.current = 'version'; setBlocked('version'); return }
-        absorb(server, [], false); setSave('saved')
+        if (!server || server.revision < stored.current.revision) { halted.current = 'gone'; setBlocked('gone'); return }
+        if (!sameLayout(server, stored.current)) { halted.current = 'version'; setBlocked('version'); return }
+        absorb(server, [], false); setSave('saved'); backup()
         setNotice({ text: 'Some answers were changed in another tab or on another device after this page loaded. The newest saved answers are now shown. Check them, then submit again.' })
         return
       }
@@ -584,10 +615,18 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
         return
       }
       if (!res.ok || !body || typeof body.sessionId !== 'string') { setFailure('server'); return }
-      try { window.localStorage.removeItem(paceKey) } catch { /* blocked */ }
+      suppressed.current = true
+      clearLocalSurvey(owner)
+      setCompleted(body.sessionId)
+      const finished = { owner, id: body.sessionId, revision: stored.current.revision,
+        edition: stored.current.edition, orderIndex: stored.current.orderIndex }
+      try {
+        window.localStorage.removeItem(paceKey)
+        window.history.replaceState({ ...window.history.state, [HISTORY_FINISHED]: finished }, '')
+      } catch { /* browser storage unavailable */ }
       try {
         const channel = new BroadcastChannel('polyaxis-finished-' + owner)
-        channel.postMessage({revision:stored.current.revision,id:body.sessionId})
+        channel.postMessage(finished)
         channel.close()
       } catch { /* history remains available without browser messaging */ }
       router.push('/d8/results/' + encodeURIComponent(body.sessionId))
@@ -596,22 +635,86 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     } finally {
       setSubmitting(false)
     }
-  }, [submitting, flush, absorb, router, go, paceKey, owner, questions])
+  }, [submitting, completed, dirty, flush, absorb, backup, router, go, paceKey, owner, questions])
 
-  /** The draft on the server is gone. Either begin again, or save this page's answers as a new draft. */
   const resolveGone = useCallback((keep: boolean) => {
-    setCompleted(''); halted.current = null; setBlocked(null); setFailure(null)
-    stored.current = { edition: keep ? stored.current.edition : 'cases-1', answers: {}, revision: 0 }
-    setEdition(stored.current.edition)
-    if (keep) { latest.current = { ...latest.current }; backup(); setSave('pending'); void flush(); return }
-    latest.current = stored.current.answers
-    dropBackup(backupKey.current); fails.current = 0; troubled.current = false
-    setTrouble(null); setSave('idle'); setAnswers(latest.current); go(null)
-  }, [backup, flush, go])
+    const recover = keep ? (phase === 'missing' ? localDraft : { ...stored.current, answers: latest.current, interactions: marks.current }) : null
+    if (keep && !recover) return
+    if (!keep && !window.confirm('Start a new survey? This will discard any answers waiting to be recovered on this device.')) return
+    const replacement = recover ? { ...recover, revision: 0, answers: {}, interactions: undefined } : blank()
+    setCompleted('')
+    halted.current = null
+    setBlocked(null)
+    setFailure(null)
+    setPhase('ready')
+    setDraftLayout(replacement)
+    setPaces([])
+    setFollowUp(null)
+    setNotice(null)
+    setReviewing(false)
+    stored.current = replacement
+    latest.current = recover?.answers ?? replacement.answers
+    marks.current = recover?.interactions ?? {}
+    setAnswers(latest.current)
+    setLocalDraft(null)
+    go(null)
+    clearTimeout(retry.current)
+    fails.current = 0
+    troubled.current = false
+    setTrouble(null)
+    if (recover) {
+      backup()
+      setSave('pending')
+      void flush()
+    } else {
+      clearLocalSurvey(owner)
+      adopted.current = []
+      setSave('idle')
+      try { window.localStorage.removeItem(paceKey) } catch { /* unavailable */ }
+    }
+  }, [backup, flush, go, localDraft, owner, paceKey, phase, setDraftLayout])
+
+  const recheckGone = useCallback(async () => {
+    setRechecking(true)
+    try {
+      const server = await readDraft(owner)
+      if (!server || server.revision < stored.current.revision || !sameLayout(server, stored.current)) return
+      const mine = changes(stored.current.answers, latest.current)
+      const clashes = absorb(server, mine, false, marks.current)
+      if (clashes.length) setNotice(clashNotice(clashes))
+      halted.current = null
+      setBlocked(null)
+      backup()
+      if (dirty()) void flush()
+      else setSave('saved')
+    } catch { /* keep the current page available for recovery */ }
+    finally { setRechecking(false) }
+  }, [absorb, backup, dirty, flush, owner])
+
+  const toggleDeviceCopy = useCallback(() => {
+    try {
+      if (deviceCopy) {
+        window.localStorage.removeItem(devicePreference(owner))
+        window.localStorage.removeItem(deviceKey(owner))
+        setDeviceCopy(false)
+        setLocalDraft(null)
+        setDeviceMessage('The recovery copy was deleted from this device.')
+        return
+      }
+      window.localStorage.setItem(devicePreference(owner), '1')
+      if (!writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current })) {
+        window.localStorage.removeItem(devicePreference(owner))
+        setDeviceMessage('This browser could not keep a recovery copy.')
+        return
+      }
+      setDeviceCopy(true)
+      setDeviceMessage('Your recovery copy is enabled on this device.')
+    } catch { setDeviceMessage('This browser could not change the recovery copy setting.') }
+  }, [deviceCopy, owner])
 
   // Number keys choose an answer. Enter continues a multi-select, unless a button or link has the focus: then it presses that.
   useEffect(() => {
-    if (phase !== 'ready' || !q || !current || reviewing || completed) return
+    if (phase !== 'ready' || !q || !current || reviewing || completed || blocked || submitting) return
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || t?.closest('dialog') || t?.isContentEditable || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
@@ -627,7 +730,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase, completed, q, current, choices, picked, reviewing, give, toggle, choose, ready])
+  }, [phase, completed, blocked, submitting, q, current, choices, picked, reviewing, give, toggle, choose, ready])
 
   // Which bands have been answered so far, for the progress map. One band is decided by its own question.
   const map = useMemo(() => {
@@ -641,6 +744,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const openAnswer = useCallback((slot: string) => {
     if (pendingTimer.current) return
     setReviewing(revised); go(slot)
+    if (slot === cursorNow.current) requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }))
     // The list closes in the same update and the page gets shorter, so put the question in view once that has happened.
     requestAnimationFrame(() => requestAnimationFrame(place))
   }, [go, place, revised])
@@ -649,15 +753,21 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     if (typeof BroadcastChannel === 'undefined') return
     const channel = new BroadcastChannel('polyaxis-finished-' + owner)
     channel.onmessage = ({data}) => {
-      if (data?.revision && data.revision === stored.current.revision &&
+      if (data?.revision && data.revision === stored.current.revision && data.orderIndex === stored.current.orderIndex &&
           typeof data.id === 'string' && /^[a-f0-9-]{36}$/.test(data.id)) {
         halted.current = 'gone'
-        setCompleted(data.id)
-        setBlocked('gone')
+        if (dirty()) {
+          setBlocked('gone')
+          setNotice({ text: 'Another tab submitted your survey. This tab still has changes you can save as a new draft.' })
+        } else {
+          suppressed.current = true
+          clearLocalSurvey(owner)
+          setCompleted(data.id)
+        }
       }
     }
     return () => channel.close()
-  }, [owner])
+  }, [dirty, owner])
 
   useEffect(() => {
     if (owner !== 'guest') return
@@ -672,17 +782,59 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
     window.addEventListener('d8-before-auth', check)
     return () => window.removeEventListener('d8-before-auth', check)
-  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush])
+  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty])
+
+  useEffect(() => {
+    if (owner === 'guest') return
+    const prepare = async () => {
+      if (dirty() && !await flush() && !window.confirm('Your latest changes have not synced. Sign out and discard them?')) return false
+      return true
+    }
+    const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
+    const left = (e: Event) => {
+      if ((e as CustomEvent).detail === owner) suppressed.current = true
+    }
+    window.addEventListener('d8-before-sign-out', check)
+    window.addEventListener('d8-owner-signed-out', left)
+    return () => {
+      window.removeEventListener('d8-before-sign-out', check)
+      window.removeEventListener('d8-owner-signed-out', left)
+    }
+  }, [owner, dirty, flush])
+
+  useEffect(() => {
+    const revoke = (event: StorageEvent) => {
+      if (event.key === devicePreference(owner) || event.key === null) setDeviceCopy(optedIn(owner))
+    }
+    window.addEventListener('storage', revoke)
+    return () => window.removeEventListener('storage', revoke)
+  }, [owner])
 
   const checkingProgress = phase === 'loading'
-  if (checkingProgress && !showFirstQuestion) return <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1><div className="d8s-card" role="status">Loading your progress…</div></div></main>
-  if (phase === 'failed' || !r) {
+  if (completed) return <main className="d8s"><div className="d8s-wrap">
+    <p className="d8s-k">Survey</p><h1>Your survey was submitted</h1>
+    <div className="d8s-card">
+      <p>Your result is ready to open.</p>
+      <a className="d8s-link" href={'/d8/results/' + encodeURIComponent(completed)}>Open your genome</a>
+    </div>
+  </div></main>
+  if (checkingProgress) return <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1><div className="d8s-card" role="status">Loading your progress…</div></div></main>
+  if (phase === 'failed' || phase === 'missing' || !r) {
+    const missing = phase === 'missing'
     return (
       <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1>
         <div className="d8s-card" role="alert">
-          <h2>{phase === 'failed' ? 'Your progress could not be loaded' : 'These saved answers could not be read'}</h2>
-          <p className="d8s-note">Nothing has been changed or lost. Check your connection and try again.</p>
-          <p className="d8s-actions"><button type="button" className="d8s-primary" onClick={() => setAttempt(n => n + 1)}>Try again</button></p>
+          <h2>{missing ? 'We can’t find your saved answers' : phase === 'failed' ? 'Your progress could not be loaded' : 'These saved answers could not be read'}</h2>
+          <p className="d8s-note">{missing
+            ? localDraft ? 'A recovery copy of your answers is available on this device.' : 'Try loading your draft again. If you submitted the survey, check your history for the result.'
+            : 'Check your connection and try again.'}</p>
+          <div className="d8s-row">
+            <button type="button" className="d8s-primary" onClick={() => setAttempt(n => n + 1)}>Try again</button>
+            {missing && localDraft && <button type="button" className="d8s-quiet" onClick={() => resolveGone(true)}>Restore the copy on this device</button>}
+            {missing && <button type="button" className="d8s-quiet" onClick={() => resolveGone(false)}>Start a new survey</button>}
+            {deviceCopy && <button type="button" className="d8s-link" onClick={toggleDeviceCopy}>Delete the copy on this device</button>}
+          </div>
+          <p className="d8s-note" role="status">{deviceMessage}</p>
         </div></div></main>
     )
   }
@@ -700,7 +852,11 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const stacked = firstAlso > 0
   const chosenAt = typeof existing === 'string' ? steps.indexOf(existing) : -1
   const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
-  const position = current ? r.active.indexOf(current) + 1 : r.active.length
+  const position = screenIndex + 1
+  const groupDone = !!screen && screen.slots.every(slot => own(r.used, slot))
+  const firstPartScreen = !!screen?.module && screens[screenIndex - 1]?.module?.part !== screen.module.part
+  const firstModuleScreen = !!screen?.module && screens[screenIndex - 1]?.module?.id !== screen.module.id
+  const percentage = r.active.length ? (done / r.active.length) * 100 : 0
   const left = timeLeft(paces, r.remaining.length)
   const fresh = done === 0
   const unsent = trouble || blocked ? changes(stored.current.answers, answers).length : 0
@@ -717,7 +873,8 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
         <h1>Sequencing your worldview</h1>
         <p className="d8s-sr" role="status">{spoken}</p>
 
-        {updating && <p className="d8s-note" role="status">Survey update · Your unchanged answers are included in the total. The question numbers follow the full survey, so they can jump. Your previous result stays separate.</p>}
+        {signedOutNotice && <p className="d8s-note" role="status">You signed out. Sign in again to resume your account survey.</p>}
+        {updating && <p className="d8s-note" role="status">Your survey update includes unchanged answers from your earlier result. The updated survey opens at the first question you still need to answer.</p>}
         {fresh ? (
           <section className="d8s-intro" aria-label="Before you start">
             <p><b>Allow about 90 minutes.</b> Your time will depend on how long you spend on each question.</p>
@@ -725,14 +882,19 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
           </section>
         ) : (
           <section className="d8s-progress" aria-label="Progress">
-            <div className="d8s-meter" role="progressbar" aria-valuemin={0} aria-valuemax={r.active.length} aria-valuenow={done}
-              aria-label={done + ' of ' + r.active.length + ' questions done so far'}>
-              <i style={{ width: (r.active.length ? (done / r.active.length) * 100 : 0) + '%' }} />
+            <div className="d8s-meter" role="progressbar" aria-valuemin={0} aria-valuemax={modern ? 100 : r.active.length}
+              aria-valuenow={modern ? Math.round(percentage) : done}
+              aria-label={modern ? 'Survey progress' : done + ' of ' + r.active.length + ' questions done so far'}>
+              <i style={{ width: percentage + '%' }} />
             </div>
             <p className="d8s-count">
-              <span><b>{done - passes}</b> answered</span>
-              {passes > 0 && <span><b>{passes}</b> not sure or skipped</span>}
-              <span><b>{r.remaining.length}</b> to go</span>
+              {modern ? (
+                <span>{screen?.module ? <b>Part {screen.module.part} of 7</b> : <b>Ready to finish</b>}</span>
+              ) : <>
+                <span><b>{done - passes}</b> answered</span>
+                {passes > 0 && <span><b>{passes}</b> not sure or skipped</span>}
+                <span><b>{r.remaining.length}</b> to go</span>
+              </>}
               {left && <span>Roughly {left} left at your pace</span>}
               <button type="button" className="d8s-link" aria-expanded={showMap} onClick={() => setShowMap(v => !v)}>{showMap ? 'Hide map' : 'Show map'}</button>
             </p>
@@ -741,33 +903,44 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
                 aria-label={readBands + ' of ' + bands.length + ' genome bands answered'}>
                 {map.map((c, ci) => {
                   const h = 96 / Math.max(...map.map(m => m.bands.length))
+                  const states = c.bands.map(b => b.state).sort((a, b) => (a === '' ? 0 : a === 'pass' ? 1 : 2) - (b === '' ? 0 : b === 'pass' ? 1 : 2))
+                  const bottom = 100 - c.bands.length * h
                   return (
                     <g key={c.id}>
                       <title>{c.name}</title>
                       {c.bands.map((b, bi) => (
-                        <rect key={b.id} x={ci * 22 + 4} y={4 + bi * h} width={14} height={Math.max(1, h - 0.6)} className={b.state} />
+                        <rect key={b.id} x={ci * 22 + 4} y={(modern ? bottom : 4) + bi * h} width={14} height={Math.max(1, h - 0.6)} className={modern ? states[bi] : b.state} />
                       ))}
-                      {c.bands.map((b, bi) => b.id === homeBand && <rect key="now" x={ci * 22 + 1} y={3.4 + bi * h} width={20} height={h + 0.8} className="now" />)}
+                      {!modern && c.bands.map((b, bi) => b.id === homeBand && <rect key="now" x={ci * 22 + 1} y={3.4 + bi * h} width={20} height={h + 0.8} className="now" />)}
                     </g>
                   )
                 })}
               </svg>
-              <p className="d8s-key-row"><span className="read">Answered</span><span className="pass">Not sure or skipped</span><span className="now">This question</span><span>Still to come</span></p>
-              <p className="d8s-note">Each line is one band of the genome you will see at the end, and each column is one chromosome. Some answers open follow-up questions, so the number to go can rise.{r.limited ? ' This path has been shortened.' : ''}</p>
+              <p className="d8s-key-row"><span className="read">Answered</span><span className="pass">Not sure or skipped</span>{!modern && <span className="now">This question</span>}<span>Still to come</span></p>
+              <p className="d8s-note">Each line is one band of the genome you will see at the end, and each column is one chromosome. {modern ? 'Some answers open follow-up questions.' : 'Some answers open follow-up questions, so the number to go can rise.'}{r.limited ? ' This path has been shortened.' : ''}</p>
             </div>}
           </section>
         )}
 
+        {modern && firstPartScreen && screen.module && <p className="d8s-part">
+          {fresh ? 'Part 1 of 7' : 'A good place to pause.'}
+        </p>}
+        {followUp && r.remaining.includes(followUp) && !blocked && <div className="d8s-notice" role="status">
+          <p>Your edit opened a follow-up earlier in the survey.</p>
+          <button type="button" className="d8s-link" onClick={() => { go(followUp); setFollowUp(null) }}>Go to the follow-up</button>
+          <button type="button" className="d8s-link" onClick={() => setFollowUp(null)}>Keep going</button>
+        </div>}
         {blocked && (
           <div className="d8s-notice" role="alert" ref={noticeBox}>
             {blocked === 'version' ? <>
-              <p><b>The survey was updated after you opened this page.</b> New answers can’t be saved from this older copy. Refresh to load the current one.{unsent > 0 && (unsent === 1 ? ' Your last answer' : ' Your last ' + unsent + ' answers') + ' could not be saved, and you may need to give ' + (unsent === 1 ? 'it' : 'them') + ' again.'}</p>
+              <p><b>The survey was updated after you opened this page.</b> New answers can’t be saved from this older copy. Refresh to load the current one.{unsent > 0 && ' Your latest changes are pending.'}</p>
               <div className="d8s-row"><button type="button" className="d8s-primary" onClick={() => { refreshing.current = true; window.location.reload() }}>Refresh</button></div>
             </> : <>
-              {completed ? <p><b>This survey was submitted in another tab.</b> <a href={'/d8/results/'+completed}>Open the finished result</a></p> : <p><b>This survey’s saved draft is no longer there.</b> That happens when it was submitted or cleared in another tab. If you submitted it, your result is under <a href="/d8/history">My genomes and saved drafts</a>.</p>}
-              <p>This page still holds {plural(done, 'answer')}. You can save {done === 1 ? 'it' : 'them'} as a new draft, or start again.</p>
+              <p><b>We can’t find your saved answers.</b> Check <a href="/d8/history">My genomes and saved drafts</a> if you submitted the survey.</p>
+              <p>This page still holds your answers. You can save them as a new draft or start again.</p>
               <div className="d8s-row">
-                <button type="button" className="d8s-primary" onClick={() => resolveGone(true)}>Keep these answers</button>
+                <button type="button" className="d8s-primary" disabled={rechecking} onClick={() => void recheckGone()}>{rechecking ? 'Checking…' : 'Try loading again'}</button>
+                <button type="button" className="d8s-quiet" onClick={() => resolveGone(true)}>Keep these answers</button>
                 <button type="button" className="d8s-quiet" onClick={() => resolveGone(false)}>Start a new survey</button>
               </div>
             </>}
@@ -782,7 +955,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
                   <b><Rich text={questions[c.slot].stem} /></b>
                   <span>Kept: {answerLabel(questions, c.slot, c.kept)}</span>
                   <span>Not used: {answerLabel(questions, c.slot, c.dropped)}</span>
-                  <button type="button" className="d8s-link" onClick={() => {
+                  <button type="button" className="d8s-link" disabled={submitting} onClick={() => {
                     update({ ...latest.current, [c.slot]: c.dropped })
                     setNotice(n => { const rest = n?.clashes?.filter(x => x.slot !== c.slot) ?? []; return rest.length && n ? { ...n, clashes: rest } : null })
                   }}>Use this one instead</button>
@@ -796,13 +969,35 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
           </div>
         )}
 
-        {q && current ? (
-          <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label={'Question ' + position}>
-            <div className="d8s-crumb"><span>{existing !== undefined && !flashing ? 'Reviewing question' : 'Question'} {position}</span>{tick}</div>
+        {screen && screen.kind !== 'single' && current ? (
+          <section ref={card} className="d8s-card" aria-label={screen.kind === 'pair' ? 'Paired cases' : 'Questions with shared answers'}>
+            <div className="d8s-crumb d8s-module">
+              <p>{firstModuleScreen ? screen.module?.lead : screen.module?.chapter}</p>
+              {tick}
+            </div>
+            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} used={r.used}
+              disabled={!!blocked || submitting} onAnswer={(values, interaction) => {
+                if (blocked || submitting || performance.now() < openAt.current) return
+                setCursor(current)
+                commit(values, interaction)
+              }} />
+            <div className="d8s-actions">
+              <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !groupDone} onClick={() => advance(current)}>Continue</button>
+              <button type="button" className="d8s-quiet d8s-back" disabled={screenIndex < 1 || submitting} onClick={back}>← Back</button>
+              {groupDone && resume && resume !== nextOpenScreen(r, screens, current) && <button type="button" className="d8s-link" onClick={() => go(resume)}>Resume where you left off</button>}
+            </div>
+          </section>
+        ) : q && current ? (
+          <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label={modern ? 'Survey question' : 'Question ' + position}>
+            <div className={'d8s-crumb' + (modern ? ' d8s-module' : '')}>
+              {modern ? <p>{firstModuleScreen ? screen?.module?.lead : screen?.module?.chapter}</p> :
+                <span>{existing !== undefined && !flashing ? 'Reviewing question' : 'Question'} {position}</span>}
+              {tick}
+            </div>
             <div className="d8s-in" key={current}>
-              {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {done} answers recorded. <button type="button" className="d8s-link" onClick={() => go(r.remaining[0] ?? null)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
+              {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {!modern && <>{done} answers recorded. </>}<button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
               {q.lead && <p className="d8s-lead"><Rich text={q.lead} /></p>}
-              <fieldset disabled={checkingProgress}>
+              <fieldset disabled={!!blocked || submitting}>
                 <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}><Rich text={q.stem} /></h2></legend>
                 {q.help && <Help text={q.help} fold={choices.length > 8} />}
                 {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
@@ -822,11 +1017,11 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
                 </div>
               </fieldset>
               <div className="d8s-actions">
-                {q.multi && !onward && <button type="button" className="d8s-primary" disabled={checkingProgress || !picked.length} onClick={() => { if (ready()) give(current, picked) }}>Continue</button>}
-                {onward && <button type="button" className="d8s-primary" onClick={() => go(r.remaining[0] ?? null)}>{r.remaining.length ? 'Next open question' : 'Back to the finish'}</button>}
-                <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={checkingProgress || position <= 1}>← Back</button>
-                <button type="button" className="d8s-quiet" disabled={checkingProgress} aria-pressed={existing === 'unsure'} onClick={() => { if (ready()) choose(current, 'unsure') }}>Not sure</button>
-                <button type="button" className="d8s-quiet" disabled={checkingProgress} aria-pressed={existing === 'skip'} onClick={() => { if (ready()) choose(current, 'skip') }}>Skip</button>
+                {q.multi && !onward && <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !picked.length} onClick={() => { if (ready()) give(current, picked) }}>Continue</button>}
+                {onward && <button type="button" className="d8s-primary" onClick={() => go(resume)}>{r.remaining.length ? 'Next open question' : 'Back to the finish'}</button>}
+                <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={submitting || position <= 1}>← Back</button>
+                <button type="button" className="d8s-quiet" disabled={!!blocked || submitting} aria-pressed={existing === 'unsure'} onClick={() => { if (ready()) choose(current, 'unsure') }}>Not sure</button>
+                <button type="button" className="d8s-quiet" disabled={!!blocked || submitting} aria-pressed={existing === 'skip'} onClick={() => { if (ready()) choose(current, 'skip') }}>Skip</button>
               </div>
               <p className="d8s-hint">Keyboard: press {keyFor(0)} to {keyFor(choices.length - 1)} to choose{q.multi ? ', then Enter to continue' : ''}.</p>
             </div>
@@ -835,11 +1030,11 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
           <section ref={card} className="d8s-card d8s-done" aria-label="Finish">
             <div className="d8s-crumb"><span>Finish</span>{tick}</div>
             <h2 ref={heading} tabIndex={-1}>Every question on your path is answered</h2>
-            <p className="d8s-note">You answered {plural(done - passes, 'question')}{passes ? ' and marked ' + passes + ' as not sure or skipped' : ''}. You can still review or change any of them before you submit.</p>
+            <p className="d8s-note">{!modern && <>You answered {plural(done - passes, 'question')}{passes ? ' and marked ' + passes + ' as not sure or skipped' : ''}. </>}You can still review or change your answers before you submit.</p>
             {failure && (
               <div className="d8s-notice d8s-fail" role="alert">
-                {failure === 'server' && <p><b>Your genome can’t be made right now.</b> All {done} answers are saved. The problem is on our side, not with your answers. Try again in a few minutes. You can also close this page and come back later in this browser.</p>}
-                {failure === 'offline' && <p><b>You’re offline.</b> All {done} answers are saved. Reconnect, then try again.</p>}
+                {failure === 'server' && <p><b>Your genome can’t be made right now.</b> Your answers are saved. The problem is on our side, not with your answers. Try again in a few minutes. You can also close this page and come back later in this browser.</p>}
+                {failure === 'offline' && <p><b>You’re offline.</b> Your answers are saved. Reconnect, then try again.</p>}
                 {failure === 'unsaved' && <p><b>Your last answers haven’t reached us yet.</b> {backedUp ? 'They are kept in this browser, and we keep trying to send them.' : 'Keep this page open while we keep trying to send them.'} Try again once you’re connected.</p>}
                 <div className="d8s-row"><button type="button" className="d8s-quiet" onClick={() => { void submit() }}>Try again</button></div>
               </div>
@@ -852,16 +1047,24 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
         )}
         {trouble && !blocked && (
           <div className="d8s-trouble">
-            <p><b>{trouble === 'offline' ? 'You’re offline.' : 'We can’t save right now.'}</b> {plural(unsent, 'answer')} {backedUp ? (unsent === 1 ? 'is' : 'are') + ' kept in this browser and will send ' + (trouble === 'offline' ? 'when you reconnect.' : 'as soon as we can.') : 'not saved yet. Keep this page open.'}</p>
+            <p><b>{trouble === 'offline' ? 'You’re offline.' : 'We can’t save right now.'}</b> {modern ? 'Your latest changes' : plural(unsent, 'answer')} {backedUp ? (!modern && unsent === 1 ? 'is' : 'are') + ' kept in this browser and will send ' + (trouble === 'offline' ? 'when you reconnect.' : 'as soon as we can.') : 'not saved yet. Keep this page open.'}</p>
             <button type="button" disabled={save === 'saving'} onClick={() => { fails.current = 0; void flush() }}>{save === 'saving' ? 'Trying…' : 'Try now'}</button>
           </div>
         )}
         {!fresh && !trouble && !blocked && <p className="d8s-note d8s-rest">{owner === 'guest' ? 'Your progress is private to this browser. Save it to an account to continue on another device.' : 'Your progress saves to your account as you go.'}</p>}
         {owner === 'guest' && !checkingProgress && !blocked && !submitting && <SaveGuest />}
 
+        <section className="d8s-device" aria-label="Device recovery copy">
+          <p className="d8s-note">{deviceCopy
+            ? 'We keep a copy of your answers in this browser so you don’t lose them. Anyone who uses this browser could see them.'
+            : 'You can keep a recovery copy of your answers on this device. Anyone who uses this browser could see it.'}</p>
+          <button type="button" className="d8s-link" onClick={toggleDeviceCopy}>{deviceCopy ? 'Delete the copy on this device' : 'Keep a recovery copy on this device'}</button>
+          <p className="d8s-note" role="status">{deviceMessage}</p>
+        </section>
+
         {done > 0 && <details className="d8s-review" open={reviewing}>
-          <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers ({done})</summary>
-          {reviewing && <ReviewList questions={questions} r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
+          <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers{!modern && ' (' + done + ')'}</summary>
+          {reviewing && <ReviewList edition={edition} questions={questions} r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
         </details>}
       </div>
     </main>

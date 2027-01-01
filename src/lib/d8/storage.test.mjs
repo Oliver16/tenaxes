@@ -24,6 +24,7 @@ async function request(url, options) {
   const record = rows.find(row => [...searchParams].every(([key, expression]) => {
     if (key === 'select'||key==='order') return true
     if (expression.startsWith('in.(')) return expression.slice(4,-1).split(',').includes(row[key])
+    if (key === 'answers->>__order') return expression === 'eq.' + row.answers.__order
     if (key === 'answers->>__wording') return expression === 'is.null'
       ? !row.answers.__wording : expression === 'eq.' + row.answers.__wording
     if (key !== 'or') return match(row, key, expression)
@@ -101,7 +102,9 @@ test('the progress endpoint uses current cookies even after an empty survey page
     const fresh = await GET(new Request('https://polyaxis.org/api/d8/progress',{headers:{'x-d8-owner':'guest'}}))
     assert.equal(fresh.status, 200)
     assert.equal(fresh.headers.get('cache-control'), 'private, no-store')
-    assert.deepEqual(await fresh.json(), { version: '08.9', answers: {}, revision: 0 })
+    const body = await fresh.json()
+    assert.ok(Number.isInteger(body.orderIndex) && body.orderIndex >= 0 && body.orderIndex < 128)
+    assert.deepEqual(body, { version: '08.9', answers: {}, revision: 0, edition: 'cases-2', orderIndex:body.orderIndex })
     assert.equal(state.queries, 0)
 
     state.authFailure = false
@@ -311,4 +314,22 @@ test('wording edition stays private, persists on restore and cannot be silently 
   assert.ok(await clearProgress(changed.revision))
   const legacy=await saveProgress(answers,0)
   assert.equal(await saveProgress(answers,legacy.revision,'cases-1'),null)
+})
+test('module drafts pin the edition and order through saves and account transfer', async () => {
+  const meta = {orderIndex: 0, interactions:{'test/1':'same-answer'}}
+  const first = await saveProgress(answers,0,'cases-2',meta)
+  assert.deepEqual(first.answers,answers)
+  assert.equal(await saveProgress(answers,first.revision,'cases-2',{orderIndex:1}),null)
+  assert.equal(await saveProgress(answers,first.revision,'cases-1'),null)
+  const next = await saveProgress(answers,first.revision,'cases-2',meta)
+  state.user=account
+  assert.equal(await history.attachGuestDraft(next.revision,account),true)
+  const restored=await fetchProgress()
+  assert.deepEqual(restored.interactions,meta.interactions)
+  assert.equal(restored.orderIndex,0)
+  const copy=await fetchResult(await saveResult(answers,scores,0,'cases-2',meta))
+  assert.deepEqual(copy.answers,answers)
+  assert.deepEqual(copy.interactions,meta.interactions)
+  assert.equal(copy.orderIndex,0)
+  await assert.rejects(saveProgress(answers,0,'cases-2',{orderIndex:128}))
 })

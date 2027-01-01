@@ -8,5 +8,5 @@ export async function GET(_req:Request,{params}:{params:{sessionId:string;format
   if(!enabled()||!isShareFormat(params.format))return new Response(null,{status:404})
   const r=await fetchResult(params.sessionId)
   if(!r)return new Response(null,{status:404})
-  return renderGenome(snapshot(r.answers),params.format)
+  return renderGenome(snapshot(r.answers,r.edition),params.format)
 }

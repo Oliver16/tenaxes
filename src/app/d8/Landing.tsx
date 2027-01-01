@@ -128,9 +128,9 @@ function Close({ mine }: { mine: Mine }) {
       </svg>
       <div className="c-in">
         <h2 id="c-h">This one is yours.</h2>
-        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}The survey draws on a bank of 701 questions, and your answers decide which follow-ups you see.</p>
+        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}The survey draws from 705 questions. You start with 556 decisions, grouped on fewer screens. Your answers determine the follow-ups.</p>
         <Link className="cta" href="/d8/survey">Start the survey</Link>
-        <p className="len">Allow about 90 minutes. Progress saves automatically, so you can stop and come back.</p>
+        <p className="len">Plan for 90 minutes or more. Progress saves automatically, so you can stop and come back.</p>
       </div>
     </section>
   )

@@ -2,6 +2,7 @@
 import { useEffect, useState, useRef, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
+import {comparisonVersion} from './genome-model'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
 import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
 
@@ -47,8 +48,8 @@ async function request<T=List>(method:string,body?:unknown):Promise<T>{
  }
  return r.json()
 }
-type Props={id:string,setFriends?:Dispatch<SetStateAction<SavedFriend[]>>,setFriend?:Dispatch<SetStateAction<Genome|null>>}
-export function ShareGenome({id,setFriend,setFriends}:Props){
+type Props={id:string,edition?:string,panelId:string,open:boolean,onInvite:()=>void,setFriends?:Dispatch<SetStateAction<SavedFriend[]>>,setFriend?:Dispatch<SetStateAction<Genome|null>>}
+export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFriends}:Props){
  const {user,loading}=useAuth()
  const [friends,list]=useState<SavedFriend[]>([])
  const [signedIn,account]=useState<boolean|null>(null)
@@ -63,7 +64,6 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
  const [message,status]=useState('')
  const [dropped,report]=useState<DroppedFriend[]>([])
  const [browserFriends,setBrowserFriends]=useState<LocalFriend[]>([])
- const panel=useRef<HTMLDetailsElement>(null)
  const appliedPending=useRef('')
  const pendingTimer=useRef<ReturnType<typeof setTimeout>>()
  const refreshScope=useRef({pending:Promise.resolve()})
@@ -78,11 +78,11 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
      setPendingToken(token)
      codeInput(current=>!current||current===previous?token:current)
      if(invite){
-       if(token!==previous&&panel.current)panel.current.open=true
+       if(token!==previous)onInvite()
        pendingTimer.current=setTimeout(sync,Math.max(1,invite.expiresAt-Date.now()))
      }
    }catch{}
- },[])
+ },[onInvite])
  const refresh=useCallback(()=>{
   const scope=refreshScope.current
   scope.pending=scope.pending.then(async()=>{
@@ -207,14 +207,16 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
       else{await navigator.clipboard.writeText(url);status('Link copied.')}
     }catch{status('You can copy the link below.')}
   }
-  return <section className="wrap py-3" aria-label="Genome sharing">
-    {!!dropped.length&&<div role="status">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
-    <details ref={panel} className="card">
-      <summary style={{cursor:'pointer',fontWeight:600}}>Share your genome · Compare with a friend</summary>
-      <p className="note my-3">You can download a social card without creating a link. Cards and comparison links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
+  return <>
+    {friends.some(f=>f.snapshot.version!==comparisonVersion(edition)) && <div className="d8g-dropped" role="status">
+      Some saved friends have a different or unknown survey edition. Compare results from the same edition by updating both surveys and sharing the new links.
+    </div>}
+    {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
+    <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
+      <p className="note mb-3">You can download a social card without creating a link. Cards and comparison links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
       <div className="flex flex-wrap gap-2">{(['wide','story'] as const).map(f=><a key={f} className={button} download={'Polyaxis-'+f+'.png'} href={'/api/d8/card/'+encodeURIComponent(id)+'/'+f}>{f==='wide'?'Download social card':'Download story'}</a>)}</div>
       {enabled&&<>
-        <p className="note my-3">Anyone with a link can view and compare your positions for 30 days. Profile grades, follow-ups and cases are private. People and social platforms may keep copies after the link expires or is revoked.</p>
+        <p className="note my-3">Anyone with a link can view your positions for 30 days. Direct comparisons require the same survey edition. Profile grades, follow-ups and cases are private. People and social platforms may keep copies after the link expires or is revoked.</p>
         <div className="flex gap-2 flex-wrap">
           {expires&&recoverable&&!url&&<button className={button} disabled={busy} onClick={()=>change('recover')}>Show existing link</button>}
           <button className={button} disabled={busy} onClick={()=>change('create')}>{expires?'Replace existing link':'Create comparison link'}</button>
@@ -224,7 +226,7 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
         {expires&&!url&&!recoverable&&<p className="note mt-2">This link cannot be recovered. Replacing it gives you a new link and disables the old one.</p>}
         {expires&&<p className="note mt-2">Expires {new Date(expires).toLocaleDateString()}</p>}
         {url&&<input className="w-full p-2 border rounded mt-2" aria-label="Comparison link" readOnly value={url} onFocus={e=>e.target.select()}/>}
-        <h3 className="mt-5 font-semibold">Saved friends</h3>
+        <h2>Saved friends</h2>
         <p className="note">{signedIn?'Saved privately to your account and available when you sign in on another device.':'Saved in this browser only. Anyone using this browser can access these links.'}</p>
         {!!browserFriends.length&&<details className="my-3">
           <summary>Friends saved in this browser</summary>
@@ -243,12 +245,12 @@ export function ShareGenome({id,setFriend,setFriends}:Props){
           <input aria-label="Invite link or code" className="min-w-0 flex-1 border rounded p-2" autoComplete="off" placeholder="Paste link or code" value={code} onChange={e=>codeInput(e.target.value)} required/>
           <button className={button} disabled={busy||signedIn===null}>Add friend</button>
         </form>
-        {friends.map(f=><div key={f.id} className="flex items-center gap-2 py-1"><span className="mr-auto">{f.label}</span>
-          {!setFriends&&<button className={button} onClick={()=>setFriend?.(f.snapshot)}>Compare</button>}
+        {friends.map(f=><div key={f.id} className="flex items-center gap-2 py-1"><span className="mr-auto">{f.label}{f.snapshot.version!==comparisonVersion(edition) && ' · Different or unknown edition'}</span>
+          {!setFriends&&f.snapshot.version===comparisonVersion(edition)&&<button className={button} onClick={()=>setFriend?.(f.snapshot)}>Compare</button>}
           <button className={button} disabled={busy} onClick={()=>update(f.id)}>Remove</button></div>)}
       </>}
       <p role="status" className="note mt-2">{message}</p>
-    </details>
-  </section>
+    </section>
+  </>
 }
 

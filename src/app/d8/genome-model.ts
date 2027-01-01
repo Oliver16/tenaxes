@@ -4,7 +4,10 @@ import { presentProfiles } from './profile-presentation'
 // pairs and overlay routing all come from genome-readings.json, which tools/make_readings.py trims from
 // docs/d8-renderer.json. One visible band is one question-level reading; nothing is averaged across readings.
 import { questions, type Answer, type Answers } from '@/lib/d8/bank'
+import { case2Questions } from '@/lib/d8/survey-questions'
 import catalogJson from '@/lib/d8/catalog.json'
+import { applicationPrompts } from './application-prompts'
+import { applicationReadings, type ApplicationReading } from './application-readings'
 import readingsJson from './genome-readings.json'
 
 type Case = { slot: string; map: Record<string, number | null> }
@@ -28,7 +31,7 @@ type Spec = {
 const spec = readingsJson as unknown as Spec
 const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, unknown>; grouping: Record<string, unknown> }
 
-export const READINGS_VERSION = spec.version
+export const READINGS_VERSION = '08.9-display-4'
 export const COMPARISON_VERSION = spec.compare
 /** The visible reading IDs, in genome order. */
 export const VISIBLE_IDS: string[] = spec.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
@@ -40,13 +43,25 @@ export type Evidence = [string, string, Status, string | null, 0 | 1, number | n
 export type BandValue = [number | null, number | null, number | null, string]
 /** A position that can be compared with another person's: a mapped number, or the chosen codes of a named answer. */
 export type Comparable = number | string | null
-export type Person = { name: string; w: BandValue[]; ev: Record<number, Evidence[]>; ps: Record<number, number[]>; cv: Comparable[] }
+export type Person = {
+  name: string; w: BandValue[]; ev: Record<number, Evidence[]>; ps: Record<number, number[]>; cv: Comparable[]
+  applications?: Record<number, ApplicationReading[]>
+}
 
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 const mean = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null)
 const codesOf = (v: Answer) => (Array.isArray(v) ? v : [v])
 const index: Record<string, number> = {}
 VISIBLE_IDS.forEach((id, i) => { index[id] = i })
+const topicBands = new Map<string, number>()
+const contextBands: Record<string, string> = {
+  'EC-01':'EC-01~2', 'EC-02':'EC-02~2', 'W2b.c':'W2b.c~2',
+}
+VISIBLE_IDS.forEach((id, i) => {
+  const reading = spec.bands[id]
+  if ((contextBands[reading.g] ?? id) === id && !topicBands.has(reading.g)) topicBands.set(reading.g, i)
+})
+const resultBank = (edition?: string) => edition === 'cases-2' ? case2Questions : questions
 
 function label(slot: string, v: Answer, bank = questions): string {
   if (v === 'unsure') return 'Unsure'
@@ -86,8 +101,14 @@ function position(b: Reading, answers: Answers): { v: number | null; held: numbe
 }
 
 /** Reads one set of answers into the visible bands. Used for the respondent and for anyone laid beside them. */
-export function readPerson(answers: Answers, name: string, bank = questions): Person {
+export function readPerson(answers: Answers, name: string, bank?: typeof questions, edition?: string): Person {
+  bank ??= resultBank(edition)
   const w: BandValue[] = [], ev: Record<number, Evidence[]> = {}, ps: Record<number, number[]> = {}, cv: Comparable[] = []
+  const applications: Record<number, ApplicationReading[]> = {}
+  for (const finding of applicationReadings(answers, edition)) {
+    const i = topicBands.get(finding.topic)
+    if (i !== undefined && has(bank, finding.slot)) (applications[i] ??= []).push(finding)
+  }
   const followUps: Record<string, string[]> = {}
   for (const [id, b] of Object.entries(spec.bands)) if (b.host) (followUps[b.host] ||= []).push(id)
   const row = (slot: string, tag: string | null, decides: 0 | 1, pos: number | null, isCase: 0 | 1, heading?: string): Evidence => {
@@ -109,11 +130,11 @@ export function readPerson(answers: Answers, name: string, bank = questions): Pe
       if (!has(answers, f.slot)) continue
       rows.push(row(f.slot, 'follow-up', 0, position(f, answers).v, 0, f.t))
     }
-    for (const slot of spec.groups[b.g]?.detail ?? []) if (has(questions, slot)) rows.push(row(slot, 'topic', 0, null, 0))
+    for (const slot of spec.groups[b.g]?.detail ?? []) if (has(bank, slot)) rows.push(row(slot, 'topic', 0, null, 0))
     w.push([p.v, p.v, mean(caseVals), p.st]); ev[i] = rows; cv.push(p.cv)
     if (b.k === 'c') ps[i] = p.held
   })
-  return { name, w, ev, ps, cv }
+  return Object.keys(applications).length ? { name, w, ev, ps, cv, applications } : { name, w, ev, ps, cv }
 }
 
 const hit = (v: Answer | undefined, codes: string[]) => v !== undefined && codesOf(v).some(c => codes.includes(c))
@@ -124,8 +145,12 @@ const shownAt = (id: string): number | undefined => {
 }
 
 /** Explicit question pairs worth a second look. Review prompts only: never a penalty, never a contradiction verdict. */
-function tensions(answers: Answers, bank = questions) {
-  const side = (slot: string, bi: number) => ({ slot, band: VISIBLE_IDS[bi], bi, question: bank[slot]?.stem ?? slot, answer: label(slot, answers[slot], bank) })
+function tensions(answers: Answers, bank: typeof questions, edition?: string) {
+  const side = (slot: string, bi: number) => ({
+    slot, band: VISIBLE_IDS[bi], bi,
+    question: slot.startsWith('NEW/') ? [bank[slot]?.lead, bank[slot]?.stem].filter(Boolean).join(' ') : bank[slot]?.stem ?? slot,
+    answer: label(slot, answers[slot], bank),
+  })
   const out: { id: string; kind: string; note: string; left: ReturnType<typeof side>; right: ReturnType<typeof side> }[] = []
   const seen = new Set<string>()
   for (const c of spec.cases) {
@@ -133,12 +158,16 @@ function tensions(answers: Answers, bank = questions) {
     if (bi === undefined || typeof p !== 'string' || typeof k !== 'string') continue
     if (c.flags.some(([x, y]) => x === p && y === k)) out.push({ id: c.p + '|' + c.c, kind: 'principle and case', note: c.note, left: side(c.p, bi), right: side(c.c, bi) })
   }
-  for (const r of spec.prompts) {
+  const prompts = edition === 'cases-2' ? [...spec.prompts, ...applicationPrompts] : spec.prompts
+  for (const r of prompts) {
     if (!hit(answers[r.l], r.lc) || !hit(answers[r.r], r.rc)) continue
     const key = r.kind + '|' + [r.l, r.r].sort().join('|'), lb = shownAt(r.lb), rb = shownAt(r.rb)
     if (seen.has(key) || lb === undefined || rb === undefined) continue
     seen.add(key)
-    out.push({ id: r.id, kind: r.kind, note: bank !== questions && r.kind === 'paired cases' ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note, left: side(r.l, lb), right: side(r.r, rb) })
+    const note = r.kind !== 'paired cases' ? r.note : edition === 'cases-2'
+      ? 'You drew a line between these two cases. Which detail mattered to you?'
+      : bank !== questions ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note
+    out.push({ id: r.id, kind: r.kind, note, left: side(r.l, lb), right: side(r.r, rb) })
   }
   return out
 }
@@ -181,8 +210,9 @@ function overlay(scores: Record<string, unknown>, me: Person): Record<string, Re
   return out
 }
 
-export function buildGenome(answers: Answers, scores: Record<string, unknown>, bank = questions) {
-  const me = readPerson(answers, 'You', bank)
+export function buildGenome(answers: Answers, scores: Record<string, unknown>, bank?: typeof questions, edition?: string) {
+  bank ??= resultBank(edition)
+  const me = readPerson(answers, 'You', bank, edition)
   const chars = VISIBLE_IDS.map(id => {
     const b = spec.bands[id], q = bank[b.slot]
     return {
@@ -199,24 +229,30 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
     chars,
     chr: spec.chromosomes.map(c => ({ id: c.id, name: c.name, regions: c.regions.map(r => ({ id: r.id, name: r.name, bands: r.bands.map(b => index[b]) })) })),
     people: [me] as Person[],
-    rv: { [me01]: tensions(answers, bank) },
+    rv: { [me01]: tensions(answers, bank, edition) },
     prof: Object.fromEntries(Object.entries(spec.profiles).map(([id, bands]) => [id, [...new Set(bands.map(b => regionOf[b]).filter(Boolean))]])),
     kind: spec.kinds,
   }
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,
-    people: { [me01]: presentProfiles(answers,scores) }, answers: { [me01]: answers }, questions: bank,
+    people: { [me01]: presentProfiles(answers,scores,edition) }, answers: { [me01]: answers }, questions: bank,
     overlay: overlay(scores, me),
   }
   return { D, C }
 }
 
+// A bare historical comparison version is readable but has no proven edition.
+export function comparisonVersion(edition?: string) {
+  if (edition !== undefined && edition !== 'cases-1' && edition !== 'cases-2') throw Error('Unknown edition')
+  return COMPARISON_VERSION + '/' + (edition ?? 'original')
+}
+const acceptedVersions = new Set([COMPARISON_VERSION, comparisonVersion(), comparisonVersion('cases-1'), comparisonVersion('cases-2')])
 /** A shared snapshot in the visible-positions format. */
 export type SharedPositions = { version: string; positions: Record<string, Comparable> }
 export function isSharedPositions(x: unknown): x is SharedPositions {
   if (!x || typeof x !== 'object') return false
   const g = x as SharedPositions
-  if (g.version !== COMPARISON_VERSION || !g.positions || typeof g.positions !== 'object' || Array.isArray(g.positions)) return false
+  if (!acceptedVersions.has(g.version) || !g.positions || typeof g.positions !== 'object' || Array.isArray(g.positions)) return false
   const keys = Object.keys(g.positions)
   return keys.length === VISIBLE_IDS.length && VISIBLE_IDS.every(id => {
     const v = g.positions[id], b = spec.bands[id]
@@ -242,7 +278,7 @@ export function personFromPositions(g: SharedPositions, name: string): Person {
  * The only thing a share link may carry: the versioned visible positions. No answers, cases, follow-ups or profile evidence.
  * For Codex's snapshot code; nothing calls it yet.
  */
-export function visiblePositions(answers: Answers): { version: string; positions: Record<string, Comparable> } {
-  const me = readPerson(answers, '')
-  return { version: COMPARISON_VERSION, positions: Object.fromEntries(VISIBLE_IDS.map((id, i) => [id, me.cv[i]])) }
+export function visiblePositions(answers: Answers, edition?: string): { version: string; positions: Record<string, Comparable> } {
+  const me = readPerson(answers, '', undefined, edition)
+  return { version: comparisonVersion(edition), positions: Object.fromEntries(VISIBLE_IDS.map((id, i) => [id, me.cv[i]])) }
 }

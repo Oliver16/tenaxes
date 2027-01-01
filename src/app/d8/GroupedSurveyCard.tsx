@@ -1,0 +1,190 @@
+import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { surveyChoices } from './genome-map'
+import type { Grid, Screen } from './survey-path'
+import type { Interaction } from './survey-recovery'
+
+export function Rich({ text }: { text: string }) {
+  return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>
+}
+
+const plain = (text: string) => text.replaceAll('**', '')
+
+function optionLabel(q: Question, code: string) {
+  if (code === 'unsure') return 'Not sure'
+  if (code === 'skip') return 'Skip'
+  return q.options[code] ?? code
+}
+
+function chosenLabel(q: Question, value: Answer) {
+  return (Array.isArray(value) ? value : [value]).map(code => plain(optionLabel(q, code))).join(', ')
+}
+
+const passes = ['unsure', 'skip']
+
+type Row = {
+  slot: string
+  label: string
+  q: Question
+  choices: string[]
+  value: Answer | undefined
+  help?: string
+  labels?: Grid['options']
+}
+
+function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
+  row: Row
+  onAnswer: (value: Answer) => void
+  compact?: boolean
+  descriptive?: boolean
+}) {
+  const { q, choices, value, labels } = row
+  const label = (code: string) => labels?.[code] ?? optionLabel(q, code)
+  const selected = (code: string) => Array.isArray(value) ? value.includes(code) : value === code
+  const toggle = (code: string) => {
+    if (!q.multi || passes.includes(code)) { onAnswer(code); return }
+    const before = Array.isArray(value) ? value : []
+    if (before.includes(code)) {
+      if (before.length > 1) onAnswer(before.filter(c => c !== code))
+    } else if (q.exclusive.includes(code)) onAnswer([code])
+    else onAnswer([...before.filter(c => !q.exclusive.includes(c)), code])
+  }
+
+  if (compact && choices.length > 5 && !q.multi) {
+    return <select className="d8s-group-select" aria-label={plain(row.label)} value={typeof value === 'string' ? value : ''}
+      onChange={e => toggle(e.target.value)}>
+      <option value="" disabled>Choose an answer</option>
+      {[...choices, ...passes].map(c => <option key={c} value={c}>{plain(label(c))}</option>)}
+    </select>
+  }
+
+  return <>
+    {q.multi && <p className="d8s-note">Select all that apply.</p>}
+    <div className={'d8s-group-choices' + (descriptive ? ' d8s-group-descriptive' : '')}>
+      {choices.map(code => <button key={code} type="button" aria-pressed={selected(code)} onClick={() => toggle(code)}>
+        <Rich text={label(code)} />
+      </button>)}
+    </div>
+    <div className="d8s-group-passes">
+      {passes.map(code => <button key={code} type="button" aria-pressed={selected(code)} onClick={() => toggle(code)}>{label(code)}</button>)}
+    </div>
+  </>
+}
+
+export default function GroupedSurveyCard({ screen, heading, questions, used, disabled, onAnswer }: {
+  screen: Exclude<Screen, { kind: 'single' }>
+  heading: RefObject<HTMLHeadingElement>
+  questions: Record<string, Question>
+  used: Answers
+  disabled: boolean
+  onAnswer: (answers: Answers, interaction?: Interaction) => void
+}) {
+  const id = useId()
+  const secondLegend = useRef<HTMLLegendElement>(null)
+  const [progressed, setProgressed] = useState(false)
+  const grid = screen.kind === 'grid' ? screen.grid : undefined
+  const rows: Row[] = screen.slots.map(slot => {
+    const q = questions[slot]
+    const def = grid?.rows.find(r => r.slot === slot)
+    const choices = choicesFor(slot, used, 'cases-2')
+    const orderedChoices = grid ? [
+      ...Object.keys(grid.options).filter(c => choices.includes(c)),
+      ...choices.filter(c => !Object.prototype.hasOwnProperty.call(grid.options, c)),
+    ] : surveyChoices(slot, choices)
+    return { slot, q, choices: orderedChoices, label: def?.label ?? q.stem,
+      help: def?.help ?? q.help ?? undefined, labels: grid?.rowOptions ? undefined : grid?.options, value: used[slot] }
+  })
+  const previousSecond = useRef(false)
+
+  const first = screen.kind === 'pair' ? rows[screen.rule ? 1 : 0] : undefined
+  const second = screen.kind === 'pair' ? rows[rows.length - 1] : undefined
+  const rule = screen.kind === 'pair' && screen.rule ? rows[0] : undefined
+  const showSecond = (!rule || rule.value !== undefined) && first?.value !== undefined
+
+  useLayoutEffect(() => {
+    if (progressed && showSecond && !previousSecond.current) {
+      secondLegend.current?.focus({ preventScroll: true })
+      secondLegend.current?.scrollIntoView({ block: 'nearest' })
+    }
+    previousSecond.current = showSecond
+  }, [progressed, showSecond])
+
+  const commitRow = (row: Row, value: Answer) => {
+    setProgressed(true)
+    const changedFirst = showSecond && row === first && (
+      Array.isArray(value) && Array.isArray(first.value)
+        ? value.length !== first.value.length || value.some(c => !first.value?.includes(c))
+        : value !== first.value
+    )
+    onAnswer({ [row.slot]: value }, changedFirst ? 'edit-first' : undefined)
+  }
+
+  const controls = (row: Row, compact = false) =>
+    <RowChoices row={row} compact={compact} descriptive={!compact || !!grid?.rowOptions} onAnswer={value => commitRow(row, value)} />
+
+  if (screen.kind === 'grid' && grid) {
+    const firstFilled = rows.find(row => row.q.multi && Array.isArray(row.value))
+    const common = Object.keys(grid.options).filter(code => rows.every(row => row.choices.includes(code)))
+    const apply = (value: Answer) => {
+      onAnswer(Object.fromEntries(rows.map(row => [row.slot, value])), 'same-for-all')
+    }
+    return <div data-survey-card="grid" className="d8s-grouped">
+      <h2 className="d8s-stem" tabIndex={-1} ref={heading}>{grid.stem}</h2>
+      {grid.help && <p className="d8s-help"><Rich text={grid.help} /></p>}
+      {rows.length > 1 && grid.sameForAll !== false && !disabled && (
+        rows.every(r => r.q.multi) ? (
+          <button type="button" className="d8s-quiet d8s-group-all" disabled={!firstFilled} onClick={() => {
+            if (firstFilled?.value) apply(firstFilled.value)
+          }}>Same for all{firstFilled ? ' · ' + firstFilled.label : ''}</button>
+        ) : rows.every(r => !r.q.multi) && common.length > 0 && (
+          <label className="d8s-group-all">
+            <span>Same for all</span>
+            <select className="d8s-group-select" value="" onChange={e => apply(e.target.value)}>
+              <option value="" disabled>Choose an answer for every row</option>
+              {common.map(code => <option key={code} value={code}>{grid.options[code]}</option>)}
+            </select>
+          </label>
+        )
+      )}
+      <div className="d8s-group-rows">
+        {rows.map(row => <fieldset key={row.slot} disabled={disabled} className="d8s-group-row">
+          <legend><Rich text={row.label} /></legend>
+          {grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-note"><Rich text={row.help ?? ''} /></p>}
+          {controls(row, true)}
+        </fieldset>)}
+      </div>
+    </div>
+  }
+
+  if (screen.kind !== 'pair' || !first || !second) return null
+  const value = first.value
+  const sameAnswer = value !== undefined && (Array.isArray(value) ? value : [value]).every(c => second.choices.includes(c))
+  const switchText = screen.pair.switches[screen.pair.slots[0] === first.slot ? 0 : 1]
+  // For matched statements, the final sentence states the shared proposition.
+  // Some cases embed the change in this sentence and supply their own prompt.
+  const prompt = screen.pair.prompt ?? plain(first.q.stem).split(/(?<=[.!?])\s+/).at(-1)
+
+  return <div data-survey-card="pair" className="d8s-grouped">
+    <h2 ref={heading} tabIndex={-1} className="d8s-pair-title">Compare the cases</h2>
+    {rule && <fieldset disabled={disabled} className="d8s-group-row">
+      <legend><span className="d8s-group-label">General rule</span><Rich text={rule.label} /></legend>
+      {rule.help && <p className="d8s-help"><Rich text={rule.help} /></p>}
+      {controls(rule)}
+    </fieldset>}
+    {(!rule || rule.value !== undefined) && <fieldset disabled={disabled} className="d8s-group-row">
+      <legend><span className="d8s-group-label">First case</span><Rich text={first.label} /></legend>
+      {first.q.lead && <p className="d8s-note"><Rich text={first.q.lead} /></p>}
+      {first.help && <p className="d8s-help"><Rich text={first.help} /></p>}
+      {controls(first)}
+    </fieldset>}
+    {showSecond && value !== undefined && <fieldset disabled={disabled} className="d8s-group-row" aria-describedby={id}>
+      <legend ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={switchText} /></legend>
+      <p id={id} className="d8s-group-switch"><b>Your first answer</b> · {chosenLabel(first.q, value)}</p>
+      {prompt && <p className="d8s-group-prompt"><Rich text={prompt} /></p>}
+      {second.help && second.help !== first.help && <p className="d8s-help"><Rich text={second.help} /></p>}
+      {sameAnswer && <button type="button" className="d8s-quiet d8s-same-answer"
+        onClick={() => onAnswer({ [second.slot]: value }, 'same-answer')}>Same answer</button>}
+      {controls(second)}
+    </fieldset>}
+  </div>
+}
