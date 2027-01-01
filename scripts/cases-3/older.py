@@ -96,6 +96,11 @@ def older(a):
     trade = a.get('EC-18/Common/1')
     if isinstance(trade, list):
         put('EC-18/Common/1', trade[0] if len(trade) == 1 and trade[0] in ('open', 'strategic', 'managed') else 'conditional')
+    # W-owners: the retired checklist of welcome owners is now the rows marked "glad".
+    rows = {'investor': 1, 'working': 2, 'worker_coop': 3, 'public': 4, 'community': 5}
+    glad = [kind for kind, n in rows.items() if a.get(f'EC-01/Common/{n}') == 'glad']
+    glad += [kind for kind, slot in (('consumer_coop', 'NEW/owners-customers'), ('common', 'NEW/owners-common')) if a.get(slot) == 'glad']
+    put('EC-01/Common/1/Preference', glad or None)
     # 598 and 599: a long jail term for a peaceful refusal carries the severity that two questions used to show.
     put('S3.e/Common/2', 'favor' if out.get('S3.e/Repair/sanction-range') == 'six_months' else None)
     return out
