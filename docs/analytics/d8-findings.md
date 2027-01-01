@@ -2,11 +2,11 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
-See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v7-sample.json) and [the earlier paired example](deep-dive-sample.json).
+See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v8-sample.json) and [the earlier paired example](deep-dive-sample.json).
 
-## Writing rubric for deep-dive-7
+## Writing rubric for deep-dive-8
 
-Write one integrated portrait, typically 600–800 words in seven to nine paragraphs for a rich profile, under a title that makes a specific claim. Open with a choice that reveals a moral principle. Use the next paragraphs to test how that principle shapes freedom, legitimate authority and the shared purpose of society. Connect assumptions about human judgment to the discretion given to officials who can make the same mistakes. Weave these ideas together wherever evidence allows. A paragraph should depend on the one before it.
+Write one integrated portrait, typically 600–800 words in seven to nine paragraphs for a rich profile, under a title that makes a specific claim. Open with an interpretation of the reader's moral purpose that can be tested against several choices. Give more space to the implications than to recounting the answers. Explain who gains discretion, what someone risks or which conditions would let the commitments coexist. Test another plausible explanation against a particular answer. Clearly distinguish interpretation from recorded choices. Use the next paragraphs to test how that principle shapes freedom, legitimate authority and the shared purpose of society. Connect assumptions about human judgment to the discretion given to officials who can make the same mistakes. Weave these ideas together wherever evidence allows. A paragraph should depend on the one before it.
 
 Develop the economic argument through the distinction between ownership and control, and between production and distribution. Relate it to moral obligations and the ability to act freely. Explain what people should be able to achieve together outside the economy, and how institutions could support that goal. Use shared ideas to connect the examples. Avoid organizing the essay around a single policy dispute.
 

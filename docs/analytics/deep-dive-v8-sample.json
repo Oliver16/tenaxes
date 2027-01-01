@@ -1,0 +1,624 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-8",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "a5b0022d-6eff-439a-89b9-88554bd2b3e6",
+      "revision": 1,
+      "createdAt": "2027-01-01T07:33:57.808Z",
+      "rubric": "deep-dive-8",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "Shared benefits leave open who can challenge those in power",
+          "support": [
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-11/D07b/main-guarantor",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-04/D07b/main-recipient",
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-26/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:BE-13/Common/1",
+            "answer:BE-11/Common/1",
+            "answer:S1.e/Common/3",
+            "answer:S4.b/Common/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:G5.c/Common/1",
+            "answer:CU-07.N/Common/1",
+            "answer:CU-07.D/Explore/1"
+          ],
+          "counter": [
+            "answer:PH-01/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:EC-11/Common/1",
+            "answer:S1.d.labor/D07j/control",
+            "answer:S4.c/Common/1"
+          ],
+          "reading": "A good society, for you, seems to let people share in what an economy produces without giving each person an equal say over every decision. That arrangement could protect people from being left entirely at the mercy of owners, while leaving important choices to officials and investors. Its central test is whether those who bear the costs can challenge decisions made in their name.\n\nYour concern reaches beyond national borders: when starvation abroad can be prevented at little cost, you hold that people have a duty to help. Fellow citizens may receive some priority, but not over anyone’s basic needs. Equal human worth gives this concern breadth, though you reject the idea that any moral rule applies to everyone. Those answers leave open whether help follows from a rule you regard as binding here or from duties that vary with circumstances.\n\nThat personal duty does not automatically become a claim against government. You reject a government duty to help people in poverty when charity is available and choose no collective guarantee when ordinary providers fail to deliver essential services. Yet reducing income differences should be an explicit public goal. The distinction matters to someone who has too little: a policy may narrow gaps without giving that person an enforceable promise of care. If a guarantee were designed in your ideal society, you would assign government primary responsibility; that conditional choice is not an endorsement of creating one.\n\nYour ideal economy separates owning, financing, controlling and benefiting from a business. Outside investors would most often own firms, and private investors and banks would mainly choose which projects receive financing. Government bodies answerable to elected representatives would have final authority over major decisions at large companies, while most company profits would go to the public through government or equal citizen payments. That could spread gains without requiring every household to own a firm. It would also leave an owner unable to make the final major decisions and a would-be investor unable to determine the public share alone.\n\nThe unresolved problem is how these powers fit together in practice. Government production targets would decide how much to produce, but private financiers would choose which projects receive money. You would also end the division in which some people work for an owner. Those choices do not explain who could refuse an unprofitable target, or how a publicly directed, investor-owned firm would operate without anyone working for an owner. The ideal identifies a destination more clearly than it allocates the risks of getting there.\n\nShared life means more than dividing economic gains. You would have long-established minority communities join shared institutions while those institutions make room for their customs. Common ancestry matters to national belonging, but does not decide it on its own; lawful residents of ten years should qualify for income support on the same terms as citizens. Membership can therefore create a common setting without requiring everyone to share the same background. Still, the institutions doing the accommodating have power to decide what room a custom gets.\n\nFreedom, in your account, is weakened when a person depends on another’s unchecked goodwill, even if that person never interferes. But you do not give adults a general right to refuse government-ordered work that benefits the public. Similarly, an act’s being morally wrong is not by itself a reason to ban it when it harms nobody else, yet you would legally protect only some harmless departures from social custom. The question is not simply whether people are left alone: it is which demands others may impose and which private choices they must leave to the person concerned.\n\nGovernment earns a moral right to demand obedience only by meeting requirements, although you regard proper passage as enough, by itself, to create a duty to obey a particular law. You also accept that peacefully breaking a law in protest can be morally justified. Those positions leave room to distinguish a duty to obey from another reason strong enough to break it, without saying what that reason must be. The stakes are sharper because only the governing party could compete to run the country under your selected rule, while people should be encouraged to speak against abuses threatening others’ freedom. Critics could speak, but could not replace the governing party through competition.\n\nYou expect poor judgment from people and officials alike, and think better upbringing and institutions could do very little to overcome common failings. Your preferred safeguard is to be slow to discard what already works. That caution makes concentrated authority especially demanding: preserving a working arrangement can prevent mistakes, but it does not itself give someone a way to correct an official’s mistake. The society you sketch protects a share in common gains and a place in shared life, at the price of substantial decisions by others. Its most important unfinished boundary is when those affected can say no to the power acting for them."
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Fair shares without a promise",
+          "support": [
+            "answer:EC-06/D07b/equal-resource-claim",
+            "answer:EC-09/Repair/need-endpoint-scope"
+          ],
+          "counter": [
+            "answer:BE-03/Common/1"
+          ],
+          "reading": "Your choices separate distributing resources more evenly from promising help whenever someone needs it. Everyone has an equal claim to the value of natural resources, but in your ideal economy needs would play no special role in determining what people receive. A person could therefore have a claim as a member of the public without having a larger claim because their circumstances are harder."
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Keep what works, not what was inherited",
+          "support": [
+            "answer:CU-01/Common/1",
+            "answer:CU-02/Common/1",
+            "answer:PH-03/Common/1"
+          ],
+          "counter": [
+            "answer:PH-08/Common/1"
+          ],
+          "reading": "You give long survival considerable weight as evidence that a custom works, but reject a duty to preserve institutions merely because earlier generations built them. The difference makes experience a reason to examine an arrangement carefully, not a permanent veto on replacing it. Your preference for changing connected parts of a major system together leaves room for extensive change once it is chosen."
+        },
+        {
+          "id": "tensions-4",
+          "section": "tensions",
+          "title": "A limit on punishment",
+          "support": [
+            "answer:O5.a/Common/3"
+          ],
+          "counter": [
+            "answer:O5.a/Clarify/1"
+          ],
+          "reading": "You strongly reject punishment more severe than a crime deserves, even to prevent more crime. But in the shoplifting case, you would allow a judge to impose five years despite the stated assumption that this exceeds what the offense deserves. Both answers concern prevention, so the difference cannot be resolved simply by saying that a longer sentence might be fair."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "A court order and a president",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a"
+          ],
+          "counter": [
+            "answer:P6b"
+          ],
+          "reading": "You require a president to follow a highest court’s final ruling in general and in the gun-sales case, but not in the abortion case. The subject of the order changes, and so does your answer about who must yield. The recorded choices do not establish whether the difference turns on the policy itself or on another feature you would require before a president must follow a ruling."
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "A promise to an ally",
+          "support": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Cases/2"
+          ],
+          "counter": [
+            "answer:W2a.c/Common/1"
+          ],
+          "reading": "You recognize a duty to help defend an attacked treaty ally, but select no military aid as the most the United States should give in a general attack. In a separate case involving a full invasion and thousands killed, you select sending troops as the most it should do. The latter is a ceiling on what to allow, not necessarily a preference to send troops."
+        },
+        {
+          "id": "convention-7",
+          "section": "convention",
+          "title": "Private owners, public direction",
+          "support": [
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-07/D07h/needed-for-freedom"
+          ],
+          "counter": [],
+          "reading": "Your ideal combines mostly outside-investor ownership with final authority over major decisions at large companies in the hands of government bodies. It also favors private property as necessary for a free society. Owning an asset and directing its use are therefore separate in your choices: private ownership need not give investors the last word over production."
+        },
+        {
+          "id": "convention-8",
+          "section": "convention",
+          "title": "Open news, restricted protest",
+          "support": [
+            "answer:S2.b/Common/1",
+            "answer:S2.a/Clarify/1"
+          ],
+          "counter": [
+            "answer:S2.c/D07b/viewpoint"
+          ],
+          "reading": "You favor free access to political news independent of government and legal protection for deeply offensive political expression. At the same time, you would allow officials to shut down a peaceful protest solely because of its political message. People could encounter and express ideas, but officials could stop one collective form of expressing them because of what it communicates."
+        },
+        {
+          "id": "relationships-9",
+          "section": "relationships",
+          "title": "Party rule and political liberty",
+          "support": [
+            "grade:AUTH.AUTH",
+            "answer:S5a.a/Common/1",
+            "grade:AUTH.CIV",
+            "answer:P7a"
+          ],
+          "counter": [],
+          "reading": "The supplied grades give both authoritarianism and civil libertarianism a full fit to their survey definitions. The underlying choices point to different areas: only the governing party should be allowed to compete to run the country, while a university should have let a safely held event with an invited anti-immigration speaker proceed. The grades do not erase the difference between controlling access to office and protecting that particular event."
+        },
+        {
+          "id": "relationships-10",
+          "section": "relationships",
+          "title": "Agreements and a national veto",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D08/delegated",
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "counter": [],
+          "reading": "The supplied grades give institutional internationalism and national sovereignty qualified fits. Your acceptance that a country is generally bound by a majority decision within a treaty supports the first and qualifies the second. Your call for a national veto over vital interests points toward the second. The answers leave open whether the treaty case concerns a vital interest."
+        },
+        {
+          "id": "relationships-11",
+          "section": "relationships",
+          "title": "Who owns and who receives",
+          "support": [
+            "grade:ECON.05",
+            "answer:EC-04/D07b/main-recipient",
+            "grade:ECON.09",
+            "answer:EC-05/Common/1"
+          ],
+          "counter": [
+            "answer:EC-01/Common/1/Detail"
+          ],
+          "reading": "Market socialism and distributism receive shared-evidence grades, not full matches. The public payout of most company profits is relevant to the first; encouraging households to own productive assets is relevant to the second. Your preference for outside investors as the most common business owners qualifies both profiles. The grades do not establish that either definition captures the whole economic arrangement."
+        }
+      ],
+      "questions": [
+        {
+          "text": "What should workers be able to do when they oppose a major decision?",
+          "why": "Most company profits would go to the public. Government bodies would make final major decisions at large companies.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-11/D07b/main-guarantor",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-04/D07b/main-recipient",
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-26/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:BE-13/Common/1",
+            "answer:BE-11/Common/1",
+            "answer:S1.e/Common/3",
+            "answer:S4.b/Common/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:G5.c/Common/1",
+            "answer:CU-07.N/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:PH-01/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:EC-11/Common/1",
+            "answer:S1.d.labor/D07j/control",
+            "answer:S4.c/Common/1"
+          ]
+        },
+        {
+          "text": "Can preventing crime ever justify giving someone more time than they deserve?",
+          "why": "You reject punishment beyond what a crime deserves to prevent crime. Yet you’d allow five years for shoplifting even though it exceeds what the offense deserves.",
+          "id": "q2",
+          "findingId": "tensions-4",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What makes the president’s duty different in the abortion case?",
+          "why": "You generally require a president to follow a final highest-court ruling, including on gun sales. You don’t require it for the abortion ruling.",
+          "id": "q3",
+          "findingId": "tensions-5",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What makes allowing US troops different in the full-invasion case?",
+          "why": "You recognize a duty to help an attacked ally but choose no military aid in a general attack. In a full invasion with thousands killed, you’d allow sending US troops.",
+          "id": "q4",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Cases/2",
+            "answer:W2a.c/Common/1"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:W2a.c/Common/1",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A treaty ally has been attacked by another country. What is the most the United States should do? Give no military aid"
+        },
+        {
+          "id": "answer:W2a.c/Cases/2",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A neighboring country has invaded a treaty ally with its full army and is advancing on the capital. Thousands of people have been killed. What is the most the United States should do? Send troops to fight"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:P7a",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A student group at a public university invites a speaker who wants to end nearly all immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk. Strongly agree"
+        },
+        {
+          "id": "answer:W2a.b/D07/ally-duty",
+          "kind": "answer",
+          "topic": "W2a.b",
+          "text": "The United States has a duty to help defend a treaty ally that is attacked, even when US territory is not threatened. Agree"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "grade:AUTH.AUTH",
+          "kind": "profile",
+          "topic": "AUTH.AUTH",
+          "text": "Authoritarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "grade:AUTH.CIV",
+          "kind": "profile",
+          "topic": "AUTH.CIV",
+          "text": "Civil libertarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:BE-15/Clarify/1",
+          "kind": "answer",
+          "topic": "BE-15",
+          "text": "Which approach to minority communities established in the United States for generations comes closest to your view? These communities should join shared institutions, and those institutions should make room for their customs"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-06/D07b/equal-resource-claim",
+          "kind": "answer",
+          "topic": "EC-06",
+          "text": "Everyone has an equal claim to the value of natural resources. Agree"
+        },
+        {
+          "id": "answer:S1.d.labor/D07j/control",
+          "kind": "answer",
+          "topic": "S1.d.labor",
+          "text": "Adults generally have the right to refuse work the government orders them to do, even when the work would benefit the public. Disagree"
+        },
+        {
+          "id": "answer:S1.a/Common/1",
+          "kind": "answer",
+          "topic": "S1.a",
+          "text": "Can a government have a moral right to demand obedience from people who never personally agreed to its rule? Only if it earns that right by meeting specific requirements"
+        },
+        {
+          "id": "answer:S1.e/Common/3",
+          "kind": "answer",
+          "topic": "S1.e",
+          "text": "A person who depends on someone else’s unchecked goodwill is less free, even if that person never interferes. Agree"
+        },
+        {
+          "id": "answer:EC-11/Common/1",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care? No collective guarantee"
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "grade:ECON.05",
+          "kind": "profile",
+          "topic": "ECON.05",
+          "text": "Market socialism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-04/D07b/main-recipient",
+          "kind": "answer",
+          "topic": "EC-04",
+          "text": "A company is deciding how to divide its profits. In your ideal economy, which payout rule should it adopt? Direct most to the public through government or equal payments to citizens"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "grade:ECON.09",
+          "kind": "profile",
+          "topic": "ECON.09",
+          "text": "Distributism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-05/Common/1",
+          "kind": "answer",
+          "topic": "EC-05",
+          "text": "Public policy should encourage many households to own assets used to produce goods or services, such as farmland, equipment or shares in businesses. Strongly agree"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-07/D07h/needed-for-freedom",
+          "kind": "answer",
+          "topic": "EC-07",
+          "text": "A society cannot stay free unless most productive property is privately owned. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:EC-26/Common/1",
+          "kind": "answer",
+          "topic": "EC-26",
+          "text": "Some people own businesses and others work for them. In the society you'd like to see, what happens to that divide? Selected — No one works for an owner any more, though some differences remain"
+        },
+        {
+          "id": "answer:EC-09/Repair/need-endpoint-scope",
+          "kind": "answer",
+          "topic": "EC-09",
+          "text": "In your ideal economy, two people have different needs. How much of what each receives should depend on those needs? Selected — Needs should play no special role"
+        },
+        {
+          "id": "answer:EC-11/D07b/main-guarantor",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "Imagine drawing up a plan to guarantee access to essential services in your ideal society. Who should have primary responsibility for making it work? Selected — Government"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Being slow to throw out what already works"
+        },
+        {
+          "id": "answer:G5.c/Common/1",
+          "kind": "answer",
+          "topic": "G5.c",
+          "text": "People should be encouraged to speak up when officials abuse their power in ways that threaten someone else’s freedom. Selected — Agree"
+        },
+        {
+          "id": "answer:S1.b/Common/1",
+          "kind": "answer",
+          "topic": "S1.b",
+          "text": "The fact that a law was properly passed is enough, by itself, to give me a moral duty to obey it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:S2.a/Clarify/1",
+          "kind": "answer",
+          "topic": "S2.a",
+          "text": "Most people find a speaker’s political views deeply offensive. It should still be legal for the speaker to express them. Selected — Agree"
+        },
+        {
+          "id": "answer:S2.b/Common/1",
+          "kind": "answer",
+          "topic": "S2.b",
+          "text": "What access should people have to political news from sources that operate independently of the government? Selected — Free access"
+        },
+        {
+          "id": "answer:S2.c/D07b/viewpoint",
+          "kind": "answer",
+          "topic": "S2.c",
+          "text": "A protest is peaceful. Officials should be allowed to shut it down solely because of its political message. Selected — Agree"
+        },
+        {
+          "id": "answer:S4.b/Common/1",
+          "kind": "answer",
+          "topic": "S4.b",
+          "text": "If something an adult freely chooses to do is morally wrong, that should count as a reason to ban it, even when it harms no one else. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:S4.c/Common/1",
+          "kind": "answer",
+          "topic": "S4.c",
+          "text": "How much legal freedom should adults have to live in ways that go against social custom but harm no one else? Selected — Freedom to choose only some of them"
+        },
+        {
+          "id": "answer:CU-10/Clarify/1",
+          "kind": "answer",
+          "topic": "CU-10",
+          "text": "Government has a duty to help people living in poverty even when private charity is available. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:BE-13/Common/1",
+          "kind": "answer",
+          "topic": "BE-13",
+          "text": "How much should each of these matter in deciding who belongs to the American nation? How much should sharing common ancestry matter in deciding who is part of the American nation? Selected — It matters, but someone can belong without it"
+        },
+        {
+          "id": "answer:BE-11/Common/1",
+          "kind": "answer",
+          "topic": "BE-11",
+          "text": "How should lawful residents of ten years qualify for income support in the United States, compared with citizens in the same situation? Selected — Same as citizens"
+        },
+        {
+          "id": "answer:PH-01/Common/1",
+          "kind": "answer",
+          "topic": "PH-01",
+          "text": "Which moral rules, if any, apply to everyone regardless of where they live? Selected — No moral rule applies to everyone"
+        },
+        {
+          "id": "answer:CU-07.D/Explore/1",
+          "kind": "answer",
+          "topic": "CU-07.D",
+          "text": "With better upbringing and institutions, how far could people overcome common failings, such as selfishness and poor judgment? Selected — Very little"
+        },
+        {
+          "id": "answer:CU-01/Common/1",
+          "kind": "answer",
+          "topic": "CU-01",
+          "text": "When a custom has survived for many generations, how much does that tell you that it works? Selected — A great deal"
+        },
+        {
+          "id": "answer:CU-02/Common/1",
+          "kind": "answer",
+          "topic": "CU-02",
+          "text": "Courts, schools and other institutions were built by earlier generations. Do we have a duty to preserve them? Selected — No, inheriting them creates no duty"
+        },
+        {
+          "id": "answer:PH-03/Common/1",
+          "kind": "answer",
+          "topic": "PH-03",
+          "text": "When changing a major public system like education or health care, how much should change at once? Selected — All the connected parts together"
+        },
+        {
+          "id": "answer:PH-08/Common/1",
+          "kind": "answer",
+          "topic": "PH-08",
+          "text": "Government should deliberately keep changing laws and institutions to make society more just. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:S6.b/Common/1",
+          "kind": "answer",
+          "topic": "S6.b",
+          "text": "Deliberately breaking a law in a peaceful political protest can be morally justified. Selected — Strongly agree"
+        }
+      ]
+    }
+  ],
+  "generation": "a5b0022d-6eff-439a-89b9-88554bd2b3e6",
+  "upgradeAvailable": false
+}

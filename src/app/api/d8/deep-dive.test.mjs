@@ -287,3 +287,19 @@ test('the live v7 fictional sample cites every available essay theme', async () 
       theme,
     )
 })
+test('the live v8 fictional sample cites every available essay theme', async () => {
+  const { evidence } = await import('../../../lib/d8/deep-dive.ts')
+  const { essayEvidence } = evidence(result)
+  const fixture = JSON.parse(
+    readFileSync(new URL('../../../../docs/analytics/deep-dive-v8-sample.json', import.meta.url)),
+  )
+  assert.equal(fixture.rubric, 'deep-dive-8')
+  const essay = fixture.history[0].findings.find((f) => f.section === 'philosophy')
+  const refs = new Set([...essay.support, ...essay.counter])
+  assert.equal(essayEvidence.length, 7)
+  for (const { theme, ids } of essayEvidence)
+    assert.ok(
+      ids.some((id) => refs.has(id)),
+      theme,
+    )
+})
