@@ -47,7 +47,7 @@
  "AUTH.EA": {
   "name": "Electoral autocracy",
   "description": "An electoral autocracy holds elections with more than one party but gives those in power such an advantage that they are very hard to beat. One-party government does not let rivals compete at all, and representative democracy gives them a fair chance to win. The term comes from researchers who classify governments, and people who favor such a system seldom call it that.",
-  "matches_when": "You match when you would allow other parties to run but accept rules or controls that make the party in power very hard to beat.",
+  "matches_when": "This appears when you would allow other parties to run but accept rules or controls that make the party in power very hard to beat.",
   "finding": "Your answers describe elections the governing party cannot lose."
  },
  "AUTH.FAS": {
@@ -102,7 +102,7 @@
  },
  "AUTH.PER": {
   "name": "Personalist rule",
-  "description": "Personalism here means government in which one leader makes the major decisions and picks the top officials. A party, cabinet or legislature may exist, but the people in it owe their places to the leader and cannot do much to limit what the leader does. In one-party government the party holds that power, and its leader can be replaced.",
+  "description": "Personalist rule here means government in which one leader makes the major decisions and picks the top officials. A party, cabinet or legislature may exist, but the people in it owe their places to the leader and cannot do much to limit what the leader does. In one-party government the party holds that power, and its leader can be replaced.",
   "matches_when": "You match when you want one leader to control both major policy and the choice of top officials."
  },
  "AUTH.PH": {
@@ -372,7 +372,7 @@
  },
  "OUT.12": {
   "name": "Moral universalist",
-  "description": "Moral objectivists believe that at least some moral rules hold for everyone, whatever their society accepts. A whole culture can therefore be wrong about something, as many would say of slavery. They may still think that other rules vary from place to place, while moral relativists deny that any rule is true for everyone.",
+  "description": "Moral universalists believe that at least some moral rules hold for everyone, whatever their society accepts. A whole culture can therefore be wrong about something, as many would say of slavery. They may still think that other rules vary from place to place, while moral relativists deny that any rule is true for everyone.",
   "matches_when": "You match when you say that all moral rules, or at least some of them, apply to everyone."
  },
  "OUT.13": {

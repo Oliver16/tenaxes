@@ -1,5 +1,6 @@
 // Holds the cases-3 profile texts to what the owner approved on 2027-01-01: Part 8 of the review (82 descriptions and
 // "matches when" lines, two new names, electoral autocracy as a finding) and the line for the populist radical right in Part 14.
+// Three texts were then corrected to follow those decisions: see `carried_through` in the packet's owner-authorized-fixes.json.
 // If a checksum fails, someone changed approved text. Update it only for a change the owner approved.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -28,7 +29,7 @@ test('every profile has an approved description and "matches when" line, and its
 })
 
 test('the texts and sources are the approved ones, character for character', () => {
-  assert.equal(sum(list(['description', 'matches_when'])), '9ccd5c0fb691e1ba8ab3815f87c11e75bf9e2c94e275f43ef1d616135187250b')
+  assert.equal(sum(list(['description', 'matches_when'])), 'bc55483766af81e7ab04ca7d38180e782bf1026ad9f68dc24242f81d0ab4d29b')
   assert.equal(sum(ids.map(id => [id, sources[id]])), 'd00ec32ee4c6b6684d3f2d340adba692dc7598d57ec146a718211c7fea427cb9')
 })
 
