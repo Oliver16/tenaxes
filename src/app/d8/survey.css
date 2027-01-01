@@ -177,6 +177,9 @@
 .d8s-group-row{padding:12px 14px 11px;border:1px solid #dcd8ed;border-radius:12px;min-inline-size:0}
 .d8s-group-row legend{width:auto;max-width:100%;padding:0 5px;font-weight:600;overflow-wrap:break-word}
 .d8s-group-row legend:focus{outline:none}
+/* A case can run to several lines. A legend is drawn across its box's top border, so on pair cards it floats inside. */
+[data-survey-card=pair]>.d8s-group-row>legend{float:left;width:100%;padding:0;margin-bottom:10px}
+[data-survey-card=pair]>.d8s-group-row>legend+*{clear:both}
 .d8s-group-row .d8s-note,.d8s-group-row .d8s-help{margin:0 0 8px}
 .d8s-group-choices{display:flex;flex-wrap:wrap;gap:6px}
 .d8s-group-choices button,.d8s-group-passes button,.d8s-group-select{font:inherit;font-size:14px;min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;border:1px solid #18153044;background:#fff;color:#17171c;border-radius:8px;padding:6px 11px}
