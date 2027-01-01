@@ -9282,7 +9282,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "The head of government, even if the legislature objects",
-         "Military leaders"
+         "Military leaders",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -10179,7 +10180,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "Military leaders",
-         "Leaders of the governing party"
+         "Leaders of the governing party",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -10210,7 +10212,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "Military leaders",
-         "Leaders of the governing party"
+         "Leaders of the governing party",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -45700,7 +45703,7 @@
     {
      "any_one_of": [
       {
-       "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+       "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
        "answers": [
         "Agree",
         "Strongly agree"
@@ -45737,7 +45740,7 @@
       ]
      },
      {
-      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
       "answers": [
        "Strongly agree"
       ]
@@ -46597,7 +46600,7 @@
      "supported_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46612,7 +46615,7 @@
       ],
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46644,7 +46647,7 @@
       ],
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Disagree",
          "Strongly disagree"
@@ -46928,7 +46931,7 @@
      "supported_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46946,7 +46949,7 @@
      "opposed_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Disagree",
          "Strongly disagree"
@@ -47096,7 +47099,7 @@
       ]
      },
      {
-      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
       "answers": [
        "Strongly agree"
       ]

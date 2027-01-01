@@ -1901,7 +1901,7 @@
      "S5b.d.appointments/Common/1 = party"
     ],
     "oppose": [
-     "S5b.d.appointments/Common/1 = collective|divided|leader|military"
+     "S5b.d.appointments/Common/1 = collective|divided|leader|military|voters"
     ]
    },
    "OP.unity": {
@@ -2105,7 +2105,7 @@
      "S5b.d.appointments/Common/1 = leader"
     ],
     "oppose": [
-     "S5b.d.appointments/Common/1 = collective|divided|military|party"
+     "S5b.d.appointments/Common/1 = collective|divided|military|party|voters"
     ],
     "added": "promoted",
     "source": "sourced",
@@ -2130,7 +2130,7 @@
      "S5b.d.policy/Common/1 = leader"
     ],
     "oppose": [
-     "S5b.d.policy/Common/1 = collective|divided|military|party"
+     "S5b.d.policy/Common/1 = collective|divided|military|party|voters"
     ]
    },
    "PER.unchecked": {
