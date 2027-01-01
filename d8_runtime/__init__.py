@@ -56,18 +56,31 @@ def _cases_2_answers(answers):
     return frozen
 
 
+def _frozen_scorer():
+    return evaluate89
+
+
+@cache
+def _cases_3_scorer():
+    """Loaded on first use, so no released edition pays for the second model file."""
+    from ._cases3.export89 import evaluate89 as evaluate
+    return evaluate
+
+
 class _Edition(NamedTuple):
     modular: bool  # its answers come with one of the 128 module orders
     schema: Callable[[], dict]  # slot -> (multi, allowed codes, exclusive codes)
     prepare: Callable[[dict], dict]  # valid answers -> what the scorer reads
+    scorer: Callable[[], Callable]  # -> the package's evaluate89
 
 
-_FIXED = _Edition(False, lambda: _SCHEMA, lambda answers: answers)
+_FIXED = _Edition(False, lambda: _SCHEMA, lambda answers: answers, _frozen_scorer)
 # Matches src/lib/d8/editions.ts. The original edition has no marker.
+# cases-3 is not listed until its bank exists. It will use _cases_3_scorer.
 _EDITIONS = {
     None: _FIXED,
     'cases-1': _FIXED,
-    'cases-2': _Edition(True, _cases_2_schema, _cases_2_answers),
+    'cases-2': _Edition(True, _cases_2_schema, _cases_2_answers, _frozen_scorer),
 }
 EDITIONS = frozenset(edition for edition in _EDITIONS if edition)
 
@@ -111,9 +124,10 @@ def score(answers, edition=None):
     concurrent calls within a worker must not overlap.
     """
     validate(answers, edition)
-    answers = _edition(edition).prepare(answers)
+    record = _edition(edition)
+    answers, evaluate = record.prepare(answers), record.scorer()
     with _GUARD:
-        return evaluate89(answers)
+        return evaluate(answers)
 
 
 __all__ = ['score', 'validate', 'is_modular', 'VERSION', 'EDITIONS']
