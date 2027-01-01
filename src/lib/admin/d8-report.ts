@@ -6,6 +6,7 @@ import { noteTopicsFor } from '@/app/d8/application-readings'
 import { pairsFor } from '@/app/d8/survey-path'
 import { presentProfiles } from '@/app/d8/profile-presentation'
 import { route, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { editionOf } from '@/lib/d8/edition'
 import { catalogFor } from '@/lib/d8/catalogs'
 import taxonomy from '@/lib/d8/taxonomy.json'
 import { withPlainLabels } from '@/lib/d8/labels'
@@ -13,7 +14,8 @@ import { questionsForEdition } from '@/lib/d8/survey-questions'
 
 const grades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
 type Grade = typeof grades[number]
-type GradeCounts = Record<Grade, number>
+/** `conflict` is only ever a displayed grade, and only in an edition that compares profiles with each other. */
+type GradeCounts = Record<Grade, number> & { conflict?: number }
 type Counts = { eligible: number; exposed: number; answered: number; skip: number; unsure: number; carried: number }
 export type QuestionReport = Counts & {
   id: string; stem: string; lead: string | null; topic: string; multi: boolean
@@ -42,7 +44,11 @@ export type Report = {
 
 const minimumSample = 30
 const counts = (): Counts => ({ eligible: 0, exposed: 0, answered: 0, skip: 0, unsure: 0, carried: 0 })
-const gradeCounts = () => Object.fromEntries(grades.map(grade => [grade, 0])) as GradeCounts
+const gradeCounts = (): GradeCounts => ({ full: 0, qualified: 0, scoped: 0, shared: 0, hidden: 0, missing: 0 })
+const displayedCounts = (edition?: string): GradeCounts => {
+  const { full, qualified, ...rest } = gradeCounts()
+  return { full, qualified, ...(editionOf(edition).matching === 'none' ? {} : { conflict: 0 }), ...rest }
+}
 const gradeOf = (value: unknown): Grade => grades.find(grade => value === grade) ?? 'missing'
 const substantive = (answer: Answer | undefined): answer is Answer => answer !== undefined && answer !== 'skip' && answer !== 'unsure'
 const choices = (answer: Answer): string[] => Array.isArray(answer) ? answer : [answer]
@@ -186,8 +192,8 @@ export function createReport(edition: string | undefined) {
   ]))
   const bandRows = readings.ids.map(id => bandReport(id, bank, edition))
   const profileRows: ProfileReport[] = Object.entries(catalogFor(edition).names).map(([id, name]) => ({
-    id, name, raw: gradeCounts(), displayed: gradeCounts(), changed: 0,
-    transitions: Object.fromEntries(grades.map(grade => [grade, gradeCounts()])) as Record<Grade, GradeCounts>,
+    id, name, raw: gradeCounts(), displayed: displayedCounts(edition), changed: 0,
+    transitions: Object.fromEntries(grades.map(grade => [grade, displayedCounts(edition)])) as Record<Grade, GradeCounts>,
     flags: { review: 0, conflicts: 0, direct: 0, weak: 0, paired: 0, missing: 0, boundary: 0, publishable: 0 },
   }))
   const conflicts = conflictPairs(bank, edition)
@@ -284,10 +290,11 @@ export function createReport(edition: string | undefined) {
     for (const row of profileRows) {
       const raw = scores[row.id] as Record<string, unknown> | undefined
       const from = gradeOf(raw?.grade)
-      const to = gradeOf((displayed[row.id] as { grade?: unknown } | undefined)?.grade)
+      const shown = (displayed[row.id] as { grade?: unknown } | undefined)?.grade
+      const to = shown === 'conflict' && row.displayed.conflict !== undefined ? shown : gradeOf(shown)
       row.raw[from]++
-      row.displayed[to]++
-      row.transitions[from][to]++
+      row.displayed[to]! += 1
+      row.transitions[from][to]! += 1
       if (from !== to) row.changed++
       if (!raw) continue
       for (const flag of ['review', 'conflicts', 'direct', 'weak', 'paired', 'missing', 'publishable']) {

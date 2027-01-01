@@ -8,12 +8,12 @@ import { SURVEY_MINUTES, updateTime } from './d8/update-time.ts'
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 
 test('public pages give the survey length as time, never as a count', () => {
-  const pages = ['./page.tsx', './layout.tsx', './methodology/page.tsx', './social-preview/route.tsx', './d8/page.tsx',
+  const pages = ['./page.tsx', './layout.tsx', './methodology/cases-2.tsx', './methodology/cases-3.tsx', './social-preview/route.tsx', './d8/page.tsx',
     './d8/Landing.tsx', './d8/landing-stage-view.tsx', './d8/landing-try.tsx']
   for (const page of pages) {
     assert.doesNotMatch(read(page), /\b\d[\d,]*\s+(?:\w+\s+)?(?:questions?|decisions?|modules?)\b|\bbank of \d/i, page)
   }
-  for (const page of ['./methodology/page.tsx', './d8/Landing.tsx', './d8/landing-stage-view.tsx', './d8/Survey.tsx']) {
+  for (const page of ['./methodology/cases-2.tsx', './methodology/cases-3.tsx', './d8/Landing.tsx', './d8/landing-stage-view.tsx', './d8/Survey.tsx']) {
     assert.match(read(page), /about 90 minutes/, page)
   }
 })

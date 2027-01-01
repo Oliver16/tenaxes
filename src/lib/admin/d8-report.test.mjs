@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createRequire } from 'node:module'
 import { createReport } from './d8-report.ts'
+
+const reconcile = createRequire(import.meta.url)('../../app/d8/reconcile-cases-3.json')
 
 const id = (rows, key) => rows.find(row => row.id === key)
 const pair = (rows, left, right) => rows.find(row => row.left === left && row.right === right)
@@ -97,4 +100,19 @@ test('withholds kappa and association when responses have no variation', () => {
   })
   assert.equal(id(snapshot.measurement.discrimination, 'P1a').spread, 0)
   assert.equal(pair(snapshot.measurement.redundancy, 'P1a', 'P1b').association, null)
+})
+
+test('two contradictory matches are counted as in conflict, only in an edition that looks for them', () => {
+  const [a, b] = reconcile.incompatible.find(([x, y]) => [x, y].every(id => !reconcile.confirm[id] && !reconcile.deciding[id] && !['CULT.06', 'AUTH.PAT', 'ECON.03'].includes(id)))
+  const full = { kind: 'profile', grade: 'full', evidence: [] }
+  const row = (edition, id) => {
+    const report = createReport(edition)
+    report.add({}, { [a]: full, [b]: full }, [], 0)
+    return report.finish().profiles.find(p => p.id === id)
+  }
+  for (const id of [a, b]) {
+    const found = row('cases-3', id)
+    assert.deepEqual([found.raw.full, found.displayed.conflict, found.transitions.full.conflict], [1, 1, 1], id)
+    assert.ok(!('conflict' in found.raw) && !('conflict' in row('cases-2', id).displayed))
+  }
 })

@@ -358,7 +358,8 @@ function BandsPane({ report: d, initialQuery, jump }: { report: Report; initialQ
   )
 }
 
-const grades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
+const rawGrades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
+const gradeName = (grade: string) => grade === 'conflict' ? 'In conflict' : grade[0].toUpperCase() + grade.slice(1)
 
 function Flags({ flags }: { flags: Record<string, number> }) {
   const list = Object.entries(flags).filter(([, n]) => n > 0)
@@ -374,6 +375,8 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
   const profiles = d.profiles.filter(p => matches(query, p.id, p.name))
   const [selected, setSelected] = useState('')
   const detail = d.profiles.find(p => p.id === selected)
+  // The report names the grades its edition can show.
+  const grades = Object.keys(d.profiles[0]?.displayed ?? {}) as (keyof Report['profiles'][number]['displayed'])[]
   const source = (id: string) => <button className={styles.link} type="button" onClick={() => jump('questions', { question: id })} title={d.questions.find(q => q.id === id)?.stem}>{id}</button>
   return (
     <>
@@ -390,15 +393,15 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
             <button className={styles.secondary} type="button" onClick={() => setSelected('')}>Close</button>
           </div>
           <p className={styles.note}>Rows are raw grades. Columns are displayed grades.</p>
-          <Table label="Raw to displayed grade transitions" headers={['Raw grade', ...grades]}>
-            {grades.map(grade => <tr key={grade}><td>{grade}</td>{grades.map(to => <td key={to}>{count(detail.transitions[grade][to])}</td>)}</tr>)}
+          <Table label="Raw to displayed grade transitions" headers={['Raw grade', ...grades.map(grade => grade === 'conflict' ? 'in conflict' : grade)]}>
+            {rawGrades.map(grade => <tr key={grade}><td>{grade}</td>{grades.map(to => <td key={to}>{count(detail.transitions[grade][to] ?? 0)}</td>)}</tr>)}
           </Table>
         </section>}
         {profiles.length ? <>
-          <Table label="Profile grades" headers={['Profile', ...grades.map(grade => grade[0].toUpperCase() + grade.slice(1)), 'Changed', 'Flags']}>
+          <Table label="Profile grades" headers={['Profile', ...grades.map(gradeName), 'Changed', 'Flags']}>
             {profiles.slice(page * pageSize, (page + 1) * pageSize).map(p => <tr key={p.id}>
               <td><button type="button" className={styles.link} onClick={() => setSelected(p.id === selected ? '' : p.id)} aria-expanded={p.id === selected}>{p.name}</button><br /><small>{p.id}</small></td>
-              {grades.map(grade => <td key={grade}>{count(p[gradeView][grade])}</td>)}
+              {grades.map(grade => <td key={grade}>{count(p[gradeView][grade] ?? 0)}</td>)}
               <td>{count(p.changed)}</td><td className={styles.wrapCell}><Flags flags={p.flags} /></td>
             </tr>)}
           </Table>
