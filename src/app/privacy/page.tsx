@@ -1,5 +1,6 @@
+import { page } from '@/lib/seo'
 import InfoPage from '@/components/InfoPage'
-export const metadata = {title:'Privacy | Polyaxis'}
+export const metadata = page('/privacy', 'Privacy policy | Polyaxis', 'How Polyaxis stores your political test answers and results, who can see them, and how to delete them.')
 export default function Privacy(){
   return <InfoPage title="Privacy">
     <p>Your survey answers can reveal sensitive political opinions. You can take the survey without an account, skip questions and keep your result private.</p>
