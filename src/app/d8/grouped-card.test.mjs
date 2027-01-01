@@ -20,7 +20,7 @@ mock.module('react/jsx-runtime', { namedExports: { jsx, jsxs: jsx, Fragment: 'fr
 mock.module('react/jsx-dev-runtime', { namedExports: { jsxDEV: jsx, Fragment: 'fragment' } })
 const { default: GroupedSurveyCard } = await import('./GroupedSurveyCard.tsx')
 
-const { grids } = JSON.parse(readFileSync(new URL('./survey-cards.json', import.meta.url), 'utf8'))
+const { grids, pairs } = JSON.parse(readFileSync(new URL('./survey-cards.json', import.meta.url), 'utf8'))
 
 function expand(node) {
   if (Array.isArray(node)) return node.flatMap(expand)
@@ -40,7 +40,8 @@ function mount(screen, used) {
       onAnswer: (values, interaction) => { sent.push([values, interaction]); used = { ...used, ...values } } })))
   }
   const button = name => view().find(n => n.type === 'button' && text(n) === name)
-  return { sent, view, button }
+  const take = slot => { const { [slot]: _, ...rest } = used; used = rest }
+  return { sent, view, button, take }
 }
 
 test('choosing in Same for all answers nothing until the apply button is pressed', () => {
@@ -63,4 +64,15 @@ test('choosing in Same for all answers nothing until the apply button is pressed
   card.view().find(n => n.type === 'button' && n.props['aria-pressed'] === false).props.onClick()
   assert.deepEqual(Object.keys(card.sent[1][0]), [slots[0]])
   assert.equal(card.sent[1][1], undefined)
+})
+
+test('a second case taken back says why and shows the earlier answer', () => {
+  const pair = pairs.find(p => p.id === 'P9')
+  const card = mount({ kind: 'pair', key: 'p', slots: ['P9b', 'P9a'], pair }, { P9b: 'a', P9a: 'a' })
+  const status = () => text(card.view().find(n => n.props.role === 'status'))
+  assert.equal(status(), '')
+  card.button('Disagree').props.onClick()
+  assert.deepEqual(card.sent, [[{ P9b: 'd' }, 'edit-first']])
+  card.take('P9a')
+  assert.match(status(), /changed your first answer.*“Agree” before/)
 })

@@ -12,10 +12,11 @@ import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/l
 import { newest, drawOrder } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
-import { nextOpenScreen, previousVisit, resumeTrail, surveyScreens } from './survey-path'
+import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
 import {
-  VERSION, changes, dropBackup, optedIn, parseDraft, readBackups, readDeviceCopy, same, sameLayout, writeBackup, writeDeviceCopy,
-  type BackupRef, type Change, type Draft, type Interaction, type Interactions,
+  VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, sameLayout,
+  trueInteractions, writeBackup, writeDeviceCopy,
+  type BackupRef, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
 } from './survey-recovery'
 import originalEdits from '@/lib/d8/survey-copy.json'
 
@@ -48,6 +49,7 @@ function merge(server: Answers, mine: Change[]): { answers: Answers; clashes: Cl
   const answers = { ...server }, clashes: Clash[] = []
   for (const { slot, to, from } of mine) {
     const theirs = server[slot]
+    if (to === undefined) { if (same(theirs, from)) delete answers[slot]; continue }
     if (same(theirs, to)) continue
     if (theirs !== undefined && !same(theirs, from)) clashes.push({ slot, kept: theirs, dropped: to })
     else answers[slot] = to
@@ -244,7 +246,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const adopted = useRef<BackupRef[]>([])
   const cursorNow = useRef<string | null>(null)
   const dirty = useCallback(() => stored.current.answers !== latest.current ||
-    Object.entries(marks.current).some(([slot, mark]) => stored.current.interactions?.[slot] !== mark), [])
+    Object.keys(interactionChanges(stored.current.interactions, marks.current)).length > 0, [])
   const setDraftLayout = useCallback(({ edition, orderIndex }: Draft) => {
     setLayout({ edition, orderIndex })
   }, [])
@@ -261,12 +263,15 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   }, [owner, prefix])
 
   /** Take the server's draft and put unsent changes back on top of it. */
-  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: Interactions = {}): Clash[] => {
+  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: InteractionChanges = {}): Clash[] => {
     const merged = merge(server.answers, mine)
     const clean = !changes(server.answers, merged.answers).length
     stored.current = server
     latest.current = clean ? server.answers : merged.answers
-    marks.current = { ...server.interactions, ...interactions }
+    const contested = new Set(merged.clashes.map(c => c.slot))
+    marks.current = trueInteractions(latest.current, {
+      ...server.interactions, ...Object.fromEntries(Object.entries(interactions).filter(([slot]) => !contested.has(slot))),
+    })
     setDraftLayout(server)
     setAnswers(latest.current)
     if (fresh) {
@@ -319,8 +324,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             halted.current = 'version'; break
           }
           const mine = changes(stored.current.answers, latest.current)
-          const changed = Object.fromEntries(Object.entries(marks.current).filter(([slot, mark]) =>
-            stored.current.interactions?.[slot] !== mark))
+          const changed = interactionChanges(stored.current.interactions, marks.current)
           clashes.push(...absorb(server, mine, false, changed))
           merged = true
           backup()
@@ -370,10 +374,13 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
 
   const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
     const draft = stored.current
-    const routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    let routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    if (routed) {
+      const asked = reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next)
+      if (asked !== next) { next = asked; routed = tryRoute(next, draft.edition, draft.orderIndex) }
+    }
     latest.current = routed?.draftAnswers ?? next
-    if (interaction) marks.current = { ...marks.current, ...Object.fromEntries(affected.map(slot => [slot, interaction])) }
-    if (routed) marks.current = Object.fromEntries(Object.entries(marks.current).filter(([slot]) => own(latest.current, slot)))
+    marks.current = trueInteractions(latest.current, markEdit(marks.current, affected, interaction))
     setAnswers(latest.current)
     setSave('pending')
     backup()
@@ -401,7 +408,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
       if (!server.revision && (hadSurveyDraft(owner) || missing || (local && local.revision > 0))) { setPhase('missing'); return }
       if (server.revision) rememberSurveyDraft(owner)
       let mine: Change[] = []
-      let interactions: Interactions = {}
+      let interactions: InteractionChanges = {}
       for (const b of found) {
         mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
         interactions = { ...interactions, ...b.interactions }
@@ -694,7 +701,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
       const server = await readDraft(owner)
       if (!server || server.revision < stored.current.revision || !sameLayout(server, stored.current)) return
       const mine = changes(stored.current.answers, latest.current)
-      const clashes = absorb(server, mine, false, marks.current)
+      const clashes = absorb(server, mine, false, interactionChanges(stored.current.interactions, marks.current))
       if (clashes.length) setNotice(clashNotice(clashes))
       halted.current = null
       setBlocked(null)
@@ -973,7 +980,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
                   <span>Kept: {answerLabel(questions, c.slot, c.kept)}</span>
                   <span>Not used: {answerLabel(questions, c.slot, c.dropped)}</span>
                   <button type="button" className="d8s-link" disabled={submitting} onClick={() => {
-                    update({ ...latest.current, [c.slot]: c.dropped })
+                    update({ ...latest.current, [c.slot]: c.dropped }, undefined, [c.slot])
                     setNotice(n => { const rest = n?.clashes?.filter(x => x.slot !== c.slot) ?? []; return rest.length && n ? { ...n, clashes: rest } : null })
                   }}>Use this one instead</button>
                 </li>

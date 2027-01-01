@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
 import { surveyChoices } from './genome-map'
-import type { Grid, Screen } from './survey-path'
+import { same, type Grid, type Screen } from './survey-path'
 import type { Interaction } from './survey-recovery'
 
 export function Rich({ text }: { text: string }) {
@@ -83,6 +83,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
   const secondLegend = useRef<HTMLLegendElement>(null)
   const [progressed, setProgressed] = useState(false)
   const [forAll, setForAll] = useState('')
+  const [earlierSecond, setEarlierSecond] = useState<Answer>()
   const grid = screen.kind === 'grid' ? screen.grid : undefined
   const rows: Row[] = screen.slots.map(slot => {
     const q = questions[slot]
@@ -112,11 +113,8 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
 
   const commitRow = (row: Row, value: Answer) => {
     setProgressed(true)
-    const changedFirst = showSecond && row === first && (
-      Array.isArray(value) && Array.isArray(first.value)
-        ? value.length !== first.value.length || value.some(c => !first.value?.includes(c))
-        : value !== first.value
-    )
+    const changedFirst = showSecond && row === first && !same(value, first.value)
+    if (changedFirst && second?.value !== undefined) setEarlierSecond(second.value)
     onAnswer({ [row.slot]: value }, changedFirst ? 'edit-first' : undefined)
   }
 
@@ -187,6 +185,8 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
       <p id={id} className="d8s-group-switch"><b>Your first answer</b> · {chosenLabel(first.q, value)}</p>
       {prompt && <p className="d8s-group-prompt d8s-stem"><Rich text={prompt} /></p>}
       {second.help && second.help !== first.help && <p className="d8s-help"><Rich text={second.help} /></p>}
+      <p className="d8s-note d8s-group-again" role="status">{second.value === undefined && earlierSecond !== undefined &&
+        'You changed your first answer, so please answer this case again. You chose “' + chosenLabel(second.q, earlierSecond) + '” before.'}</p>
       {sameAnswer && <button type="button" className="d8s-quiet d8s-same-answer"
         onClick={() => onAnswer({ [second.slot]: value }, 'same-answer')}>Same answer</button>}
       {controls(second)}

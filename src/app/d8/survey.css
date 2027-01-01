@@ -190,6 +190,8 @@
 .d8s-pair-title:focus{outline:none}
 .d8s-group-switch{color:#443e56;font-size:14px;overflow-wrap:anywhere}
 .d8s-group-prompt{margin:4px 0 9px}
+.d8s-group-row .d8s-group-again{color:#17171c}
+.d8s-group-row .d8s-group-again:empty{margin:0}
 .d8s-same-answer{margin:2px 0 8px;border-color:#a192e2;background:#f1eeff}
 .d8s-device{margin-top:14px}
 .d8s-device .d8s-link{padding-left:0}
