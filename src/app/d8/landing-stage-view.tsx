@@ -134,10 +134,23 @@ export default function LandingStage() {
     // Each scene holds still for a stretch of scroll, then a shorter stretch carries it to the next. landing.css sets both lengths.
     const css = getComputedStyle(w), root = document.documentElement
     let hold = 0, gap = 1, raw = -1, rest: number | null = null, idle = 0
-    let home = scrollY, far = 0, free: number | null = null, still = 0, seen = 0, from = 0
+    let home = scrollY, far = 0, free: number | null = null, still = 0, seen = 0, from = 0, held = false, settle = 0
+    const touch = matchMedia('(hover:none) and (pointer:coarse)')
     // Snapping belongs to the stage. The last snap area covers the rest of the page, so nothing pulls back there; past it, it is off.
     const snap = () => root.classList.toggle('d8l-snap', !s.flat && free === null && (w.parentElement as HTMLElement).getBoundingClientRect().bottom > innerHeight + 2)
+    // Once the drawing has finished a change the scroll stopped partway through, the scroll catches up with it. The stage is
+    // pinned, so nothing moves on screen; without this the next swipe would be spent covering a change already shown.
+    const catchUp = () => {
+      clearTimeout(settle)
+      if (touch.matches && !s.flat) settle = window.setTimeout(() => {
+        // a small movement that changed nothing is left alone, so several add up
+        if (held || rest === null || Math.abs(raw - rest) <= .15) return
+        const h = el.clientHeight || 1
+        scrollTo({ top: scrollY + w.getBoundingClientRect().top + (rest * (hold + gap) + hold / 2) * h, behavior: 'instant' })
+      }, 260)
+    }
     const scroll = () => {
+      catchUp()
       const o = w.getBoundingClientRect(), h = el.clientHeight || 1, x = Math.max(0, -o.top / h)
       const at = Math.floor(x / (hold + gap)), p = s.flat ? 0 : Math.min(LAST, at + span(x - at * (hold + gap), hold, hold + gap))
       snap()
@@ -151,7 +164,7 @@ export default function LandingStage() {
       clearTimeout(idle)
       idle = window.setTimeout(() => {
         const back = raw < from
-        if (back && from - raw < .3 && seen === Math.ceil(raw)) { rest = s.goal = seen; wake(); return }
+        if (back && from - raw < .18 && seen === Math.ceil(raw)) { rest = s.goal = seen; wake(); return }
         if (raw % 1) { rest = s.goal = back ? Math.floor(raw + .15) : Math.ceil(raw - .15); wake() }
         from = raw; seen = Math.round(s.goal)
       }, 120)
@@ -161,16 +174,16 @@ export default function LandingStage() {
     }
     // A drag too short to leave a scene is pulled back once. Snapping then lets go until another scene is reached, so small
     // movements add up and nobody is held in place. These only watch: the browser still does all the scrolling.
-    const down = () => { clearTimeout(still); home = scrollY; far = 0 }
-    const up = () => { clearTimeout(still); still = window.setTimeout(() => { if (far > 40 && Math.abs(scrollY - home) < 4 && raw < LAST) { free = Math.round(raw); snap() } }, 700) }
+    const down = () => { held = true; clearTimeout(still); home = scrollY; far = 0 }
+    const up = () => { held = false; catchUp(); clearTimeout(still); still = window.setTimeout(() => { if (far > 40 && Math.abs(scrollY - home) < 4 && raw < LAST) { free = Math.round(raw); snap() } }, 700) }
     measure(); scroll(); seen = Math.round(s.goal); from = raw
     if (s.goal > .5 && s.grow < 1) { s.grow = 1; s.p = s.goal }
     wake()
     const ro = new ResizeObserver(() => { if (mounted()) { measure(); scroll(); wake() } })
     ro.observe(el); slotEls.current.forEach(x => x && ro.observe(x))
     addEventListener('scroll', scroll, { passive: true })
-    addEventListener('touchstart', down, { passive: true }); addEventListener('touchend', up, { passive: true })
-    return () => { root.classList.remove('d8l-snap'); clearTimeout(idle); clearTimeout(still); ro.disconnect(); removeEventListener('scroll', scroll); removeEventListener('touchstart', down); removeEventListener('touchend', up); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
+    addEventListener('touchstart', down, { passive: true }); addEventListener('touchend', up, { passive: true }); addEventListener('touchcancel', up, { passive: true })
+    return () => { root.classList.remove('d8l-snap'); clearTimeout(idle); clearTimeout(still); clearTimeout(settle); ro.disconnect(); removeEventListener('scroll', scroll); removeEventListener('touchstart', down); removeEventListener('touchend', up); removeEventListener('touchcancel', up); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
   }, [flat, wake, paint])
 
   // The hero's reader moves on every few seconds until someone pauses it, points at the ring or scrolls away.

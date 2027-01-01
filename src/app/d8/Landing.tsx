@@ -16,7 +16,7 @@ export default function Landing() {
   const set = useCallback((band: number, value: Mine[number]) => setMine(m => ({ ...m, [band]: value })), [])
   return (
     <main className="d8l">
-      <div className="snaps" aria-hidden="true">{[0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
+      <div className="snaps" aria-hidden="true">{[0, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
       <LandingStage />
       <TryBand mine={mine} onAnswer={set} />
       <Tension />
