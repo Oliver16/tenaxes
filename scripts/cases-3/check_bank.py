@@ -337,7 +337,12 @@ class Check:
         return {slot: {k: sorted(v) for k, v in kinds.items()} for slot, kinds in sorted(report.items())}
 
     def old_answers(self):
-        for source, table in self.carry.items():
+        for source, short in self.carry.items():
+            full = self.carry_full[source]
+            self.need(set(short['ask']) == {s for s, e in full.items() if e['result'] == 'ask'} and
+                      {s: e['codes'] for s, e in short['some'].items()} == {s: e['codes'] for s, e in full.items() if e['result'] == 'some'},
+                      f'{source}: the two tables of old answers differ')
+        for source, table in self.carry_full.items():
             bank = self.live.questions if source == 'cases-2' else self.live.base
             self.need(set(table) == set(bank), f'{source}: some old questions are missing')
             for slot, entry in table.items():

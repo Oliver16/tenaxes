@@ -12,6 +12,7 @@ The bank is generated. Nothing in these files is edited by hand:
 | `check_bank.py` | Compares the files with the approved cards, independently of the build |
 | `burden.py` | What an update asks of one person, and time estimates |
 | `record/trace.json` | The card behind each question, and totals |
+| `record/carry-full.json` | Where every old answer goes. The app loads a shorter table with the same content |
 | `record/removed-codes.json` | Every answer code that is gone. Anything that reads one has to change |
 
 ```

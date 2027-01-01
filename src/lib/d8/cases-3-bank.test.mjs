@@ -8,7 +8,7 @@ import { case2Questions } from './survey-questions.ts'
 const require = createRequire(import.meta.url)
 const bank = require('../../../d8_runtime/cases-3-bank.json')
 const order = require('./cases-3-order.json')
-const carry = require('./cases-3-carry.json')
+const carry = require('../../../scripts/cases-3/record/carry-full.json')
 const cards = require('../../app/d8/cases-3-cards.json')
 const packet = require('../../../scripts/cases-3/packet/packet.json')
 const trace = require('../../../scripts/cases-3/record/trace.json')

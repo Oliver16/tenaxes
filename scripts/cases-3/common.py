@@ -12,6 +12,7 @@ OUT = {
     'order': ROOT / 'src/lib/d8/cases-3-order.json',
     'cards': ROOT / 'src/app/d8/cases-3-cards.json',
     'carry': ROOT / 'src/lib/d8/cases-3-carry.json',
+    'carry_full': HERE / 'record/carry-full.json',
     'trace': HERE / 'record/trace.json',
     'removed': HERE / 'record/removed-codes.json',
 }
