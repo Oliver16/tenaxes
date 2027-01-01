@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { CHR, DATA, GRAD_CSS, grad, INDEX, NAMED, REGION, SIZE, START, type Try } from './landing-data'
+import { useExamples } from './landing-context'
+import { GRAD_CSS, grad, NAMED, type Try } from './landing-data'
 
 /** What the visitor set: a position on a two-ended band, the index of a named answer, or neither when it stays blank. */
 export type Mine = Record<number, { o: number; v: number | null; k: number | null }>
@@ -16,6 +17,7 @@ function inkOn(c?: string): string | undefined {
 }
 
 export function TryBand({ tries, mine, onAnswer }: { tries: Try[]; mine: Mine; onAnswer: (band: number, value: Mine[number]) => void }) {
+  const { CHR, DATA, INDEX, REGION, SIZE, START } = useExamples()
   const [at, setAt] = useState(0), ask = useRef<HTMLDivElement>(null)
   const t = tries[at], [title, lo, hi] = DATA.b[t.i], named = lo === undefined, m = mine[t.i], c = CHR[t.i]
   const [A, B] = DATA.people

@@ -2,22 +2,20 @@
 
 import { useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { CHR, DATA, grad } from './landing-data'
-import { arc, tick } from './landing-stage'
+import { useExamples } from './landing-context'
+import { grad } from './landing-data'
+import type { Stage } from './landing-stage'
 import { useReveal } from './landing-reveal'
-import raw from './landing-tension.json'
-
-type Pair = { i: number; v: [number, number]; lo: string; hi: string; q: string[]; a: string[] }
-const { total, w, pairs } = raw as unknown as { total: number; w: (number | null)[]; pairs: Pair[] }
 
 const MID = 368, AMP = 74
 /** A point on a band's own scale, from one of its ends at the inner circle to the other at the outer one. */
-const spot = (n: number, v: number) => tick(n, v / 100, v / 100, MID, AMP).slice(0, 2)
+const spotOn = (tick: Stage['tick']) => (n: number, v: number) => tick(n, v / 100, v / 100, MID, AMP).slice(0, 2)
 const f = (x: number) => x.toFixed(1)
-const middle = (c: number) => { let a = CHR.indexOf(c), b = CHR.lastIndexOf(c); return Math.round((a + b) / 2) }
 
 /** Where a person's principle and their choice in a case come apart, drawn from the sample profile. */
 export function Tension() {
+  const { CHR, DATA, N, stage: { arc, tick }, tensions: { total, w, pairs } } = useExamples(), spot = spotOn(tick)
+  const middle = (c: number) => { let a = CHR.indexOf(c), b = CHR.lastIndexOf(c); return Math.round((a + b) / 2) }
   const ring = useRef<HTMLDivElement>(null), state = useReveal(ring)
   const [at, setAt] = useState(0)
   const pick = pairs[at], go = (k: number) => setAt((k + pairs.length) % pairs.length)
@@ -38,7 +36,7 @@ export function Tension() {
                 const a = spot(p.i, p.v[0]), b = spot(p.i, p.v[1]), rim = tick(p.i, -1.25, 1.2, MID, AMP)
                 return (
                   <g key={p.i} className={k === at ? 'pull on' : 'pull'} onClick={() => setAt(k)}
-                    style={{ '--x': f(a[0] - b[0]) + 'px', '--y': f(a[1] - b[1]) + 'px', '--k': Math.round(p.i / 412 * 9) } as CSSProperties}>
+                    style={{ '--x': f(a[0] - b[0]) + 'px', '--y': f(a[1] - b[1]) + 'px', '--k': Math.round(p.i / N * 9) } as CSSProperties}>
                     <line className="touch" x1={f(rim[0])} y1={f(rim[1])} x2={f(rim[2])} y2={f(rim[3])} />
                     <line className="bar" pathLength="1" x1={f(a[0])} y1={f(a[1])} x2={f(b[0])} y2={f(b[1])} />
                     <circle className="said" cx={f(a[0])} cy={f(a[1])} r="11" fill={grad(p.v[0])} />
