@@ -384,7 +384,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "S2.a/Common/1 = protect|safety_only",
+     "S2.a/Common/1 = protect",
      "S2.a/Clarify/1 = agree"
     ],
     "oppose": [
