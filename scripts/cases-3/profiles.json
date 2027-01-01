@@ -4991,7 +4991,8 @@
      "BE-06/D07k/own-nation = agree"
     ],
     "oppose": [
-     "BE-06/D07k/own-nation = disagree"
+     "BE-06/D07k/own-nation = disagree",
+     "W1.a/Common/1 = agree AND W1.a/Explore/1 = agree"
     ],
     "review": [
      "NC-1"
