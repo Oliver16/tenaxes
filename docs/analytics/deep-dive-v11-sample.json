@@ -1,0 +1,554 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-11",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "5d3c3ea7-9170-475d-b256-235f30b7e6f9",
+      "revision": 1,
+      "createdAt": "2027-01-01T08:16:19.751Z",
+      "rubric": "deep-dive-11",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "cases-2",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "A say in a living landscape",
+          "support": [
+            "answer:EN-06/Common/1",
+            "answer:EN-07.N/Common/1",
+            "answer:EN-05/D07g/places",
+            "answer:EN-03/Clarify/1",
+            "answer:EN-01/D07/general-cost",
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-06/D07b/main-title",
+            "answer:EC-11/D07b/main-guarantor",
+            "answer:EC-10/Common/1",
+            "answer:EC-10/Clarify/1",
+            "answer:EC-16/Common/1",
+            "answer:EC-09/Repair/need-endpoint-scope",
+            "answer:EC-01/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:S4.c/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:S5a.e/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:CU-07.N/Common/1",
+            "answer:S1.a/Clarify/1",
+            "answer:S1.b/Common/1"
+          ],
+          "counter": [
+            "answer:EC-04/D07b/ownership-income"
+          ],
+          "reading": "A good society, for you, would let people protect the places they live without leaving the shape of industry to its existing owners. Environmental protection is one of several equal aims that other policies must fit, not a concern to address only after the economy has grown. Changing who owns major industries is part of that work. The aim is not merely to make factories cleaner while leaving their governing arrangements untouched; it is to change who has power over activities that affect the living world.\n\nThat concern reaches from the landscape to the relationships it sustains. You see value in protecting places where families gather and maintain traditions, and you hold that every living thing deserves moral consideration simply because it is alive. These are different reasons to care: a valley can matter both as a home for shared practices and as a place inhabited by life beyond those who use it. Protection may carry serious economic costs for the country as a whole. Your choices do not make those costs disappear; they make them relevant to a decision rather than decisive against it.\n\nThe same refusal to treat distant people as invisible appears in your view of help. When people abroad can be saved from starvation at little cost, you regard helping them as a moral obligation. You allow some priority for fellow citizens, but not over anyone’s basic needs. That leaves room for particular ties without making a border a reason to disregard urgent need. It is a claim about what people owe one another, not by itself a design for a government program.\n\nIn economic life, you want worker cooperatives to be the most common form of business and the workforce to have final authority over major decisions in large companies. Imagine a large firm considering a change in production. Its workers, rather than outside owners, would hold the final authority over that major company decision. But their authority at the firm would not settle every surrounding question: in your ideal economy no single group would lead decisions about which businesses and projects receive financing, so a proposal could still depend on agreement from whoever supplies the funds.\n\nYou would separate other powers that are often bundled with ownership, too. Most land would be held in common without a private owner, while government would have primary responsibility for making a plan for essential services work. You favor reducing differences in both income and wealth, and a rising share of income paid in tax as income rises. In the ideal economy, basic necessities would be guaranteed according to need. Together, these choices point toward more than worker control inside firms: a household’s access to necessities would not rest entirely on its success at work, and the gains from economic life would be shaped by public decisions as well as company decisions.\n\nThere is an important limit to that picture. You would still allow people to earn income from ownership without working for it. That does not establish how such income would be earned or who would receive it, and it does not undo your opposition to outside investors owning businesses in your ideal economy. It does mean that control by workers should not be read as a demand that every payment go directly to the person who performed the work. Your vision leaves room to separate a claim to income from the power to direct a firm.\n\nShared life follows a similar pattern: participation matters, but it need not require sameness. Long-established minority communities should join shared institutions that make room for their customs. Adults should be free to live against social custom when they harm no one else. And any party meeting the same public requirements should be able to compete to run the country. Even a movement seeking major change must therefore persuade others and face competitors; an environmental or economic aim does not, on this account, give its supporters exclusive title to office.\n\nYou do not rely on good intentions alone to make that arrangement work. People can partly overcome selfishness and poor judgment, but everyone, including officials, can make bad decisions; you trust checks on officials and rules for people and businesses to limit the damage. Government earns a moral right to demand obedience only by meeting requirements that include fair elections, constitutional limits, basic rights and access to basic services. That is distinct from saying every properly passed law creates a duty to obey. The connection to the opening is practical: protecting a shared landscape calls for durable public power, while keeping that power answerable leaves people able to contest how protection is pursued."
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Freedom without permission",
+          "support": [
+            "answer:S1.e/Common/3",
+            "answer:N2"
+          ],
+          "counter": [],
+          "reading": "Freedom means more than waiting for someone powerful to be kind. An unchecked landlord can make a tenant less free even without ending the lease. Your opposition to employers firing workers for political views expressed outside work suggests a related concern: a person’s ability to speak should not depend on an employer’s goodwill. In both settings, private power can shape what people feel able to do."
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Leave room to refuse",
+          "support": [
+            "answer:S1.d.labor/D07j/control",
+            "answer:CU-11/Common/1"
+          ],
+          "counter": [],
+          "reading": "You protect an adult’s ability to refuse work ordered by government, even when the work would benefit the public. You likewise want local groups doing similar work to coordinate through a network any group can leave. In different settings, a worthwhile shared purpose does not automatically give others the right to compel participation."
+        },
+        {
+          "id": "principles-4",
+          "section": "principles",
+          "title": "Let circumstances matter",
+          "support": [
+            "answer:PH-02/Clarify/1",
+            "answer:C4b.a/Common/1"
+          ],
+          "counter": [],
+          "reading": "You reject a fixed winner whenever values conflict, and you want compensation for past racial exclusion to vary by the kind of exclusion. The common thread is not that every case has a unique answer; it is that a rule can miss what matters if it refuses to distinguish the circumstances it governs."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "Local say and wider benefits",
+          "support": [
+            "answer:G1.c/Common/1"
+          ],
+          "counter": [
+            "answer:T10"
+          ],
+          "reading": "You generally assign a public service to the most local level that can run it well. Yet you would build a cleaner-power line through a town whose residents voted against it, to provide cheaper electricity to two million people. The cases are not direct opposites: one concerns running a service, the other approving infrastructure. They still raise a question about when local objections should give way."
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "Bodily choice and protecting residents",
+          "support": [
+            "answer:S1.d.body/D07b/principle"
+          ],
+          "counter": [
+            "answer:T6"
+          ],
+          "reading": "You give adults final say over what happens to their bodies, but favor requiring a dangerous-flu vaccine for nursing-home staff in a case where the study predicts fewer resident deaths and objecting workers would lose their jobs. The second choice gives substantial weight to protecting residents, while imposing a serious cost on workers who refuse."
+        },
+        {
+          "id": "tensions-7",
+          "section": "tensions",
+          "title": "Needs beyond the basics",
+          "support": [
+            "answer:EC-09/Repair/need-endpoint-scope"
+          ],
+          "counter": [
+            "answer:EC-09/Clarify/1"
+          ],
+          "reading": "Your ideal economy guarantees basic necessities according to need. In a separate case, you would give more income to a person with ongoing disability-related expenses even though both people can cover the basics. The second answer extends concern beyond a bare minimum in that circumstance; it does not necessarily establish the same rule for every expense."
+        },
+        {
+          "id": "convention-8",
+          "section": "convention",
+          "title": "Reform now, change ownership later",
+          "support": [
+            "answer:PH-04/Common/1",
+            "answer:EC-01/Common/1/Detail"
+          ],
+          "counter": [],
+          "reading": "For the United States now, you favor major economic reforms within the existing system. Your longer-term ideal nevertheless favors worker cooperatives as the most common form of business. A preference for reform within the system today therefore does not mean accepting its present ownership pattern as the final destination."
+        },
+        {
+          "id": "convention-9",
+          "section": "convention",
+          "title": "Protect nature, keep options open",
+          "support": [
+            "answer:EN-02/Common/1",
+            "answer:EN-01/D07/general-cost",
+            "answer:EN-12/D07j/phaseout"
+          ],
+          "counter": [],
+          "reading": "You favor enforceable factory pollution limits and serious economic costs when nature protection requires them. You nevertheless oppose gradually closing every existing nuclear plant, including one that still meets safety standards. Environmental protection here does not settle every technology question in advance."
+        },
+        {
+          "id": "relationships-10",
+          "section": "relationships",
+          "title": "Two ways to change the economy",
+          "support": [
+            "grade:ECON.04",
+            "answer:EC-01/Common/1",
+            "grade:ECON.05",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-08/Repair/main-endpoint-mechanism"
+          ],
+          "counter": [],
+          "reading": "The democratic-socialist profile receives a full fit, while the market-socialist profile has recorded shared evidence rather than a full-fit grade. Opposition to outside investors owning businesses supports the first relationship; a preference for worker cooperatives is relevant to the second as well. Your choice of several production mechanisms with roughly equal roles leaves more detail open than either short profile description settles."
+        },
+        {
+          "id": "relationships-11",
+          "section": "relationships",
+          "title": "Limits on power, not a minimal state",
+          "support": [
+            "grade:AUTH.CON",
+            "answer:S1.a/Clarify/1",
+            "grade:AUTH.MIN",
+            "answer:S1.a/Common/1"
+          ],
+          "counter": [
+            "answer:S1.f/Common/1"
+          ],
+          "reading": "The constitutionalist profile receives a full fit: your conditions for legitimate government include constitutional limits and basic rights. Minarchism has only recorded shared evidence, with contrary evidence as well. Requiring government to earn authority fits the former concern, but allowing law or taxation for any worthwhile purpose judged case by case limits the case for a narrowly confined state."
+        }
+      ],
+      "questions": [
+        {
+          "text": "What kinds of ownership income should remain possible when outside investors cannot own businesses?",
+          "why": "Your answer would clarify how ownership income fits alongside worker-led firms without assuming a particular arrangement.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:EN-06/Common/1",
+            "answer:EN-07.N/Common/1",
+            "answer:EN-05/D07g/places",
+            "answer:EN-03/Clarify/1",
+            "answer:EN-01/D07/general-cost",
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-06/D07b/main-title",
+            "answer:EC-11/D07b/main-guarantor",
+            "answer:EC-10/Common/1",
+            "answer:EC-10/Clarify/1",
+            "answer:EC-16/Common/1",
+            "answer:EC-09/Repair/need-endpoint-scope",
+            "answer:EC-01/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:S4.c/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:S5a.e/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:CU-07.N/Common/1",
+            "answer:S1.a/Clarify/1",
+            "answer:S1.b/Common/1",
+            "answer:EC-04/D07b/ownership-income"
+          ]
+        },
+        {
+          "text": "What should the town be guaranteed when a power line is built over residents’ objections?",
+          "why": "A guarantee of compensation, a say in the route, or neither would give local control a different role when wider benefits prevail.",
+          "id": "q2",
+          "findingId": "tensions-5",
+          "refs": [
+            "answer:G1.c/Common/1",
+            "answer:T10"
+          ]
+        },
+        {
+          "text": "Would a less effective safety measure change your answer if it let objecting staff keep their jobs?",
+          "why": "This would distinguish a requirement driven by the predicted protection from one that also depends on whether another practical option exists.",
+          "id": "q3",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:S1.d.body/D07b/principle",
+            "answer:T6"
+          ]
+        },
+        {
+          "text": "Which ongoing costs beyond basic necessities should public support help cover?",
+          "why": "Your answer would clarify whether disability-related expenses mark a particular exception or illustrate a broader approach to extra costs.",
+          "id": "q4",
+          "findingId": "tensions-7",
+          "refs": [
+            "answer:EC-09/Repair/need-endpoint-scope",
+            "answer:EC-09/Clarify/1"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:S1.d.body/D07b/principle",
+          "kind": "answer",
+          "topic": "S1.d.body",
+          "text": "Adults should have the final say over what is done to their own bodies. Strongly agree"
+        },
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:T6",
+          "kind": "answer",
+          "topic": "S1.d.body",
+          "text": "A state could require nursing home staff to be vaccinated against a dangerous flu. Its study predicts about 200 fewer deaths among residents, and that 1,000 workers who object would lose their jobs. What should the state do? Require the vaccine"
+        },
+        {
+          "id": "answer:G1.c/Common/1",
+          "kind": "answer",
+          "topic": "G1.c",
+          "text": "When a public service could be run by a town, a state or the federal government, which should get the job? The most local level that can do it well"
+        },
+        {
+          "id": "answer:T10",
+          "kind": "answer",
+          "topic": "G1.c",
+          "text": "A power line would bring cheaper electricity from cleaner sources to two million people. The only workable route crosses a small town, where residents voted against it. Should the state approve construction? Build it anyway"
+        },
+        {
+          "id": "answer:EC-09/Repair/need-endpoint-scope",
+          "kind": "answer",
+          "topic": "EC-09",
+          "text": "In your ideal economy, two people have different needs. How much of what each receives should depend on those needs? Guarantee basic necessities according to need"
+        },
+        {
+          "id": "answer:EC-09/Clarify/1",
+          "kind": "answer",
+          "topic": "EC-09",
+          "text": "Two people earn the same wage and can both cover the basics. One has ongoing disability-related expenses. That person should end up with more income. Strongly agree"
+        },
+        {
+          "id": "grade:AUTH.CON",
+          "kind": "profile",
+          "topic": "AUTH.CON",
+          "text": "Constitutionalism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S1.a/Clarify/1",
+          "kind": "answer",
+          "topic": "S1.a",
+          "text": "What conditions must a government meet to earn the moral right to demand obedience? The people collectively agree to its rule / People can choose and remove their leaders in free and fair elections / Leaders obey constitutional limits / The law applies equally to everyone / It protects basic rights / It keeps people safe and maintains order / It guarantees access to basic services / Its laws meet moral standards I consider essential"
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? Any party meeting the same public requirements"
+        },
+        {
+          "id": "answer:S1.e/Common/3",
+          "kind": "answer",
+          "topic": "S1.e",
+          "text": "A landlord can end a tenant’s lease for any reason but has never done so. Depending on someone else’s unchecked goodwill makes a person less free, even if that person never interferes. Strongly agree"
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:BE-15/Clarify/1",
+          "kind": "answer",
+          "topic": "BE-15",
+          "text": "Which approach to minority communities established in the United States for generations comes closest to your view? These communities should join shared institutions, and those institutions should make room for their customs"
+        },
+        {
+          "id": "grade:ECON.04",
+          "kind": "profile",
+          "topic": "ECON.04",
+          "text": "Democratic socialism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:EC-01/Common/1",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "In the economy I ultimately want, outside investors should be allowed to own businesses. Disagree"
+        },
+        {
+          "id": "answer:EN-06/Common/1",
+          "kind": "answer",
+          "topic": "EN-06",
+          "text": "How central is environmental protection to your political outlook? One of two or more equal organizing aims that other policies must fit"
+        },
+        {
+          "id": "answer:EN-03/Clarify/1",
+          "kind": "answer",
+          "topic": "EN-03",
+          "text": "Every living thing, including plants and single-celled organisms, deserves moral consideration simply because it is alive. Agree"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Worker cooperatives"
+        },
+        {
+          "id": "answer:PH-02/Clarify/1",
+          "kind": "answer",
+          "topic": "PH-02",
+          "text": "A transit agency must balance freedom of movement and security. The risk is higher at a busy terminal than at a quiet bus stop. When two values conflict, the same one should always come first, even if the circumstances change. Strongly disagree"
+        },
+        {
+          "id": "answer:EN-05/D07g/places",
+          "kind": "answer",
+          "topic": "EN-05",
+          "text": "Families in a valley use its landscape for gatherings and seasonal traditions. Keeping local traditions like these alive is an important reason to protect the places that shaped them. Strongly agree"
+        },
+        {
+          "id": "grade:AUTH.MIN",
+          "kind": "profile",
+          "topic": "AUTH.MIN",
+          "text": "Minarchism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S1.a/Common/1",
+          "kind": "answer",
+          "topic": "S1.a",
+          "text": "Can a government have a moral right to demand obedience from people who never personally agreed to its rule? Only if it earns that right by meeting specific requirements"
+        },
+        {
+          "id": "answer:S1.f/Common/1",
+          "kind": "answer",
+          "topic": "S1.f",
+          "text": "For which purposes should government be allowed to make people obey laws or pay taxes? Any purpose that's worth it, judged case by case"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Several mechanisms should play roughly equal roles"
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:EC-10/Clarify/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing differences in accumulated wealth should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "grade:ECON.05",
+          "kind": "profile",
+          "topic": "ECON.05",
+          "text": "Market socialism · shared. The survey records some shared evidence for the profile definition."
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? The company's own workforce"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — No single group should lead"
+        },
+        {
+          "id": "answer:EC-04/D07b/ownership-income",
+          "kind": "answer",
+          "topic": "EC-04",
+          "text": "In the economy I ultimately want, people should be allowed to earn income from owning something without working for it. Selected — Agree"
+        },
+        {
+          "id": "answer:EC-06/D07b/main-title",
+          "kind": "answer",
+          "topic": "EC-06",
+          "text": "Picture a map of your ideal economy, colored by how people hold land. Which arrangement should cover most of the map? Selected — In common, with no private owner"
+        },
+        {
+          "id": "answer:EC-11/D07b/main-guarantor",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "Imagine drawing up a plan to guarantee access to essential services in your ideal society. Who should have primary responsibility for making it work? Selected — Government"
+        },
+        {
+          "id": "answer:EC-16/Common/1",
+          "kind": "answer",
+          "topic": "EC-16",
+          "text": "As a person's income rises, how should the percentage of it paid in income tax change? Selected — It should rise"
+        },
+        {
+          "id": "answer:S5a.e/Common/1",
+          "kind": "answer",
+          "topic": "S5a.e",
+          "text": "An organized movement is trying to replace the political system and the process of change is about to begin. What role should the movement play in the transition? Selected — It should compete with other groups on equal terms"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Checks on government officials / Rules for people and businesses"
+        },
+        {
+          "id": "answer:S1.b/Common/1",
+          "kind": "answer",
+          "topic": "S1.b",
+          "text": "Suppose a law was passed in the proper way. That alone gives me a moral duty to obey it, even if I think the law is pointless. Selected — Disagree"
+        },
+        {
+          "id": "answer:S1.d.labor/D07j/control",
+          "kind": "answer",
+          "topic": "S1.d.labor",
+          "text": "Adults generally have the right to refuse work the government orders them to do, even when the work would benefit the public. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:N2",
+          "kind": "answer",
+          "topic": "X.2",
+          "text": "Employers should be free to fire workers for political views they express outside work. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:S4.c/Common/1",
+          "kind": "answer",
+          "topic": "S4.c",
+          "text": "How much legal freedom should adults have to live in ways that go against social custom but harm no one else? Selected — Freedom to choose any such way of life"
+        },
+        {
+          "id": "answer:CU-11/Common/1",
+          "kind": "answer",
+          "topic": "CU-11",
+          "text": "How should local groups that do similar work coordinate with each other? Selected — Through a network any of them can leave"
+        },
+        {
+          "id": "answer:C4b.a/Common/1",
+          "kind": "answer",
+          "topic": "C4b.a",
+          "text": "When a public institution pays compensation for past racial exclusion, how should it decide who qualifies? Selected — Vary the rule by type of exclusion"
+        },
+        {
+          "id": "answer:EN-01/D07/general-cost",
+          "kind": "answer",
+          "topic": "EN-01",
+          "text": "A nature protection policy could reduce the country’s overall economic output. How much economic cost should the country as a whole accept to protect nature? Selected — Serious costs when protection requires them"
+        },
+        {
+          "id": "answer:EN-07.N/Common/1",
+          "kind": "answer",
+          "topic": "EN-07.N",
+          "text": "Changing who owns major industries should be a priority for reducing harm to the environment. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EN-02/Common/1",
+          "kind": "answer",
+          "topic": "EN-02",
+          "text": "I favor enforceable limits on the amount of pollution factories can release. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EN-12/D07j/phaseout",
+          "kind": "answer",
+          "topic": "EN-12",
+          "text": "A utility operates a nuclear plant that still meets safety standards. A national policy should gradually close all existing nuclear plants, including this one. Selected — Disagree"
+        },
+        {
+          "id": "answer:CU-07.D/Explore/1",
+          "kind": "answer",
+          "topic": "CU-07.D",
+          "text": "With better upbringing and institutions, how far could people overcome common failings, such as selfishness and poor judgment? Selected — Partly"
+        },
+        {
+          "id": "answer:PH-04/Common/1",
+          "kind": "answer",
+          "topic": "PH-04",
+          "text": "What should the United States do now with its basic economic system, meaning who owns businesses and how it is decided what gets produced? Selected — Major reforms within the system"
+        }
+      ]
+    }
+  ],
+  "generation": "5d3c3ea7-9170-475d-b256-235f30b7e6f9",
+  "upgradeAvailable": false
+}
