@@ -6379,6 +6379,20 @@
     "note": "A full match needs you to say that these values all come down to one deeper thing.",
     "round": "r3",
     "strict": true
+   },
+   {
+    "all": [
+     {
+      "slot": "PH-02/D07/values-conflict",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say that freedom, fairness and security do not truly clash.",
+    "round": "r3",
+    "strict": true
    }
   ],
   "AUTH.RES": [
@@ -7303,6 +7317,66 @@
     "note": "A full match needs you to put better chances ahead of smaller gaps.",
     "round": "r3"
    }
+  ],
+  "AUTH.PAT": [
+   {
+    "all": [
+     {
+      "slot": "S4.a/Cases/2",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to let government stop the rider when a crash could leave him paralyzed.",
+    "round": "r3"
+   }
+  ],
+  "AUTH.DD": [
+   {
+    "all": [
+     {
+      "slot": "G5.a/D07i/regular",
+      "codes": [
+       "final",
+       "revisable"
+      ]
+     }
+    ],
+    "note": "A full match needs you to let a national vote undo a law that Congress passed.",
+    "round": "r3"
+   }
+  ],
+  "OUT.11": [
+   {
+    "all": [
+     {
+      "slot": "PH-06/Common/1",
+      "codes": [
+       "restore",
+       "recover"
+      ]
+     }
+    ],
+    "note": "A full match needs you to bring back at least some earlier practices in how families and communities live.",
+    "round": "r3",
+    "strict": true
+   },
+   {
+    "all": [
+     {
+      "slot": "PH-06/Clarify/1",
+      "codes": [
+       "restore",
+       "recover"
+      ]
+     }
+    ],
+    "note": "A full match needs you to bring back at least some earlier practices in government.",
+    "round": "r3",
+    "strict": true
+   }
   ]
  },
  "deciding": {
@@ -7488,7 +7562,6 @@
     {
      "slot": "S4.a/Common/1",
      "codes": [
-      "relevant",
       "rejected"
      ]
     }
@@ -7497,8 +7570,6 @@
     {
      "slot": "S4.b/Common/1",
      "codes": [
-      "sufficient",
-      "relevant",
       "rejected"
      ]
     }
@@ -10700,6 +10771,9 @@
    "other"
   ],
   "EC-10/D07g/priority": [
+   "other"
+  ],
+  "G5.a/D07i/regular": [
    "other"
   ]
  },

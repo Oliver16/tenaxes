@@ -18,5 +18,5 @@ def evaluate89(a):
  # only, so without this a further rejection could lift "not a match" to "shared beliefs".
  for z in out.values():
   if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:
-   z['grade']='shared' if z['split']['support'] else 'hidden'
+   z['grade']='shared' if set(z['split']['support'])-set(z['split']['oppose']) else 'hidden'
  return out

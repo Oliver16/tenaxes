@@ -9,7 +9,7 @@ import { case2Questions } from '@/lib/d8/survey-questions'
 import catalogJson from '@/lib/d8/catalog.json'
 import { applicationPrompts } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
-import { answerText, askedText, resultQuestions } from './question-text'
+import { resultQuestions } from './question-text'
 import cards3 from './cases-3-cards.json'
 import { widelyHeld } from './widely-held'
 import readingsJson from './genome-readings.json'
@@ -71,7 +71,7 @@ function label(slot: string, v: Answer, bank = questions): string {
   if (v === 'unsure') return 'Unsure'
   if (v === 'skip') return 'Skipped'
   const q = bank[slot]
-  return codesOf(v).map(c => (q && has(q.options, c) ? answerText(q.options[c]) : c)).join(' · ')
+  return codesOf(v).map(c => (q && has(q.options, c) ? q.options[c] : c)).join(' · ')
 }
 
 function status(slot: string, v: Answer | undefined): Status {
@@ -157,7 +157,7 @@ const shownAt = (id: string): number | undefined => {
 function tensions(answers: Answers, bank: typeof questions, edition?: string) {
   const side = (slot: string, bi: number) => ({
     slot, band: VISIBLE_IDS[bi], bi,
-    question: bank[slot] ? askedText(bank[slot]) : slot,
+    question: slot.startsWith('NEW/') ? [bank[slot]?.lead, bank[slot]?.stem].filter(Boolean).join(' ') : bank[slot]?.stem ?? slot,
     answer: label(slot, answers[slot], bank),
   })
   const out: { id: string; kind: string; note: string; left: ReturnType<typeof side>; right: ReturnType<typeof side> }[] = []

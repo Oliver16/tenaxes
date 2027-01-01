@@ -39,7 +39,7 @@ export type Tables = {
   incompatible: Pair[]
   mixes: [a: string, b: string, note: string][]
 }
-type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; evidence?: { slot?: string; role?: string; value?: number }[] }
+type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; rests?: string[]; evidence?: { slot?: string; role?: string; value?: number }[] }
 export type Against = { kind: 'conflict' | 'pair' | 'mix'; id: string; name: string; why: string; question: string }
 export type Conflict = {
   /** The first thing found. A limited profile that also disagrees with another keeps its limit here and names the other in `with`. */
@@ -81,13 +81,13 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
   const waiting: Record<string, { conflict: Conflict; text: string }> = {}
   for (const id of Object.keys(rows)) {
     const grade = at(id)?.grade
-    if (!shown(grade) && grade !== 'scoped') continue
+    if (!shown(grade) && grade !== 'scoped' && !(grade === 'shared' && tables.findings.includes(id))) continue
     const against = met(tables.blocks[id])
     if (against.length) {
       mark(id, { kind: 'block', slots: slotsOf(against) }, `${against.length > 1 ? 'Some of your answers rule' : 'One of your answers rules'} out a match. ${notes(against)}`, tables.findings.includes(id) ? 'hidden' : 'shared')
       continue
     }
-    if (grade === 'scoped') continue
+    if (!shown(grade)) continue
     const missing = (tables.confirm[id] ?? []).filter(need => !need.all.every(holds) && !neverAsked(need))
     const contrary = missing.filter(need => need.all.some(row => !holds(row) && another(row)))
     const ruledOut = contrary.filter(need => !need.strict)
@@ -153,5 +153,11 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
   }
   // 5. A finding is never a match. It says that these answers fit an arrangement, not that the person holds a view.
   for (const id of tables.findings) if (shown(at(id)?.grade)) out[id] = { ...at(id)!, baseline: at(id)!.baseline ?? at(id)!.grade, grade: 'scoped', display: 'position', publishable: false }
+  // 6. What a match rests on: the answers that support its defining beliefs, and those it was required to have.
+  for (const id of Object.keys(out)) {
+    if (!shown(at(id)?.grade)) continue
+    const required = [...(tables.confirm[id] ?? []).flatMap(need => need.all), ...(tables.deciding[id] ?? []).flat()].filter(holds).map(row => row.slot)
+    out[id] = { ...at(id)!, rests: [...new Set([...support(id), ...required])] }
+  }
   return out
 }

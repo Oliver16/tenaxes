@@ -183,7 +183,7 @@ PATCHES = [
      " # only, so without this a further rejection could lift \"not a match\" to \"shared beliefs\".\n"
      " for z in out.values():\n"
      "  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:\n"
-     "   z['grade']='shared' if z['split']['support'] else 'hidden'\n"
+     "   z['grade']='shared' if set(z['split']['support'])-set(z['split']['oppose']) else 'hidden'\n"
      " return out", 'blind test, review C1d', 'It was capped at a narrow finding.'),
 
     # ---- Text that was stored with the wrong character set.
