@@ -118,9 +118,21 @@ class EditionListTests(unittest.TestCase):
         self.assertEqual(names, EDITIONS | {'original'})
         self.assertEqual({name for name in EDITIONS if is_modular(name)}, {'cases-2', 'cases-3'})
         self.assertFalse(is_modular(None))
-        for unknown in ('original', 'cases-3', ['cases-2']):
+        for unknown in ('original', 'cases-9', ['cases-2']):
             with self.assertRaises(ValueError):
                 is_modular(unknown)
+
+
+class Cases3SeamTests(unittest.TestCase):
+    def test_cases_3_answers_are_checked_but_never_scored_by_older_rules(self):
+        good = {'NEW/tax-base': 'flat', 'EC-06/Common/1': ['1', '3'], 'EC-01/Common/1': 'ban'}
+        validate(good, 'cases-3')
+        for bad in ({'EC-16/Common/1': '2'}, {'EC-06/Common/1': ['1', '2']}, {'EC-01/Common/1': 'a'}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate(bad, 'cases-3')
+        # Until the cases-3 scorer is joined. Replace this line with its own tests.
+        with self.assertRaises(NotImplementedError):
+            score(good, 'cases-3')
 
 
 class ScorerHttpTests(unittest.TestCase):
@@ -156,7 +168,7 @@ class ScorerHttpTests(unittest.TestCase):
                 self.assertEqual(post(new)[0], 400)
                 self.assertEqual(post({**old, 'orderIndex': 0})[0], 400)
                 self.assertEqual(post({**new, 'edition': 'cases-1'})[0], 400)
-                self.assertEqual(post({**new, 'edition': 'cases-3'})[0], 409)
+                self.assertEqual(post({**new, 'edition': 'cases-9'})[0], 409)
                 self.assertEqual(post({**new, 'version': '0'})[0], 409)
                 self.assertEqual(post(old, token='wrong')[0], 403)
         finally:
