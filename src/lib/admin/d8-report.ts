@@ -2,7 +2,7 @@ import 'server-only'
 import { visiblePositions } from '@/app/d8/genome-model'
 import { readingsFor } from '@/app/d8/readings'
 import { promptsForEdition } from '@/app/d8/application-prompts'
-import { applicationTopics } from '@/app/d8/application-readings'
+import { noteTopicsFor } from '@/app/d8/application-readings'
 import { pairsFor } from '@/app/d8/survey-path'
 import { presentProfiles } from '@/app/d8/profile-presentation'
 import { route, type Answer, type Answers, type Question } from '@/lib/d8/bank'
@@ -46,11 +46,11 @@ const gradeOf = (value: unknown): Grade => grades.find(grade => value === grade)
 const substantive = (answer: Answer | undefined): answer is Answer => answer !== undefined && answer !== 'skip' && answer !== 'unsure'
 const choices = (answer: Answer): string[] => Array.isArray(answer) ? answer : [answer]
 
-const topicForSlot = { ...taxonomy.home, ...applicationTopics } as Record<string, string>
+const home: Record<string, string> = taxonomy.home
 export function topicFor(slot: string, edition?: string) {
   const { slots, bands } = readingsFor(edition)
   const band = slots[slot]?.[0]
-  return (band && bands[band]?.g) || topicForSlot[slot] || 'other'
+  return (band && bands[band]?.g) || noteTopicsFor(edition)[slot] || home[slot] || 'other'
 }
 
 function questionReport(q: Question, edition?: string): QuestionReport {

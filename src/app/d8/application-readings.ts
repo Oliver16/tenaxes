@@ -445,3 +445,6 @@ const topicsOf = (set: Rules): Record<string, string> => Object.fromEntries(
   Object.entries(set).map(([slot, rule]) => [slot, rule.topic ?? slot.split('/')[0]]),
 )
 export const applicationTopics = topicsOf(rules)
+const topicSets: Record<NonNullable<Edition['notes']>, Record<string, string>> = { 'cases-2': applicationTopics }
+/** An edition without notes has always been reported under the topics of the first set, so it keeps them. */
+export const noteTopicsFor = (edition?: string) => topicSets[editionOf(edition).notes ?? 'cases-2']

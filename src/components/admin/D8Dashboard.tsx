@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import type { Overview } from '@/lib/admin/d8-overview'
+import { adminEditions } from '@/lib/admin/d8-editions'
+import { newest } from '@/lib/d8/editions'
 import type { Report } from '@/lib/admin/d8-report'
 import styles from './d8-dashboard.module.css'
 
@@ -20,14 +22,7 @@ const tabs = [
   ['quality', 'Data quality'],
 ] as const
 
-const editions = {
-  'cases-2': 'Module edition',
-  'cases-1': 'Earlier case edition',
-  original: 'Original edition',
-} as const
-
 type Tab = typeof tabs[number][0]
-type Edition = keyof typeof editions
 type Payload = { overview: Overview; report: Report }
 type Question = Report['questions'][number]
 type Topic = Report['topics'][number]
@@ -185,7 +180,7 @@ function OverviewPane({ overview: o, report: d, jump }: Payload & { jump: Jump }
       <Card title="Edition coverage" note="Matching result and current draft records in this date range, before validation and sampling.">
         <Table label="Edition coverage" headers={['Edition', 'Result records', 'Draft records']}>
           {o.editions.map(e => <tr className={e.edition === o.edition ? styles.selected : undefined} key={e.edition}>
-            <td>{editions[e.edition as Edition] ?? e.edition}</td><td>{count(e.results)}</td><td>{count(e.drafts)}</td>
+            <td>{adminEditions.find(({ id }) => id === e.edition)?.label ?? e.edition}</td><td>{count(e.results)}</td><td>{count(e.drafts)}</td>
           </tr>)}
         </Table>
       </Card>
@@ -546,7 +541,7 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
   const [view, setView] = useState<Tab>(initialTab)
   const [target, setTarget] = useState<{ topic?: string; question?: string; metric?: string }>({})
   const [days, setDays] = useState('0')
-  const [edition, setEdition] = useState<Edition>('cases-2')
+  const [edition, setEdition] = useState<string>(newest)
   const [refresh, setRefresh] = useState(0)
   const [state, setState] = useState<{ key: string; data?: Payload; error?: string }>()
   const requestKey = [edition, days, refresh, user?.id].join('/')
@@ -600,8 +595,8 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
             onClick={() => jump(id)}>{label}</button>)}
         </nav>
         <div className={styles.toolbar}>
-          <label>Edition<select value={edition} onChange={event => { setEdition(event.target.value as Edition); setTarget({}) }}>
-            {Object.entries(editions).map(([id, label]) => <option value={id} key={id}>{label}</option>)}
+          <label>Edition<select value={edition} onChange={event => { setEdition(event.target.value); setTarget({}) }}>
+            {adminEditions.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
           </select></label>
           <label>Date range<select value={days} onChange={event => setDays(event.target.value)}>
             <option value="0">All time</option><option value="7">Last 7 days</option>
