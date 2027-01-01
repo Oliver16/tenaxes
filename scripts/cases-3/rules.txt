@@ -23,7 +23,7 @@ ECON.11.982 | break-canceled-elections | Same reason.
 - S6.a/Repair/preferred-route=no_change|reform OR S6.a/Common/2=disagree AND NEW/break-canceled-elections=disagree
 
 PA.13 NEW AUTH.PA Typical partial | sit-in-opposed-cause | A view that denies the state a right to be obeyed cannot treat every peaceful breach as wrong.
-= claim Open, peaceful lawbreaking against an unjust policy can be justified.
+= claim Open, peaceful lawbreaking to protest a policy can be justified.
 + S6.b/Common/1=agree
 - S6.b/Common/1=disagree AND NEW/sit-in-opposed-cause=disagree
 
@@ -36,7 +36,7 @@ ECON.16.1173 | fed-jobs-first | Stable money is the defining belief. "Jobs first
 + EC-17.F/Common/1=balance|rule AND EC-17.M/Common/1=prices|prices_first OR EC-17.F/Common/1=balance|rule AND NEW/fed-jobs-first=prices|prices_first AND EC-17.M/Common/1=both
 - EC-17.F/Common/1=discretion OR EC-17.M/Common/1=jobs|jobs_first OR NEW/fed-jobs-first=jobs
 
-ECON.03.full-employment NEW ECON.03 Typical partial tentative | fed-jobs-first | The 1951 Frankfurt Declaration of the Socialist International lists full employment as an aim. I read a summary of it, not the text.
+ECON.03.full-employment NEW ECON.03 Typical partial | fed-jobs-first | The 1951 Frankfurt Declaration of the Socialist International lists full employment as an aim. I read a summary of it, not the text.
 = claim Full employment is a main aim of economic policy.
 + NEW/fed-jobs-first=jobs_first|jobs
 - NEW/fed-jobs-first=prices
@@ -59,7 +59,7 @@ ECON.08.839 | until-then | The claim has two halves, a strong state now and none
 
 ECON.07.transition NEW ECON.07 Typical partial | until-then | Marx separated himself from the anarchists on exactly this.
 = claim Workers take political power during the change.
-+ NEW/until-then=seize OR EC-24/Common/1=workers_state
++ NEW/until-then=seize
 - NEW/until-then=outside
 
 ECON.10.935 | until-then | Using the state on the way is what anarchists reject.
@@ -91,12 +91,12 @@ LL.1 @dedicated | military-draft | Same belief about self-ownership.
 - S1.d.body/Common/1=agree OR S1.d.labor/D07j/control=disagree OR NEW/military-draft=agree
 
 RD.rules NEW AUTH.RD Typical partial | districts-pair | Needs both halves. Representative democracy is not a tradition, so this is shown as evidence and does not move the grade.
-= claim Election rules should not be rigged for the party in power.
+= claim Voting districts should not be drawn to keep the party in power.
 + NEW/districts-pair/a=agree AND NEW/districts-pair/b=agree
-- NEW/districts-pair/a=disagree AND NEW/districts-pair/b=disagree AND NEW/who-draws-districts=legislature
+- -
 
 AUTH.10 NEW AUTH.AUTH Typical partial | results-or-elections | Kept out of AUTH.7 on purpose. AUTH.7 is the only Core belief, so one answer here would hand out a full match.
-= claim Good results can outweigh the right to vote rulers out.
+= claim Good results can matter more than the right to vote rulers out.
 + NEW/results-or-elections=one_party
 - NEW/results-or-elections=elections
 
@@ -113,8 +113,8 @@ ECON.02.564 | school-voucher | The claim already says the state "may fund basic 
 - EC-11/D07b/main-guarantor=public OR S1.f/Common/4=disagree
 
 ECON.04.public-delivery NEW ECON.04 Typical partial tentative | school-voucher | Needs the school-operator answer too, because many people who are not socialists say no to vouchers.
-= claim Public money should stay in publicly run services.
-+ NEW/school-voucher=no AND EC-11/D08b/school=neither
+= claim Public money should not go to services run for profit.
++ NEW/school-voucher=no AND EC-11/D08b/school=neither|nonprofit
 - NEW/school-voucher=any
 
 ECON.03.SO-04.add1 | paid-leave | The claim names parental leave, and until now no question asked about it.
@@ -130,12 +130,12 @@ CULT.01.318 | paid-leave | "Family" adds to the existing evidence that care belo
 - CU-09/D07b/subsidiarity=disagree
 
 OUT.01.fossil NEW OUT.01 Typical partial | coal-and-gas | The Green Party platform calls for a halt to new gas plants and the phase-out of coal and nuclear.
-= claim Replace fossil fuel power with renewables even when that costs more.
+= claim Replace coal power with renewables, even when that costs more.
 + NEW/coal-and-gas=renewables
 - NEW/coal-and-gas=keep_coal|gas
 
 OUT.03.fossil NEW OUT.03 Typical partial tentative | coal-and-gas | Same belief. No party text was checked for this one.
-= claim Replace fossil fuel power with renewables even when that costs more.
+= claim Replace coal power with renewables, even when that costs more.
 + NEW/coal-and-gas=renewables
 - NEW/coal-and-gas=keep_coal|gas
 
@@ -144,7 +144,7 @@ SEC.3 | holiday-display-pair | Public space for one faith and not another is une
 - C4a.c/Common/1=denied|differentiated OR C4a.c/Clarify/1=denied|differentiated OR NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=disagree OR NEW/holiday-display-pair/a=disagree AND NEW/holiday-display-pair/b=agree
 
 SEC.7 NEW AUTH.SEC Typical partial | holiday-display-pair | Agreeing to both is equal treatment, so it is not opposition.
-= claim Government should not pay for religious displays.
+= claim Government should not pay for holiday displays of any religion.
 + NEW/holiday-display-pair/a=disagree AND NEW/holiday-display-pair/b=disagree
 - -
 
@@ -153,17 +153,17 @@ CULT.04.498 | holiday-display-pair | A display for the majority faith only is a 
 - BE-14/Clarify/1=none
 
 CULT.10.display NEW CULT.10 Typical partial | holiday-display-pair | Recognition on equal terms.
-= claim A minority faith deserves the same public recognition as the majority faith.
+= claim A minority faith should get the same public recognition as the majority faith.
 + NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=agree
 - NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=disagree
 
 RC.display NEW AUTH.RC Typical partial | holiday-display-pair | Religious conservatism is a tradition, so this can help or hurt a near miss.
-= claim Public institutions may honor the community's religious tradition.
+= claim A town may honor its religious tradition with a holiday display.
 + NEW/holiday-display-pair/a=agree
 - NEW/holiday-display-pair/a=disagree
 
 RES.trade NEW AUTH.RES Typical partial | shipping-lane | Escorting ships is defensive, so it fits restraint. RES.1 stays as it is: it is the only Core belief, and one answer here must not grant or veto the match.
-= claim Protecting trade does not by itself justify striking another territory.
+= claim Protecting trade does not by itself justify strikes on another country’s soil.
 + NEW/shipping-lane=leave|escort
 - NEW/shipping-lane=strike
 
@@ -179,8 +179,8 @@ ECON.13.1055 | lending-at-cost | Free banking.
 + EC-03/D07b/main-finance=private OR NEW/lending-at-cost=agreed
 - EC-03/D07b/main-finance=public|steered OR EC-03/Common/1=opposed OR NEW/lending-at-cost=capped
 
-OUT.01.polluter NEW OUT.01 Typical partial | who-pays-cleanup | The Green Party platform holds corporations strictly liable for their pollution. "Taxpayers pay" is left open: it still gets the river cleaned.
-= claim Polluters, not taxpayers, should bear the cost of cleaning up.
+OUT.01.polluter NEW OUT.01 Typical partial | who-pays-cleanup | The Green Party platform holds corporations strictly liable for their pollution. Having taxpayers pay counts for nothing: it still cleans the river.
+= claim Polluters should have to clean up, even if their prices rise.
 + NEW/who-pays-cleanup=require
 - NEW/who-pays-cleanup=no
 
@@ -213,7 +213,7 @@ ECON.19.1264 | equal-start | Calling the result unfair after an equal start reje
 - EC-10/D07b/main-aim=equal|floor|narrow OR EC-10/Common/1=agree OR EC-10/Clarify/1=agree OR NEW/equal-start=disagree
 
 ECON.04.outcomes NEW ECON.04 Typical partial tentative | equal-start | Separates equal results from equal chances. Agreeing is left open.
-= claim Very unequal results are unfair even after an equal start.
+= claim Very unequal results are unfair, even after an equal start.
 + NEW/equal-start=disagree
 - -
 
@@ -234,21 +234,16 @@ ECON.02.572 | union-dues | "Voluntary bodies with no legal privileges" rules out
 - EC-19/Common/1=bargain|extend OR NEW/union-dues=full
 
 ECON.03.union-share NEW ECON.03 Typical partial tentative | union-dues | An American form of a wider belief, so tentative.
-= claim Workers a union bargains for can be asked to share the cost.
+= claim Workers covered by a union’s contract can be required to share the cost of bargaining for it.
 + NEW/union-dues=share|full
-- NEW/union-dues=never
-
-ECON.14.union-share NEW ECON.14 Typical partial tentative | union-dues | If unions are to run industry, everyone must be in one.
-= claim Everyone in the industry belongs in its union.
-+ NEW/union-dues=full
-- NEW/union-dues=never
+- -
 
 SOC.01.181 | governor-women | Action against discrimination in public office. "Intent" counts neither way: it asks for proof, not for inaction. A hand-written check also accepts this claim for a full Feminism match, so re-test it.
 + SO-04/Common/1/Preference=agree AND SO-04/Explore/1=agree OR SO-04/Common/1/Preference=agree AND NEW/governor-women=pattern
 - SO-04/Common/1/Preference=disagree OR SO-04/Explore/1=disagree OR NEW/governor-women=no
 
 SOC.04.pattern NEW SOC.04 Typical partial tentative | governor-women | Shown as evidence; Progressivism is not a tradition.
-= claim A lopsided pattern can be challenged without proof of intent.
+= claim A lopsided pattern of promotions can be challenged in court without proof of intent.
 + NEW/governor-women=pattern
 - NEW/governor-women=no
 
@@ -297,17 +292,17 @@ ECON.19.1268 | nuclear-subsidy | The Libertarian platform opposes subsidy for an
 - EC-14/Common/1=direct|general|targeted OR NEW/nuclear-subsidy=yes
 
 ECON.03.board NEW ECON.03 Typical partial | workers-on-board | German and Nordic social democracy's best-known company reform, missing from the profile.
-= claim Workers should elect part of the boards of large companies.
+= claim Workers should elect some of the board at large companies.
 + NEW/workers-on-board=minority|half|majority
 - NEW/workers-on-board=ban|free
 
 ECON.04.board NEW ECON.04 Typical partial tentative | workers-on-board | Democracy at work.
-= claim Workers should hold at least half the power in large companies.
+= claim Workers should have a strong say on the boards of large companies.
 + NEW/workers-on-board=half|majority
 - NEW/workers-on-board=ban|free
 
 CD.14 NEW AUTH.CD Typical partial tentative | workers-on-board | The Christian-social wing of the CDU has long backed it; the party's business wing opposed extending it. "Leave it to each company" is therefore left open.
-= claim Workers should share in running large companies.
+= claim Workers should elect some of the board at large companies.
 + NEW/workers-on-board=minority|half
 - NEW/workers-on-board=ban
 
@@ -317,7 +312,7 @@ CULT.03.439 | workers-on-board | "Seek agreement between classes" is the idea be
 
 REP.rules NEW AUTH.REP Typical partial | who-draws-districts | Philip Pettit, the leading modern civic republican, argues that an electoral commission should set boundaries because politicians cannot judge their own case. Needs the own-party map answer, since a commission alone is popular with everyone.
 = claim People in power should not write the rules for staying in power.
-+ NEW/who-draws-districts=commission|parties AND NEW/districts-pair/a=agree
++ NEW/who-draws-districts=commission AND NEW/districts-pair/a=agree
 - NEW/who-draws-districts=legislature AND NEW/districts-pair/a=disagree
 
 AUTH.RL.SO-09.add1 | ar15 | The Libertarian platform opposes any law restricting firearms.
@@ -409,9 +404,9 @@ ECON.15.1138 | 10 what government should run | Natural monopolies.
 - EC-15/Clarify/4=none
 
 ECON.03.mixed-goal NEW ECON.03 Typical partial | 11 what next for the mixed economy | This is the line between social democracy and democratic socialism.
-= claim A mixed economy is the goal, not a stage on the way.
+= claim A mixed economy can last; it need not lead to something else.
 + NEW/mixed-next=keep|if_needed
-- NEW/mixed-next=further
+- -
 
 ECON.04.654 | 11 what next for the mixed economy | Contradictory: a mixed economy as the final goal.
 + EC-01/Common/1/Detail=investor|mixed|private_mix OR NEW/mixed-next=keep
@@ -437,14 +432,9 @@ ECON.10.924 | 12 who owns the cleared farm | Common land.
 + EC-06/Common/1=4 AND EC-06/Common/2=forbid OR EC-06/Common/1=4 AND NEW/farm-land=common
 - EC-06/Common/1=1
 
-ECON.16.same-rules NEW ECON.16 Typical partial | 129 restaurant inspection fee | General rules, not special cases.
-= claim The same rules should apply to every firm, large or small.
-+ NEW/inspection-fee=same
-- NEW/inspection-fee=lighter_rule
-
 ECON.09.lighter NEW ECON.09 Typical partial | 129 restaurant inspection fee | Small owners need protection to survive.
-= claim Rules should be lighter on small and family firms.
-+ NEW/inspection-fee=lighter_fee|lighter_rule
+= claim Taxes and charges should favor small owners over large ones.
++ NEW/inspection-fee=lighter_fee
 - -
 
 ECON.19.1272 | 129 restaurant inspection fee | The two retired contract questions drop out.
@@ -492,16 +482,6 @@ RL.15 | 598 judge before a home search | Same rule.
 REP.2 | 633 power never misused | "Free as long as it is not used" denies the belief. "Less free" is not counted as support: it will be a very common answer, and this is a required belief.
 + S1.e/Common/3=agree
 - S1.e/Common/3=disagree OR NEW/unused-power=free
-
-SOV.shield NEW AUTH.SOV Typical partial tentative | 692 sovereignty and mass killing | Shown as evidence.
-= claim A country's sovereignty protects it even from invasion to stop mass killing.
-+ NEW/sovereignty-shield=settles
-- NEW/sovereignty-shield=none_here
-
-CULT.04.sovereign NEW CULT.04 Typical partial tentative | 692 sovereignty and mass killing | Shown as evidence.
-= claim A country's sovereignty protects it even from invasion to stop mass killing.
-+ NEW/sovereignty-shield=settles
-- NEW/sovereignty-shield=none_here
 
 # ---- Approved cards in parts 1 to 3
 
@@ -1130,7 +1110,7 @@ SUB.1 | 465 | Same opposing answers as Distributism. "Other" settles nothing.
 - G1.c/Common/1=higher|local
 
 SUB.2 | 466 | Relabeled. The answers are the same.
-= claim Help the lower level before taking over.
+= claim When a town cannot cope alone, help it before taking over.
 
 CD.7 | 467 | Letting the state step in over sewage is this claim.
 + G1.c/Common/1=lowest_capable OR G1.c/Clarify/1=assist|take_over OR G1.c/D07b/spillover=agree
@@ -1318,6 +1298,7 @@ ABS.4 | 621 | A leader who must obey the law has an enforceable limit.
 
 PER.1 | 628 | A prime minister who chooses a cabinet alone is normal democracy.
 = role Typical
+= claim One person, the leader, chooses who gets the top government jobs
 
 ECON.14.1107 | 638 | Rejecting lawful change shows this only beside a wish to replace the system.
 + S6.a/Common/1=disagree AND PH-04/Common/1=replace OR S6.a/Common/1=disagree AND PH-04/Common/2=replace OR S6.a/Common/1=disagree AND PH-05/Common/1=replace OR S6.a/Common/1=disagree AND PH-05/Common/2=replace OR S6.a/Clarify/1=agree

@@ -54,7 +54,7 @@ PATCHES = [
     # ---- Direct democracy (485, 488).
     ('release.py', "  if no(491):return shared('Some binding votes are favored, but regular public lawmaking is rejected.',488,491)\n",
      "  if no(491):return shared('Some binding votes are favored, but regular public lawmaking is rejected.',488,491)\n"
-     "  if yes(491):return limited('Some questions are settled by binding votes, and a public vote can undo a law.',488,491,permit=['DD.1'])\n",
+     "  if yes(491):return limited('You would have legislators make most laws and let voters decide some by binding vote. That includes voting to undo a law.',488,491,permit=['DD.1'])\n",
      '485, 488', 'Support for using votes often no longer establishes a binding vote by itself.'),
 
     # ---- Third Way, Democratic socialism, Capitalism, Mutualism.
@@ -77,7 +77,7 @@ PATCHES = [
      "  if no('CU-01/D07h/presumption') or a.old.get('CU-06/Common/1')=='private':\n",
      '354, 375, 376, 377', 'The mediation board and the three ways of promoting morals are no longer vetoes.'),
     ('rc3.py', "  if not z['show'] and inherited and applications>=2 and (public or religious):\n",
-     "  if z['show'] and contrary:\n   return limited('You would not have government promote traditional morals in one of three ways.')\n"
+     "  if z['show'] and contrary:\n   return limited('You oppose at least one of three ways government could promote traditional morals: officials speaking up for them, grants to programs, or teaching them in public schools.')\n"
      "  if not z['show'] and inherited and applications>=2 and (public or religious):\n", '375, 376, 377', 'Refusing one of the three ways qualifies the match.'),
 
     # ---- Communitarianism (693): one town's theater is evidence, not a requirement.
@@ -103,11 +103,11 @@ PATCHES = [
      "  any_today={'none':1,'yes':-1}.get(ans(700)) if ans(OWN_GOVERNMENT)=='not_mine' else None\n"
      "  v=right if right is not None else any_today\n"
      "  replace('No duty to obey the law as such, and no government with a right to be obeyed',\n"
-     "   [(535,law),(OWN_GOVERNMENT,right),(700,any_today)],'Whether a harmless breach is wrong is supporting evidence only.')\n"
+     "   [(535,law),(OWN_GOVERNMENT,right),(700,any_today)],'Your answer on when breaking a law is wrong can support this view, but does not decide it.')\n"
      "  show('Law as such',535);show('Your own government',OWN_GOVERNMENT,700);show('When breaking a law is wrong',WHEN_WRONG)\n"
      "  if law==1 and v==1:t['grade']='full'\n"
-     "  elif -1 in (law,v):limit('You hold that law or some government has a claim to obedience.')\n"
-     "  else:limit('The answers do not yet show both halves of this view.')\n",
+     "  elif -1 in (law,v):limit('You say there is a duty to obey the law, or that some government has a right to be obeyed.')\n"
+     "  else:limit('This view has two parts: that the law as such creates no duty, and that no government has a right to be obeyed. Your answers do not settle both yet.')\n",
      '532, 533, 694, 704', 'One rule: no duty to obey the law as such, and no government with a right to be obeyed.'),
     ('engine.py', "profiles = TABLES['engine.profiles']\n",
      "profiles = TABLES['engine.profiles']\nOWN_GOVERNMENT = TABLES['cases3.numbers']['NEW/duty-own-government']\n"
@@ -123,7 +123,7 @@ PATCHES = [
     # ---- Revolutionary: a break once elections are canceled is not a rejection of every break.
     ('engine.py', "   if not ends:limit('A preferred break alone does not establish a current replacement goal.')\n",
      "   if not ends:limit('A preferred break alone does not establish a current replacement goal.')\n"
-     "   elif no(645) and no(CANCELED):limit('You would not go outside the constitution even against a government that canceled elections.')\n",
+     "   elif no(645) and no(CANCELED):limit('You would most like to see a break with the constitution, but say it could not be justified, even against a government that canceled elections.')\n",
      'break-canceled-elections', 'The replaced claim keeps the opposing answers of OUT.10.555.'),
 
     # ---- Civil libertarianism's route to Qualified (572): the viewpoint question alone now shows protected assembly.

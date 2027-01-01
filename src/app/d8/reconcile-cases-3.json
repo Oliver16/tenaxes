@@ -23,7 +23,7 @@
       ]
      }
     ],
-    "note": "You want the top leader bound by law, with a body that can enforce it."
+    "note": "You say even the top leader should have to obey the law, and that another body should be able to enforce it."
    },
    {
     "all": [
@@ -35,7 +35,7 @@
       ]
      }
     ],
-    "note": "You would let a court overrule a monarch."
+    "note": "You would let a court overturn a monarch’s order that breaks the country’s basic law."
    }
   ],
   "AUTH.AUTH": [
@@ -48,7 +48,7 @@
       ]
      }
     ],
-    "note": "Other parties could win and replace the party in power."
+    "note": "In the system you have in mind, other parties could win and replace the party in power."
    }
   ],
   "AUTH.CD": [
@@ -62,7 +62,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -75,7 +75,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -87,7 +87,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -122,7 +122,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -133,7 +133,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "AUTH.CIV": [
@@ -147,7 +147,7 @@
       ]
      }
     ],
-    "note": "You would not keep the news independent of government."
+    "note": "You would limit people to political news that the government approves or puts out."
    },
    {
     "all": [
@@ -170,7 +170,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -195,7 +195,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -233,7 +233,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -278,7 +278,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the legislature."
+    "note": "You would let a president go ahead after the legislature has lawfully blocked an order."
    },
    {
     "all": [
@@ -289,7 +289,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the highest court."
+    "note": "You would let a president go ahead after the highest court has ruled against an order."
    },
    {
     "all": [
@@ -301,7 +301,7 @@
       ]
      }
     ],
-    "note": "You would not have the top leader bound by law."
+    "note": "You disagreed that the top leader should have to obey the law and that another body should be able to enforce it."
    },
    {
     "all": [
@@ -313,7 +313,7 @@
       ]
      }
     ],
-    "note": "You would free a movement’s leaders from independent checks."
+    "note": "You would let a movement that wins power stop independent bodies from checking its leaders."
    },
    {
     "all": [
@@ -324,7 +324,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -336,7 +336,7 @@
       ]
      }
     ],
-    "note": "You would not let a court overrule a monarch."
+    "note": "You would not let a court overturn a monarch’s order, even one that breaks the country’s basic law."
    },
    {
     "all": [
@@ -347,7 +347,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "AUTH.CM": [
@@ -361,7 +361,7 @@
       ]
      }
     ],
-    "note": "You would not have the top leader bound by law."
+    "note": "You disagreed that the top leader should have to obey the law and that another body should be able to enforce it."
    }
   ],
   "AUTH.CON": [
@@ -386,7 +386,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the legislature."
+    "note": "You would let a president go ahead after the legislature has lawfully blocked an order."
    },
    {
     "all": [
@@ -397,7 +397,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the highest court."
+    "note": "You would let a president go ahead after the highest court has ruled against an order."
    },
    {
     "all": [
@@ -409,7 +409,7 @@
       ]
      }
     ],
-    "note": "You would not have the top leader bound by law."
+    "note": "You disagreed that the top leader should have to obey the law and that another body should be able to enforce it."
    },
    {
     "all": [
@@ -421,7 +421,7 @@
       ]
      }
     ],
-    "note": "You would free a movement’s leaders from independent checks."
+    "note": "You would let a movement that wins power stop independent bodies from checking its leaders."
    },
    {
     "all": [
@@ -433,7 +433,7 @@
       ]
      }
     ],
-    "note": "You would not have outside bodies limit a governing party."
+    "note": "You would not let an independent court fine the party in power for breaking the law."
    },
    {
     "all": [
@@ -444,7 +444,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -456,7 +456,7 @@
       ]
      }
     ],
-    "note": "You would not let a court overrule a monarch."
+    "note": "You would not let a court overturn a monarch’s order, even one that breaks the country’s basic law."
    }
   ],
   "AUTH.DD": [
@@ -469,7 +469,7 @@
       ]
      }
     ],
-    "note": "You would let specialists, not voters, set the country’s goals."
+    "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
    },
    {
     "all": [
@@ -481,7 +481,7 @@
       ]
      }
     ],
-    "note": "You would leave national laws to elected representatives."
+    "note": "You would have legislators decide national laws, with voters giving advice at most."
    },
    {
     "all": [
@@ -515,7 +515,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "AUTH.EA": [
@@ -553,7 +553,7 @@
       ]
      }
     ],
-    "note": "You would not put fellow citizens first."
+    "note": "You say being a fellow citizen should make no difference to who gets help."
    },
    {
     "all": [
@@ -564,7 +564,7 @@
       ]
      }
     ],
-    "note": "You would make room for the customs of long-settled minorities."
+    "note": "You would have schools and workplaces make room for the customs of long-settled communities."
    },
    {
     "all": [
@@ -575,7 +575,7 @@
       ]
      }
     ],
-    "note": "You would make room for newcomers’ customs."
+    "note": "You would have schools and workplaces make room for newcomers’ customs."
    },
    {
     "all": [
@@ -587,7 +587,7 @@
       ]
      }
     ],
-    "note": "You would let adults refuse work that government orders."
+    "note": "You say adults generally have the right to refuse work the government orders them to do."
    },
    {
     "all": [
@@ -599,7 +599,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -632,7 +632,7 @@
       ]
      }
     ],
-    "note": "Other parties could win and replace the party in power."
+    "note": "In the system you have in mind, other parties could win and replace the party in power."
    },
    {
     "all": [
@@ -655,7 +655,7 @@
       ]
      }
     ],
-    "note": "You would make a president obey the legislature."
+    "note": "You say a president must obey when the legislature lawfully blocks an order."
    },
    {
     "all": [
@@ -666,7 +666,7 @@
       ]
      }
     ],
-    "note": "You would make a president obey the highest court."
+    "note": "You say a president must obey when the highest court rules against an order."
    }
   ],
   "AUTH.HUM": [
@@ -679,7 +679,7 @@
       ]
      }
     ],
-    "note": "You would never use force abroad."
+    "note": "You say it is never acceptable for the US to use force abroad."
    }
   ],
   "AUTH.INT": [
@@ -692,7 +692,7 @@
       ]
      }
     ],
-    "note": "You would refuse binding decisions even where the US had agreed to them."
+    "note": "You say the US should always be free to refuse a majority decision, even one it agreed to accept."
    }
   ],
   "AUTH.LL": [
@@ -705,7 +705,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -738,7 +738,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -749,7 +749,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    }
   ],
   "AUTH.MIN": [
@@ -762,7 +762,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -795,7 +795,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -809,7 +809,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -820,7 +820,7 @@
       ]
      }
     ],
-    "note": "You want government targets to decide what gets made."
+    "note": "You want government targets to be the main way of deciding what gets made."
    },
    {
     "all": [
@@ -832,7 +832,7 @@
       ]
      }
     ],
-    "note": "You would have government narrow income gaps."
+    "note": "You say narrowing income gaps should be a goal of public policy."
    },
    {
     "all": [
@@ -843,7 +843,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -854,7 +854,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    }
   ],
   "AUTH.MOR": [
@@ -868,7 +868,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "AUTH.OP": [
@@ -882,7 +882,7 @@
       ]
      }
     ],
-    "note": "You would let other parties run candidates."
+    "note": "You would let other candidates run against the party in power."
    },
    {
     "all": [
@@ -894,7 +894,7 @@
       ]
      }
     ],
-    "note": "Other parties could run for national office."
+    "note": "In the system you have in mind, other parties could run for national office."
    },
    {
     "all": [
@@ -917,7 +917,7 @@
       ]
      }
     ],
-    "note": "You would give government no powers at all."
+    "note": "You say government should not be allowed to force people to do things or to pay for things."
    }
   ],
   "AUTH.PA": [
@@ -930,7 +930,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -963,7 +963,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -974,7 +974,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -985,7 +985,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -997,7 +997,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -1020,7 +1020,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -1031,7 +1031,7 @@
       ]
      }
     ],
-    "note": "You would take over the state and use its power first."
+    "note": "You would have people take over the government and use its power to build a society without one."
    }
   ],
   "AUTH.PAT": [
@@ -1045,7 +1045,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "AUTH.POP": [
@@ -1058,7 +1058,7 @@
       ]
      }
     ],
-    "note": "You would let specialists, not voters, set the country’s goals."
+    "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
    }
   ],
   "AUTH.RAC": [
@@ -1073,18 +1073,6 @@
      }
     ],
     "note": "You say everyone has the same moral worth."
-   },
-   {
-    "all": [
-     {
-      "slot": "C4a.b/Common/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "You support equal rights whatever a person’s race."
    }
   ],
   "AUTH.RD": [
@@ -1097,7 +1085,7 @@
       ]
      }
     ],
-    "note": "You would let specialists, not voters, set the country’s goals."
+    "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
    },
    {
     "all": [
@@ -1108,7 +1096,7 @@
       ]
      }
     ],
-    "note": "You would have voters decide national laws themselves."
+    "note": "You would have voters decide most national laws by binding vote."
    },
    {
     "all": [
@@ -1120,7 +1108,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -1133,7 +1121,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -1145,7 +1133,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -1180,7 +1168,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -1191,7 +1179,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "AUTH.REP": [
@@ -1205,7 +1193,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -1216,7 +1204,7 @@
       ]
      }
     ],
-    "note": "You would have election rules make sure the party in power always stays."
+    "note": "You would have the election rules make sure the party in power always stays in power."
    },
    {
     "all": [
@@ -1250,7 +1238,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the legislature."
+    "note": "You would let a president go ahead after the legislature has lawfully blocked an order."
    },
    {
     "all": [
@@ -1261,7 +1249,7 @@
       ]
      }
     ],
-    "note": "You would let a president ignore the highest court."
+    "note": "You would let a president go ahead after the highest court has ruled against an order."
    },
    {
     "all": [
@@ -1273,7 +1261,7 @@
       ]
      }
     ],
-    "note": "You would not have the top leader bound by law."
+    "note": "You disagreed that the top leader should have to obey the law and that another body should be able to enforce it."
    },
    {
     "all": [
@@ -1285,7 +1273,7 @@
       ]
      }
     ],
-    "note": "You would free a movement’s leaders from independent checks."
+    "note": "You would let a movement that wins power stop independent bodies from checking its leaders."
    },
    {
     "all": [
@@ -1296,7 +1284,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -1308,7 +1296,7 @@
       ]
      }
     ],
-    "note": "You would not let a court overrule a monarch."
+    "note": "You would not let a court overturn a monarch’s order, even one that breaks the country’s basic law."
    }
   ],
   "AUTH.RES": [
@@ -1321,7 +1309,7 @@
       ]
      }
     ],
-    "note": "You would use force abroad for a wide range of goals."
+    "note": "You say the US may use force abroad for a wide range of goals, such as protecting trade or spreading democracy."
    }
   ],
   "AUTH.RL": [
@@ -1334,7 +1322,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -1367,7 +1355,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -1378,7 +1366,7 @@
       ]
      }
     ],
-    "note": "You would not allow owners who don’t work in the business."
+    "note": "You would ban businesses owned by people who don’t work in them."
    },
    {
     "all": [
@@ -1390,7 +1378,7 @@
       ]
      }
     ],
-    "note": "You say a lender is not owed interest."
+    "note": "You say it is not fair to charge interest on a safe loan beyond what covers paperwork and rising prices."
    },
    {
     "all": [
@@ -1402,7 +1390,7 @@
       ]
      }
     ],
-    "note": "You say the rent from land belongs to the community."
+    "note": "You say the rent from land itself should go to the whole community, not to the landowner."
    },
    {
     "all": [
@@ -1414,7 +1402,7 @@
       ]
      }
     ],
-    "note": "You would have government narrow income gaps."
+    "note": "You say narrowing income gaps should be a goal of public policy."
    },
    {
     "all": [
@@ -1425,7 +1413,7 @@
       ]
      }
     ],
-    "note": "You would raise most taxes from land."
+    "note": "You would make a tax on the value of land the main source of government revenue."
    },
    {
     "all": [
@@ -1447,7 +1435,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -1458,7 +1446,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    }
   ],
   "AUTH.SEC": [
@@ -1471,7 +1459,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -1505,7 +1493,7 @@
       ]
      }
     ],
-    "note": "A council enforcing one faith can strike down laws."
+    "note": "You would like a council of religious scholars that can block new laws."
    }
   ],
   "AUTH.SL": [
@@ -1518,7 +1506,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -1551,7 +1539,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people."
+    "note": "You would limit government to protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -1562,7 +1550,7 @@
       ]
      }
     ],
-    "note": "You would limit harmless ways of living."
+    "note": "You would let adults choose only some of the ways of life that go against custom, even when no one is harmed."
    },
    {
     "all": [
@@ -1574,7 +1562,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -1597,7 +1585,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -1608,7 +1596,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -1619,7 +1607,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "AUTH.SOV": [
@@ -1632,7 +1620,7 @@
       ]
      }
     ],
-    "note": "You would be bound by decisions in an area the US handed over."
+    "note": "You say the US should follow majority decisions it agreed to accept, even when it votes no."
    }
   ],
   "AUTH.THEO": [
@@ -1658,7 +1646,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "CULT.01": [
@@ -1682,7 +1670,7 @@
       ]
      }
     ],
-    "note": "You prefer a break with the constitution."
+    "note": "You would most like people to change the system by breaking with the constitution."
    }
   ],
   "CULT.02": [
@@ -1700,7 +1688,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -1745,7 +1733,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -1758,7 +1746,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -1770,7 +1758,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -1805,7 +1793,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -1816,7 +1804,7 @@
       ]
      }
     ],
-    "note": "You prefer a break with the constitution."
+    "note": "You would most like people to change the system by breaking with the constitution."
    },
    {
     "all": [
@@ -1827,7 +1815,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "CULT.03": [
@@ -1845,7 +1833,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -1879,7 +1867,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -1890,7 +1878,7 @@
       ]
      }
     ],
-    "note": "You prefer a break with the constitution."
+    "note": "You would most like people to change the system by breaking with the constitution."
    }
   ],
   "CULT.05": [
@@ -1904,7 +1892,7 @@
       ]
      }
     ],
-    "note": "You would give the largest ethnic group a special right to settle."
+    "note": "You would give people abroad a special right to move here if they share the main ethnic group’s ancestry."
    },
    {
     "all": [
@@ -1915,7 +1903,7 @@
       ]
      }
     ],
-    "note": "You say ancestry is necessary to be American."
+    "note": "You say ancestry is essential to belonging to the American nation."
    },
    {
     "all": [
@@ -1927,7 +1915,7 @@
       ]
      }
     ],
-    "note": "You would keep the country for people born here."
+    "note": "You say only people born in the US should be allowed to live here permanently."
    },
    {
     "all": [
@@ -1938,7 +1926,7 @@
       ]
      }
     ],
-    "note": "You would never let people born abroad settle here."
+    "note": "You would never let someone born abroad to foreign parents live here permanently."
    },
    {
     "all": [
@@ -1950,7 +1938,7 @@
       ]
      }
     ],
-    "note": "You rank people by race."
+    "note": "You agreed that members of some racial groups are worth more as human beings than others."
    },
    {
     "all": [
@@ -1962,7 +1950,7 @@
       ]
      }
     ],
-    "note": "You do not support equal rights whatever a person’s race."
+    "note": "You did not agree that voting rights should be equal whatever a person’s race."
    }
   ],
   "CULT.06": [
@@ -1989,7 +1977,7 @@
       ]
      }
     ],
-    "note": "You would give the largest ethnic group a special right to settle."
+    "note": "You would give people abroad a special right to move here if they share the main ethnic group’s ancestry."
    },
    {
     "all": [
@@ -2000,7 +1988,7 @@
       ]
      }
     ],
-    "note": "You say ancestry is necessary to be American."
+    "note": "You say ancestry is essential to belonging to the American nation."
    },
    {
     "all": [
@@ -2012,7 +2000,7 @@
       ]
      }
     ],
-    "note": "You would keep the country for people born here."
+    "note": "You say only people born in the US should be allowed to live here permanently."
    },
    {
     "all": [
@@ -2024,7 +2012,7 @@
       ]
      }
     ],
-    "note": "You rank people by race."
+    "note": "You agreed that members of some racial groups are worth more as human beings than others."
    },
    {
     "all": [
@@ -2036,7 +2024,7 @@
       ]
      }
     ],
-    "note": "You do not support equal rights whatever a person’s race."
+    "note": "You did not agree that voting rights should be equal whatever a person’s race."
    },
    {
     "all": [
@@ -2048,7 +2036,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -2061,7 +2049,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -2073,7 +2061,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -2108,7 +2096,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -2119,7 +2107,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "CULT.09": [
@@ -2144,19 +2132,7 @@
       ]
      }
     ],
-    "note": "You rank people by race."
-   },
-   {
-    "all": [
-     {
-      "slot": "C4a.b/Common/1",
-      "codes": [
-       "sd",
-       "d"
-      ]
-     }
-    ],
-    "note": "You do not support equal rights whatever a person’s race."
+    "note": "You agreed that members of some racial groups are worth more as human beings than others."
    }
   ],
   "CULT.10": [
@@ -2169,7 +2145,7 @@
       ]
      }
     ],
-    "note": "You would expect newcomers to give up their customs."
+    "note": "You would expect newcomers to give up the customs that set them apart."
    },
    {
     "all": [
@@ -2181,19 +2157,7 @@
       ]
      }
     ],
-    "note": "You rank people by race."
-   },
-   {
-    "all": [
-     {
-      "slot": "C4a.b/Common/1",
-      "codes": [
-       "sd",
-       "d"
-      ]
-     }
-    ],
-    "note": "You do not support equal rights whatever a person’s race."
+    "note": "You agreed that members of some racial groups are worth more as human beings than others."
    }
   ],
   "ECON.01": [
@@ -2211,7 +2175,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -2268,7 +2232,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people."
+    "note": "You would limit government to protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -2280,7 +2244,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -2293,7 +2257,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -2305,7 +2269,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -2340,7 +2304,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -2351,7 +2315,7 @@
       ]
      }
     ],
-    "note": "You prefer a break with the constitution."
+    "note": "You would most like people to change the system by breaking with the constitution."
    },
    {
     "all": [
@@ -2362,7 +2326,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "ECON.04": [
@@ -2388,7 +2352,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people."
+    "note": "You would limit government to protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -2400,7 +2364,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -2413,7 +2377,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -2425,7 +2389,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -2460,7 +2424,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -2471,7 +2435,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "ECON.05": [
@@ -2498,7 +2462,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "ECON.06": [
@@ -2511,7 +2475,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -2557,7 +2521,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -2569,7 +2533,7 @@
       ]
      }
     ],
-    "note": "You want a monarch."
+    "note": "You would have a king or queen as head of state."
    },
    {
     "all": [
@@ -2580,7 +2544,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.07": [
@@ -2593,7 +2557,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -2639,7 +2603,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -2651,7 +2615,7 @@
       ]
      }
     ],
-    "note": "You want a monarch."
+    "note": "You would have a king or queen as head of state."
    },
    {
     "all": [
@@ -2662,7 +2626,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.08": [
@@ -2675,7 +2639,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -2708,7 +2672,7 @@
       ]
      }
     ],
-    "note": "You want unions to run whole industries."
+    "note": "You would give the final say in large companies to unions that run the whole industry."
    },
    {
     "all": [
@@ -2719,7 +2683,7 @@
       ]
      }
     ],
-    "note": "You want markets to decide what gets made."
+    "note": "You want market prices to be the main way of deciding what gets made."
    },
    {
     "all": [
@@ -2730,7 +2694,7 @@
       ]
      }
     ],
-    "note": "You would have government set the rules and leave industries alone."
+    "note": "You would have government set the same basic rules for every industry and do nothing more."
    },
    {
     "all": [
@@ -2741,7 +2705,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people."
+    "note": "You would limit government to protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -2774,7 +2738,7 @@
       ]
      }
     ],
-    "note": "Other parties could win and replace the party in power."
+    "note": "In the system you have in mind, other parties could win and replace the party in power."
    },
    {
     "all": [
@@ -2797,7 +2761,7 @@
       ]
      }
     ],
-    "note": "You would make a president obey the legislature."
+    "note": "You say a president must obey when the legislature lawfully blocks an order."
    },
    {
     "all": [
@@ -2808,7 +2772,7 @@
       ]
      }
     ],
-    "note": "You would make a president obey the highest court."
+    "note": "You say a president must obey when the highest court rules against an order."
    },
    {
     "all": [
@@ -2820,7 +2784,7 @@
       ]
      }
     ],
-    "note": "You want a monarch."
+    "note": "You would have a king or queen as head of state."
    },
    {
     "all": [
@@ -2831,7 +2795,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.09": [
@@ -2846,7 +2810,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy owned by government, by communities or by no one."
+    "note": "You want government, community trusts or no one at all to own most of the economy."
    },
    {
     "all": [
@@ -2857,7 +2821,7 @@
       ]
      }
     ],
-    "note": "You see most people relying on a paycheck as normal."
+    "note": "You say it is normal for most people to need a paycheck from an employer."
    }
   ],
   "ECON.10": [
@@ -2870,7 +2834,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -2903,7 +2867,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -2914,7 +2878,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -2925,7 +2889,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -2937,7 +2901,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -2960,7 +2924,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.11": [
@@ -2973,7 +2937,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -3006,7 +2970,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -3017,7 +2981,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -3028,7 +2992,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -3040,7 +3004,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -3063,7 +3027,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.12": [
@@ -3076,7 +3040,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -3109,7 +3073,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -3120,7 +3084,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -3131,7 +3095,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -3143,7 +3107,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -3166,7 +3130,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    }
   ],
   "ECON.13": [
@@ -3179,7 +3143,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -3212,7 +3176,7 @@
       ]
      }
     ],
-    "note": "You would have government require a shared moral ideal."
+    "note": "You would have government enforce a way of life through law."
    },
    {
     "all": [
@@ -3224,7 +3188,7 @@
       ]
      }
     ],
-    "note": "You say the rent from land belongs to the community."
+    "note": "You say the rent from land itself should go to the whole community, not to the landowner."
    },
    {
     "all": [
@@ -3236,7 +3200,7 @@
       ]
      }
     ],
-    "note": "You would have government narrow income gaps."
+    "note": "You say narrowing income gaps should be a goal of public policy."
    },
    {
     "all": [
@@ -3247,7 +3211,7 @@
       ]
      }
     ],
-    "note": "You would raise most taxes from land."
+    "note": "You would make a tax on the value of land the main source of government revenue."
    },
    {
     "all": [
@@ -3258,7 +3222,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -3269,7 +3233,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -3281,7 +3245,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -3304,7 +3268,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -3315,7 +3279,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -3332,7 +3296,7 @@
       ]
      }
     ],
-    "note": "You would have government guarantee services with tax money."
+    "note": "You would have government use tax money to make sure a struggling family still has things like medical care, school or food."
    }
   ],
   "ECON.14": [
@@ -3358,7 +3322,7 @@
       ]
      }
     ],
-    "note": "You want a workers’ government that faces no competing party."
+    "note": "You would have a workers’ government stay in power, with no competing parties, until the change is complete."
    },
    {
     "all": [
@@ -3369,7 +3333,7 @@
       ]
      }
     ],
-    "note": "You would use a workers’ government to change the economy."
+    "note": "You would support a workers’ government taking power to change the economy, without competing parties."
    }
   ],
   "ECON.16": [
@@ -3387,7 +3351,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -3422,7 +3386,7 @@
       ]
      }
     ],
-    "note": "You would not allow owners who don’t work in the business."
+    "note": "You would ban businesses owned by people who don’t work in them."
    },
    {
     "all": [
@@ -3438,7 +3402,7 @@
       ]
      }
     ],
-    "note": "You want most of the economy outside private ownership."
+    "note": "You would have cooperatives, communities or government own most of the economy, or no one at all."
    },
    {
     "all": [
@@ -3472,7 +3436,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -3485,7 +3449,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -3497,7 +3461,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -3532,7 +3496,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -3543,7 +3507,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ],
   "OUT.02": [
@@ -3556,7 +3520,7 @@
       ]
      }
     ],
-    "note": "You would use some land intensively to spare the rest."
+    "note": "You would fit farms, cities and power plants into less space so more land stays wild."
    },
    {
     "all": [
@@ -3594,7 +3558,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "OUT.04": [
@@ -3620,7 +3584,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -3654,7 +3618,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people, or to nothing."
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
    }
   ],
   "SOC.03": [
@@ -3667,7 +3631,7 @@
       ]
      }
     ],
-    "note": "You would not put fellow citizens first."
+    "note": "You say being a fellow citizen should make no difference to who gets help."
    },
    {
     "all": [
@@ -3679,7 +3643,7 @@
       ]
      }
     ],
-    "note": "You would let long-term residents become citizens."
+    "note": "You would let people who have lived here lawfully for ten years become citizens."
    },
    {
     "all": [
@@ -3690,7 +3654,7 @@
       ]
      }
     ],
-    "note": "You would make room for the customs of long-settled minorities."
+    "note": "You would have schools and workplaces make room for the customs of long-settled communities."
    },
    {
     "all": [
@@ -3701,7 +3665,7 @@
       ]
      }
     ],
-    "note": "You would make room for newcomers’ customs."
+    "note": "You would have schools and workplaces make room for newcomers’ customs."
    },
    {
     "all": [
@@ -3713,7 +3677,7 @@
       ]
      }
     ],
-    "note": "You would not keep the country for people born here."
+    "note": "You disagreed that only people born in the US should be allowed to live here permanently."
    },
    {
     "all": [
@@ -3724,7 +3688,7 @@
       ]
      }
     ],
-    "note": "You would let specialists, not voters, set the country’s goals."
+    "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
    }
   ],
   "SOC.04": [
@@ -3737,7 +3701,7 @@
       ]
      }
     ],
-    "note": "You would limit government to protecting people."
+    "note": "You would limit government to protecting people from force and fraud and settling disputes."
    },
    {
     "all": [
@@ -3749,7 +3713,7 @@
       ]
      }
     ],
-    "note": "You would let the party in power decide who may run against it, or allow no one."
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    },
    {
     "all": [
@@ -3762,7 +3726,7 @@
       ]
      }
     ],
-    "note": "Other parties could not win power."
+    "note": "In the system you have in mind, other parties could not win power through a national election."
    },
    {
     "all": [
@@ -3774,7 +3738,7 @@
       ]
      }
     ],
-    "note": "You would let election rules keep the party in power or make it very hard to beat."
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat."
    },
    {
     "all": [
@@ -3809,7 +3773,7 @@
       ]
      }
     ],
-    "note": "You would give the head of state the final word."
+    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -3820,7 +3784,7 @@
       ]
      }
     ],
-    "note": "The movement would never have to face an election."
+    "note": "You say a movement that changed the system should not have to face an election."
    }
   ]
  },
@@ -3857,7 +3821,7 @@
       ]
      }
     ],
-    "note": "You say no government has a right to make people follow its laws."
+    "note": "You say no government has a right to rule people who never agreed to it."
    }
   ],
   "AUTH.AUTH": [
@@ -3881,7 +3845,7 @@
       ]
      }
     ],
-    "note": "You prefer free elections even at the price of safety and income."
+    "note": "You say a country with free elections has the better system, even if it is poorer and less safe."
    }
   ],
   "AUTH.CD": [
@@ -3916,7 +3880,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -3938,7 +3902,7 @@
       ]
      }
     ],
-    "note": "You would put religious law above civil law."
+    "note": "You would give religious authorities the last word when a religious ruling conflicts with civil law."
    },
    {
     "all": [
@@ -3963,7 +3927,7 @@
       ]
      }
     ],
-    "note": "You would leave a rigged map in place and leave the drawing to lawmakers."
+    "note": "You would not have a court throw out a map drawn to keep one party in control, and you would have lawmakers draw the maps."
    },
    {
     "all": [
@@ -3974,7 +3938,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -3986,7 +3950,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -3998,7 +3962,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "AUTH.CIV": [
@@ -4022,7 +3986,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -4033,7 +3997,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -4045,7 +4009,7 @@
       ]
      }
     ],
-    "note": "You would outlaw a peaceful group because of its aims."
+    "note": "You would not let a peaceful group keep organizing to replace the Constitution."
    },
    {
     "all": [
@@ -4057,19 +4021,7 @@
       ]
      }
     ],
-    "note": "You would outlaw a peaceful group because of its aims."
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/terror-review",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "You would hold a terrorism suspect without a judge’s review."
+    "note": "You would not let a peaceful group keep organizing to replace the Constitution."
    },
    {
     "all": [
@@ -4080,7 +4032,7 @@
       ]
      }
     ],
-    "note": "You would let police search a home on their own decision."
+    "note": "You would let police search a home without a judge’s approval."
    }
   ],
   "AUTH.CL": [
@@ -4115,7 +4067,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -4126,7 +4078,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -4137,7 +4089,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -4160,7 +4112,7 @@
       ]
      }
     ],
-    "note": "A religious council could overrule elected lawmakers."
+    "note": "You would like a council of religious scholars that can block new laws."
    },
    {
     "all": [
@@ -4171,7 +4123,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -4183,7 +4135,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "AUTH.CM": [
@@ -4221,7 +4173,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    }
   ],
   "AUTH.DD": [
@@ -4234,7 +4186,7 @@
       ]
      }
     ],
-    "note": "You would let Congress pass again what voters rejected."
+    "note": "You would let Congress pass a new version of a law that voters rejected."
    }
   ],
   "AUTH.EA": [
@@ -4258,7 +4210,7 @@
       ]
      }
     ],
-    "note": "You prefer free elections even at the price of safety and income."
+    "note": "You say a country with free elections has the better system, even if it is poorer and less safe."
    }
   ],
   "AUTH.FAS": [
@@ -4293,7 +4245,7 @@
       ]
      }
     ],
-    "note": "You would let officials stop a political speaker only for danger."
+    "note": "You would let officials stop a political speaker only for danger or disruption."
    },
    {
     "all": [
@@ -4304,7 +4256,7 @@
       ]
      }
     ],
-    "note": "You say no government has a right to make people follow its laws."
+    "note": "You say no government has a right to rule people who never agreed to it."
    },
    {
     "all": [
@@ -4316,7 +4268,7 @@
       ]
      }
     ],
-    "note": "You would protect newspapers that attack the nation’s history."
+    "note": "You would leave newspapers free to attack the country’s history, even if national unity suffers."
    },
    {
     "all": [
@@ -4328,7 +4280,7 @@
       ]
      }
     ],
-    "note": "You would not let the nation draft its people, even in a major war."
+    "note": "You would not let the government draft adults, even in a major war."
    },
    {
     "all": [
@@ -4339,7 +4291,7 @@
       ]
      }
     ],
-    "note": "You prefer free elections even at the price of safety and income."
+    "note": "You say a country with free elections has the better system, even if it is poorer and less safe."
    },
    {
     "all": [
@@ -4350,7 +4302,7 @@
       ]
      }
     ],
-    "note": "You put workers abroad ahead of an American company."
+    "note": "You say American workers should side with strikers in Mexico over their own American employer."
    }
   ],
   "AUTH.HUM": [
@@ -4364,7 +4316,7 @@
       ]
      }
     ],
-    "note": "You would use force abroad only to defend the US or its allies."
+    "note": "You say the US may use force abroad only to defend itself, or itself and its allies."
    },
    {
     "all": [
@@ -4375,7 +4327,7 @@
       ]
      }
     ],
-    "note": "You hold that sovereignty settles the matter."
+    "note": "You say a country’s right to run itself rules out invading, even to stop mass killing."
    }
   ],
   "AUTH.LL": [
@@ -4388,7 +4340,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -4399,7 +4351,7 @@
       ]
      }
     ],
-    "note": "You would give the first family the land outright."
+    "note": "You would give a family that clears unowned land full ownership of it."
    }
   ],
   "AUTH.MIN": [
@@ -4423,7 +4375,7 @@
       ]
      }
     ],
-    "note": "You would tax for a clinic, though only as a rare exception."
+    "note": "You would raise taxes to keep a town’s only clinic open, though only as a rare exception."
    },
    {
     "all": [
@@ -4435,7 +4387,7 @@
       ]
      }
     ],
-    "note": "You want law or taxes to guarantee parental leave."
+    "note": "You want paid time off for new parents guaranteed by a tax or by law."
    },
    {
     "all": [
@@ -4449,7 +4401,7 @@
       ]
      }
     ],
-    "note": "You would have the law decide who sits on company boards."
+    "note": "You would have the law set a rule on workers’ seats on company boards."
    },
    {
     "all": [
@@ -4463,7 +4415,7 @@
       ]
      }
     ],
-    "note": "You would have government guarantee services beyond protection."
+    "note": "You would have government make sure a struggling family still has things like routine medical care, child care or a home."
    },
    {
     "all": [
@@ -4480,7 +4432,7 @@
       ]
      }
     ],
-    "note": "You would have government run some businesses."
+    "note": "You would have government own and run some services or industries, such as water, hospitals or banks."
    }
   ],
   "AUTH.MOR": [
@@ -4504,7 +4456,7 @@
       ]
      }
     ],
-    "note": "You count immorality as a reason, but not as enough by itself."
+    "note": "You say immorality can count as a reason for a ban, but is not enough by itself."
    }
   ],
   "AUTH.OP": [
@@ -4528,7 +4480,7 @@
       ]
      }
     ],
-    "note": "You say no government has a right to make people follow its laws."
+    "note": "You say no government has a right to rule people who never agreed to it."
    },
    {
     "all": [
@@ -4539,7 +4491,7 @@
       ]
      }
     ],
-    "note": "You prefer free elections even at the price of safety and income."
+    "note": "You say a country with free elections has the better system, even if it is poorer and less safe."
    }
   ],
   "AUTH.PA": [
@@ -4552,7 +4504,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -4575,7 +4527,7 @@
       ]
      }
     ],
-    "note": "You would let today’s government draft people to fight."
+    "note": "You would let the government draft adults in a major war."
    }
   ],
   "AUTH.PAT": [
@@ -4625,7 +4577,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -4647,7 +4599,7 @@
       ]
      }
     ],
-    "note": "You would stop Congress from restoring a law that voters rejected."
+    "note": "You would let Congress bring back a law that voters rejected only if voters approve."
    },
    {
     "all": [
@@ -4672,7 +4624,7 @@
       ]
      }
     ],
-    "note": "You would leave a rigged map in place and leave the drawing to lawmakers."
+    "note": "You would not have a court throw out a map drawn to keep one party in control, and you would have lawmakers draw the maps."
    },
    {
     "all": [
@@ -4683,7 +4635,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -4695,7 +4647,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -4707,7 +4659,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "AUTH.REP": [
@@ -4720,7 +4672,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    }
   ],
   "AUTH.RES": [
@@ -4734,7 +4686,7 @@
       ]
      }
     ],
-    "note": "You would strike a country that has not attacked anyone."
+    "note": "You say the US may use force to destroy a hostile country’s weapons program before it attacks anyone."
    },
    {
     "all": [
@@ -4745,7 +4697,7 @@
       ]
      }
     ],
-    "note": "You would strike the group’s bases to protect trade."
+    "note": "You would have the US strike the bases of a group that attacks cargo ships."
    }
   ],
   "AUTH.REST": [
@@ -4758,7 +4710,7 @@
       ]
      }
     ],
-    "note": "You would still give the usual sentence after full repair."
+    "note": "You would give a burglar the usual sentence even after he has made it right with his neighbor."
    }
   ],
   "AUTH.RET": [
@@ -4771,7 +4723,7 @@
       ]
      }
     ],
-    "note": "You would close the case after full repair."
+    "note": "You would close a burglary case once the young man has made it right with his neighbor."
    }
   ],
   "AUTH.RL": [
@@ -4787,7 +4739,7 @@
       ]
      }
     ],
-    "note": "You would have the law decide who sits on company boards."
+    "note": "You would have the law set a rule on workers’ seats on company boards."
    },
    {
     "all": [
@@ -4801,7 +4753,7 @@
       ]
      }
     ],
-    "note": "You would have government guarantee services beyond protection."
+    "note": "You would have government make sure a struggling family still has things like routine medical care, child care or a home."
    }
   ],
   "AUTH.SEC": [
@@ -4822,7 +4774,7 @@
       ]
      }
     ],
-    "note": "You would keep one faith’s display and not the other’s."
+    "note": "You would let a town keep paying for one religion’s holiday display, but not for another’s."
    },
    {
     "all": [
@@ -4841,7 +4793,7 @@
       ]
      }
     ],
-    "note": "You would keep one faith’s display and not the other’s."
+    "note": "You would let a town keep paying for one religion’s holiday display, but not for another’s."
    }
   ],
   "AUTH.SL": [
@@ -4876,7 +4828,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    },
    {
     "all": [
@@ -4887,7 +4839,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -4909,7 +4861,7 @@
       ]
      }
     ],
-    "note": "You call it good advice that the husband have the final say."
+    "note": "You say it is good advice for any marriage that the husband gets the final say."
    },
    {
     "all": [
@@ -4920,7 +4872,7 @@
       ]
      }
     ],
-    "note": "You would leave a town’s only clinic to private help."
+    "note": "You would not raise taxes to keep a town’s only clinic open. You would leave it to residents, charities and businesses."
    },
    {
     "all": [
@@ -4932,7 +4884,7 @@
       ]
      }
     ],
-    "note": "A religious council could overrule elected lawmakers."
+    "note": "You would like a council of religious scholars that can block new laws."
    },
    {
     "all": [
@@ -4943,7 +4895,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -4955,7 +4907,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "AUTH.THEO": [
@@ -4979,7 +4931,7 @@
       ]
      }
     ],
-    "note": "You say no government has a right to make people follow its laws."
+    "note": "You say no government has a right to rule people who never agreed to it."
    },
    {
     "all": [
@@ -4991,7 +4943,7 @@
       ]
      }
     ],
-    "note": "You want religious rules to prevail, but not through a council like this."
+    "note": "You do not want a council of religious scholars that can block new laws."
    }
   ],
   "CULT.01": [
@@ -5039,7 +4991,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5061,7 +5013,7 @@
       ]
      }
     ],
-    "note": "You see no reason to keep an institution because it has lasted."
+    "note": "You say lasting a long time is no reason to keep an institution."
    },
    {
     "all": [
@@ -5073,7 +5025,7 @@
       ]
      }
     ],
-    "note": "A religious council could overrule elected lawmakers."
+    "note": "You would like a council of religious scholars that can block new laws."
    },
    {
     "all": [
@@ -5084,7 +5036,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -5096,7 +5048,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -5108,7 +5060,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "CULT.03": [
@@ -5157,7 +5109,7 @@
       ]
      }
     ],
-    "note": "You would have the US follow a trade ruling it voted against."
+    "note": "You say the US should have to follow a trade rule it voted against, after agreeing to majority votes."
    },
    {
     "all": [
@@ -5180,7 +5132,7 @@
       ]
      }
     ],
-    "note": "You count a citizen as fully American without sharing the culture."
+    "note": "You say a citizen who does his part is fully American, even if he keeps the customs of another country."
    },
    {
     "all": [
@@ -5191,7 +5143,7 @@
       ]
      }
     ],
-    "note": "You put workers abroad ahead of an American company."
+    "note": "You say American workers should side with strikers in Mexico over their own American employer."
    }
   ],
   "CULT.05": [
@@ -5204,7 +5156,7 @@
       ]
      }
     ],
-    "note": "You find the claim from ancestry the strongest."
+    "note": "Of three people who say they are American, you found the strongest claim in the one whose ancestors were early European settlers."
    },
    {
     "all": [
@@ -5216,7 +5168,7 @@
       ]
      }
     ],
-    "note": "You would favor immigrants of the historic majority’s ethnic background."
+    "note": "You would have immigration officials give priority to people of the historic majority’s ethnic background."
    }
   ],
   "CULT.06": [
@@ -5229,7 +5181,7 @@
       ]
      }
     ],
-    "note": "You put workers abroad ahead of an American company."
+    "note": "You say American workers should side with strikers in Mexico over their own American employer."
    }
   ],
   "CULT.07": [
@@ -5242,7 +5194,7 @@
       ]
      }
     ],
-    "note": "You find the claim from ancestry the strongest."
+    "note": "Of three people who say they are American, you found the strongest claim in the one whose ancestors were early European settlers."
    },
    {
     "all": [
@@ -5264,7 +5216,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5287,7 +5239,7 @@
       ]
      }
     ],
-    "note": "You would favor immigrants of the historic majority’s ethnic background."
+    "note": "You would have immigration officials give priority to people of the historic majority’s ethnic background."
    },
    {
     "all": [
@@ -5299,7 +5251,7 @@
       ]
      }
     ],
-    "note": "A religious council could overrule elected lawmakers."
+    "note": "You would like a council of religious scholars that can block new laws."
    },
    {
     "all": [
@@ -5310,7 +5262,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -5329,7 +5281,7 @@
       ]
      }
     ],
-    "note": "You would keep one faith’s display and not the other’s."
+    "note": "You would let a town keep paying for one religion’s holiday display, but not for another’s."
    },
    {
     "all": [
@@ -5341,7 +5293,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "CULT.09": [
@@ -5355,7 +5307,33 @@
       ]
      }
     ],
-    "note": "You would let the US veto a decision it had agreed to follow."
+    "note": "You would let the US veto a majority vote, even after agreeing to follow such votes."
+   },
+   {
+    "all": [
+     {
+      "slot": "C4a.b/Common/1",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You did not agree that voting rights should be equal whatever a person’s race."
+   }
+  ],
+  "CULT.10": [
+   {
+    "all": [
+     {
+      "slot": "C4a.b/Common/1",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You did not agree that voting rights should be equal whatever a person’s race."
    }
   ],
   "ECON.03": [
@@ -5390,7 +5368,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5412,7 +5390,7 @@
       ]
      }
     ],
-    "note": "You would leave a town’s only clinic to private help."
+    "note": "You would not raise taxes to keep a town’s only clinic open. You would leave it to residents, charities and businesses."
    },
    {
     "all": [
@@ -5423,7 +5401,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -5435,7 +5413,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -5446,7 +5424,7 @@
       ]
      }
     ],
-    "note": "You would move past the mixed economy to social ownership."
+    "note": "You would move large companies into public or worker ownership, even when a mixed economy is working well."
    },
    {
     "all": [
@@ -5458,7 +5436,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "ECON.04": [
@@ -5493,7 +5471,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5515,7 +5493,7 @@
       ]
      }
     ],
-    "note": "You would leave a town’s only clinic to private help."
+    "note": "You would not raise taxes to keep a town’s only clinic open. You would leave it to residents, charities and businesses."
    },
    {
     "all": [
@@ -5526,7 +5504,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -5538,7 +5516,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -5549,7 +5527,7 @@
       ]
      }
     ],
-    "note": "You would change who owns large companies only if problems return."
+    "note": "You would change who owns large companies only if serious problems come back."
    },
    {
     "all": [
@@ -5561,7 +5539,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "ECON.06": [
@@ -5574,7 +5552,7 @@
       ]
      }
     ],
-    "note": "You put the American company ahead of workers abroad."
+    "note": "You say American workers should side with their American employer over strikers in Mexico."
    }
   ],
   "ECON.07": [
@@ -5587,7 +5565,7 @@
       ]
      }
     ],
-    "note": "You put the American company ahead of workers abroad."
+    "note": "You say American workers should side with their American employer over strikers in Mexico."
    }
   ],
   "ECON.08": [
@@ -5600,7 +5578,7 @@
       ]
      }
     ],
-    "note": "The society you ultimately want still has a government."
+    "note": "The society you ultimately want would still have a government that can make people follow its laws."
    },
    {
     "all": [
@@ -5611,7 +5589,7 @@
       ]
      }
     ],
-    "note": "You would let officials stop a political speaker only for danger."
+    "note": "You would let officials stop a political speaker only for danger or disruption."
    },
    {
     "all": [
@@ -5622,7 +5600,7 @@
       ]
      }
     ],
-    "note": "You put the American company ahead of workers abroad."
+    "note": "You say American workers should side with their American employer over strikers in Mexico."
    }
   ],
   "ECON.10": [
@@ -5635,7 +5613,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -5658,7 +5636,7 @@
       ]
      }
     ],
-    "note": "You would let today’s government draft people to fight."
+    "note": "You would let the government draft adults in a major war."
    },
    {
     "all": [
@@ -5669,7 +5647,7 @@
       ]
      }
     ],
-    "note": "You put the American company ahead of workers abroad."
+    "note": "You say American workers should side with their American employer over strikers in Mexico."
    }
   ],
   "ECON.11": [
@@ -5682,7 +5660,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -5705,7 +5683,7 @@
       ]
      }
     ],
-    "note": "You would let today’s government draft people to fight."
+    "note": "You would let the government draft adults in a major war."
    }
   ],
   "ECON.12": [
@@ -5718,7 +5696,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -5741,7 +5719,7 @@
       ]
      }
     ],
-    "note": "You would let today’s government draft people to fight."
+    "note": "You would let the government draft adults in a major war."
    }
   ],
   "ECON.13": [
@@ -5766,7 +5744,7 @@
       ]
      }
     ],
-    "note": "You would let today’s government draft people to fight."
+    "note": "You would let the government draft adults in a major war."
    },
    {
     "all": [
@@ -5778,7 +5756,7 @@
       ]
      }
     ],
-    "note": "You want law or taxes to guarantee parental leave."
+    "note": "You want paid time off for new parents guaranteed by a tax or by law."
    },
    {
     "all": [
@@ -5789,7 +5767,7 @@
       ]
      }
     ],
-    "note": "You would spend tax money on a power plant."
+    "note": "You would have taxpayers help pay for a company’s nuclear plant."
    },
    {
     "all": [
@@ -5803,7 +5781,7 @@
       ]
      }
     ],
-    "note": "You would have the law decide who sits on company boards."
+    "note": "You would have the law set a rule on workers’ seats on company boards."
    },
    {
     "all": [
@@ -5820,7 +5798,7 @@
       ]
      }
     ],
-    "note": "You would have government run some businesses."
+    "note": "You would have government own and run some services or industries, such as water, hospitals or banks."
    }
   ],
   "ECON.15": [
@@ -5844,7 +5822,7 @@
       ]
      }
     ],
-    "note": "You would give the first family the land outright."
+    "note": "You would give a family that clears unowned land full ownership of it."
    }
   ],
   "ECON.16": [
@@ -5892,7 +5870,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5914,7 +5892,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -5926,7 +5904,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -5938,7 +5916,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ],
   "OUT.01": [
@@ -5962,7 +5940,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -5973,7 +5951,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -5996,7 +5974,7 @@
       ]
      }
     ],
-    "note": "You would let the US veto a decision it had agreed to follow."
+    "note": "You would let the US veto a majority vote, even after agreeing to follow such votes."
    },
    {
     "all": [
@@ -6007,7 +5985,7 @@
       ]
      }
     ],
-    "note": "You call it good advice that the husband have the final say."
+    "note": "You say it is good advice for any marriage that the husband gets the final say."
    },
    {
     "all": [
@@ -6018,7 +5996,7 @@
       ]
      }
     ],
-    "note": "You would keep the coal plant running."
+    "note": "You would keep an old coal plant running to save its 400 jobs and hold rates steady."
    },
    {
     "all": [
@@ -6029,7 +6007,7 @@
       ]
      }
     ],
-    "note": "You would not require the cleanup because of its cost."
+    "note": "You would not require a chemical plant to cut its river pollution, because of the cost."
    }
   ],
   "OUT.03": [
@@ -6042,7 +6020,7 @@
       ]
      }
     ],
-    "note": "You would keep the coal plant running."
+    "note": "You would keep an old coal plant running to save its 400 jobs and hold rates steady."
    },
    {
     "all": [
@@ -6053,7 +6031,7 @@
       ]
      }
     ],
-    "note": "You would not require the cleanup because of its cost."
+    "note": "You would not require a chemical plant to cut its river pollution, because of the cost."
    }
   ],
   "OUT.04": [
@@ -6067,7 +6045,7 @@
       ]
      }
     ],
-    "note": "You say only vital human needs outweigh nature."
+    "note": "You say lasting damage to nature is wrong unless it meets a vital need, such as food or shelter."
    },
    {
     "all": [
@@ -6078,7 +6056,7 @@
       ]
      }
     ],
-    "note": "You say growth should not be a goal."
+    "note": "You say economic growth should not be a goal at all."
    }
   ],
   "OUT.08": [
@@ -6091,7 +6069,7 @@
       ]
      }
     ],
-    "note": "You prefer a break with the constitution."
+    "note": "You would most like people to change the system by breaking with the constitution."
    }
   ],
   "OUT.10": [
@@ -6112,7 +6090,7 @@
       ]
      }
     ],
-    "note": "You would break with the constitution only once elections are gone."
+    "note": "You say going outside the constitution could be justified after elections are canceled, but not against an elected government."
    }
   ],
   "SOC.01": [
@@ -6125,7 +6103,7 @@
       ]
      }
     ],
-    "note": "You would let government stop adults just to protect them from themselves."
+    "note": "You would let government stop adults from taking risks, just to protect them."
    }
   ],
   "SOC.02": [
@@ -6186,7 +6164,7 @@
       ]
      }
     ],
-    "note": "You would let immorality alone justify a ban."
+    "note": "You say immorality is reason enough by itself to ban something."
    },
    {
     "all": [
@@ -6197,7 +6175,7 @@
       ]
      }
     ],
-    "note": "You would keep most new parties off the ballot."
+    "note": "You would let only parties that already have wide support run, even if that keeps most new ones out."
    },
    {
     "all": [
@@ -6219,7 +6197,7 @@
       ]
      }
     ],
-    "note": "You call it good advice that the husband have the final say."
+    "note": "You say it is good advice for any marriage that the husband gets the final say."
    },
    {
     "all": [
@@ -6230,7 +6208,7 @@
       ]
      }
     ],
-    "note": "You would leave a town’s only clinic to private help."
+    "note": "You would not raise taxes to keep a town’s only clinic open. You would leave it to residents, charities and businesses."
    },
    {
     "all": [
@@ -6241,7 +6219,7 @@
       ]
      }
     ],
-    "note": "You would prefer a safe, prosperous country where no other party may win."
+    "note": "You say a safe, prosperous country where no other party may win has the better system."
    },
    {
     "all": [
@@ -6253,7 +6231,7 @@
       ]
      }
     ],
-    "note": "You could justify replacing a fairly elected government outside the constitution."
+    "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    },
    {
     "all": [
@@ -6265,7 +6243,7 @@
       ]
      }
     ],
-    "note": "The movement could delay or soften an election it would lose."
+    "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
   ]
  },
@@ -6288,7 +6266,7 @@
       ]
      }
     ],
-    "note": "A full match needs government to pay in both cases: the student’s college and the tenant’s lawyer."
+    "note": "A full match needs you to agree that government has a duty to help in both cases: paying for the student’s college and for the tenant’s lawyer."
    }
   ],
   "ECON.13": [
@@ -6302,7 +6280,7 @@
       ]
      }
     ],
-    "note": "A full match needs agreement that force is only for stopping or punishing violence, theft or fraud."
+    "note": "A full match needs you to agree that force is only for stopping or punishing violence, theft or fraud."
    }
   ],
   "AUTH.MOR": [
@@ -6316,7 +6294,7 @@
       ]
      }
     ],
-    "note": "A full match needs immorality to be enough in the second case too."
+    "note": "A full match needs you to say that immorality alone is reason enough in the second case too, the ban on pornography."
    }
   ],
   "AUTH.PER": [
@@ -6329,7 +6307,7 @@
       ]
      }
     ],
-    "note": "A full match needs the leader to choose the top officials too."
+    "note": "A full match also needs you to give the leader the final say on who gets the top government jobs."
    }
   ]
  },
@@ -6572,16 +6550,15 @@
   [
    "AUTH.ABS",
    "AUTH.CL",
-   "One gives rulers or planners very wide power. The other limits government.",
+   "One gives rulers very wide power. The other keeps government within tight limits.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.c/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.ABS",
    "AUTH.CM",
-   "One monarch has the final word. The other is bound by a constitution.",
+   "One gives a monarch the final word. The other has a monarch who must obey a constitution.",
    [
     "S5b.c/Common/1"
    ]
@@ -6589,10 +6566,9 @@
   [
    "AUTH.ABS",
    "AUTH.CON",
-   "One puts rulers beyond any court. The other depends on limits that can be enforced.",
+   "One puts rulers beyond the reach of any court. The other needs limits that a court can enforce.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.c/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
@@ -6606,10 +6582,9 @@
   [
    "AUTH.ABS",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6625,8 +6600,7 @@
    "AUTH.REP",
    "One leaves rulers unchecked. The other protects people from unchecked power.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.c/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
@@ -6674,8 +6648,7 @@
    "ECON.06",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6683,8 +6656,7 @@
    "ECON.07",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6692,44 +6664,39 @@
    "ECON.08",
    "One keeps a monarch. The other wants a society without classes.",
    [
-    "S5b.b/Common/1",
-    "S5b.c/Common/1"
+    "S5b.b/Common/1"
    ]
   ],
   [
    "AUTH.ABS",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.ABS",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.ABS",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.ABS",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5b.c/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6759,7 +6726,7 @@
   [
    "AUTH.AUTH",
    "AUTH.CL",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -6767,10 +6734,9 @@
   [
    "AUTH.AUTH",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6786,17 +6752,15 @@
    "AUTH.REP",
    "One leaves rulers unchecked. The other protects people from unchecked power.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5a.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.AUTH",
    "AUTH.SL",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
-    "S5a.c/Common/1",
-    "S5a.a/Common/1"
+    "S5a.c/Common/1"
    ]
   ],
   [
@@ -6834,37 +6798,33 @@
   [
    "AUTH.AUTH",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.AUTH",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.AUTH",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.AUTH",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -6958,7 +6918,7 @@
   [
    "AUTH.CIV",
    "AUTH.FAS",
-   "One suppresses rivals. The other protects unpopular political speech.",
+   "One would silence its political rivals. The other protects unpopular political speech.",
    [
     "S2.a/Common/1"
    ]
@@ -6966,10 +6926,9 @@
   [
    "AUTH.CIV",
    "AUTH.OP",
-   "One suppresses rivals. The other protects unpopular political speech.",
+   "One would silence its political rivals. The other protects unpopular political speech.",
    [
-    "S2.a/Common/1",
-    "S5a.a/Common/1"
+    "S2.a/Common/1"
    ]
   ],
   [
@@ -6977,14 +6936,13 @@
    "ECON.08",
    "They disagree on whether one movement should be guaranteed the leading role.",
    [
-    "S5a.e/Common/1",
-    "S2.a/Common/1"
+    "S5a.e/Common/1"
    ]
   ],
   [
    "AUTH.CL",
    "AUTH.EA",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -6992,34 +6950,31 @@
   [
    "AUTH.CL",
    "AUTH.FAS",
-   "One gives rulers or planners very wide power. The other limits government.",
+   "One gives rulers very wide power. The other keeps government within tight limits.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.CL",
    "AUTH.OP",
-   "One gives rulers or planners very wide power. The other limits government.",
+   "One gives rulers very wide power. The other keeps government within tight limits.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5a.d/D07b/one-party"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.CL",
    "AUTH.PA",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "S1.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "AUTH.THEO",
-   "One makes religious law binding. The other protects people from being forced.",
+   "One makes religious law binding on everyone. The other protects people from being forced to follow it.",
    [
     "C3b.a/Common/1"
    ]
@@ -7035,7 +6990,7 @@
   [
    "AUTH.CL",
    "ECON.04",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -7043,7 +6998,7 @@
   [
    "AUTH.CL",
    "ECON.05",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -7053,8 +7008,7 @@
    "ECON.06",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7062,59 +7016,53 @@
    "ECON.07",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.08",
-   "One gives rulers or planners very wide power. The other limits government.",
+   "One gives rulers very wide power. The other keeps government within tight limits.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "EC-01/Common/1/Detail"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.10",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.11",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.12",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-04/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.13",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-13/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.CL",
    "ECON.14",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -7122,7 +7070,7 @@
   [
    "AUTH.CL",
    "OUT.03",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -7130,7 +7078,7 @@
   [
    "AUTH.CM",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7140,8 +7088,7 @@
    "ECON.06",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "S5b.b/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7149,8 +7096,7 @@
    "ECON.07",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "S5b.b/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7164,7 +7110,7 @@
   [
    "AUTH.CM",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7172,7 +7118,7 @@
   [
    "AUTH.CM",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7180,7 +7126,7 @@
   [
    "AUTH.CM",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7188,7 +7134,7 @@
   [
    "AUTH.CM",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7196,19 +7142,17 @@
   [
    "AUTH.CON",
    "AUTH.FAS",
-   "They disagree on whether rulers are bound by law.",
+   "They disagree on whether rulers must obey the law.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.CON",
    "ECON.08",
-   "They disagree on whether rulers are bound by law.",
+   "They disagree on whether rulers must obey the law.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
@@ -7222,7 +7166,7 @@
   [
    "AUTH.EA",
    "AUTH.OP",
-   "One lets several parties run. The other lets one party hold office.",
+   "One lets several parties run for office. The other lets only one.",
    [
     "S5a.a/Common/1"
    ]
@@ -7230,10 +7174,9 @@
   [
    "AUTH.EA",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7247,10 +7190,9 @@
   [
    "AUTH.EA",
    "AUTH.SL",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
-    "S5a.c/Common/1",
-    "S5a.a/Common/1"
+    "S5a.c/Common/1"
    ]
   ],
   [
@@ -7288,37 +7230,33 @@
   [
    "AUTH.EA",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.EA",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.EA",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.EA",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7340,28 +7278,25 @@
   [
    "AUTH.FAS",
    "AUTH.LL",
-   "One puts the nation above everything. The other wants no classes, or very little government.",
+   "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
    [
-    "C8.a/D07b/nation-first",
-    "S1.d.labor/D07j/control"
+    "C8.a/D07b/nation-first"
    ]
   ],
   [
    "AUTH.FAS",
    "AUTH.MIN",
-   "One puts the nation above everything. The other wants no classes, or very little government.",
+   "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
    [
-    "C8.a/D07b/nation-first",
-    "S1.f/Common/1"
+    "C8.a/D07b/nation-first"
    ]
   ],
   [
    "AUTH.FAS",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7377,25 +7312,23 @@
    "AUTH.REP",
    "One leaves rulers unchecked. The other protects people from unchecked power.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5a.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.FAS",
    "AUTH.RL",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
    [
-    "EC-10/Common/1"
+    "C8.a/D07b/nation-first"
    ]
   ],
   [
    "AUTH.FAS",
    "AUTH.SL",
-   "One gives a single party control. The other protects people’s freedom to shape their lives.",
+   "One gives a single party control. The other protects people’s freedom to shape their own lives.",
    [
-    "S5a.d/D07b/one-party",
-    "S5a.a/Common/1"
+    "S5a.d/D07b/one-party"
    ]
   ],
   [
@@ -7417,7 +7350,7 @@
   [
    "AUTH.FAS",
    "CULT.09",
-   "One puts the nation above all. The other holds equal duties to outsiders or makes room for other cultures.",
+   "One puts the nation above all else. The other says we owe as much to outsiders, or makes room for other cultures.",
    [
     "BE-03/Common/1"
    ]
@@ -7425,9 +7358,8 @@
   [
    "AUTH.FAS",
    "CULT.10",
-   "One puts the nation above all. The other holds equal duties to outsiders or makes room for other cultures.",
+   "One puts the nation above all else. The other says we owe as much to outsiders, or makes room for other cultures.",
    [
-    "BE-03/Common/1",
     "BE-15/Clarify/1"
    ]
   ],
@@ -7468,44 +7400,39 @@
    "ECON.08",
    "One wants a national rebirth. The other wants workers of all countries to replace the system.",
    [
-    "C8.a/D07b/nation-first",
-    "S1.f/Common/1"
+    "C8.a/D07b/nation-first"
    ]
   ],
   [
    "AUTH.FAS",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.FAS",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.FAS",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.FAS",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7519,7 +7446,7 @@
   [
    "AUTH.FAS",
    "OUT.01",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -7527,7 +7454,7 @@
   [
    "AUTH.FAS",
    "SOC.03",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -7543,7 +7470,7 @@
   [
    "AUTH.INT",
    "AUTH.SOV",
-   "They disagree on whether international decisions should bind a country.",
+   "They disagree on whether a country should have to follow international decisions.",
    [
     "W1.a/D08/delegated"
    ]
@@ -7551,15 +7478,15 @@
   [
    "AUTH.LL",
    "AUTH.MOR",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
-    "S4.a/Common/1"
+    "S4.b/Common/1"
    ]
   ],
   [
    "AUTH.LL",
    "AUTH.PAT",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
     "S4.a/Common/1"
    ]
@@ -7567,16 +7494,15 @@
   [
    "AUTH.LL",
    "AUTH.RL",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "NEW/farm-land"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.LL",
    "AUTH.THEO",
-   "One makes religious law binding. The other protects people from being forced.",
+   "One makes religious law binding on everyone. The other protects people from being forced to follow it.",
    [
     "C3b.a/Common/1"
    ]
@@ -7584,37 +7510,33 @@
   [
    "AUTH.LL",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "NEW/farm-land"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "AUTH.MIN",
    "AUTH.MOR",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
-    "S4.a/Common/1",
-    "S1.f/Common/1"
+    "S4.b/Common/1"
    ]
   ],
   [
    "AUTH.MIN",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S1.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.MIN",
    "AUTH.PAT",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
-    "S4.a/Common/1",
-    "S1.f/Common/1"
+    "S4.a/Common/1"
    ]
   ],
   [
@@ -7628,7 +7550,7 @@
   [
    "AUTH.MIN",
    "AUTH.THEO",
-   "One makes religious law binding. The other protects people from being forced.",
+   "One makes religious law binding on everyone. The other protects people from being forced to follow it.",
    [
     "C3b.a/Common/1"
    ]
@@ -7692,16 +7614,15 @@
   [
    "AUTH.MIN",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S1.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.MIN",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7709,7 +7630,7 @@
   [
    "AUTH.MIN",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7717,10 +7638,9 @@
   [
    "AUTH.MIN",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S1.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7750,7 +7670,7 @@
   [
    "AUTH.MOR",
    "AUTH.PA",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
    ]
@@ -7758,9 +7678,8 @@
   [
    "AUTH.MOR",
    "AUTH.RL",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
-    "S4.a/Common/1",
     "S4.b/Common/1"
    ]
   ],
@@ -7775,7 +7694,7 @@
   [
    "AUTH.MOR",
    "ECON.10",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
    ]
@@ -7783,7 +7702,7 @@
   [
    "AUTH.MOR",
    "ECON.11",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
    ]
@@ -7791,7 +7710,7 @@
   [
    "AUTH.MOR",
    "ECON.12",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
    ]
@@ -7799,19 +7718,17 @@
   [
    "AUTH.MOR",
    "ECON.13",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.b/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.OP",
    "AUTH.PA",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7827,17 +7744,15 @@
    "AUTH.REP",
    "One leaves rulers unchecked. The other protects people from unchecked power.",
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5a.a/Common/1"
+    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
    "AUTH.OP",
    "AUTH.SL",
-   "One gives a single party control. The other protects people’s freedom to shape their lives.",
+   "One gives a single party control. The other protects people’s freedom to shape their own lives.",
    [
-    "S5a.d/D07b/one-party",
-    "S5a.a/Common/1"
+    "S5a.d/D07b/one-party"
    ]
   ],
   [
@@ -7875,37 +7790,33 @@
   [
    "AUTH.OP",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.OP",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.OP",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.OP",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "S5a.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -7919,7 +7830,7 @@
   [
    "AUTH.OP",
    "OUT.01",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -7927,7 +7838,7 @@
   [
    "AUTH.OP",
    "SOC.03",
-   "They disagree on whether voters can replace the rulers.",
+   "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
    ]
@@ -7943,16 +7854,15 @@
   [
    "AUTH.PA",
    "AUTH.PAT",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PA",
    "AUTH.PER",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -7968,7 +7878,7 @@
   [
    "AUTH.PA",
    "AUTH.SL",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -7976,16 +7886,15 @@
   [
    "AUTH.PA",
    "AUTH.THEO",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PA",
    "CULT.02",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8009,7 +7918,7 @@
   [
    "AUTH.PA",
    "ECON.03",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8017,7 +7926,7 @@
   [
    "AUTH.PA",
    "ECON.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8025,10 +7934,9 @@
   [
    "AUTH.PA",
    "ECON.08",
-   "They disagree on whether a workers’ government should rule during the change.",
+   "They disagree on whether a workers’ government should rule while the system is being changed.",
    [
-    "EC-24/Clarify/1",
-    "NEW/until-then"
+    "EC-24/Clarify/1"
    ]
   ],
   [
@@ -8042,7 +7950,7 @@
   [
    "AUTH.PA",
    "ECON.16",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8050,7 +7958,7 @@
   [
    "AUTH.PA",
    "ECON.17",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8058,16 +7966,15 @@
   [
    "AUTH.PA",
    "SOC.02",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "CU-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PA",
    "SOC.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8075,7 +7982,7 @@
   [
    "AUTH.PAT",
    "AUTH.RL",
-   "One lets government stop harmless choices. The other allows force only against force or fraud.",
+   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
    [
     "S4.a/Common/1"
    ]
@@ -8083,43 +7990,39 @@
   [
    "AUTH.PAT",
    "ECON.10",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PAT",
    "ECON.11",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PAT",
    "ECON.12",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PAT",
    "ECON.13",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "S4.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.PER",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -8127,7 +8030,7 @@
   [
    "AUTH.PER",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -8135,7 +8038,7 @@
   [
    "AUTH.PER",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -8143,7 +8046,7 @@
   [
    "AUTH.PER",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
    ]
@@ -8161,8 +8064,7 @@
    "CULT.05",
    "They disagree on whether some races rank above others.",
    [
-    "C4a.a/Common/1",
-    "C4a.b/Common/1"
+    "C4a.a/Common/1"
    ]
   ],
   [
@@ -8170,8 +8072,7 @@
    "CULT.07",
    "They disagree on whether some races rank above others.",
    [
-    "C4a.a/Common/1",
-    "C4a.b/Common/1"
+    "C4a.a/Common/1"
    ]
   ],
   [
@@ -8179,8 +8080,7 @@
    "CULT.09",
    "They disagree on whether some races rank above others.",
    [
-    "C4a.a/Common/1",
-    "BE-16/Common/1"
+    "C4a.a/Common/1"
    ]
   ],
   [
@@ -8188,8 +8088,7 @@
    "CULT.10",
    "They disagree on whether some races rank above others.",
    [
-    "C4a.a/Common/1",
-    "C4a.b/Common/1"
+    "C4a.a/Common/1"
    ]
   ],
   [
@@ -8197,8 +8096,7 @@
    "SOC.04",
    "They disagree on whether some races rank above others.",
    [
-    "C4a.a/Common/1",
-    "C4a.b/Common/1"
+    "C4a.a/Common/1"
    ]
   ],
   [
@@ -8236,7 +8134,7 @@
   [
    "AUTH.RL",
    "AUTH.SL",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
     "EC-10/Common/1"
    ]
@@ -8244,7 +8142,7 @@
   [
    "AUTH.RL",
    "AUTH.THEO",
-   "One makes religious law binding. The other protects people from being forced.",
+   "One makes religious law binding on everyone. The other protects people from being forced to follow it.",
    [
     "C3b.a/Common/1"
    ]
@@ -8252,7 +8150,7 @@
   [
    "AUTH.RL",
    "CULT.03",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
     "EC-10/Common/1"
    ]
@@ -8260,106 +8158,95 @@
   [
    "AUTH.RL",
    "ECON.03",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-13/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.04",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-01/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.05",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-04/D07b/main-recipient"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.06",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-04/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.07",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-01/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.08",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.10",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-04/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.11",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-06/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.12",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-04/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.14",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-01/Common/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "ECON.15",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
-    "EC-10/Common/1",
-    "EC-06/07/rent"
+    "EC-10/Common/1"
    ]
   ],
   [
    "AUTH.RL",
    "OUT.03",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
     "EC-10/Common/1"
    ]
@@ -8367,7 +8254,7 @@
   [
    "AUTH.RL",
    "SOC.04",
-   "One gives owners nearly complete control. The other shares or limits what they own.",
+   "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
     "EC-10/Common/1"
    ]
@@ -8383,7 +8270,7 @@
   [
    "AUTH.SL",
    "AUTH.THEO",
-   "One makes religious law binding. The other protects people from being forced.",
+   "One makes religious law binding on everyone. The other protects people from being forced to follow it.",
    [
     "C3b.a/Common/1"
    ]
@@ -8391,16 +8278,15 @@
   [
    "AUTH.SL",
    "ECON.08",
-   "One gives a single party control. The other protects people’s freedom to shape their lives.",
+   "One gives a single party control. The other protects people’s freedom to shape their own lives.",
    [
-    "S5a.d/D07b/one-party",
-    "S5a.a/Common/1"
+    "S5a.d/D07b/one-party"
    ]
   ],
   [
    "AUTH.SL",
    "ECON.10",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8408,7 +8294,7 @@
   [
    "AUTH.SL",
    "ECON.11",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8416,7 +8302,7 @@
   [
    "AUTH.SL",
    "ECON.12",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8424,7 +8310,7 @@
   [
    "AUTH.SL",
    "ECON.13",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -8442,8 +8328,7 @@
    "ECON.06",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -8451,8 +8336,7 @@
    "ECON.07",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -8466,37 +8350,33 @@
   [
    "AUTH.THEO",
    "ECON.10",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.THEO",
    "ECON.11",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.THEO",
    "ECON.12",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "AUTH.THEO",
    "ECON.13",
-   "One wants no government that can force people. The other is a form of such a government.",
+   "One wants no government that can force people to obey. The other needs a government like that.",
    [
-    "S1.c/D08/state",
-    "C3b.a/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -8510,7 +8390,7 @@
   [
    "CULT.01",
    "ECON.06",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
     "PH-07/Common/1"
    ]
@@ -8518,7 +8398,7 @@
   [
    "CULT.01",
    "ECON.07",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
     "PH-07/Common/1"
    ]
@@ -8526,16 +8406,15 @@
   [
    "CULT.01",
    "ECON.08",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
-    "PH-07/Common/1",
-    "S6.a/Repair/preferred-route"
+    "PH-07/Common/1"
    ]
   ],
   [
    "CULT.01",
    "ECON.10",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
     "PH-07/Common/1"
    ]
@@ -8543,7 +8422,7 @@
   [
    "CULT.01",
    "ECON.11",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
     "PH-07/Common/1"
    ]
@@ -8551,7 +8430,7 @@
   [
    "CULT.01",
    "ECON.14",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
     "PH-07/Common/1"
    ]
@@ -8559,16 +8438,15 @@
   [
    "CULT.01",
    "OUT.10",
-   "One mends what exists. The other replaces it.",
+   "One repairs the institutions we have. The other replaces them.",
    [
-    "PH-07/Common/1",
-    "S6.a/Repair/preferred-route"
+    "PH-07/Common/1"
    ]
   ],
   [
    "CULT.02",
    "ECON.04",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8576,7 +8454,7 @@
   [
    "CULT.02",
    "ECON.05",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8586,8 +8464,7 @@
    "ECON.06",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -8595,8 +8472,7 @@
    "ECON.07",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -8604,50 +8480,45 @@
    "ECON.08",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
-    "S5a.a/Common/1",
-    "EC-01/Common/1/Detail"
+    "S5a.a/Common/1"
    ]
   ],
   [
    "CULT.02",
    "ECON.10",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "CULT.02",
    "ECON.11",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "CULT.02",
    "ECON.12",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "CULT.02",
    "ECON.13",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "S1.c/D08/state"
    ]
   ],
   [
    "CULT.02",
    "ECON.14",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8655,7 +8526,7 @@
   [
    "CULT.02",
    "OUT.03",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8663,7 +8534,7 @@
   [
    "CULT.02",
    "OUT.10",
-   "One keeps and improves institutions. The other would break with them.",
+   "One keeps and improves the institutions we have. The other would break with them.",
    [
     "S6.a/Repair/preferred-route"
    ]
@@ -8671,7 +8542,7 @@
   [
    "CULT.03",
    "ECON.04",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8679,7 +8550,7 @@
   [
    "CULT.03",
    "ECON.05",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8687,7 +8558,7 @@
   [
    "CULT.03",
    "ECON.06",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8695,7 +8566,7 @@
   [
    "CULT.03",
    "ECON.07",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8703,7 +8574,7 @@
   [
    "CULT.03",
    "ECON.08",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8711,7 +8582,7 @@
   [
    "CULT.03",
    "ECON.10",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8719,7 +8590,7 @@
   [
    "CULT.03",
    "ECON.11",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8727,7 +8598,7 @@
   [
    "CULT.03",
    "ECON.12",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8735,16 +8606,15 @@
   [
    "CULT.03",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "NEW/guaranteed-services"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "CULT.03",
    "ECON.14",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8752,7 +8622,7 @@
   [
    "CULT.03",
    "OUT.03",
-   "One keeps private ownership as the main form. The other replaces it.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8760,7 +8630,7 @@
   [
    "CULT.03",
    "OUT.10",
-   "One keeps and improves institutions. The other would break with them.",
+   "One keeps and improves the institutions we have. The other would break with them.",
    [
     "S6.a/Repair/preferred-route"
    ]
@@ -8824,7 +8694,7 @@
   [
    "CULT.05",
    "CULT.06",
-   "One makes ancestry the main ground for belonging. The other opens it to anyone.",
+   "One says belonging to the nation depends mainly on ancestry. The other opens it to people of any ancestry.",
    [
     "BE-13/Common/1"
    ]
@@ -8834,14 +8704,13 @@
    "SOC.03",
    "They disagree on who may stay in the country for good.",
    [
-    "BE-11/Common/2",
-    "BE-17/Common/1"
+    "BE-11/Common/2"
    ]
   ],
   [
    "CULT.06",
    "CULT.07",
-   "One makes ancestry the main ground for belonging. The other opens it to anyone.",
+   "One says belonging to the nation depends mainly on ancestry. The other opens it to people of any ancestry.",
    [
     "BE-13/Common/1"
    ]
@@ -8867,14 +8736,13 @@
    "SOC.03",
    "They disagree on whether newcomers should give up their customs.",
    [
-    "BE-15/Common/1",
-    "BE-15/Clarify/1"
+    "BE-15/Common/1"
    ]
   ],
   [
    "ECON.01",
    "ECON.04",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8882,7 +8750,7 @@
   [
    "ECON.01",
    "ECON.05",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8890,7 +8758,7 @@
   [
    "ECON.01",
    "ECON.06",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8898,16 +8766,15 @@
   [
    "ECON.01",
    "ECON.07",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
-    "EC-01/Common/1/Detail",
-    "EC-01/Common/1"
+    "EC-01/Common/1/Detail"
    ]
   ],
   [
    "ECON.01",
    "ECON.08",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8915,7 +8782,7 @@
   [
    "ECON.01",
    "ECON.09",
-   "One sees wage work as normal. The other wants most people not to depend on it.",
+   "One sees working for a paycheck as normal. The other wants most people not to need one.",
    [
     "EC-22/Common/1"
    ]
@@ -8923,7 +8790,7 @@
   [
    "ECON.01",
    "ECON.10",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8931,7 +8798,7 @@
   [
    "ECON.01",
    "ECON.11",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8939,16 +8806,15 @@
   [
    "ECON.01",
    "ECON.12",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
-    "EC-01/Common/1/Detail",
-    "EC-04/Common/1"
+    "EC-01/Common/1/Detail"
    ]
   ],
   [
    "ECON.01",
    "ECON.14",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8956,7 +8822,7 @@
   [
    "ECON.01",
    "OUT.03",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -8964,7 +8830,7 @@
   [
    "ECON.03",
    "ECON.06",
-   "One keeps markets and elected government. The other ends one of them.",
+   "One keeps markets and elected government. The other replaces markets and, in the end, does without a government.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -8980,37 +8846,33 @@
   [
    "ECON.03",
    "ECON.10",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.03",
    "ECON.11",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-24/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.03",
    "ECON.12",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.03",
    "ECON.13",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-13/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -9032,43 +8894,39 @@
   [
    "ECON.04",
    "ECON.10",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-24/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.04",
    "ECON.11",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-24/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.04",
    "ECON.12",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.04",
    "ECON.13",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "NEW/guaranteed-services"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.04",
    "ECON.16",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9084,7 +8942,7 @@
   [
    "ECON.05",
    "ECON.06",
-   "One relies on markets. The other relies on a common plan or on need.",
+   "One relies on markets to decide what gets made. The other relies on a common plan or on people’s needs.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -9100,7 +8958,7 @@
   [
    "ECON.05",
    "ECON.10",
-   "One relies on markets. The other relies on a common plan or on need.",
+   "One relies on markets to decide what gets made. The other relies on a common plan or on people’s needs.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -9108,16 +8966,15 @@
   [
    "ECON.05",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-01/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "ECON.05",
    "ECON.16",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9125,7 +8982,7 @@
   [
    "ECON.06",
    "ECON.09",
-   "One spreads small private property. The other puts property in common or public hands.",
+   "One wants property spread among as many families as possible. The other puts it in common or public hands.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9135,17 +8992,15 @@
    "ECON.12",
    "They disagree on whether markets should decide what gets made.",
    [
-    "EC-08/Repair/main-endpoint-mechanism",
-    "EC-01/Common/1/Detail"
+    "EC-08/Repair/main-endpoint-mechanism"
    ]
   ],
   [
    "ECON.06",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-04/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
@@ -9153,8 +9008,7 @@
    "ECON.15",
    "They disagree on who should own most of the economy.",
    [
-    "EC-01/Common/1/Detail",
-    "EC-06/Common/1"
+    "EC-01/Common/1/Detail"
    ]
   ],
   [
@@ -9162,8 +9016,7 @@
    "ECON.16",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -9171,14 +9024,13 @@
    "ECON.17",
    "One works with markets and private firms. The other replaces them.",
    [
-    "PH-04/Common/2",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "PH-04/Common/2"
    ]
   ],
   [
    "ECON.06",
    "OUT.07",
-   "One relies on markets. The other relies on planning or on need.",
+   "One relies on markets to decide what gets made. The other relies on planning or on people’s needs.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -9186,7 +9038,7 @@
   [
    "ECON.07",
    "ECON.09",
-   "One spreads small private property. The other puts property in common or public hands.",
+   "One wants property spread among as many families as possible. The other puts it in common or public hands.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9194,10 +9046,9 @@
   [
    "ECON.07",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-01/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
@@ -9205,8 +9056,7 @@
    "ECON.16",
    "One wants a society without a government in the end. The other wants a government that lasts.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -9214,8 +9064,7 @@
    "ECON.17",
    "One works with markets and private firms. The other replaces them.",
    [
-    "PH-04/Common/2",
-    "EC-01/Common/1"
+    "PH-04/Common/2"
    ]
   ],
   [
@@ -9229,7 +9078,7 @@
   [
    "ECON.08",
    "ECON.09",
-   "One spreads small private property. The other puts property in common or public hands.",
+   "One wants property spread among as many families as possible. The other puts it in common or public hands.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9237,52 +9086,47 @@
   [
    "ECON.08",
    "ECON.10",
-   "One lets a single movement rule. The other wants free elections or no state.",
+   "One lets a single movement rule. The other wants no government that can force people to obey.",
    [
-    "S5a.a/Common/1",
-    "EC-24/Common/1"
+    "S5a.a/Common/1"
    ]
   ],
   [
    "ECON.08",
    "ECON.11",
-   "One lets a single movement rule. The other wants free elections or no state.",
+   "One lets a single movement rule. The other wants no government that can force people to obey.",
    [
-    "S5a.a/Common/1",
-    "EC-24/Common/1"
+    "S5a.a/Common/1"
    ]
   ],
   [
    "ECON.08",
    "ECON.12",
-   "One lets a single movement rule. The other wants free elections or no state.",
+   "One lets a single movement rule. The other wants no government that can force people to obey.",
    [
-    "S5a.a/Common/1",
-    "EC-01/Common/1/Detail"
+    "S5a.a/Common/1"
    ]
   ],
   [
    "ECON.08",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "ECON.08",
    "ECON.14",
-   "They disagree on whether a workers’ government should rule during the change.",
+   "They disagree on whether a workers’ government should rule while the system is being changed.",
    [
-    "EC-24/Clarify/1",
-    "EC-02/D07b/main-control"
+    "EC-24/Clarify/1"
    ]
   ],
   [
    "ECON.08",
    "ECON.16",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9306,7 +9150,7 @@
   [
    "ECON.08",
    "OUT.07",
-   "One relies on markets. The other relies on planning or on need.",
+   "One relies on markets to decide what gets made. The other relies on planning or on people’s needs.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -9330,7 +9174,7 @@
   [
    "ECON.09",
    "ECON.10",
-   "One spreads small private property. The other puts property in common or public hands.",
+   "One wants property spread among as many families as possible. The other puts it in common or public hands.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9338,7 +9182,7 @@
   [
    "ECON.09",
    "ECON.11",
-   "One spreads small private property. The other puts property in common or public hands.",
+   "One wants property spread among as many families as possible. The other puts it in common or public hands.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9346,19 +9190,17 @@
   [
    "ECON.10",
    "ECON.12",
-   "One shares by need. The other exchanges by work.",
+   "One shares goods according to need. The other lets people trade the results of their work.",
    [
-    "EC-09/D07b/main-basis",
-    "EC-01/Common/1/Detail"
+    "EC-09/D07b/main-basis"
    ]
   ],
   [
    "ECON.10",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-04/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
@@ -9366,32 +9208,29 @@
    "ECON.15",
    "They disagree on whether there should be a government at all.",
    [
-    "S1.c/D08/state",
-    "EC-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.10",
    "ECON.16",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.10",
    "ECON.17",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-08/Repair/main-endpoint-mechanism"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.10",
    "OUT.07",
-   "One relies on markets. The other relies on planning or on need.",
+   "One relies on markets to decide what gets made. The other relies on planning or on people’s needs.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
    ]
@@ -9399,28 +9238,25 @@
   [
    "ECON.10",
    "SOC.02",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "CU-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.10",
    "SOC.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-11/D07b/main-guarantor"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.11",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-04/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
@@ -9428,26 +9264,23 @@
    "ECON.15",
    "They disagree on whether there should be a government at all.",
    [
-    "S1.c/D08/state",
-    "EC-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.11",
    "ECON.16",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.11",
    "ECON.17",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -9461,16 +9294,15 @@
   [
    "ECON.11",
    "SOC.02",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "CU-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.11",
    "SOC.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -9478,10 +9310,9 @@
   [
    "ECON.12",
    "ECON.13",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-04/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
@@ -9495,34 +9326,31 @@
   [
    "ECON.12",
    "ECON.16",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-04/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.12",
    "ECON.17",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-01/Common/1/Detail"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.12",
    "SOC.02",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "CU-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.12",
    "SOC.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
    ]
@@ -9530,37 +9358,33 @@
   [
    "ECON.13",
    "ECON.14",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-01/Common/1"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "ECON.13",
    "ECON.15",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
-    "EC-16/Common/1/Other",
-    "EC-06/07/rent"
+    "EC-16/Common/1/Other"
    ]
   ],
   [
    "ECON.13",
    "ECON.16",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-14/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.13",
    "ECON.17",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-14/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
@@ -9568,14 +9392,13 @@
    "OUT.01",
    "They disagree on whether government should narrow income gaps.",
    [
-    "EC-10/Common/1",
-    "EC-10/Clarify/1"
+    "EC-10/Common/1"
    ]
   ],
   [
    "ECON.13",
    "OUT.03",
-   "One wants no taxes and private courts. The other relies on public services, rules or shared ownership.",
+   "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
     "EC-16/Common/1/Other"
    ]
@@ -9583,25 +9406,23 @@
   [
    "ECON.13",
    "SOC.02",
-   "One wants no government that can force people. The other has it protect people from themselves or uphold morals.",
+   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
-    "S1.c/D08/state",
-    "CU-06/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.13",
    "SOC.04",
-   "One wants no government that can force people. The other gives government lasting duties.",
+   "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
-    "S1.c/D08/state",
-    "EC-10/Common/1"
+    "S1.c/D08/state"
    ]
   ],
   [
    "ECON.14",
    "ECON.16",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9611,14 +9432,13 @@
    "ECON.17",
    "One works with markets and private firms. The other replaces them.",
    [
-    "PH-04/Common/2",
-    "EC-01/Common/1/Detail"
+    "PH-04/Common/2"
    ]
   ],
   [
    "ECON.16",
    "OUT.03",
-   "One keeps private firms as the main form. The other replaces them.",
+   "One wants most businesses to be privately owned. The other would replace private ownership.",
    [
     "EC-01/Common/1/Detail"
    ]
@@ -9628,17 +9448,15 @@
    "OUT.03",
    "One works with markets and private firms. The other replaces them.",
    [
-    "PH-04/Common/2",
-    "EC-01/Common/1/Detail"
+    "PH-04/Common/2"
    ]
   ],
   [
    "OUT.02",
    "OUT.04",
-   "One limits growth for nature’s sake. The other wants output to keep rising.",
+   "One limits growth for nature’s sake. The other would protect nature by getting more out of less land, with growth going on.",
    [
-    "EN-09/Common/1",
-    "EN-08/D07/main-approach"
+    "EN-09/Common/1"
    ]
   ],
   [
@@ -9652,7 +9470,7 @@
   [
    "OUT.12",
    "OUT.13",
-   "One holds that some moral truths apply to everyone. The other holds that they depend on a culture.",
+   "One says some moral rules apply to everyone. The other says right and wrong depend on the culture.",
    [
     "PH-01/Common/1"
    ]
@@ -9660,7 +9478,7 @@
   [
    "OUT.14",
    "OUT.15",
-   "One holds that there are several highest values. The other holds that there is one.",
+   "One says several values matter in their own right. The other says they all come down to one.",
    [
     "PH-02/Common/1"
    ]
@@ -9670,17 +9488,17 @@
   [
    "AUTH.DD",
    "AUTH.RD",
-   "You want voters to settle some national laws and elected legislators to make the rest. Each view is part of your answer."
+   "Your answers give both voters and elected legislators a real part in making national laws. Each view describes part of that."
   ],
   [
    "OUT.08",
    "OUT.10",
-   "You want small, tested steps as a rule, and a clean break with the system as it stands. Each view is part of your answer."
+   "You want small, tested steps as a rule, and a clean break with the system we have now. Each view describes part of that."
   ],
   [
    "ECON.08",
    "OUT.08",
-   "You want a clean break to change who holds power, and small, tested steps in other changes. Each view is part of your answer."
+   "You want a clean break in who holds power, and small, tested steps for other changes. Each view describes part of that."
   ]
  ]
 }

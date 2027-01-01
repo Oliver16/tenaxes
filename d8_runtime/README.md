@@ -16,7 +16,7 @@ The reproducible builder scripts/package-d8.py projects functions and model tabl
 
 | File | Holds |
 |---|---|
-| `rules.txt` | Every rule that changed and the 29 new typical beliefs, with the card behind each |
+| `rules.txt` | Every rule that changed and the 25 new typical beliefs, with the card behind each |
 | `checks.py` | Every change to code, with the exact old text and the card |
 | `older.py` | What the hand-written checks see when a question has new answers. No rule reads it |
 | `scorer_slots.py` | The seven rows of the ownership grid |

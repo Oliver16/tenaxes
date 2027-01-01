@@ -27,7 +27,7 @@ def score3(p,a):
   if no('CU-01/D07h/presumption') or a.old.get('CU-06/Common/1')=='private':
    return scope('Direct support for passing on religious morals conflicts with a public application or the presumption for inherited customs.')
   if z['show'] and contrary:
-   return limited('You would not have government promote traditional morals in one of three ways.')
+   return limited('You oppose at least one of three ways government could promote traditional morals: officials speaking up for them, grants to programs, or teaching them in public schools.')
   if not z['show'] and inherited and applications>=2 and (public or religious):
    return limited('Supports public transmission of religious morals alongside deference to custom and multiple public applications. Those applications need not have religious motives.')
   return z

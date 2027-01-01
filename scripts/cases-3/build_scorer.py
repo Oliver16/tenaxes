@@ -82,7 +82,8 @@ def questions():
 
 # ---- rules.txt
 def beliefs():
-    """The new beliefs: id -> on, mark (sourced, provisional, unsourced), source. Set "on" to false and build to leave one out."""
+    """The new beliefs: id -> on, mark (sourced, provisional, unsourced), and the sources opened for it with
+    how each was read and whether it speaks for or against. Set "on" to false and build to leave one out."""
     return json.loads((HERE / 'beliefs.json').read_text(encoding='utf-8'))
 
 
@@ -353,6 +354,10 @@ def catalog(folder):
         for rule, row in rules.items():
             if rule in marks:
                 row['source'] = marks[rule]['mark']
+                # What the methodology page can cite. `extract`: only selected passages
+                # were read, not the page. `part`: it supports the belief only in part.
+                row['cites'] = [{**{k: s[k] for k in ('author', 'title', 'year', 'url') if s.get(k)}, **({'extract': True} if s['read_as'] == 'extract' else {}), **({'part': True} if s['supports'] == 'part' else {})}
+                                for s in marks[rule]['sources'] if s['supports'] != 'against']
     return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping']}
 
 

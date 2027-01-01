@@ -67,7 +67,7 @@ def repair(p,a,t,rules):
   if ans(648)=='break':
    replace('Revolutionary change',[(648,1 if ends else None)]+[(n,1) for n in ends],'A preferred constitutional break requires a present replacement goal.')
    if not ends:limit('A preferred break alone does not establish a current replacement goal.')
-   elif no(645) and no(CANCELED):limit('You would not go outside the constitution even against a government that canceled elections.')
+   elif no(645) and no(CANCELED):limit('You would most like to see a break with the constitution, but say it could not be justified, even against a government that canceled elections.')
   show('Present replacement',221,223);show('Long-run replacement',222,224);show('Preferred route',648)
  elif p=='AUTH.TEC':
   domains=[n for n in range(480,485) if ans(n)=='experts']
@@ -99,11 +99,11 @@ def repair(p,a,t,rules):
   any_today={'none':1,'yes':-1}.get(ans(700)) if ans(OWN_GOVERNMENT)=='not_mine' else None
   v=right if right is not None else any_today
   replace('No duty to obey the law as such, and no government with a right to be obeyed',
-   [(535,law),(OWN_GOVERNMENT,right),(700,any_today)],'Whether a harmless breach is wrong is supporting evidence only.')
+   [(535,law),(OWN_GOVERNMENT,right),(700,any_today)],'Your answer on when breaking a law is wrong can support this view, but does not decide it.')
   show('Law as such',535);show('Your own government',OWN_GOVERNMENT,700);show('When breaking a law is wrong',WHEN_WRONG)
   if law==1 and v==1:t['grade']='full'
-  elif -1 in (law,v):limit('You hold that law or some government has a claim to obedience.')
-  else:limit('The answers do not yet show both halves of this view.')
+  elif -1 in (law,v):limit('You say there is a duty to obey the law, or that some government has a right to be obeyed.')
+  else:limit('This view has two parts: that the law as such creates no duty, and that no government has a right to be obeyed. Your answers do not settle both yet.')
  elif p=='AUTH.RES':
   show('Acceptable purposes',701);show('Justification',697)
   if not yes(697) or ans(701)=='broad':limit('A high burden of proof alone does not imply narrow purposes for force.')

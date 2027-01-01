@@ -174,13 +174,15 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
               </table>
             </div>
             <p><b>What counts toward the 25%.</b> Only typical beliefs you support. In earlier editions a typical belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
-            <p>The result is one of five grades:</p>
+            <p>Each profile gets one of these:</p>
             <dl>
               <dt>Full match</dt><dd>Clears every step, with no stated reservation.</dd>
               <dt>Qualified match</dt><dd>Established with a limit, which is written on the card.</dd>
               <dt>Narrow finding</dt><dd>A specific commitment is established, without the wider profile.</dd>
               <dt>Shared beliefs only</dt><dd>You support part of it. The profile as a whole is not established.</dd>
               <dt>Not a match</dt><dd>Nothing in it is established, or your answers conflict with it.</dd>
+            <dt>In conflict</dt><dd>Your answers would fully match this profile and another that contradicts it. Neither is counted as a match.</dd>
+              <dt>Not enough answers</dt><dd>Too few of its defining beliefs are settled to compare.</dd>
             </dl>
             <p>Three last checks run before you see a grade. If you oppose more of a profile’s defining beliefs than you support, it is not a match. If you support none of them, it cannot be “shared beliefs.” And rejecting ancestry as a basis for belonging rules out ethnic nationalism.</p>
             <p>A grade is not a probability, and Polyaxis does not rank profiles by fit.</p>
@@ -196,19 +198,19 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="across">
-            <p>Grading each profile alone can miss an answer that rules it out, and it can show two profiles that contradict each other. So one last step looks at the whole set. It can lower a grade and never raises one. When it acts, the card names the answers.</p>
+            <p>Grading each profile alone can miss an answer that rules it out. It can also match you with two profiles that contradict each other. So one last step looks at all of them together. It can lower a grade, never raise one, and the card shows which of your answers it used.</p>
             <ul>
-              <li><b>Answers that rule a profile out.</b> Some answers cannot sit beside a definition, whatever the totals say. Wanting government to have no powers at all rules out one-party government. The grade becomes “shared beliefs only.” {Object.keys(matching.blocks).length} profiles have such a list.</li>
-              <li><b>Answers that limit it.</b> Others fit badly without ruling the profile out. A full match becomes a qualified one.</li>
-              <li><b>Questions that decide it.</b> Some full matches need an answer to one or more named questions. If you skipped one, the match is qualified until you answer.</li>
-              <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that cannot both hold. If your answers would fully match both, neither is counted as a match. Both appear below your matches, under “In conflict.” Each names the other and links to the answers involved and to the question that could settle it. If one of the two is only a qualified match, both stay and each carries a note.</li>
+              <li><b>Answers that rule a profile out.</b> Some answers contradict what defines a profile, however well the rest fits. For example, someone who would give government no powers at all cannot match one-party government. The grade becomes “shared beliefs only.” {Object.keys(matching.blocks).length} profiles have a list like this.</li>
+              <li><b>Answers that limit it.</b> Others fit a profile badly without ruling it out. A full match then becomes a qualified one.</li>
+              <li><b>Questions that decide it.</b> Some full matches need a real answer to one or more particular questions. If you skipped one, were unsure or never saw it, the match stays qualified until you answer. A neutral answer counts as an answer here.</li>
+              <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that contradict each other. If your answers would fully match both, neither is counted as a match. Both appear below your matches, under “In conflict.” Each card names the other profile, shows the answers involved and gives a question that could settle it. If one of the two is only a qualified match, both stay among your matches and each carries a note.</li>
               <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. Both are shown as qualified matches with a sentence about the mix.</li>
             </ul>
-            <p>Skipped, unsure, neutral and unseen answers never rule a profile out, and neither does a box you left empty. The most an open answer can do is hold a full match at qualified.</p>
+            <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. Neither does a box you left empty. The most a missing answer can do here is keep a full match at qualified.</p>
           </Part>
 
           <Part id="example">
-            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record, from an earlier edition with fewer typical claims. The arithmetic is the same.</p>
+            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record. It is from an earlier edition, which tested fewer typical beliefs. The arithmetic is the same.</p>
             <Claims title="Core claims" lines={core.lines} />
             <Eq>{String.raw`C=\frac{${core.support}}{${core.mass}}=${Math.round(core.fit * 100)}\%`}{String.raw`\kappa_C=\frac{${core.mass}}{${core.count}}=${Math.round(core.coverage * 100)}\%`}</Eq>
             <Claims title="Typical claims" lines={typical.lines} />
@@ -233,7 +235,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="tensions">
-            <p>A tension is a listed pair of questions with listed answers. It is raised when your two answers both fall on the list. There are {readings.cases.length + readings.prompts.length} of them: {readings.cases.length + prompts('principle and case')} set a principle against a concrete case, {prompts('paired cases')} put two similar cases side by side, and the rest check the scope of a view or a trade-off. Your results show the first {readings.first}, paired cases before the rest, and the others when you ask for them.</p>
+            <p>A tension is a listed pair of questions with listed answers. It is raised when your two answers both fall on the list. There are {readings.cases.length + readings.prompts.length} of them: {readings.cases.length + prompts('principle and case')} set a principle against a concrete case, {prompts('paired cases')} put two similar cases side by side, and the rest look at how far a view goes or what you would trade for it. Your results show {readings.first} at first, with pairs of similar cases before the others. You can ask to see the rest.</p>
             <p>A tension is a reason to look again. Context can explain it, and so can memory, tiredness or the order of the cases. We don’t treat one as proof of a double standard, and it does not lower a grade.</p>
           </Part>
 
@@ -247,7 +249,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="limits">
-            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. For this page, we rebuilt the equations and general cutoffs above from scratch and compared them with the 08.9 scorer on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
+            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. For this page, we rebuilt the equations and general cutoffs above from scratch and compared them with the scorer used for the earlier edition (version 08.9) on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
             <p><b>What has not.</b></p>
             <ul>
               <li><b>Accuracy for real people is unknown.</b> There is no study yet of whether people recognize themselves in their grades, or get the same result twice.</li>

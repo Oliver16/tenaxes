@@ -82,7 +82,7 @@ def score(p,a,b=None,z=None,explain=True):
   return shared('Electoral support does not establish representative control of policy.',478,488)
  if p=='AUTH.DD' and isof(488,'2'):
   if no(491):return shared('Some binding votes are favored, but regular public lawmaking is rejected.',488,491)
-  if yes(491):return limited('Some questions are settled by binding votes, and a public vote can undo a law.',488,491,permit=['DD.1'])
+  if yes(491):return limited('You would have legislators make most laws and let voters decide some by binding vote. That includes voting to undo a law.',488,491,permit=['DD.1'])
   if not yes(491):
    if tick(492,'1') or tick(492,'2'):
     return limited('Binding votes on specified occasions are supported. Regular use remains open.',488,492,permit=['DD.1'])

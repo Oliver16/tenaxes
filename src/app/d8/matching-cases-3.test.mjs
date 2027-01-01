@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs'
 import { reconcile, PAIR_RULE, PAIR_STATE } from './reconcile.ts'
 import { cases3Tables as T, matchCases3 } from './matching-cases-3.ts'
 import { presentProfiles } from './profile-presentation.ts'
+import { buildGenome } from './genome-model.ts'
+import { case2Questions } from '../../lib/d8/survey-questions.ts'
+import cards from './cases-3-cards.json' with { type: 'json' }
+import tables from './reconcile-cases-3.json' with { type: 'json' }
+import notes from './notes-cases-3.json' with { type: 'json' }
 import readings from './readings-cases-3.json' with { type: 'json' }
 import released from './genome-readings.json' with { type: 'json' }
 import catalog from '../../lib/d8/cases-3-catalog.json' with { type: 'json' }
@@ -203,12 +208,12 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles and adds 29 typical beliefs, each marked with its source', () => {
+test('the cases-3 catalog has the same profiles and adds 25 typical beliefs, each with sources to cite', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
   const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.role))
-  assert.deepEqual([added.length, new Set(added)], [29, new Set(['Typical'])])
-  const marks = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.source))
-  assert.ok(marks.every(m => ['sourced', 'provisional', 'unsourced'].includes(m)))
+  assert.deepEqual([added.length, new Set(added)], [25, new Set(['Typical'])])
+  const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
+  assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && x.cites.length && x.cites.every(c => c.title && /^https:/.test(c.url))))
 })
 
 // ---- the reading list
@@ -246,11 +251,49 @@ test('every tension reads real answers and has a position to show it on', () => 
     }
     assert.ok(p.note && !/\bn\b|neutral/.test([...p.lc, ...p.rc].join(' ')), p.id)
   }
-  assert.deepEqual([readings.cases.length, readings.prompts.length], [31, 175])
+  assert.deepEqual([readings.cases.length, readings.prompts.length], [31, 174])
   assert.deepEqual([readings.first, readings.order], [10, ['paired cases', 'principle and case', 'scope check', 'trade-off']])
 })
 
 test('the results page is the built one, and shows conflicts and the first ten pairs', () => {
   const view = readFileSync(new URL('./genome-view.js', import.meta.url), 'utf8')
   for (const text of ['In conflict', 'data-cf', 'Show the rest', 'D.tens']) assert.ok(view.includes(text), text)
+})
+
+// ---- the words people read
+const strings = x => typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []
+test('no results sentence carries card marks, rule ids or our own terms', () => {
+  const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => frozenCatalog.rules[p][k]?.claim !== r[k].claim).map(([, x]) => x.claim))
+  const shown = [
+    ...Object.values(bands).flatMap(b => [b.t, b.lo, b.hi, ...strings(b.stops)]),
+    ...readings.cases.map(c => c.note), ...readings.prompts.map(p => p.note),
+    ...Object.values(tables.blocks).flat().map(x => x.why), ...Object.values(tables.limits).flat().map(x => x.why), ...Object.values(tables.confirm).flat().map(x => x.why),
+    ...tables.incompatible.flatMap(x => strings(x.slice(2))), ...tables.mixes.flatMap(x => strings(x.slice(2))),
+    ...strings(notes.notes), ...added,
+  ].filter(Boolean)
+  assert.ok(shown.length > 2000, String(shown.length))
+  const ids = new RegExp('\\b(?:' + Object.keys(catalog.names).map(x => x.replace('.', '\\.')).join('|') + ')\\b')
+  for (const text of shown) {
+    assert.ok(!/\*\*|choose this alone|\bbands?\b|core claim|typical claim/i.test(text), text)
+    assert.ok(!ids.test(text), text)
+  }
+})
+
+test('an answer between the two ends is named in its own words', () => {
+  for (const id of visible) {
+    const b = bands[id]; if (b.k !== 'o') continue
+    for (const [code, v] of Object.entries(b.map)) if (v !== null && Math.abs(v) < 100 && !['a', 'd', 'sa', 'sd'].includes(code)) assert.ok(b.stops?.[code] ?? b.stops?.[v], `${id} ${code}`)
+  }
+})
+
+test('a results page shows the setup and the grid row of a question, and plain answers', () => {
+  const { C } = buildGenome({}, {}, Q, 'cases-3')
+  for (const grid of cards.grids) assert.equal(new Set(grid.rows.map(r => C.questions[r.slot].stem)).size, grid.rows.length, grid.rows[0].slot)
+  for (const [slot, q] of Object.entries(C.questions)) {
+    if (Q[slot].lead) assert.ok(q.stem.startsWith(Q[slot].lead), slot)
+    for (const label of Object.values(q.options)) assert.ok(!/\*\*|choose this alone/i.test(label), slot)
+  }
+  // An older edition keeps its bank. Only a pair of answers now comes with the setup of both questions.
+  const old = { 'S1.f/Common/3': 'a' }
+  assert.equal(buildGenome(old, {}, case2Questions, 'cases-2').C.questions, case2Questions)
 })

@@ -64,13 +64,13 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     if (!shown(at(id)?.grade)) continue
     const against = met(tables.blocks[id])
     if (against.length) {
-      mark(id, { kind: 'block', slots: slotsOf(against) }, `${against.length > 1 ? 'Some of your answers rule' : 'One answer rules'} out a match. ${notes(against)}`, 'shared')
+      mark(id, { kind: 'block', slots: slotsOf(against) }, `${against.length > 1 ? 'Some of your answers rule' : 'One of your answers rules'} out a match. ${notes(against)}`, 'shared')
       continue
     }
     if (at(id)?.grade !== 'full') continue
     const limits = met(tables.limits[id])
     if (limits.length) {
-      mark(id, { kind: 'limit', slots: slotsOf(limits) }, `${limits.length > 1 ? 'Some of your answers limit' : 'One answer limits'} this match. ${notes(limits)}`, 'qualified')
+      mark(id, { kind: 'limit', slots: slotsOf(limits) }, `${limits.length > 1 ? 'Some of your answers keep' : 'One of your answers keeps'} this from being a full match. ${notes(limits)}`, 'qualified')
       continue
     }
     const missing = (tables.confirm[id] ?? []).filter(rule => !rule.all.every(holds))
@@ -80,7 +80,7 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     }
     const undecided = (tables.deciding[id] ?? []).filter(group => group.every(slot => unanswered(answers[slot]))).map(group => group[0])
     if (undecided.length) mark(id, { kind: 'unanswered', slots: undecided },
-      `${undecided.length > 1 ? 'Questions' : 'A question'} that could decide this match ${undecided.length > 1 ? 'have' : 'has'} no answer from you.`, 'qualified')
+      `You have not answered ${undecided.length > 1 ? 'some questions' : 'one question'} that could decide this match. Until you do, it stays qualified.`, 'qualified')
   }
   // Collect first, so the result does not depend on the order of the tables.
   const grades = Object.fromEntries(Object.keys(out).map(id => [id, at(id)?.grade]))
@@ -101,18 +101,18 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     if (clash.length) {
       const names = list(clash.map(x => x.name)), many = clash.length > 1
       mark(id, { kind: 'conflict', slots: support(id), with: clash }, grades[id] === 'qualified' && clash.every(x => grades[x.id] === 'full') && rule === 'weaker'
-        ? `This view and ${names} cannot both hold, and your answers establish ${many ? 'those' : 'that one'} in full. So this one is not counted as a match.`
+        ? `Your answers fit ${names} more fully, and ${many ? 'those views contradict' : 'that view contradicts'} this one. So this one is not counted as a match.`
         : grades[id] === 'full' && clash.every(x => grades[x.id] === 'full')
-          ? many ? `Your answers also meet the defining beliefs of ${names}, which cannot hold beside this view. Until that is settled, none of them is counted as a match.`
-            : `Your answers also meet the defining beliefs of ${names}, and the two cannot both hold. Until that is settled, neither is counted as a match.`
-          : `Your answers also fit ${names}, which cannot hold beside this view. Until that is settled, this one is not counted as a match.`, PAIR_STATE)
+          ? many ? `Your answers also fit the defining beliefs of ${names}, which contradict this view. Until that is settled, none of them is counted as a match.`
+            : `Your answers also fit the defining beliefs of ${names}, and the two views contradict each other. Until that is settled, neither is counted as a match.`
+          : `Your answers also fit ${names}, which ${many ? 'contradict' : 'contradicts'} this view. Until that is settled, this one is not counted as a match.`, PAIR_STATE)
     }
-    else mark(id, { kind: 'pair', slots: support(id), with: beside }, `You are also close to ${list(beside.map(x => x.name))}, which ${beside.length > 1 ? 'disagree' : 'disagrees'} with this view.`)
+    else mark(id, { kind: 'pair', slots: support(id), with: beside }, `Your answers also come close to ${list(beside.map(x => x.name))}, which ${beside.length > 1 ? 'disagree' : 'disagrees'} with this view.`)
   }
   for (const [a, b, note] of tables.mixes) {
     if (!shown(grades[a]) || !shown(grades[b]) || facing.get(a)?.clash.length || facing.get(b)?.clash.length) continue
     for (const [x, y] of [[a, b], [b, a]]) mark(x, { kind: 'mix', slots: support(x), with: [{ kind: 'mix', id: y, name: plain(tables.names[y]), why: note, question: '' }] },
-      `A mix with ${plain(tables.names[y])}. ${note}`, 'qualified')
+      `Your answers mix this view with ${plain(tables.names[y])}. ${note}`, 'qualified')
   }
   return out
 }

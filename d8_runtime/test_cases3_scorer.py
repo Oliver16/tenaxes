@@ -149,10 +149,9 @@ class Sources(unittest.TestCase):
     def test_one_new_belief_can_be_switched_off(self):
         script = build_script()
         known = script.beliefs()
-        self.assertEqual(len(known), 29)
-        self.assertTrue(all(b['on'] and b['source'] for b in known.values()))
-        for rule in ('REST.enough', 'ECON.16.same-rules'):
-            self.assertEqual(known[rule]['mark'], 'provisional')
+        self.assertEqual(len(known), 25)
+        self.assertTrue(all(b['on'] and b['sources'] for b in known.values()))
+        self.assertEqual({k for k, b in known.items() if b['mark'] != 'sourced'}, {'ECON.03.mixed-goal', 'ECON.04.outcomes'})
         script.beliefs = lambda: {**known, 'REST.enough': {**known['REST.enough'], 'on': False}}
         with tempfile.TemporaryDirectory() as folder:
             script.build(Path(folder) / 'one_off')
@@ -166,7 +165,7 @@ class Sources(unittest.TestCase):
         from ._frozen._model import TABLES as OLD
         self.assertEqual(set(TABLES['candidate.P']), set(OLD['candidate.P']))
         new = {r for p, ids in TABLES['candidate.P'].items() for r in set(ids) - set(OLD['candidate.P'][p])}
-        self.assertEqual(len(new), 29)
+        self.assertEqual(len(new), 25)
         self.assertEqual({TABLES['rc3.base'][r]['role'] for r in new}, {'Typical'})
 
 
