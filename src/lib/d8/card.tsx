@@ -3,6 +3,7 @@ import { ImageResponse } from 'next/og'
 import { groupsOf, type Genome } from './genome'
 import { shareFormats,type ShareFormat } from '@/lib/sharing/model'
 import { imageHeaders } from '@/lib/sharing/card'
+import Logo from '@/components/Logo'
 
 import { readingsForVersion } from '@/app/d8/genome-model'
 const palette=['#3f3c55','#a9a5c0','#6b6788','#cdc9df','#55516f','#8d89a8','#2b2940','#bdb9d2','#77739a','#e0ddec']
@@ -23,7 +24,7 @@ export function GenomeCard({g,format}:{g:Genome;format:ShareFormat}){
   const h=tall?900:290
   const step=(width-160)/groups.length
   return <div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',background:'#0b1025',color:'#fff',padding:tall?'110px 80px':'46px 80px',width,height}}>
-    <div style={{display:'flex',fontSize:tall?45:26,letterSpacing:5,color:'#7deadd'}}>POLYAXIS</div>
+    {Logo({height:tall?84:50,on:'dark'})}
     <div style={{display:'flex',fontSize:tall?98:64,fontWeight:700,letterSpacing:-3}}>My political genome</div>
     <svg width={width-160} height={h} viewBox={'0 0 '+(width-160)+' '+h}>
       {groups.map((group,i)=>{
