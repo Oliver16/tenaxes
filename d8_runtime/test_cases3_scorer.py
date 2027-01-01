@@ -218,6 +218,12 @@ class Behavior(unittest.TestCase):
                     {'EC-18/Common/1': ['open', 'managed']}, {'nope': 'a'}, {'EC-06/Common/1': ['1', '2']}, {'S5a.b/Common/1': 'tilted'}, []):
             with self.assertRaises(ValueError):
                 cases3.validate(bad)
+        # Answers that an edit closed are kept beside a draft and never scored.
+        entry = {'P9a': {'value': 'a', 'gates': {'P9b': 'a'}}}
+        cases3.validate({'P9b': 'd'})
+        for payload in ({'P9b': 'd', '__closed': entry}, {'P9b': 'd', 'closed': entry}, {'P9b': 'd', **entry}):
+            with self.assertRaises(ValueError):
+                cases3.score(payload)
 
 
 if __name__ == '__main__':
