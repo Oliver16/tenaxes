@@ -13,6 +13,9 @@ const origins: Record<PairView['status'], string> = {
   candidate: 'The build found this pair, but the scorer does not use it, because using it could move a grade. It waits for a decision.',
   impossible: 'No set of answers can show both, so no rule is needed.',
   mix: 'Both can show. The results page explains them together.',
+  stance: 'No answers can fully match both. When the answers support both, only the issue stance is lowered, never a profile.',
+  label: 'The page shows them beside each other with the label below, and never as in conflict.',
+  opposite: 'The page shows them as opposites. A finding has no grade, so there is nothing to lower.',
   none: 'Nothing keeps these two apart, and nothing joins them.',
 }
 
@@ -38,7 +41,7 @@ export function PairPage({ a, b }: { a: string; b: string }) {
             <span className={styles.chip}>In conflict on {p.conflict} {p.conflict === 1 ? 'question' : 'questions'}</span><span className={styles.chip}>Shared on {p.shared}</span>
           </div>
           <p className={styles.note}>{origins[p.status]}</p>
-          {p.why && <p className={styles.note}><b>Reason:</b> {p.why}</p>}
+          {p.why && <p className={styles.note}><b>{p.status === 'label' ? 'Label:' : 'Reason:'}</b> {p.why}</p>}
           {p.questions.length > 0 && <div className={m.side}><strong>Questions that settle it</strong><ul className={m.lines}>{p.questions.map(q => <li key={q.slot}><Link className={styles.link} href={questionPath(q.slot)}>{q.text}</Link></li>)}</ul></div>}
           <Link className={styles.detailLink} href={profilePath(b)}>Open {p.b.name} →</Link>
         </Card>

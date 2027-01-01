@@ -20,7 +20,7 @@ function Picker({ questions, pick, cancel }: { questions: Question[]; pick: (q: 
   return (
     <div className={m.term}>
       <label>Find a question<input type="search" autoFocus value={find} placeholder="Question text or ID" onChange={e => setFind(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }} /></label>
-      <div className={m.pick}>{found.slice(0, 30).map(q => <button type="button" key={q.slot} onClick={() => pick(q)}>{q.text} <span>{q.slot}{q.unscored === 'unread' ? ' · no rule reads it yet' : ''}</span></button>)}</div>
+      <div className={m.pick}>{found.slice(0, 30).map(q => <button type="button" key={q.slot} onClick={() => pick(q)}>{q.text} <span>{q.slot}{q.unscored ? ' · no profile reads it' : ''}</span></button>)}</div>
       {find.trim() && <p>{found.length ? found.length + ' found' : 'No question matches.'}</p>}
       <button type="button" className={m.small} onClick={cancel}>Cancel</button>
     </div>

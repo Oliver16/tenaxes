@@ -5,8 +5,10 @@ import 'server-only'
 //
 // It reads the scorer's own table rather than the published catalog, because the catalog leaves out “any answer but”.
 import tablesJson from '../../../d8_runtime/_cases3/tables.json'
+import stanceTablesJson from '../../../d8_runtime/_cases3/stances.json'
 import bankJson from '../../../d8_runtime/cases-3-bank.json'
 import profilesJson from '../../../scripts/cases-3/profiles.json'
+import stanceSourceJson from '../../../scripts/cases-3/stances.json'
 import beliefsJson from '../../../scripts/cases-3/beliefs.json'
 import reasonsJson from '../../../scripts/cases-3/pair-reasons.json'
 import exceptionsJson from '../../../scripts/cases-3/pair-exceptions.json'
@@ -15,10 +17,13 @@ import unscoredJson from '../../../scripts/cases-3/unscored.json'
 import manualJson from '../../../scripts/cases-3/manual.json'
 import allowedJson from '../../../scripts/cases-3/check-exceptions.json'
 import catalogJson from '@/lib/d8/cases-3-catalog.json'
+import stancesJson from '@/lib/d8/cases-3-stances.json'
+import { names as profileNames, texts as profileTexts } from '@/lib/d8/cases-3-profiles'
 import orderJson from '@/lib/d8/cases-3-order.json'
 import acrossJson from '@/app/d8/reconcile-cases-3.json'
 import cardsJson from '@/app/d8/cases-3-cards.json'
 import readingsJson from '@/app/d8/readings-cases-3.json'
+import type { Stances } from '@/lib/d8/catalogs'
 import { editions } from '@/lib/d8/editions'
 import { bare, type Term } from './rule-lines'
 
@@ -30,7 +35,7 @@ export const editable = () =>
 type RawTerm = [string, string[]] | [string, string[], boolean]
 type RawLine = RawTerm[]
 type Side = 'support' | 'oppose'
-type Table = { tradition?: boolean; finding?: RawLine[]; beliefs?: Record<string, { role: 'defining' | 'common' | 'contrary'; kind?: string; support: RawLine[]; oppose: RawLine[] }> }
+type Table = { tradition?: boolean; finding?: RawLine[]; beliefs?: Record<string, { role: 'defining' | 'common' | 'contrary'; kind?: string; never_open?: boolean; support: RawLine[]; oppose: RawLine[] }> }
 type Question = {
   slot: string; lead: string | null; stem: string; help: string | null; multi: boolean; ids: string[]; options: Record<string, string>
   exclusive: string[]; when?: { id: string; values: string[] }[][]; endorsedFrom?: Record<string, string>
@@ -40,14 +45,23 @@ type Rule = { all: { slot: string; codes: string[] }[]; note: string }
 type PairRow = [string, string, string, string[]]
 
 const bank = bankJson.questions as unknown as Record<string, Question>
-const tables = tablesJson.profiles as unknown as Record<string, Table>
-const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, Record<string, { alone?: Partial<Record<Side, Record<string, string[]>>> }>> }
+// The profiles, and beside them the issue stances and single findings. Neither list is counted or named anywhere in this file.
+const ideologies = tablesJson.profiles as unknown as Record<string, Table>
+const stances = stancesJson as unknown as Stances
+const tables: Record<string, Table> = { ...ideologies, ...(stanceTablesJson.profiles as unknown as Record<string, Table>) }
+const isStance = (id: string) => Object.hasOwn(stances.names, id)
+const stanceSource = stanceSourceJson as unknown as Record<string, { beliefs?: Record<string, Belief>; sources: { author: string; title: string }[]; separating_answer?: string }>
+const names: Record<string, string> = { ...profileNames, ...stances.names }
+const texts = { ...profileTexts, ...stances.texts }
+const catalog = { rules: { ...catalogJson.rules, ...stances.rules } } as unknown as { rules: Record<string, Record<string, { alone?: Partial<Record<Side, Record<string, string[]>>> }>> }
 const source = profilesJson as unknown as Record<string, { beliefs: Record<string, Partial<Belief>> }>
 const shared = beliefsJson as unknown as Record<string, Pick<Belief, 'claim' | 'support' | 'oppose'>>
 const across = acrossJson as unknown as Record<'blocks' | 'limits' | 'confirm', Record<string, Rule[]>> & {
   deciding: Record<string, { slot: string; codes: string[] }[][]>; incompatible: PairRow[]; impossible: [string, string][]; mixes: [string, string, string][]; findings: string[]
 }
-const unscored = unscoredJson as unknown as Record<'private_note' | 'unread', { reason: string; slots: string[] }>
+/** Question to the reason why no profile reads it. */
+const unscored = new Map(Object.values(unscoredJson as unknown as Record<string, string | { reason: string; slots: string[] }>)
+  .flatMap(g => (typeof g === 'string' ? [] : g.slots.map(slot => [slot, g.reason] as const))))
 const allowed = allowedJson as { few_questions: Record<string, string>; same_evidence: Record<string, string> }
 const kinds = readingsJson.kinds as Record<string, string>
 const modules = orderJson.modules as { id: string; chapter: string; lead: string; part: number; roots: string[] }[]
@@ -57,9 +71,11 @@ const cards = cardsJson as unknown as {
 }
 
 export const asked = (slot: string) => (Object.hasOwn(bank, slot) ? bank[slot] : undefined)
+/** Shown here, but its source file is written elsewhere, so it takes no drafts. */
+export const readOnly = isStance
 export const isProfile = (id: string) => Object.hasOwn(tables, id)
 export const plain = (s: string | null | undefined) => (s ?? '').replaceAll('**', '').trim()
-export const profileName = (id: string) => catalog.names[id].replace(/ \([A-Z]{2}\)$/, '')
+export const profileName = (id: string) => (names[id] ?? id).replace(/ \([A-Z]{2}\)$/, '')
 const gridOf = (slot: string) => cards.grids.find(g => g.rows.some(r => r.slot === slot))
 const rowOf = (slot: string) => gridOf(slot)?.rows.find(r => r.slot === slot)
 /** Setup and question. Some rows of a grid carry only its heading, so the row is added. */
@@ -115,7 +131,7 @@ export function questionValue(slot: string): QuestionValue {
   }
 }
 function written(profile: string, id: string): Belief | undefined {
-  const beliefs = Object.hasOwn(source, profile) ? source[profile].beliefs : {}
+  const from = isStance(profile) ? stanceSource : source, beliefs = (Object.hasOwn(from, profile) && from[profile].beliefs) || {}
   if (!Object.hasOwn(beliefs, id)) return undefined
   const own = beliefs[id]
   return { ...(own.shared ? shared[own.shared] : {}), ...own } as Belief
@@ -186,7 +202,8 @@ function sides() {
   return { holds, denies, needs }
 }
 
-export type PairStatus = 'generated' | 'exception' | 'candidate' | 'impossible' | 'mix' | 'none'
+/** The last three involve a stance: a contradiction, a label the page shows on both cards, and opposites that have no grade to lower. */
+export type PairStatus = 'generated' | 'exception' | 'candidate' | 'impossible' | 'mix' | 'none' | 'stance' | 'label' | 'opposite'
 function build() {
   const byQuestion = hits()
   const { holds, denies, needs } = sides()
@@ -198,6 +215,9 @@ function build() {
   for (const [a, b] of candidatesJson.pairs) listed.set(key(a, b), { status: 'candidate', why: '', questions: [] })
   for (const [a, b, why, questions] of reasonsJson.pairs as PairRow[]) listed.set(key(a, b), { status: 'generated', why, questions })
   for (const [a, b, why, questions] of exceptionsJson.pairs as PairRow[]) listed.set(key(a, b), { status: 'exception', why, questions })
+
+  for (const [a, pair] of Object.entries(stances.pairs)) listed.set(key(a, pair.with), { status: pair.label ? 'label' : 'opposite', why: pair.label ?? '', questions: [] })
+  for (const [a, b, why, questions] of stances.incompatible) listed.set(key(a, b), { status: 'stance', why, questions })
 
   const against = (a: string, b: string) => {
     const rows = new Map<string, { line: RawLine; yes: Set<string>; no: Set<string> }>()
@@ -229,9 +249,9 @@ function build() {
     const single = (side: Side) => new Set(firm.flatMap(([, b]) => b[side].filter(l => l.length === 1).flatMap(([[slot, codes]]) => codes.map(c => slot + ' ' + c.replace(/!$/, '')))))
     const clash = [...single('support')].filter(x => single('oppose').has(x))
     const few = needs[id].size < 3, excuse = allowed.few_questions[id]
-    const mine = across.incompatible.filter(([a, b]) => a === id || b === id)
+    const mine = (isStance(id) ? stances.incompatible : across.incompatible).filter(([a, b]) => a === id || b === id)
     const exceptions = new Set((exceptionsJson.pairs as PairRow[]).map(([a, b]) => key(a, b)))
-    const bareOnes = mine.filter(([a, b]) => relations.get(key(a, b))!.conflict === 0 && !exceptions.has(key(a, b)))
+    const bareOnes = mine.filter(([a, b]) => relations.get(key(a, b))!.conflict === 0 && !isStance(id) && !exceptions.has(key(a, b)))
     const print = (b: { support: RawLine[]; oppose: RawLine[] }) => JSON.stringify([b.support, b.oppose].map(lines =>
       lines.map(line => line.map(([slot, codes, not]) => JSON.stringify([slot, [...codes].sort(), !!not])).sort().join()).sort()))
     const seen = new Map<string, string>()
@@ -244,7 +264,7 @@ function build() {
     return [
       { name: 'Three questions or more behind its defining beliefs', state: !few ? 'pass' : excuse ? 'excepted' : 'fail', detail: needs[id].size + ' questions' + (few && excuse ? '. ' + excuse : '') },
       { name: 'No single answer counts both for and against its defining beliefs', state: clash.length ? 'fail' : 'pass', detail: clash.join(', ') },
-      { name: 'Every contradictory pair has an answer behind it, or a written reason', state: bareOnes.length ? 'fail' : 'pass', detail: bareOnes.length ? bareOnes.map(([a, b]) => profileName(a === id ? b : a)).join(', ') : mine.length + ' pairs' },
+      { name: isStance(id) ? 'Every contradictory pair has a written reason' : 'Every contradictory pair has an answer behind it, or a written reason', state: bareOnes.length ? 'fail' : 'pass', detail: bareOnes.length ? bareOnes.map(([a, b]) => profileName(a === id ? b : a)).join(', ') : mine.length + ' pairs' },
       { name: 'No two of its beliefs rest on exactly the same answers', state: twins.length ? 'fail' : 'pass', detail: twins.length ? twins.join(', ') : beliefs.length + ' beliefs' },
       { name: 'The published rules keep every “only this box” condition', state: lost.length ? 'fail' : 'pass', detail: lost.join(', ') },
     ] as { name: string; state: 'pass' | 'excepted' | 'fail'; detail: string }[]
@@ -255,12 +275,16 @@ function build() {
   for (const [parent, slots] of Object.entries(bankJson.children as Record<string, string[]>)) slots.forEach(s => parents.set(s, parent))
   for (const m of modules) for (const slot of m.roots) if (!home.has(slot)) home.set(slot, m)
   const moduleOf = (slot: string) => { let at: string | undefined = slot; while (at && !home.has(at)) at = parents.get(at); return at ? home.get(at) : undefined }
-  const unscoredAs = new Map((['private_note', 'unread'] as const).flatMap(g => unscored[g].slots.map(s => [s, g] as const)))
 
   const profiles = ids.map(id => {
     const firm = defining(tables[id]), checks = checksOf(id)
+    const finding = across.findings.includes(id) || stances.kinds[id] === 'Specific finding'
+    // What shows a finding: its own lines, or the support of its beliefs where it has some.
+    const triggers = finding ? tables[id].finding ?? firm.flatMap(([, b]) => b.support) : []
     return {
-      id, name: profileName(id), kind: across.findings.includes(id) ? 'Finding' : kinds[id] ?? 'Profile',
+      id, name: profileName(id), group: finding ? 'finding' as const : isStance(id) ? 'stance' as const : 'profile' as const,
+      kind: finding ? 'Specific finding' : stances.kinds[id] ?? kinds[id] ?? 'Profile',
+      triggers: new Set(triggers.flatMap(line => given(line).flatMap(([slot, codes]) => codes.map(c => slot + ' ' + c)))).size,
       defining: firm.length, irreducible: firm.filter(([, b]) => b.kind === 'irreducible').length,
       questions: tables[id].finding ? new Set(tables[id].finding!.flat().map(t => t[0])).size : needs[id].size,
       checks: checks.some(c => c.state === 'fail') ? 'fail' as const : checks.some(c => c.state === 'excepted') ? 'excepted' as const : checks.length ? 'pass' as const : 'none' as const,
@@ -268,8 +292,9 @@ function build() {
   }).sort(byName)
   const questions = Object.values(bank).map(q => ({
     slot: q.slot, text: text(q.slot), chapter: moduleOf(q.slot)?.chapter ?? '', lead: moduleOf(q.slot)?.lead ?? '', multi: q.multi, everyone: !q.when && !q.endorsedFrom && !parents.has(q.slot),
-    answers: q.ids.map(code => ({ code, label: label(q.slot, code) })), unscored: unscoredAs.get(q.slot) ?? null,
-    profiles: [...new Set((byQuestion.get(q.slot) ?? []).map(h => h.profile))],
+    answers: q.ids.map(code => ({ code, label: label(q.slot, code) })), unscored: unscored.get(q.slot) ?? null,
+    profiles: [...new Set((byQuestion.get(q.slot) ?? []).map(h => h.profile))].filter(id => !isStance(id)),
+    stances: [...new Set((byQuestion.get(q.slot) ?? []).map(h => h.profile))].filter(isStance),
   }))
   return { byQuestion, against, both, relations, listed, key, ids, profiles, questions, checksOf }
 }
@@ -282,13 +307,16 @@ export const profileList = () => ({ edition: EDITION, editable: editable(), prof
 export type ProfileList = ReturnType<typeof profileList>
 
 export function profileView(id: string) {
-  const m = map(), t = tables[id]
+  const m = map(), t = tables[id], text = texts[id], beside = stances.pairs[id]
   return {
-    ...m.profiles.find(p => p.id === id)!, editable: editable(), tradition: !!t.tradition,
+    ...m.profiles.find(p => p.id === id)!, editable: editable() && !isStance(id), readOnly: isStance(id),
+    description: text?.description ?? '', matchesWhen: text?.matches_when ?? '', says: text?.finding ?? '', separating: stanceSource[id]?.separating_answer ?? '',
+    sources: (stanceSource[id]?.sources ?? []).map(s => s.author + ', ' + s.title),
+    beside: beside ? { id: beside.with, name: profileName(beside.with), label: beside.label ?? '' } : null, tradition: !!t.tradition,
     beliefs: Object.entries(t.beliefs ?? {}).map(([belief, b]) => {
       const w = written(id, belief)!
       return {
-        id: belief, claim: plain(w.claim), role: roleOf(b), strength: w.strength, why: w.why ?? '', sources: (w.cites ?? []).map(c => c.author + ', ' + c.title),
+        id: belief, claim: plain(w.claim), role: roleOf(b), neverOpen: !!b.never_open, strength: w.strength, why: w.why ?? '', sources: (w.cites ?? []).map(c => c.author + ', ' + c.title),
         sharedWith: w.shared ? sharers(w.shared).filter(s => s.profile !== id).map(s => s.name) : [],
         support: b.support.map(showLine), oppose: b.oppose.map(showLine), value: beliefValue(id, belief)!,
       }
@@ -306,8 +334,7 @@ export function profileView(id: string) {
 export type ProfileView = ReturnType<typeof profileView>
 
 export const questionList = () => ({
-  edition: EDITION, editable: editable(), questions: map().questions, profiles: map().profiles.map(({ id, name }) => ({ id, name })),
-  reasons: { private_note: unscored.private_note.reason, unread: unscored.unread.reason },
+  edition: EDITION, editable: editable(), questions: map().questions, profiles: map().profiles.map(({ id, name, group }) => ({ id, name, group })),
 })
 export type QuestionList = ReturnType<typeof questionList>
 

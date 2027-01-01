@@ -39,13 +39,14 @@ export function QuestionPage({ slot }: { slot: string }) {
               <div className={styles.metadata}>
                 <span className={styles.chip}>{q.chapter}</span><span className={styles.chip}>{q.lead}</span>
                 <span className={styles.chip}>{q.multi ? 'Checklist' : 'One answer'}</span>
-                {q.unscored && <span className={styles.chip + ' ' + m.warn}>{q.unscored === 'unread' ? 'No rule reads it yet' : 'Feeds only a private note'}</span>}
+                {q.unscored && <span className={styles.chip + ' ' + m.warn}>{q.stances.length ? 'Read only by a stance or finding' : 'Read by no profile'}</span>}
                 {open && <Link className={styles.chip + ' ' + m.warn} href="/admin/drafts">{open.status === 'approved' ? 'Approved draft' : 'Open draft'}</Link>}
                 <span className={m.code}>{q.slot}</span>
               </div>
               {q.value.setup && <p className={styles.note}><b>Setup:</b> {q.value.setup.replaceAll('**', '')}</p>}
               {q.help && <p className={styles.note}><b>Help:</b> {q.help}</p>}
               {q.value.grid && <p className={styles.note}><b>On screen</b> it is one of {q.rows} rows under “{q.value.grid.heading}”. Its row reads “{q.value.grid.row}”.</p>}
+              {q.unscored && <p className={styles.note}><b>Why no profile reads it:</b> {q.unscored}</p>}
               {q.locked && <p className={styles.note}>{q.locked}</p>}
               {q.partner && <p className={styles.note}><b>Shown beside</b> <Link className={styles.link} href={questionPath(q.partner.slot)}>{q.partner.text}</Link>{q.value.second?.setup && <> After that one, this question opens with “{q.value.second.setup}”</>}</p>}
             </div>

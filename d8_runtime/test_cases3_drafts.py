@@ -148,13 +148,13 @@ class Drafts(unittest.TestCase):
         self.assertNotIn('d8_runtime/_cases3/tables.json', self.changed(), 'a sentence alone moves no score')
 
     def test_a_rule_can_start_to_read_a_question(self):
-        slot = 'EC-04/D07c/bailout'
-        self.assertIn(slot, tool.read('scripts/cases-3/unscored.json')['unread']['slots'])
+        listed = lambda read: [s for g in read('scripts/cases-3/unscored.json').values() if isinstance(g, dict) for s in g['slots']]
+        slot = next(s for s in listed(tool.read) if not s.startswith('NEW/'))
         p, b = next((p, b) for p, x in PROFILES.items() for b, v in x['beliefs'].items() if v['role'] == 'common' and 'shared' not in v)
         was = PROFILES[p]['beliefs'][b]
         done = self.run_tool([draft(b, p, support=was['support'] + [f'{slot} = {BANK[slot]["ids"][0]}'])])
         self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertNotIn(slot, self.read('scripts/cases-3/unscored.json')['unread']['slots'])
+        self.assertNotIn(slot, listed(self.read))
         self.assertIn(slot, json.dumps(self.read('d8_runtime/_cases3/tables.json')['profiles'][p]))
         # Its own copy of a shared belief takes the place of the pointer.
         p, b = next((p, b) for p, x in PROFILES.items() for b, v in x['beliefs'].items() if v.get('shared') == 'monarch')

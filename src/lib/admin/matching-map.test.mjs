@@ -11,22 +11,33 @@ const { profiles } = map.profileList(), { questions } = map.questionList()
 
 test('the admin pages show what the sources say, and the built files are not stale', () => {
   assert.ok(facts.built, 'run scripts/cases-3/build_scorer.py')
-  assert.equal(profiles.length, 83)
+  // Counted from the sources, so a new profile or stance needs no change here.
+  assert.deepEqual(profiles.map(p => p.id).sort(), Object.keys(facts.profiles).sort())
+  assert.deepEqual(profiles.filter(p => map.readOnly(p.id)).map(p => p.id).sort(), facts.stances)
   for (const p of profiles) {
     const view = map.profileView(p.id)
-    assert.deepEqual({ defining: p.defining, irreducible: p.irreducible, questions: p.questions, beliefs: view.beliefs.length }, facts.profiles[p.id], p.id)
+    assert.deepEqual({ defining: p.defining, irreducible: p.irreducible, questions: p.questions, beliefs: view.beliefs.length, never_open: view.beliefs.filter(b => b.neverOpen).map(b => b.id),
+      finding: [...new Set(view.finding.flat().flatMap(t => t.choices.map(c => t.slot + ' ' + c.code)))].sort() }, facts.profiles[p.id], p.id)
+    if (p.group === 'finding') assert.ok(p.triggers > 0 && p.questions > 0, p.id + ' reads as empty')
+    if (view.finding.length) assert.equal(p.triggers, facts.profiles[p.id].finding.length, p.id)
+    if (view.beside) assert.ok(view.relations.some(r => r.id === view.beside.id && r.status !== 'none'), p.id)
   }
   assert.equal(questions.length, Object.keys(facts.questions).length)
   for (const q of questions) {
     const seen = map.questionView(q.slot).effects.flatMap(a => a.groups.flatMap(g => g.profiles.map(p => [p.id, g.effect, a.code].join(' '))))
     assert.deepEqual([...new Set(seen)].sort(), facts.reads[q.slot], q.slot)
-    assert.equal(!!q.unscored, !facts.reads[q.slot].length, q.slot)
+    assert.equal(!!q.unscored, !q.profiles.length, q.slot)
   }
 })
 
 test('drafts start from the values that apply_drafts.py compares them with', () => {
   for (const [slot, value] of Object.entries(facts.questions)) assert.deepEqual(map.questionValue(slot), value, slot)
   for (const [key, value] of Object.entries(facts.beliefs)) assert.deepEqual(map.beliefValue(...key.split(' ')), value, key)
+})
+
+test('questions that no profile reads say why', () => {
+  assert.deepEqual(questions.filter(q => q.unscored).map(q => q.slot).sort(), facts.unscored)
+  assert.ok(questions.every(q => q.unscored === null || q.unscored.length > 20))
 })
 
 test('every line survives being read and written', () => {
@@ -59,5 +70,7 @@ test('each pair says where it comes from, and its conflicts match the build', ()
   assert.deepEqual(found.sort(), facts.against)
   assert.deepEqual([['AUTH.ABS', 'AUTH.CD'], ['AUTH.FAS', 'AUTH.MIN'], ['AUTH.ABS', 'AUTH.FED'], ['AUTH.DD', 'AUTH.RD'], ['AUTH.AUTH', 'AUTH.CD']].map(p => map.pairView(...p).status),
     ['generated', 'exception', 'candidate', 'mix', 'impossible'])
-  assert.deepEqual(profiles.filter(p => p.checks !== 'pass').map(p => [p.id, p.checks]), [['AUTH.EA', 'excepted'], ['AUTH.RAC', 'none']])
+  assert.deepEqual([['STANCE.NONINTERVENTION', 'STANCE.INTERVENTION'], ['STANCE.LAWORDER', 'STANCE.JUSTICEREFORM'], ['FINDING.NUKESFEWER', 'FINDING.NUKESKEEP']].map(p => map.pairView(...p).status), ['stance', 'label', 'opposite'])
+  assert.deepEqual(profiles.filter(p => p.group !== 'finding' && p.checks !== 'pass').map(p => p.id), [])
+  assert.deepEqual(profiles.filter(p => !map.readOnly(p.id) && p.checks !== 'pass').map(p => [p.id, p.checks]), [['AUTH.EA', 'excepted'], ['AUTH.RAC', 'none']])
 })

@@ -3,7 +3,7 @@ import 'server-only'
 // reads that table. scripts/cases-3/apply_drafts.py puts approved ones into the repository.
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
-import { asked, beliefValue, editable, EDITION, inWords, isProfile, locked, plain, profileName, questionValue, roles, sharers, showTerms, type BeliefValue, type QuestionValue } from './matching-map'
+import { asked, beliefValue, editable, EDITION, inWords, isProfile, locked, plain, profileName, questionValue, readOnly, roles, sharers, showTerms, type BeliefValue, type QuestionValue } from './matching-map'
 import { parseLine, roleNames } from './rule-lines'
 
 export const TABLE = 'd8_rule_drafts'
@@ -40,6 +40,8 @@ const clean = <T,>(value: T): T => JSON.parse(JSON.stringify(value))
 /** Throws an error that a person can act on, or returns the row to store. */
 export function checkDraft(body: Save) {
   if (!editable()) throw Error('This edition is released, so its questions and rules are frozen')
+  // stances.json is converted from files outside the repository, so the next conversion would undo an edit.
+  if (body.kind === 'belief' && readOnly(body.profile)) throw Error('Issue stances and their findings are read-only here')
   const base = current(body)
   if (!base) throw Error(body.kind === 'question' ? 'Unknown question' : 'Unknown belief')
   if (body.kind === 'question' && locked(body.item)) throw Error(locked(body.item))
