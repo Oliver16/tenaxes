@@ -4,6 +4,8 @@ import Link from 'next/link'
 import 'katex/dist/katex.min.css'
 import catalogJson from '@/lib/d8/cases-3-catalog.json'
 import { names } from '@/lib/d8/cases-3-profiles'
+import stancesJson from '@/lib/d8/cases-3-stances.json'
+import type { Stances } from '@/lib/d8/catalogs'
 import readingsJson from '../d8/readings-cases-3.json'
 import matching from '../d8/reconcile-cases-3.json'
 import { Eq, M } from './math'
@@ -28,10 +30,23 @@ const KINDS: [string, string][] = [
 ]
 const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(readings.kinds).filter(([, k]) => k === kind).map(([id]) => plain(names[id])).sort() }))
 
+const stances = stancesJson as unknown as Stances
+/** The stances or findings of one kind in alphabetical order, with the two sides of a pair on one line. */
+function sides(kind: string): { id: string; text: string; label?: string }[] {
+  const ids = Object.keys(stances.names).filter(id => stances.kinds[id] === kind).sort((a, b) => stances.names[a].localeCompare(stances.names[b])), done = new Set<string>()
+  return ids.flatMap(id => {
+    if (done.has(id)) return []
+    const pair = stances.pairs[id], other = pair?.with
+    if (other) done.add(other)
+    const word = pair?.label ? 'beside' : other && stances.names[other] ? 'and' : 'opposite the profile'
+    return [{ id, text: stances.names[id] + (other ? ` ${word} ${stances.names[other] ?? plain(names[other])}` : ''), label: pair?.label && `${stances.names[id]} ${pair.label.startsWith('differs') ? '' : 'is '}${pair.label}.` }]
+  })
+}
+
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
   ['claims', 'Testing one claim'], ['weights', 'Counting and weighing'], ['fit', 'What a tradition also needs'], ['conflicts', 'Defining beliefs, one by one'],
-  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
+  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['stances', 'Issue stances'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
   ['comparison', 'Comparing two people'], ['tensions', 'Tensions'], ['updates', 'Updating a survey'], ['privacy', 'Privacy and earlier results'], ['limits', 'Checks and limits'],
 ]
 const Part = ({ id, children }: { id: string; children: ReactNode }) => {
@@ -204,6 +219,17 @@ export default function Methodology({ label }: { label: string }) {
             </ul>
             <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. The most a missing answer can do here is keep a match at qualified. No answer against a profile can improve its grade.</p>
             <p><b>Empty boxes.</b> A box you left empty almost never counts. It counts as a no only on a few questions that ask you to choose everything that applies, such as what government should guarantee a family, and only if you ticked at least one real choice and not “something else.” On those questions it can count against a view whose holders would tick that box.</p>
+          </Part>
+
+          <Part id="stances">
+            <p>An issue stance is a position on one issue, such as guns, trade or immigration. It is not an ideology, so the results page shows stances in a group of their own, after the profiles. Opposed stances are shown side by side.</p>
+            <ul>
+              <li><b>Grades.</b> A stance is graded like a profile that is not a political tradition, with the same words. Every irreducible belief must be supported for a full match. Beliefs that merely often go with a stance are shown on its card and never change its grade.</li>
+              <li><b>Contradictions.</b> {stances.incompatible.length} more pairs contradict each other, either two stances or a stance and a profile. A pair is listed only if no set of answers could fully match both. Here only a stance can be lowered. A stance never changes the grade of a profile.</li>
+              <li><b>Findings.</b> Some positions come down to a single statement. Those have no grade. They appear as narrow findings when your answers say them directly.</li>
+            </ul>
+            <details><summary>All issue stances</summary><ul>{sides('Issue stance').map(x => <li key={x.id}>{x.text}{x.label ? <>. <small>{x.label}</small></> : '.'}</li>)}</ul></details>
+            <details><summary>Findings on single issues</summary><ul>{sides('Specific finding').map(x => <li key={x.id}>{x.text}{x.label ? <>. <small>{x.label}</small></> : '.'}</li>)}</ul></details>
           </Part>
 
           <Part id="example">
