@@ -3,6 +3,8 @@ import additions from '../../../d8_runtime/cases-2-additions.json'
 import extensionsJson from '../../../d8_runtime/cases-2-option-extensions.json'
 import retirements from '../../../d8_runtime/cases-2-retired.json'
 import moduleData from './cases-2-order.json'
+import bank3 from '../../../d8_runtime/cases-3-bank.json'
+import order3 from './cases-3-order.json'
 import { editionOf, isEdition, validOrder } from './edition'
 import type { Edition } from './editions'
 
@@ -17,6 +19,8 @@ export type Question = {
   ids: string[]
   options: Record<string, string>
   exclusive: string[]
+  /** Pairs of answers that switch each other off. */
+  apart?: string[][]
 }
 type RoutedQuestion = Question & {
   when?: { id: string; values: string[] }[][]
@@ -106,9 +110,19 @@ type Bank = {
   children: Record<string, string[]>
   parents: Map<string, string[]>
 }
+const cases3BySlot = bank3.questions as unknown as Record<string, RoutedQuestion>
+export const cases3Bank: Record<string, Question> = cases3BySlot
 const banks: Record<Edition['bank'], Bank> = {
   original: { questions: bySlot, roots: new Set([...roots, ...pilots]), children, parents },
   'cases-2': { questions: cases2BySlot, roots: cases2Roots, children, parents },
+  'cases-3': { questions: cases3BySlot, roots: new Set(bank3.roots), children: bank3.children, parents: openedBy(bank3.children) },
+}
+function openedBy(children: Record<string, string[]>) {
+  const found = new Map<string, string[]>()
+  for (const [parent, slots] of Object.entries(children)) {
+    for (const slot of slots) found.set(slot, [...(found.get(slot) ?? []), parent])
+  }
+  return found
 }
 type Layout = {
   modules: Map<string, { chapter: string; lead: string; roots: string[] }>
@@ -118,6 +132,7 @@ type Layout = {
 }
 const layouts: Record<NonNullable<Edition['layout']>, Layout> = {
   'cases-2': { modules: new Map(moduleData.modules.map(m => [m.id, m])), orders: moduleData.orders, additionsAtEnd, inlineSlots },
+  'cases-3': { modules: new Map(order3.modules.map(m => [m.id, m])), orders: order3.orders, additionsAtEnd: {}, inlineSlots: {} },
 }
 
 function valid(q: Question, v: unknown): v is Answer {
@@ -130,7 +145,15 @@ function valid(q: Question, v: unknown): v is Answer {
     if (v.length > 1 && q.exclusive.includes(id)) return false
     codes.add(id)
   }
-  return true
+  return !q.apart?.some(pair => pair.every(id => codes.has(id)))
+}
+
+/** A checklist after one box is pressed. Empty when the last box is cleared. */
+export function ticked(q: Question, before: string[], code: string): string[] {
+  if (before.includes(code)) return before.filter(c => c !== code)
+  if (q.exclusive.includes(code)) return [code]
+  const off = [...q.exclusive, ...(q.apart ?? []).filter(pair => pair.includes(code)).flat()]
+  return [...before.filter(c => !off.includes(c)), code]
 }
 
 export function validateAnswers(value: unknown, edition?: string): value is Answers {
@@ -164,6 +187,8 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   if (!validateAnswers(answers, edition)) throw new TypeError('Invalid Draft 08 answers')
   const record = editionOf(edition)
   const layout = record.layout && layouts[record.layout]
+  // The rules written into this function belong to the released editions. A self-contained bank states its own.
+  const ruled = !record.selfContained
   if (layout && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
   const { questions: bank, children, parents, roots: starts } = banks[record.bank]
   const active: string[] = [], remaining: string[] = []
@@ -173,6 +198,9 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   const modules: SurveyModule[] = []
   let currentModule: SurveyModule | undefined
   function matches(id: string, values: string[]) {
+    // Open unless this answer was given. A question not yet answered, or never shown, does not close it.
+    if (values[0] === '$unless') return !evidence[id]?.some(v => values.includes(v))
+    if (!own(used, id)) return false
     if (values.includes('$notAffirmed')) return !evidence[id].includes('affirmed')
     return evidence[id].some(v => values.includes('*') || values.includes(v))
   }
@@ -184,7 +212,7 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
     }
     const q = bank[slot]
     if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(k => own(used,k))) return
-    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => own(used,id) && matches(id,values)))) return
+    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => matches(id,values)))) return
     seen.add(slot)
     active.push(slot)
     currentModule?.slots.push(slot)
@@ -198,7 +226,7 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
       for (const child of children[slot] ?? []) visit(child)
     }
     if (!layout) return
-    if (slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
+    if (ruled && slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
       for (const domain of domains) visit(domain,true)
     }
     for (const next of layout.inlineSlots[slot] ?? []) visit(next)
@@ -220,10 +248,10 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
     const mod = layout.modules.get(id)!
     currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / 16), slots: [] }
     for (const slot of mod.roots) {
-      if (!transitionSlotSet.has(slot)) visit(slot)
+      if (!ruled || !transitionSlotSet.has(slot)) visit(slot)
     }
     for (const slot of layout.additionsAtEnd[id] ?? []) visit(slot)
-    if (id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
+    if (ruled && id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
       for (const slot of transitionSlots) visit(slot)
     }
     if (currentModule.slots.length) modules.push(currentModule)
@@ -234,16 +262,16 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   const reachable = new Map<string, boolean>()
   const mightMatch = (id: string, predicate: () => boolean) => own(used,id) ? predicate() : couldReach(id)
   function hasPossiblePath(slot: string) {
-    if (transitionSlotSet.has(slot)) {
+    if (ruled && transitionSlotSet.has(slot)) {
       return transitionGoalSlots.some(id => mightMatch(id, () => used[id] === 'replace')) &&
         mightMatch(ownership, () => collectiveOwnership.has(used[ownership]))
     }
-    if (domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
+    if (ruled && domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
       mightMatch(authority, () => agrees(used[authority]))) return true
     if (!starts.has(slot) && !parents.get(slot)?.some(couldReach)) return false
     const q = bank[slot]
     if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(couldReach)) return false
-    return !q.when || q.when.some(group => group.every(({id,values}) => mightMatch(id, () => matches(id,values))))
+    return !q.when || q.when.some(group => group.every(({id,values}) => (values[0] === '$unless' && !own(used,id)) || mightMatch(id, () => matches(id,values))))
   }
   function couldReach(slot: string): boolean {
     if (seen.has(slot)) return true

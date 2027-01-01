@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { choicesFor, ticked, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { plain } from '@/lib/d8/labels'
 import { surveyChoices } from './genome-map'
 import { same, secondCase, type Grid, type Screen } from './survey-path'
 import type { Interaction } from './survey-recovery'
@@ -8,7 +9,6 @@ export function Rich({ text }: { text: string }) {
   return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>
 }
 
-const plain = (text: string) => text.replaceAll('**', '')
 
 function optionLabel(q: Question, code: string) {
   if (code === 'unsure') return 'Not sure'
@@ -44,10 +44,8 @@ function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
   const toggle = (code: string) => {
     if (!q.multi || passes.includes(code)) { onAnswer(code); return }
     const before = Array.isArray(value) ? value : []
-    if (before.includes(code)) {
-      if (before.length > 1) onAnswer(before.filter(c => c !== code))
-    } else if (q.exclusive.includes(code)) onAnswer([code])
-    else onAnswer([...before.filter(c => !q.exclusive.includes(c)), code])
+    const after = ticked(q, before, code)
+    if (after.length) onAnswer(after)
   }
 
   if (compact && choices.length > 5 && !q.multi) {

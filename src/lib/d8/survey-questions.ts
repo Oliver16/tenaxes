@@ -1,6 +1,6 @@
 import scenarios from './scenarios.json'
 import additions from '../../../d8_runtime/cases-2-additions.json'
-import { cases2Bank, questions, type Question } from './bank'
+import { cases2Bank, cases3Bank, questions, type Question } from './bank'
 import { editionOf } from './edition'
 import type { Edition } from './editions'
 import cases2Copy from './cases-2-copy.json'
@@ -25,6 +25,10 @@ export const case2Questions: Record<string, Question> = Object.fromEntries(Objec
 ]))
 export const case2Edits = { ...revised, ...cases2Copy, ...additions }
 
+// Every text is in the cases-3 bank. Its "Rewritten questions" are those that read differently from the original.
+const reads = (q: Question | undefined) => q && JSON.stringify([q.lead || null, q.stem, q.help || null, q.ids.map(id => q.options[id])])
+const case3Edits = Object.fromEntries(Object.values(cases3Bank).filter(q => reads(q) !== reads(questions[q.slot])).map(q => [q.slot, q]))
+
 type Wording = {
   questions: Record<string, Question>
   /** Slots rewritten since the original bank, for the "Rewritten questions" filter. */
@@ -34,6 +38,7 @@ const wordings: Record<Edition['wording'], Wording> = {
   original: { questions: surveyQuestions, edits: revised },
   'cases-1': { questions: caseQuestions, edits: caseEdits },
   'cases-2': { questions: case2Questions, edits: case2Edits },
+  'cases-3': { questions: cases3Bank, edits: case3Edits },
 }
 export const questionsForEdition = (edition?: string) => wordings[editionOf(edition).wording].questions
 export const editsForEdition = (edition?: string) => wordings[editionOf(edition).wording].edits

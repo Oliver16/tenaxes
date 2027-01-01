@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { questions, type Answers } from '@/lib/d8/bank'
+import { plain } from '@/lib/d8/labels'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import { catalogFor } from '@/lib/d8/catalogs'
 import { applicationReadings } from './application-readings'
@@ -39,7 +40,7 @@ export default function ProfileContext({result}:{result:{edition?:string; answer
         <summary>{t.name} ({rows.length})</summary>
         {rows.map(slot=>{
           const answer=result.answers[slot], q=bank[slot]
-          const label=(Array.isArray(answer)?answer:[answer]).map(v=>v==='skip'?'Skipped':v==='unsure'?'Not sure':q.options[v]).join(' · ')
+          const label=(Array.isArray(answer)?answer:[answer]).map(v=>v==='skip'?'Skipped':v==='unsure'?'Not sure':plain(q.options[v])).join(' · ')
           const reading = readings.get(slot)
           return <div className="pb-4" key={slot}>
             <small>{evidence.has(slot)?'Cited by the scorer':applications.has(slot)?'Used in a profile finding':'Related context'}</small>

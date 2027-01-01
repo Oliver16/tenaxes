@@ -1,6 +1,6 @@
 import 'server-only'
 import { route, validateAnswers, type Answers } from './bank'
-import { validPresentation, type Interactions } from './edition'
+import { isOpen, validPresentation, type Interactions } from './edition'
 import { catalogFor } from './catalogs'
 
 export const VERSION = '08.9'
@@ -26,7 +26,7 @@ export async function parseWrite(req: Request, complete: boolean) {
     if (text.length > 131072) return failure('Body too large',413)
     body = JSON.parse(text)
   } catch { return failure('Invalid JSON',400) }
-  if (body?.version !== VERSION || !validPresentation(body.edition,body.orderIndex,body.interactions)) return failure('Refresh to load the current survey',409)
+  if (body?.version !== VERSION || !isOpen(body.edition) || !validPresentation(body.edition,body.orderIndex,body.interactions)) return failure('Refresh to load the current survey',409)
   if (!Number.isSafeInteger(body.revision) || body.revision < 0 || !validateAnswers(body.answers,body.edition))
     return failure('Invalid answers or revision',400)
   const {used,remaining,limited,draftAnswers} = route(body.answers,body.edition,body.orderIndex)

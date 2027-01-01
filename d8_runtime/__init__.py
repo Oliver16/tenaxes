@@ -67,20 +67,39 @@ def _cases_3_scorer():
     return evaluate
 
 
+@cache
+def _cases_3_schema():
+    with Path(__file__).with_name('cases-3-bank.json').open(encoding='utf-8') as source:
+        bank = json.load(source)['questions']
+    return {slot: (q['multi'], frozenset(q['options']), frozenset(q['exclusive']), q.get('apart', ()))
+            for slot, q in bank.items()}
+
+
+def _no_answers(answers):
+    return answers
+
+
+def _no_scorer():
+    # An older scorer would read new answers by their old meaning. Saving fails instead, and the draft is kept.
+    raise NotImplementedError('cases-3 has no scorer yet')
+
+
 class _Edition(NamedTuple):
     modular: bool  # its answers come with one of the 128 module orders
-    schema: Callable[[], dict]  # slot -> (multi, allowed codes, exclusive codes)
+    schema: Callable[[], dict]  # slot -> (multi, allowed codes, exclusive codes[, pairs kept apart])
     prepare: Callable[[dict], dict]  # valid answers -> what the scorer reads
     scorer: Callable[[], Callable]  # -> the package's evaluate89
 
 
 _FIXED = _Edition(False, lambda: _SCHEMA, lambda answers: answers, _frozen_scorer)
 # Matches src/lib/d8/editions.ts. The original edition has no marker.
-# cases-3 is not listed until its bank exists. It will use _cases_3_scorer.
+# SEAM cases-3 scorer: cases-3 answers are checked, but not scored, until claude/cases-3-scorer is joined.
+# Replace _no_answers and _no_scorer in its row with that branch's own.
 _EDITIONS = {
     None: _FIXED,
     'cases-1': _FIXED,
     'cases-2': _Edition(True, _cases_2_schema, _cases_2_answers, _frozen_scorer),
+    'cases-3': _Edition(True, _cases_3_schema, _no_answers, _no_scorer),
 }
 EDITIONS = frozenset(edition for edition in _EDITIONS if edition)
 
@@ -105,12 +124,13 @@ def validate(answers, edition=None):
             raise ValueError('Unrecognized answer slot')
         if value in ('skip', 'unsure'):
             continue
-        multi, allowed, exclusive = schema[slot]
+        multi, allowed, exclusive, *apart = schema[slot]
         if multi:
             if (not isinstance(value, list) or not 0 < len(value) <= len(allowed)
                     or any(not isinstance(x, str) or x not in allowed for x in value)
                     or len(set(value)) != len(value)
-                    or len(value) > 1 and exclusive.intersection(value)):
+                    or len(value) > 1 and exclusive.intersection(value)
+                    or any(set(pair) <= set(value) for pairs in apart for pair in pairs)):
                 raise ValueError(f'Invalid selection for {slot}')
         elif not isinstance(value, str) or value not in allowed:
             raise ValueError(f'Invalid option for {slot}')

@@ -2,6 +2,7 @@ import type { Answer, Answers, Route } from '@/lib/d8/bank'
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import data from './survey-cards.json'
+import cards3 from './cases-3-cards.json'
 
 export type Pair = {
   id: string
@@ -38,7 +39,9 @@ function cardSet({ pairs, grids }: { pairs: Pair[]; grids: Grid[] }) {
   ))
   return { pairs, gridFrom, pairFrom }
 }
-const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = { 'cases-2': cardSet(data) }
+const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = {
+  'cases-2': cardSet(data), 'cases-3': cardSet(cards3 as unknown as { pairs: Pair[]; grids: Grid[] }),
+}
 
 /** The pairs an edition shows, or none for an edition without cards. */
 export function pairsFor(edition?: string): Pair[] {

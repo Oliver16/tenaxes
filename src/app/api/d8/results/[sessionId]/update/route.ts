@@ -25,7 +25,7 @@ export async function POST(request: Request, {params}: {params:{sessionId:string
     const orderIndex = drawOrder()
     const plan = prepareUpdate(source.answers, source.edition, orderIndex, source.orderIndex)
     const answers = plan.draftAnswers ?? plan.used
-    const draft = await saveProgress(answers, 0, newest, { orderIndex, carried:carryFrom(source, answers) })
+    const draft = await saveProgress(answers, 0, newest, { orderIndex, carried:carryFrom(source, answers, plan.movedFrom) })
     if (!draft) return failure('An existing draft must be finished or discarded first.',409)
     return reply({ revision:draft.revision, edition:draft.edition, orderIndex },201)
   } catch {

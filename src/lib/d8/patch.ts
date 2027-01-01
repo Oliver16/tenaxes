@@ -1,5 +1,6 @@
 import { route, validateAnswers, type Answers } from './bank'
 import { editionKey, isModular, newest } from './edition'
+import { moved, movesBetween } from './moves'
 import scenarios from './scenarios.json'
 import { updates } from './updates'
 import wordingOnly from './wording-only.json'
@@ -26,9 +27,17 @@ export function prepareUpdate(answers: Answers, sourceEdition?: string, orderInd
   const original = route(answers, sourceEdition, isModular(sourceEdition) ? sourceOrder : undefined)
   if (original.remaining.length) throw new Error('Incomplete source result')
   const changed = slotsToAskAgain(sourceEdition)
-  // A question or choice that is gone cannot be carried, even when its list says to. It is asked again, and never
-  // turned into another answer.
-  const retained = Object.fromEntries(Object.entries(original.used).filter(([slot, answer]) =>
-    !changed.has(slot) && accepts(slot, answer)))
-  return route(retained, newest, orderIndex)
+  const moves = movesBetween(editionKey(sourceEdition)!, newest)
+  const retained: Answers = {}, movedFrom: Record<string, string> = {}
+  for (const [slot, answer] of Object.entries(original.used)) {
+    if (changed.has(slot)) continue
+    const move = Object.hasOwn(moves, slot) ? moves[slot] : undefined
+    const target = move?.to ?? slot, kept = move ? moved(move, answer) : answer
+    // A question or choice that is gone cannot be carried, even when its list says to. It is asked again, and never
+    // turned into another answer.
+    if (kept === undefined || !accepts(target, kept)) continue
+    retained[target] = kept
+    if (target !== slot) movedFrom[target] = slot
+  }
+  return { ...route(retained, newest, orderIndex), movedFrom }
 }

@@ -8,6 +8,7 @@ import { presentProfiles } from '@/app/d8/profile-presentation'
 import { route, type Answer, type Answers, type Question } from '@/lib/d8/bank'
 import { catalogFor } from '@/lib/d8/catalogs'
 import taxonomy from '@/lib/d8/taxonomy.json'
+import { withPlainLabels } from '@/lib/d8/labels'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 
 const grades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
@@ -178,7 +179,7 @@ function spread(n: number, byOption: readonly number[], multi: boolean) {
 
 export function createReport(edition: string | undefined) {
   const readings = readingsFor(edition)
-  const bank = questionsForEdition(edition)
+  const bank = withPlainLabels(questionsForEdition(edition))
   const questionRows = new Map(Object.values(bank).map(q => [q.slot, questionReport(q, edition)]))
   const topicRows = new Map([...new Set([...questionRows.values()].map(q => q.topic))].map(id => [
     id, { id, name: readings.groups[id]?.name ?? 'Other topics', respondents: 0, ...counts() } satisfies TopicReport,

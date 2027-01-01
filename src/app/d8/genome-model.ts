@@ -8,6 +8,7 @@ import { questions, type Answer, type Answers } from '@/lib/d8/bank'
 import { editionKey, isModular } from '@/lib/d8/edition'
 import { editions, type EditionKey } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
+import { withPlainLabels } from '@/lib/d8/labels'
 import { catalogFor } from '@/lib/d8/catalogs'
 import { promptsForEdition } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
@@ -33,7 +34,7 @@ export type Person = {
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 const mean = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null)
 const codesOf = (v: Answer) => (Array.isArray(v) ? v : [v])
-const resultBank = (edition?: string) => isModular(edition) ? questionsForEdition(edition) : questions
+const resultBank = (edition?: string) => isModular(edition) ? withPlainLabels(questionsForEdition(edition)) : questions
 
 function label(slot: string, v: Answer, bank = questions): string {
   if (v === 'unsure') return 'Unsure'
@@ -185,7 +186,7 @@ function overlay(scores: Record<string, unknown>, me: Person, set: Readings): Re
 }
 
 export function buildGenome(answers: Answers, scores: Record<string, unknown>, bank?: typeof questions, edition?: string) {
-  bank ??= resultBank(edition)
+  bank = bank ? withPlainLabels(bank) : resultBank(edition)
   const set = readingsFor(edition), catalog = catalogFor(edition)
   const me = readPerson(answers, 'You', bank, edition)
   const chars = set.ids.map(id => {

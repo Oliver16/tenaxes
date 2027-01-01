@@ -9,9 +9,9 @@ const load = async path => unwrap(await import(path))
 const { editions } = await load('./editions.ts')
 const { updates } = await load('./updates.ts')
 const CHANGED = 'S5b.b/Common/1', LOST = 'EC-02/Cases/1'
-mock.module(new URL('./editions.ts', import.meta.url), { namedExports: { newest: 'cases-3',
-  editions: { ...editions, 'cases-3': { ...editions['cases-2'], bank: 'original', wording: 'original', updatesFrom: ['original', 'cases-1', 'cases-2'] } } } })
-mock.module(new URL('./updates.ts', import.meta.url), { namedExports: { updates: { ...updates, 'cases-3': {
+mock.module(new URL('./editions.ts', import.meta.url), { namedExports: { newest: 'cases-8',
+  editions: { ...editions, 'cases-8': { ...editions['cases-2'], bank: 'original', wording: 'original', updatesFrom: ['original', 'cases-1', 'cases-2'] } } } })
+mock.module(new URL('./updates.ts', import.meta.url), { namedExports: { updates: { ...updates, 'cases-8': {
   original: [...updates['cases-2'].original, CHANGED], 'cases-1': [...updates['cases-2']['cases-1'], CHANGED], 'cases-2': [CHANGED],
 } } } })
 let source, draft, saved
@@ -52,7 +52,7 @@ test('no released answer is lost on the way to cases-2, so the check for lost an
 
 test('an answer the new edition no longer has is asked again and never replaced', () => {
   const plan = prepareUpdate(second, 'cases-2', 20, 9)
-  assert.equal(plan.edition, 'cases-3')
+  assert.equal(plan.edition, 'cases-8')
   for (const slot of [LOST, CHANGED]) {
     assert.ok(plan.remaining.includes(slot), slot)
     assert.equal(plan.draftAnswers[slot], undefined)
@@ -89,7 +89,7 @@ test('a second update records this source and keeps where older answers came fro
   const response = await update.POST(request('/u', 'POST', { 'x-d8-action': 'update' }), { params: { sessionId: 'x' } })
   assert.equal(response.status, 201)
   const { carried, answers, edition } = saved
-  assert.equal(edition, 'cases-3')
+  assert.equal(edition, 'cases-8')
   assert.equal(carried.from, 'cases-2')
   assert.deepEqual(carried.slots, Object.keys(answers))
   assert.deepEqual(new Set(carried.origins['cases-1']), new Set(first.filter(slot => slot in answers)))
@@ -97,8 +97,8 @@ test('a second update records this source and keeps where older answers came fro
   assert.equal(originOf(carried, LOST), undefined)
 
   // And a third time, the first source still stands.
-  const third = carryFrom({ edition: 'cases-3', carried }, answers)
-  assert.deepEqual([originOf(third, first.find(s => s in answers)), third.from], ['cases-1', 'cases-3'])
+  const third = carryFrom({ edition: 'cases-8', carried }, answers)
+  assert.deepEqual([originOf(third, first.find(s => s in answers)), third.from], ['cases-1', 'cases-8'])
   assert.deepEqual(Object.keys(third.origins).sort(), ['cases-1', 'cases-2'])
 
   // A changed answer belongs to the new edition, whichever list it was in.

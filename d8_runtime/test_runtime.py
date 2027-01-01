@@ -116,7 +116,7 @@ class EditionListTests(unittest.TestCase):
         listed = re.search(r'export const editions = \{(.*?)\}', source, re.S).group(1)
         names = {entry.split(':')[0].strip().strip("'") for entry in listed.split(',') if entry.strip()}
         self.assertEqual(names, EDITIONS | {'original'})
-        self.assertEqual({name for name in EDITIONS if is_modular(name)}, {'cases-2'})
+        self.assertEqual({name for name in EDITIONS if is_modular(name)}, {'cases-2', 'cases-3'})
         self.assertFalse(is_modular(None))
         for unknown in ('original', 'cases-3', ['cases-2']):
             with self.assertRaises(ValueError):

@@ -15,6 +15,11 @@ export function editionOf(edition?: string): Edition {
   if (!key) throw new TypeError('Unknown survey edition')
   return editions[key]
 }
+/** Whether someone may save answers in this edition now. */
+export function isOpen(edition: unknown): boolean {
+  const key = editionKey(edition)
+  return key !== null && editions[key].released
+}
 /** Whether an edition has modules, a drawn order and grouped cards. Says nothing about being the current one. */
 export function isModular(edition: unknown): boolean {
   const key = editionKey(edition)
@@ -67,10 +72,10 @@ function withOrigins(from: EditionKey, slots: string[], origin: (slot: string) =
   return Object.keys(origins).length ? { from, slots, origins } : { from, slots }
 }
 /** The record for an update: every answer it takes from the source result, keeping where each was first given. */
-export function carryFrom(source: { edition?: string; carried?: Carry }, answers: Record<string, unknown>): Carry {
+export function carryFrom(source: { edition?: string; carried?: Carry }, answers: Record<string, unknown>, movedFrom: Record<string, string> = {}): Carry {
   const from = editionKey(source.edition)
   if (!from) throw new TypeError('Unknown survey edition')
-  return withOrigins(from, Object.keys(answers), slot => source.carried && originOf(source.carried, slot))
+  return withOrigins(from, Object.keys(answers), slot => source.carried && originOf(source.carried, movedFrom[slot] ?? slot))
 }
 export function carriedForward(previous: (Presentation & {answers:Record<string,unknown>}) | null, answers: Record<string,unknown>) {
   const carried = previous?.carried

@@ -104,6 +104,7 @@ export function ladder(slot: string, choices: string[], edition?: string): Set<s
 }
 
 export function surveyChoices(slot: string, available: string[], edition?: string) {
+  if (editionOf(edition).selfContained) return available
   const steps = layoutFor(edition).steps[slot]?.split(' ')
   if (steps && steps.every(id => available.includes(id))) {
     return [...steps, ...available.filter(id => !steps.includes(id))]

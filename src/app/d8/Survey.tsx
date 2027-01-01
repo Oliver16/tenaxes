@@ -5,11 +5,12 @@ import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
-import { choicesFor, route, type Answer, type Answers, type Route } from '@/lib/d8/bank'
+import { choicesFor, route, ticked, type Answer, type Answers, type Route } from '@/lib/d8/bank'
 import { GENOME_MAP, genomeMap, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 import { editsForEdition, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
-import { newest, drawOrder, isModular } from '@/lib/d8/edition'
+import { plain } from '@/lib/d8/labels'
+import { newest, drawOrder, editionOf, isModular } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
 import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
@@ -36,7 +37,6 @@ const PACE = 'polyaxis-d8-pace'
 const HISTORY_FINISHED = 'polyaxisD8Finished'
 const blank = (): Draft => ({ edition: newest, orderIndex: drawOrder(), answers: {}, revision: 0 })
 
-const plain = (text: string) => text.split('**').join('')
 const plural = (n: number, one: string, many = one + 's') => n + ' ' + (n === 1 ? one : many)
 const passed = (v: Answer | undefined) => v === 'unsure' || v === 'skip'
 
@@ -94,7 +94,7 @@ function answerLabel(questions: typeof surveyQuestions, slot: string, v: Answer)
   if (v === 'unsure') return 'Not sure'
   if (v === 'skip') return 'Skipped'
   const q = questions[slot]
-  return (Array.isArray(v) ? v : [v]).map(c => q.options[c] ?? c).join(' · ')
+  return (Array.isArray(v) ? v : [v]).map(c => plain(q.options[c] ?? c)).join(' · ')
 }
 
 const SECTION: Record<string, string> = {}
@@ -204,7 +204,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
-  const modern = isModular(edition)
+  const modern = isModular(edition), { selfContained } = editionOf(edition)
   const questions = questionsForEdition(edition)
   const paceKey = PACE + ':' + owner
   const [completed,setCompleted] = useState('')
@@ -607,9 +607,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const toggle = useCallback((code: string) => {
     if (!q) return
     setPicked(p => {
-      if (p.includes(code)) return p.filter(c => c !== code)
-      if (q.exclusive.includes(code)) return [code]
-      return [...p.filter(c => !q.exclusive.includes(c)), code]
+      return ticked(q, p, code)
     })
   }, [q])
 
@@ -894,13 +892,13 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const existing = current ? answers[current] : undefined
   // A ladder whose steps say "Also…" is cumulative: choosing a step takes in the steps before it, back to the base step.
   const steps = rungs ? choices.filter(c => rungs.has(c)) : []
-  const firstAlso = q ? steps.findIndex(c => /^also\b/i.test(q.options[c] ?? '')) : -1
+  const firstAlso = q && !selfContained ? steps.findIndex(c => /^also\b/i.test(q.options[c] ?? '')) : -1
   const stacked = firstAlso > 0
   const chosenAt = typeof existing === 'string' ? steps.indexOf(existing) : -1
   const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
   const position = screenIndex + 1
   const groupDone = !!screen && screen.slots.every(slot => own(r.used, slot))
-  const topic = current === 'G1.a/Explore/1' ? 'Public transit'
+  const topic = selfContained ? undefined : current === 'G1.a/Explore/1' ? 'Public transit'
     : current === 'G1.a/Common/1' || current === 'G1.a/Repair/education-delivery' ? 'Public schools'
     : undefined
   const firstPartScreen = !!screen?.module && screens[screenIndex - 1]?.module?.part !== screen.module.part
