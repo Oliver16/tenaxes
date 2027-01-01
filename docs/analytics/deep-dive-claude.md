@@ -31,26 +31,27 @@ Every question has a stable `findingId`. Show “Updates [finding title]” besi
 
 ## API contract
 
-Use same-origin credentials, cache no-store. Base path is `/api/d8/results/{sessionId}/deep-dive`. GET, POST and DELETE return `{available,revision,rubric,sections,history}`. History is oldest first. Use the latest top-level revision for writes. The TypeScript types Dive and Prompt live in `src/lib/d8/deep-dive.ts`. Use type-only imports because the module is server-only. Render all prose as escaped plain text. Only the server calls the OpenAI Responses API.
+Use same-origin credentials, cache no-store. Base path is `/api/d8/results/{sessionId}/deep-dive`. GET, POST and DELETE return `{available,generation,upgradeAvailable,revision,rubric,sections,history}`. History is oldest first. Echo both generation and revision from the loaded report on POST. If a reload changes generation, discard unsent replies and reset card IDs. Never reapply old replies automatically. If upgradeAvailable is true, offer a fresh reading with an empty replies object, the current generation and current revision. Keep earlier readings viewable and separate by generation. Do not compare cards across generations. The TypeScript types Dive and Prompt live in `src/lib/d8/deep-dive.ts`. Use type-only imports because the module is server-only. Render all prose as escaped plain text. Only the server calls the OpenAI Responses API.
 
 Both mutations require `X-D8-Action: deep-dive`. POST also requires `Content-Type: application/json`. The browser supplies Origin. Never send scores, survey answers, prompt text, profile IDs or a model selection.
 
 Initial POST
 
 ```json
-{"consent":true,"revision":0,"replies":{}}
+{"consent":true,"revision":0,"generation":null,"replies":{}}
 ```
 
 ### Real sample responses
 
 Use [deep-dive-sample.json](deep-dive-sample.json) as a development fixture only. This is the actual result of the OpenAI run on the fictional sample, including the simulated replies. For the initial state set revision to 1 and slice history to the first item. For the updated state use the full file. Never import this file as a fallback in the production UI.
 
-The sample contains 24 findings and four questions. This is the exact second POST body:
+The sample contains 24 findings and four questions. Example second POST using the fixture generation identifier:
 
 ```json
 {
   "consent": true,
   "revision": 1,
+  "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7",
   "replies": {
     "q1": "I misread the protest question. Officials should never shut down a peaceful protest just because they disagree with its message. They can redirect a march if it blocks emergency access.",
     "q2": "Preventing crime matters when choosing between fair sentences, but five years for that shoplifter would be wrong. I mistakenly read it as a maximum, not the sentence being imposed.",

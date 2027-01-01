@@ -12,7 +12,7 @@ alter table public.d8_dive_budget enable row level security;
 revoke all on public.d8_deep_dives, public.d8_dive_budget from public, anon, authenticated, service_role;
 grant select,insert,update on public.d8_deep_dives,public.d8_dive_budget to service_role;
 
-create function public.d8_reserve_dive(p_id uuid,p_revision integer,p_lease uuid)
+create function public.d8_reserve_dive(p_id uuid,p_revision integer,p_lease uuid,p_generation uuid default null)
 returns text language plpgsql security invoker set search_path = pg_catalog as $$
 declare
  d date := timezone('UTC',now())::date;
@@ -20,7 +20,7 @@ declare
 begin
  insert into public.d8_deep_dives(session_id) values(p_id) on conflict do nothing;
  select * into strict r from public.d8_deep_dives where session_id=p_id for update;
- if r.revision <> p_revision then return 'stale'; end if;
+ if r.revision <> p_revision or (r.history -> -1 ->> 'generation') is distinct from p_generation::text then return 'stale'; end if;
  if r.lease_until > now() then return 'busy'; end if;
  if r.revision >= 8 or (r.budget_day=d and r.attempts>=10) then return 'limit'; end if;
  insert into public.d8_dive_budget as b values(d,1)
@@ -31,5 +31,5 @@ begin
  return 'ok';
 end;
 $$;
-revoke all on function public.d8_reserve_dive(uuid,integer,uuid) from public,anon,authenticated;
-grant execute on function public.d8_reserve_dive(uuid,integer,uuid) to service_role;
+revoke all on function public.d8_reserve_dive(uuid,integer,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.d8_reserve_dive(uuid,integer,uuid,uuid) to service_role;

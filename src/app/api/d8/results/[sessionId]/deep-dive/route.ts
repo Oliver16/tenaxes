@@ -14,7 +14,16 @@ function model() {
     : ''
 }
 function view(history: Dive[]) {
-  return reply({ available: Boolean(model()), revision: history.length, history, rubric, sections })
+  const latest = history.at(-1)
+  return reply({
+    generation: latest?.generation ?? null,
+    upgradeAvailable: !!latest && latest.rubric !== rubric,
+    available: Boolean(model()),
+    revision: history.length,
+    history,
+    rubric,
+    sections,
+  })
 }
 async function handle(req: Request, { params: { sessionId: id } }: Context, method: string) {
   if (!enabled()) return failure('unavailable', 404)
@@ -54,21 +63,33 @@ async function handle(req: Request, { params: { sessionId: id } }: Context, meth
     }
     const parsed = requestSchema.safeParse(body)
     if (!parsed.success) return failure('invalid_request', 400)
-    const { replies, revision } = parsed.data
-    const previous = history.at(-1)
-    if (revision !== history.length || (previous && previous.rubric !== rubric)) return failure('stale', 409)
+    const { replies, revision, generation } = parsed.data
+    const latest = history.at(-1)
+    if (revision !== history.length || generation !== (latest?.generation ?? null))
+      return failure('stale', 409)
+    const previous = latest?.rubric === rubric ? latest : undefined
     if (Object.keys(replies).some((k) => !previous?.questions.some((q) => q.id === k)))
       return failure('unknown_question', 400)
     if (previous && previous.questions.every((q) => previous.replies[q.id] === replies[q.id]))
       return view(history)
-    const packet = prepare(result, previous, replies, history[0])
+    const packet = prepare(
+      result,
+      previous,
+      replies,
+      history.find((v) => v.generation === generation),
+    )
     if (
       packet.mode === 'initial' &&
       new Set(packet.sources.filter((s) => s.kind === 'answer').map((s) => s.topic)).size < 2
     )
       return failure('insufficient_evidence', 422)
     const token = randomUUID()
-    const reserve = await db.rpc('d8_reserve_dive', { p_id: id, p_revision: revision, p_lease: token })
+    const reserve = await db.rpc('d8_reserve_dive', {
+      p_id: id,
+      p_revision: revision,
+      p_lease: token,
+      p_generation: generation,
+    })
     if (reserve.error) throw Error()
     if (reserve.data === 'limit') return failure('limit', 429)
     if (reserve.data !== 'ok') return failure(reserve.data === 'busy' ? 'busy' : 'stale', 409)
@@ -79,6 +100,7 @@ async function handle(req: Request, { params: { sessionId: id } }: Context, meth
     } catch {
       return failure('generation_failed', 502)
     }
+    report.revision = revision + 1
     const next = [...history, report]
     const saved = await db
       .from(table)

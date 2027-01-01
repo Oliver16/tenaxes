@@ -922,7 +922,8 @@
           "topic": "PH-07",
           "text": "Thinking about American social institutions as a whole, what should happen to them in the long run? Selected — Keep them as they are"
         }
-      ]
+      ],
+      "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7"
     },
     {
       "revision": 2,
@@ -1846,7 +1847,10 @@
           "topic": "q4",
           "text": "What circumstances should determine the kind of help an attacked ally receives? — I would start with sanctions and humanitarian aid after a limited attack. I would send troops if an invasion threatens to overthrow the ally’s government and its own forces cannot stop it."
         }
-      ]
+      ],
+      "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7"
     }
-  ]
+  ],
+  "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7",
+  "upgradeAvailable": false
 }

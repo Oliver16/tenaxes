@@ -125,7 +125,12 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal(r.status, 200, await r.text())
   assert.equal(state.history[0].questions.length, 2)
   assert.equal((await call('POST', first)).status, 409)
-  const second = { ...first, revision: 1, replies: { q1: 'Context one', q2: 'Context two' } }
+  const second = {
+    ...first,
+    generation: state.history[0].generation,
+    revision: 1,
+    replies: { q1: 'Context one', q2: 'Context two' },
+  }
   bad = true
   assert.equal((await call('POST', second)).status, 502)
   bad = false
@@ -156,7 +161,7 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal(calls, 6)
   assert.deepEqual(state.history[2].changedIds, [original.questions[0].findingId])
   assert.deepEqual(state.history[2].findings[2], updated.findings[2])
-  assert.equal((await call('POST', { ...first, revision: 3 })).status, 200)
+  assert.equal((await call('POST', { ...first, generation: second.generation, revision: 3 })).status, 200)
   assert.equal(calls, 6)
   assert.deepEqual(state.history[3].findings, original.findings)
   assert.deepEqual(state.history[3].sources, original.sources)
@@ -164,5 +169,17 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal((await call('GET')).headers.get('cache-control'), 'private, no-store')
   assert.equal((await call('DELETE')).status, 200)
   assert.deepEqual(state.history, [])
+  assert.equal((await call('POST', first)).status, 200)
+  assert.equal((await call('POST', second)).status, 409)
+  state.history[0].rubric = 'legacy'
+  const old = state.history[0]
+  assert.equal((await call('GET')).status, 200)
+  assert.equal((await call('POST', { ...first, generation: old.generation, revision: 1 })).status, 200)
+  assert.equal(state.history[0], old)
+  assert.notEqual(old.generation, state.history[1].generation)
+  assert.equal(
+    (await call('POST', { ...second, generation: state.history[1].generation, revision: 2 })).status,
+    200,
+  )
   assert.equal(JSON.stringify(result), initial)
 })

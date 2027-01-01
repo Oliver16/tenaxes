@@ -13,6 +13,7 @@ export const rubric = 'deep-dive-2'
 export const requestSchema = z
   .object({
     consent: z.literal(true),
+    generation: z.string().uuid().nullable().default(null),
     revision: z.number().int().min(0).max(8),
     replies: z.record(z.string().regex(/^q[1-4]$/), z.string().trim().min(1).max(600)),
   })
@@ -51,6 +52,7 @@ export type Finding = Omit<z.infer<typeof card>, 'question'> & { id: string; sec
 export type Prompt = z.infer<typeof followUp> & { id: string; findingId: string; refs: string[] }
 type Entry = { id: string; kind: 'answer' | 'profile' | 'coverage' | 'reply'; topic: string; text: string }
 export type Dive = {
+  generation: string
   revision: number
   createdAt: string
   rubric: string
@@ -136,7 +138,8 @@ export function prepare(
   first = previous,
 ) {
   if (!previous) return { mode: 'initial' as const, ...evidence(result) }
-  if (!first || first.revision !== 1 || first.rubric !== rubric) throw Error('Missing original')
+  if (!first || first.generation !== previous.generation || first.rubric !== rubric)
+    throw Error('Missing original')
   const changed = first.questions.filter((q) => previous.replies[q.id] !== replies[q.id])
   const tasks: Task[] = []
   for (const question of changed) {
@@ -157,6 +160,7 @@ export function accept(
   model: string,
 ): Dive {
   const meta = {
+    generation: packet.mode === 'initial' ? crypto.randomUUID() : packet.first.generation,
     revision: (previous?.revision ?? 0) + 1,
     createdAt: new Date().toISOString(),
     rubric,
