@@ -179,6 +179,32 @@
     "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html"
    }
   ],
+  "AUTH.NS": [
+   {
+    "author": "National Socialist German Workers’ Party",
+    "title": "NSDAP Party Program (German History in Documents and Images)",
+    "year": "1920",
+    "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625"
+   },
+   {
+    "author": "United States Holocaust Memorial Museum",
+    "title": "Nazi Racism (Holocaust Encyclopedia)",
+    "year": "2025 rev.",
+    "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism"
+   },
+   {
+    "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+    "title": "What is Nazism?",
+    "year": "2021, rev. 2025",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html"
+   },
+   {
+    "author": "Elisabetta Cassina Wolff, C-REX, University of Oslo",
+    "title": "What is fascism?",
+    "year": "2020, rev. 2025",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html"
+   }
+  ],
   "AUTH.FED": [
    {
     "author": "James Madison",
@@ -1455,6 +1481,14 @@
    "C8.a/Explore/1": "supreme",
    "BE-03/Common/1": "strong"
   },
+  "AUTH.NS": {
+   "C8.a/D07b/nation-first": "sa",
+   "C8.b/D07b/rebirth": "sa",
+   "S5a.a/Common/1": "monopoly",
+   "C4a.a/Common/1": "sa",
+   "NEW/american-claim": "ancestry_person",
+   "BE-13/Common/1": "necessary"
+  },
   "AUTH.FED": {
    "G1.a/D07b/state-decisions": "state_mostly",
    "G1.b.powers/07/reserved": "sa",
@@ -2152,6 +2186,11 @@
   ],
   "AUTH.FAS": [
    "The belief on sacrifice and struggle among the common beliefs rests on a page that could not be reopened. It is marked provisional."
+  ],
+  "AUTH.NS": [
+   "Antisemitism is central to historical National Socialism and no question asks about it, so the match rests on fascism, racial hierarchy and nationhood by ancestry.",
+   "Scholars disagree on whether National Socialism is a kind of fascism. This profile treats it as one.",
+   "It is not held to the test on common beliefs, so a person can match it without a full match with Fascism, which is a tradition."
   ],
   "AUTH.PH": [
    "An answer on when breaking a law is wrong can support this view but cannot count against it. That follows the approved card for the question."

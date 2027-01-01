@@ -30,6 +30,7 @@ ROOT = HERE.parents[1]
 BUILT = ROOT / 'd8_runtime/_cases3/tables.json'
 CATALOG = ROOT / 'src/lib/d8/cases-3-catalog.json'
 ACROSS = ROOT / 'src/app/d8/reconcile-cases-3.json'
+ADDED = ['AUTH.NS']   # the profiles this edition has and the released ones do not
 SCALE = {'agree': ['a', 'sa'], 'disagree': ['d', 'sd']}
 
 
@@ -95,7 +96,8 @@ def compiled(source, bank, headings, mode):
             need(b['role'] in ('defining', 'common', 'contrary') and b['strength'] in ('full', 'partial'), f'{rule}: unknown role or strength')
             need((b['role'] == 'defining') == (b.get('kind') in ('irreducible', 'application')), f'{rule}: a defining belief, and no other, is irreducible or an application')
             need(b['support'], f'{rule}: no answer supports it')
-            beliefs[rule] = {**{k: b[k] for k in ('role', 'kind', 'family', 'strength') if k in b}, **{side: [parse(x, bank, rule) for x in b[side]] for side in ('support', 'oppose')}}
+            need('never_open' not in b or b['never_open'] is True and b.get('kind') == 'irreducible', f'{rule}: never_open is true, or left out, and only for an irreducible belief')
+            beliefs[rule] = {**{k: b[k] for k in ('role', 'kind', 'family', 'strength', 'never_open') if k in b}, **{side: [parse(x, bank, rule) for x in b[side]] for side in ('support', 'oppose')}}
         need(any(b.get('kind') == 'irreducible' for b in beliefs.values()), f'{name}: no irreducible belief')
         slots = {t[0] for b in beliefs.values() for side in ('support', 'oppose') for line in b[side] for t in line}
         need(all(heading(s) for s in slots) and not [s for s in slots if heading(s) == 'NEW'], f'{name}: headings.json lacks {[s for s in slots if heading(s) == "NEW"]}')
@@ -130,7 +132,8 @@ def catalog(source, tables, released=None):
     def unless(belief):
         out = {side: [[[s, sorted(codes)] for s, codes, *other in line if other] for line in full(belief[side])] for side in ('support', 'oppose')}
         return {side: lines for side, lines in out.items() if any(lines)}
-    for name in released['rules']:
+    extra = [name for name in source if name in ADDED]
+    for name in [*released['rules'], *extra]:
         rules[name] = {}
         for rule, b in source[name]['beliefs'].items():
             t = tables['profiles'][name]['beliefs'][rule]
@@ -139,16 +142,16 @@ def catalog(source, tables, released=None):
             rules[name][rule] = {'family': b.get('family', rule), 'claim': b['claim'], 'role': role, 'quality': b['strength'], 'tentative': b.get('provisional', False),
                                  'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), **({'alone': alone(t)} if alone(t) else {}), **({'unless': unless(t)} if unless(t) else {}), 'cases': [],
                                  **{k: b[k] for k in ('source',) if k in b}, **({'cites': b.get('cites', [])} if 'source' in b else {}), **({'defining': b['added']} if 'added' in b else {}),
-                                 **({'kind': b['kind']} if 'kind' in b else {})}
+                                 **({'kind': b['kind']} if 'kind' in b else {}), **({'never_open': True} if 'never_open' in b else {})}
             need(not empty(t['support']), f'{rule}: an empty box cannot support a belief')
-    return {'names': released['names'], 'rules': rules, 'grouping': released['grouping'], 'mode': mode}
+    return {'names': {**released['names'], **{name: source[name]['name'] for name in extra}}, 'rules': rules, 'grouping': released['grouping'], 'mode': mode}
 
 
 def outputs():
     source, bank = written(), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
     settings = load(HERE / 'settings.json')
     need(settings['common_quarter_of'] in ('all', 'asked', 'settled') and settings['common_for_all'] in (True, False), 'settings.json: unknown common_quarter_of or common_for_all')
-    need(list(source) == list(load(ROOT / 'src/lib/d8/catalog.json')['rules']) or set(source) == set(load(ROOT / 'src/lib/d8/catalog.json')['rules']), 'profiles.json does not hold the same profiles as the released catalog')
+    need(set(source) == {*load(ROOT / 'src/lib/d8/catalog.json')['rules'], *ADDED}, 'profiles.json does not hold the profiles of the released catalog and the ones in ADDED')
     tables = {**compiled(source, bank, load(HERE / 'headings.json'), settings['defining']), **{k: settings[k] for k in ('common_quarter_of', 'common_for_all')}}
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
     across = load(ACROSS)

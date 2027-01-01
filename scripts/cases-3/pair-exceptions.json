@@ -14,6 +14,8 @@
   ["AUTH.MIN", "ECON.07", "One wants a society without a government in the end. The other wants a government that lasts.", ["S1.c/D08/state"]],
   ["AUTH.MIN", "OUT.03", "One limits government to stopping force and fraud. The other gives it much more to do.", ["S1.f/Common/1"]],
   ["AUTH.MIN", "SOC.02", "One limits government to stopping force and fraud. The other gives it much more to do.", ["S1.f/Common/1"]],
+  ["AUTH.NS", "ECON.07", "One wants a society without a government in the end. The other wants a government that lasts.", ["S1.c/D08/state"]],
+  ["AUTH.NS", "ECON.08", "One wants a national rebirth. The other wants workers of all countries to replace the system.", ["C8.a/D07b/nation-first"]],
   ["AUTH.PA", "ECON.08", "They disagree on whether a workers’ government should rule while the system is being changed.", ["EC-24/Clarify/1"]],
   ["AUTH.REST", "AUTH.RET", "Restorative justice says repair can be enough. Positive retributivism says a wrongdoer deserves punishment even after full repair.", ["O5.a/Common/2"]],
   ["AUTH.RL", "ECON.11", "One gives owners nearly complete control over their property. The other limits it or shares it out.", ["EC-10/Common/1"]],

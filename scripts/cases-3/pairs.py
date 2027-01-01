@@ -70,7 +70,7 @@ def assembled(profiles, tables, bank, need):
 if __name__ == '__main__':
     from build_scorer import ROOT, load, need
     profiles, tables, bank = load(ROOT / 'd8_runtime/_cases3/tables.json')['profiles'], load(ROOT / 'src/app/d8/reconcile-cases-3.json'), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
-    names, used = load(ROOT / 'src/lib/d8/catalog.json')['names'], {tuple(x[:2]) for x in tables['incompatible']}
+    names, used = load(ROOT / 'src/lib/d8/cases-3-catalog.json')['names'], {tuple(x[:2]) for x in tables['incompatible']}
     elsewhere = {tuple(sorted(x[:2])): w for w in ('impossible', 'mixes') for x in tables[w]}
     text = lambda line: ' AND '.join(f"{t[0]} {'!=' if len(t) > 2 else '='} {'|'.join(t[1])}" for t in line)
     for pair, hits in sorted(found(profiles, tables, bank).items()):

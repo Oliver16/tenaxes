@@ -2,7 +2,7 @@
 
 A belief is supported when every answer on one of its support lines is given, and opposed in the same way. Its rules:
 1. A profile needs all its irreducible beliefs supported and none opposed. One left open gives a qualified match, as long as
-   more are supported than open and no usual case is opposed.
+   more are supported than open and no usual case is opposed. A belief marked `never_open` has to be supported for any match at all.
 2. A tradition also needs enough of the common beliefs that usually go with it. settings.json says what its quarter is a quarter of,
    and whether a profile that is not a tradition is lowered to qualified when its settled common beliefs are mostly against it.
 3. Below a match: shared beliefs if more defining beliefs are supported than opposed, otherwise not a match.
@@ -139,7 +139,8 @@ def score(profile, answers, shown):
         (left if not seen else yes if seen == {1} else no if seen == {-1} else both).append(names[0])
     against = [k for k, b in beliefs.items() if b['role'] == 'defining' and not needed(b) and found[k][0] in (0, -1)
                or b['role'] == 'contrary' and found[k][0] == 1]
-    match = len(yes) > len(left) and not no and not both and not (left and against and MODE == MODES[2])
+    without = any(beliefs[k].get('never_open') for k in left)
+    match = len(yes) > len(left) and not no and not both and not without and not (left and against and MODE == MODES[2])
     if match and (not profile.get('tradition') or enough_in_common(beliefs, found, shown)):
         grade, policy = 'qualified' if left else 'full', ''
         if FOR_ALL and grade == 'full' and not mostly_in_favor(*settled_in_common(beliefs, found)[:2]):
@@ -148,6 +149,7 @@ def score(profile, answers, shown):
         grade = 'shared' if len(yes) > len(no) else 'hidden'
         policy = ('' if grade == 'hidden' else 'Your answers support what defines this tradition, but too few of the beliefs that usually go with it.' if match
                   else 'Your answers support part of what defines this view and go against another part.' if no or both
+                  else 'Your answers support part of what defines this view, but leave open a belief that it cannot be matched without.' if without
                   else 'Your answers support part of what defines this view, but leave too much of it open for a match.')
     row.update(grade=grade, baseline=grade, policy=policy, unsettled=left + both + no, opposed=no + both, against=against,
                split=dict(support=[k for k, b in beliefs.items() if needed(b) and found[k][1][0]], oppose=[k for k, b in beliefs.items() if needed(b) and found[k][1][1]]),

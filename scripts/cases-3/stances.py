@@ -1,4 +1,4 @@
-"""The issue stances: a group of their own beside the 82 profiles. build_scorer.py calls this file, so there is one build.
+"""The issue stances: a group of their own beside the profiles. build_scorer.py calls this file, so there is one build.
 
     python3 scripts/cases-3/stances.py    print every pair that involves a stance and whether any answers can fully match both
 
@@ -154,7 +154,7 @@ if __name__ == '__main__':
     from build_scorer import ACROSS, BUILT, load
     bank, across, ideologies = load(ROOT / 'd8_runtime/cases-3-bank.json')['questions'], load(ACROSS), load(BUILT)['profiles']
     source, stances = load(HERE / 'stances.json'), load(SCORER)['profiles']
-    names = {**load(ROOT / 'src/lib/d8/catalog.json')['names'], **{p: r['name'] for p, r in source.items()}}
+    names = {**load(ROOT / 'src/lib/d8/cases-3-catalog.json')['names'], **{p: r['name'] for p, r in source.items()}}
     by_rule, every = generated({'ideologies': ideologies, 'stances': stances}, across, bank), {**ideologies, **stances}
     for pair in sorted(by_rule | {tuple(sorted((p, r['pair_with']))) for p, r in source.items() if 'pair_with' in r}):
         sheet = both(*((p, every[p]) for p in pair), bank, across)
