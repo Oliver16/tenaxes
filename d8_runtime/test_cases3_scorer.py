@@ -91,7 +91,7 @@ class Sources(unittest.TestCase):
         from d8_runtime._cases3 import export89
         default = export89.MODE
         self.assertEqual(default, 'irreducible-plus-evidence')
-        restraint = {'W2b.a/Common/1': 'sd', 'W2b.c/P87/purposes': 'never', 'W2b.c/D07e/threshold': 'sa', 'W2b.a/Common/2': 'sd', 'W2a.b/Common/1': 'no_commitment', 'W2b.a/Cases/1': 'd'}
+        restraint = {'W2b.a/Common/1': 'sd', 'W2b.c/P87/purposes': 'us_only', 'W2b.c/D07e/threshold': 'sa', 'W2b.a/Common/2': 'sd', 'W2a.b/Common/1': 'no_commitment', 'W2b.a/Cases/1': 'd'}
 
         def grades(answers):
             rows = []
@@ -159,7 +159,7 @@ class Sources(unittest.TestCase):
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 852)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 850)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):
@@ -239,6 +239,34 @@ class Behavior(unittest.TestCase):
                         got = grades(answers)['AUTH.PH'] in ('full', 'qualified')
                         self.assertEqual(got, expected, answers)
 
+    def test_an_everyday_answer_does_not_stand_for_a_defining_belief(self):
+        """Stopping a speaker only for danger says nothing about unpopular views. Accepting two votes against the US denies self-rule."""
+        civil = {**HOLDERS['AUTH.CIV'], 'S2.a/Common/1': 'safety_only'}
+        self.assertEqual(grades({**civil, 'S2.a/Clarify/1': 'a'})['AUTH.CIV'], 'full')
+        self.assertEqual(grades({**civil, 'S2.a/Clarify/1': 'n'})['AUTH.CIV'], 'hidden')
+        nation = {**HOLDERS['CULT.04'], 'W1.a/Common/1': 'a'}
+        self.assertIn(grades({**nation, 'W1.a/Explore/1': 'd'})['CULT.04'], ('full', 'qualified'))
+        self.assertEqual(grades({**nation, 'W1.a/Explore/1': 'a'})['CULT.04'], 'shared')
+
+    def test_some_practices_are_not_an_earlier_order(self):
+        # The approved description's own example is the French royalists, who wanted an earlier system of government back.
+        # So going back to the basic way of life OR the basic system of government is the view. "Some practices" in both is not.
+        for life, government, matches in (('restore', 'restore', True), ('restore', 'recover', True), ('recover', 'restore', True),
+                                          ('recover', 'recover', False), ('build', 'build', False), ('build', 'recover', False)):
+            grade = grades({**HOLDERS['OUT.11'], 'PH-06/Common/1': life, 'PH-06/Clarify/1': government})['OUT.11']
+            self.assertEqual(grade in ('full', 'qualified'), matches, (life, government, grade))
+
+    def test_an_answer_counts_only_for_the_belief_it_states(self):
+        held = lambda p, rule, answers: [e['value'] for e in cases3.score(answers)[p]['evidence'] if e['claim'] == rule]
+        for p, rule, slot, says, says_not in (
+                ('ECON.10', 'ECON.10.920', 'EC-01/Common/1', 'allow', 'allow_not'), ('ECON.13', 'ECON.13.1053', 'EC-01/Common/4', 'allow', 'allow_not'),
+                ('AUTH.CON', 'CON.majority', 'G6.c/Common/1', 'limited', 'compromise'), ('AUTH.MOR', 'MOR.2', 'S4.b/Common/1', 'sufficient', 'relevant'),
+                ('AUTH.RES', 'RES.purposes', 'W2b.c/P87/purposes', 'us_only', 'never'), ('ECON.09', 'ECON.09.884', 'EC-15/D07b/size-breakup', 'a', 'n')):
+            self.assertTrue(held(p, rule, {slot: says}), (rule, says))
+            self.assertEqual(held(p, rule, {slot: says_not}), [], (rule, says_not))
+        # Counting immorality, but not as enough, is part of legal moralism and not the whole of it.
+        self.assertEqual(grades({**HOLDERS['AUTH.MOR'], 'S4.b/Common/1': 'relevant'})['AUTH.MOR'], 'shared')
+
     def test_restricted_ballot_access_is_never_opposition(self):
         slot = 'S5a.a/Common/1'
         for name in list(GOLDEN['sets'])[:12]:
@@ -289,7 +317,7 @@ class Behavior(unittest.TestCase):
         same = [cases3.score({**base, row: c}) for c in ('allow_not', 'allow')]
         # Only these tell them apart: putting up with outside owners is not accepting them.
         for p in same[0]:
-            if p not in ('ECON.01', 'ECON.12', 'AUTH.CL', 'CULT.02'):
+            if p not in ('ECON.01', 'ECON.06', 'ECON.07', 'ECON.10', 'ECON.11', 'ECON.12', 'AUTH.CL', 'CULT.02'):
                 self.assertEqual(text(same[0][p]), text(same[1][p]), p)
         # Banning common ownership is a no to a view that needs it. Putting up with it says nothing.
         common = lambda c: {e['value'] for e in cases3.score({'NEW/owners-common': c})['ECON.10']['evidence'] if e['claim'] == 'ECON.10.918'}
