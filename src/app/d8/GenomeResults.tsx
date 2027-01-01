@@ -122,7 +122,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
         </div>
         <div ref={host} className="d8g-view" />
         <p className="d8g-foot">
-          Results version {state.result.version} · {editionOf(state.result.edition).label}
+          {editionOf(state.result.edition).catalog === '08.9' ? <>Results version {state.result.version} · {editionOf(state.result.edition).label}</> : <>{editionOf(state.result.edition).label}, scored by its own rules</>}
           {state.result.createdAt ? ' · saved ' + new Date(state.result.createdAt).toLocaleDateString() : ''}
           {' · '}Each band is read from one answer. The genome is a display and does not affect matches.
         </p>

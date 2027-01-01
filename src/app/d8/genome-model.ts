@@ -5,14 +5,15 @@ import { withEvaluatedRules } from './evaluated-claims'
 // pairs and overlay routing all come from the edition's list in readings.ts. tools/make_readings.py trimmed the first
 // one from docs/d8-renderer.json. One visible band is one question-level reading; nothing is averaged across readings.
 import { questions, type Answer, type Answers } from '@/lib/d8/bank'
-import { isLoaded, loadEdition } from '@/lib/d8/cases-3'
-import { editionKey, isModular } from '@/lib/d8/edition'
+import { isLoaded, loadEdition, survey } from '@/lib/d8/cases-3'
+import { editionKey, editionOf, isModular } from '@/lib/d8/edition'
 import { editions, type EditionKey } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import { withPlainLabels } from '@/lib/d8/labels'
 import { catalogFor } from '@/lib/d8/catalogs'
 import { promptsForEdition } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
+import { resultQuestions } from './question-text'
 import { readingsFor, type Reading, type Readings } from './readings'
 
 export const READINGS_VERSION = '08.9-display-4'
@@ -189,6 +190,7 @@ function overlay(scores: Record<string, unknown>, me: Person, set: Readings): Re
 export function buildGenome(answers: Answers, scores: Record<string, unknown>, bank?: typeof questions, edition?: string) {
   bank = bank ? withPlainLabels(bank) : resultBank(edition)
   const set = readingsFor(edition), catalog = catalogFor(edition)
+  if (editionOf(edition).selfContained) bank = resultQuestions(bank, survey().cards.grids)
   const me = readPerson(answers, 'You', bank, edition)
   const chars = set.ids.map(id => {
     const b = set.bands[id], q = bank[b.slot]

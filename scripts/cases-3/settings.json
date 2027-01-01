@@ -1,0 +1,4 @@
+{
+ "note": "How a full match is decided. irreducible-plus-evidence: every belief that no holder can reject must be supported, the match must rest on three separate answers, and disagreeing with a usual case lowers it to qualified. by-kind: only those beliefs are required, and the rest count as common beliefs. minimum-three-defining: every defining belief must be supported. After a change, run build_scorer.py and profile_rules.py. To try another one without a build, set CASES3_MODE.",
+ "defining": "irreducible-plus-evidence"
+}

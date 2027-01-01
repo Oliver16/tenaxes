@@ -427,7 +427,7 @@ const rules: Rules = {
   }, 'S1.b'),
 }
 
-const rules3 = once((): Rules => Object.fromEntries(Object.entries(rules).filter(([slot]) => !results().hiddenNotes.has(slot))))
+const rules3 = once((): Rules => ({ ...Object.fromEntries(Object.entries(rules).filter(([slot]) => !results().cut.has(slot))), ...results().notes }))
 const noteSets: Record<NonNullable<Edition['notes']>, Rules> = { 'cases-2': rules, get 'cases-3'() { return rules3() } }
 
 export type ApplicationReading = { slot: string; topic: string; title: string; text: string }
