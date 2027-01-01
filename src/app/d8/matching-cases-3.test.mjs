@@ -366,7 +366,7 @@ test('the results page is the built one, and shows conflicts and the first ten p
 // ---- the words people read
 const strings = x => typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []
 test('no results sentence carries card marks, rule ids or our own terms', () => {
-  const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => frozenCatalog.rules[p][k]?.claim !== r[k].claim).map(([, x]) => x.claim))
+  const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => frozenCatalog.rules[p]?.[k]?.claim !== r[k].claim).map(([, x]) => x.claim))
   const shown = [
     ...Object.values(bands).flatMap(b => [b.t, b.lo, b.hi, ...strings(b.stops)]),
     ...readings.cases.map(c => c.note), ...readings.prompts.map(p => p.note),
