@@ -1,15 +1,17 @@
 import { ImageResponse } from 'next/og'
+import Logo from '@/components/Logo'
+import { logo, logoColors } from '@/components/logo-paths'
 export const runtime = 'edge'
 export function GET() {
-  const colors = ['#19c8bb','#74e4d6','#a49cf9','#8674ed','#ffb67d','#f27996']
-  return new ImageResponse(<div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',background:'#17152d',color:'#faf8f3',width:'100%',height:'100%',padding:'64px 78px'}}>
-    <div style={{display:'flex',alignItems:'center',fontSize:48,fontWeight:700,letterSpacing:-2}}>
-      {[26,40,52,40,26].map((height,i)=><div key={i} style={{height,width:9,borderRadius:8,background:i<3?'#39e5db':'#8896ff',marginRight:i===4?24:5,marginTop:i*5-10}}/>)}Polyaxis
+  return new ImageResponse(<div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',background:'#17152d',color:'#faf8f3',width:'100%',height:'100%',padding:'72px 78px',position:'relative'}}>
+    <svg viewBox="2.93 2.93 42.14 42.14" width="430" height="430" style={{position:'absolute',right:72,top:100}}>
+      <path fill={logoColors.dark.back} d={logo.back}/>
+      <path fill={logoColors.dark.front} d={logo.front}/>
+    </svg>
+    {Logo({height:92,on:'dark'})}
+    <div style={{display:'flex',flexDirection:'column'}}>
+      <div style={{display:'flex',flexDirection:'column',fontSize:80,fontWeight:700,letterSpacing:-4,lineHeight:1.05}}><span>Map your</span><span>political beliefs</span></div>
+      <div style={{display:'flex',marginTop:26,fontSize:33,color:'#c9c5e4'}}>412 positions across 18 subjects</div>
     </div>
-    <div style={{display:'flex',alignItems:'center',height:218}}>
-      {Array.from({length:54},(_,i)=><div key={i} style={{width:13,marginRight:6,borderRadius:9,height:28+Math.round(165*Math.abs(Math.sin(i*.23)*Math.cos(i*.085))),background:colors[Math.floor(i/9)]}}/>)}
-    </div>
-    <div style={{display:'flex',fontSize:77,fontWeight:700,letterSpacing:-4}}>Map your political beliefs</div>
-    <div style={{display:'flex',fontSize:33,color:'#c9c5e4'}}>412 positions across 18 subjects</div>
   </div>,{width:1200,height:630,headers:{'Cache-Control':'public,max-age=86400'}})
 }
