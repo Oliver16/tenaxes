@@ -34,6 +34,9 @@ mock.module('react', { namedExports: { createElement }, defaultExport: { createE
 mock.module('next/og', { namedExports: { ImageResponse: Response } })
 
 const load = async path => { const m = await import(path); return m.default && Object.keys(m).length === 1 ? m.default : m }
+// These pins include the move to cases-2, so that edition is current here whatever the site gives people now.
+const { editions: registered } = await load('../editions.ts')
+mock.module(new URL('../editions.ts', import.meta.url), { namedExports: { editions: registered, newest: 'cases-2' } })
 const bank = await load('../bank.ts')
 const wording = await load('../survey-questions.ts')
 const patch = await load('../patch.ts')

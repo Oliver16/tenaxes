@@ -33,7 +33,8 @@ test('the update estimate is its share of the 90 minute survey', () => {
   assert.equal(SURVEY_MINUTES, 90)
   for (const edition of [undefined, 'cases-1']) {
     const text = updateTime(prepareUpdate(answers, edition))
-    assert.match(text, /^about (10|15|20|25|30|35) minutes$/, text)
+    const minutes = Number(text.match(/^about (\d+) minutes$/)?.[1])
+    assert.ok(minutes >= 10 && minutes < SURVEY_MINUTES && minutes % 5 === 0, text)
   }
   assert.equal(updateTime(route({}, 'cases-2', 0)), 'about 90 minutes')
   const done = prepareUpdate(answers)

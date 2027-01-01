@@ -2,7 +2,9 @@ import { beforeEach, mock, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createClient } from '@supabase/supabase-js'
 import { readFileSync } from 'node:fs'
+import * as registry from './editions.ts'
 
+const { newest } = registry.newest ? registry : registry.default
 const state = {}
 const answers = { 'test/1': ['first','second'], 'test/2': 'unsure', 'test/3': 'skip' }
 const scores = { 'AUTH.TEST': { grade: 'qualified' } }
@@ -104,7 +106,7 @@ test('the progress endpoint uses current cookies even after an empty survey page
     assert.equal(fresh.headers.get('cache-control'), 'private, no-store')
     const body = await fresh.json()
     assert.ok(Number.isInteger(body.orderIndex) && body.orderIndex >= 0 && body.orderIndex < 128)
-    assert.deepEqual(body, { version: '08.9', answers: {}, revision: 0, edition: 'cases-2', orderIndex:body.orderIndex })
+    assert.deepEqual(body, { version: '08.9', answers: {}, revision: 0, edition: newest, orderIndex:body.orderIndex })
     assert.equal(state.queries, 0)
 
     state.authFailure = false
