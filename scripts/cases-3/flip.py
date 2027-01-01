@@ -21,6 +21,10 @@ RULES = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding
 TABLES = json.loads((ROOT / 'src/app/d8/reconcile-cases-3.json').read_text(encoding='utf-8'))
 
 
+# Card 608: a ballot open only to parties with wide support is still an open one. It limits a match and opposes no belief.
+PARTLY_FOR = {('S5a.a/Common/1', 'restricted')}
+
+
 def sides(profile):
     """slot -> codes that support a belief of the profile or meet a requirement, and codes that oppose one or count against it."""
     good, bad = {}, {}
@@ -37,7 +41,8 @@ def sides(profile):
             good.setdefault(row['slot'], set()).update(row['codes'])
     for table in ('blocks', 'limits'):
         for rule in TABLES[table].get(profile, []):
-            for row in rule['all']:
+            # A rule on several answers together says nothing about one of them.
+            for row in rule['all'] if len(rule['all']) == 1 else ():
                 bad.setdefault(row['slot'], set()).update(row['codes'])
     return good, bad
 
@@ -72,7 +77,7 @@ def changes(rnd, answers, profile, count):
         multi, ids = BANK[slot]['multi'], BANK[slot]['ids']
         wrap = (lambda c: [c]) if multi else (lambda c: c)
         pro = [c for c in ids if c in good.get(slot, ()) and c not in bad.get(slot, ())]
-        con = [c for c in ids if c in bad.get(slot, ()) and c not in good.get(slot, ())]
+        con = [c for c in ids if c in bad.get(slot, ()) and c not in good.get(slot, ()) and (slot, c) not in PARTLY_FOR]
         none = [wrap(c) for c in ids if quiet({slot: wrap(c)}) == {}] + ['skip', 'unsure', None]
         for c in con:
             out += [(slot, wrap(p), wrap(c), 'for -> against') for p in pro[:2]]
@@ -99,12 +104,19 @@ def main(surveys, count, seed=1):
         base = survey(rnd, path, lean)
         for profile in [lean] if lean else rnd.sample(profiles, 3):
             for slot, before, after, kind in changes(rnd, base, profile, count):
-                pair = []
+                made = []
                 for value in (before, after):
                     answers = {s: v for s, v in base.items() if s != slot}
                     if value is not None:
                         answers[slot] = value
-                    pair.append(graded(answers))
+                    # The survey takes back a follow-up that the changed answer closes.
+                    while shut := [s for s in answers if not path.opens(s, answers)]:
+                        answers = {s: v for s, v in answers.items() if s not in shut}
+                    made.append(answers)
+                # A follow-up that only one of the two gets is a second difference between them, so they say nothing about this one.
+                if kind != 'for -> against' and len({frozenset(a) - {slot} for a in made}) > 1:
+                    continue
+                pair = [graded(a) for a in made]
                 print(json.dumps({'profile': profile, 'slot': slot, 'kind': kind, 'pair': pair, 'from': before, 'to': after}))
 
 

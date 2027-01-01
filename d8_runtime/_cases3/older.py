@@ -182,6 +182,9 @@ def older(a):
     for old, value in (('EC-11/Common/1', services), ('BE-13/Clarify/1', claim), ('EC-16/Common/1', tax)):
         put(old, value)
         put(REPLACED[old], value)
+    # 367: rejecting one tax break is not rejecting support for marriage.
+    if a.get('CU-04/Common/1') == 'support' and a.get('CU-04/D07e/marriage') == 'same':
+        put('CU-04/D07e/marriage', None)
     # 14 and 15: the questions on today's public firms and co-ops now read the place each should have.
     for old, slot in (('EC-01/D07c/today-public', 'EC-01/D08b/public'), ('EC-01/D07c/today-coop', 'EC-01/D08b/coop')):
         place = a.get(slot)

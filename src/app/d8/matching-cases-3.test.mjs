@@ -201,7 +201,8 @@ test('the older confirming answers still only qualify a match, and a full match 
         assert.ok(rank[out.grade] <= rank[shownAs(id, 'qualified')], `${id} ${slot} ${c}`)
       }
       const out = matchCases3({ ...open, [group[0].slot]: 'unsure' }, only(id))[id]
-      assert.equal(out.grade, shownAs(id, 'qualified'), id); assert.ok(out.conflict.slots.includes(group[0].slot))
+      assert.equal(out.grade, shownAs(id, 'qualified'), id); // Legal moralism asks the second question only after the first, so that one is named.
+      assert.ok(out.conflict.slots.includes(group[0].slot) || T.gates[out.conflict.slots[0]]?.flat().some(x => x.slot === group[0].slot), id)
     }
   }
 })
@@ -228,7 +229,7 @@ test('another answer to what a full match needs leaves shared beliefs, and no an
 })
 
 test('a question the survey never asked does not hold a match back', () => {
-  const gated = Object.entries(T.confirm).flatMap(([id, l]) => l.filter(n => n.opens).map(n => [id, n]))
+  const gated = Object.entries(T.confirm).flatMap(([id, l]) => l.filter(n => T.gates[n.all[0].slot]).map(n => [id, n]))
   assert.ok(gated.length >= 3)
   const [, need] = gated.find(([id]) => id === 'AUTH.REP'), slot = need.all[0].slot
   const { [slot]: _, ...rest } = ready('AUTH.REP')
@@ -236,7 +237,10 @@ test('a question the survey never asked does not hold a match back', () => {
   const grade = answers => matchCases3(answers, only('AUTH.REP'))['AUTH.REP'].grade
   assert.deepEqual([grade({ ...rest, ...closed }), grade({ ...rest, ...asked }), grade({ ...rest, ...closed, 'S1.e/Common/1': 'skip' })], ['full', 'qualified', 'qualified'])
   // Each gate is the one in the bank.
-  for (const [, n] of gated) for (const { slot } of n.all) assert.equal(n.opens.length, Q[slot].when.length)
+  for (const [slot, groups] of Object.entries(T.gates)) assert.deepEqual(groups.map(g => g.map(x => [x.slot, x.unless ? ['$unless', ...x.codes] : x.codes])), Q[slot].when.map(g => g.map(x => [x.id, x.values])))
+  // And an answer to a follow-up the survey had closed is not read.
+  const party = { 'S5a.a/Common/1': 'monopoly', 'S5a.d/D07b/one-party': 'a' }, op = answers => matchCases3(answers, only('AUTH.OP'))['AUTH.OP'].grade
+  assert.deepEqual([op(party), op({ ...party, 'S5a.a/D08b/rivals': 'yes' })], ['full', 'full'])
 })
 
 test('an answer that takes no side does not settle a deciding question', () => {

@@ -69,8 +69,6 @@ def score(p,a,prior=None):
  if p=='CULT.04' and weak=={'CULT.04.478'} and get('BE-03/Common/1')=='bounded' and get('BE-05/Common/1')=='central' and get('BE-05/D07b/main-loyalty')=='nation' and yes('BE-06/D07k/own-nation','BE-14/D07g/inheritance','W1.a/D07k/vital-veto','W1.a/D07/veto-principle') and get('CU-02/Common/1') in ('binding','defeasible'):
   return qualify('National priority is explicit but the preference for fellow citizens is bounded.',tension=weak)
  if p=='CULT.08' and yes('BE-01/D07h/unchosen') and not no(slots['identity']):
-  if yes(slots['identity']) and get('BE-01/Common/2')=='chosen' and z.get('extra',0)>=2:
-   return qualify('Inherited identity and unchosen duty are explicit. Chosen ties matter most and birth alone need not imply extra duties.')
   if get('BE-01/Common/2') in ('inherited','both') and get('BE-01/Common/1') in ('conditional','unconditional') and get('CU-02/Common/1') in ('binding','defeasible'):
    return qualify('Inherited identity and unchosen duties overlap. Wider institutional support is limited.',['independent support'])
  if p=='CULT.10' and z['wider']>=.5 and z['extra']>=2 and {get('BE-15/Common/1'),get('BE-15/Clarify/1')}=={'integration','accommodation'}:

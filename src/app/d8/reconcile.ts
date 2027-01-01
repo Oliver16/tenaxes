@@ -18,9 +18,9 @@ type Rule = { all: Row[]; note: string }
 type Need = Rule & {
   /** More than the profile's sources ask. Another answer then holds the match at qualified and never rules it out. */
   strict?: boolean
-  /** What makes the survey ask the question: any one of these groups. Someone who was never asked it is not held back by it. */
-  opens?: Row[][]
 }
+/** What makes the survey ask a follow-up: these answers, or anything but them. */
+type Gate = Row & { unless?: boolean }
 type Pair = [a: string, b: string, why: string, questions: string[]]
 export type Tables = {
   names: Record<string, string>
@@ -36,6 +36,8 @@ export type Tables = {
   findings: string[]
   /** Answers such as “Another view” to a question a full match needs. They settle nothing, so the question counts as open. */
   noSide: Record<string, string[]>
+  /** For each follow-up these tables read: any one of these groups opens it. */
+  gates: Record<string, Gate[][]>
   incompatible: Pair[]
   mixes: [a: string, b: string, note: string][]
 }
@@ -56,16 +58,20 @@ const open = (v: unknown) => unanswered(v) || v === 'n'
 const list = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
 
-export function reconcile(answers: Answers, rows: Record<string, unknown>, tables: Tables, rule: PairRule = PAIR_RULE): Record<string, unknown> {
-  const out = { ...rows }
+export function reconcile(given: Answers, rows: Record<string, unknown>, tables: Tables, rule: PairRule = PAIR_RULE): Record<string, unknown> {
+  const out = { ...rows }, answers = { ...given }
   const at = (id: string) => out[id] as Match | undefined
   const holds = ({ slot, codes }: Row) => ([answers[slot]].flat() as Answer[]).some(v => codes.includes(String(v)))
   const met = (rules: Rule[] | undefined) => (rules ?? []).filter(rule => rule.all.every(holds))
   const takesNoSide = (slot: string) => holds({ slot, codes: tables.noSide[slot] ?? [] })
   // An unticked box is not a rejection, so a checklist never counts as another answer.
   const another = ({ slot }: Row) => !open(answers[slot]) && !Array.isArray(answers[slot]) && !takesNoSide(slot)
-  const neverAsked = (need: Need) => !!need.opens && need.all.every(({ slot }) => answers[slot] === undefined)
-    && need.opens.flat().every(({ slot }) => !unanswered(answers[slot])) && !need.opens.some(group => group.every(holds))
+  const closed = (slot: string, settled: (v: unknown) => boolean) => !!tables.gates[slot] && tables.gates[slot].flat().every(gate => settled(answers[gate.slot]))
+    && !tables.gates[slot].some(group => group.every(gate => holds(gate) !== !!gate.unless))
+  // Someone the survey never asked is not held back by the question, once it is known that it would not ask.
+  const neverAsked = (need: Need) => need.all.every(({ slot }) => answers[slot] === undefined && closed(slot, v => !unanswered(v)))
+  // An answer to a follow-up that the survey has closed counts for nothing, as in the scorer.
+  for (let shut; (shut = Object.keys(answers).filter(slot => closed(slot, v => v !== undefined))).length;) for (const slot of shut) delete answers[slot]
   const slotsOf = (rules: Rule[]) => [...new Set(rules.flatMap(r => r.all.map(x => x.slot)))]
   const notes = (rules: Rule[]) => [...new Set(rules.map(r => r.note))].slice(0, 3).join(' ')
   const mark = (id: string, conflict: Conflict, text: string, grade?: string) => {

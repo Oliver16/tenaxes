@@ -131,7 +131,7 @@ class Sources(unittest.TestCase):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         read = {(slot, code) for rules in catalog['rules'].values() for row in rules.values() for side in ('support', 'oppose')
                 for group in row[side] for slot, codes in group for code in codes}
-        silent = {(slot, code) for slot, q in BANK.items() for code in q['ids'] if quiet({slot: [code] if q['multi'] else code})[slot] == 'skip'}
+        silent = {(slot, code) for slot, q in BANK.items() for code in q['ids'] if not quiet({slot: [code] if q['multi'] else code})}
         self.assertEqual(read & silent, set())
         # Every answer with such a label is either silent or listed here because it says something definite.
         loose = re.compile(r'something else$|someone else$|another |other$|it (should )?depends|neutral$|neither agree|i have no|no general rule|i don.t favor', re.I)
@@ -142,9 +142,12 @@ class Sources(unittest.TestCase):
         from ._cases3.older import quiet
         for seed in range(6):
             answers = random_survey(seed)
-            self.assertEqual({p: r['grade'] for p, r in cases3.score(answers).items()}, {p: r['grade'] for p, r in cases3.score(quiet(answers)).items()})
+            # "Another arrangement" can open a follow-up, and that one counts.
+            opens = {x['id'] for q in BANK.values() for group in q.get('when') or [] for x in group}
+            skipped = {s: 'skip' if s not in opens and not quiet({s: v}) else v for s, v in answers.items()}
+            self.assertEqual(text(cases3.score(answers)), text(cases3.score(skipped)))
         self.assertEqual(quiet({'EC-24/Common/1': ['elected', 'other'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'}),
-                         {'EC-24/Common/1': ['elected'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'})
+                         {'EC-24/Common/1': ['elected'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other'})
 
     def test_one_new_belief_can_be_switched_off(self):
         script = build_script()
@@ -223,6 +226,26 @@ class Behavior(unittest.TestCase):
         read = lambda a, b: older({college: a, lawyer: b})[college]
         self.assertEqual([read('a', 'd'), read('d', 'a'), read('sd', 'd'), read('d', 'skip'), read('d', 'n'), read('n', 'n')],
                          ['a', 'a', 'd', 'n', 'n', 'n'])
+
+    def test_the_scorer_leaves_out_a_closed_follow_up(self):
+        """At the scorer itself, whatever the web server sent."""
+        one_party = {'S5a.a/Common/1': 'monopoly', 'S5a.d/D07b/one-party': 'a'}
+        self.assertEqual(text(cases3.score({**one_party, 'S5a.a/D08b/rivals': 'yes'})), text(cases3.score(one_party)))
+        sys.path.insert(0, str(ROOT / 'scripts/cases-3'))
+        from route import Survey
+        path, tried = Survey.built(), 0
+        for seed in range(4):
+            full = random_survey(seed)
+            open_ = dict(full)
+            while shut := [s for s in open_ if not path.opens(s, open_)]:
+                open_ = {s: v for s, v in open_.items() if s not in shut}
+            closed = {s: v for s, v in full.items() if s not in open_}
+            tried += len(closed)
+            self.assertEqual(text(cases3.score({**open_, **closed})), text(cases3.score(open_)))
+        self.assertGreater(tried, 100)
+        # A box that stands for something the person did not agree with was never offered.
+        said = {'S1.e/Common/1': 'a', 'S1.e/Common/2': 'a', 'S1.e/Common/3': 'd'}
+        self.assertEqual(text(cases3.score({**said, 'S1.e/Common/1/Priority': ['interference', 'independence']})), text(cases3.score({**said, 'S1.e/Common/1/Priority': ['interference']})))
 
     def test_checks_that_shut_out_holders_are_fixed(self):
         # Silencing only the other side counts for restricting dissent. Letting both sides speak counts against it.

@@ -27,7 +27,7 @@ def common(p,a,t):
   return
  if p=='AUTH.INT' and (v(673)=='bind' or v(674)=='tribunal'):
   change('Binding delegation or international adjudication is accepted in at least one area. Check the limits on other obligations.',668,669,672,673,674)
- elif p=='AUTH.PAT' and v(606)=='relevant' and y(608) and y(609):
+ elif p=='AUTH.PAT' and v(606) in ('relevant',None) and y(608) and y(609):
   change('You permit intervention for permanent injury and death even though you say welfare alone is generally insufficient.',606,607,608,609,grade='scoped')
  elif p=='AUTH.AUTH' and v(617) in ('veto','block') and v(616)=='fair' and isinstance(v(619),list) and set(v(619)) & {'party','leader','military','councils','other'}:
   change('You allow a fair election result to be blocked. That limits electoral control even with fair counting.',614,616,617,619)

@@ -3843,6 +3843,19 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "C4a.b/Common/1",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You did not agree that voting rights should be equal whatever a person’s race.",
+    "round": "r3"
    }
   ],
   "AUTH.FED": [
@@ -3856,6 +3869,18 @@
      }
     ],
     "note": "You would give the head of state a final word that no court or legislature can overrule.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
     "round": "r3"
    }
   ]
@@ -5277,18 +5302,6 @@
    {
     "all": [
      {
-      "slot": "W1.a/D07k/vital-veto",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "You would let the US veto a majority vote, even after agreeing to follow such votes."
-   },
-   {
-    "all": [
-     {
       "slot": "C4a.b/Common/1",
       "codes": [
        "sd",
@@ -6379,20 +6392,6 @@
     "note": "A full match needs you to say that these values all come down to one deeper thing.",
     "round": "r3",
     "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "PH-02/D07/values-conflict",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that freedom, fairness and security do not truly clash.",
-    "round": "r3",
-    "strict": true
    }
   ],
   "AUTH.RES": [
@@ -6545,18 +6544,7 @@
      }
     ],
     "note": "A full match needs you to say that a government loses its right to rule when it keeps ignoring its constitution.",
-    "round": "r3",
-    "opens": [
-     [
-      {
-       "slot": "S1.a/Common/1",
-       "codes": [
-        "conditional",
-        "affirmed"
-       ]
-      }
-     ]
-    ]
+    "round": "r3"
    },
    {
     "all": [
@@ -6568,17 +6556,7 @@
      }
     ],
     "note": "A full match needs you to say that a government earns its right to rule by staying within constitutional limits.",
-    "round": "r3",
-    "opens": [
-     [
-      {
-       "slot": "S1.a/Common/1",
-       "codes": [
-        "conditional"
-       ]
-      }
-     ]
-    ]
+    "round": "r3"
    },
    {
     "all": [
@@ -6825,57 +6803,7 @@
     ],
     "note": "A full match needs you to put not being at the mercy of someone’s unchecked power first when you think of freedom.",
     "round": "r3",
-    "strict": true,
-    "opens": [
-     [
-      {
-       "slot": "S1.e/Common/1",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      },
-      {
-       "slot": "S1.e/Common/2",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      }
-     ],
-     [
-      {
-       "slot": "S1.e/Common/1",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      },
-      {
-       "slot": "S1.e/Common/3",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      }
-     ],
-     [
-      {
-       "slot": "S1.e/Common/2",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      },
-      {
-       "slot": "S1.e/Common/3",
-       "codes": [
-        "a",
-        "sa"
-       ]
-      }
-     ]
-    ]
+    "strict": true
    }
   ],
   "SOC.01": [
@@ -7194,20 +7122,7 @@
      }
     ],
     "note": "A full match needs you to want the same rules for all businesses.",
-    "round": "r3",
-    "opens": [
-     [
-      {
-       "slot": "EC-13/Common/1",
-       "codes": [
-        "fraud_only",
-        "harm",
-        "prevent",
-        "extensive"
-       ]
-      }
-     ]
-    ]
+    "round": "r3"
    },
    {
     "all": [
@@ -10780,5 +10695,216 @@
  "findings": [
   "AUTH.RAC",
   "AUTH.EA"
- ]
+ ],
+ "gates": {
+  "BE-07/Clarify/1": [
+   [
+    {
+     "slot": "BE-07/Common/1",
+     "codes": [
+      "c"
+     ]
+    }
+   ]
+  ],
+  "BE-07/Clarify/2": [
+   [
+    {
+     "slot": "BE-07/Clarify/1",
+     "codes": [
+      "halt"
+     ]
+    }
+   ]
+  ],
+  "BE-09/Clarify/1": [
+   [
+    {
+     "slot": "BE-07/Clarify/2",
+     "codes": [
+      "b"
+     ],
+     "unless": true
+    }
+   ]
+  ],
+  "EC-13/Clarify/1": [
+   [
+    {
+     "slot": "EC-13/Common/1",
+     "codes": [
+      "fraud_only",
+      "harm",
+      "prevent",
+      "extensive"
+     ]
+    }
+   ]
+  ],
+  "EC-24/Clarify/1": [
+   [
+    {
+     "slot": "PH-04/Common/1",
+     "codes": [
+      "replace"
+     ]
+    }
+   ],
+   [
+    {
+     "slot": "PH-04/Common/2",
+     "codes": [
+      "replace"
+     ]
+    }
+   ],
+   [
+    {
+     "slot": "EC-24/Common/1",
+     "codes": [
+      "workers_state"
+     ]
+    }
+   ]
+  ],
+  "NEW/mixed-next": [
+   [
+    {
+     "slot": "EC-01/Common/6",
+     "codes": [
+      "investor",
+      "working",
+      "private_mix",
+      "mixed",
+      "open"
+     ]
+    }
+   ]
+  ],
+  "NEW/until-then": [
+   [
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
+   ]
+  ],
+  "O5.c/Clarify/1": [
+   [
+    {
+     "slot": "O5.c/Common/1",
+     "codes": [
+      "voluntary",
+      "decides"
+     ]
+    }
+   ]
+  ],
+  "S1.a/Clarify/1": [
+   [
+    {
+     "slot": "S1.a/Common/1",
+     "codes": [
+      "conditional"
+     ]
+    }
+   ]
+  ],
+  "S1.a/D07k/limits": [
+   [
+    {
+     "slot": "S1.a/Common/1",
+     "codes": [
+      "denied"
+     ],
+     "unless": true
+    }
+   ]
+  ],
+  "S1.e/Common/1/Priority": [
+   [
+    {
+     "slot": "S1.e/Common/1",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    },
+    {
+     "slot": "S1.e/Common/2",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    }
+   ],
+   [
+    {
+     "slot": "S1.e/Common/1",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    },
+    {
+     "slot": "S1.e/Common/3",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    }
+   ],
+   [
+    {
+     "slot": "S1.e/Common/2",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    },
+    {
+     "slot": "S1.e/Common/3",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    }
+   ]
+  ],
+  "S4.b/Common/1/Detail": [
+   [
+    {
+     "slot": "S4.b/Common/1",
+     "codes": [
+      "sufficient",
+      "relevant"
+     ]
+    }
+   ]
+  ],
+  "S5a.a/D08b/rivals": [
+   [
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "other"
+     ]
+    }
+   ]
+  ],
+  "S5a.e/Explore/1": [
+   [
+    {
+     "slot": "S5a.e/Common/1",
+     "codes": [
+      "persuasion",
+      "privilege",
+      "monopoly"
+     ]
+    }
+   ]
+  ]
+ }
 }

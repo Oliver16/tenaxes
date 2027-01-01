@@ -174,16 +174,21 @@ PATCHES = [
      'review S6', '“They carry lessons tested over time” is the classic conservative reason.'),
     ('release.py', " if p=='AUTH.INT' and isof(673,'12') and (isof(673,'2') or yes(672) or no(668)):", " if p=='AUTH.INT' and isof(673,'1') and (yes(672) or no(668)):",
      'review S8', '“Except when a vital national interest is at stake” keeps a veto. It counts for National sovereignty only.'),
+    ('draft08.py', "  if yes(slots['identity']) and get('BE-01/Common/2')=='chosen' and z.get('extra',0)>=2:\n   return qualify('Inherited identity and unchosen duty are explicit. Chosen ties matter most and birth alone need not imply extra duties.')\n", '', 'review C1', 'Ties a person chose go against the defining belief, so they open no route to a match.'),
+    ('score89.py', " elif p=='AUTH.PAT' and v(606)=='relevant' and y(608) and y(609):", " elif p=='AUTH.PAT' and v(606) in ('relevant',None) and y(608) and y(609):",
+     'review C1', 'The narrow finding rests on the two cases. Leaving the general question open does not take it away.'),
+    ('export89.py', "from .score88 import revise as revise\n", "from .score88 import revise as revise\nfrom ._model import TABLES\nFAMILY={i:r['family'] for i,r in TABLES['rc3.base'].items()}\n", 'review C1d', 'Two rules on one belief count once.'),
     ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
      " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
      " # Populism: all three defining beliefs supported is a full match.\n"
      " q=out['AUTH.POP']\n"
      " if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'\n"
-     " # Below a match there is one question: is any defining belief supported? The checks above act on would-be matches\n"
+     " # Below a match there is one question: are more defining beliefs supported than opposed? The checks above act on would-be matches\n"
      " # only, so without this a further rejection could lift \"not a match\" to \"shared beliefs\".\n"
      " for z in out.values():\n"
      "  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:\n"
-     "   z['grade']='shared' if set(z['split']['support'])-set(z['split']['oppose']) else 'hidden'\n"
+     "   yes,no=({FAMILY.get(i,i) for i in z['split'][k]} for k in ('support','oppose'))\n"
+     "   z['grade']='shared' if len(yes-no)>len(no) else 'hidden'\n"
      " return out", 'blind test, review C1d', 'It was capped at a narrow finding.'),
 
     # ---- Text that was stored with the wrong character set.

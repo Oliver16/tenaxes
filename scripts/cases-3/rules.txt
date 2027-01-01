@@ -1037,9 +1037,11 @@ SEC.2 | 319 | An official religion is a formal privilege.
 + C3a.b/Common/1=none|ceremonial
 - C3a.b/Common/1=privilege|official OR C3a.b/Clarify/1=agree
 
-SOC.04.384 | 333 | Nearly every other profile agrees, so agreeing proves nothing.
-+ -
-- C4a.b/Common/1=disagree
+SOC.04.384 | 333, review | Nearly every other profile agrees, so agreeing proves nothing. Disagreeing rules the profile out, and the belief no longer counts among those to be supported.
+= claim Unequal voting rights by race
+= role Contradictory
++ C4a.b/Common/1=disagree
+- -
 
 NEW:CULT.03:social-unity | 391 | Rejecting one source of aid is not rejecting every public duty.
 + PH-07/D07/unity-reason=agree AND CU-10/Clarify/1=agree
@@ -1071,7 +1073,7 @@ SOC.02.234 | 365 | Leaving the choice to parents respects a parent who stays hom
 
 SOC.02.230 | 367 | Someone who rejects tax breaks can still favor marriage.
 + CU-04/D07e/marriage=married OR CU-04/Common/1=support
-- CU-04/D07e/marriage=same
+- CU-04/D07e/marriage=same AND CU-04/Common/1=neutral_policy|oppose
 
 SOC.02.228 | 371 | The shared ideal has to be a moral one.
 + CU-06/Common/1=encourage|binding AND CU-06/Clarify/1=moral

@@ -5,6 +5,8 @@ from .engine import evaluate as evaluate
 from .score88 import proposals as proposals
 from . import run83 as r
 from .score88 import revise as revise
+from ._model import TABLES
+FAMILY={i:r['family'] for i,r in TABLES['rc3.base'].items()}
 
 def evaluate89(a):
  a=Answers(a)
@@ -14,9 +16,10 @@ def evaluate89(a):
  # Populism: all three defining beliefs supported is a full match.
  q=out['AUTH.POP']
  if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'
- # Below a match there is one question: is any defining belief supported? The checks above act on would-be matches
+ # Below a match there is one question: are more defining beliefs supported than opposed? The checks above act on would-be matches
  # only, so without this a further rejection could lift "not a match" to "shared beliefs".
  for z in out.values():
   if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:
-   z['grade']='shared' if set(z['split']['support'])-set(z['split']['oppose']) else 'hidden'
+   yes,no=({FAMILY.get(i,i) for i in z['split'][k]} for k in ('support','oppose'))
+   z['grade']='shared' if len(yes-no)>len(no) else 'hidden'
  return out
