@@ -29,13 +29,13 @@ def common(p,a,t):
   change('Binding delegation or international adjudication is accepted in at least one area. Check the limits on other obligations.',668,669,672,673,674)
  elif p=='AUTH.PAT' and v(606) in ('relevant',None) and y(608) and y(609):
   change('You permit intervention for permanent injury and death even though you say welfare alone is generally insufficient.',606,607,608,609,grade='scoped')
- elif p=='AUTH.AUTH' and v(617) in ('veto','block') and v(616)=='fair' and isinstance(v(619),list) and set(v(619)) & {'party','leader','military','councils','other'}:
+ elif p=='AUTH.AUTH' and v(617) in ('veto','block') and isinstance(v(619),list) and set(v(619)) & {'party','leader','military','councils','other'}:
   change('You allow a fair election result to be blocked. That limits electoral control even with fair counting.',614,616,617,619)
  elif p=='CULT.04' and v(245)=='bounded' and v(252)=='central' and y(260) and y(303) and v(361) in ('binding','defeasible') and y(672) and (d(670) or v(670)=='n'):
   change('National ties, self-rule, cultural preservation and a vital-interest veto align. You do not affirm a blanket right to repudiate commitments.',245,252,254,260,303,361,670,672)
  elif p=='OUT.08' and v(214)=='no_rule' and v(215)=='gradual' and v(218)=='trial' and v(220)=='n':
   change('You favor phased implementation and reversible trials while leaving the size of each reform open.',214,215,218)
- elif p=='ECON.03' and election() and v(8)=='private_mix' and v(141)=='elected' and isinstance(v(128),list) and {'organize','bargain'}<=set(v(128)) and v(14)=='majority' and v(15)==v(16)=='regular' and v(62)=='market' and y(68) and v(81)=='public' and v(89)=='extensive' and d(133) and v(648)=='reform':
+ elif p=='ECON.03' and election() and v(8)=='private_mix' and v(141)=='elected' and isinstance(v(128),list) and {'organize','bargain'}<=set(v(128)) and v(14)=='majority' and v(15)==v(16)=='regular' and v(62)=='market' and y(68) and v(81)=='public' and v(89)=='extensive' and v(648)=='reform':
   change('Your current mixed economy, gap reduction, public services and constitutional reform align. You oppose industry-wide pay bargaining.',8,14,15,16,62,68,81,89,128,133,141,614,616,617,648)
  elif p=='AUTH.CIV' and v(575)=='n' and v(577)=='independent' and d(581) and v(582)=='free' and all(y(n) for n in (584,586,587)) and all(v(n) in ('suspicion','prohibited') for n in (588,591)):
   change('Independent media, viewpoint protection, association, detention review and search limits align. Offensive political expression remains unresolved.',575,577,581,582,584,586,587,588,591)

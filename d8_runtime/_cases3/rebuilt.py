@@ -140,6 +140,17 @@ def spare(row):
     return against - firm
 
 
+def standing(row):
+    """Is there enough for a match at all? An older route can raise a profile on answers that support none of its defining beliefs.
+
+    At least one required belief is supported, and more are supported than open. With one open, no usual case is opposed."""
+    both = set(row['split']['support']) & set(row['split']['oppose'])
+    held = len({FAMILY.get(k, k) for k in row['split']['support'] if k not in both})
+    if MODE == MODES[0]:
+        return held > 0
+    return held > 0 and held > len(row['unsettled']) and not (row['unsettled'] and row['against'] and MODE == MODES[2])
+
+
 def lenient(profile, row, given, again):
     """An opposed usual belief does not take a match away. Ask the older checks again without the answers against it."""
     if MODE == MODES[0] or profile in RULES or row.get('kind') != 'profile' or row['grade'] in MATCH or not (out := spare(row)):
@@ -176,8 +187,6 @@ def finish(profile, row, answers):
     if profile == 'AUTH.POP' and row['grade'] == 'scoped' and set(row['split']['support']) >= {'POP.1', 'POP.2', 'POP.3'} and not row['split']['oppose']:
         row['grade'] = 'full'   # all three defining beliefs; an older check held it at a finding
     added = ADDED.get(profile, {})
-    if row['grade'] in MATCH and not row['split']['support']:
-        row['grade'] = 'scoped'   # an older route to a qualified match that rests on no defining belief
     if added:
         # A promoted belief is no longer a typical one.
         for part in (row, *row['fields'].values()):
@@ -211,11 +220,10 @@ def finish(profile, row, answers):
             part[role] = round(sum(e['value'] * e['weight'] for e in items) / sum(e['weight'] for e in items), 1) if sum(e['weight'] for e in items) else None
     if MODE != MODES[0]:
         demote(row)
-        if row['grade'] in MATCH and not row['split']['support']:
-            row['grade'] = 'scoped'
+    below = row['grade'] in MATCH and not standing(row)
     # Below a match there is one question: are more defining beliefs supported than opposed? A belief with answers on both
     # sides counts on neither. An opposed defining belief is never part of a match.
-    if row['grade'] in ('hidden', 'shared') or row['grade'] in MATCH and row['opposed']:
+    if row['grade'] in ('hidden', 'shared') or below or row['grade'] in MATCH and row['opposed']:
         both = set(row['split']['support']) & set(row['split']['oppose'])
         yes, no = ({FAMILY.get(i, i) if i not in added else i for i in row['split'][k] if i not in both} for k in ('support', 'oppose'))
         row['grade'] = 'shared' if len(yes - no) > len(no) else 'hidden'

@@ -14,12 +14,17 @@ STATE = {'show': 'it counts as a match so far', 'weak': 'there is a reservation'
          'research_only': 'it is held as research only', 'core': 'the fit on defining beliefs', 'wider': 'the fit on common beliefs', 'extra': 'the number of supporting questions', 'coverage': 'the share of defining beliefs settled',
          'breadth': 'the share of common beliefs settled', 'base': 'it passed the first general test', 'anchor': 'one fully tested defining belief is supported', 'flags': 'there is a flag', 'label': 'its label', 'grade': 'its grade', 'Core': 'the fit on defining beliefs',
          'observed': 'the number of defining beliefs settled', 'bounded_attachment': 'the national tie is one among others'}
-EFFECT = {'qualify': 'Held at, or raised to, a qualified match', 'limited': 'Held at, or raised to, a qualified match', 'change': None, 'overlap': None, 'scope': 'Not a match. At most shared beliefs', 'shared': 'Not a match. At most shared beliefs',
-          'block': 'Not a match', 'hold': 'Not a match', 'withhold': 'Not a match', 'limit': None, 'q': 'Raised to a qualified match'}
+# The older files tell "not a match" from "shared beliefs". The last check decides between the two for every profile.
+BELOW = 'At most shared beliefs'
+EFFECT = {'qualify': 'Held at, or raised to, a qualified match', 'limited': 'Held at, or raised to, a qualified match', 'change': None, 'overlap': None, 'scope': BELOW, 'shared': BELOW,
+          'block': BELOW, 'hold': BELOW, 'withhold': BELOW, 'limit': None, 'q': 'Raised to a qualified match'}
 
 
 # Pieces of conditions that need a reader. Each is keyed by the code itself, so a changed line loses its words and is reported.
 PHRASES = {
+    "1 not in common": 'no common belief is supported', "0 in common": 'a common belief is opposed', "corroboration == -1": 'the person would be bound by decisions within a treaty', "court == -1": 'the person does not give an international court the final say',
+    "all(against)": 'the person disagrees with an independent review of detention, or a court’s say in it, and would also allow searches with no reason', "model.evidence(base['ECON.03.610'], a)[0] not in (1, None)": 'the person disagrees that income gaps or wealth gaps should be narrowed',
+    "any((k in a.old and (not isof(n, '1')) for n, k in ((614, 'S5a.a/Common/1'), (616, 'S5a.b/Common/1'), (617, 'S5a.c/Common/1'))))": 'one of the three answers on elections is not the open and fair one',
     "set(z.get('direct', []))": 'a defining belief is opposed', "direct": 'a defining belief is opposed', "weak": 'there is a reservation', "flags": 'there is a flag', "reasons": 'a general cutoff is missed',
     "details": 'one of the older notes on birthplace, threat or authority applies',
     "any(map(no, gaps))": 'the person disagrees that income gaps or wealth gaps should be narrowed', "any(map(yes, gaps))": 'the person agrees that income gaps or wealth gaps should be narrowed',
@@ -59,11 +64,28 @@ PHRASES = {
     "election()": 'elections are open and fair and the winners take office', "isinstance(v(128), list)": 'the question on what the law should guarantee unions is answered',
     "v(15) == v(16) == 'regular'": 'government-owned businesses and worker cooperatives should both be a normal, ongoing part of the economy', "{'organize', 'bargain'} <= set(v(128))": 'the law should guarantee forming a union and bargaining with it',
     "b.get(7) in set('456789')": 'the person wants most of the economy owned by workers, customers, government, communities or a mix of these, or held in common', "b.get(77)": 'the question on guaranteed services is answered',
-    "model.direction(model.observe(a, 591)) == 1": 'police may search a home without a reason', "model.observe(a, 218) == 'monopoly'": 'only one party may run, which this check can no longer see',
-    "model.observe(a, 219) == 'closed'": 'rivals are shut out, which this check can no longer see', "model.observe(a, 220) == 'block'": 'the losers keep office, which this check can no longer see',
+    "model.direction(model.observe(a, 591)) == 1": 'one party should hold all the top offices by law', "model.observe(a, 218) == 'monopoly'": 'only the party in power may run',
+    "model.observe(a, 219) == 'closed'": 'the rules make sure the party in power always stays', "model.observe(a, 220) == 'block'": 'the government may stay after losing',
     "isinstance(a.old.get('BE-13/Clarify/1'), list)": 'the older question on what makes someone American is answered', "includes(59, 'plan')": 'government targets should decide output during the change',
 }
+# What some of these phrases ask, for the flip test, which builds surveys from the conditions: question, answers, asked for.
+MEANS = {
+    'someone’s political approval is needed to run for the top office': [('S5a.d/Common/1', ['party', 'leader', 'military', 'councils', 'other'], True)],
+    'elections are open and fair and the winners take office': [('S5a.a/Common/1', ['open'], True), ('S5a.b/Common/1', ['fair'], True), ('S5a.c/Common/1', ['transfer'], True)],
+    'the law should guarantee forming a union and bargaining with it': [('EC-19/Common/1', ['organize'], True), ('EC-19/Common/1', ['bargain'], True)],
+    'should both be a normal, ongoing part of the economy': [('EC-01/D08b/public', ['regular'], True), ('EC-01/D08b/coop', ['regular'], True)],
+    'land should be used at a pace that can last, in general and when it is privately owned': [('EN-08/D07/main-approach', ['managed'], True), ('EN-08/Clarify/1', ['managed'], True)],
+}
 UNKNOWN = []
+# Older answers that are worked out from other questions (older.py, `older`), so a look at one question does not find them.
+CARE = (('NEW/guaranteed-services', ('routine',)), ('NEW/guaranteed-services', ('school',)))
+DERIVED = {('S1.c/Common/1', 'voluntary'): (('S1.c/D08/state', ('no',)),), ('EC-11/Common/1', 'public'): CARE, ('NEW/guaranteed-services', 'public'): CARE,
+           ('S3.e/Common/2', 'favor'): (('S3.e/Repair/sanction-range', ('jail_six_months', 'longer_jail')),), ('EC-01/Common/1', 'glad'): (('EC-01/Common/1', ('glad',)),)}
+for old, slot in (('EC-01/D07c/today-public', 'EC-01/D08b/public'), ('EC-01/D07c/today-coop', 'EC-01/D08b/coop')):
+    DERIVED |= {(old, c): ((slot, ('regular', 'exception')),) for c in ('a', 'sa')}
+DERIVED |= {('S1.e/D07i/public-duty', c): (('S1.e/D07i/public-duty', ('d', 'sd')), ('NEW/tenant-lawyer', ('d', 'sd'))) for c in ('d', 'sd')}
+PERSON = {'ancestry': ('ancestry_person',), 'culture': ('culture_person',), 'values': ('culture_person', 'civic_person'), 'citizenship': ('civic_person',)}
+DERIVED |= {(s, c): (('NEW/american-claim', people),) for s in ('BE-13/Clarify/1', 'NEW/american-claim') for c, people in PERSON.items()}
 # What a branch does when its body holds no plain effect. Keyed by file and by the code of its test.
 SWAPS = 'Swaps in the later reading of one belief. The belief is listed above as it is finally read'
 OUTCOMES = {
@@ -72,10 +94,10 @@ OUTCOMES = {
     ('review_j.py', "p == 'AUTH.SOV'"): SWAPS, ('review_j.py', "p == 'AUTH.SUB'"): SWAPS, ('score_k.py', "p == 'AUTH.SOV'"): SWAPS, ('score_k.py', "p == 'CULT.04'"): SWAPS, ('review_j.py', "p == 'OUT.01'"): SWAPS,
     ('review_j.py', "p == 'AUTH.DD'"): 'Two rules about the public vote count as one belief', ('review_j.py', "p == 'OUT.14'"): 'Drops one older rule, which is not listed',
     ('review_j.py', "p == 'AUTH.LL' and a.old.get('S1.d.labor/D07j/control') in ('a', 'sa', 'd', 'sd')"): 'The belief on owning oneself is read from the transfusion and work questions, not from its stand-in',
-    ('release_rules.py', "p == 'CULT.08' and (not any((keys[i]['role'] == 'Typical' and model.evidence(keys[i], a)[0] == 1 for i in ids)))"): 'Not a match. It needs at least one supported common belief as well',
+    ('release_rules.py', "p == 'CULT.08' and 1 not in common and (0 in common)"): 'At most shared beliefs. It counts as a missing requirement',
     ('release_rules.py', "p == 'AUTH.DD' and a.old.get('G5.a/Common/1') == 'some_binding' and (a.old.get('G5.a/D07i/regular') not in ('sa', 'a', 'd', 'sd'))"): 'The belief that a vote settles a question counts for half',
     ('release_rules.py', "p == 'SOC.01'"): 'Keeps a note of the answer on custom for the page. It changes no grade',
-    ('stable_score.py', "p == 'AUTH.CL' and (model.direction(model.observe(a, 591)) == 1 or model.observe(a, 218) == 'monopoly' or model.observe(a, 219) == 'closed' or (model.observe(a, 220) == 'block'))"): 'Meant to rule the profile out when elections are closed. Its question numbers now point to other questions, so it does something else than its name says',
+    ('stable_score.py', "p == 'AUTH.CL' and (model.direction(model.observe(a, 591)) == 1 or model.observe(a, 218) == 'monopoly' or model.observe(a, 219) == 'closed' or (model.observe(a, 220) == 'block'))"): 'At most shared beliefs. It counts as an opposed defining belief, so no older route can raise the profile',
     ('score89.py', "p in ('ECON.11', 'ECON.12')"): 'Runs the longer check listed next', ('score89.py', "p in ('ECON.08', 'ECON.16', 'SOC.03')"): 'Runs the longer check listed next',
     ('rc1.py', "p == 'AUTH.SL' and (yes('S4.b/Common/1/Detail') or a.old.get('S4.c/Common/1') in ('restricted', 'conformity'))"): 'Held at a qualified match, because moral limits on harmless choices limit practical freedom',
     ('rc1.py', "p == 'AUTH.SUB' and (not yes('G1.c/D07b/spillover'))"): 'Held at a qualified match, because authority over effects that cross local borders is not established',
@@ -92,6 +114,7 @@ class Words:
     def __init__(self, bank, tables, answers, label):
         self.bank, self.tables, self.Answers, self.label = bank, tables, answers, label
         self.number = {int(k): v['slot'] for k, v in tables['engine.q'].items()}
+        self.meaning = {}   # a piece of a condition -> the question, the answers it names, and whether it asks for them or against them
         self.letters = {v[0]: (k, {b: a for a, b in v[1].items()}) for k, v in tables['policy.by'].items()}
 
     @cache
@@ -110,20 +133,39 @@ class Words:
 
     def picks(self, x, codes, verb='is'):
         slot = self.slot(x)
-        if slot is None:
+        if slot is None and not any((x, c) in DERIVED for c in ([codes] if isinstance(codes, str) else codes)):
             return f'the answer to a question this survey no longer asks {verb} one of its old answers'
         if isinstance(x, int) and isinstance(codes, str):   # letters, as the older files write them
             table = self.letters.get(x, (None, {}))[1]
             codes = [table[c] for c in codes if c in table]
         elif isinstance(codes, str):
             codes = [codes]
+        elif isinstance(x, int):
+            table = self.letters.get(x, (None, {}))[1]
+            codes = [table.get(c, c) for c in codes]
+        made = [DERIVED[x if isinstance(x, str) else slot, c] for c in codes if (x if isinstance(x, str) else slot, c) in DERIVED]
+        if made and verb in ('is', 'is not', 'includes', 'does not include'):
+            said = []
+            for parts in dict.fromkeys(tuple(m) for m in made):
+                one = []
+                for s, ticked in parts:
+                    t = f'“{self.label(s)}” {"includes" if self.bank[s]["multi"] else "is"} ' + ' or '.join(f'“{self.label(s, c)}”' for c in ticked)
+                    self.meaning[t] = (s, list(ticked), ' not' not in verb)
+                    one.append(t)
+                said.append(' and '.join(one))
+            text = ' or '.join(f'({t})' if ' and ' in t else t for t in said)
+            return text if ' not' not in verb else f'not ({text})'
         found = [c for o in codes if o is not None for c in self.old(slot).get(o, [])]
         found = [c for c in self.bank[slot]['ids'] if c in found]
-        none = None in codes
+        none = None in codes or '' in codes
         if not found and not none:
+            if all(c in ('n', 'other', 'no_rule', 'another') for c in codes):
+                return f'“{self.label(slot)}” {verb} an answer without a side, which now counts as no answer'
             return f'“{self.label(slot)}” {verb} an answer this survey no longer has'
         said = ' or '.join(f'“{self.label(slot, c)}”' for c in found)
-        return f'“{self.label(slot)}” {verb} {said}' + (' or unanswered' if none and said else 'unanswered' if none else '')
+        text = f'“{self.label(slot)}” {verb} {said}' + (' or unanswered' if none and said else 'unanswered' if none else '')
+        self.meaning[text] = (slot, found, ' not' not in verb)
+        return text
 
 
 class Reader:
@@ -279,14 +321,17 @@ class Reader:
         flag = next((a for a in args if isinstance(a, bool)), None)
         extra = {k.arg: self.value(k.value) for k in call.keywords}
         said = EFFECT.get(f)
+        if f == 'revise' and self.name == 'scoring83.py':
+            said = {'qualified': 'Held at a qualified match', 'scoped overlap': BELOW}.get(args[0])
+            note = args[1]
         if f == 'decision':
             said = {'qualified': EFFECT['qualify'], 'shared': EFFECT['shared'], 'blocked': EFFECT['block']}.get(args[0])
         if f in ('change', 'overlap'):
-            said = 'Raised to a qualified match' if self.name == 'score89.py' and extra.get('grade') != 'scoped' else 'Shown as a narrow finding' if extra.get('grade') == 'scoped' else 'Held at a qualified match' if flag else 'Not a match. At most shared beliefs'
+            said = 'Raised to a qualified match' if self.name == 'score89.py' and extra.get('grade') != 'scoped' else 'Shown as a narrow finding' if extra.get('grade') == 'scoped' else 'Held at a qualified match' if flag else BELOW
             if self.name == 'rc3b.py':
-                said = 'Not a match. At most shared beliefs' if flag is False else 'Held at a qualified match'
+                said = BELOW if flag is False else 'Held at a qualified match'
         if f == 'limit':
-            said = ('Held at a qualified match' if 'qualified' in args else 'At most shared beliefs') if self.name == 'engine.py' else 'Not a match' if flag else 'Held at a qualified match'
+            said = ('Held at a qualified match' if 'qualified' in args else 'At most shared beliefs') if self.name == 'engine.py' else BELOW if flag else 'Held at a qualified match'
         return (said, note) if said else None
 
     def body(self, statements, when):
@@ -357,12 +402,12 @@ class Reader:
             if isinstance(x, ast.Call) and ast.unparse(x.func) == 'dict' and any(k.arg in ('show', 'grade', 'label') for k in x.keywords):
                 k = {k.arg: self.value(k.value) for k in x.keywords}
                 note = next((self.value(a) for a in ast.walk(x) if isinstance(a, ast.Constant) and isinstance(a.value, str) and len(a.value) > 30), None)
-                self.add(when, ({True: 'Raised to a match', False: 'Not a match'}.get(k.get('show'), 'Changes its grade'), note), at)
+                self.add(when, ({True: 'Raised to a match', False: BELOW}.get(k.get('show'), 'Changes its grade'), note), at)
                 return
             if isinstance(x, ast.Call) and ast.unparse(x.func) in ('t.update', 'z.update'):
                 k = {k.arg: self.value(k.value) for k in x.keywords}
                 if 'grade' in k or 'show' in k:
-                    self.add(when, ({'full': 'Full match', 'qualified': 'Held at, or raised to, a qualified match', 'shared': 'At most shared beliefs', 'hidden': 'Not a match', 'scoped': 'Narrow finding'}.get(k.get('grade'), 'Not a match' if k.get('show') is False else 'Changes its grade'), k.get('policy')), at)
+                    self.add(when, ({'full': 'Full match', 'qualified': 'Held at, or raised to, a qualified match', 'shared': 'At most shared beliefs', 'hidden': BELOW, 'scoped': 'Narrow finding'}.get(k.get('grade'), BELOW if k.get('show') is False else 'Changes its grade'), k.get('policy')), at)
                     return
 
     def add(self, when, effect, at):

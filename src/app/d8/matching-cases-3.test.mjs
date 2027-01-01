@@ -411,14 +411,49 @@ test('a match that turns on few questions is still a match, and says which answe
   assert.deepEqual([out.grade, out.rests], ['full', ['PH-01/Common/1', 'SO-12/Common/2']])
 })
 
+/** Real surveys, through the real scorer and the step the page runs. */
+const shown = surveys => {
+  const code = "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps([cases3.score(a) for a in json.load(sys.stdin)]))"
+  const scores = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(surveys), maxBuffer: 2 ** 30 }).toString())
+  return surveys.map((a, i) => presentProfiles(a, scores[i], 'cases-3'))
+}
+
+test('the faults the two reviews proved stay fixed, from the answers to the page', () => {
+  const grades = (id, base, ...more) => shown([base, ...more.map(x => ({ ...base, ...x }))]).map(r => r[id].grade)
+  // Only an explicit claim shows the finding. The question on police protection is not one.
+  assert.deepEqual(grades('AUTH.RAC', {}, { 'C4a.b/Explore/1': 'd' }, { 'C4a.b/Common/1': 'd' }, { 'C4a.a/Common/1': 'a' }, { 'C4a.b/Common/1': 'd', 'BE-16/Common/1': 'a' }), ['hidden', 'hidden', 'scoped', 'scoped', 'hidden'])
+  // One question left blank never costs a match. An answer against the view does.
+  const lost = ['shared', 'qualified', 'hidden']
+  for (const [id, base, slot, yes, no] of [
+    ['AUTH.REST', { 'O5.b/Common/1': 'own_aim', 'O5.c/Common/1': 'decides', 'O5.a/Common/2': 'd', 'NEW/repaired-burglary': 'repair_enough' }, 'O5.c/Clarify/1', 'voluntary', 'unavailable'],
+    ['AUTH.SUB', { 'G1.c/Common/1': 'lowest_capable', 'G1.c/Clarify/1': 'assist', 'CU-09/D07b/subsidiarity': 'a', 'G1.a/Common/1': 'local' }, 'G1.c/D07b/spillover', 'a', 'd'],
+    ['AUTH.FED', { 'G1.a/D07b/state-decisions': 'state', 'G1.b.powers/Common/1': 'd', 'G1.a/Common/1': 'local', 'G1.b.powers/07/reserved': 'a' }, 'G1.b.voice/Common/1', 'equal', 'none'],
+    ['AUTH.RL', Object.fromEntries(Object.entries(profileNotes.fewest['AUTH.RL']).filter(([k]) => k !== 'S3.d/D07b/only-defense')), 'S3.d/D07b/only-defense', 'a', 'd'],
+  ]) {
+    const [blank, good, bad] = grades(id, base, { [slot]: yes }, { [slot]: no })
+    assert.deepEqual([blank, good], ['full', 'full'], id); assert.ok(lost.includes(bad), id)
+  }
+  // One answer about one decision is no match, however an older route reads it. Nor does a route leave a finding nobody designed.
+  assert.ok(grades('AUTH.INT', { 'W1.b/Common/1': 'tribunal' }, { 'W1.a/D08/delegated': 'bind' }).every(g => g === 'shared'))
+  const some = { 'G5.a/Common/1': 'some_binding', 'G5.b/Common/1': ['initiative'] }
+  const [blank, repealed] = grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' })
+  assert.deepEqual([blank, repealed], ['shared', 'shared'])
+  // "Except when a vital national interest is at stake" keeps a veto, so it never counts for the view that gives it up.
+  assert.deepEqual(grades('AUTH.INT', { 'W1.a/Common/1': 'a' }, { 'W1.a/D07k/vital-veto': 'a', 'W1.a/D08/delegated': 'vital' }), ['hidden', 'hidden'])
+})
+
+test('on import limits, defense and some other reason is not defense alone', () => {
+  const score = JSON.parse(execFileSync('python3', ['-c', "import json\nfrom d8_runtime import cases3\nprint(json.dumps([[e for e in cases3.score({'EC-18/Common/1': v})['AUTH.CL']['evidence'] if e['slot'] == 'EC-18/Common/1'] for v in (['strategic'], ['strategic', 'other'], ['other'])]))"], { maxBuffer: 2 ** 28 }).toString())
+  assert.deepEqual(score.map(x => x.some(e => e.value > 0)), [true, false, false])
+})
+
 test('the smallest example recorded for each profile gives a full match, and five profiles have none', () => {
   const surveys = Object.entries(profileNotes.fewest)
   // The survey asks only two questions about the last three. They stop at a qualified match until it asks a third.
   assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC', 'OUT.11', 'OUT.13', 'OUT.15'])
-  const code = "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps([cases3.score(a) for a in json.load(sys.stdin)]))"
-  const scores = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(surveys.map(x => x[1])), maxBuffer: 2 ** 30 }).toString())
-  assert.deepEqual(surveys.filter(([id, a], i) => presentProfiles(a, scores[i], 'cases-3')[id].grade !== 'full').map(x => x[0]), [])
-  assert.ok(surveys.every(([id, a], i) => presentProfiles(a, scores[i], 'cases-3')[id].rests.length >= 3))
+  const pages = shown(surveys.map(x => x[1]))
+  assert.deepEqual(surveys.filter(([id], i) => pages[i][id].grade !== 'full').map(x => x[0]), [])
+  assert.ok(surveys.every(([id], i) => pages[i][id].rests.length >= 3))
 })
 
 test('the other two ways to decide a full match: what is required, what lowers it, and the floor of three answers', () => {

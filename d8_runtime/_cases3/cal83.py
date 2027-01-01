@@ -29,7 +29,7 @@ def score(p,a,b=None,z=None,explain=True):
   return q('Compulsory religious jurisdiction and protected religious law are supported. Final authority varies by dispute.',329,330,333,334)
  if p=='AUTH.RL' and yes(35,542,545) and no(49,50,540) and has(51,'5') and has(46,'12') and has(34,'1') and has(62,'1') and has(89,'12') and has(595,'2') and all(has(i,'3') for i in [599,600,601]):
   return q('Private title and personal control are explicit. Other reasons for force count but cannot alone justify it.',34,35,46,49,50,51,62,89,540,542,545,595,599,600,601)
- if p=='OUT.04' and has(186,'4') and yes(192) and has(187,'12') and has(188,'3'):
+ if p=='OUT.04' and has(186,'4') and yes(192) and has(187,'12'):
   return q('Intensification and poorer-country prosperity are supported, with no wealthy-country growth goal.',186,187,188,192)
  if p=='SOC.01' and b.get(421)=='' and not b.get(422) and yes(433,456,457,459):
   return q('Rejects subordination and supports family autonomy and wider opportunity. Equal rights in all areas remain unconfirmed.',433,456,457,459,allow=['SOC.01.177'])

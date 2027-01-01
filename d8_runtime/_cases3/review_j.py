@@ -34,7 +34,7 @@ def score_j(p,a):
   if tension:z.setdefault('flags',[]).append(reason)
   if z['show']:z.update(show=False,label='mixed' if tension else 'partial')
  yes=lambda k:a.old.get(k) in ('a','sa')
- if p=='ECON.03' and model.evidence(base['ECON.03.610'],a)[0]!=1:
+ if p=='ECON.03' and model.evidence(base['ECON.03.610'],a)[0] not in (1,None):
   withhold('No affirmative goal of reducing either income or wealth gaps')
  if p=='AUTH.CL' and yes('S4.b/Common/1/Detail') and yes('C3a.a/Repair/OfficialGrounds'):
   withhold('Two independent grounds for overriding the freedom presumption',True)

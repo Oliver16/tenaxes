@@ -17,24 +17,24 @@ def score_b(p,a):
   return change('Affirms material opportunity but rejects both presumptive liberty and protection for harmless choices.')
  if p=='CULT.02' and a.old.get('CU-01/Common/1')=='none' and a.old.get('CU-01/D07b/main-reason')=='none' and not yes('CU-01/D07h/presumption'):
   return change('Values constitutional checks without an independent reason for deference to tradition.')
- if p=='AUTH.LL' and not yes('S1.d.body/D07b/principle') and yes('S1.d.labor/Common/1'):
+ if p=='AUTH.LL' and no('S1.d.body/D07b/principle') and yes('S1.d.labor/Common/1'):
   return change('Equal resource claims coexist with an emergency labor exception and no affirmative general bodily principle.')
  if p=='CULT.05':
   civic=set(a.old.get('BE-13/Clarify/1') or []) & {'values','citizenship'} if isinstance(a.old.get('BE-13/Clarify/1'),list) else set()
-  if len(civic)<2:return change('Political values and citizenship are not both established as membership criteria.',bool(civic))
- if p=='ECON.16' and a.old.get('EC-01/Common/1/Detail') not in ('investor','working','private_mix'):
+  if isinstance(a.old.get('BE-13/Clarify/1'),list) and len(civic)<2:return change('Political values and citizenship are not both established as membership criteria.',bool(civic))
+ if p=='ECON.16' and a.old.get('EC-01/Common/1/Detail') not in (None,'investor','working','private_mix'):
   return change('Competition rules alone do not establish a preference for predominantly private firms.')
  if p=='OUT.05':
   managed=sum(a.old.get(k)=='managed' for k in ('EN-08/Common/1','EN-08/Clarify/1'))
-  if a.old.get('EN-08/D07/main-approach')!='managed':
+  if a.old.get('EN-08/D07/main-approach') not in (None,'managed'):
    return change('Supports managed use in specific settings without selecting it as the general approach.',managed==2)
-  if managed<2:return change('General managed use has a public or private land exception.',True)
- if p=='AUTH.RL' and not yes('S3.d/D07b/only-defense'):
+  if any(a.old.get(k) not in (None,'managed') for k in ('EN-08/Common/1','EN-08/Clarify/1')):return change('General managed use has a public or private land exception.',True)
+ if p=='AUTH.RL' and no('S3.d/D07b/only-defense'):
   return change('Private self-defense restrictions do not establish a general nonaggression commitment.')
- if p=='SOC.04' and not yes('EC-10/Common/1'):
+ if p=='SOC.04' and no('EC-10/Common/1'):
   return change('Public services and equal opportunities without an explicit income-gap objective.')
- if p=='AUTH.FED' and not yes('G1.b.voice/Common/1'):
+ if p=='AUTH.FED' and no('G1.b.voice/Common/1'):
   return change('State powers supported without affirmative evidence of a shared federal voice.',True)
- if p=='CULT.03' and a.old.get('CU-10/D07b/main-ground') not in ('unity','position'):
+ if p=='CULT.03' and a.old.get('CU-10/D07b/main-ground') not in (None,'unity','position'):
   return change('Unity is a reason for aid but is not established as the main rationale alongside duties of privilege.',True)
  return z

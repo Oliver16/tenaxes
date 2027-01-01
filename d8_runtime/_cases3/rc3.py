@@ -44,7 +44,7 @@ def score3(p,a):
  if p=='AUTH.DEF' and not z['show'] and a.old.get('W2a.b/Common/1')=='no_commitment' and yes('W2a.b/D07/ally-duty'):
   return scope('Accepts a duty to existing allies but declines to make an advance defense commitment.')
  if p=='AUTH.SOV':
-  if z['show'] and (not no('W1.a/Common/1') or not yes('W1.a/D07/veto-principle')):
+  if z['show'] and (yes('W1.a/Common/1') or no('W1.a/D07/veto-principle')):
    return limited('Supports a vital-interest veto but does not consistently reject adverse decisions under previously agreed rules.')
   if not z['show'] and a.old.get(veto)=='n' and yes('W1.a/D07j/consent') and yes('W1.a/D07/veto-principle') and no('W1.a/Common/1') and not z.get('missing') and not z.get('weak'):
    return limited('Supports refusing new obligations and rejecting agreed rules in principle and in a trade case. Neutral on a specific vital-interest veto.')

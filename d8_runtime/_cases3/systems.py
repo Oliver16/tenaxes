@@ -32,8 +32,8 @@ def repair(p,a,t):
         framework=(v(90)=='general' and v(93) in ('rules','general') and yes(96,99,477,534)
                    and all(v(n) in ('permitted','required') for n in (95,98))
                    and v(125) in ('prices','prices_first') and no(37))
-        if markets and framework and no(36):
-            qualify('Protected competition rules, market allocation and price stability align. You reject unlimited owner liability.'+
+        if markets and framework:
+            qualify('Protected competition rules, market allocation and price stability align. Full liability for owners is not confirmed.'+
                     (' You leave the leading ownership form open.' if v(7)=='open' else ''),
                     {'Private enterprise and liability':[1,2,7,22,34,35,36,37,40,56,62],
                      'Rules, competition and stability':[90,93,95,96,98,99,125,477,534]})

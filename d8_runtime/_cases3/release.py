@@ -67,7 +67,7 @@ def score(p,a,b=None,z=None,explain=True):
   return block('Equal claims constrain private appropriation of resource value.',49,50,51)
  if p=='AUTH.REST' and isof(404,'1') and ('unavailable' in (a.old.get('O5.c/Common/1'),a.old.get('O5.c/Clarify/1'))):
   return shared('Repair matters, but voluntary participation on both sides is absent.',404,405,407)
- if p=='AUTH.REST' and show and not (isof(404,'1') and a.old.get('O5.c/Common/1') in ('voluntary','decides') and a.old.get('O5.c/Clarify/1') in ('voluntary','required')):
+ if p=='AUTH.REST' and show and (('O5.b/Common/1' in a.old and not isof(404,'1')) or a.old.get('O5.c/Common/1') not in (None,'voluntary','decides') or a.old.get('O5.c/Clarify/1') not in (None,'voluntary','required')):
   return block('Repair is not confirmed as an independent goal.',404) if not isof(404,'1') else shared('Repair is a goal. Voluntary participation on both sides remains unconfirmed.',404,405,407)
  if p=='AUTH.PA' and isof(530,'23') and isof(539,'2'):
   return shared('A stateless endpoint is preferred, but compulsory government can be legitimate.',530,539)
@@ -91,7 +91,7 @@ def score(p,a,b=None,z=None,explain=True):
    return shared('Occasional binding votes alone do not establish regular use.',488)
  if p=='AUTH.SOV' and isof(673,'2') and (yes(670) or yes(672)):
   return limited('A national veto is reserved for vital interests within an agreement.',670,672,673)
- if p=='AUTH.INT' and isof(673,'1') and (yes(672) or no(668)):
+ if p=='AUTH.INT' and isof(673,'1') and (not show or yes(672) or no(668)):
   return limited('Delegated decisions can bind a losing member. Trade or vital interests limit the commitment.',668,670,672,673)
  # 08.2. Evaluate the allocation of profit separately from permission for passive income.
  if p=='ECON.01' and show:
@@ -101,7 +101,7 @@ def score(p,a,b=None,z=None,explain=True):
    return qualify('Passive returns are allowed, but most profits need not go to investors.',34,35) if yes(35) and isof(67,'1') else shared('Investor priority and market earnings are not both supported.',34,35,67)
  if p=='CULT.02' and show and (no(358) or (isof(359,'5') and not yes(358))):
   return shared('Constitutional limits alone do not establish a case for inherited institutions.',358,359,534,627)
- if p=='AUTH.SL' and show and not yes(553):
+ if p=='AUTH.SL' and show and no(553):
   return shared('Personal choice and opportunity do not establish a government duty to secure them.',547,551,553,612)
  if p=='AUTH.MIN' and show:
   if yes(560) or any(tick(570,k) for k in '234') or (yes(557,559) and tick(570,'6')):
@@ -111,11 +111,11 @@ def score(p,a,b=None,z=None,explain=True):
   return limited('A transfer may be blocked and electoral replacement is independently restricted.',614,615,616,617)
  if p=='ECON.08' and not show and isof(7,'9') and isof(9,'5') and isof(24,'1') and yes(26,140,645) and isof(135,'3') and tick(139,'2') and isof(145,'1') and isof(537,'3') and isof(539,'2') and isof(621,'4') and isof(648,'2'):
   return limited('Workers’ transitional government, exclusive leadership and a classless endpoint align. The route does not establish every feature of party rule.',7,9,24,26,135,139,140,145,537,539,621,645,648)
- if p=='AUTH.FED' and show and not yes(467):
+ if p=='AUTH.FED' and show and no(467):
   return shared('State powers alone do not establish a guaranteed state voice in national decisions.',463,466,467)
- if p=='AUTH.SUB' and show and not yes(470) and isof(468,'1'):
+ if p=='AUTH.SUB' and show and no(470) and isof(468,'1'):
   return shared('Local competence is favored. Legitimate intervention for spillovers is not confirmed.',468,469,470)
- if p=='AUTH.RET' and show and not yes(399) and not yes(401,402):
+ if p=='AUTH.RET' and show and no(399) and not yes(401,402):
   return shared('Desert matters. A penalty after full repair is not consistently supported.',398,399,401,402)
  if p=='AUTH.PAT' and isof(606,'2'):
   return shared('Welfare is relevant but explicitly insufficient by itself. Examine any case exceptions.',606,607,608,609)
@@ -132,7 +132,7 @@ def score(p,a,b=None,z=None,explain=True):
  if show:
   if p in ('AUTH.CL','ECON.01') and isof(34,'2'):
    return qualify('Prefers working owners for most profits. Passive investment income is a separate question.',34,35)
-  if p=='ECON.01' and not isof(7,'123') and not (a.old.get('EC-01/Common/1/Detail')=='open' and a.get('EC-01/Common/1')=='glad' and a.old.get('EC-04/D07b/main-recipient')=='owners'):
+  if p=='ECON.01' and 'EC-01/Common/1/Detail' in a.old and not isof(7,'123') and not (a.old.get('EC-01/Common/1/Detail')=='open' and a.get('EC-01/Common/1')=='glad' and a.old.get('EC-04/D07b/main-recipient')=='owners'):
    return shared('Markets or private ownership are supported without a private sector majority preference.',7,62)
   if p=='ECON.04' and (isof(539,'2') or isof(537,'3') or isof(141,'25') or isof(81,'23')) and not tick(139,'1') and not isof(141,'1'):
    return shared('Social ownership is supported. A democratic legislative route remains unconfirmed.',7,139,537,539)
@@ -140,9 +140,9 @@ def score(p,a,b=None,z=None,explain=True):
    return shared('Competition rules are supported without the private order, liability and framework limits required together.',7,36,90,93,96)
   if p=='AUTH.RL' and (yes(49) or yes(50) or isof(51,'12')):
    return qualify('Property rights are supported, but an equal resource entitlement limits appropriation.',49,50,51)
-  if p=='AUTH.RL' and not (no(49) or no(50)):
+  if p=='AUTH.RL' and 'EC-06/D07b/equal-resource-claim' in a.old and 'EC-06/D07e/exclusive' in a.old and not (no(49) or no(50)):
    return qualify('An unrestricted initial resource entitlement is unconfirmed.',49,50,51)
-  if p=='SOC.04' and (isof(421,'2') or not democracy):
+  if p=='SOC.04' and (isof(421,'2') or yes(620) or any(k in a.old and not isof(n,'1') for n,k in ((614,'S5a.a/Common/1'),(616,'S5a.b/Common/1'),(617,'S5a.c/Common/1')))):
    return qualify('Equal rights or electoral competition has a stated limitation or remains incomplete.',421,422,614,616,617)
   return z
  # Explicit, complementary commitments may establish a bounded match. Never promote these paths to full.
@@ -155,7 +155,7 @@ def score(p,a,b=None,z=None,explain=True):
   return limited('Family policy has an independent secular rationale. The wider case for enforcement is incomplete.',370,372,374,380,319)
  if p=='CULT.01' and isof(356,'12') and yes(360,241) and isof(361,'12') and isof(228,'12') and isof(351,'12') and (isof(214,'1') or isof(215,'2') or yes(357)):
   return limited('Custom, inherited duties and continuity are supported. The pace or scope of reform limits the match.',356,360,241,361,228,214,215,permit=['CULT.01.314'])
- if p=='CULT.02' and yes(358,534,627,1) and isof(7,'123') and isof(62,'4') and isof(228,'12') and democracy:
+ if p=='CULT.02' and yes(358,534,627,1) and isof(7,'123') and isof(228,'12') and democracy:
   return limited('Inherited institutions, constitutional limits and private ownership are supported. Market coordination is shared.',358,534,627,1,7,62,228,permit=['CULT.02.375'])
  if p=='CULT.03' and isof(7,'a') and yes(233,234,241,394) and isof(81,'1') and isof(361,'12') and isof(228,'2'):
   return limited('Class reconciliation through reform is explicit. A mixed economy replaces private predominance.',7,233,234,241,394,81,361)
@@ -168,7 +168,7 @@ def score(p,a,b=None,z=None,explain=True):
    return limited('Rights constrain national policy and culture is open to newcomers. The national tie is bounded.',245,252,255,260,293,295,301,307)
  if p=='OUT.02' and yes(166,168,172) and no(169) and isof(167,'3') and isof(188,'23') and isof(187,'23') and not isof(191,'1'):
   return limited('Intrinsic value for species and ecosystems and a vital-needs limit are explicit. Individual standing is neutral.',166,167,168,169,172,187,188)
- if p=='OUT.04' and isof(186,'4') and yes(192) and not isof(188,'3'):
+ if p=='OUT.04' and isof(186,'4') and yes(192):
   return limited('Land sparing and prosperity in poorer countries are supported. Wealthy-country growth is unresolved.',186,192,188)
  if p=='ECON.17' and isof(62,'1') and isof(74,'3') and yes(70,76,87) and democracy and isof(84,'1') and isof(85,'1') and tick(77,'1'):
   return limited('Markets, opportunity and reciprocal duties are explicit. Wider industrial policy is unconfirmed.',62,70,74,76,87,84,85,77)

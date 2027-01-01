@@ -1,0 +1,4841 @@
+{
+"note": "The ids and plain conditions of the review of the checks (b3749c9). `at`: file, line then, and the code of that line.",
+"checks": {
+"ABS-1": {
+"profiles": [
+"AUTH.ABS"
+],
+"at": [
+[
+"score_k.py",
+19,
+"if p=='AUTH.ABS':"
+]
+],
+"when": "You want a king or queen with the final word, and you say a court should not be able to overturn an unlawful royal order.",
+"effect": "Replaces the reading of one defining belief."
+},
+"ABS-2": {
+"profiles": [
+"AUTH.ABS"
+],
+"at": [
+[
+"score_k.py",
+43,
+"if p=='AUTH.ABS' and a.old.get(court) not in ('d','sd'):limit('No explicit rejection of independent judicial review of a monarch',True)"
+]
+],
+"when": "You did not say “disagree” when asked whether an independent court should be able to overturn a monarch’s unlawful order. Leaving it blank counts as not saying so.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ABS-3": {
+"profiles": [
+"AUTH.ABS"
+],
+"at": [
+[
+"rc4.py",
+49,
+"if p=='AUTH.ABS' and a.old.get('S5b.b/Common/1') in ('hereditary','selected') and a.old.get('S5b.c/Common/1')=='final' and no('S5b.a/D07b/ruler-limits') and all(a.old.get('S5b.a/Common/'+i)=='unchecked' for i in '12'):"
+]
+],
+"when": "You want a king or queen with the final word, say the president may ignore both the legislature and the top court, say the top leader need not obey the law, and never answered the question about a court overturning a monarch.",
+"effect": "Raises to qualified."
+},
+"ABS-4": {
+"profiles": [
+"AUTH.ABS"
+],
+"at": [
+[
+"draft08.py",
+54,
+"if p=='AUTH.ABS' and v('royal') in ('court','legislature','shared','other'):return hold('Another authority can prevent the monarch from having final power.')"
+]
+],
+"when": "You would give a court, the legislature, another authority or no one alone the last word when a royal order conflicts with the constitution.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"AUTH-1": {
+"profiles": [
+"AUTH.AUTH"
+],
+"at": [
+[
+"release.py",
+110,
+"if p=='AUTH.AUTH' and not show and isof(617,'23') and (isof(615,'25') or isof(616,'23')) and not isof(615,'1'):"
+]
+],
+"when": "You would let someone keep the winners of a fair election out of office, and you also want rules that favor the party in power, or a system where rivals cannot win. You do not say rivals could replace the government.",
+"effect": "Raises to qualified. The last check then usually turns that into a narrow finding (END-2)."
+},
+"AUTH-2": {
+"profiles": [
+"AUTH.AUTH"
+],
+"at": [
+[
+"score89.py",
+32,
+"elif p=='AUTH.AUTH' and v(617) in ('veto','block') and v(616)=='fair' and isinstance(v(619),list) and set(v(619)) & {'party','leader','military','councils','other'}:"
+]
+],
+"when": "You want fair election rules, would let the winners be blocked, and say candidates for the top office need the approval of a party, leader, military, councils or another body.",
+"effect": "Raises to qualified. The last check then usually turns that into a narrow finding (END-2)."
+},
+"AUTH-3": {
+"profiles": [
+"AUTH.AUTH"
+],
+"at": [
+[
+"candidate.py",
+72,
+"if x['id'] in ('CIV.1','CL.8','RL.14','SL.18','AUTH.9'):"
+]
+],
+"when": "You were asked whether offensive speech, a rally for your side and a rally for the other side should be allowed. The belief takes the average of those answers.",
+"effect": "Changes one common belief from yes or no to a share."
+},
+"AVG-1": {
+"profiles": [
+"AUTH.CL",
+"AUTH.RL",
+"AUTH.SL"
+],
+"at": [
+[
+"candidate.py",
+72,
+"if x['id'] in ('CIV.1','CL.8','RL.14','SL.18','AUTH.9'):"
+],
+[
+"candidate.py",
+74,
+"if x['id']!='AUTH.9' and a.get('S2.a/D07e/regeneration') in ('a','sa'):d.append(0)"
+]
+],
+"when": "As CIV-1: one common belief on free speech is the average of up to four answers, plus a zero if you would let government limit criticism.",
+"effect": "Changes one common belief from yes or no to a share."
+},
+"CA-1": {
+"profiles": [
+"ECON.11"
+],
+"at": [
+[
+"rc4.py",
+44,
+"if p=='ECON.11' and (a.old.get('EC-02/D07b/main-control')=='unions' or a.old.get('EC-04/D07b/main-recipient')=='none'):"
+]
+],
+"when": "You give unions that run the whole industry the final say, or say no one should get the profit because there should be none.",
+"effect": "Holds at qualified."
+},
+"CA-2": {
+"profiles": [
+"ECON.11"
+],
+"at": [
+[
+"rc4b.py",
+46,
+"if a.old.get('EC-08/Repair/main-endpoint-mechanism')=='association':"
+],
+[
+"rc4b.py",
+48,
+"if a.old.get('EC-22/Common/1')=='end':"
+]
+],
+"when": "You want no state, pay by work, common land, unions and direct action, and you left blank either wage work or how goods are decided.",
+"effect": "Raises to qualified."
+},
+"CA-3": {
+"profiles": [
+"ECON.11"
+],
+"at": [
+[
+"draft08.py",
+48,
+"if p=='ECON.11' and v('title') in ('investors','oppose'):return hold('Private investor title or opposition to worker management conflicts with collective ownership.')"
+]
+],
+"when": "In your ideal economy outside investors own the factory’s equipment, or you think workers should not run factories even by choice.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CA-4": {
+"profiles": [
+"ECON.11"
+],
+"at": [
+[
+"draft08.py",
+49,
+"if p=='ECON.11' and slots['title'] in a.old and v('title')!='community':return limit('Worker control is distinct from legal ownership by the wider community.')"
+]
+],
+"when": "You were asked who should own the factory and did not say the local community. “All the workers together” and “no one” count against.",
+"effect": "Holds at qualified."
+},
+"CA-5": {
+"profiles": [
+"ECON.11"
+],
+"at": [
+[
+"collective.py",
+17,
+"if p=='ECON.11':"
+],
+[
+"collective.py",
+22,
+"and 'replace' in (v(221),v(222))):"
+]
+],
+"when": "You want workers in control, community title, common land, pay by work, no state, and direct action.",
+"effect": "Raises to qualified."
+},
+"CAP-1": {
+"profiles": [
+"ECON.01"
+],
+"at": [
+[
+"rc3.py",
+55,
+"if p=='ECON.01' and a.old.get('EC-01/Common/1/Detail')=='open' and yes('EC-01/Common/1') and has('EC-04/Common/1','2','3') and has('EC-09/Common/1','2','3') and a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and a.old.get('EC-22/Common/1') in (None,'skip','unsure','normal'):"
+]
+],
+"when": "You have no goal for who owns most of the economy, allow outside owners, give owners a fair claim to profit, want market pay and markets, and do not reject wage work.",
+"effect": "Raises to qualified."
+},
+"CAP-2": {
+"profiles": [
+"ECON.01"
+],
+"at": [
+[
+"rc3.py",
+64,
+"if p=='ECON.01' and has('EC-04/Common/1','1','3') and a.old.get('EC-04/D07b/main-recipient')!='owners':"
+]
+],
+"when": "You say both outside owners and employees without shares have a fair claim to profit, and you did not say most of it should go to the owners.",
+"effect": "Holds at qualified."
+},
+"CAP-3": {
+"profiles": [
+"ECON.01"
+],
+"at": [
+[
+"release.py",
+98,
+"if no(35) or isof(34,'46'):"
+]
+],
+"when": "You disagree that people should be allowed to earn income from owning something without working for it, or you would give most profit to the public or to no one.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CAP-4": {
+"profiles": [
+"ECON.01"
+],
+"at": [
+[
+"release.py",
+100,
+"if isof(34,'235'):"
+]
+],
+"when": "You would give most of the profit to owners who work there, to the employees, or split it so no one gets most. If you also allow income from ownership and base pay mainly on the market: qualified. Otherwise the match goes.",
+"effect": "Holds at qualified, or takes the match away."
+},
+"CAP-5": {
+"profiles": [
+"ECON.01"
+],
+"at": [
+[
+"release.py",
+135,
+"if p=='ECON.01' and not isof(7,'123') and not (a.old.get('EC-01/Common/1/Detail')=='open' and a.get('EC-01/Common/1')=='glad' and a.old.get('EC-04/D07b/main-recipient')=='owners'):"
+]
+],
+"when": "You did not choose one of the three private answers for who should own most of the economy, unless you chose “whoever people freely choose”, would be glad to see outside owners, and give them most profit.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CAPMAX-1": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"cap:CULT.03",
+null,
+null
+]
+],
+"when": "At most 58% of the defining beliefs can count, and a person who reaches exactly that share passes.",
+"effect": "Raises to qualified."
+},
+"CD-1": {
+"profiles": [
+"AUTH.CD"
+],
+"at": [
+[
+"rc4.py",
+61,
+"if sum([pos('4'),pos('6') or pos('7'),pos('8')])>=2:"
+]
+],
+"when": "You want more Christian guidance in politics and fully open elections, and you support at least two of these three: help for the poor, local groups keeping their jobs, a market with duties. At least 65% of your other typical answers also fit.",
+"effect": "Raises to qualified."
+},
+"CENV-1": {
+"profiles": [
+"OUT.06"
+],
+"at": [
+[
+"rc3.py",
+57,
+"if p=='OUT.06' and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('EN-06/Common/1') in ('important','joint','central') and has('EN-05/Common/1','future') and a.old.get('EN-05/D07/main-reason') in ('users','god'):"
+]
+],
+"when": "You would preserve inherited institutions and nature for future generations, but your main reason is people’s needs or God.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"CENV-2": {
+"profiles": [
+"OUT.06"
+],
+"at": [
+[
+"draft08.py",
+59,
+"if p=='OUT.06' and no(slots['inherit']):return hold('Explicitly rejects the intergenerational inheritance duty.')"
+]
+],
+"when": "You disagree that we have a duty to protect inherited places for those who come after.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CENV-3": {
+"profiles": [
+"OUT.06"
+],
+"at": [
+[
+"draft08.py",
+79,
+"if p=='OUT.06' and yes(slots['inherit'],'CU-01/D07h/presumption') and get('CU-02/Common/1') in ('binding','defeasible') and yes('EN-05/D07g/places') and get('EN-06/Common/1') in ('important','joint','central') and get('EN-05/D07/main-reason') in ('users','god','nature') and not tick('EN-05/Common/1','none'):"
+],
+[
+"draft08.py",
+81,
+"if p=='OUT.06' and not no(slots['inherit']) and yes('EN-05/D07g/places','CU-02/D07b/places','CU-01/D07h/presumption') and get('CU-02/Common/1') in ('binding','defeasible') and tick('EN-05/Common/1','future') and get('EN-06/Common/1') in ('important','joint','central') and get('EN-05/D07/main-reason') in ('users','god','nature'):"
+]
+],
+"when": "You feel the inheritance duty, would protect land for local traditions, give weight to custom, and care about the environment, but your main reason is people’s needs, God or nature itself.",
+"effect": "Raises to qualified."
+},
+"CIV-1": {
+"profiles": [
+"AUTH.CIV"
+],
+"at": [
+[
+"candidate.py",
+72,
+"if x['id'] in ('CIV.1','CL.8','RL.14','SL.18','AUTH.9'):"
+],
+[
+"candidate.py",
+74,
+"if x['id']!='AUTH.9' and a.get('S2.a/D07e/regeneration') in ('a','sa'):d.append(0)"
+]
+],
+"when": "Free speech is scored as the average of: offensive speech in general, offensive speech being legal, a rally for your side, a rally for the other side. Agreeing that government may limit criticism adds a zero.",
+"effect": "One contrary case drops the belief below “supported”, which costs the full match."
+},
+"CIV-2": {
+"profiles": [
+"AUTH.CIV"
+],
+"at": [
+[
+"rc1_calibration.py",
+18,
+"if p=='AUTH.CIV' and all(a.old.get(k) in ('preventive','unrestricted') for k in ('S3.b/Common/1','S3.b/Clarify/1')):"
+]
+],
+"when": "You let police both search homes and read messages with no reason needed.",
+"effect": "Holds at qualified."
+},
+"CIV-3": {
+"profiles": [
+"AUTH.CIV"
+],
+"at": [
+[
+"engine.py",
+59,
+"elif p=='AUTH.CIV':"
+],
+[
+"engine.py",
+63,
+"if not (detention or search):limit('Speech protection lacks independent support from detention review or search safeguards.')"
+],
+[
+"engine.py",
+64,
+"elif any(no(n) for n in (584,586,587)) or any(ans(n)=='unrestricted' for n in (588,591)):limit('Coercion safeguards differ across cases.','qualified')"
+]
+],
+"when": "You need either all three detention answers (right to a judge, independent decision, release when unlawful) or a real limit on both kinds of police search. If you have that but disagree with any one detention answer, or allow either search without a reason, the match is limited.",
+"effect": "Takes the match away if you have neither; holds at qualified if the answers are mixed."
+},
+"CIV-4": {
+"profiles": [
+"AUTH.CIV"
+],
+"at": [
+[
+"score89.py",
+40,
+"elif p=='AUTH.CIV' and v(575)=='n' and v(577)=='independent' and d(581) and v(582)=='free' and all(y(n) for n in (584,586,587)) and all(v(n) in ('suspicion','prohibited') for n in (588,591)):"
+]
+],
+"when": "You neither agree nor disagree that offensive speech should be protected, but give the protective answer on ten other questions.",
+"effect": "Raises to qualified."
+},
+"CL-1": {
+"profiles": [
+"AUTH.CL"
+],
+"at": [
+[
+"review_j.py",
+39,
+"if p=='AUTH.CL' and yes('S4.b/Common/1/Detail') and yes('C3a.a/Repair/OfficialGrounds'):"
+]
+],
+"when": "You say immorality alone is a good enough reason to outlaw something, and that a religious teaching alone is a good enough reason for a law.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CL-2": {
+"profiles": [
+"AUTH.CL"
+],
+"at": [
+[
+"stable_score.py",
+72,
+"if p=='AUTH.CL' and (model.direction(model.observe(a,591))==1 or model.observe(a,218)=='monopoly'"
+]
+],
+"when": "You would allow only the party in power to run, would rig the rules so it always stays, would let it stay after losing, or would support a law giving one party all the top offices.",
+"effect": "Blocks every route to a match."
+},
+"CL-3": {
+"profiles": [
+"AUTH.CL",
+"ECON.01"
+],
+"at": [
+[
+"rc4b.py",
+26,
+"if p in ('ECON.01','AUTH.CL') and a.old.get('EC-01/Common/1/Detail')=='mixed':"
+]
+],
+"when": "You want an even split between private owners and other kinds of ownership.",
+"effect": "Holds at qualified."
+},
+"CL-4": {
+"profiles": [
+"AUTH.CL",
+"ECON.01"
+],
+"at": [
+[
+"release.py",
+133,
+"if p in ('AUTH.CL','ECON.01') and isof(34,'2'):"
+]
+],
+"when": "You would give most of the profit to the owners who work in the company.",
+"effect": "Holds at qualified."
+},
+"CL-5": {
+"profiles": [
+"AUTH.CL",
+"CULT.02",
+"AUTH.CON",
+"AUTH.REP",
+"AUTH.AUTH"
+],
+"at": [
+[
+"candidate.py",
+79,
+"elif x['id'] in ('CON.2','REP.7','ECON.02.577','CULT.02.372','AUTH.8'):"
+]
+],
+"when": "The belief that leaders are bound by law is the average of: obeying the legislature, obeying the court, and two pairs of cases with your side and the other side in power.",
+"effect": "One contrary case costs the full match."
+},
+"CM-1": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"repair07.py",
+34,
+"if p=='CULT.08':"
+]
+],
+"when": "Always. One belief on the list contradicts communitarianism. This line reads it from the hometown question, not from the question about the neighbor born in Ireland.",
+"effect": "Without it, saying that birthplace creates no duty would hold the match at qualified. With it, only rejecting the hometown duty counts."
+},
+"CM-2": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"release_rules.py",
+42,
+"if p=='CULT.08' and not any(keys[i]['role']=='Typical' and model.evidence(keys[i],a)[0]==1 for i in ids):missing.append('independent support')"
+]
+],
+"when": "None of your answers supports any of this profile’s common beliefs.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CM-3": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"rc2.py",
+30,
+"if p=='CULT.08' and a.old.get('BE-01/D07h/unchosen')=='n' and a.old.get('BE-01/Common/2') in ('both','inherited') and a.old.get('BE-02/Common/1')=='limited':"
+]
+],
+"when": "You are neutral on owing your hometown help, your sense of belonging is at least partly inherited, and family counts within limits.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"CM-4": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"draft08.py",
+19,
+"if p=='CULT.08' and z.get('direct')==['CULT.08.659'] and get('BE-01/Common/2')=='chosen' and yes('BE-01/D07h/unchosen'):"
+]
+],
+"when": "Ties you chose shaped your sense of belonging most, yet you say you owe your hometown help first.",
+"effect": "Cancels the opposition to a defining belief."
+},
+"CM-5": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"draft08.py",
+58,
+"if p=='CULT.08' and (no(slots['identity']) or no('BE-01/D07h/unchosen')):return hold('Unchosen duty or inherited identity is explicitly disputed.')"
+]
+],
+"when": "You disagree that the communities that raised you still shape how you think of yourself, or that you owe your hometown help first.",
+"effect": "Takes the match away, even a full one. At most shared beliefs."
+},
+"CM-6": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"draft08.py",
+72,
+"if get('BE-01/Common/2') in ('inherited','both') and get('BE-01/Common/1') in ('conditional','unconditional') and get('CU-02/Common/1') in ('binding','defeasible'):"
+]
+],
+"when": "You accept unchosen duties, your belonging is at least partly inherited, birthplace can create duties, and you would preserve inherited institutions.",
+"effect": "Raises to qualified."
+},
+"CN-1": {
+"profiles": [
+"CULT.05"
+],
+"at": [
+[
+"rc2b.py",
+24,
+"if len(civic)<2:return change('Political values and citizenship are not both established as membership criteria.',bool(civic))"
+]
+],
+"when": "You did not pick the immigrant who became a citizen and believes in the Constitution as having the strongest claim. “Their claims are equally strong” and a blank count as not picking.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CN-2": {
+"profiles": [
+"CULT.05"
+],
+"at": [
+[
+"release.py",
+165,
+"if p=='CULT.05' and isof(245,'12') and isof(292,'1') and isof(294,'23') and tick(296,'3') and tick(296,'4'):"
+]
+],
+"when": "You give special weight to fellow citizens, want self-rule, say ancestry makes no difference, citizenship matters, principles are essential, and the strongest claim rests on both citizenship and values.",
+"effect": "Raises to qualified."
+},
+"CN-3": {
+"profiles": [
+"CULT.05"
+],
+"at": [
+[
+"cal83.py",
+24,
+"if p=='CULT.05' and has(245,'12') and has(252,'12') and has(255,'123') and yes(260) and has(292,'1') and has(294,'23') and has(295,'3') and '4' in b.get(296,'') and '1' not in b.get(296,'') and '3' not in b.get(296,''):"
+]
+],
+"when": "As CN-2, but you picked the man brought here as a child who lives like his neighbors, which the scorer reads as “culture and values”.",
+"effect": "Raises to qualified."
+},
+"CN-4": {
+"profiles": [
+"CULT.05",
+"CULT.07"
+],
+"at": [
+[
+"release.py",
+48,
+"if attachment and direct=={attachment} and isof(252,'2'):"
+]
+],
+"when": "Your country is “a tie I value among others”.",
+"effect": "Cancels one opposed defining belief."
+},
+"COM-1": {
+"profiles": [
+"ECON.06"
+],
+"at": [
+[
+"rc4b.py",
+28,
+"if p=='ECON.06' and a.old.get('EC-01/Common/1/Detail')=='worker_coop':"
+]
+],
+"when": "You want most of the economy owned by worker cooperatives.",
+"effect": "Holds at qualified."
+},
+"COM-2": {
+"profiles": [
+"ECON.06"
+],
+"at": [
+[
+"boundaries.py",
+29,
+"if p=='ECON.06' and a.old.get('S1.c/Common/1') in ('coexist','compulsory'):"
+]
+],
+"when": "In the society you want there is still a government that can make people follow laws.",
+"effect": "Lowers to shared beliefs."
+},
+"CON-1": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"score_k.py",
+23,
+"if p=='AUTH.CON':"
+]
+],
+"when": "You agree that a government that ignores its limits loses the right to obedience, or say it must earn its right by keeping to limits.",
+"effect": "Sets how one defining belief is read."
+},
+"CON-2": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"score_k.py",
+57,
+"if p=='AUTH.CON' and not yes('S5b.a/D07b/ruler-limits') and model.evidence(base['CON.2'],a)[0]!=1:"
+]
+],
+"when": "You neither agree that some body must be able to make the top leader obey the law, nor say a president must obey both the legislature and the court.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CON-3": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"draft08.py",
+97,
+"if {get(k) for k in ks}=={'binding','partial'} and any(get(k)=='partial' and tick(k+'/Conditions','review') for k in ks):"
+]
+],
+"when": "You say government must earn its right, leaders must obey the law, people can get a review and compensation, and a president must obey one body always and the other except where an independent body approves.",
+"effect": "Raises to qualified."
+},
+"CON-4": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"release.py",
+124,
+"if p=='AUTH.CON' and show and not yes(627) and not (isof(623,'1') and isof(624,'1')):"
+]
+],
+"when": "You did not say some body must be able to make the top leader obey, and you did not say a president must obey both the legislature and the court.",
+"effect": "Holds at qualified."
+},
+"CON-5": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"release.py",
+126,
+"if p=='AUTH.CON' and not show and yes(534,627) and isof(530,'2') and no(628) and isof(623,'12') and isof(624,'12') and (isof(623,'1') or isof(624,'1')):"
+]
+],
+"when": "You say government must earn its right, limits matter, leaders must obey the law, no movement may stop oversight, and a president must obey at least one of the legislature and court, with lawful exceptions for the other.",
+"effect": "Raises to qualified."
+},
+"CON-6": {
+"profiles": [
+"AUTH.CON"
+],
+"at": [
+[
+"score89.py",
+42,
+"elif p=='AUTH.CON' and v(534)=='n' and v(623) in ('binding','partial') and v(624)=='binding' and y(627) and y(629):"
+]
+],
+"when": "You neither agree nor disagree that a government that breaks its limits loses its right to obedience, but want binding courts and enforceable checks.",
+"effect": "Raises to qualified."
+},
+"CON-7": {
+"profiles": [
+"AUTH.CON",
+"AUTH.CL",
+"CULT.02"
+],
+"at": [
+[
+"release.py",
+64,
+"if p in ('AUTH.CON','AUTH.CL','CULT.02') and (no(627) or yes(628)):"
+]
+],
+"when": "You reject the idea that some body must be able to make the top leader obey the law, or you would let a movement that won power stop independent bodies from checking it.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"CONS-1": {
+"profiles": [
+"OUT.05"
+],
+"at": [
+[
+"rc2b.py",
+29,
+"if a.old.get('EN-08/D07/main-approach')!='managed':"
+],
+[
+"rc2b.py",
+31,
+"if managed<2:return change('General managed use has a public or private land exception.',True)"
+]
+],
+"when": "Your general approach is not “use at a pace that can last”: the match goes, unless you chose it in both cases. If it is your general approach but you chose something else for the county forest or for private land: qualified.",
+"effect": "Takes the match away, or holds at qualified."
+},
+"CONS-2": {
+"profiles": [
+"OUT.05"
+],
+"at": [
+[
+"rc3.py",
+70,
+"if p=='OUT.05' and a.old.get('EN-05/D07/main-reason')=='nature':"
+]
+],
+"when": "Your main reason to care for nature is that we owe it to nature itself.",
+"effect": "Holds at qualified."
+},
+"CONS-3": {
+"profiles": [
+"OUT.05"
+],
+"at": [
+[
+"draft08.py",
+88,
+"if get('EN-08/Common/1')=='set_aside' and tick('EN-05/Common/1','present'):return qualify('Prefers managed use in general but preservation in the public forest case.',tension=['OUT.05.393'])"
+]
+],
+"when": "Your general approach and private land are “a pace that can last”, but you would protect the county forest from all logging, and you feel a duty to people now and later.",
+"effect": "Raises to qualified."
+},
+"CONS-4": {
+"profiles": [
+"OUT.05"
+],
+"at": [
+[
+"draft08.py",
+89,
+"if get('EN-08/Common/1')=='managed' and not tick('EN-05/Common/1','present'):return qualify('Managed use and future beneficiaries confirmed. Duties to present users remain open.')"
+]
+],
+"when": "Lasting use in all three places and a duty to future generations, but you did not tick people alive today.",
+"effect": "Raises to qualified."
+},
+"CUT-1": {
+"profiles": [
+"CULT.01",
+"AUTH.CL",
+"ECON.03",
+"ECON.04",
+"ECON.08",
+"ECON.09",
+"ECON.10",
+"ECON.11",
+"ECON.12",
+"ECON.13",
+"ECON.14",
+"ECON.15",
+"ECON.16",
+"AUTH.LL",
+"AUTH.RL",
+"OUT.01",
+"OUT.03",
+"SOC.01",
+"AUTH.SL",
+"AUTH.MIN",
+"AUTH.PA",
+"AUTH.REP",
+"AUTH.RC",
+"AUTH.CD",
+"AUTH.FAS"
+],
+"at": [
+[
+"rc1_calibration.py",
+12,
+"if not screen(p,z,.85,.65):"
+]
+],
+"when": "At least 85% of your settled defining evidence, and 65% of your settled common evidence, must be in favor. The first cut-off is 80% and 60%.",
+"effect": "Holds at qualified."
+},
+"CUT-2": {
+"profiles": [
+"CULT.01",
+"AUTH.CL",
+"ECON.03",
+"ECON.04",
+"ECON.08",
+"ECON.09",
+"ECON.10",
+"ECON.11",
+"ECON.12",
+"ECON.13",
+"ECON.14",
+"ECON.15",
+"ECON.16",
+"AUTH.LL",
+"AUTH.RL",
+"OUT.01",
+"OUT.03",
+"SOC.01",
+"AUTH.SL",
+"AUTH.MIN",
+"AUTH.PA",
+"AUTH.REP",
+"AUTH.RC",
+"AUTH.CD",
+"AUTH.FAS"
+],
+"at": [
+[
+"rc1_calibration.py",
+14,
+"if p in signatures and z['coverage']<=.5:"
+]
+],
+"when": "No more than half of your defining evidence is settled.",
+"effect": "Holds at qualified."
+},
+"CUT-3": {
+"profiles": [
+"AUTH.LL",
+"AUTH.REP",
+"AUTH.SL",
+"CULT.02",
+"CULT.03",
+"CULT.05",
+"CULT.07",
+"ECON.06",
+"ECON.17",
+"OUT.07",
+"OUT.10",
+"OUT.13",
+"SOC.01",
+"SOC.04",
+"AUTH.SUB"
+],
+"at": [
+[
+"rc1.py",
+31,
+"if z['label'] not in ('specific finding','shared outlook'):z['label']='qualified'"
+],
+[
+"rc1.py",
+24,
+"if p=='AUTH.SL' and (yes('S4.b/Common/1/Detail') or a.old.get('S4.c/Common/1') in ('restricted','conformity')):"
+]
+],
+"when": "An earlier step left a reservation or a flag.",
+"effect": "Holds at qualified."
+},
+"DD-1": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"release_rules.py",
+30,
+"if p=='AUTH.DD' and a.old.get('G5.a/Common/1')=='some_binding' and a.old.get('G5.a/D07i/regular') not in ('sa','a','d','sd'):"
+]
+],
+"when": "You want legislators to decide most laws and voters some, and you did not say what happens after a vote.",
+"effect": "The belief that votes settle questions counts as half supported."
+},
+"DD-2": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"review_j.py",
+17,
+"if p=='AUTH.DD':"
+]
+],
+"when": "Always.",
+"effect": "Treats “a vote settles it” and “it takes legal effect” as one belief."
+},
+"DD-3": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"rc2.py",
+22,
+"if a.old.get('G5.a/Common/1')=='some_binding':"
+]
+],
+"when": "You want voters to decide some laws, but say there should be no such votes or that they are advice only.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"DD-4": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"rc2.py",
+24,
+"if a.old.get('G5.a/Common/1')=='other' and yes('G5.a/D07e/assembly') and yes('G5.a/D07b/more-direct'):"
+]
+],
+"when": "You chose “another arrangement” for national votes, want town meetings and more direct decisions, and reject regular votes.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"DD-5": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"release.py",
+85,
+"if p=='AUTH.DD' and isof(488,'2'):"
+],
+[
+"release.py",
+86,
+"if no(491):return shared('Some binding votes are favored, but regular public lawmaking is rejected.',488,491)"
+],
+[
+"release.py",
+87,
+"if yes(491):return limited('You would have legislators make most laws and let voters decide some by binding vote. That includes voting to undo a law.',488,491,permit=['DD.1'])"
+],
+[
+"release.py",
+88,
+"if not yes(491):"
+],
+[
+"release.py",
+89,
+"if tick(492,'1') or tick(492,'2'):"
+]
+],
+"when": "You want legislators to decide most laws and voters to decide some by binding vote. If you also say a vote repeals the law: qualified. If you left that blank but want votes on petition or on certain subjects: qualified. If you reject such votes: shared beliefs.",
+"effect": "Raises to qualified, or lowers to shared beliefs. The last check then turns most of the raised ones into a narrow finding (END-2)."
+},
+"DD-6": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"draft08.py",
+101,
+"if p=='AUTH.DD' and get('G5.a/Common/1')=='other' and yes('G5.a/D07i/regular','G5.a/D07b/more-direct'):"
+]
+],
+"when": "You chose “another arrangement” for the role of voters, and want regular binding votes and more direct decisions.",
+"effect": "Raises to qualified."
+},
+"DEEP-1": {
+"profiles": [
+"OUT.02"
+],
+"at": [
+[
+"rc4.py",
+56,
+"if yes(known) and other not in a.old:return qualify('Intrinsic standing at individual and collective levels. The other ecological level is unobserved.',[other])"
+]
+],
+"when": "You give every living thing moral standing, accept only vital needs as a reason for damage, reject growth as a goal, and answered only one of the two questions on species and forests.",
+"effect": "Raises to qualified."
+},
+"DEEP-2": {
+"profiles": [
+"OUT.02"
+],
+"at": [
+[
+"rc4.py",
+57,
+"if yes(species) and yes(ecosystem) and yes('EN-09/D07/production-limit') and a.old.get('EN-09/Common/1')=='reduce' and a.old.get('EN-09/Clarify/1') in ('both','endpoint'):"
+]
+],
+"when": "As DEEP-1 with both answered, you want production to shrink for good, and left blank whether growth counts as success.",
+"effect": "Raises to qualified."
+},
+"DEEP-3": {
+"profiles": [
+"OUT.02"
+],
+"at": [
+[
+"draft08.py",
+61,
+"if p=='OUT.02' and v('habitat')=='yes':return limit('Accepts a nonessential expansion despite permanent species loss.')"
+]
+],
+"when": "You would let a company destroy the only home of a lizard to raise living standards a little.",
+"effect": "Holds at qualified."
+},
+"DEEP-4": {
+"profiles": [
+"OUT.02"
+],
+"at": [
+[
+"draft08.py",
+85,
+"if p=='OUT.02' and yes('EN-03/Clarify/1','EN-03/Repair/species-standing','EN-03/Common/2','EN-04/D07/vital-needs') and no('EN-03/Repair/humans-only') and get('EN-09/Common/2')=='means' and get('EN-09/Common/1') in ('steady','reduce') and v('habitat')!='yes':"
+]
+],
+"when": "You give standing to living things, species and forests, accept only vital needs, say growth counts only when it makes lives better, want steady or lower production, and would not build the resort.",
+"effect": "Raises to qualified."
+},
+"DEEP-5": {
+"profiles": [
+"OUT.02"
+],
+"at": [
+[
+"release.py",
+169,
+"if p=='OUT.02' and yes(166,168,172) and no(169) and isof(167,'3') and isof(188,'23') and isof(187,'23') and not isof(191,'1'):"
+]
+],
+"when": "You give standing to species and forests but are neutral on every single living thing.",
+"effect": "Raises to qualified."
+},
+"DEF-1": {
+"profiles": [
+"AUTH.DEF"
+],
+"at": [
+[
+"rc3.py",
+44,
+"if p=='AUTH.DEF' and not z['show'] and a.old.get('W2a.b/Common/1')=='no_commitment' and yes('W2a.b/D07/ally-duty'):"
+]
+],
+"when": "You would make no advance promise to a longtime ally, but say a duty to defend treaty allies exists.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"DIST-1": {
+"profiles": [
+"ECON.09"
+],
+"at": [
+[
+"rc3b.py",
+33,
+"if p=='ECON.09' and no('EC-15/D07b/size-breakup'):"
+]
+],
+"when": "You disagree that government should break up very large companies that face strong competition.",
+"effect": "Holds at qualified."
+},
+"DS-1": {
+"profiles": [
+"ECON.04"
+],
+"at": [
+[
+"rc3b.py",
+27,
+"if main=='direct' and a.old.get('EC-11/D07b/main-guarantor') in ('mutual','private') and a.old.get('S1.f/Common/1')=='no_functions':"
+]
+],
+"when": "You would have workers take over workplaces themselves, leave services to mutual aid or families, and want no compulsory government.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"DS-2": {
+"profiles": [
+"ECON.04"
+],
+"at": [
+[
+"rc3b.py",
+29,
+"if main not in ('elected','shared','unions','alternatives') or a.old.get('EC-11/D07b/main-guarantor')!='public' or a.old.get('S6.a/Repair/preferred-route')=='other':"
+]
+],
+"when": "Your main route after ten blocked years is not elections, strikes or building alternatives; or government is not the main guarantor of care and schools; or your political route is “another”. A blank counts.",
+"effect": "Holds at qualified."
+},
+"DS-3": {
+"profiles": [
+"ECON.04"
+],
+"at": [
+[
+"release.py",
+137,
+"if p=='ECON.04' and (isof(539,'2') or isof(537,'3') or isof(141,'25') or isof(81,'23')) and not tick(139,'1') and not isof(141,'1'):"
+]
+],
+"when": "You want no government in the end, or a workers’ government or takeovers as the route, or mutual aid to lead on services, and you did not name elections as a way to change the economy.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"EA-1": {
+"profiles": [
+"AUTH.EA"
+],
+"at": [
+[
+"draft08.py",
+107,
+"if p=='AUTH.EA' and v('rivals') in ('yes','nominal') and get('S5a.a/Common/1')=='other' and get('S5a.b/Common/1') in ('closed','tilted') and get('S5a.c/Common/1') in ('block','veto'):"
+]
+],
+"when": "You chose “another arrangement” for who may run, allow rivals to run, want rules that favor the party in power, and would let winners be blocked.",
+"effect": "Raises to qualified."
+},
+"EA-2": {
+"profiles": [
+"AUTH.EA"
+],
+"at": [
+[
+"cal83.py",
+20,
+"if p=='AUTH.EA' and has(616,'3') and has(617,'1'):"
+]
+],
+"when": "You want election rules that make sure the party in power always stays, and you would let winners take office.",
+"effect": "Holds at qualified."
+},
+"ECOS-1": {
+"profiles": [
+"OUT.03"
+],
+"at": [
+[
+"rc3b.py",
+21,
+"if no('EN-09/D07/production-limit') and a.old.get('EN-09/Common/1')=='growth':"
+],
+[
+"rc3b.py",
+23,
+"if not yes('EN-09/D07/production-limit') or a.old.get('EN-06/Common/1') not in ('joint','central'):"
+]
+],
+"when": "You did not agree that the country should stop increasing production, or the environment is not one of your main goals. If you reject the limit and also want more production, the match goes.",
+"effect": "Holds at qualified, or takes the match away."
+},
+"ECOS-2": {
+"profiles": [
+"OUT.03"
+],
+"at": [
+[
+"release.py",
+79,
+"if p=='OUT.03' and no(179) and isof(177,'12'):"
+],
+[
+"boundaries.py",
+37,
+"if a.old.get(aim) not in ('central','joint') and not yes(ownership):"
+]
+],
+"when": "The environment is not one of your main goals, and you did not agree that changing ownership should be a priority for reducing harm.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ELEC-1": {
+"profiles": [
+"SOC.04",
+"AUTH.RD",
+"AUTH.CD",
+"AUTH.SL",
+"AUTH.CL",
+"ECON.03",
+"ECON.04",
+"ECON.17",
+"CULT.02",
+"CULT.07",
+"OUT.01"
+],
+"at": [
+[
+"release.py",
+60,
+"if p in ('SOC.04','AUTH.RD','AUTH.CD','AUTH.SL','AUTH.CL','ECON.03','ECON.04','ECON.17','CULT.02','CULT.07','OUT.01') and closed:"
+]
+],
+"when": "You want only approved challengers or none, or a system where rivals cannot win, or rules that keep the ruling party in power, or would let the winners be blocked, or would give one party all top offices.",
+"effect": "Takes the match away from eleven profiles. At most shared beliefs."
+},
+"ELEC-2": {
+"profiles": [
+"AUTH.RD",
+"SOC.04",
+"ECON.03"
+],
+"at": [
+[
+"boundaries.py",
+19,
+"if a.old.get(election)!='open' and not (a.old.get(election) in (None,'other','skip','unsure') and a.old.get(rival)=='yes'):"
+]
+],
+"when": "You did not say any serious challenger may run. If you left that blank, saying rivals could win power also counts.",
+"effect": "Lowers to shared beliefs."
+},
+"EMOD-1": {
+"profiles": [
+"OUT.04"
+],
+"at": [
+[
+"draft08.py",
+60,
+"if p=='OUT.04' and no(slots['prosperity']):return limit('Prosperity in poorer countries is disputed.')"
+]
+],
+"when": "You disagree that raising living standards in poorer countries should be a major goal.",
+"effect": "Holds at qualified."
+},
+"EMOD-2": {
+"profiles": [
+"OUT.04"
+],
+"at": [
+[
+"draft08.py",
+110,
+"if p=='OUT.04' and yes(slots['prosperity']) and get('EN-08/D07/main-approach')=='intensive' and get('EN-09/Common/1')=='other' and get('EN-09/Common/2')=='means':"
+]
+],
+"when": "You want land use packed tighter to spare nature, prosperity in poorer countries, no production target for rich ones, and say growth counts only when lives improve.",
+"effect": "Raises to qualified."
+},
+"EMOD-3": {
+"profiles": [
+"OUT.04"
+],
+"at": [
+[
+"cal83.py",
+32,
+"if p=='OUT.04' and has(186,'4') and yes(192) and has(187,'12') and has(188,'3'):"
+],
+[
+"release.py",
+171,
+"if p=='OUT.04' and isof(186,'4') and yes(192) and not isof(188,'3'):"
+]
+],
+"when": "You want tighter land use and prosperity in poorer countries. One route then needs you not to reject growth as a goal. The other needs you to reject it, as long as rich countries produce as much as now or more.",
+"effect": "Raises to qualified."
+},
+"END-1": {
+"profiles": [
+"ALL"
+],
+"at": [
+[
+"rebuilt.py",
+164,
+"if row['grade'] in ('hidden', 'shared') or row['grade'] in MATCH and row['opposed']:"
+]
+],
+"when": "Any profile below a match, and any match with an opposed defining belief.",
+"effect": "Shared beliefs if more defining beliefs are supported than opposed, otherwise not a match. An opposed defining belief always ends a match."
+},
+"END-2": {
+"profiles": [
+"AUTH.AUTH",
+"AUTH.DD",
+"CULT.10",
+"OUT.10"
+],
+"at": [
+[
+"rebuilt.py",
+129,
+"if row['grade'] in MATCH and not row['split']['support']:"
+]
+],
+"when": "An older route raised the profile to qualified, and none of the beliefs defined before this edition is supported.",
+"effect": "Shows a narrow finding."
+},
+"FED-1": {
+"profiles": [
+"AUTH.FED"
+],
+"at": [
+[
+"rc2b.py",
+36,
+"if p=='AUTH.FED' and not yes('G1.b.voice/Common/1'):"
+],
+[
+"release.py",
+114,
+"if p=='AUTH.FED' and show and not yes(467):"
+]
+],
+"when": "You did not choose an equal or a weighted vote for states in passing national laws. A blank counts as not choosing.",
+"effect": "First holds at qualified, then takes the match away. At most shared beliefs."
+},
+"FEM-1": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"release_rules.py",
+44,
+"if p=='SOC.01':z['context_only']=a.old.get('SO-12/D07i/custom')"
+]
+],
+"when": "Always.",
+"effect": "Stores the answer on custom for the page. Changes no grade."
+},
+"FEM-2": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"review_j.py",
+23,
+"if p=='SOC.01':"
+]
+],
+"when": "You agree that members should work together to change a custom that keeps women out of leadership.",
+"effect": "Adds a common belief at half weight."
+},
+"FEM-3": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"score_k.py",
+53,
+"if p=='SOC.01' and not (yes('SO-12/D07j/action') or model.evidence(base['SOC.01.181'],a)[0]==1):"
+]
+],
+"when": "You neither agree with working together to change the custom, nor support the belief on ending unfair treatment.",
+"effect": "Holds at qualified."
+},
+"FEM-4": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"rc2.py",
+26,
+"if p=='SOC.01' and a.old.get('SO-03/Common/1')=='exceptions' and a.old.get('SO-03/Clarify/1')==['military'] and all(a.old.get('SO-12/Common/'+i)=='n' for i in '12'):"
+]
+],
+"when": "You accept only a military exception to equal rights and are neutral on both questions about husbands and wives.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"FEM-5": {
+"profiles": [
+"SOC.01",
+"SOC.04"
+],
+"at": [
+[
+"release.py",
+62,
+"if p in ('SOC.04','SOC.01') and (isof(421,'3') or tick(422,'3') or (p=='SOC.04' and (yes(335) or no(336) or no(337)))):"
+]
+],
+"when": "You want the law to generally treat women and men differently, or to allow differences in divorce and custody. For Progressivism also: you rank races, or reject equal voting rights or equal police protection by race.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"FEM-6": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"draft08.py",
+62,
+"if p=='SOC.01' and get('SO-03/Common/1')=='different':return hold('Rejects equal legal rights as the general rule.')"
+]
+],
+"when": "You want the law to generally give women and men different rights.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"FEM-7": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"release.py",
+150,
+"if isof(421,'1') or (b.get(422) and set(b[422])<={'1','2'}):"
+]
+],
+"when": "You call the husband’s final say wrong and the travel ban unjust, want parents free to divide leave, and accept equal rights with exceptions only for the military or clergy.",
+"effect": "Raises to qualified."
+},
+"FEM-8": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"cal83.py",
+34,
+"if p=='SOC.01' and b.get(421)=='' and not b.get(422) and yes(433,456,457,459):"
+]
+],
+"when": "You left the equal rights question blank, but give four feminist answers.",
+"effect": "Raises to qualified."
+},
+"FME-1": {
+"profiles": [
+"OUT.07"
+],
+"at": [
+[
+"score_k.py",
+21,
+"if p=='OUT.07':"
+]
+],
+"when": "You want property rights and lawsuits as the main way, and prefer them.",
+"effect": "Replaces the reading of one defining belief."
+},
+"FME-2": {
+"profiles": [
+"OUT.07"
+],
+"at": [
+[
+"score_k.py",
+59,
+"if p=='OUT.07' and a.old.get('EN-02/D07/tradable-permits') in ('sd','d'):"
+]
+],
+"when": "You disagree that companies should be able to buy and sell permits.",
+"effect": "Holds at qualified."
+},
+"FME-3": {
+"profiles": [
+"OUT.07"
+],
+"at": [
+[
+"draft08.py",
+63,
+"if p=='OUT.07' and get('EN-02/D07/main-instrument')=='rules':return hold('Prefers government limits as the main instrument.')"
+]
+],
+"when": "You want government rules and limits as the main way to protect the environment.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"GRAD-1": {
+"profiles": [
+"OUT.08"
+],
+"at": [
+[
+"rc3b.py",
+31,
+"if p=='OUT.08' and a.old.get('PH-03/Common/2')=='rapid':"
+]
+],
+"when": "You want big changes done one part at a time but laws put into effect as soon as possible.",
+"effect": "Holds at qualified."
+},
+"GRAD-2": {
+"profiles": [
+"OUT.08"
+],
+"at": [
+[
+"score88.py",
+25,
+"if ok and not t.get('weak') and not t.get('direct'):"
+],
+[
+"score89.py",
+36,
+"elif p=='OUT.08' and v(214)=='no_rule' and v(215)=='gradual' and v(218)=='trial' and v(220)=='n':"
+]
+],
+"when": "You have no general rule on step size, want laws phased in, and would pick the plan that can be undone.",
+"effect": "Raises to qualified."
+},
+"GREEN-1": {
+"profiles": [
+"OUT.01"
+],
+"at": [
+[
+"repair07.py",
+40,
+"if p=='OUT.01' and a.old.get('EN-06/Common/1')=='joint':"
+]
+],
+"when": "You say the environment is one of two or three main goals.",
+"effect": "Counts a defining belief as half supported inside the older general test."
+},
+"GREEN-2": {
+"profiles": [
+"OUT.01"
+],
+"at": [
+[
+"review_j.py",
+20,
+"if p=='OUT.01':"
+]
+],
+"when": "Always. Turns “no violence against people for a cause” from a defining belief into a common one. It also rereads the nuclear power belief, which a published rule then overwrites.",
+"effect": "Changes what is defining."
+},
+"GREEN-3": {
+"profiles": [
+"OUT.01"
+],
+"at": [
+[
+"rc4b.py",
+18,
+"if p=='OUT.01' and yes('S6.b/Common/2'):"
+]
+],
+"when": "You agree that violence against people to advance a cause can be justified when no one is under attack.",
+"effect": "Holds at qualified."
+},
+"GREEN-4": {
+"profiles": [
+"OUT.01"
+],
+"at": [
+[
+"release.py",
+81,
+"if p=='OUT.01' and no(68) and show:"
+],
+[
+"boundaries.py",
+33,
+"if any(map(no,gaps)) and not any(map(yes,gaps)):"
+]
+],
+"when": "You disagree that income gaps should be narrowed; or you disagree on income or wealth gaps and agree on neither.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"HUM-1": {
+"profiles": [
+"AUTH.HUM"
+],
+"at": [
+[
+"rc3.py",
+72,
+"if p=='AUTH.HUM' and not yes('W2b.a/Common/1'):"
+]
+],
+"when": "You did not agree that stopping mass killing abroad can justify force in general.",
+"effect": "Holds at qualified."
+},
+"HUM-2": {
+"profiles": [
+"AUTH.HUM"
+],
+"at": [
+[
+"release.py",
+122,
+"if p=='AUTH.HUM' and show and yes(685,687) and no(688):"
+]
+],
+"when": "You would use force when fewer than ten soldiers are expected to die, but not when several hundred are.",
+"effect": "Holds at qualified."
+},
+"INT-1": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"draft08.py",
+55,
+"if p=='AUTH.INT' and v('delegated')=='refuse':return hold('Rejects binding decisions even within a delegated domain.')"
+]
+],
+"when": "You say the US should always be free to refuse a decision made within a treaty.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"INT-2": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"draft08.py",
+56,
+"if p=='AUTH.INT' and slots['delegated'] in a.old and v('delegated')!='bind':return limit('The trade answer extends only conditionally to delegated decisions.')"
+]
+],
+"when": "You accept a treaty decision except when a vital national interest is at stake.",
+"effect": "Holds at qualified."
+},
+"INT-3": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"draft08.py",
+105,
+"if p=='AUTH.INT' and v('delegated') in ('bind','vital') and no('W1.a/D07/veto-principle') and get('W1.b/Common/1')=='tribunal':"
+]
+],
+"when": "You accept being bound by a treaty decision (or except for vital interests), say a member is not free to refuse a rule, and want an international court to have the final say.",
+"effect": "Raises to qualified."
+},
+"INT-4": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"release.py",
+94,
+"if p=='AUTH.INT' and isof(673,'1') and (yes(672) or no(668)):"
+]
+],
+"when": "You accept the quota as binding, and you either want a veto on sharing oil or reject the trade rule.",
+"effect": "Raises to qualified."
+},
+"INT-5": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"engine.py",
+87,
+"elif p=='AUTH.INT':"
+],
+[
+"engine.py",
+93,
+"if not support:limit('Domain-specific support alone does not establish binding delegation.')"
+],
+[
+"engine.py",
+94,
+"elif ans(673)!='bind' or court!=1 or no(668) or no(669):limit('Delegation is limited by domain, reserved interests or dispute procedure.','qualified')"
+],
+[
+"engine.py",
+110,
+"if t['grade'] in ('full','qualified') and t['Core'] is None and p in ('AUTH.TEC','AUTH.INT','AUTH.SOV','AUTH.PH'):"
+]
+],
+"when": "The profile is re-read from two questions: would you be bound by a fishing quota, and should an international court settle a treaty dispute. Either one is enough. Full needs both, and no rejection of the trade rule or the river pollution limit.",
+"effect": "Replaces the profile’s beliefs. Lowers to shared beliefs with neither; holds at qualified if the two differ."
+},
+"INT-6": {
+"profiles": [
+"AUTH.INT"
+],
+"at": [
+[
+"score89.py",
+28,
+"if p=='AUTH.INT' and (v(673)=='bind' or v(674)=='tribunal'):"
+]
+],
+"when": "You accept the fishing quota as binding, or you want an international court to have the final say. Nothing else is read.",
+"effect": "Raises to qualified."
+},
+"LC-1": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"rc2b.py",
+18,
+"if p=='CULT.02' and a.old.get('CU-01/Common/1')=='none' and a.old.get('CU-01/D07b/main-reason')=='none' and not yes('CU-01/D07h/presumption'):"
+]
+],
+"when": "You say long-lived customs tell you nothing, being old is no reason to keep institutions, and you did not agree that the parade’s history counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"LC-2": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"rc3.py",
+60,
+"if p=='CULT.02' and a.old.get('EC-01/Common/1/Detail')=='open':"
+]
+],
+"when": "You have no goal for who owns most of the economy.",
+"effect": "Holds at qualified."
+},
+"LC-3": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"release.py",
+102,
+"if p=='CULT.02' and show and (no(358) or (isof(359,'5') and not yes(358))):"
+]
+],
+"when": "You disagree that freedom is safer in the country with two-hundred-year-old rights, or you see no reason to keep old institutions and did not agree.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"LC-4": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"release.py",
+158,
+"if p=='CULT.02' and yes(358,534,627,1) and isof(7,'123') and isof(62,'4') and isof(228,'12') and democracy:"
+]
+],
+"when": "You link old institutions to freedom, want leaders bound by law, private ownership, gradual reform and open elections, and want goods decided by several methods in equal parts.",
+"effect": "Raises to qualified."
+},
+"LC-5": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"boundaries.py",
+27,
+"if not yes(benefit) and a.old.get(reason)!='freedom':"
+]
+],
+"when": "You did not agree that freedom is safer in the country with old rights, and did not name freedom as the best reason to keep old institutions. A blank counts.",
+"effect": "Lowers to shared beliefs."
+},
+"LC-6": {
+"profiles": [
+"CULT.02"
+],
+"at": [
+[
+"scoring83.py",
+16,
+"if p=='CULT.02' and b.get(7)=='a' and status(r)=='full':"
+]
+],
+"when": "You want an even split between private owners and other kinds.",
+"effect": "Holds at qualified."
+},
+"LL-1": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"review_j.py",
+27,
+"if p=='AUTH.LL' and a.old.get('S1.d.labor/D07j/control') in ('a','sa','d','sd'):"
+]
+],
+"when": "When the question on refusing government work is answered, the self-ownership belief is read from it together with the transfusion case. When it is not answered, the transfusion case alone stands in at half weight.",
+"effect": "Changes how one defining belief is read."
+},
+"LL-10": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"release.py",
+128,
+"if p=='AUTH.LL' and not show and yes(542,545,49,50) and no(540) and not isof(51,'45'):"
+]
+],
+"when": "You support the bodily principle, the right to refuse work, equal claims and payment for sole use, reject the transfusion, and would not give the mine’s value to the company or only to those who lose land.",
+"effect": "Raises to qualified."
+},
+"LL-2": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"review_j.py",
+41,
+"if p=='AUTH.LL' and yes('S1.d.labor/Common/1') and a.old.get('S1.f/Common/1')=='unrestricted':"
+],
+[
+"review_j.py",
+42,
+"if yes('S1.d.labor/D07j/control'):"
+],
+[
+"review_j.py",
+44,
+"if z['show']:z['label']='qualified'"
+],
+[
+"review_j.py",
+45,
+"else:withhold('Broad compulsion and compulsory service require direct self-ownership evidence',True)"
+]
+],
+"when": "You would let the governor order adults to fill sandbags for two days, and you think government may do anything that does enough good. If you also defend the right to refuse government work: qualified. Otherwise the match goes.",
+"effect": "Holds at qualified, or takes the match away."
+},
+"LL-3": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"rc2.py",
+32,
+"if p=='AUTH.LL' and z['anchor'] and z['core']==1 and z['coverage']==1 and z['wider']>=.65 and z['extra']>=1 and yes('EC-06/D07b/equal-resource-claim') and yes('S1.d.labor/D07j/control') and no('S1.d.body/Common/1') and a.old.get('S1.d.body/D07b/principle') in ('n','a','sa'):"
+]
+],
+"when": "All your settled defining beliefs fit and most of your other answers do, you support equal claims to natural resources and the right to refuse work, and you reject the forced transfusion.",
+"effect": "Raises to qualified."
+},
+"LL-4": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"rc2b.py",
+20,
+"if p=='AUTH.LL' and not yes('S1.d.body/D07b/principle') and yes('S1.d.labor/Common/1'):"
+]
+],
+"when": "You would let the governor order the sandbag work, and you did not agree that adults have the final say over what is done to their bodies. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"LL-5": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"rc2c.py",
+19,
+"if p=='AUTH.LL' and z.get('missing')==['LL.1'] and 'S1.d.body/Common/1' not in a.old and yes('S1.d.body/D07b/principle') and yes('S1.d.labor/D07j/control') and yes('EC-06/D07b/equal-resource-claim') and yes('EC-06/D07e/exclusive') and not yes('S1.d.labor/Common/1'):"
+]
+],
+"when": "You were not asked about the forced transfusion, but support the bodily principle, the right to refuse work, equal resource claims and payments for sole use.",
+"effect": "Raises to qualified."
+},
+"LL-6": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"rc4.py",
+65,
+"if yes(k) and other not in a.old:"
+]
+],
+"when": "You reject the forced transfusion, support the bodily principle and the right to refuse work, would ask for an equal share or compensation for land, and gave only one of the two equal-claim answers, leaving the other blank.",
+"effect": "Raises to qualified."
+},
+"LL-7": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"draft08.py",
+53,
+"if p=='AUTH.LL' and v('value') in ('loss','user'):return limit('Equal resource claims are constrained by the proposed distribution of rental value.')"
+]
+],
+"when": "You would pay only the people who lose use of the land, or let the mining company keep the value.",
+"effect": "Holds at qualified."
+},
+"LL-8": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"draft08.py",
+77,
+"if p=='AUTH.LL' and z['core']==1 and no('S1.d.body/Common/1') and yes('S1.d.body/D07b/principle','S1.d.labor/D07j/control','S1.d.labor/Common/1','EC-06/D07b/equal-resource-claim','EC-06/D07e/exclusive') and v('value') not in ('user','loss'):"
+]
+],
+"when": "You support equal claims, payment for sole use, the bodily principle and the right to refuse work, reject the transfusion, but would allow the emergency sandbag order.",
+"effect": "Raises to qualified."
+},
+"LL-9": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"score88.py",
+25,
+"if ok and not t.get('weak') and not t.get('direct'):"
+]
+],
+"when": "You neither agree nor disagree that everyone has an equal right to natural resources, but support payment for sole use and control over your body and work.",
+"effect": "Raises to qualified."
+},
+"LN-1": {
+"profiles": [
+"CULT.07"
+],
+"at": [
+[
+"rc3.py",
+62,
+"if p=='CULT.07' and model.evidence(base['CULT.07.621'],a)[0]!=1:"
+]
+],
+"when": "Your answers do not support the belief that the nation is a culture people can learn plus civic allegiance.",
+"effect": "Holds at qualified."
+},
+"LN-2": {
+"profiles": [
+"CULT.07"
+],
+"at": [
+[
+"rc4b.py",
+24,
+"if p=='CULT.07' and no('BE-06/D07b/every-nation'):"
+]
+],
+"when": "You disagree that every nation has a right to its own independent country.",
+"effect": "Holds at qualified."
+},
+"LN-3": {
+"profiles": [
+"CULT.07"
+],
+"at": [
+[
+"release.py",
+167,
+"if p=='CULT.07' and isof(245,'2') and isof(293,'23') and not isof(292,'3') and yes(301,307) and democracy:"
+]
+],
+"when": "You give special but limited weight to fellow citizens, value shared culture that newcomers can join, protect critics, and want fair elections.",
+"effect": "Raises to qualified."
+},
+"MARX-1": {
+"profiles": [
+"ECON.07"
+],
+"at": [
+[
+"draft08.py",
+57,
+"if p=='ECON.07' and v('state')=='yes':return hold('A continuing coercive state conflicts with the stateless endpoint.')"
+]
+],
+"when": "In the society you want there is still a government that can make people follow laws.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"MARX-2": {
+"profiles": [
+"ECON.07"
+],
+"at": [
+[
+"draft08.py",
+112,
+"if p=='ECON.07' and get('S1.c/Common/1')=='other' and v('state')=='no' and get('EC-26/Common/1')=='classless' and z['core']>=.8 and z['coverage']>=.5 and z['wider']>=.6 and z['extra']>=3:"
+]
+],
+"when": "You chose “something else” for how much government there should be, but want no state and no classes.",
+"effect": "Raises to qualified."
+},
+"MC-1": {
+"profiles": [
+"CULT.10"
+],
+"at": [
+[
+"draft08.py",
+74,
+"if p=='CULT.10' and z['wider']>=.5 and z['extra']>=2 and {get('BE-15/Common/1'),get('BE-15/Clarify/1')}=={'integration','accommodation'}:"
+]
+],
+"when": "You want schools and workplaces to make room for the customs of newcomers only, or of long-settled minorities only. For the other group you want them to fit in.",
+"effect": "Raises to qualified."
+},
+"MIN-1": {
+"profiles": [
+"AUTH.MIN"
+],
+"at": [
+[
+"rc3b.py",
+18,
+"if p=='AUTH.MIN' and a.old.get('S1.f/Common/1')=='exceptions' and yes('S1.f/Common/4') and 'roads' in (a.old.get('S1.f/Common/1/Conditions') or []):"
+]
+],
+"when": "You want government limited to protection plus a few basics, and accept taxes for roads.",
+"effect": "Holds at qualified."
+},
+"MIN-2": {
+"profiles": [
+"AUTH.MIN"
+],
+"at": [
+[
+"release.py",
+74,
+"if p=='AUTH.MIN' and no(555,556,558):"
+]
+],
+"when": "You would not let government fund police by compulsion, run binding courts or enforce contracts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"MIN-3": {
+"profiles": [
+"AUTH.MIN"
+],
+"at": [
+[
+"release.py",
+106,
+"if p=='AUTH.MIN' and show:"
+],
+[
+"release.py",
+107,
+"if yes(560) or any(tick(570,k) for k in '234') or (yes(557,559) and tick(570,'6')):"
+]
+],
+"when": "You would make workers pay into a public pension, or allow taxes for schools, health care or retirement, or you accept road taxes, a school math standard and anti-pollution taxes together.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"MIN-4": {
+"profiles": [
+"AUTH.MIN"
+],
+"at": [
+[
+"release.py",
+109,
+"if isof(554,'3'):return qualify('Protection is the general limit with stated exceptions.',554,570)"
+]
+],
+"when": "You say government may protect people plus a few basics such as roads.",
+"effect": "Holds at qualified."
+},
+"ML-1": {
+"profiles": [
+"ECON.08"
+],
+"at": [
+[
+"release.py",
+112,
+"if p=='ECON.08' and not show and isof(7,'9') and isof(9,'5') and isof(24,'1') and yes(26,140,645) and isof(135,'3') and tick(139,'2') and isof(145,'1') and isof(537,'3') and isof(539,'2') and isof(621,'4') and isof(648,'2'):"
+]
+],
+"when": "You want common ownership in the end, public ownership and planning on the way, a workers’ government that stays until the change is done, one movement with all power, a classless and stateless end, and a break with the constitution.",
+"effect": "Raises to qualified."
+},
+"ML-2": {
+"profiles": [
+"ECON.08"
+],
+"at": [
+[
+"systems.py",
+23,
+"if transition and economics and (leadership or endpoint):"
+]
+],
+"when": "You want public ownership and planning on the way, a workers’ government and a leading movement by a break, see profit as unfair, and want no classes. The state either stays for good, or ends with the movement on equal terms.",
+"effect": "Raises to qualified."
+},
+"MUT-1": {
+"profiles": [
+"ECON.12"
+],
+"at": [
+[
+"release.py",
+78,
+"if p=='ECON.12' and yes(35):return block('Permits income from ownership without work.',35)"
+]
+],
+"when": "You agree that people should be allowed to earn income from owning something without working for it.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"MUT-2": {
+"profiles": [
+"ECON.12"
+],
+"at": [
+[
+"collective.py",
+31,
+"else:"
+]
+],
+"when": "You want working owners and cooperatives, loans at cost, income from work only, land by use, markets and no state.",
+"effect": "Raises to qualified."
+},
+"NC-1": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"score_k.py",
+25,
+"if p=='CULT.04':"
+]
+],
+"when": "You say the US should stay out of a union that makes some laws together.",
+"effect": "Sets how one defining belief is read."
+},
+"NC-2": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"score_k.py",
+56,
+"if p=='CULT.04' and not yes('BE-06/D07k/own-nation'):limit('No affirmative self-government preference for own nation',True)"
+]
+],
+"when": "You did not agree that the US should stay out. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"NC-3": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"rc4.py",
+81,
+"if yes('BE-14/D07g/inheritance'):"
+]
+],
+"when": "You give eight typical national conservative answers and left the trade rule question blank.",
+"effect": "Raises to qualified."
+},
+"NC-4": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"rc4.py",
+83,
+"if no('W1.a/Common/1') and a.old.get('BE-14/Common/1')=='protect':"
+]
+],
+"when": "As NC-3, but you reject the trade rule, want English only, and left blank whether government should keep songs and holidays alive.",
+"effect": "Raises to qualified."
+},
+"NC-5": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"rc4b.py",
+16,
+"if p=='CULT.04' and a.old.get('BE-05/D07b/main-loyalty') in ('local','state','ethnic','religious','humanity'):"
+]
+],
+"when": "Your country is one of your most important ties, but your town, state, ethnic group, religion or all people have the strongest claim on your loyalty.",
+"effect": "Holds at qualified."
+},
+"NC-6": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"draft08.py",
+69,
+"if p=='CULT.04' and weak=={'CULT.04.478'} and get('BE-03/Common/1')=='bounded' and get('BE-05/Common/1')=='central' and get('BE-05/D07b/main-loyalty')=='nation' and yes('BE-06/D07k/own-nation','BE-14/D07g/inheritance','W1.a/D07k/vital-veto','W1.a/D07/veto-principle') and get('CU-02/Common/1') in ('binding','defeasible'):"
+],
+[
+"release.py",
+162,
+"if p=='CULT.04' and isof(245,'2') and isof(252,'12') and yes(260,303,670,672) and isof(361,'12'):"
+],
+[
+"score89.py",
+34,
+"elif p=='CULT.04' and v(245)=='bounded' and v(252)=='central' and y(260) and y(303) and v(361) in ('binding','defeasible') and y(672) and (d(670) or v(670)=='n'):"
+]
+],
+"when": "You say fellow citizens come first but not when others need help much more, and otherwise give seven to eight typical answers. Three separate routes say nearly the same.",
+"effect": "Raises to qualified."
+},
+"ON-1": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"score_k.py",
+45,
+"if a.old.get('PH-07/D07k/continuity') in ('sd','d'):"
+]
+],
+"when": "You would choose the candidate who wants the whole system replaced over the one who wants to improve it.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ON-10": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"release.py",
+76,
+"if p=='CULT.03' and isof(7,'456789') and isof(222,'3'):"
+]
+],
+"when": "You want most of the economy socially owned and would replace the economic system in the long run.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ON-11": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"release.py",
+160,
+"if p=='CULT.03' and isof(7,'a') and yes(233,234,241,394) and isof(81,'1') and isof(361,'12') and isof(228,'2'):"
+]
+],
+"when": "You want an even split of ownership and give seven other typical answers.",
+"effect": "Raises to qualified."
+},
+"ON-12": {
+"profiles": [
+"CULT.02",
+"CULT.03"
+],
+"at": [
+[
+"scoring83.py",
+14,
+"if p in ('CULT.02','CULT.03') and b.get(7) in set('456789'):"
+]
+],
+"when": "You want most of the economy owned by workers, customers, government, communities, a mix of these, or held in common.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ON-2": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"score_k.py",
+48,
+"elif a.old.get('C8.b/Common/1')=='replace':"
+]
+],
+"when": "Thinking about the next thirty years, you most want to replace the country’s basic institutions.",
+"effect": "Holds at qualified."
+},
+"ON-3": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc1.py",
+28,
+"if p=='CULT.03' and not yes('CU-10/Common/1') and not yes('BE-01/D07h/unchosen'):"
+]
+],
+"when": "You did not agree that the rich family has a greater duty, nor that you owe your hometown help first.",
+"effect": "Holds at qualified."
+},
+"ON-4": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc1_calibration.py",
+20,
+"if p=='CULT.03' and a.old.get('BE-01/D07h/unchosen') not in ('a','sa') and a.old.get('CU-10/D07b/main-ground') not in ('position','unity'):"
+]
+],
+"when": "You did not agree that you owe your hometown help, and your main reason to help the poor is not unity or the duty of those who have more.",
+"effect": "Holds at qualified."
+},
+"ON-5": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc2b.py",
+38,
+"if p=='CULT.03' and a.old.get('CU-10/D07b/main-ground') not in ('unity','position'):"
+]
+],
+"when": "Your main reason for helping the poorest is not “it holds society together” or “people who have more owe it”. A blank counts.",
+"effect": "Holds at qualified."
+},
+"ON-6": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc2.py",
+34,
+"if p=='CULT.03' and z['anchor'] and z['core']==1 and z['coverage']>=.4 and z['wider']>=.5 and z['extra']>=2 and all(yes(k) for k in ('PH-07/D07k/continuity','PH-07/D07/unity-reason','CU-10/Clarify/1','CU-10/Common/1')) and a.old.get('C8.b/Common/1')!='replace':"
+]
+],
+"when": "At least 40% of your defining beliefs are settled and all fit, you choose the improving candidate, give unity as a reason, back government help and greater duties for the rich, and do not want basic institutions replaced.",
+"effect": "Raises to qualified."
+},
+"ON-7": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc4.py",
+76,
+"if a.old.get('CU-10/D07b/main-ground')=='unity' and yes('CU-10/Clarify/1'):"
+]
+],
+"when": "You choose the improving candidate, back greater duties for the rich, reform of institutions and government help, name unity as the main reason to help the poor, and left the gap question blank.",
+"effect": "Raises to qualified."
+},
+"ON-8": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc4.py",
+78,
+"if yes('PH-07/D07/unity-reason') and a.old.get('CU-09/Repair/Government')=='first' and has('EC-11/Common/1','public'):"
+]
+],
+"when": "As ON-7, but you gave unity as a reason to reduce the gap, say government is first in line to help and should guarantee care and school, and left blank whether it has a duty when charity exists.",
+"effect": "Raises to qualified."
+},
+"ON-9": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"rc4b.py",
+55,
+"if p=='CULT.03' and a.old.get('PH-07/Common/1')=='reform' and yes('CU-10/Common/1') and yes('CU-10/Clarify/1') and yes('PH-07/D07/unity-reason') and a.old.get('CU-10/D07b/main-ground')=='unity' and yes('CU-01/D07h/presumption'):"
+]
+],
+"when": "You want institutions reformed, back duties of the rich, government help and unity as the reason, give weight to custom, and left the choice between the two candidates blank.",
+"effect": "Raises to qualified."
+},
+"ORDO-1": {
+"profiles": [
+"ECON.16"
+],
+"at": [
+[
+"rc2b.py",
+25,
+"if p=='ECON.16' and a.old.get('EC-01/Common/1/Detail') not in ('investor','working','private_mix'):"
+],
+[
+"release.py",
+139,
+"if p=='ECON.16' and (not isof(7,'123') or (isof(93,'345') and no(36))):"
+]
+],
+"when": "You did not choose one of the private answers for who owns most of the economy, or you want government to help industries and owners not to pay a failed firm’s debts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"ORDO-2": {
+"profiles": [
+"ECON.16"
+],
+"at": [
+[
+"rc3.py",
+66,
+"if p=='ECON.16' and a.old.get('EC-14/Common/1') not in ('rules','general'):"
+]
+],
+"when": "You did not choose “the same rules for every industry” or “that, and help all industries”.",
+"effect": "Holds at qualified."
+},
+"ORDO-3": {
+"profiles": [
+"ECON.16"
+],
+"at": [
+[
+"systems.py",
+35,
+"if markets and framework and no(36):"
+]
+],
+"when": "You give twenty ordoliberal answers and disagree that owners should pay a failed company’s debts from their own money.",
+"effect": "Raises to qualified."
+},
+"PA-1": {
+"profiles": [
+"AUTH.PA"
+],
+"at": [
+[
+"release.py",
+72,
+"if p=='AUTH.PA' and isof(530,'23') and isof(539,'2'):"
+]
+],
+"when": "You want a society without government in the end but say a government can have the right to rule now.",
+"effect": "Lowers to shared beliefs."
+},
+"PAGE-1": {
+"profiles": [
+"CULT.06"
+],
+"at": [
+[
+"page:CULT.06",
+null,
+null
+]
+],
+"when": "You say ancestry makes no difference to who belongs to the nation.",
+"effect": "Turns shared beliefs into “not a match”."
+},
+"PAGE-2": {
+"profiles": [
+"AUTH.PAT"
+],
+"at": [
+[
+"page:AUTH.PAT",
+null,
+null
+]
+],
+"when": "The narrow finding from PAT-2 would otherwise be hidden for opposing more than it supports.",
+"effect": "Protects a narrow finding."
+},
+"PAGE-3": {
+"profiles": [
+"ALL"
+],
+"at": [
+[
+"page:oppose",
+null,
+null
+]
+],
+"when": "You oppose more defining beliefs than you support.",
+"effect": "Not a match."
+},
+"PAGE-4": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"page:ECON.03",
+null,
+null
+]
+],
+"when": "The result is shared beliefs with nothing opposed.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"PAGE-5": {
+"profiles": [
+"ALL"
+],
+"at": [
+[
+"page:shared",
+null,
+null
+]
+],
+"when": "The result is shared beliefs and no defining belief is supported.",
+"effect": "Not a match."
+},
+"PAGE-6": {
+"profiles": [
+"ALL"
+],
+"at": [
+[
+"page:match",
+null,
+null
+]
+],
+"when": "A full or qualified match with no supported defining belief.",
+"effect": "Shows a narrow finding."
+},
+"PAT-1": {
+"profiles": [
+"AUTH.PAT"
+],
+"at": [
+[
+"release.py",
+120,
+"if p=='AUTH.PAT' and isof(606,'2'):"
+]
+],
+"when": "You say protecting an adult from a known risk counts only if there is another good reason.",
+"effect": "Lowers to shared beliefs."
+},
+"PAT-2": {
+"profiles": [
+"AUTH.PAT"
+],
+"at": [
+[
+"score89.py",
+30,
+"elif p=='AUTH.PAT' and v(606) in ('relevant',None) and y(608) and y(609):"
+]
+],
+"when": "You would let government stop the race driver and the cliff climber for their own sake, and your general answer is “only with another good reason” or blank.",
+"effect": "Shows a narrow finding."
+},
+"PH-1": {
+"profiles": [
+"AUTH.PH"
+],
+"at": [
+[
+"engine.py",
+95,
+"elif p=='AUTH.PH':"
+],
+[
+"engine.py",
+104,
+"if law==1 and v==1:t['grade']='full'"
+],
+[
+"engine.py",
+105,
+"elif -1 in (law,v):limit('You say there is a duty to obey the law, or that some government has a right to be obeyed.')"
+],
+[
+"engine.py",
+106,
+"else:limit('This view has two parts: that the law as such creates no duty, and that no government has a right to be obeyed. Your answers do not settle both yet.')"
+]
+],
+"when": "You say a law creates no duty just by being the law, and you say your own government has no right to your obedience (or, if it is not yours, that no government has). Both: full. Either one rejected, or not both settled: shared beliefs.",
+"effect": "Sets the whole grade of the profile."
+},
+"POP-1": {
+"profiles": [
+"AUTH.POP"
+],
+"at": [
+[
+"rc2d.py",
+16,
+"if p=='AUTH.POP' and 'G6.a/Common/1' not in a.old and z.get('missing')==['POP.1'] and all(yes(k) for k in ('G6.a/Common/2','G6.a/Common/3','G6.b/D07b/one-will','G6.c/D07e/will')):"
+]
+],
+"when": "You did not answer whether clashes with those in power are a fight between right and wrong, but agree with the other four populist statements.",
+"effect": "Shows a narrow finding."
+},
+"POP-2": {
+"profiles": [
+"AUTH.POP"
+],
+"at": [
+[
+"rc3.py",
+36,
+"if ('G6.b/D07b/one-will' not in a.old and z.get('missing')==['POP.2'] and"
+]
+],
+"when": "You did not answer whether ordinary people want the same things, but reject the idea that rival groups can each represent the people, and agree with five other populist statements.",
+"effect": "Shows a narrow finding."
+},
+"POP-3": {
+"profiles": [
+"AUTH.POP"
+],
+"at": [
+[
+"rc3b.py",
+12,
+"if (a.old.get('G6.c/Common/1')=='binding' and no('G6.b/Common/1') and yes('G6.b/D07b/one-will')"
+]
+],
+"when": "You did not answer how the senator should vote, but say majorities decide with no exceptions, reject rival representation, and agree with the four other statements.",
+"effect": "Shows a narrow finding."
+},
+"POP-4": {
+"profiles": [
+"AUTH.POP"
+],
+"at": [
+[
+"rebuilt.py",
+126,
+"if profile == 'AUTH.POP' and row['grade'] == 'scoped' and set(row['split']['support']) >= {'POP.1', 'POP.2', 'POP.3'} and not row['split']['oppose']:"
+]
+],
+"when": "You support all three populist beliefs and oppose none.",
+"effect": "Raises the old narrow finding to full."
+},
+"PROG-1": {
+"profiles": [
+"SOC.04"
+],
+"at": [
+[
+"rc2b.py",
+34,
+"if p=='SOC.04' and not yes('EC-10/Common/1'):"
+]
+],
+"when": "You did not agree that reducing income gaps should be a goal. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"PROG-2": {
+"profiles": [
+"SOC.04"
+],
+"at": [
+[
+"rc4b.py",
+22,
+"if p=='SOC.04' and a.old.get('EC-11/D07b/main-guarantor')=='shared':"
+]
+],
+"when": "You say no single group should lead on care and schooling.",
+"effect": "Holds at qualified."
+},
+"PROG-3": {
+"profiles": [
+"SOC.04"
+],
+"at": [
+[
+"release.py",
+145,
+"if p=='SOC.04' and (isof(421,'2') or not democracy):"
+]
+],
+"when": "You accept exceptions to equal rights, or did not give the open answer to all three election questions.",
+"effect": "Holds at qualified."
+},
+"PROG-4": {
+"profiles": [
+"SOC.04"
+],
+"at": [
+[
+"release.py",
+152,
+"if p=='SOC.04' and democracy and isof(421,'1') and yes(68,70,336) and no(335) and tick(77,'1') and isof(81,'4'):"
+]
+],
+"when": "You want free elections, equal rights, narrower gaps and fair school funding, and say no single group should lead on services.",
+"effect": "Raises to qualified."
+},
+"PRR-1": {
+"profiles": [
+"SOC.03"
+],
+"at": [
+[
+"release_rules.py",
+43,
+"if p=='SOC.03':missing.append('unmeasured defining beliefs')"
+],
+[
+"rc1.py",
+16,
+"if p=='SOC.03':"
+],
+[
+"rc4.py",
+18,
+"if p=='SOC.03':"
+],
+[
+"rc4.py",
+31,
+"if n in (1,2) and yes('BE-18/Repair/LargeMigration'):"
+],
+[
+"rc4.py",
+33,
+"elif n in (3,4) and severe and a.old.get('SO-08/Common/1')=='harsher':"
+],
+[
+"rc4.py",
+35,
+"elif n==9 and yes('G6.c/D07e/will'):"
+],
+[
+"rc4.py",
+37,
+"elif n==5 and yes('G6.c/D07e/will') and no('G6.b/Common/1'):"
+],
+[
+"draft08.py",
+21,
+"if p=='SOC.03':"
+],
+[
+"draft08.py",
+24,
+"if yes('BE-17/Common/1') and v('residence') in ('same','preference','exception'):"
+],
+[
+"draft08.py",
+26,
+"if yes('BE-18/Common/1') and v('threat') in ('depends','no'):"
+],
+[
+"draft08.py",
+28,
+"if v('authority')=='no' and get('SO-08/D07b/general')=='harsher':"
+],
+[
+"draft08.py",
+30,
+"if get('S5a.a/Common/1')=='monopoly' or yes('S5a.d/D07b/one-party'):"
+],
+[
+"draft08.py",
+32,
+"if z['show'] and get('S5a.a/Common/1') not in ('open','nominal'):"
+],
+[
+"draft08.py",
+34,
+"if details:"
+],
+[
+"draft08.py",
+36,
+"if yes('BE-17/Common/1') and v('residence') in ('same','preference','exception'):"
+],
+[
+"draft08.py",
+38,
+"if z['show'] and v('residence') in ('preference','exception') and v('threat')=='yes' and v('authority')=='yes':"
+],
+[
+"systems.py",
+47,
+"if all(passed for ns,passed in conditions.values()):"
+],
+[
+"systems.py",
+56,
+"if n in (310,314) or slot(n) not in a.old: continue"
+]
+],
+"when": "Only the native-born may live here; foreigners and foreign ideas threaten survival; strict order; people against elite. With five ways in when one answer is missing, and four notes.",
+"effect": "Calculated, then thrown away."
+},
+"PRR-2": {
+"profiles": [
+"SOC.03"
+],
+"at": [
+[
+"d8_runtime/_cases3/rebuilt.py RULES.SOC.03",
+null,
+null
+]
+],
+"when": "Fewer immigrants and freedom to refuse anyone; a threat from abroad; firm policing and longer sentences; corrupt elite against decent people; officials follow the people; rivals may run and winners take office.",
+"effect": "Sets the whole grade."
+},
+"RAC-1": {
+"profiles": [
+"AUTH.RAC"
+],
+"at": [
+[
+"release_rules.py",
+25,
+"if p=='AUTH.RAC':return dict(show=False,label='pending evidence')"
+],
+[
+"rc1.py",
+12,
+"if p=='AUTH.RAC':"
+]
+],
+"when": "You agree that some racial groups are worth more as human beings, or you disagree that citizens should have equal voting rights regardless of race, or you disagree that people facing the same threat should get equal police protection regardless of race.",
+"effect": "Shows a narrow finding."
+},
+"RAD-1": {
+"profiles": [
+"OUT.09"
+],
+"at": [
+[
+"release_rules.py",
+22,
+"if p=='OUT.09':"
+],
+[
+"d8_runtime/_cases3/rebuilt.py RULES.OUT.09",
+null,
+null
+]
+],
+"when": "At least one basic system should be replaced for good; improving the system does not reach the root; the change reaches beyond one system.",
+"effect": "Sets the whole grade. The older line, any single “replace” answer, still runs and is thrown away."
+},
+"RC-1": {
+"profiles": [
+"AUTH.RC"
+],
+"at": [
+[
+"rc2b.py",
+11,
+"if p=='AUTH.RC' and yes('C3a.c/Common/1') and not any(z.get(k) for k in ('direct','paired','missing','weak')):"
+]
+],
+"when": "You support the school program that presents morals as religious duties, and the rest is unsettled.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"RC-2": {
+"profiles": [
+"AUTH.RC"
+],
+"at": [
+[
+"rc2c.py",
+15,
+"if p=='AUTH.RC' and yes('C3a.c/Common/1') and z.get('core')==1 and z['wider']>=.65 and z['extra']>=3 and not z['missing']:"
+],
+[
+"rc2d.py",
+13,
+"if not (inherited and religious and a.old.get('CU-06/Common/1') in ('binding','encourage')):"
+]
+],
+"when": "You support the school program, at least 65% of your other typical answers fit, and at least three do. You also give weight to custom, name a religious reason, and want government to encourage or enforce a way of life.",
+"effect": "Raises to qualified."
+},
+"RC-3": {
+"profiles": [
+"AUTH.RC"
+],
+"at": [
+[
+"rc3.py",
+27,
+"if no('CU-01/D07h/presumption') or a.old.get('CU-06/Common/1')=='private':"
+]
+],
+"when": "You say government should leave the choice of how to live to individuals, or you reject the parade’s long history as a reason to keep it.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"RC-4": {
+"profiles": [
+"AUTH.RC"
+],
+"at": [
+[
+"rc3.py",
+29,
+"if z['show'] and contrary:"
+]
+],
+"when": "You would ban, or allow while opposing, at least one of: officials speaking up for traditional morals, grants, teaching them in school.",
+"effect": "Holds at qualified."
+},
+"RC-5": {
+"profiles": [
+"AUTH.RC"
+],
+"at": [
+[
+"rc3.py",
+31,
+"if not z['show'] and inherited and applications>=2 and (public or religious):"
+]
+],
+"when": "You support the school program, give weight to custom on two of three questions, favor two of the three tools, and either want a way of life encouraged or name a religious reason.",
+"effect": "Raises to qualified."
+},
+"RD-1": {
+"profiles": [
+"AUTH.RD"
+],
+"at": [
+[
+"rc3.py",
+42,
+"if p=='AUTH.RD' and z['show'] and 'G5.a/Common/1' not in a.old:"
+]
+],
+"when": "You did not answer what role voters should have in national laws.",
+"effect": "Holds at qualified."
+},
+"RD-2": {
+"profiles": [
+"AUTH.RD"
+],
+"at": [
+[
+"rc4b.py",
+32,
+"if p=='AUTH.RD' and a.old.get('S1.c/Common/1')=='voluntary':"
+]
+],
+"when": "In the society you want, there is no government that can make people follow its laws.",
+"effect": "Holds at qualified."
+},
+"RD-3": {
+"profiles": [
+"AUTH.RD"
+],
+"at": [
+[
+"release.py",
+83,
+"if p=='AUTH.RD' and isof(478,'1') and isof(488,'16') and show:"
+]
+],
+"when": "You say voters should have the final say on goals, and you want most laws decided by binding vote, or chose “another arrangement”.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"RD-4": {
+"profiles": [
+"AUTH.RD"
+],
+"at": [
+[
+"boundaries.py",
+23,
+"if a.old.get(law) not in ('some_binding','advisory','representatives','concurrent') and a.old.get(goals)!='representatives':"
+]
+],
+"when": "You did not choose any arrangement in which legislators make laws, and did not say representatives should set goals. Blank answers count as not choosing.",
+"effect": "Lowers to shared beliefs."
+},
+"REP-1": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"score_k.py",
+29,
+"if p=='AUTH.REP':"
+]
+],
+"when": "You want an independent way to challenge officials and a formal review just by asking.",
+"effect": "Sets how one belief is read."
+},
+"REP-2": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"score_k.py",
+51,
+"if p=='AUTH.REP' and not (yes('S5b.f/D07k/challenge') and yes('S1.e/D07g/private-dependence')):"
+]
+],
+"when": "You did not agree with both the street vendor’s right to challenge a fair official and the worker who depends on a manager’s goodwill.",
+"effect": "Holds at qualified."
+},
+"REP-3": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"rc1_calibration.py",
+16,
+"if p=='AUTH.REP' and a.old.get('S5b.f/Common/1')!='accessible':"
+]
+],
+"when": "You did not say that someone refused a business permit should get a formal review just by asking.",
+"effect": "Holds at qualified."
+},
+"REP-4": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"rc2.py",
+18,
+"if p=='AUTH.REP' and a.old.get('S1.e/Common/3')=='n' and yes('S5b.f/D07k/challenge') and a.old.get('S5b.f/Common/1')=='accessible':"
+]
+],
+"when": "You neither agree nor disagree that depending on a landlord’s goodwill makes a renter less free, but want ways to challenge officials.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"REP-5": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"engine.py",
+54,
+"if p=='AUTH.REP':"
+],
+[
+"engine.py",
+57,
+"if not (yes(548) and (private or public)):limit('Freedom from arbitrary power lacks independent confirmation in practice.')"
+],
+[
+"engine.py",
+58,
+"elif no(552) or no(643) or ans(640)=='none':limit('Private and public safeguards differ.','qualified')"
+]
+],
+"when": "You agree a renter is less free under a kind landlord, and you agree with the worker case or with both answers on challenging officials. If you reject either example, or say there should be no appeal at all, the match is limited.",
+"effect": "Takes the match away without an example; holds at qualified if the examples differ."
+},
+"REQ-AUTH.CD": {
+"profiles": [
+"AUTH.CD"
+],
+"at": [
+[
+"req:AUTH.CD|CD.1",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Christian social ethics explicitly inform politics”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.DD": {
+"profiles": [
+"AUTH.DD"
+],
+"at": [
+[
+"req:AUTH.DD|DD.1",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “A public vote settles a policy question”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.FAS": {
+"profiles": [
+"AUTH.FAS"
+],
+"at": [
+[
+"req:AUTH.FAS|FAS.1",
+null,
+null
+],
+[
+"req:AUTH.FAS|FAS.3",
+null,
+null
+],
+[
+"req:AUTH.FAS|FAS.5",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “An authentic organic nation takes precedence over competing attachments”; “National regeneration requires a transformative break”; “Legitimate, lasting competition among rival political movements is rejected in the name of national unity”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.FED": {
+"profiles": [
+"AUTH.FED"
+],
+"at": [
+[
+"req:AUTH.FED|FED.1",
+null,
+null
+],
+[
+"req:AUTH.FED|FED.3",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Territorial units make binding decisions of their own”; “The center cannot ordinarily reclaim all protected powers unilaterally”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.LL": {
+"profiles": [
+"AUTH.LL"
+],
+"at": [
+[
+"req:AUTH.LL|LL.1",
+null,
+null
+],
+[
+"req:AUTH.LL|LL.2",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Strong control over one’s person constrains others in the self-ownership strand. This leaves entitlement to earnings open”; “People have equal claims to initial resource value. Exclusive use must respect those claims, potentially through compensation”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.MIN": {
+"profiles": [
+"AUTH.MIN"
+],
+"at": [
+[
+"req:AUTH.MIN|MIN.6",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Ordinary public provision beyond protection is tightly restricted”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.OP": {
+"profiles": [
+"AUTH.OP"
+],
+"at": [
+[
+"req:AUTH.OP|OP.1",
+null,
+null
+],
+[
+"req:AUTH.OP|OP.2",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “A single party controls access to consequential office”; “Organized opposition lacks a practical path to replace it”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.POP": {
+"profiles": [
+"AUTH.POP"
+],
+"at": [
+[
+"req:AUTH.POP|POP.1",
+null,
+null
+],
+[
+"req:AUTH.POP|POP.2",
+null,
+null
+],
+[
+"req:AUTH.POP|POP.3",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “A morally virtuous people stand against a corrupt elite”; “The authentic people have a substantially unified will”; “That will ought to direct government”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.REP": {
+"profiles": [
+"AUTH.REP"
+],
+"at": [
+[
+"req:AUTH.REP|REP.2",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Unused capacity to dominate can diminish freedom”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-AUTH.SL": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"req:AUTH.SL|SL.2",
+null,
+null
+],
+[
+"req:AUTH.SL|NEW:AUTH.SL:public-duty",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Freedom requires real opportunity to act. Formal permission may leave opportunity absent”; “Government must secure practical conditions of freedom”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-CULT.03": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"req:CULT.03|NEW:CULT.03:social-unity",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Reducing class divisions serves national unity”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-ECON.03": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"req:ECON.03|ECON.03.600",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Now: a mixed economy, private firms the larger part, with public firms and co-ops beside them”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-ECON.05": {
+"profiles": [
+"ECON.05"
+],
+"at": [
+[
+"req:ECON.05|ECON.05.702",
+null,
+null
+],
+[
+"req:ECON.05|ECON.05.709",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Public, common or co-operative ownership of the bulk of capital, adopted as the general system in place of investor ownership”; “Markets for goods and services”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-ECON.07": {
+"profiles": [
+"ECON.07"
+],
+"at": [
+[
+"req:ECON.07|ECON.07.792",
+null,
+null
+],
+[
+"req:ECON.07|ECON.07.endpoint",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “End state: stateless”; “A classless society as the ultimate goal”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-ECON.09": {
+"profiles": [
+"ECON.09"
+],
+"at": [
+[
+"req:ECON.09|ECON.09.870",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Small personal and family ownership as the main form”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-ECON.15": {
+"profiles": [
+"ECON.15"
+],
+"at": [
+[
+"req:ECON.15|ECON.15.1131",
+null,
+null
+],
+[
+"req:ECON.15|ECON.15.1139",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “Private title, but the rent belongs to everyone”; “Mainly on land rents”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"REQ-SOC.01": {
+"profiles": [
+"SOC.01"
+],
+"at": [
+[
+"req:SOC.01|SOC.01.177",
+null,
+null
+],
+[
+"req:SOC.01|SOC.01.review.SO-12",
+null,
+null
+]
+],
+"when": "You left open, or opposed: “The same civil, political, property and family rights for women and men”; “The subordination of women is unjust and should end”.",
+"effect": "Lowers to shared beliefs. An open belief elsewhere would leave a qualified match."
+},
+"RES-1": {
+"profiles": [
+"AUTH.RES"
+],
+"at": [
+[
+"rc3b.py",
+16,
+"if p=='AUTH.RES' and a.old.get('W2b.c/Common/1') in ('no_presumption','for'):"
+]
+],
+"when": "You say neither side has to make the case more than the other, or that those who oppose force must.",
+"effect": "Holds at qualified."
+},
+"RES-2": {
+"profiles": [
+"AUTH.RES"
+],
+"at": [
+[
+"engine.py",
+107,
+"elif p=='AUTH.RES':"
+],
+[
+"engine.py",
+109,
+"if not yes(697) or ans(701)=='broad':limit('A high burden of proof alone does not imply narrow purposes for force.')"
+]
+],
+"when": "You did not agree that force needs exceptionally strong reasons, or you would use it for goals such as protecting trade or spreading democracy.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"REST-1": {
+"profiles": [
+"AUTH.REST"
+],
+"at": [
+[
+"release.py",
+68,
+"if p=='AUTH.REST' and isof(404,'1') and ('unavailable' in (a.old.get('O5.c/Common/1'),a.old.get('O5.c/Clarify/1'))):"
+],
+[
+"rc4b.py",
+20,
+"if p=='AUTH.REST' and a.old.get('O5.c/Clarify/1')=='unavailable':"
+]
+],
+"when": "You want repair as a goal in itself, but would leave the shop owner or the vandal without any say in the amends.",
+"effect": "Takes the match away. At most shared beliefs. An older line that only limits it comes first and is then overruled."
+},
+"REST-2": {
+"profiles": [
+"AUTH.REST"
+],
+"at": [
+[
+"release.py",
+70,
+"if p=='AUTH.REST' and show and not (isof(404,'1') and a.old.get('O5.c/Common/1') in ('voluntary','decides') and a.old.get('O5.c/Clarify/1') in ('voluntary','required')):"
+]
+],
+"when": "You did not give all three: repair is a goal in itself, the owner has a say, the vandal has a say. A blank counts as not giving it.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"RET-1": {
+"profiles": [
+"AUTH.RET"
+],
+"at": [
+[
+"draft08.py",
+103,
+"if p=='AUTH.RET' and yes('O5.a/Common/1','O5.a/Common/3') and get('O5.a/Common/2')=='n' and any(yes('O5.a/Cases/'+i) for i in '12'):"
+]
+],
+"when": "You neither agree nor disagree that someone who fully repaired the harm should still be punished, but agree with desert, proportion and one of two cases.",
+"effect": "Raises to qualified."
+},
+"RET-2": {
+"profiles": [
+"AUTH.RET"
+],
+"at": [
+[
+"release.py",
+118,
+"if p=='AUTH.RET' and show and not yes(399) and not yes(401,402):"
+]
+],
+"when": "You did not agree that someone who fully repaired the harm should still be punished, and did not agree in both case questions.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"REV-1": {
+"profiles": [
+"OUT.10"
+],
+"at": [
+[
+"draft08.py",
+83,
+"if p=='OUT.10' and get('S6.a/Repair/preferred-route')=='alternatives' and yes('S6.a/Clarify/1','S6.a/Common/2') and get('PH-05/Common/2')=='replace':"
+]
+],
+"when": "You say the system you want needs a break with the constitution and that it can be justified, would replace the system of government, but most want to build independent institutions.",
+"effect": "Raises to qualified."
+},
+"REV-2": {
+"profiles": [
+"OUT.10"
+],
+"at": [
+[
+"engine.py",
+65,
+"elif p=='OUT.10':"
+],
+[
+"engine.py",
+67,
+"if ans(648)=='break':"
+]
+],
+"when": "Your preferred route is breaking with the constitution.",
+"effect": "The published belief is replaced by “revolutionary change”, which counts as supported only if you would also replace the economic system or the system of government now."
+},
+"REV-3": {
+"profiles": [
+"OUT.10"
+],
+"at": [
+[
+"engine.py",
+69,
+"if not ends:limit('A preferred break alone does not establish a current replacement goal.')"
+]
+],
+"when": "You prefer a break, but would not replace either system now.",
+"effect": "Lowers to shared beliefs."
+},
+"REV-4": {
+"profiles": [
+"OUT.10"
+],
+"at": [
+[
+"engine.py",
+70,
+"elif no(645) and no(CANCELED):limit('You would most like to see a break with the constitution, but say it could not be justified, even against a government that canceled elections.')"
+]
+],
+"when": "You would most like a break with the constitution, and say it could not be justified, even against a government that canceled elections.",
+"effect": "Lowers to shared beliefs."
+},
+"RL-1": {
+"profiles": [
+"AUTH.RL"
+],
+"at": [
+[
+"rc2b.py",
+32,
+"if p=='AUTH.RL' and not yes('S3.d/D07b/only-defense'):"
+]
+],
+"when": "You did not agree that the only good reason to use force is to stop or punish violence, theft or fraud.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"RL-2": {
+"profiles": [
+"AUTH.RL"
+],
+"at": [
+[
+"release.py",
+66,
+"if p=='AUTH.RL' and yes(49,50):"
+]
+],
+"when": "You say everyone has an equal right to the value of natural resources and that a company owes everyone equal payments for sole use of a spring.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"RL-3": {
+"profiles": [
+"AUTH.RL"
+],
+"at": [
+[
+"release.py",
+141,
+"if p=='AUTH.RL' and (yes(49) or yes(50) or isof(51,'12')):"
+]
+],
+"when": "You agree with one of those two, or would share the value of a mine equally with the world or the country.",
+"effect": "Holds at qualified."
+},
+"RL-4": {
+"profiles": [
+"AUTH.RL"
+],
+"at": [
+[
+"release.py",
+143,
+"if p=='AUTH.RL' and not (no(49) or no(50)):"
+]
+],
+"when": "You rejected neither equal claims to natural resources nor equal payments for sole use. A blank counts.",
+"effect": "Holds at qualified."
+},
+"RL-5": {
+"profiles": [
+"AUTH.RL"
+],
+"at": [
+[
+"cal83.py",
+30,
+"if p=='AUTH.RL' and yes(35,542,545) and no(49,50,540) and has(51,'5') and has(46,'12') and has(34,'1') and has(62,'1') and has(89,'12') and has(595,'2') and all(has(i,'3') for i in [599,600,601]):"
+]
+],
+"when": "You want income from ownership allowed, outside owners first, markets, light rules, control of your body and work, no equal claims, and say other reasons for force count but never alone.",
+"effect": "Raises to qualified."
+},
+"SC-1": {
+"profiles": [
+"SOC.02"
+],
+"at": [
+[
+"score_k.py",
+27,
+"if p=='SOC.02':"
+]
+],
+"when": "You favor encouraging marriage leaving religion aside, and say a religious teaching alone is not enough for a law.",
+"effect": "Replaces the reading of one defining belief."
+},
+"SC-2": {
+"profiles": [
+"SOC.02"
+],
+"at": [
+[
+"score_k.py",
+55,
+"if p=='SOC.02' and not yes('CU-04/D07k/public-reasons'):limit('Independent secular reason for family policy not established',True)"
+]
+],
+"when": "You did not agree that, leaving religion aside, you would favor policies that encourage marriage. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SC-3": {
+"profiles": [
+"SOC.02"
+],
+"at": [
+[
+"rc2c.py",
+17,
+"if p=='SOC.02' and yes('CU-04/D07k/public-reasons') and no('C3a.a/Repair/OfficialGrounds') and yes('CU-04/D07e/marriage') and z['core']==1 and z['wider']>=.65 and z['extra']>=2 and not z['missing']:"
+],
+[
+"cal83.py",
+26,
+"if p=='SOC.02' and has(370,'3') and yes(372,317) and no(321) and has(374,'23') and has(380,'45') and not no(319):"
+],
+[
+"release.py",
+154,
+"if p=='SOC.02' and isof(374,'23') and yes(370,372) and isof(380,'45') and not no(319):"
+]
+],
+"when": "You give a secular reason, support marriage in the tax break or are neutral on it, want government to encourage a way of life, and favor teaching traditional morals in school.",
+"effect": "Raises to qualified."
+},
+"SC-4": {
+"profiles": [
+"SOC.02"
+],
+"at": [
+[
+"rc3.py",
+74,
+"if p=='SOC.02' and yes('C3a.c/D07e/christian'):"
+]
+],
+"when": "You would like more officials to ask what Christian teaching says.",
+"effect": "Holds at qualified."
+},
+"SD-1": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"release_rules.py",
+32,
+"if p=='ECON.03' and a.old.get('EC-19/D07h/industry-agreements') in ('a','sa','sd','d'):"
+]
+],
+"when": "When you answer the question on industry-wide pay, the belief on unions is read from it and two legal guarantees. When you leave it blank, three boxes on the older checklist stand in.",
+"effect": "Changes how one defining belief is read."
+},
+"SD-2": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"review_j.py",
+37,
+"if p=='ECON.03' and model.evidence(base['ECON.03.610'],a)[0]!=1:"
+]
+],
+"when": "You agree with neither narrowing income gaps nor wealth gaps.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SD-3": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"rc3.py",
+68,
+"if p=='ECON.03' and model.evidence(base['ECON.03.608'],a)[0]!=1:"
+]
+],
+"when": "Your answers do not support markets within public rules.",
+"effect": "Holds at qualified."
+},
+"SD-4": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"rc4.py",
+42,
+"if p=='ECON.03' and a.old.get('EC-01/Common/6') in ('working','investor'):"
+]
+],
+"when": "For the next few years you want most of the economy owned by working owners or by outside owners, not “mostly private, with some government businesses and cooperatives”.",
+"effect": "Holds at qualified."
+},
+"SD-5": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"rc4b.py",
+39,
+"if yes(public) and ownership=='private_mix':"
+],
+[
+"rc4b.py",
+41,
+"if yes(coop) and ownership=='private_mix':"
+],
+[
+"rc4b.py",
+43,
+"if ownership in ('working','investor','private_mix') and yes(public) and yes(coop) and z['wider']>=.55 and z['coverage']>=.8 and z['extra']>=6:"
+]
+],
+"when": "You give nearly every social democratic answer, but left blank whether cooperatives, or government firms, should have a place, or a few common beliefs do not fit.",
+"effect": "Raises to qualified."
+},
+"SD-6": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"draft08.py",
+45,
+"if v('majority') in ('half','minority') or 'ban' in (v('public'),v('coop')):return hold('Rejects a private majority or excludes one ownership form from the current mix.')"
+]
+],
+"when": "You want half or fewer businesses privately owned today, or you would ban government businesses or worker cooperatives.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SD-7": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"draft08.py",
+46,
+"if not (v('majority')=='majority' and v('public')==v('coop')=='regular') and any(slots[k] in a.old for k in ('majority','public','coop')):"
+]
+],
+"when": "Anything other than: more than half private, government businesses a normal part, cooperatives a normal part.",
+"effect": "Holds at qualified."
+},
+"SD-8": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"score89.py",
+38,
+"elif p=='ECON.03' and election() and v(8)=='private_mix' and v(141)=='elected' and isinstance(v(128),list) and {'organize','bargain'}<=set(v(128)) and v(14)=='majority' and v(15)==v(16)=='regular' and v(62)=='market' and y(68) and v(81)=='public' and v(89)=='extensive' and d(133) and v(648)=='reform':"
+]
+],
+"when": "You give fourteen social democratic answers and reject industry-wide pay bargaining.",
+"effect": "Raises to qualified."
+},
+"SD-9": {
+"profiles": [
+"ECON.03"
+],
+"at": [
+[
+"scoring83.py",
+18,
+"if p=='ECON.03' and b.get(68) in ('1','2') and b.get(81) in ('2','3') and b.get(77) and '1' not in b[77]:"
+]
+],
+"when": "You reject narrowing income gaps, give mutual aid or families the lead on care and schools, and did not ask government to guarantee routine care and schooling.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SEC-1": {
+"profiles": [
+"AUTH.SEC"
+],
+"at": [
+[
+"rc2b.py",
+14,
+"if p=='AUTH.SEC' and a.old.get('C4a.c/Common/1') in ('differentiated','denied'):"
+]
+],
+"when": "You would make a candidate from a minority religion meet extra requirements, or bar them, because of their religion.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SEC-2": {
+"profiles": [
+"AUTH.SEC"
+],
+"at": [
+[
+"draft08.py",
+99,
+"if p=='AUTH.SEC' and get('C3b.a/Common/1')=='depends' and get('C3b.a/Common/1/Conditions')==['worship'] and get('C3b.b/Common/1')==get('C3b.b/Common/2')=='voluntary' and no('C3b.a/Common/2') and get('C3a.b/Common/1')=='none' and get('C4a.c/Common/1')=='equal':"
+]
+],
+"when": "You say different authorities should decide different disputes, name worship as the only area for religion, and limit religious courts to people who agreed.",
+"effect": "Raises to qualified."
+},
+"SIG-1": {
+"profiles": [
+"CULT.01",
+"AUTH.CL",
+"ECON.03",
+"ECON.04",
+"ECON.08",
+"ECON.09",
+"ECON.10",
+"ECON.11",
+"ECON.12",
+"ECON.13",
+"ECON.14",
+"ECON.15",
+"ECON.16",
+"AUTH.LL",
+"AUTH.RL",
+"OUT.01",
+"OUT.03",
+"SOC.01",
+"AUTH.SL",
+"AUTH.MIN",
+"AUTH.PA",
+"AUTH.REP",
+"AUTH.RC",
+"AUTH.CD",
+"AUTH.FAS"
+],
+"at": [
+[
+"sig:CULT.01",
+null,
+null
+],
+[
+"sig:AUTH.CL",
+null,
+null
+],
+[
+"sig:ECON.03",
+null,
+null
+],
+[
+"sig:ECON.04",
+null,
+null
+],
+[
+"sig:ECON.08",
+null,
+null
+],
+[
+"sig:ECON.09",
+null,
+null
+],
+[
+"sig:ECON.10",
+null,
+null
+],
+[
+"sig:ECON.11",
+null,
+null
+],
+[
+"sig:ECON.12",
+null,
+null
+],
+[
+"sig:ECON.13",
+null,
+null
+],
+[
+"sig:ECON.14",
+null,
+null
+],
+[
+"sig:ECON.15",
+null,
+null
+],
+[
+"sig:ECON.16",
+null,
+null
+],
+[
+"sig:AUTH.LL",
+null,
+null
+],
+[
+"sig:AUTH.RL",
+null,
+null
+],
+[
+"sig:OUT.01",
+null,
+null
+],
+[
+"sig:OUT.03",
+null,
+null
+],
+[
+"sig:SOC.01",
+null,
+null
+],
+[
+"sig:AUTH.SL",
+null,
+null
+],
+[
+"sig:AUTH.MIN",
+null,
+null
+],
+[
+"sig:AUTH.PA",
+null,
+null
+],
+[
+"sig:AUTH.REP",
+null,
+null
+],
+[
+"sig:AUTH.RC",
+null,
+null
+],
+[
+"sig:AUTH.CD",
+null,
+null
+],
+[
+"sig:AUTH.FAS",
+null,
+null
+]
+],
+"when": "Each of 25 traditions names one to four groups of beliefs that set it apart. Fewer than half of the groups are supported.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SL-1": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"rc1.py",
+24,
+"if p=='AUTH.SL' and (yes('S4.b/Common/1/Detail') or a.old.get('S4.c/Common/1') in ('restricted','conformity')):"
+]
+],
+"when": "You say immorality alone is a good enough reason to outlaw something, or that the law should restrict harmless ways of life.",
+"effect": "Holds at qualified."
+},
+"SL-2": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"rc2b.py",
+16,
+"if p=='AUTH.SL' and no('S1.e/D07b/freedom-default') and a.old.get('S4.c/Common/1') in ('restricted','conformity'):"
+]
+],
+"when": "You reject the scooter principle (free until forbidden) and would restrict harmless ways of life.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SL-3": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"release.py",
+104,
+"if p=='AUTH.SL' and show and not yes(553):"
+]
+],
+"when": "You did not agree that government has a duty to help with college (or with a tenant’s lawyer).",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SL-4": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"draft08.py",
+91,
+"if yes('S1.e/D07b/freedom-default') and get('S1.e/D07i/public-duty')=='n' and z['wider']>=.6:"
+]
+],
+"when": "You protect harmless choices, say the cook who cannot afford to move is not free, support the scooter principle, and are neutral on the college question.",
+"effect": "Raises to qualified."
+},
+"SL-5": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"draft08.py",
+93,
+"if yes('S1.e/D07i/public-duty') and no('S1.e/D07b/freedom-default') and z['wider']>=.5:"
+]
+],
+"when": "You protect harmless choices, say the cook is not free, support the duty to help with college, and reject the scooter principle.",
+"effect": "Raises to qualified."
+},
+"SL-6": {
+"profiles": [
+"AUTH.SL"
+],
+"at": [
+[
+"release.py",
+130,
+"if p=='AUTH.SL' and not show and isof(612,'1') and yes(547,551,553) and democracy and z['wider']>=.5:"
+]
+],
+"when": "You protect harmless choices, say the cook is not free, support the scooter principle and the college duty, and want open and fair elections.",
+"effect": "Raises to qualified."
+},
+"SOV-1": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"review_j.py",
+13,
+"if p=='AUTH.SOV':"
+],
+[
+"score_k.py",
+17,
+"if p=='AUTH.SOV':"
+]
+],
+"when": "You say the US may turn down an expansion it never agreed to, and may veto the sharing of oil.",
+"effect": "Replaces the reading of one defining belief."
+},
+"SOV-2": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"score_k.py",
+41,
+"if p=='AUTH.SOV' and yes('W1.a/D07j/consent') and not yes(veto):"
+]
+],
+"when": "You would turn down an expansion, but did not agree with a veto on sharing oil.",
+"effect": "Adds a note. Changes no grade."
+},
+"SOV-3": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"rc2.py",
+14,
+"if p=='AUTH.SOV' and yes('W1.a/D07j/consent') and a.old.get(veto)=='n':"
+]
+],
+"when": "You would turn down an expansion and are neutral on the oil veto.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"SOV-4": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"rc3.py",
+47,
+"if z['show'] and (not no('W1.a/Common/1') or not yes('W1.a/D07/veto-principle')):"
+]
+],
+"when": "You did not reject following the trade rule the US voted against, or did not say a member may refuse a new rule.",
+"effect": "Holds at qualified."
+},
+"SOV-5": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"rc3.py",
+49,
+"if not z['show'] and a.old.get(veto)=='n' and yes('W1.a/D07j/consent') and yes('W1.a/D07/veto-principle') and no('W1.a/Common/1') and not z.get('missing') and not z.get('weak'):"
+]
+],
+"when": "You refuse new obligations and agreed rules, and are neutral on the oil veto.",
+"effect": "Raises to qualified."
+},
+"SOV-6": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"release.py",
+92,
+"if p=='AUTH.SOV' and isof(673,'2') and (yes(670) or yes(672)):"
+]
+],
+"when": "You accept a treaty decision except when a vital interest is at stake, and you support either a right to refuse rules or the oil veto.",
+"effect": "Holds at, or raises to, qualified."
+},
+"SOV-7": {
+"profiles": [
+"AUTH.SOV"
+],
+"at": [
+[
+"engine.py",
+80,
+"elif p=='AUTH.SOV':"
+],
+[
+"engine.py",
+85,
+"if veto!=1:limit('A national veto within delegated powers is unconfirmed.')"
+],
+[
+"engine.py",
+86,
+"elif corroboration!=1:limit('The veto is limited or lacks corroboration.','qualified')"
+]
+],
+"when": "The profile is re-read from two questions: a veto on sharing oil, and whether the US would be bound by a fishing quota. No veto: shared beliefs at most. Veto, but bound or no answer on the quota: qualified.",
+"effect": "Replaces the profile’s beliefs. Lowers or limits."
+},
+"STAND-1": {
+"profiles": [
+"CULT.03"
+],
+"at": [
+[
+"nostand:CULT.03.432",
+null,
+null
+]
+],
+"when": "When you leave the main question blank, “a long-lived custom tells a great deal” counts as support for giving weight to custom.",
+"effect": "A belief counts as supported, not open."
+},
+"STAND-2": {
+"profiles": [
+"CULT.08"
+],
+"at": [
+[
+"nostand:CULT.08.659",
+null,
+null
+]
+],
+"when": "When you leave the main question blank, you support the belief if being born in Ireland is enough to owe its people more help, and your belonging comes at least partly from ties you grew up with.",
+"effect": "A belief counts as supported, not open."
+},
+"STAND-3": {
+"profiles": [
+"CULT.04"
+],
+"at": [
+[
+"nostand:CULT.04.481",
+null,
+null
+]
+],
+"when": "When you leave the main question blank, “government should protect the culture” on a neighboring question counts as half support, and doing nothing on both counts against.",
+"effect": "A belief counts as half supported, not open."
+},
+"STAND-4": {
+"profiles": [
+"OUT.06"
+],
+"at": [
+[
+"nostand:OUT.06.428",
+null,
+null
+]
+],
+"when": "When you leave the main question blank, a duty to preserve inherited institutions counts as half support for protecting land for its traditions.",
+"effect": "A belief counts as half supported, not open."
+},
+"STAND-6": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"nostand:ECON.17.1198",
+null,
+null
+]
+],
+"when": "When you leave the main question blank, several combinations on school funding and income gaps stand in for choosing job training over raising low pay.",
+"effect": "A belief counts as half supported, not open."
+},
+"SUB-1": {
+"profiles": [
+"AUTH.SUB"
+],
+"at": [
+[
+"review_j.py",
+15,
+"if p=='AUTH.SUB':"
+]
+],
+"when": "You would help a struggling town and leave it in charge.",
+"effect": "Sets how one defining belief is read."
+},
+"SUB-2": {
+"profiles": [
+"AUTH.SUB"
+],
+"at": [
+[
+"review_j.py",
+46,
+"if p=='AUTH.SUB' and a.old.get('G1.c/Clarify/1')!='assist':withhold('Missing independent capacity and assistance evidence')"
+]
+],
+"when": "You did not choose “help, while leaving the town in charge”. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"SUB-3": {
+"profiles": [
+"AUTH.SUB"
+],
+"at": [
+[
+"rc2.py",
+28,
+"if p=='AUTH.SUB' and a.old.get('G1.c/Common/1')=='lowest_capable' and a.old.get('G1.c/Clarify/1')=='local' and a.old.get('G1.c/D07b/spillover')=='n':"
+]
+],
+"when": "You prefer the lowest capable level, would leave the town without help, and are neutral on the state stepping in.",
+"effect": "Adds a sentence. Changes no grade."
+},
+"SUB-4": {
+"profiles": [
+"AUTH.SUB"
+],
+"at": [
+[
+"rc1.py",
+26,
+"if p=='AUTH.SUB' and not yes('G1.c/D07b/spillover'):"
+],
+[
+"release.py",
+116,
+"if p=='AUTH.SUB' and show and not yes(470) and isof(468,'1'):"
+]
+],
+"when": "You did not agree that the state may step in when a town’s problem reaches others’ drinking water. A blank counts.",
+"effect": "First holds at qualified, then takes the match away. At most shared beliefs."
+},
+"TC-1": {
+"profiles": [
+"CULT.01"
+],
+"at": [
+[
+"rc3.py",
+53,
+"if p=='CULT.01' and yes('BE-01/D07h/unchosen') and a.old.get('CU-01/Common/1')=='weighed' and yes('CU-01/D07h/presumption') and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('PH-03/Common/2')=='gradual' and a.old.get('PH-07/Common/1')=='reform':"
+]
+],
+"when": "You owe your hometown help first, custom tells you a little, the parade’s history counts, you have a duty to preserve what you inherited, and you want gradual change and reform of institutions.",
+"effect": "Raises to qualified."
+},
+"TC-2": {
+"profiles": [
+"CULT.01"
+],
+"at": [
+[
+"rc4.py",
+71,
+"if a.old.get(keys[0]) in ('strong','weighed') and cases.count('reform')>=2 and 'replace' not in cases:"
+]
+],
+"when": "As TC-1, and you would keep and reform at least two of schools, families and local groups, replace none, and left the question about all of them together blank.",
+"effect": "Raises to qualified."
+},
+"TC-3": {
+"profiles": [
+"CULT.01"
+],
+"at": [
+[
+"rc4.py",
+73,
+"if yes('CU-01/Clarify/1') and a.old.get(keys[1])=='reform':"
+]
+],
+"when": "As TC-1, you think the council must prove its plan is better, you would reform institutions, and you left blank how much a long-lived custom tells you.",
+"effect": "Raises to qualified."
+},
+"TC-4": {
+"profiles": [
+"CULT.01"
+],
+"at": [
+[
+"release.py",
+156,
+"if p=='CULT.01' and isof(356,'12') and yes(360,241) and isof(361,'12') and isof(228,'12') and isof(351,'12') and (isof(214,'1') or isof(215,'2') or yes(357)):"
+]
+],
+"when": "Custom tells you at least a little, the parade’s history counts, you owe your hometown help, you have a duty to preserve, you would not replace institutions, and you like either small steps, phased change or keeping the mediation board.",
+"effect": "Raises to qualified."
+},
+"TEC-1": {
+"profiles": [
+"AUTH.TEC"
+],
+"at": [
+[
+"engine.py",
+72,
+"elif p=='AUTH.TEC':"
+],
+[
+"engine.py",
+75,
+"support=yes(485) and bool(targets)"
+],
+[
+"engine.py",
+78,
+"if support and ans(478)!='experts':t.update(grade='qualified',policy='Expert authority is limited to the named fields.')"
+],
+[
+"engine.py",
+79,
+"elif not support:limit('Expert authority in a specific field is unconfirmed.')"
+]
+],
+"when": "You agree that in at least one area voters and Congress should not be able to overrule specialists, and you give specialists the final say on goals in general (full) or in a named field only (qualified). Otherwise: shared beliefs.",
+"effect": "Replaces the profile’s belief and sets its grade."
+},
+"THEO-1": {
+"profiles": [
+"AUTH.THEO"
+],
+"at": [
+[
+"cal83.py",
+28,
+"if p=='AUTH.THEO' and has(329,'4') and yes(330) and has(333,'2') and has(334,'2'):"
+]
+],
+"when": "You say different authorities should decide different disputes, but enforce religious courts on people who object and protect religious law from ordinary votes.",
+"effect": "Raises to qualified."
+},
+"THEO-2": {
+"profiles": [
+"AUTH.THEO"
+],
+"at": [
+[
+"boundaries.py",
+39,
+"if p=='AUTH.THEO' and a.old.get('C3b.a/Common/1')!='religious':"
+]
+],
+"when": "You did not say the religious authorities’ decision should win when it conflicts with civil law. A blank counts.",
+"effect": "Takes the match away. At most shared beliefs."
+},
+"TRANS-1": {
+"profiles": [
+"ALL"
+],
+"at": [
+[
+"map:EC-01/Common/1",
+null,
+null
+],
+[
+"map:EC-01/Common/2",
+null,
+null
+],
+[
+"map:EC-01/Common/3",
+null,
+null
+],
+[
+"map:EC-01/Common/4",
+null,
+null
+],
+[
+"map:EC-01/Common/5",
+null,
+null
+],
+[
+"map:S5a.a/Common/1",
+null,
+null
+],
+[
+"map:S5a.b/Common/1",
+null,
+null
+],
+[
+"map:EC-22/Common/1",
+null,
+null
+],
+[
+"map:EC-06/D07e/exclusive",
+null,
+null
+],
+[
+"map:EC-10/D07g/priority",
+null,
+null
+],
+[
+"map:EC-24/Clarify/1",
+null,
+null
+],
+[
+"map:EC-26/Common/1",
+null,
+null
+],
+[
+"map:PH-04/Common/1",
+null,
+null
+],
+[
+"map:PH-04/Common/2",
+null,
+null
+],
+[
+"map:BE-14/Common/1",
+null,
+null
+],
+[
+"map:CU-04/D07e/marriage",
+null,
+null
+],
+[
+"map:G1.b.voice/Common/1",
+null,
+null
+],
+[
+"map:G3.a/Explore/1",
+null,
+null
+],
+[
+"map:G5.a/D07i/regular",
+null,
+null
+],
+[
+"map:O5.c/Common/1",
+null,
+null
+],
+[
+"map:SO-03/Clarify/1",
+null,
+null
+],
+[
+"map:SO-08/D08/authority",
+null,
+null
+],
+[
+"map:S3.b/Common/1",
+null,
+null
+],
+[
+"map:S3.b/Clarify/1",
+null,
+null
+],
+[
+"map:S3.e/Repair/sanction-range",
+null,
+null
+],
+[
+"map:W2b.c/P87/purposes",
+null,
+null
+],
+[
+"older.py",
+159,
+"if gap is not None:"
+],
+[
+"older.py",
+163,
+"size = {'more': 'compulsory', 'same': 'compulsory', 'less': 'coexist', 'minimal': 'coexist'}.get(a.get('S1.c/Common/1'))"
+],
+[
+"older.py",
+168,
+"if advice is not None:"
+],
+[
+"older.py",
+173,
+"if any(a.get(s) is not None for s in duty):"
+],
+[
+"older.py",
+177,
+"if isinstance(services, list):"
+],
+[
+"older.py",
+186,
+"if a.get('CU-04/Common/1') == 'support' and a.get('CU-04/D07e/marriage') == 'same':"
+],
+[
+"older.py",
+194,
+"if isinstance(trade, list):"
+]
+],
+"when": "Always. 36 questions have new answers that the old checks do not know. A table says which old answer each one stands for. Example: “only parties that have already shown wide support” is read as “any party may run”.",
+"effect": "Decides what every hand-written check sees."
+},
+"TW-1": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc2c.py",
+12,
+"if a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.old.get('EC-11/D07b/main-guarantor')=='public' and yes('EC-12/Clarify/1') and a.old.get('S5a.a/Common/1')=='open':"
+]
+],
+"when": "All your settled defining beliefs fit and at least half are settled. You want markets, job training over raising pay, government to guarantee services, a job-search duty and open elections.",
+"effect": "Raises to qualified."
+},
+"TW-10": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"score88.py",
+25,
+"if ok and not t.get('weak') and not t.get('direct'):"
+]
+],
+"when": "You want markets, fair chances, mixed providers in health, job search, open elections, and extra help for chosen industries.",
+"effect": "Raises to qualified."
+},
+"TW-2": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc2d.py",
+21,
+"if len(absent)==1 and alternatives[absent[0]][1] and all((a.old[k]==v if v else yes(k)) for k,(v,_) in alternatives.items() if k in a.old):"
+]
+],
+"when": "One of these is blank and related answers stand in for it: markets, job training, government as guarantor.",
+"effect": "Raises to qualified."
+},
+"TW-3": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc4.py",
+46,
+"if p=='ECON.17' and not (has('EC-11/Common/3','2') and has('EC-11/Common/3','3')):"
+]
+],
+"when": "Asked who should operate primary schools, you did not tick both private businesses and nonprofits.",
+"effect": "Holds at qualified."
+},
+"TW-4": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"draft08.py",
+51,
+"if all(v(k) in ('oppose','neither') for k in ('health','school')):return hold('Rejects public funding or outside provision across both services.')"
+],
+[
+"draft08.py",
+52,
+"if v('health')!='both' or v('school')!='both':return limit('Publicly funded delivery through both kinds of outside providers is not confirmed across services.')"
+]
+],
+"when": "If you were asked either question, you must answer “businesses and nonprofits” for both health care and schools. Anything else limits the match; rejecting both ends it.",
+"effect": "Holds at qualified, or takes the match away."
+},
+"TW-5": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc4.py",
+86,
+"if 'EC-12/Clarify/1' not in a.old:return qualify('Selects job search as a condition, but the cash-assistance case is unobserved.',['EC-12/Clarify/1'])"
+]
+],
+"when": "You tick job search as a condition for aid, want markets, job training and open elections, and left the case question blank.",
+"effect": "Raises to qualified."
+},
+"TW-6": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc4.py",
+87,
+"if yes('EC-12/Clarify/1') and has('EC-11/Common/3','2') and has('EC-11/Common/3','3'):"
+]
+],
+"when": "As TW-5, with the case answered, both kinds of schools ticked, and the health provider question blank.",
+"effect": "Raises to qualified."
+},
+"TW-7": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"repair07.py",
+38,
+"if model.evidence(base['ECON.17.1198'],a)[0]==1:"
+]
+],
+"when": "You left the choice between job training and raising pay blank, and other answers point to open chances.",
+"effect": "The belief counts as half supported."
+},
+"TW-8": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"rc4b.py",
+51,
+"if yes('EC-10/D07g/priority') and yes('EC-10/Common/3') and yes('EC-08/Common/1') and tick('EC-11/Clarify/1','public'):"
+],
+[
+"rc4b.py",
+53,
+"if a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and a.old.get('EC-10/D07b/main-aim')=='chances' and yes('EC-10/Common/3'):"
+]
+],
+"when": "You left one of the two blank, and other answers on bicycles, schools, medical care and job search point the same way.",
+"effect": "Raises to qualified."
+},
+"TW-9": {
+"profiles": [
+"ECON.17"
+],
+"at": [
+[
+"release.py",
+173,
+"if p=='ECON.17' and isof(62,'1') and isof(74,'3') and yes(70,76,87) and democracy and isof(84,'1') and isof(85,'1') and tick(77,'1'):"
+]
+],
+"when": "You want markets, fair chances, job training, job search, both kinds of providers in both services, and open elections.",
+"effect": "Raises to qualified."
+},
+"VM-1": {
+"profiles": [
+"OUT.15"
+],
+"at": [
+[
+"rc4b.py",
+30,
+"if p=='OUT.15' and yes('PH-02/D07/values-conflict') and a.old.get('PH-02/Common/1')=='harmony':"
+]
+],
+"when": "You say freedom, fairness and security never truly clash once understood, and also that they sometimes truly clash.",
+"effect": "Holds at qualified."
+},
+"VP-1": {
+"profiles": [
+"OUT.14"
+],
+"at": [
+[
+"review_j.py",
+19,
+"if p=='OUT.14':ids.remove('OUT.14.658')"
+]
+],
+"when": "Always.",
+"effect": "Removes an older belief from the profile."
+}
+}
+}

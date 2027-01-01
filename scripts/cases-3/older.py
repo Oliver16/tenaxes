@@ -69,7 +69,9 @@ def quiet(a):
     for slot, value in a.items():
         none = (*(NO_POSITION if slot not in DEFINITE_OTHER else ('n',)), *MORE_NO_POSITION.get(slot, ()))
         if isinstance(value, list):
-            value = [v for v in value if v not in none] or 'skip'
+            kept = [v for v in value if v not in none]
+            # On import limits, "defense and some other reason" is not defense alone, and some rules ask for defense alone.
+            value = (value if slot == 'EC-18/Common/1' else kept) if kept else 'skip'
         elif value in none:
             value = 'skip'
         # No answer, "not sure", a skip and an answer without a position are one and the same from here on.

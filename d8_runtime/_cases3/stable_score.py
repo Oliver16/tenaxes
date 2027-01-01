@@ -68,7 +68,7 @@ def score(p,a,order=None,explain=False,*,newkeys=newkeys,caps=caps):
     anchor=any(newkeys[i]['quality']=='full' and seen[i][0]==1 for i in tiers['Core'])
     paired=any(newkeys[i]['family']!=newkeys[j]['family'] and seen[i][1].isdisjoint(seen[j][1])
                for i in weak for j in weak if i in tiers['Core'] and j in tiers['Core'])
-    missing=[i for i in model.required.get(p,[]) if seen[i][0]!=1]
+    missing=[i for i in model.required.get(p,[]) if seen[i][0] not in (1,None)]
     if p=='AUTH.CL' and (model.direction(model.observe(a,591))==1 or model.observe(a,218)=='monopoly'
         or model.observe(a,219)=='closed' or model.observe(a,220)=='block'):direct.append('closed competition')
     trad=p in signatures

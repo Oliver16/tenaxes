@@ -49,7 +49,7 @@ def score(p,a,prior=None):
   if p=='ECON.11' and slots['title'] in a.old and v('title')!='community':return limit('Worker control is distinct from legal ownership by the wider community.')
   if p=='ECON.17' and any(slots[k] in a.old for k in ('health','school')):
    if all(v(k) in ('oppose','neither') for k in ('health','school')):return hold('Rejects public funding or outside provision across both services.')
-   if v('health')!='both' or v('school')!='both':return limit('Publicly funded delivery through both kinds of outside providers is not confirmed across services.')
+   if v('health') not in (None,'both') or v('school') not in (None,'both'):return limit('Publicly funded delivery through both kinds of outside providers is not confirmed across services.')
   if p=='AUTH.LL' and v('value') in ('loss','user'):return limit('Equal resource claims are constrained by the proposed distribution of rental value.')
   if p=='AUTH.ABS' and v('royal') in ('court','legislature','shared','other'):return hold('Another authority can prevent the monarch from having final power.')
   if p=='AUTH.INT' and v('delegated')=='refuse':return hold('Rejects binding decisions even within a delegated domain.')
@@ -85,7 +85,7 @@ def score(p,a,prior=None):
  if p=='OUT.02' and yes('EN-03/Clarify/1','EN-03/Repair/species-standing','EN-03/Common/2','EN-04/D07/vital-needs') and no('EN-03/Repair/humans-only') and get('EN-09/Common/2')=='means' and get('EN-09/Common/1') in ('steady','reduce') and v('habitat')!='yes':
   return qualify('Affirms intrinsic standing across ecological levels while accepting growth as a means.')
  if p=='OUT.05' and get('EN-08/D07/main-approach')==get('EN-08/Clarify/1')=='managed' and tick('EN-05/Common/1','future'):
-  if get('EN-08/Common/1')=='set_aside' and tick('EN-05/Common/1','present'):return qualify('Prefers managed use in general but preservation in the public forest case.',tension=['OUT.05.393'])
+  if tick('EN-05/Common/1','present'):return qualify('Prefers managed use in general but preservation in the public forest case.',tension=['OUT.05.393'])
   if get('EN-08/Common/1')=='managed' and not tick('EN-05/Common/1','present'):return qualify('Managed use and future beneficiaries confirmed. Duties to present users remain open.')
  if p=='AUTH.SL' and get('S4.c/Common/1')=='protected' and yes('S1.e/Common/2') and z['extra']>=3:
   if yes('S1.e/D07b/freedom-default') and get('S1.e/D07i/public-duty')=='n' and z['wider']>=.6:

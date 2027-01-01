@@ -40,7 +40,7 @@ def score_k(p,a):
  def yes(k):return a.old.get(k) in ('a','sa')
  if p=='AUTH.SOV' and yes('W1.a/D07j/consent') and not yes(veto):
   z['scope_notes'].append('Reserves consent on additional commitments. No general veto inferred.')
- if p=='AUTH.ABS' and a.old.get(court) not in ('d','sd'):limit('No explicit rejection of independent judicial review of a monarch',True)
+ if p=='AUTH.ABS' and a.old.get(court) in ('a','sa'):limit('No explicit rejection of independent judicial review of a monarch',True)
  if p=='CULT.03':
   if a.old.get('PH-07/D07k/continuity') in ('sd','d'):
    z['flags'].append('Rejects continuity for social reform')

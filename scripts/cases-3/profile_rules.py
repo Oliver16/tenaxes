@@ -23,6 +23,7 @@ CATALOG = read('src/lib/d8/cases-3-catalog.json')
 TABLES = read('src/app/d8/reconcile-cases-3.json')
 READINGS = read('src/app/d8/readings-cases-3.json')
 NOTES = read('scripts/cases-3/profile-notes.json')
+REVIEW = read('scripts/cases-3/check-review.json')['checks']
 KINDS = read('scripts/cases-3/belief-kinds.json')
 MODE = read('scripts/cases-3/settings.json')['defining']
 plain = lambda s: ' '.join((s or '').replace('**', '').split())
@@ -59,7 +60,7 @@ GENERAL = [
     'The steps run in this order. First the older general test and the older checks, which can raise a profile to a qualified match or take a match away. Then the rules on defining beliefs. Last the step across profiles, which only ever lowers a result.',
     'Each belief is supported, opposed, both, or open. “Not sure”, a skip, and a question never shown all leave it open. None of them counts against a profile.',
 'Each defining belief is marked irreducible or application. Nobody who rejects an irreducible belief holds the view. An application is a case or a consequence that most holders accept.',
-    'A full match needs every irreducible belief supported and none opposed. It must also rest on at least three separate answers among the irreducible beliefs, the applications, and the answers that set a holder apart. One open irreducible belief makes the profile a qualified match at most, and the card names it. One opposed irreducible belief leaves shared beliefs at most.',
+    'A full match needs every irreducible belief supported and none opposed. It must also rest on at least three separate answers among the irreducible beliefs, the applications, and the answers that set a holder apart. One open irreducible belief makes the profile a qualified match at most, and the card names it. One opposed irreducible belief leaves shared beliefs at most. So does leaving as many of them open as are supported, or leaving one open while disagreeing with an application.',
     'Disagreeing with an application lowers a full match to qualified, and the card names it. Leaving one open costs nothing, as long as three other answers support the view. Where the survey asks fewer than three questions about a view, it stops at a qualified match.',
     'The older general test for a tradition: at least half of the defining evidence is settled and at least 65 percent of it is in favor, at least a quarter of the common beliefs are supported, at least half of the settled common evidence is in favor, and answers beyond the defining ones come from at least two more questions. For a full match, 85 percent of the defining evidence and 65 percent of the common evidence must be in favor.',
     'The older general test for every other kind: at least 60 percent of the defining evidence is settled and at least 75 percent of it is in favor. A profile with very few beliefs may pass with half settled if all of it is in favor.',
@@ -154,6 +155,22 @@ def record(p, words):
             'doubts': NOTES['doubts'].get(p, []) + found_doubts(defining, special, p in words['rebuilt'].RULES)}
 
 
+def moved():
+    """(file, line at the review) -> the line now: the same code, nearest to where it was."""
+    out = {}
+    for x in REVIEW.values():
+        for f, line, code in x['at']:
+            if line and (ROOT / 'd8_runtime/_cases3' / f).exists():
+                text = (ROOT / 'd8_runtime/_cases3' / f).read_text(encoding='utf-8').split('\n')
+                same = [n for n, t in enumerate(text, 1) if t.strip() == code]
+                out[f, line] = min(same, key=lambda n: abs(n - line)) if same else line
+    return out
+
+
+MOVED = moved()
+everywhere = lambda profile, start='': [{'review_id': k, 'when': x['when'], 'effect': x['effect'], 'where': '; '.join(f for f, _, _ in x['at'])} for k, x in REVIEW.items() if profile in x['profiles'] and k.startswith(start)]
+
+
 def found_doubts(defining, special, rebuilt):
     """What a reader could hold against a test, as far as the tables themselves show it."""
     out = []
@@ -204,7 +221,7 @@ def build():
         elif p != 'AUTH.RAC':
             out += [{'when': 'an irreducible belief is opposed', 'effect': 'At most shared beliefs.', 'where': 'the last check of the scorer'},
                     {'when': 'an irreducible belief is unsettled', 'effect': 'At most a qualified match. The card names the belief and the question that would settle it.', 'where': 'the step across profiles'},
-                    {'when': 'an older route gives a qualified match although no inherited defining belief is supported', 'effect': 'Narrow finding.', 'where': 'the last check of the scorer'}]
+                    {'when': 'no more irreducible beliefs are supported than are open, or one is open and a usual case is opposed', 'effect': 'No match, whatever an older route gives. At most shared beliefs.', 'where': 'the last check of the scorer', 'review_ids': ['END-2']}]
         return out
     def signature(p):
         out = []
@@ -245,12 +262,26 @@ def build():
             if line:
                 seen[f] = seen.get(f, 0) + 1
                 x['id'] = f'{p}/{f}/{seen[f]}'
+        # The review of these checks has ids of its own. Each is on the entry for the same lines, and what the reader of the code
+        # does not see, such as averages and swapped beliefs, is added in the review's own words.
+        joined = set()
+        for name_, x in REVIEW.items():
+            if p not in x['profiles'] and x['profiles']:
+                continue
+            for f, line, _ in x['at']:
+                now = MOVED.get((f, line)) if line else None
+                near = [e for e in row['special'] if now and 'id' in e and e['where'].startswith(f + ':') and now - 1 <= int(e['where'].split(':')[1]) <= now + 3]
+                for e in near[:1] or []:
+                    e.setdefault('review_ids', []).append(name_) if name_ not in e.get('review_ids', []) else None
+                    joined.add(name_)
+            if name_ not in joined and p in x['profiles']:
+                row['special'].append({'when': x['when'], 'effect': x['effect'], 'where': '; '.join(f'{f}:{MOVED.get((f, l), l)}' if l else f for f, l, _ in x['at']), 'review_ids': [name_]})
     return rows
 
 
 if __name__ == '__main__':
     assert MODE == 'irreducible-plus-evidence', 'The sentences on what a full match needs are written for that mode'
-    text = json.dumps({'note': 'Written by scripts/cases-3/profile_rules.py from the scorer. Do not edit.', 'general': GENERAL, 'profiles': build()}, ensure_ascii=False, indent=1) + '\n'
+    text = json.dumps({'note': 'Written by scripts/cases-3/profile_rules.py from the scorer. Do not edit.', 'general': GENERAL, 'checks_on_every_profile': everywhere('ALL'), 'checks_that_no_longer_run': everywhere('SOC.03', 'PRR-') + everywhere('OUT.09', 'RAD-'), 'profiles': build()}, ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:
             sys.exit('profile-rules.json is out of date. Run scripts/cases-3/profile_rules.py')

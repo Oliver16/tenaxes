@@ -20,13 +20,13 @@ def score_final(p,a):
  if p=='OUT.03':
   if no('EN-09/D07/production-limit') and a.old.get('EN-09/Common/1')=='growth':
    return change('Supports greater production and rejects ecological output limits despite social ownership.',False)
-  if not yes('EN-09/D07/production-limit') or a.old.get('EN-06/Common/1') not in ('joint','central'):
+  if no('EN-09/D07/production-limit') or a.old.get('EN-06/Common/1') not in (None,'joint','central'):
    return change('Ecological limits and ecology as an organizing aim are not both confirmed.')
  if p=='ECON.04':
   main=a.old.get('EC-24/D07b/main-route')
   if main=='direct' and a.old.get('EC-11/D07b/main-guarantor') in ('mutual','private') and a.old.get('S1.f/Common/1')=='no_functions':
    return change('Prefers workplace takeover without government action and a nonstate guarantor of services. Electoral change is unconfirmed.',False)
-  if main not in ('elected','shared','unions','alternatives') or a.old.get('EC-11/D07b/main-guarantor')!='public' or a.old.get('S6.a/Repair/preferred-route')=='other':
+  if main not in (None,'elected','shared','unions','alternatives') or a.old.get('EC-11/D07b/main-guarantor') not in (None,'public') or a.old.get('S6.a/Repair/preferred-route')=='other':
    return change('Social ownership and open elections supported, but electoral reform or a public guarantee of services is not the clear priority.')
  if p=='OUT.08' and a.old.get('PH-03/Common/2')=='rapid':
   return change('Supports small, correctable steps but favors rapid implementation once decided.')

@@ -16,15 +16,15 @@ def boundary(p,a):
  election='S5a.a/Common/1'
  rival='S5a.a/D08b/rivals'
  if p in ('AUTH.RD','SOC.04','ECON.03'):
-  if a.old.get(election)!='open' and not (a.old.get(election) in (None,'other','skip','unsure') and a.old.get(rival)=='yes'):
+  if (election in a.old or rival in a.old) and a.old.get(election)!='open' and not (a.old.get(election) in (None,'other','skip','unsure') and a.old.get(rival) in (None,'yes','nonparty')):
    return 'Open competition for government is unconfirmed. Other shared commitments remain visible.',[election,rival]
  if p=='AUTH.RD':
   law,goals='G5.a/Common/1','G4a.a/Common/1'
-  if a.old.get(law) not in ('some_binding','advisory','representatives','concurrent') and a.old.get(goals)!='representatives':
+  if law in a.old and goals in a.old and a.old.get(law) not in ('some_binding','advisory','representatives','concurrent') and a.old.get(goals)!='representatives':
    return 'The answers do not establish an ordinary lawmaking role for elected representatives.',[law,goals]
  if p=='CULT.02':
   reason,benefit='CU-01/D07b/main-reason','CU-01/Explore/1'
-  if not yes(benefit) and a.old.get(reason)!='freedom':
+  if no(benefit) and a.old.get(reason)!='freedom':
    return 'The answers do not establish that inherited institutions protect freedom.',[benefit,reason]
  if p=='ECON.06' and a.old.get('S1.c/Common/1') in ('coexist','compulsory'):
   return 'The proposed end state retains compulsory government power.', ['S1.c/D08/state']
@@ -34,8 +34,8 @@ def boundary(p,a):
    return 'Ecological priorities are shared. Narrowing economic gaps is opposed on one measure and supported on neither.',gaps
  if p=='OUT.03':
   aim,ownership='EN-06/Common/1','EN-07.N/Common/1'
-  if a.old.get(aim) not in ('central','joint') and not yes(ownership):
+  if a.old.get(aim) not in (None,'central','joint') and no(ownership):
    return 'The answers do not connect social ownership with an organizing ecological goal.',[aim,ownership]
- if p=='AUTH.THEO' and a.old.get('C3b.a/Common/1')!='religious':
+ if p=='AUTH.THEO' and a.old.get('C3b.a/Common/1') not in (None,'religious'):
   return 'Religious jurisdiction alone does not establish religious supremacy over civil law.',['C3b.a/Common/1']
  return None

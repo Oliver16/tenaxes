@@ -38,8 +38,9 @@ def evaluate(p,a,*,legacy=False,adjust=None):
   if i in keys:keys[i]=dict(keys[i],**edit)
  if not any(keys[i]['role']=='Core' for i in ids):return dict(show=False,label='pending evidence')
  z=st.score(p,a,order=ids,newkeys=keys)
- missing=[i for i in required.get(p,[]) if not (legacy and i in new_rules) and (i not in ids or model.evidence(keys[i],a)[0]!=1)]
- if p=='CULT.08' and not any(keys[i]['role']=='Typical' and model.evidence(keys[i],a)[0]==1 for i in ids):missing.append('independent support')
+ missing=[i for i in required.get(p,[]) if not (legacy and i in new_rules) and (i in ids and model.evidence(keys[i],a)[0] not in (1,None))]
+ common=[model.evidence(keys[i],a)[0] for i in ids if keys[i]['role']=='Typical']
+ if p=='CULT.08' and 1 not in common and 0 in common:missing.append('independent support')
  if p=='SOC.03':missing.append('unmeasured defining beliefs')
  if p=='SOC.01':z['context_only']=a.old.get('SO-12/D07i/custom')
  if missing:

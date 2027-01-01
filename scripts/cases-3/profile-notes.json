@@ -2143,8 +2143,8 @@
   }
  },
  "doubts": {
-  "AUTH.CL": [
-   "An older check is meant to rule this profile out when elections are closed. Three of its four question numbers now point to other questions, so it only acts on police searching homes without a reason. Closed elections are still caught by a later check."
+  "AUTH.INT": [
+   "Saying that the US should not have to follow a trade rule it voted against leaves the belief on joint decisions open. It does not count against it, although the belief says the opposite."
   ],
   "AUTH.FAS": [
    "The belief on sacrifice and struggle among the common beliefs rests on a page that could not be reopened. It is marked provisional."
@@ -2159,7 +2159,7 @@
    "This is a finding. It describes a system a person defends, and few people would put it in these words. The same answers support both of its beliefs."
   ],
   "AUTH.RAC": [
-   "Any one of its three answers is enough to show this finding, unless the person also says that every human being has the same moral worth."
+   "Either of its two answers is enough to show this finding, unless the person also says that every human being has the same moral worth."
   ],
   "AUTH.POP": [
    "The belief that the people’s will should direct government is read from one case, about a senator and a bill the state’s voters want."
@@ -2191,12 +2191,12 @@
    "effect": "Starts from no finding. The next check can show it."
   },
   "AUTH.RAC rc1.py": {
-   "when": "the person agrees that members of some racial groups are worth more as human beings, or disagrees that citizens should have equal voting rights regardless of race, or disagrees that people under the same threat should get equal police protection regardless of race",
-   "effect": "The finding is shown. Any one of the three is enough."
+   "when": "the person agrees that members of some racial groups are worth more as human beings, or disagrees that citizens should have equal voting rights regardless of race",
+   "effect": "The finding is shown. Either one is enough."
   },
   "AUTH.RAC build.py": {
    "when": "always",
-   "effect": "Records which of the three statements led to the finding. It changes no grade."
+   "effect": "Records which statement led to the finding. It changes no grade."
   },
   "AUTH.RAC stable_score.py": {
    "when": "always",

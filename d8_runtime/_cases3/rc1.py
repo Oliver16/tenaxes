@@ -10,7 +10,7 @@ def score_rc(p,a,baseline=None):
  yes=lambda s:a.old.get(s) in ('sa','a')
  no=lambda s:a.old.get(s) in ('sd','d')
  if p=='AUTH.RAC':
-  items={'C4a.a/Common/1':yes,'C4a.b/Common/1':no,'C4a.b/Explore/1':no}
+  items={'C4a.a/Common/1':yes,'C4a.b/Common/1':no}
   signals=[k for k,test in items.items() if test(k)]
   z.update(show=bool(signals),signals=signals,label='specific finding' if signals else 'no finding')
  if p=='SOC.03':
@@ -23,9 +23,9 @@ def score_rc(p,a,baseline=None):
  if z['show']:
   if p=='AUTH.SL' and (yes('S4.b/Common/1/Detail') or a.old.get('S4.c/Common/1') in ('restricted','conformity')):
    flags.append('Moral restrictions on harmless choices limit practical freedom')
-  if p=='AUTH.SUB' and not yes('G1.c/D07b/spillover'):
+  if p=='AUTH.SUB' and no('G1.c/D07b/spillover'):
    reasons.append('Local assistance supported. Regional spillover authority not established.')
-  if p=='CULT.03' and not yes('CU-10/Common/1') and not yes('BE-01/D07h/unchosen'):
+  if p=='CULT.03' and no('CU-10/Common/1') and no('BE-01/D07h/unchosen'):
    reasons.append('Unity supported without independent evidence of special social duties')
   if flags or z.get('weak') or reasons:
    if z['label'] not in ('specific finding','shared outlook'):z['label']='qualified'

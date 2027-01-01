@@ -54,13 +54,14 @@ def repair(p,a,t,rules):
  if p=='AUTH.REP':
   show('Private dependence',552);show('Public redress',643,640)
   private=yes(552);public=yes(643) and ans(640)=='accessible'
-  if not (yes(548) and (private or public)):limit('Freedom from arbitrary power lacks independent confirmation in practice.')
+  if no(548) or (no(552) and (no(643) or ans(640) not in (None,'accessible'))):limit('Freedom from arbitrary power lacks independent confirmation in practice.')
   elif no(552) or no(643) or ans(640)=='none':limit('Private and public safeguards differ.','qualified')
  elif p=='AUTH.CIV':
   show('Press and association',577,581,582);show('Detention',584,586,587);show('Search',588,591)
   detention=all(yes(n) for n in (584,586,587))
   search=all(ans(n) in ('preventive','prohibited','suspicion') for n in (588,591))
-  if not (detention or search):limit('Speech protection lacks independent support from detention review or search safeguards.')
+  against=[any(no(n) for n in (584,586,587)),any(ans(n) not in (None,'preventive','prohibited','suspicion') for n in (588,591))]
+  if all(against):limit('Speech protection lacks independent support from detention review or search safeguards.')
   elif any(no(n) for n in (584,586,587)) or any(ans(n)=='unrestricted' for n in (588,591)):limit('Coercion safeguards differ across cases.','qualified')
  elif p=='OUT.10':
   ends=[n for n in (221,223) if ans(n)=='replace']
@@ -83,15 +84,15 @@ def repair(p,a,t,rules):
   replace('National veto within delegated powers',[(672,veto),(673,corroboration if veto is not None else None)],'A veto within an agreement is distinct from consent to join it.')
   show('Consent to new obligations',671);show('Unilateral refusal',670);show('Delegated powers',672,673)
   if veto!=1:limit('A national veto within delegated powers is unconfirmed.')
-  elif corroboration!=1:limit('The veto is limited or lacks corroboration.','qualified')
+  elif corroboration==-1:limit('The veto is limited or lacks corroboration.','qualified')
  elif p=='AUTH.INT':
-  delegation={'bind':1,'vital':1,'refuse':-1}.get(ans(673))
+  delegation={'bind':1,'refuse':-1}.get(ans(673))
   court={'tribunal':1,'advisory':-1,'national':-1}.get(ans(674))
   support=1 in (delegation,court)
   replace('Binding delegated decisions or adjudication',[(673,delegation if delegation==1 or not support else None),(674,court if court==1 or not support else None)],'Either branch can establish acceptance. Other domains remain visible separately.')
   show('Delegation',673);show('Adjudication',674);show('Trade and pollution',668,669)
   if not support:limit('Domain-specific support alone does not establish binding delegation.')
-  elif ans(673)!='bind' or court!=1 or no(668) or no(669):limit('Delegation is limited by domain, reserved interests or dispute procedure.','qualified')
+  elif ans(673) not in (None,'bind') or court==-1 or no(668) or no(669):limit('Delegation is limited by domain, reserved interests or dispute procedure.','qualified')
  elif p=='AUTH.PH':
   # Law as such creates no duty, and no government has the right to be obeyed: either none can, or none today does.
   law={'no':1,'always':-1,'limits':-1}.get(ans(535))
@@ -106,7 +107,7 @@ def repair(p,a,t,rules):
   else:limit('This view has two parts: that the law as such creates no duty, and that no government has a right to be obeyed. Your answers do not settle both yet.')
  elif p=='AUTH.RES':
   show('Acceptable purposes',701);show('Justification',697)
-  if not yes(697) or ans(701)=='broad':limit('A high burden of proof alone does not imply narrow purposes for force.')
+  if no(697) or ans(701)=='broad':limit('A high burden of proof alone does not imply narrow purposes for force.')
  if t['grade'] in ('full','qualified') and t['Core'] is None and p in ('AUTH.TEC','AUTH.INT','AUTH.SOV','AUTH.PH'):
   limit('Evidence is insufficient for a broad reading.')
  return t,rules
