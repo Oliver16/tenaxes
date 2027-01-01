@@ -142,7 +142,6 @@ export function buildFindingsEvidence(
   }
 
   for (const row of D.rv['01']) {
-    if (candidates.tradeoffs.length >= 5) break
     const refs = [answerRef(row.left.slot), answerRef(row.right.slot)]
     if (!refs[0] || !refs[1] || refs[0] === refs[1]) continue
     const id = 'case:' + row.left.slot + '|' + row.right.slot
@@ -152,11 +151,11 @@ export function buildFindingsEvidence(
 
   for (const grade of shownGrades) {
     for (const [id, name] of Object.entries(catalog.names)) {
-      if (candidates.profiles.length >= 5) break
       const row = displayed[id] as DisplayedProfile | undefined
       if (row?.kind !== 'profile' || row.grade !== grade || !Array.isArray(row.evidence)) continue
       const core = row.evidence.filter(item => item?.role === 'Core' && item.slot && typeof item.value === 'number' && isOpinion(answers[item.slot]))
       const positive = core.find(item => item.value! > 0)?.slot
+      if (!positive) continue
       const negative = core.find(item => item.value! < 0)?.slot
       const slots = [...new Set([positive, negative].filter((slot): slot is string => !!slot))]
       if (!slots.length) continue

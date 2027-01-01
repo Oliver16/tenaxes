@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { enabled, reply, failure } from '@/lib/d8/server'
 import { fetchResult } from '@/lib/d8/storage'
 import { supabaseAdmin as db } from '@/lib/supabase-admin'
-import { accept, prepare, generate, requestSchema, rubric, type Dive } from '@/lib/d8/deep-dive'
+import { accept, prepare, generate, requestSchema, rubric, sections, type Dive } from '@/lib/d8/deep-dive'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -14,7 +14,7 @@ function model() {
     : ''
 }
 function view(history: Dive[]) {
-  return reply({ available: Boolean(model()), revision: history.length, history, rubric })
+  return reply({ available: Boolean(model()), revision: history.length, history, rubric, sections })
 }
 async function handle(req: Request, { params: { sessionId: id } }: Context, method: string) {
   if (!enabled()) return failure('unavailable', 404)
@@ -61,8 +61,11 @@ async function handle(req: Request, { params: { sessionId: id } }: Context, meth
       return failure('unknown_question', 400)
     if (previous && previous.questions.every((q) => previous.replies[q.id] === replies[q.id]))
       return view(history)
-    const packet = prepare(result, previous, replies)
-    if (new Set(packet.sources.filter((s) => s.kind === 'answer').map((s) => s.topic)).size < 2)
+    const packet = prepare(result, previous, replies, history[0])
+    if (
+      packet.mode === 'initial' &&
+      new Set(packet.sources.filter((s) => s.kind === 'answer').map((s) => s.topic)).size < 2
+    )
       return failure('insufficient_evidence', 422)
     const token = randomUUID()
     const reserve = await db.rpc('d8_reserve_dive', { p_id: id, p_revision: revision, p_lease: token })

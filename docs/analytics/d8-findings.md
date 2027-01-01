@@ -2,9 +2,11 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
+See [the six-section UI contract](deep-dive-claude.md) and [the paired example](deep-dive-sample.json).
+
 ## What should a reader learn?
 
-Aim for a 20-second first read with an expandable evidence trail. Use plain English, second person and at most three genuinely different findings. Each one should change what the reader understands about the combination of answers. A list of top matches adds little to the existing results.
+Aim for a 20-second first read with an expandable evidence trail. Use plain English, second person and as many distinct, well-supported findings as the evidence warrants. Each one should change what the reader understands about the combination of answers. A list of top matches adds little to the existing results.
 
 | Reader question | Evidence required | Reject |
 |---|---|---|
@@ -21,7 +23,7 @@ Show evidence coverage separately. A skipped item, a recorded “Not sure”, a 
 
 1. Show an owner-only preview of the categories being sent. Explain that positions may reveal political opinions and identify OpenAI as processor. Obtain explicit opt-in on the private results page. No automatic reports on submit, comparison, admin view or link access.
 2. Verify result ownership on the server. Reconstruct the correct edition, route, presentation and carries. Use the existing scorer and display rules as the authority. Traverse the whole genome locally. Minimize the provider input to vetted evidence, including contrary evidence where available. Strip identifiers, links, timestamps, exact order, raw answer maps and free text.
-3. Reuse the legacy OpenAI provider's Responses API transport, strict schema, cancellation, usage limits and store=false setting with a D8-specific adapter. Select evidence locally, then request one short reading with optional questions and validated references. Bind every reference to the current evidence packet. Never let the model change scores, fill gaps or alter survey content.
+3. Reuse the legacy OpenAI provider's Responses API transport, strict schema, cancellation, usage limits and store=false setting with a D8-specific adapter. Select evidence locally, then request the five grouped readings and linked optional questions. For each changed nonblank reply, send only the baseline finding, its sources, the question and the current reply. Keep all unrelated readings identical. Clearing a reply restores its initial finding locally. Bind every reference to the current evidence packet. Never let the model change scores, fill gaps or alter survey content.
 4. Render readable source labels and the actual selected positions locally. Let the reader open both sides of a tension. Clarification is optional and affects only the interpretation. Permit declining, deleting or retrying without losing a prior accepted report. Block concurrent duplicate billing. Invalidate on answer, edition, presentation, rubric or model change.
 5. Keep outputs private and separate from the administrative dashboard. Log status, duration, usage and version only. Before persisting reports, implement owner-only access, deletion on result deletion and a clear retention policy.
 

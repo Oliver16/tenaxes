@@ -73,29 +73,32 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     assert.ok(!request.input.includes(sessionId))
     const packet = JSON.parse(request.input)
     const primary = packet.sources.find((x) => x.kind === 'answer')
-    const other = packet.sources.find((x) => x.kind === 'answer' && x.topic !== primary.topic)
-    const support = [
-      primary.id,
-      other.id,
-      ...packet.sources.filter((x) => x.kind === 'reply').map((x) => x.id),
-    ]
-    const answer = {
-      findings: [
-        {
-          kind: 'pattern',
-          title: 'Test reading',
-          reading: 'Test summary',
-          support: bad ? ['fake'] : support,
-          counter: [],
-        },
-      ],
-      questions: packet.refinement
-        ? []
-        : [primary, other].map((x, i) => ({
-            text: 'Which condition matters for case ' + i + '?',
-            why: 'Test the scope',
-            refs: [x.id],
-          })),
+    const other = packet.sources.find((x) => x.kind === 'answer' && x.topic !== primary?.topic)
+    let answer
+    if (packet.finding) {
+      assert.deepEqual(Object.keys(packet).sort(), ['finding', 'question', 'reply', 'sources'])
+      assert.equal(packet.finding.id, packet.question.findingId)
+      assert.ok(packet.sources.every((s) => packet.question.refs.includes(s.id)))
+      answer = { title: 'Revised', reading: packet.reply, ...(bad ? { id: 'unrelated' } : {}) }
+    } else {
+      const make = (i) => ({
+        title: 'Finding ' + i,
+        reading: 'Original ' + i,
+        support: [primary.id, other.id],
+        counter: [],
+        question:
+          i === 2 || i === 3
+            ? { text: 'Which condition matters for case ' + i + '?', why: 'Test scope' }
+            : null,
+      })
+      const profile = packet.candidates.profiles[0]
+      answer = {
+        philosophy: [make(1)],
+        principles: [make(2), make(3)],
+        tensions: [make(4)],
+        convention: [make(5)],
+        relationships: [{ ...make(6), support: profile.citations }],
+      }
     }
     return Response.json({
       object: 'response',
@@ -131,8 +134,33 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.deepEqual(state.history[0].replies, {})
   assert.deepEqual(state.history[1].replies, second.replies)
   assert.equal((await call('POST', { ...second, revision: 2 })).status, 200)
-  assert.equal(calls, 3)
-  assert.equal((await call('POST', { ...second, revision: 2, replies: { q1: 'Revised' } })).status, 200)
+  assert.equal(calls, 5)
+  const [original, updated] = state.history
+  assert.equal(original.findings.length, 6)
+  assert.equal(new Set(original.findings.map((f) => f.id)).size, 6)
+  assert.deepEqual(updated.questions, original.questions)
+  assert.deepEqual(
+    updated.changedIds,
+    original.questions.map((q) => q.findingId),
+  )
+  for (const f of original.findings)
+    if (!updated.changedIds.includes(f.id))
+      assert.deepEqual(
+        updated.findings.find((x) => x.id === f.id),
+        f,
+      )
+  assert.equal(
+    (await call('POST', { ...second, revision: 2, replies: { q1: 'Edited', q2: 'Context two' } })).status,
+    200,
+  )
+  assert.equal(calls, 6)
+  assert.deepEqual(state.history[2].changedIds, [original.questions[0].findingId])
+  assert.deepEqual(state.history[2].findings[2], updated.findings[2])
+  assert.equal((await call('POST', { ...first, revision: 3 })).status, 200)
+  assert.equal(calls, 6)
+  assert.deepEqual(state.history[3].findings, original.findings)
+  assert.deepEqual(state.history[3].sources, original.sources)
+  assert.equal((await call('POST', { ...second, revision: 4, replies: { q1: 'Revised' } })).status, 200)
   assert.equal((await call('GET')).headers.get('cache-control'), 'private, no-store')
   assert.equal((await call('DELETE')).status, 200)
   assert.deepEqual(state.history, [])
