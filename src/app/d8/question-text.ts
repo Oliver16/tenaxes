@@ -21,3 +21,14 @@ export function resultQuestions(bank: Bank, grids: readonly Grid[]): Bank {
     options: Object.fromEntries(Object.entries(q.options).map(([code, label]) => [code, answerText(label)])),
   }])) as Bank
 }
+
+const sentences = (text: string) => text.replace(/\*\*/g, '').replace(/([.?!]["”’]?) (?=[A-Z“"])/g, '$1\n').replace(/U\.S\.\n/g, 'U.S. ').split('\n')
+/**
+ * A question in short form, next to the one it is compared with: its first sentence that the other does not share, and
+ * the sentence that asks for an answer.
+ */
+export function shortForm(text: string, other: string): string {
+  const own = sentences(text), shared = new Set(sentences(other)), last = own.length - 1
+  const first = Math.max(0, own.findIndex(s => !shared.has(s)))
+  return first === last ? own[last] : own[first] + (first === last - 1 ? ' ' : ' … ') + own[last]
+}

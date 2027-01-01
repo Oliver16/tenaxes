@@ -5,7 +5,7 @@ import { withEvaluatedRules } from './evaluated-claims'
 // pairs and overlay routing all come from the edition's list in readings.ts. tools/make_readings.py trimmed the first
 // one from docs/d8-renderer.json. One visible band is one question-level reading; nothing is averaged across readings.
 import { questions, type Answer, type Answers } from '@/lib/d8/bank'
-import { isLoaded, loadEdition, survey } from '@/lib/d8/cases-3'
+import { isLoaded, loadEdition, results, survey } from '@/lib/d8/cases-3'
 import { editionKey, editionOf, isModular } from '@/lib/d8/edition'
 import { editions, type EditionKey } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
@@ -13,7 +13,7 @@ import { withPlainLabels } from '@/lib/d8/labels'
 import { catalogFor } from '@/lib/d8/catalogs'
 import { promptsForEdition } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
-import { resultQuestions } from './question-text'
+import { resultQuestions, shortForm } from './question-text'
 import { readingsFor, type Reading, type Readings } from './readings'
 
 export const READINGS_VERSION = '08.9-display-4'
@@ -128,23 +128,32 @@ function tensions(answers: Answers, bank: typeof questions, edition?: string) {
     question: slot.startsWith('NEW/') ? [bank[slot]?.lead, bank[slot]?.stem].filter(Boolean).join(' ') : bank[slot]?.stem ?? slot,
     answer: label(slot, answers[slot], bank),
   })
+  // Where the list has its own order, a pair of questions is shown once, with both questions in short form on its row.
+  const once = new Set<string>(), fresh = (a: string, b: string) => {
+    const key = [a, b].sort().join('|')
+    return !set.first || !once.has(key) && !!once.add(key)
+  }
+  const sides = (l: string, lb: number, r: string, rb: number) => {
+    const left = side(l, lb), right = side(r, rb)
+    return set.first ? { left: { ...left, short: shortForm(left.question, right.question) }, right: { ...right, short: shortForm(right.question, left.question) } } : { left, right }
+  }
   const out: { id: string; kind: string; note: string; left: ReturnType<typeof side>; right: ReturnType<typeof side> }[] = []
   const seen = new Set<string>()
   for (const c of set.cases) {
     const p = answers[c.p], k = answers[c.c], bi = shownAt(set, c.id)
     if (bi === undefined || typeof p !== 'string' || typeof k !== 'string') continue
-    if (c.flags.some(([x, y]) => x === p && y === k)) out.push({ id: c.p + '|' + c.c, kind: 'principle and case', note: c.note, left: side(c.p, bi), right: side(c.c, bi) })
+    if (c.flags.some(([x, y]) => x === p && y === k) && fresh(c.p, c.c)) out.push({ id: c.p + '|' + c.c, kind: 'principle and case', note: c.note, ...sides(c.p, bi, c.c, bi) })
   }
   const prompts = [...set.prompts, ...promptsForEdition(edition)]
   for (const r of prompts) {
     if (!hit(answers[r.l], r.lc) || !hit(answers[r.r], r.rc)) continue
     const key = r.kind + '|' + [r.l, r.r].sort().join('|'), lb = shownAt(set, r.lb), rb = shownAt(set, r.rb)
-    if (seen.has(key) || lb === undefined || rb === undefined) continue
+    if (seen.has(key) || lb === undefined || rb === undefined || !fresh(r.l, r.r)) continue
     seen.add(key)
     const note = r.kind !== 'paired cases' || set.first ? r.note : isModular(edition)
       ? 'You drew a line between these two cases. Which detail mattered to you?'
       : bank !== questions ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note
-    out.push({ id: r.id, kind: r.kind, note, left: side(r.l, lb), right: side(r.r, rb) })
+    out.push({ id: r.id, kind: r.kind, note, ...sides(r.l, lb, r.r, rb) })
   }
   return out
 }
@@ -213,10 +222,12 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
     kind: set.kinds,
     ...(set.first ? { tens: { first: set.first, order: set.order } } : {}),
   }
+  const rows = withEvaluatedRules(presentProfiles(answers, scores, edition), catalog.rules, slot => has(bank!, slot))
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,
-    people: { [me01]: withEvaluatedRules(presentProfiles(answers,scores,edition), catalog.rules, slot => has(bank!, slot)) }, answers: { [me01]: answers }, questions: bank,
+    people: { [me01]: rows }, answers: { [me01]: answers }, questions: bank,
     overlay: overlay(scores, me, set),
+    ...(editionOf(edition).selfContained ? { cards: results().cardDetails(answers, rows, catalog.rules) } : {}),
   }
   return { D, C }
 }
