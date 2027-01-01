@@ -39,10 +39,11 @@ class Cases3ScorerTests(unittest.TestCase):
             self.assertEqual(contents(Path(folder) / 'built'), contents(PACKAGE))
 
     def test_no_released_edition_uses_it(self):
-        self.assertNotIn('cases-3', d8_runtime.EDITIONS)
-        with self.assertRaises(ValueError):
+        # cases-3 is registered without a scorer, and refuses to score, until this package is joined to it.
+        with self.assertRaises(NotImplementedError):
             score({}, 'cases-3')
-        self.assertTrue(all(e.scorer is d8_runtime._frozen_scorer for e in d8_runtime._EDITIONS.values()))
+        self.assertTrue(all(e.scorer is d8_runtime._frozen_scorer
+                            for name, e in d8_runtime._EDITIONS.items() if name != 'cases-3'))
 
     def test_an_empty_delta_scores_every_golden_set_identically(self):
         delta = json.loads((ROOT / 'scripts/cases-3/scorer-delta.json').read_text(encoding='utf-8'))
