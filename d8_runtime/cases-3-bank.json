@@ -17800,6 +17800,292 @@
     "other": "Something else"
    },
    "exclusive": []
+  },
+  "NEW/aliens": {
+   "slot": "NEW/aliens",
+   "lead": null,
+   "stem": "Have intelligent aliens visited Earth?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "hidden",
+    "visited",
+    "elsewhere",
+    "alone"
+   ],
+   "options": {
+    "hidden": "Yes, and a government is hiding it",
+    "visited": "Yes, but nobody is hiding proof",
+    "elsewhere": "No, but they’re probably out there",
+    "alone": "No, we’re probably alone"
+   },
+   "exclusive": []
+  },
+  "NEW/something-real": {
+   "slot": "NEW/something-real",
+   "lead": null,
+   "stem": "Which of these have something real to them?",
+   "help": null,
+   "multi": true,
+   "ids": [
+    "astrology",
+    "psychics",
+    "curses",
+    "bigfoot",
+    "none"
+   ],
+   "options": {
+    "astrology": "Astrology",
+    "psychics": "Psychics",
+    "curses": "Curses",
+    "bigfoot": "Bigfoot",
+    "none": "None of these"
+   },
+   "exclusive": [
+    "none"
+   ]
+  },
+  "NEW/spirits-appear": {
+   "slot": "NEW/spirits-appear",
+   "lead": null,
+   "stem": "Can spirits or ghosts of the dead appear to the living?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "experienced",
+    "yes",
+    "doubt",
+    "no"
+   ],
+   "options": {
+    "experienced": "Yes, and I’ve experienced it",
+    "yes": "Yes",
+    "doubt": "I doubt it, but can’t rule it out",
+    "no": "No"
+   },
+   "exclusive": []
+  },
+  "NEW/prayer-sick-friend": {
+   "slot": "NEW/prayer-sick-friend",
+   "lead": null,
+   "stem": "People pray for a sick friend. What can that do?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "power",
+    "something",
+    "comfort",
+    "nothing"
+   ],
+   "options": {
+    "power": "God or a higher power may step in",
+    "something": "Something real that I can’t explain",
+    "comfort": "It comforts people, nothing more",
+    "nothing": "Nothing"
+   },
+   "exclusive": []
+  },
+  "NEW/spirits-active": {
+   "slot": "NEW/spirits-active",
+   "lead": null,
+   "stem": "Are angels, demons or other spirits active in the world today?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "both",
+    "good",
+    "apart",
+    "no"
+   ],
+   "options": {
+    "both": "Yes, good and evil",
+    "good": "Yes, only good",
+    "apart": "They exist but stay out of it",
+    "no": "No"
+   },
+   "exclusive": []
+  },
+  "NEW/bible-miracles": {
+   "slot": "NEW/bible-miracles",
+   "lead": null,
+   "stem": "The Bible describes miracles such as the Red Sea parting and Jesus rising from the dead. Did they happen?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "all",
+    "some",
+    "events",
+    "stories"
+   ],
+   "options": {
+    "all": "All or nearly all",
+    "some": "Some, and others are symbolic",
+    "events": "No, but real events may be behind the stories",
+    "stories": "No, they’re just stories"
+   },
+   "exclusive": []
+  },
+  "NEW/september-11": {
+   "slot": "NEW/september-11",
+   "lead": null,
+   "stem": "What part did the US government play in the September 11 attacks?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "none",
+    "let",
+    "helped",
+    "doubt"
+   ],
+   "options": {
+    "none": "None, beyond failing to stop them",
+    "let": "Officials knew and let them happen",
+    "helped": "Officials helped carry them out",
+    "doubt": "I don’t buy the official story, but don’t know what happened"
+   },
+   "exclusive": []
+  },
+  "NEW/kennedy": {
+   "slot": "NEW/kennedy",
+   "lead": null,
+   "stem": "Who was behind President Kennedy’s assassination?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "alone",
+    "others",
+    "inside",
+    "else"
+   ],
+   "options": {
+    "alone": "Lee Harvey Oswald, alone",
+    "others": "Oswald and others outside the government",
+    "inside": "People inside the US government",
+    "else": "Someone else"
+   },
+   "exclusive": []
+  },
+  "NEW/moon-landing": {
+   "slot": "NEW/moon-landing",
+   "lead": null,
+   "stem": "Did astronauts land on the Moon in 1969?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "yes",
+    "footage",
+    "staged"
+   ],
+   "options": {
+    "yes": "Yes",
+    "footage": "Yes, but some of the footage was faked",
+    "staged": "No, it was staged"
+   },
+   "exclusive": []
+  },
+  "NEW/secret-group": {
+   "slot": "NEW/secret-group",
+   "lead": null,
+   "stem": "When a huge event shocks the world, how often is a secret group behind it?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "never",
+    "sometimes",
+    "often",
+    "always"
+   ],
+   "options": {
+    "never": "Almost never",
+    "sometimes": "Sometimes",
+    "often": "Often",
+    "always": "Almost always"
+   },
+   "exclusive": []
+  },
+  "NEW/government-did": {
+   "slot": "NEW/government-did",
+   "lead": null,
+   "stem": "Which of these did the US government really do?",
+   "help": null,
+   "multi": true,
+   "ids": [
+    "syphilis",
+    "lsd",
+    "cuba",
+    "jets",
+    "none"
+   ],
+   "options": {
+    "syphilis": "Left Black men’s syphilis untreated for decades to study it",
+    "lsd": "Gave people LSD without telling them",
+    "cuba": "Drafted a plan to stage attacks and blame Cuba",
+    "jets": "Sprays the public with chemicals from passenger jets",
+    "none": "None of these"
+   },
+   "exclusive": [
+    "none"
+   ]
+  },
+  "NEW/earth-shape": {
+   "slot": "NEW/earth-shape",
+   "lead": null,
+   "stem": "What shape is the Earth?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "round",
+    "flat",
+    "doubts"
+   ],
+   "options": {
+    "round": "Round, or close to it",
+    "flat": "Flat",
+    "doubts": "I have real doubts that it’s round"
+   },
+   "exclusive": []
+  },
+  "NEW/childhood-vaccines": {
+   "slot": "NEW/childhood-vaccines",
+   "lead": null,
+   "stem": "What do you think of the standard childhood vaccines, like measles and polio?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "safe",
+    "schedule",
+    "risky",
+    "covered"
+   ],
+   "options": {
+    "safe": "Safe and worth it",
+    "schedule": "Worth it, but too many too soon",
+    "risky": "Too risky for many kids",
+    "covered": "Harmful, and that’s being covered up"
+   },
+   "exclusive": []
+  },
+  "NEW/covid-vaccines": {
+   "slot": "NEW/covid-vaccines",
+   "lead": null,
+   "stem": "What do you think of the COVID vaccines?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "worked",
+    "played",
+    "oversold",
+    "harm",
+    "control"
+   ],
+   "options": {
+    "worked": "Worked well, with small risks",
+    "played": "Helped overall, but the risks were played down",
+    "oversold": "Good for high-risk people, oversold to everyone else",
+    "harm": "Did more harm than good",
+    "control": "Meant to harm or control people"
+   },
+   "exclusive": []
   }
  },
  "children": {
@@ -18779,6 +19065,20 @@
   "NEW/judge-other-societies",
   "NEW/one-thing-behind",
   "NEW/library-or-crossing",
-  "NEW/unfair-but-happier"
+  "NEW/unfair-but-happier",
+  "NEW/aliens",
+  "NEW/something-real",
+  "NEW/spirits-appear",
+  "NEW/prayer-sick-friend",
+  "NEW/spirits-active",
+  "NEW/bible-miracles",
+  "NEW/september-11",
+  "NEW/kennedy",
+  "NEW/moon-landing",
+  "NEW/secret-group",
+  "NEW/government-did",
+  "NEW/earth-shape",
+  "NEW/childhood-vaccines",
+  "NEW/covid-vaccines"
  ]
 }

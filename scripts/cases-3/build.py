@@ -446,6 +446,8 @@ class Build:
             modules.append({**module, 'lead': lead, 'roots': slots, 'after': after})
         for old in headings:
             self.fail(f'No module is headed {old!r}')
+        for new in self.manual.get('new_modules', []):
+            home.update(dict.fromkeys(new['roots'], new['id']))
         for slot in self.roots:
             if slot not in home and slot not in SHARED:
                 self.fail(f'{slot} is shown on its own but is in no module')
@@ -461,7 +463,31 @@ class Build:
                     if a > b:
                         order[a], order[b] = order[b], order[a]
             orders.append(order)
-        self.modules, self.orders = modules, orders
+        self.modules, self.orders = self.with_new(modules, orders)
+
+    def with_new(self, modules, orders):
+        """Modules the released survey does not have. They are spread over the survey, a stretch apart, and both their sequence and
+        their places change from one order to the next."""
+        new = self.manual.get('new_modules', [])
+        if not new:
+            return modules, orders
+        for module in new:
+            for slot in module['roots']:
+                if slot not in self.bank:
+                    self.fail(f"new module {module['id']}: {slot} is not a question")
+        spread, out = len(modules) // (len(new) + 1), []
+        for n, order in enumerate(orders):
+            turn = n % len(new)
+            placed = list(order)
+            # From the back, so that one insertion does not move the place of the next.
+            for at, module in reversed(list(enumerate(new[turn:] + new[:turn], 1))):
+                placed.insert(at * spread - spread // 3 + (n * 5 + at * 3) % (spread // 2), module['id'])
+            out.append(placed)
+        size = -(-(len(modules) + len(new)) // 7)
+        known = {m['id']: m for m in [*modules, *new]}
+        # `part` is the module's part in the first order, as in the released file.
+        return [{**{k: known[i][k] for k in ('id', 'chapter', 'lead', 'weight')}, 'part': 1 + at // size, 'roots': known[i]['roots'],
+                 'after': known[i]['after']} for at, i in enumerate(out[0])], out
 
     # Old answers ----------------------------------------------------------------------------------------------------
 

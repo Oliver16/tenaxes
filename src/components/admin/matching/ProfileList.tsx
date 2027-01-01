@@ -37,7 +37,7 @@ export function ProfileList() {
       {error && <Problem text={error} retry={reload} />}
       {!data && !error && <Loading />}
       {data && (
-        <Card title={'Profiles · ' + rows.length} note={'Scenario edition 3 has ' + many('profile', 'profile', 'profiles') + ', ' + many('stance', 'issue stance', 'issue stances') + ' and ' + many('finding', 'specific finding', 'specific findings') + '. Open one to see what each answer does to it.'}>
+        <Card title={'Profiles · ' + rows.length} note={'Scenario edition 3 has ' + many('profile', 'profile', 'profiles') + ', ' + many('stance', 'issue stance or personal belief', 'issue stances and personal beliefs') + ' and ' + many('finding', 'specific finding', 'specific findings') + '. Open one to see what each answer does to it.'}>
           <div className={styles.controls}>
             <label className={styles.search}>Search profiles<input type="search" value={query} placeholder="Profile name or ID" onChange={e => setQuery(e.target.value)} /></label>
             <label>Kind<select value={kind} onChange={e => setKind(e.target.value)}>

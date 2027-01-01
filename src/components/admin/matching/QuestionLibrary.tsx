@@ -39,7 +39,7 @@ export function QuestionLibrary() {
           </select></label>
           <label>Profile<select value={profile} onChange={e => set('profile', e.target.value)}>
             <option value="">All profiles</option>
-            {([['profile', 'Profiles'], ['stance', 'Issue stances'], ['finding', 'Specific findings']] as const).map(([group, name]) => <optgroup key={group} label={name}>
+            {([['profile', 'Profiles'], ['stance', 'Issue stances and personal beliefs'], ['finding', 'Specific findings']] as const).map(([group, name]) => <optgroup key={group} label={name}>
               {data.profiles.filter(p => p.group === group).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</optgroup>)}
           </select></label>
         </div>

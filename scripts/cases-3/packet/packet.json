@@ -4436,6 +4436,104 @@
    "slot": "EC-24/D07b/main-route",
    "status": "build",
    "rev": "4b9311f3"
+  },
+  {
+   "id": "BP-01",
+   "part": 15,
+   "slot": "NEW/aliens",
+   "status": "build",
+   "rev": "a2b9a7bd"
+  },
+  {
+   "id": "BP-02",
+   "part": 15,
+   "slot": "NEW/something-real",
+   "status": "build",
+   "rev": "435d49b7"
+  },
+  {
+   "id": "BP-03",
+   "part": 15,
+   "slot": "NEW/spirits-appear",
+   "status": "build",
+   "rev": "2f34b54a"
+  },
+  {
+   "id": "BP-04",
+   "part": 15,
+   "slot": "NEW/prayer-sick-friend",
+   "status": "build",
+   "rev": "5773a1da"
+  },
+  {
+   "id": "BP-05",
+   "part": 15,
+   "slot": "NEW/spirits-active",
+   "status": "build",
+   "rev": "62f55654"
+  },
+  {
+   "id": "BP-06",
+   "part": 15,
+   "slot": "NEW/bible-miracles",
+   "status": "build",
+   "rev": "eadff8a5"
+  },
+  {
+   "id": "BP-07",
+   "part": 15,
+   "slot": "NEW/september-11",
+   "status": "build",
+   "rev": "014556a9"
+  },
+  {
+   "id": "BP-08",
+   "part": 15,
+   "slot": "NEW/kennedy",
+   "status": "build",
+   "rev": "6830dd01"
+  },
+  {
+   "id": "BP-09",
+   "part": 15,
+   "slot": "NEW/moon-landing",
+   "status": "build",
+   "rev": "0a42aff6"
+  },
+  {
+   "id": "BP-10",
+   "part": 15,
+   "slot": "NEW/secret-group",
+   "status": "build",
+   "rev": "335ea984"
+  },
+  {
+   "id": "BP-11",
+   "part": 15,
+   "slot": "NEW/government-did",
+   "status": "build",
+   "rev": "3b1080a0"
+  },
+  {
+   "id": "BP-12",
+   "part": 15,
+   "slot": "NEW/earth-shape",
+   "status": "build",
+   "rev": "823acc1b"
+  },
+  {
+   "id": "BP-13",
+   "part": 15,
+   "slot": "NEW/childhood-vaccines",
+   "status": "build",
+   "rev": "2cd3c0a4"
+  },
+  {
+   "id": "BP-14",
+   "part": 15,
+   "slot": "NEW/covid-vaccines",
+   "status": "build",
+   "rev": "c330d5df"
   }
  ],
  "fixes": {
@@ -29893,6 +29991,542 @@
      {
       "code": "none",
       "label": "I don’t want major economic change"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-01",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/aliens",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "a2b9a7bd",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Have intelligent aliens visited Earth?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "hidden",
+      "label": "Yes, and a government is hiding it"
+     },
+     {
+      "code": "visited",
+      "label": "Yes, but nobody is hiding proof"
+     },
+     {
+      "code": "elsewhere",
+      "label": "No, but they’re probably out there"
+     },
+     {
+      "code": "alone",
+      "label": "No, we’re probably alone"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-02",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/something-real",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "435d49b7",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Which of these have something real to them?",
+    "context": "",
+    "control": "Select all that apply (last choice clears the others)",
+    "answers": [
+     {
+      "code": "astrology",
+      "label": "Astrology"
+     },
+     {
+      "code": "psychics",
+      "label": "Psychics"
+     },
+     {
+      "code": "curses",
+      "label": "Curses"
+     },
+     {
+      "code": "bigfoot",
+      "label": "Bigfoot"
+     },
+     {
+      "code": "none",
+      "label": "None of these"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-03",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/spirits-appear",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "2f34b54a",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Can spirits or ghosts of the dead appear to the living?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "experienced",
+      "label": "Yes, and I’ve experienced it"
+     },
+     {
+      "code": "yes",
+      "label": "Yes"
+     },
+     {
+      "code": "doubt",
+      "label": "I doubt it, but can’t rule it out"
+     },
+     {
+      "code": "no",
+      "label": "No"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-04",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/prayer-sick-friend",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "5773a1da",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "People pray for a sick friend. What can that do?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "power",
+      "label": "God or a higher power may step in"
+     },
+     {
+      "code": "something",
+      "label": "Something real that I can’t explain"
+     },
+     {
+      "code": "comfort",
+      "label": "It comforts people, nothing more"
+     },
+     {
+      "code": "nothing",
+      "label": "Nothing"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-05",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/spirits-active",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "62f55654",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Are angels, demons or other spirits active in the world today?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "both",
+      "label": "Yes, good and evil"
+     },
+     {
+      "code": "good",
+      "label": "Yes, only good"
+     },
+     {
+      "code": "apart",
+      "label": "They exist but stay out of it"
+     },
+     {
+      "code": "no",
+      "label": "No"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-06",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/bible-miracles",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "eadff8a5",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "The Bible describes miracles such as the Red Sea parting and Jesus rising from the dead. Did they happen?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "all",
+      "label": "All or nearly all"
+     },
+     {
+      "code": "some",
+      "label": "Some, and others are symbolic"
+     },
+     {
+      "code": "events",
+      "label": "No, but real events may be behind the stories"
+     },
+     {
+      "code": "stories",
+      "label": "No, they’re just stories"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-07",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/september-11",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "014556a9",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "What part did the US government play in the September 11 attacks?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "none",
+      "label": "None, beyond failing to stop them"
+     },
+     {
+      "code": "let",
+      "label": "Officials knew and let them happen"
+     },
+     {
+      "code": "helped",
+      "label": "Officials helped carry them out"
+     },
+     {
+      "code": "doubt",
+      "label": "I don’t buy the official story, but don’t know what happened"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-08",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/kennedy",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "6830dd01",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Who was behind President Kennedy’s assassination?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "alone",
+      "label": "Lee Harvey Oswald, alone"
+     },
+     {
+      "code": "others",
+      "label": "Oswald and others outside the government"
+     },
+     {
+      "code": "inside",
+      "label": "People inside the US government"
+     },
+     {
+      "code": "else",
+      "label": "Someone else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-09",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/moon-landing",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "0a42aff6",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Did astronauts land on the Moon in 1969?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "yes",
+      "label": "Yes"
+     },
+     {
+      "code": "footage",
+      "label": "Yes, but some of the footage was faked"
+     },
+     {
+      "code": "staged",
+      "label": "No, it was staged"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-10",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/secret-group",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "335ea984",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "When a huge event shocks the world, how often is a secret group behind it?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "never",
+      "label": "Almost never"
+     },
+     {
+      "code": "sometimes",
+      "label": "Sometimes"
+     },
+     {
+      "code": "often",
+      "label": "Often"
+     },
+     {
+      "code": "always",
+      "label": "Almost always"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-11",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/government-did",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "3b1080a0",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Which of these did the US government really do?",
+    "context": "",
+    "control": "Select all that apply (last choice clears the others)",
+    "answers": [
+     {
+      "code": "syphilis",
+      "label": "Left Black men’s syphilis untreated for decades to study it"
+     },
+     {
+      "code": "lsd",
+      "label": "Gave people LSD without telling them"
+     },
+     {
+      "code": "cuba",
+      "label": "Drafted a plan to stage attacks and blame Cuba"
+     },
+     {
+      "code": "jets",
+      "label": "Sprays the public with chemicals from passenger jets"
+     },
+     {
+      "code": "none",
+      "label": "None of these"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-12",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/earth-shape",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "823acc1b",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "What shape is the Earth?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "round",
+      "label": "Round, or close to it"
+     },
+     {
+      "code": "flat",
+      "label": "Flat"
+     },
+     {
+      "code": "doubts",
+      "label": "I have real doubts that it’s round"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-13",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/childhood-vaccines",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "2cd3c0a4",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "What do you think of the standard childhood vaccines, like measles and polio?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "safe",
+      "label": "Safe and worth it"
+     },
+     {
+      "code": "schedule",
+      "label": "Worth it, but too many too soon"
+     },
+     {
+      "code": "risky",
+      "label": "Too risky for many kids"
+     },
+     {
+      "code": "covered",
+      "label": "Harmful, and that’s being covered up"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "BP-14",
+   "part": 15,
+   "row": null,
+   "slot": "NEW/covid-vaccines",
+   "cls": "New question",
+   "carry": "",
+   "codes": "",
+   "rev": "c330d5df",
+   "kind": "question",
+   "proposed": {
+    "setup": "",
+    "prompt": "What do you think of the COVID vaccines?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "worked",
+      "label": "Worked well, with small risks"
+     },
+     {
+      "code": "played",
+      "label": "Helped overall, but the risks were played down"
+     },
+     {
+      "code": "oversold",
+      "label": "Good for high-risk people, oversold to everyone else"
+     },
+     {
+      "code": "harm",
+      "label": "Did more harm than good"
+     },
+     {
+      "code": "control",
+      "label": "Meant to harm or control people"
      }
     ],
     "when_second": null,

@@ -42,5 +42,8 @@ if __name__ == '__main__':
     rows = [r for n in (1, 2) for r in json.loads((Path(sys.argv[1]) / f'stances-{n}.json').read_text(encoding='utf-8'))]
     if len({r['id'] for r in rows}) != len(rows):
         sys.exit('an id is used twice')
-    (HERE / 'stances.json').write_text(json.dumps({r['id']: record(r) for r in rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    # The personal beliefs are written in stances.json itself, so a new conversion keeps them.
+    path = HERE / 'stances.json'
+    kept = {k: r for k, r in json.loads(path.read_text(encoding='utf-8')).items() if k.startswith('BELIEF.')}
+    path.write_text(json.dumps({**{r['id']: record(r) for r in rows}, **kept}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(len(rows), 'records,', sum(r['kind'] == 'finding' for r in rows), 'of them findings')

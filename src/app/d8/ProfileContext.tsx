@@ -15,7 +15,7 @@ export default function ProfileContext({result}:{result:{edition?:string; answer
   const { names, stances } = catalogFor(result.edition)
   const ids = useMemo(() => Object.keys(names).sort((a,b) => names[a].localeCompare(names[b])), [names])
   // Only what this result was scored for, as on the matches view. One saved before there were stances lists none.
-  const groups = useMemo(() => !stances ? [] : [['Issue stance','Issue stances'],['Specific finding','Specific findings']].map(([kind,label]) => ({ label,
+  const groups = useMemo(() => !stances ? [] : [['Personal belief','Personal beliefs'],['Issue stance','Issue stances'],['Specific finding','Specific findings']].map(([kind,label]) => ({ label,
     ids: Object.keys(stances.names).filter(key => stances.kinds[key]===kind && key in result.scores).sort((a,b) => stances.names[a].localeCompare(stances.names[b])),
   })).filter(group => group.ids.length), [stances, result.scores])
   const bank = result.edition ? questionsForEdition(result.edition) : questions

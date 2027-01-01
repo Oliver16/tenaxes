@@ -221,5 +221,89 @@
   "slots": [
    "T7"
   ]
+ },
+ "NEW/aliens": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/aliens"
+  ]
+ },
+ "NEW/something-real": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/something-real"
+  ]
+ },
+ "NEW/spirits-appear": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/spirits-appear"
+  ]
+ },
+ "NEW/prayer-sick-friend": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/prayer-sick-friend"
+  ]
+ },
+ "NEW/spirits-active": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/spirits-active"
+  ]
+ },
+ "NEW/bible-miracles": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/bible-miracles"
+  ]
+ },
+ "NEW/september-11": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/september-11"
+  ]
+ },
+ "NEW/kennedy": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/kennedy"
+  ]
+ },
+ "NEW/moon-landing": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/moon-landing"
+  ]
+ },
+ "NEW/secret-group": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/secret-group"
+  ]
+ },
+ "NEW/government-did": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/government-did"
+  ]
+ },
+ "NEW/earth-shape": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/earth-shape"
+  ]
+ },
+ "NEW/childhood-vaccines": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/childhood-vaccines"
+  ]
+ },
+ "NEW/covid-vaccines": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/covid-vaccines"
+  ]
  }
 }

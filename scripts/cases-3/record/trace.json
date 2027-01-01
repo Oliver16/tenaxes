@@ -12,7 +12,7 @@
     "retired": 40,
     "some": 35
    },
-   "new_questions": 72,
+   "new_questions": 86,
    "answers": {
     "asked again": 1599,
     "carries": 1547,
@@ -26,7 +26,7 @@
     "retired": 40,
     "some": 33
    },
-   "new_questions": 72,
+   "new_questions": 86,
    "answers": {
     "asked again": 1612,
     "carries": 1534,
@@ -40,7 +40,7 @@
     "retired": 34,
     "some": 41
    },
-   "new_questions": 62,
+   "new_questions": 76,
    "answers": {
     "asked again": 1279,
     "carries": 1920,
@@ -2863,6 +2863,76 @@
    "card": "U-unfair-but-happier",
    "rev": "2fc6e150",
    "text": "a5ff2efd025c1c79"
+  },
+  "NEW/aliens": {
+   "card": "BP-01",
+   "rev": "a2b9a7bd",
+   "text": "593e1598cdc499ba"
+  },
+  "NEW/something-real": {
+   "card": "BP-02",
+   "rev": "435d49b7",
+   "text": "004ff985b305f8ef"
+  },
+  "NEW/spirits-appear": {
+   "card": "BP-03",
+   "rev": "2f34b54a",
+   "text": "3bd9dd0d5f6db2d4"
+  },
+  "NEW/prayer-sick-friend": {
+   "card": "BP-04",
+   "rev": "5773a1da",
+   "text": "ca59c50fa7d8ee24"
+  },
+  "NEW/spirits-active": {
+   "card": "BP-05",
+   "rev": "62f55654",
+   "text": "d61ee9ab4ae6c8c7"
+  },
+  "NEW/bible-miracles": {
+   "card": "BP-06",
+   "rev": "eadff8a5",
+   "text": "efbd85cf16d8ab12"
+  },
+  "NEW/september-11": {
+   "card": "BP-07",
+   "rev": "014556a9",
+   "text": "cb8a9b47d0498ed2"
+  },
+  "NEW/kennedy": {
+   "card": "BP-08",
+   "rev": "6830dd01",
+   "text": "61e353f451288a01"
+  },
+  "NEW/moon-landing": {
+   "card": "BP-09",
+   "rev": "0a42aff6",
+   "text": "5e6d4da0634e865e"
+  },
+  "NEW/secret-group": {
+   "card": "BP-10",
+   "rev": "335ea984",
+   "text": "bb484417bee2074d"
+  },
+  "NEW/government-did": {
+   "card": "BP-11",
+   "rev": "3b1080a0",
+   "text": "28374d7395f7a640"
+  },
+  "NEW/earth-shape": {
+   "card": "BP-12",
+   "rev": "823acc1b",
+   "text": "0f58423d6f3adb93"
+  },
+  "NEW/childhood-vaccines": {
+   "card": "BP-13",
+   "rev": "2cd3c0a4",
+   "text": "0f498c04bd9fbc95"
+  },
+  "NEW/covid-vaccines": {
+   "card": "BP-14",
+   "rev": "c330d5df",
+   "text": "e284d080fd5ded61"
   }
  },
  "renamed": {
@@ -2905,36 +2975,50 @@
   "S1.f/Explore/1/Duty": "Qd17ee0"
  },
  "new": [
+  "NEW/aliens",
   "NEW/ar15",
+  "NEW/bible-miracles",
   "NEW/break-canceled-elections",
   "NEW/bribe-abroad",
+  "NEW/childhood-vaccines",
   "NEW/coal-and-gas",
   "NEW/court-ruling-pair/a",
   "NEW/court-ruling-pair/b",
+  "NEW/covid-vaccines",
   "NEW/districts-pair/a",
   "NEW/districts-pair/b",
+  "NEW/earth-shape",
   "NEW/equal-start",
   "NEW/fee-handgun",
   "NEW/flat-company",
+  "NEW/government-did",
   "NEW/governor-women",
   "NEW/holiday-display-pair/a",
   "NEW/holiday-display-pair/b",
   "NEW/judge-other-societies",
+  "NEW/kennedy",
   "NEW/leave-the-plan",
   "NEW/leaving-religion",
   "NEW/lending-at-cost",
   "NEW/library-or-crossing",
+  "NEW/moon-landing",
   "NEW/nuclear-subsidy",
   "NEW/older-life-cost",
   "NEW/one-thing-behind",
   "NEW/owners-common",
   "NEW/owners-customers",
+  "NEW/prayer-sick-friend",
   "NEW/recent-crossing",
   "NEW/religious-council",
   "NEW/results-or-elections",
   "NEW/school-voucher",
+  "NEW/secret-group",
+  "NEW/september-11",
   "NEW/shipping-lane",
   "NEW/sit-in-opposed-cause",
+  "NEW/something-real",
+  "NEW/spirits-active",
+  "NEW/spirits-appear",
   "NEW/sunday-closing",
   "NEW/tenant-lawyer",
   "NEW/unfair-but-happier",
