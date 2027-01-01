@@ -17,12 +17,12 @@
 .d8l .cta:hover{background:var(--ink)}
 .d8l .cta:focus-visible{border-radius:40px}
 
-/* The pinned drawing. Each of the five scenes rests for --hold and changes over --gap, both in hundredths of the viewport height.
+/* The pinned drawing. Each of the six scenes rests for --hold and changes over --gap, both in hundredths of the viewport height.
    With a mouse nothing snaps, because snapping would pull single wheel steps back; a scene plus its change is longer than one flick. */
 .d8l{position:relative;--hold:65;--gap:50;--step:calc(var(--hold) + var(--gap));--u:1vh}
 @supports(height:1svh){.d8l{--u:1svh}}
 @media(hover:none) and (pointer:coarse){.d8l{--hold:10;--gap:66}}
-.d8l .stage{height:calc((100 + 4*var(--step) + var(--hold))*var(--u))}
+.d8l .stage{height:calc((100 + 5*var(--step) + var(--hold))*var(--u))}
 /* Snap points for touch. snap-stop holds a fling at the next scene. Scenes sit further apart than a thumb travels, or the
    drag alone would pass one; the halfway points catch a gentle swipe so it is carried on instead of pulled back.
    The last area covers the rest of the page, so nothing pulls back there. */
@@ -30,7 +30,7 @@
 .d8l .snaps i{position:absolute;left:0;width:1px;height:1px;top:calc((var(--at)*var(--step) + var(--hold)/2)*var(--u));scroll-snap-align:start;scroll-snap-stop:always}
 .d8l .snaps i:first-child{top:-400px}
 .d8l .snaps .half{scroll-snap-stop:normal}
-.d8l .snaps .rest{top:calc((4*var(--step) + var(--hold)/2)*var(--u));bottom:0;height:auto;scroll-snap-stop:normal}
+.d8l .snaps .rest{top:calc((5*var(--step) + var(--hold)/2)*var(--u));bottom:0;height:auto;scroll-snap-stop:normal}
 @media(hover:none) and (pointer:coarse){html.d8l-snap{scroll-snap-type:y proximity}}
 .d8l .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .d8l .pin canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -62,13 +62,33 @@
 .d8l .versus{padding-block:88px 60px}
 .d8l .v-text{display:grid;grid-template-columns:1.7fr 1fr;gap:20px 60px;align-items:end}
 .d8l .v-text p{font-size:18px;color:var(--soft)}
-.d8l .v-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(18px,4vh,44px);padding-top:clamp(26px,6vh,64px)}
-.d8l .v-rows p{color:var(--soft)}
-.d8l .v-rows p b{font-weight:500;color:var(--ink);font-size:clamp(30px,3.6vw,52px);letter-spacing:-.06em;line-height:1;margin-right:.18em}
-.d8l .v-four>div{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,28px);margin-top:26px}
-.d8l .v-four i{height:3px;background:#b3aec6;position:relative}
-.d8l .v-four u{position:absolute;top:-8px;width:19px;height:19px;margin-left:-9px;border-radius:50%;background:var(--ink)}
-.d8l .v-all{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:14px}
+.d8l .v-text h2{max-width:12.5em}
+.d8l .versus .hint{padding-top:18px}
+/* the usual result formats, standing on a line for the ring to roll along */
+.d8l .tests{flex:1 1 0;min-height:0;max-height:430px;margin-top:clamp(26px,5vh,56px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,5vw,84px)}
+.d8l .fmt{min-width:0;min-height:0;container-type:size;display:grid;place-items:end center;will-change:transform}
+.d8l .f-compass{position:relative;width:min(100cqw - 92px,100cqh - 48px);margin-bottom:26px}
+.d8l .fmt svg{display:block;width:100%;height:auto}
+.d8l .f-compass span{position:absolute;font-size:13.5px;font-weight:700;line-height:1;white-space:nowrap}
+.d8l .f-compass :is(.n,.s){left:50%;transform:translateX(-50%)}
+.d8l .f-compass .n{bottom:calc(100% + 8px)}
+.d8l .f-compass .s{top:calc(100% + 8px)}
+.d8l .f-compass :is(.w,.e){top:50%;transform:translateY(-50%)}
+.d8l .f-compass .w{right:calc(100% + 8px)}
+.d8l .f-compass .e{left:calc(100% + 8px)}
+.d8l .f-cube{width:min(100cqw,102cqh)}
+.d8l .f-sliders{width:100%;height:min(100cqh,350px);display:flex;flex-direction:column;justify-content:space-between}
+.d8l .f-sliders>div{will-change:transform}
+.d8l .f-sliders p{display:flex;justify-content:space-between;font-size:14px;font-weight:700;line-height:1;margin-bottom:8px}
+.d8l .f-sliders div div{display:flex;height:min(44px,13cqh);border:1.5px solid var(--ink)}
+.d8l .f-sliders i{flex:1 1 auto;display:flex;align-items:center;padding-inline:10px;font-style:normal;font-weight:700;font-size:15px;color:var(--ink)}
+.d8l .f-sliders i:first-child{flex:none;border-right:1.5px solid var(--ink)}
+.d8l .f-sliders i:last-child{justify-content:flex-end}
+.d8l .t-caps{border-top:1.5px solid var(--ink);padding-top:16px;margin-top:10px}
+.d8l .t-caps ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,5vw,84px)}
+.d8l .t-caps li{display:flex;align-items:baseline;gap:.4em;color:var(--soft)}
+.d8l .t-caps b{font-weight:500;color:var(--ink);font-size:clamp(30px,3.6vw,52px);letter-spacing:-.06em;line-height:1}
+.d8l .t-caps span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink)}
 
 .d8l :is(.map,.pair){padding-block:clamp(72px,9vh,92px) 26px}
 .d8l .m-text{display:grid;grid-template-columns:1.12fr 1fr;gap:16px 60px;align-items:start;margin-bottom:clamp(16px,3vh,32px)}
@@ -81,7 +101,12 @@
 .d8l .key .g{width:72px}
 .d8l .key .e{background:#fff;border:1px solid #a49fb8}
 .d8l .key .k{background:var(--ink);width:16px}
-.d8l .m-text .traits{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--soft)}
+/* A is ink and B is violet here, in the drawing, and in the tension chart further down */
+.d8l .who{display:flex;flex-wrap:wrap;gap:8px 24px;margin:2px 0 14px;font-size:16.5px;font-weight:600}
+.d8l .who li{display:flex;align-items:center}
+.d8l .who span{font-weight:400;color:var(--soft)}
+.d8l .who i{width:28px;height:28px;margin-right:9px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:#fff;background:var(--ink)}
+.d8l .who li+li i{background:var(--violet)}
 .d8l .key .r{background:#d92f49;height:4px}
 .d8l .key .y{background:#e8a11c;height:4px}
 .d8l .hint{padding-top:14px;font-size:14px;color:var(--soft)}
@@ -89,8 +114,11 @@
 @media(hover:none){.d8l .fine{display:none}.d8l .coarse{display:inline}}
 .d8l .tip{position:absolute;z-index:3;width:max-content;max-width:270px;transform:translate(-50%,calc(-100% - 20px));background:var(--ink);color:#fff;border-radius:6px;padding:11px 14px 12px;font-size:14px;line-height:1.35;pointer-events:none}
 .d8l .tip.below{transform:translate(-50%,24px)}
+.d8l .tip.right{transform:translateY(-12px)}
+.d8l .tip.left{transform:translate(-100%,-12px)}
 .d8l .tip span{color:#c9c2ea;font-size:12.5px}
 .d8l .tip b{display:block;font-weight:600;font-size:15.5px;margin:2px 0 5px}
+.d8l .tip ul{margin-top:6px;color:#dcd8ec;font-size:13px}
 .d8l .tip i{font-style:normal;font-weight:700;display:inline-block;width:1.4em;color:#c9c2ea}
 
 /* set a band */
@@ -209,14 +237,30 @@
   .d8l :is(.v-text,.m-text,.y-head,.y-grid,.t-grid,.m-head,.privacy .in){grid-template-columns:minmax(0,1fr)}
   .d8l .versus{padding-block:76px 60px}
   .d8l .v-text p{font-size:16px}
-  .d8l .v-all .slot{max-height:300px}
+  .d8l .new .slot{max-height:340px}
+  .d8l .tests{grid-template-columns:1fr 1.25fr;grid-template-rows:1.35fr 1fr;gap:16px 22px;margin-top:18px;max-height:none}
+  .d8l .fmt:first-child{grid-column:1/-1}
+  .d8l .f-compass span{font-size:12px}
+  .d8l .f-sliders p{font-size:11px;margin-bottom:3px}
+  .d8l .f-sliders div div{height:13cqh;border-width:1px}
+  .d8l .f-sliders i{font-size:10px;padding-inline:4px;border-width:1px}
+  .d8l .t-caps{padding-top:10px}
+  .d8l .t-caps ul{grid-template-columns:1fr 1.25fr;gap:22px}
+  /* the compass has a row to itself, so its count stands beside it */
+  .d8l .t-caps li:first-child{display:none}
+  .d8l .fmt:first-child{position:relative}
+  .d8l .fmt:first-child::before{content:"2";position:absolute;left:0;bottom:16px;font-size:30px;letter-spacing:-.06em;line-height:1}
+  .d8l .fmt:first-child::after{content:"numbers";position:absolute;left:0;bottom:0;font-size:14px;line-height:1;color:var(--soft)}
+  .d8l .t-caps li{font-size:14px}
+  .d8l .t-caps span{display:none}
+  .d8l .who{font-size:14px;gap:4px 16px;margin:0 0 6px}
+  .d8l .who i{width:20px;height:20px;font-size:11px;margin-right:6px}
   .d8l :is(.map,.pair){padding-block:70px 18px}
   .d8l .m-text{gap:10px;margin-bottom:12px}
   .d8l .m-text h2{font-size:clamp(34px,9.4vw,50px)}
   .d8l .m-text p{font-size:15px;line-height:1.42}
   .d8l .key{gap:3px 16px;font-size:13px;margin-top:8px}
   .d8l .key .g{width:44px}
-  .d8l .traits{display:none}
   .d8l .hint{font-size:13px;padding-top:8px}
   .d8l .wide{display:none}
   .d8l .narrow{display:inline}
@@ -242,9 +286,7 @@
   .d8l .v-text{gap:10px}
   .d8l .v-text h2{font-size:31px}
   .d8l .v-text p{font-size:14.5px;line-height:1.4}
-  .d8l .v-rows{gap:8px;padding-top:14px}
-  .d8l .v-four>div{margin-top:16px}
-  .d8l .v-all .slot{min-height:130px}
+  .d8l .tests{margin-top:10px;gap:10px 18px}
   .d8l .m-text h2{font-size:32px}
   .d8l .m-text p{font-size:14px}
 }
@@ -262,7 +304,7 @@
 @media(min-width:820px) and (max-height:720px){
   .d8l .versus{padding-block:64px 24px}
   .d8l .v-text h2{font-size:46px}
-  .d8l .v-rows{padding-top:20px;gap:14px}
+  .d8l .tests{margin-top:20px}
   .d8l .hero{padding-block:8px 78px}
 }
 /* phones on their side: the page is unpinned there, and the hero has to fit under the site header */

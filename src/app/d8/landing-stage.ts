@@ -1,12 +1,15 @@
-// The landing page's one drawing: 412 bands that start as a ring, unroll into a strip, fold into 18 chromosomes,
-// then split to show a second genome. Every state is a pure function of the scroll position.
+// The landing page's one drawing: 412 bands that start as a ring, roll off while the ordinary tests are shown, roll back in and
+// knock them off the page, unroll into a strip, fold into 18 chromosomes, then make room for a second genome.
+// Every state is a pure function of the scroll position.
 import { AMBER, CHR, DATA, GAPS, grad, INDEX, INK, N, NAMED, ORANGE, RED, SIZE, START, TRAIT, VIOLET } from './landing-data'
 
 export type Box = { x: number; y: number; w: number; h: number }
-export type Slots = { ring: Box; strip: Box; kar: Box; same: Box; cmp: Box }
-/** unroll: ring to strip. fold: strip to chromosomes. split: second genome slides in.
+/** width: the drawing area. roll: the returning ring's radius, its first and last centre, and the height of its centre. */
+export type Slots = { ring: Box; strip: Box; kar: Box; same: Box; cmp: Box; width: number; roll: { r: number; x0: number; x1: number; y: number } }
+/** out: the hero ring rolls off to the right. roll: it comes back, smaller, from the right. unroll: ring to strip.
+ * fold: strip to chromosomes. split: second genome slides in.
  * dim: everything but the shared tradition's defining bands steps back. lift: move from the shared-label scene to the differences. count: how far the comparison has read. */
-export type Pose = { unroll: number; fold: number; split: number; dim: number; lift: number; count: number }
+export type Pose = { out: number; roll: number; unroll: number; fold: number; split: number; dim: number; lift: number; count: number }
 type Pt = [number, number]
 
 const C = DATA.chr.length, GAP = 3, UNITS = N + C * GAP
@@ -31,16 +34,27 @@ const colours = (p: typeof A, n: number): string[] | null => {
 }
 const FILL_A = Array.from({ length: N }, (_, n) => colours(A, n)), FILL_B = Array.from({ length: N }, (_, n) => colours(B, n))
 
+/** How far the returning ring has come, slowing a little as it arrives, and the moment its leading edge gets to x. */
+const SLOW = 1.5
+const rolled = (t: number) => 1 - Math.pow(1 - clamp(t), SLOW)
+export function contact(slots: Slots, x: number): number {
+  const { r, x0, x1 } = slots.roll
+  return 1 - Math.pow(1 - clamp((x0 - r - x) / (x0 - x1)), 1 / SLOW)
+}
+
 /** The ring and its unrolling: a line of 412 bars whose curvature goes from a full circle to nothing. */
-function curve(slots: Slots, unroll: number) {
-  const { ring, strip } = slots, R = Math.min(ring.w, ring.h) / 2, mid = R * .715
-  const e = ease(span(unroll, .36, 1)), turn = Math.PI * (1 - ease(span(unroll, 0, .36)))
+function curve(slots: Slots, { out, roll, unroll }: Pose) {
+  const { ring, strip } = slots, e = ease(unroll), back = roll > 0 || unroll > 0
+  const R = back ? slots.roll.r : Math.min(ring.w, ring.h) / 2, mid = R * .715
+  // it turns by exactly as much as it travels, and comes back with its cut at the bottom, ready to open
+  const away = out * out * (slots.width + R * 1.15 - ring.x - ring.w / 2), x = back ? mix(slots.roll.x0, slots.roll.x1, rolled(roll)) : ring.x + ring.w / 2 + away
+  const cy = back ? slots.roll.y : ring.y + ring.h / 2, turn = back ? (x - slots.roll.x1) / R : Math.PI + away / R
   const theta = 2 * Math.PI * (1 - e), amp = mix(R * .175, strip.h * .3, e)
   // while it opens, the arc may not grow wider than the drawing area
   const reach = mix(R, strip.w / 2, e), arcMax = theta < .002 ? strip.w : theta * (reach / Math.sin(Math.min(theta, Math.PI) / 2) - amp * 1.45)
   const len = Math.min(mix(2 * Math.PI * mid, strip.w, e), arcMax)
-  const cx = mix(ring.x + ring.w / 2, strip.x + strip.w / 2, e), top = mix(ring.y + ring.h / 2 - mid, strip.y + strip.h * .56, e)
-  const cy = ring.y + ring.h / 2, s = Math.sin(turn), c = Math.cos(turn)
+  const cx = mix(x, strip.x + strip.w / 2, e), top = mix(cy - mid, strip.y + strip.h * .56, e)
+  const s = Math.sin(turn), c = Math.cos(turn)
   const P = (q: number, h: number): Pt => {
     const u = q / UNITS - .5, d = h * amp
     let x: number, y: number
@@ -54,10 +68,11 @@ function curve(slots: Slots, unroll: number) {
 
 /** Where each chromosome and band settles. Columns on wide screens, rows on narrow ones. */
 export function layout(box: Box, columns: boolean, wide: number) {
-  const gap = columns ? 3 : 2, head = columns ? 26 : 0, lead = columns ? 0 : 20
+  const gap = columns ? 3 : 2, head = columns ? mix(26, 44, wide) : 0, lead = columns ? 0 : 20
   const most = Math.max(...SIZE), pitch = (columns ? box.w : box.h) / C
   const unit = ((columns ? box.h - head : box.w - lead) - 3 * gap) / most
-  const thick = Math.min(columns ? 34 : 16, pitch * mix(.38, columns ? .46 : .5, wide))
+  // side by side, the two genomes need room for the slit between them and the marks on either side
+  const thick = columns ? mix(Math.min(34, pitch * .38), Math.min(44, pitch - 24), wide) : Math.min(mix(16, 18, wide), pitch * mix(.38, .62, wide))
   const first = columns ? box.x + (pitch - thick) / 2 : box.y + (pitch - thick) * .7
   const band = (n: number): Box => {
     const c = CHR[n], a = INDEX[n] * unit + GAPS[n] * gap
@@ -67,7 +82,8 @@ export function layout(box: Box, columns: boolean, wide: number) {
     const p = band(START[c]), q = band(START[c] + SIZE[c] - 1)
     return { x: p.x, y: p.y, w: q.x + q.w - p.x, h: q.y + q.h - p.y }
   }
-  return { band, whole, unit, thick }
+  const slit = (columns ? Math.min(6, thick * .16) : 2.5) * wide
+  return { band, whole, unit, thick, slit }
 }
 
 /** The largest radius a corner can take before its curve would start beyond the ends of its own sides. Mid-fold, bars are
@@ -94,13 +110,22 @@ function trace(g: CanvasRenderingContext2D, p: Pt[], r: number[]) {
 const blend = (a: Box, b: Box, t: number): Box => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) })
 const near = (h: number, half: number) => Math.max(0, Math.min(h, half) - .2)
 
-export type Marks = { hover: number; scan: number; grow: number }
+/** group: the first band of a region or chromosome being pointed at, and the one after its last. */
+export type Marks = { hover: number; group: [number, number] | null; scan: number; grow: number }
+/** How wide one genome's bar is: the whole bar at first, then its share of it. */
+const half = (thick: number, slit: number, split: number) => mix(thick, (thick - slit) / 2, split)
 
 export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: Marks, columns: boolean) {
-  const { unroll, fold, split, dim, lift, count } = pose
-  const { P, R } = curve(slots, unroll)
-  const se = ease(split), back = ease(dim), box = blend(blend(slots.kar, slots.same, se), slots.cmp, ease(lift))
+  const { out, roll, unroll, fold, split, dim, lift, count } = pose
+  // the ring is off the page while the ordinary tests are on it
+  if (out === 1 && !roll && !unroll) return
+  const home = !out && !roll && !unroll
+  const { P, R } = curve(slots, pose)
+  const se = ease(span(split, 0, .45)), back = ease(dim), box = blend(blend(slots.kar, slots.same, se), slots.cmp, ease(lift))
   const L = layout(box, columns, se)
+  // the second genome comes in from the right edge, chromosome by chromosome
+  const dock = (c: number) => { const t = 1 - span(split, .1 + c / C * .42, .58 + c / C * .42); return t * t * t * (slots.width - box.x) }
+  const held = (n: number) => !m.group || (n >= m.group[0] && n < m.group[1])
   const stage = (c: number) => ease(span(fold * 1.5, c / C * .5, c / C * .5 + 1))
   const line = (q0: number, q1: number, h: number) => {
     g.beginPath()
@@ -114,7 +139,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   const open = 1 - span(fold, 0, .25)
   if (open > 0) {
     for (let c = 0; c < C; c++) {
-      const q0 = at(START[c]), q1 = q0 + SIZE[c], on = live >= 0 && CHR[live] === c && unroll < .02
+      const q0 = at(START[c]), q1 = q0 + SIZE[c], on = m.group ? m.group[0] === START[c] && !home : live >= 0 && CHR[live] === c && home
       const shown = clamp(m.grow * 1.6 - c / C * .6)
       g.globalAlpha = open * shown
       g.lineWidth = 1; g.strokeStyle = '#c4bfd6'; line(q0 - 1, q1 + 1, 0)
@@ -136,22 +161,24 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
     const f = FILL_A[n]
     if (u > 0) {
       const b = L.band(n), hair = Math.min(1, L.unit * .09)
-      const cut = columns ? mix(b.x + b.w, b.x + b.w / 2 - .75, se) : mix(b.y + b.h, b.y + b.h / 2 - .75, se)
+      const cut = columns ? mix(b.x + b.w, b.x + (b.w - L.slit) / 2, se) : mix(b.y + b.h, b.y + (b.h - L.slit) / 2, se)
       const k: Pt[] = columns
         ? [[b.x, b.y], [b.x, b.y + b.h - hair], [cut, b.y + b.h - hair], [cut, b.y]]
         : [[b.x, cut], [b.x + b.w - hair, cut], [b.x + b.w - hair, b.y], [b.x, b.y]]
       p = p.map((x, i) => mixPt(x, k[i], u))
-      const rad = near(L.thick / 2, columns ? b.h : b.w) * u, far = se > 0 ? rad * (1 - se) : rad
-      // corners 0 and 1 are the near side, 2 and 3 the far side (flipped for rows)
-      const lo = columns ? rad : far, hi = columns ? far : rad
-      r = [first ? lo : 0, last ? lo : 0, last ? hi : 0, first ? hi : 0]
-      if (split > 0) edge = columns
-        ? [[b.x + b.w, b.y], [b.x + b.w, b.y + b.h - hair], [cut + 1.5, b.y + b.h - hair], [cut + 1.5, b.y]]
-        : [[b.x, b.y + b.h], [b.x + b.w - hair, b.y + b.h], [b.x + b.w - hair, cut + 1.5], [b.x, cut + 1.5]]
+      const rad = near(half(L.thick, L.slit, se) / 2, columns ? b.h : b.w) * u
+      r = [first ? rad : 0, last ? rad : 0, last ? rad : 0, first ? rad : 0]
+      if (split > 0) {
+        const d = dock(c), h = (columns ? b.w - L.slit : b.h - L.slit) / 2
+        edge = columns
+          ? [[b.x + b.w + d, b.y], [b.x + b.w + d, b.y + b.h - hair], [b.x + b.w - h + d, b.y + b.h - hair], [b.x + b.w - h + d, b.y]]
+          : [[b.x + d, b.y + b.h], [b.x + b.w - hair + d, b.y + b.h], [b.x + b.w - hair + d, b.y + b.h - h], [b.x + d, b.y + b.h - h]]
+      }
     }
-    g.globalAlpha = TRAIT[n] ? 1 : 1 - back * .84
+    // pointing at a group brings it back to full strength even where the rest has stepped back
+    g.globalAlpha = m.group ? (held(n) ? 1 : mix(.2, .1, back)) : TRAIT[n] ? 1 : 1 - back * .84
     paint(g, p, r, f, A.s[n], u)
-    if (edge && se > .02) { const rad = near(L.thick / 2, L.unit) * se; paint(g, edge, [first ? rad : 0, last ? rad : 0, 0, 0], FILL_B[n], B.s[n], 1) }
+    if (edge) { const rad = near(half(L.thick, L.slit, 1) / 2, L.unit); paint(g, edge, [first ? rad : 0, last ? rad : 0, last ? rad : 0, first ? rad : 0], FILL_B[n], B.s[n], 1) }
     g.globalAlpha = 1
   }
 
@@ -159,21 +186,30 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   for (let c = 0; c < C; c++) {
     const a = span(stage(c), .8, 1)
     if (!a) continue
-    const w = L.whole(c), rad = near(L.thick / 2, L.unit) + .7
-    const quiet = a * (1 - back * .6)
+    const w = L.whole(c), h = half(L.thick, L.slit, se), rad = near(h / 2, L.unit) + .7
+    const quiet = a * (!m.group ? 1 - back * .6 : m.group[0] >= START[c] + SIZE[c] || m.group[1] <= START[c] ? .35 : 1)
     g.globalAlpha = quiet; g.lineWidth = 1; g.strokeStyle = 'rgba(23,23,28,.62)'
-    g.beginPath(); g.roundRect(w.x - .8, w.y - .8, w.w + 1.6 - (columns ? 0 : .6), w.h + 1.6 - (columns ? .6 : 0), rad); g.stroke()
-    const on = m.hover >= 0 && CHR[m.hover] === c
+    const shell = (x: number, y: number) => { g.beginPath(); g.roundRect(x - .8, y - .8, (columns ? h : w.w - .6) + 1.6, (columns ? w.h - .6 : h) + 1.6, rad); g.stroke() }
+    shell(w.x, w.y)
+    if (split > 0) { const d = dock(c); if (columns) shell(w.x + w.w - h + d, w.y); else shell(w.x + d, w.y + w.h - h) }
+    const on = m.hover >= 0 ? CHR[m.hover] === c : !!m.group && m.group[0] >= START[c] && m.group[1] <= START[c] + SIZE[c]
+    // whose is whose: A is always ink and on the left, B is always violet and on the right
+    if (columns && se > .9 && h > 8) {
+      g.globalAlpha = a; g.font = '700 12px ' + font
+      g.fillStyle = INK; g.fillText('A', w.x + h / 2, w.y - 12); g.fillStyle = VIOLET; g.fillText('B', w.x + w.w - h / 2 + dock(c), w.y - 12)
+      g.globalAlpha = quiet
+    }
     g.fillStyle = on ? VIOLET : INK; g.font = (columns ? '600 13px ' : '600 11px ') + font
-    if (columns) g.fillText(String(c + 1), w.x + w.w / 2, w.y - 16)
+    if (columns) g.fillText(String(c + 1), w.x + w.w / 2, w.y - mix(16, 31, se))
     else { g.textAlign = 'right'; g.fillText(String(c + 1), w.x - 7, w.y + w.h / 2 + .5); g.textAlign = 'center' }
     // brackets step aside for the difference marks
-    const off = mix(columns ? 6 : 3.5, columns ? 10 : 5.5, se); g.strokeStyle = '#aaa4c2'
+    const off = mix(columns ? 6 : 3.5, columns ? 10 : 5.5, se); 
     if (columns || se < .5) {
       if (!columns) g.globalAlpha = quiet * (1 - se * 2)
       let n = START[c]
       for (const [, size] of DATA.chr[c].r) {
-        const p = L.band(n), q = L.band(n + size - 1); n += size
+        const p = L.band(n), q = L.band(n + size - 1), lit = m.hover >= 0 ? m.hover >= n && m.hover < n + size : !!m.group && m.group[0] <= n && m.group[1] >= n + size
+        n += size; g.strokeStyle = lit ? VIOLET : '#aaa4c2'; g.lineWidth = lit ? 2.5 : 1
         g.beginPath()
         if (columns) { g.moveTo(p.x - off + 3, p.y + .5); g.lineTo(p.x - off, p.y + .5); g.lineTo(p.x - off, q.y + q.h - 1.5); g.lineTo(p.x - off + 3, q.y + q.h - 1.5) }
         else { g.moveTo(p.x + .5, p.y - off + 2); g.lineTo(p.x + .5, p.y - off); g.lineTo(q.x + q.w - 1.5, p.y - off); g.lineTo(q.x + q.w - 1.5, p.y - off + 2) }
@@ -186,7 +222,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   // the shared tradition: each defining band is outlined, with a black block on the side of each example that supports it
   if (back > 0) for (const [n, a, b] of DATA.shared.traits) {
     const q = L.band(n), t = columns ? 7 : 3, d = columns ? 3.5 : 2, o = columns ? 1.5 : 1
-    g.globalAlpha = back; g.strokeStyle = INK; g.lineWidth = columns ? 2 : 1.5
+    g.globalAlpha = back * (held(n) ? 1 : .2); g.strokeStyle = INK; g.lineWidth = columns ? 2 : 1.5
     g.strokeRect(q.x - (columns ? o : .5), q.y - (columns ? .5 : o), q.w + (columns ? 2 * o : .3), q.h + (columns ? .3 : 2 * o))
     ;[a, b].forEach((v, side) => {
       if (!v) return
@@ -201,14 +237,15 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   if (count > 0) for (let n = 0; n < Math.round(count * N); n++) {
     if (DATA.diff[n] < 1) continue
     const b = L.band(n), t = columns ? 3 : 2, d = columns ? 3 : 2
-    g.fillStyle = DATA.diff[n] === 2 ? RED : AMBER
+    g.fillStyle = DATA.diff[n] === 2 ? RED : AMBER; g.globalAlpha = held(n) ? 1 : .15
     if (columns) { g.fillRect(b.x - d - t, b.y + 1, t, b.h - 3); g.fillRect(b.x + b.w + d, b.y + 1, t, b.h - 3) }
     else { g.fillRect(b.x + 1, b.y - d - t, b.w - 2.5, t); g.fillRect(b.x + 1, b.y + b.h + d, b.w - 2.5, t) }
+    g.globalAlpha = 1
   }
 
   // the band being read
   if (live >= 0) {
-    if (unroll < .02) {
+    if (home) {
       const q = at(live) + .5
       g.strokeStyle = VIOLET; g.lineWidth = 1.25; g.globalAlpha = m.grow
       const a = P(q, -1.12), [h0, h1] = height(live), v = Math.min(h0, h1), w = Math.max(h0, h1)
@@ -251,7 +288,8 @@ function paint(g: CanvasRenderingContext2D, p: Pt[], r: number[], fill: string[]
 
 /** The band under the pointer, or -1. Only the settled states can be read. */
 export function hit(x: number, y: number, slots: Slots, pose: Pose, columns: boolean): number {
-  if (pose.unroll < .02) {
+  if (!pose.roll && !pose.unroll) {
+    if (pose.out > .02) return -1
     const { ring } = slots, R = Math.min(ring.w, ring.h) / 2, dx = x - ring.x - ring.w / 2, dy = y - ring.y - ring.h / 2, d = Math.hypot(dx, dy)
     if (d < R * .48 || d > R * 1.02) return -1
     const q = ((Math.atan2(dx, -dy) / (2 * Math.PI) + 1) % 1) * UNITS
@@ -259,17 +297,44 @@ export function hit(x: number, y: number, slots: Slots, pose: Pose, columns: boo
   }
   if (pose.unroll > .98 && pose.fold < .02) {
     const { strip: s } = slots
-    if (y < s.y || y > s.y + s.h || x < s.x || x > s.x + s.w) return -1
+    // the numbers above the strip belong to the chromosomes
+    if (y < s.y + s.h * (.56 - .3 * 1.06) || y > s.y + s.h || x < s.x || x > s.x + s.w) return -1
     return closest((x - s.x) / s.w * UNITS)
   }
   if (pose.fold > .99 && (pose.split < .01 || pose.split > .99) && (pose.lift < .01 || pose.lift > .99)) {
-    const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0), pad = columns ? 10 : (slots.kar.h / C - L.thick) / 2
+    const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0), pad = columns ? 0 : (slots.kar.h / C - L.thick) / 2
     for (let n = 0; n < N; n++) {
       const b = L.band(n)
-      if (columns ? y >= b.y && y < b.y + b.h && x >= b.x - pad && x <= b.x + b.w + pad : x >= b.x && x < b.x + b.w && y >= b.y - pad && y <= b.y + b.h + pad) return n
+      if (columns ? y >= b.y && y < b.y + b.h && x >= b.x - pad && x <= b.x + b.w + 10 : x >= b.x && x < b.x + b.w && y >= b.y - pad && y <= b.y + b.h + pad) return n
     }
   }
   return -1
+}
+/** A region or a whole chromosome under the pointer: its brackets and its number. Read when no band is. x is its middle, wide its breadth. */
+export type Group = { c: number; name: string; from: number; to: number; whole: boolean; x: number; y: number; wide: number }
+export function hitGroup(x: number, y: number, slots: Slots, pose: Pose, columns: boolean): Group | null {
+  const all = (c: number, gx: number, gy: number, wide = 0): Group => ({ c, name: DATA.chr[c].n, from: START[c], to: START[c] + SIZE[c], whole: true, x: gx, y: gy, wide })
+  if (pose.unroll > .98 && pose.fold < .02) {
+    const { strip: s } = slots
+    if (y < s.y || y > s.y + s.h * .245 || x < s.x || x > s.x + s.w) return null
+    const c = CHR[closest((x - s.x) / s.w * UNITS)]
+    return all(c, s.x + (at(START[c]) + SIZE[c] / 2) / UNITS * s.w, s.y + s.h * .2)
+  }
+  if (!(pose.fold > .99 && (pose.split < .01 || pose.split > .99) && (pose.lift < .01 || pose.lift > .99))) return null
+  const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0)
+  for (let c = 0; c < C; c++) {
+    const w = L.whole(c)
+    if (columns ? y < w.y - 1 && y > w.y - 44 && Math.abs(x - w.x - w.w / 2) < w.w / 2 + 10 : x < w.x - 1 && x > w.x - 30 && y > w.y - 4 && y < w.y + w.h + 4) return all(c, w.x + w.w / 2, w.y, w.w)
+    // everything left of the bar, up to its neighbour, reads as the bracket, so a one-pixel line is not the target
+    if (!columns || x >= w.x || x < w.x - 22) continue
+    let n = START[c]
+    for (const [name, size] of DATA.chr[c].r) {
+      const p = L.band(n), q = L.band(n + size - 1)
+      if (y >= p.y - 1.5 && y < q.y + q.h + 1.5) return { c, name, from: n, to: n + size, whole: false, x: w.x + w.w / 2, y: p.y, wide: w.w }
+      n += size
+    }
+  }
+  return null
 }
 function closest(q: number): number {
   let best = 0, gap = 1e9
