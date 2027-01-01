@@ -92,7 +92,7 @@ def score(profile, answers):
         # Holding a contrary belief goes against the view. Rejecting one is no evidence for it.
         for sign, slots in ((-100.0, found[k][1][0]),) if contrary else zip((100.0, -100.0), found[k][1]):
             for slot in slots:
-                item = dict(claim=k, slot=slot, role=role, weight=0 if contrary else round(WEIGHT[b['strength']] / len(slots), 4), value=sign)
+                item = dict(claim=k, slot=slot, role=role, weight=0 if contrary else round(WEIGHT[b['strength']] / len(slots), 4), value=sign / 2 if answers[slot] in ('a', 'd') else sign)   # plain agreement is half of strong
                 if b['role'] == 'defining' and not needed(b):
                     item['usual'] = True
                 field = row['fields'][TABLES['headings'][slot]]

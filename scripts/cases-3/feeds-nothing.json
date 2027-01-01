@@ -29,7 +29,6 @@
   "BE-11/Clarify/1/Detail",
   "BE-11/Common/1/Conditions",
   "BE-11/Common/2/Conditions",
-  "C3b.a/Common/1/Conditions",
   "C4a.c/Common/1/Conditions",
   "C4a.c/Clarify/1/Conditions",
   "C4b.a/Common/1/Conditions",
@@ -48,10 +47,8 @@
   "S1.d.body/Common/1/Detail",
   "S1.e/Common/1/Priority",
   "S1.f/Clarify/1",
-  "S1.f/Common/1/Conditions",
   "S3.c/Common/1/Conditions",
   "S4.c/Common/1/Conditions",
-  "S5b.a/Common/2/Conditions",
-  "S5b.c/D08/royal"
+  "S5b.a/Common/2/Conditions"
  ]
 }

@@ -1,5 +1,5 @@
 {
- "note": "Sources from the approved profile texts. Fewest: the smallest set of answers a search found that gives a full match. Doubts are the scoring author’s.",
+ "note": "Sources from the approved profile texts. Fewest: the smallest set of answers that gives a full match, found by holders.py. Doubts are the scoring author’s.",
  "sources": {
   "AUTH.ABS": [
    {
@@ -2089,9 +2089,6 @@
   "AUTH.PH": [
    "An answer on when breaking a law is wrong can support this view but cannot count against it. That follows the approved card for the question."
   ],
-  "OUT.15": [
-   "Saying that no real clash of values exists leaves one belief open here. It does not count against the profile."
-  ],
   "AUTH.EA": [
    "This is a finding. It describes a system a person defends, and few people would put it in these words. The same answers support both of its beliefs."
   ],
@@ -2104,67 +2101,17 @@
   "AUTH.THEO": [
    "The third belief is read from a council that may block laws that conflict with the shared faith. Someone could want that council and still leave every other question to voters."
   ],
-  "ECON.03": [
-   "It asks for ten defining beliefs. A holder who leaves one open is a qualified match."
-  ],
   "ECON.08": [
    "Several defining beliefs describe the transition and several the end state. The same person must answer both ways in different questions."
   ],
   "ECON.06": [
    "The belief in a common plan also accepts production targets set by government. Another defining belief wants no government in the end."
+  ],
+  "AUTH.DD": [
+   "“Some laws by binding vote” supports this view and holds it at a qualified match. The approved description says “most national laws”."
+  ],
+  "OUT.12": [
+   "Someone who skips the newer questions can still get a full match from three answers that most people give."
   ]
- },
- "branches": {
-  "AUTH.POP release.py": {
-   "when": "always",
-   "effect": "Skips the checks that follow in this file. It changes no grade."
-  },
-  "AUTH.RAC release.py": {
-   "when": "always",
-   "effect": "Skips the checks that follow in this file. It changes no grade."
-  },
-  "AUTH.RAC release_rules.py": {
-   "when": "always",
-   "effect": "Starts from no finding. The next check can show it."
-  },
-  "AUTH.RAC rc1.py": {
-   "when": "the person agrees that members of some racial groups are worth more as human beings, or disagrees that citizens should have equal voting rights regardless of race",
-   "effect": "The finding is shown. Either one is enough."
-  },
-  "AUTH.RAC build.py": {
-   "when": "always",
-   "effect": "Records which statement led to the finding. It changes no grade."
-  },
-  "AUTH.RAC stable_score.py": {
-   "when": "always",
-   "effect": "Skips the general test, which needs defining beliefs."
-  },
-  "AUTH.RC rc2d.py": {
-   "when": "it is a qualified match so far, and the person does not support custom, a religious source of morals and a public role for religion all together",
-   "effect": "Goes back to the result before the later easing."
-  },
-  "ECON.11 collective.py": {
-   "when": "no defining belief is opposed, and the answers favor common ownership, control by the workforce, income from work, direct action, voluntary federation and no state, all together",
-   "effect": "Raised to a qualified match.",
-   "note": "You favor common ownership, workforce control, distribution by work and direct action without a state. Common land does not by itself specify which users hold rights to it."
-  },
-  "ECON.17 repair07.py": {
-   "when": "the question made for open chances is not answered",
-   "effect": "The belief on open chances is read from related answers, and counts for half."
-  },
-  "AUTH.LL rc4.py": {
-   "when": "the person rejects forced transfusions and forced labor for the public good, wants an equal share or compensation for land, and has answered only one of the two questions on equal claims to land, in favor",
-   "effect": "Raised to a qualified match.",
-   "note": "One explicit equal resource principle plus an applied land condition. Compensation alone cannot establish a universal dividend."
-  },
-  "OUT.02 rc4.py": {
-   "when": "the person says every living thing counts, holds human wants to vital needs and rejects “humans only”, rejects growth as a goal, and has answered only one of the two questions on species and ecosystems, in favor",
-   "effect": "Raised to a qualified match.",
-   "note": "Intrinsic standing at individual and collective levels. The other ecological level is unobserved."
-  },
-  "AUTH.POP stable_score.py": {
-   "when": "it is a match so far",
-   "effect": "Names the kind of match. It changes no grade."
-  }
  }
 }

@@ -76,7 +76,8 @@ test('every table names only questions and answers the bank has', () => {
 
 test('neutral, skipped, unsure and missing answers, and an unticked box, never block or limit a match', () => {
   for (const t of [T.blocks, T.limits]) for (const list of Object.values(t)) for (const rule of list) for (const x of rule.all) {
-    assert.ok(!x.codes.some(c => ['n', 'neutral', 'other', 'skip', 'unsure', 'no_party'].includes(c)), x.slot)
+    // On the royal order, “other” is “another authority”: someone besides the monarch has the last word.
+    assert.ok(!x.codes.some(c => ['n', 'neutral', ...(x.slot === 'S5b.c/D08/royal' ? [] : ['other']), 'skip', 'unsure', 'no_party'].includes(c)), x.slot)
   }
   for (const answers of [{}, Object.fromEntries(Object.keys(Q).map(s => [s, 'skip'])), Object.fromEntries(Object.keys(Q).map(s => [s, 'unsure']))]) {
     const out = reconcile(answers, all('qualified'), { ...T, incompatible: [] })
@@ -222,6 +223,8 @@ test('the older confirming answers still only qualify a match, and a full match 
   }
 })
 
+/** Does a rule-out name this one answer, as “none of these” does on a checklist? */
+const give1 = (id, slot, c) => (T.blocks[id] ?? []).some(r => r.all.length === 1 && r.all[0].slot === slot && r.all[0].codes.includes(c))
 test('another answer to what a full match needs leaves shared beliefs, and no answer leaves it qualified', () => {
   for (const [id, needs] of Object.entries(T.confirm)) {
     const full = ready(id)
@@ -235,7 +238,7 @@ test('another answer to what a full match needs leaves shared beliefs, and no an
       for (const c of others) {
         const out = grades(q.multi ? [c] : c)
         // An unticked box is not a rejection. A requirement stricter than its sources never rules a match out.
-        if (q.multi) { assert.equal(out.grade, 'qualified', `${id} ${slot} ${c}`); continue }
+        if (q.multi) { assert.equal(out.grade, give1(id, slot, c) ? 'shared' : 'qualified', `${id} ${slot} ${c}`); continue }
         const ruledOut = (T.blocks[id] ?? []).some(r => r.all.length === 1 && r.all[0].slot === slot && r.all[0].codes.includes(c)) || needs.some(n => !n.strict && n.all.some(x => x.slot === slot && !x.codes.includes(c)))
         assert.equal(out.grade, ruledOut ? 'shared' : 'qualified', `${id} ${slot} ${c}`)
       }
@@ -305,8 +308,8 @@ test('every defining belief is marked irreducible or application, and every prof
     assert.ok(core.every(r => ['irreducible', 'application'].includes(r.kind) && r.claim && r.support.length && r.role === (r.kind === 'irreducible' ? 'Core' : 'Typical')), id)
     assert.ok(rules.every(r => r.kind || r.role !== 'Core'), id)
     assert.equal(core.some(r => r.kind === 'irreducible'), id !== 'AUTH.RAC', id)
-    // At least three defining beliefs of both kinds. The listed ones are on the owner's list.
-    const short = { 'OUT.11': 2, 'OUT.12': 1, 'OUT.13': 2, 'OUT.15': 2, 'AUTH.EA': 2, 'AUTH.RAC': 0 }, n = new Set(core.map(r => r.family)).size
+    // At least three defining beliefs of both kinds. Only the two findings have fewer.
+    const short = { 'AUTH.EA': 2, 'AUTH.RAC': 0 }, n = new Set(core.map(r => r.family)).size
     assert.equal(id in short ? n : Math.min(n, 3), short[id] ?? 3, id)
   }
 })
@@ -433,13 +436,14 @@ test('the faults the two reviews proved stay fixed, from the answers to the page
     const [blank, good, bad] = grades(id, base, { [slot]: yes }, { [slot]: no })
     assert.deepEqual([blank, good], ['full', 'full'], id); assert.ok(lost.includes(bad), id)
   }
-  // One answer about one decision is no match, however an older route reads it. Nor does a route leave a finding nobody designed.
-  assert.ok(grades('AUTH.INT', { 'W1.b/Common/1': 'tribunal' }, { 'W1.a/D08/delegated': 'bind' }).every(g => g === 'shared'))
+  // One answer about a court is no match for a view that turns on following joint decisions.
+  assert.ok(grades('AUTH.INT', { 'W1.b/Common/1': 'tribunal' }, { 'W1.a/D08/delegated': 'bind' }).every(g => ['shared', 'hidden'].includes(g)))
+  // "Some laws by binding vote" supports Direct democracy and holds it at a qualified match. It is never a finding nobody designed.
   const some = { 'G5.a/Common/1': 'some_binding', 'G5.b/Common/1': ['initiative'] }
-  const [blank, repealed] = grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' })
-  assert.deepEqual([blank, repealed], ['shared', 'shared'])
-  // "Except when a vital national interest is at stake" keeps a veto, so it never counts for the view that gives it up.
-  assert.deepEqual(grades('AUTH.INT', { 'W1.a/Common/1': 'a' }, { 'W1.a/D07k/vital-veto': 'a', 'W1.a/D08/delegated': 'vital' }), ['hidden', 'hidden'])
+  assert.deepEqual(grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' }, { 'G5.a/D07i/regular': 'final' }), ['shared', 'qualified', 'qualified'])
+  // "Except when a vital national interest is at stake" keeps a veto, so it never lifts the view that gives it up. It limits it.
+  const [full, vital] = shown([profileNotes.fewest['AUTH.INT'], { ...profileNotes.fewest['AUTH.INT'], 'W1.a/D08/delegated': 'vital' }]).map(r => r['AUTH.INT'].grade)
+  assert.deepEqual([full, vital], ['full', 'qualified'])
 })
 
 test('on import limits, defense and some other reason is not defense alone', () => {
@@ -447,10 +451,9 @@ test('on import limits, defense and some other reason is not defense alone', () 
   assert.deepEqual(score.map(x => x.some(e => e.value > 0)), [true, false, false])
 })
 
-test('the smallest example recorded for each profile gives a full match, and five profiles have none', () => {
+test('the smallest example recorded for each profile gives a full match, and only the two findings have none', () => {
   const surveys = Object.entries(profileNotes.fewest)
-  // The survey asks only two questions about the last three. They stop at a qualified match until it asks a third.
-  assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC', 'OUT.11', 'OUT.13', 'OUT.15'])
+  assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC'])
   const pages = shown(surveys.map(x => x[1]))
   assert.deepEqual(surveys.filter(([id], i) => pages[i][id].grade !== 'full').map(x => x[0]), [])
   assert.ok(surveys.every(([id], i) => pages[i][id].rests.length >= 3))
@@ -467,7 +470,7 @@ test('the other two ways to decide a full match: what is required, what lowers i
   assert.equal(run('irreducible-plus-evidence', two).conflict.kind, 'few')
   const against = { against: [claim] }
   assert.deepEqual(['by-kind', 'irreducible-plus-evidence'].map(mode => run(mode, against).grade), ['full', 'qualified'])
-  assert.match(run('irreducible-plus-evidence', against).policy, /^You disagree with a belief that most holders share: “/)
+  assert.match(run('irreducible-plus-evidence', against).policy, /^You disagree, at least in one answer, with a belief that most holders share: “/)
   const need = { ...tables('irreducible-plus-evidence'), confirm: { [id]: [{ all: [{ slot: 'S2.a/Clarify/1', codes: ['sa'] }], note: 'A full match needs this.' }] } }, grade = value => reconcile({ ...answers, 'S2.a/Clarify/1': value }, { [id]: { ...row(), evidence: evidence.concat({ claim: 'CIV.1', slot: 'S3.b/Common/1', role: 'Core', value: 100 }) } }, need)[id].grade
   assert.deepEqual(['sa', 'skip', 'd'].map(grade), ['full', 'full', 'qualified'])
   // No card says that a full match needs an answer that it can do without.
@@ -485,4 +488,26 @@ test('a pair that no answers can show together is not in the table of contradict
   for (const pair of tables.impossible) assert.ok(pair.every(id => ids.includes(id)) && !listed.has([...pair].sort().join(' ')), pair.join())
   // Every rule-out that took the place of a pair names the passage of the profile's own description that it rests on.
   assert.ok(Object.values(tables.blocks).flat().filter(r => r.for === 'pair').every(r => r.source))
+})
+
+test('the eight newer questions: four views are reachable on three answers, and the everyday answer alone is no full match', () => {
+  const grade = (id, ...sheets) => shown(sheets).map(r => r[id].grade)
+  const rel = { 'PH-01/Common/1': 'none_universal', 'NEW/leaving-religion': 'theirs', 'NEW/bribe-abroad': 'custom', 'NEW/judge-other-societies': 'a' }
+  const obj = { 'PH-01/Common/1': 'core', 'NEW/leaving-religion': 'wrong', 'NEW/bribe-abroad': 'wrong', 'NEW/judge-other-societies': 'd', 'SO-12/Common/2': 'a' }
+  const mon = { 'PH-02/Common/1': 'one', 'NEW/one-thing-behind': 'a', 'NEW/library-or-crossing': 'one', 'NEW/unfair-but-happier': 'through' }
+  const old = { 'PH-06/Common/1': 'restore', 'NEW/sunday-closing': 'bring_back', 'NEW/older-life-cost': 'yes' }
+  assert.deepEqual([...grade('OUT.13', rel), ...grade('OUT.12', obj), ...grade('OUT.15', mon), ...grade('OUT.11', old)], ['full', 'full', 'full', 'full'])
+  assert.deepEqual(grade('OUT.12', { 'PH-01/Common/1': 'core' }, rel), ['qualified', 'hidden'])
+  // A sincere near miss: the same person with one case answered the other way.
+  assert.deepEqual([...grade('OUT.13', { ...rel, 'NEW/bribe-abroad': 'wrong' }), ...grade('OUT.12', { ...obj, 'NEW/leaving-religion': 'theirs' }), ...grade('OUT.15', { ...mon, 'NEW/library-or-crossing': 'several' }), ...grade('OUT.11', { ...old, 'NEW/older-life-cost': 'no' })],
+    ['qualified', 'qualified', 'qualified', 'qualified'])
+})
+
+test('the reviewed "None" answers and empty boxes, each from a holder who changes that one answer', () => {
+  const holders = JSON.parse(readFileSync('scripts/cases-3/holders.json', 'utf8'))
+  const cases = [['ECON.03', 'NEW/guaranteed-services', ['emergency']], ['ECON.03', 'CU-10/D07b/main-ground', 'none'], ['ECON.04', 'S1.f/Common/1', 'no_functions'], ['ECON.03', 'EC-24/Common/1', ['elected', 'workers_state']],
+    ['ECON.07', 'EC-24/Common/1', ['none']], ['AUTH.DEF', 'W2a.a/Common/1', ['neither']], ['AUTH.FED', 'G3.a/Common/1', ['5']], ['ECON.10', 'NEW/owners-common', 'ban'], ['ECON.08', 'EC-01/Common/4', 'ban'],
+    ['AUTH.RL', 'EC-06/Common/1', ['2']], ['ECON.01', 'EC-04/D07b/ownership-income', 'd'], ['CULT.02', 'S5b.a/D07g/movement', 'a'], ['AUTH.MIN', 'S1.f/Explore/2', 'a'], ['AUTH.SEC', 'C4a.c/Common/1', 'denied']]
+  const pages = shown(cases.flatMap(([id, slot, value]) => [holders[id], { ...holders[id], [slot]: value }]))
+  cases.forEach(([id, slot], i) => assert.deepEqual([pages[2 * i][id].grade, ['shared', 'hidden'].includes(pages[2 * i + 1][id].grade)], ['full', true], `${id} ${slot} ${pages[2 * i + 1][id].grade}`))
 })

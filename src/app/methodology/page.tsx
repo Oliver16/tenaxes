@@ -151,33 +151,30 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="conflicts">
-            <p>A high average cannot buy back a broken definition. Before any cutoff is applied, the scorer looks for these:</p>
+            <p>A high average cannot buy back a broken definition. So the scorer looks at the defining beliefs first, one by one:</p>
             <ul>
-              <li><b>Direct conflict.</b> You oppose, or answer both ways on, a core claim that the questions test fully and that is not marked provisional. This blocks the match under the general rules.</li>
-              <li><b>Reservation.</b> The same on a core claim that is tested only in part or is provisional, or support for a contradictory claim. One of these limits the grade. Two on unrelated core claims, decided by different questions, count as a direct conflict.</li>
-              <li><b>Missing requirement.</b> Eight profiles name particular beliefs that must be supported outright.</li>
-              <li><b>No anchor.</b> At least one fully tested core claim has to be supported without contradiction.</li>
+              <li><b>Irreducible beliefs.</b> Nobody who rejects one could hold the view. If you reject one, or answer both ways on it, the profile is not a match.</li>
+              <li><b>Usual cases.</b> Most holders accept them, but some do not. If you reject one, or answer both ways on it, a full match becomes a qualified one.</li>
+              <li><b>Contradictory beliefs.</b> The view rejects these. If you hold one, the match is qualified at most.</li>
             </ul>
           </Part>
 
           <Part id="grades">
-            <p>Broad traditions have to show both their definition and their usual company. The other profiles are narrower, so only the core claims carry a cutoff. <M>{String.raw`\kappa_C`}</M> and <M>{String.raw`\kappa_T`}</M> are coverage of core and typical claims.</p>
+            <p>Every profile has to meet its definition. Broad traditions also have to show their usual company, so their typical claims carry cutoffs. The other profiles are narrower and have none.</p>
             <div className="scroll">
               <table>
-                <caption>Cutoffs in the general rules</caption>
+                <caption>What a match needs</caption>
                 <thead><tr><th scope="col">Step</th><th scope="col">Political traditions</th><th scope="col">Other profiles</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Enough evidence</th><td data-label="Traditions">Core fit 65%, typical fit 50%, core coverage 50%, typical coverage 25%. At least two supporting questions from typical claims and three overall.</td><td data-label="Other profiles">Core fit 75% and core coverage 60%. Or core fit 100% with no reservations, when everything the survey can test is settled and that is at least half.</td></tr>
-                  <tr><th scope="row">Shown as a match</th><td data-label="Traditions">Core fit 80%, typical fit 60%, support in at least half of the tradition’s most distinctive groups of claims, and no reservations or mixed answers.</td><td data-label="Other profiles">No reservation on a core claim.</td></tr>
-                  <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Core fit 85%, typical fit 65%, and core coverage above 50%.</td><td data-label="Other profiles">No reservations or mixed answers.</td></tr>
-                  <tr><th scope="row">Defining beliefs</th><td data-label="Traditions">All supported, and none opposed. The match rests on at least three separate answers.</td><td data-label="Other profiles">The same.</td></tr>
+                  <tr><th scope="row">Any match</th><td data-label="Traditions">No irreducible belief rejected, and more of them supported than left open. Typical coverage 25% and typical fit 60%, with support from at least two questions beyond the definition.</td><td data-label="Other profiles">No irreducible belief rejected, and more of them supported than left open.</td></tr>
+                  <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Every irreducible belief supported, no usual case rejected, and at least three separate answers behind the match.</td><td data-label="Other profiles">The same.</td></tr>
                 </tbody>
               </table>
             </div>
             <p><b>What counts toward the 25%.</b> Only typical beliefs you support. In earlier editions a typical belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
             <p>Each profile gets one of these:</p>
             <dl>
-              <dt>Full match</dt><dd>Your answers support every defining belief, the match rests on at least three separate answers, and it clears every step with no stated reservation.</dd>
+              <dt>Full match</dt><dd>Your answers support every defining belief, the match rests on at least three separate answers, and nothing limits it.</dd>
               <dt>Qualified match</dt><dd>Established with a limit, which is written on the card.</dd>
               <dt>Narrow finding</dt><dd>A specific commitment is established, without the wider profile.</dd>
               <dt>Shared beliefs only</dt><dd>You support part of it. The profile as a whole is not established.</dd>
@@ -185,15 +182,15 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             <dt>In conflict</dt><dd>Your answers fit this profile and another that contradicts it. Neither is counted as a match.</dd>
               <dt>Not enough answers</dt><dd>Too few of its defining beliefs are settled to compare.</dd>
             </dl>
-            <p>Three last checks run before you see a grade. If you oppose more of a profile’s defining beliefs than you support, it is not a match. If you support none of them, it cannot be “shared beliefs.” And rejecting ancestry as a basis for belonging rules out ethnic nationalism.</p>
+            <p>Below a match there is one question: do you support more of the profile’s defining beliefs than you oppose? If so, you share beliefs with it. If not, it is not a match. Rejecting ancestry as a basis for belonging also rules out ethnic nationalism.</p>
             <p>A grade is not a probability, and Polyaxis does not rank profiles by fit.</p>
           </Part>
 
           <Part id="specific">
-            <p>General arithmetic misses things a definition depends on. Supporting open elections says little about social democracy if you reject public services. So 67 of the 82 profiles are also named in written rules that apply on top of the general ones. Most of them hold back a grade or turn a full match into a qualified one. Some do the reverse and allow a qualified match when a stated combination of answers shows the commitment even though the totals fell short. The reason is written on the card.</p>
+            <p>Earlier editions had written exceptions for most profiles. This edition has almost none. What a profile needs is in its list of beliefs, and what rules it out or limits it is in the lists described below.</p>
             <ul>
-              <li><b>Graded by stated conditions instead of totals.</b> “Racism, explicit claims” needs a direct answer asserting unequal worth or rights. Radicalism and the populist radical right are graded from their own beliefs alone. Views on the amount of immigration are never enough for the radical right.</li>
-              <li><b>Read from a few decisive questions.</b> Technocracy, national sovereignty, institutional internationalism, philosophical anarchism and the revolutionary profile turn on one narrow commitment, so the questions that ask about it directly can replace the longer list.</li>
+              <li><b>Racism, explicit claims.</b> This finding needs a direct answer that some racial groups are worth more than others, or that voting rights should depend on race. No other question can show it.</li>
+              <li><b>Immigration.</b> Views on the amount of immigration are never enough for the radical right.</li>
             </ul>
           </Part>
 
@@ -207,9 +204,10 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
               <li><b>Questions that decide it.</b> Some full matches also need one of a few named answers to a particular question. With any other answer, or none, the match stays qualified.</li>
               <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that contradict each other. If your answers fit both equally well, fully or with a qualification, neither is counted as a match. Both appear below your matches, under “In conflict.” Each card names the other profile, shows the answers involved and gives a question that could settle it. If one is a full match and the other only a qualified one, the full match stays and the other moves.</li>
               <li><b>Findings.</b> Two results are never matches, because few people hold them as a view: explicit racism and electoral autocracy. They can only show as a narrow finding.</li>
-              <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. Both are shown as qualified matches with a sentence about the mix.</li>
+              <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. If you would fully match both, both are shown as qualified matches with a sentence about the mix.</li>
             </ul>
-            <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. Neither does a box you left empty. The most a missing answer can do here is keep a match at qualified. No answer against a profile, and no question left open, can improve its grade.</p>
+            <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. The most a missing answer can do here is keep a match at qualified. No answer against a profile can improve its grade.</p>
+            <p><b>Empty boxes.</b> A box you left empty almost never counts. It counts as a no only on a few questions that ask you to choose everything that applies, such as what government should guarantee a family, and only if you ticked at least one real choice and not “something else.” On those questions it can count against a view whose holders would tick that box.</p>
           </Part>
 
           <Part id="example">
@@ -219,8 +217,8 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             <Claims title="Typical claims" lines={typical.lines} />
             <Eq>{String.raw`T=\frac{${typical.support}}{${typical.mass}}=${Math.round(typical.fit * 100)}\%`}{String.raw`\kappa_T=\frac{${typical.mass}}{${typical.count}}=${Math.round(typical.coverage * 100)}\%`}</Eq>
             <div className="gauges">
-              <Gauge label="Core fit" value={core.fit} marks={[[.65, 'Enough evidence'], [.8, 'Shown as a match'], [.85, 'Full']]} />
-              <Gauge label="Typical fit" value={typical.fit} marks={[[.5, 'Enough evidence'], [.6, 'Shown as a match'], [.65, 'Full']]} />
+              <Gauge label="Core fit" value={core.fit} marks={[]} />
+              <Gauge label="Typical fit" value={typical.fit} marks={[[.6, 'Needed for a match']]} />
             </div>
             <p>This person meets the whole definition and has no conflicts. But they reject binding courts, want production targets set by government and want income gaps narrowed, so only half of the supporting evidence points toward minarchism. That misses the 60% needed to show a match, no written rule applies, and the grade is <b>shared beliefs only</b>.</p>
           </Part>

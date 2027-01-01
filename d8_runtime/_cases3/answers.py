@@ -41,6 +41,7 @@ MORE_NO_POSITION = {
     'EN-12/Repair/hiring-ai-trials': ['neutral'],
     'EN-12/Repair/sunlight-reflection-research': ['permitted'],
     'EN-12/Repair/sunlight-reflection-trials': ['permitted'],
+    'NEW/bribe-abroad': ['harm'],
     'NEW/districts-pair/a': ['no_party'],
     'NEW/districts-pair/b': ['no_party'],
     'NEW/permit-pollution': ['something_else'],

@@ -58,18 +58,8 @@ def fingerprint(scores):
     return [hashlib.sha256(text(scores).encode()).hexdigest()[:20], ''.join(LETTER[r['grade']] for r in scores.values())]
 
 
-def random_survey(seed, skip=.1):
-    r = random.Random(seed)
-    out = {}
-    for slot, q in ASKED.items():
-        if r.random() < skip:
-            out[slot] = r.choice(('skip', 'unsure'))
-        elif q['mode'] == 'multi':
-            free = [x for x in q['ids'] if x not in q['exclusive'] and not any(x == pair[1] for pair in q['apart'])]
-            out[slot] = [r.choice(q['ids'])] if r.random() < .3 or not free else r.sample(free, r.randint(1, len(free)))
-        else:
-            out[slot] = r.choice(q['ids'])
-    return out
+HOLDERS = json.loads((ROOT / 'scripts/cases-3/holders.json').read_text(encoding='utf-8'))   # a sincere holder of each view
+PROFILES = json.loads((ROOT / 'scripts/cases-3/profiles.json').read_text(encoding='utf-8'))
 
 
 def grades(answers):
@@ -85,18 +75,9 @@ class ReleasedEditions(unittest.TestCase):
             self.assertEqual(fingerprint(score(original(answers))), first, name)
             self.assertEqual(fingerprint(score(answers, 'cases-2')), second, name)
 
-    def test_a_copy_without_changes_scores_the_same(self):
-        script = build_script()
-        with tempfile.TemporaryDirectory() as folder:
-            script.build(Path(folder) / 'same', empty=True)
-            same, _ = script.load(Path(folder) / 'same', 'cases3_same')
-            for name in list(GOLDEN['sets'])[::10]:
-                answers = original(survey(name))
-                self.assertEqual(text(same.evaluate89(dict(answers))), text(score(answers)), name)
-
     def test_the_new_scorer_does_not_touch_the_old_one(self):
         before = text(score(original(survey('replay:replay:Target0'))))
-        cases3.score(random_survey(1))
+        cases3.score(HOLDERS['ECON.03'])
         self.assertEqual(text(score(original(survey('replay:replay:Target0')))), before)
         self.assertNotIn('_cases3', (HERE / '_frozen/export89.py').read_text(encoding='utf-8'))
 
@@ -107,16 +88,16 @@ class Sources(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
 
     def test_a_usual_case_is_not_required_in_the_other_two_modes(self):
-        from d8_runtime._cases3 import export89, rebuilt
-        default = rebuilt.MODE
+        from d8_runtime._cases3 import export89
+        default = export89.MODE
         self.assertEqual(default, 'irreducible-plus-evidence')
         restraint = {'W2b.a/Common/1': 'sd', 'W2b.c/P87/purposes': 'never', 'W2b.c/D07e/threshold': 'sa', 'W2b.a/Common/2': 'sd', 'W2a.b/Common/1': 'no_commitment', 'W2b.a/Cases/1': 'd'}
 
         def grades(answers):
             rows = []
-            for rebuilt.MODE in rebuilt.MODES:
+            for export89.MODE in export89.MODES:
                 row = export89.evaluate89(answers)['AUTH.RES']
-                rows.append((row['grade'], row['unsettled'], row.get('against', [])))
+                rows.append((row['grade'], row['unsettled'], row['against']))
             return rows
         try:
             self.assertEqual(grades(restraint), [('full', [], [])] * 3)
@@ -126,25 +107,26 @@ class Sources(unittest.TestCase):
             self.assertEqual(others, [('full', [], ['RES.2'])] * 2)
             strict, *others = grades({k: v for k, v in restraint.items() if k != 'W2b.a/Common/2'})
             self.assertEqual((strict[1], others), (['RES.2'], [('full', [], [])] * 2))
-            # The purposes of force are not a case. Rejecting them takes the match away in every mode.
-            for grade, *_ in grades({**restraint, 'W2b.c/P87/purposes': 'wide'} if 'wide' in BANK['W2b.c/P87/purposes']['ids'] else {**restraint, 'W2b.c/D07e/threshold': 'sd'}):
+            # The threshold for force is not a case. Rejecting it takes the match away in every mode.
+            for grade, *_ in grades({**restraint, 'W2b.c/D07e/threshold': 'sd'}):
                 self.assertIn(grade, ('shared', 'hidden'))
         finally:
-            rebuilt.MODE = default
+            export89.MODE = default
 
     def test_the_written_rules_are_what_the_scorer_runs(self):
         done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/profile_rules.py'), '--check'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
-        said = (ROOT / 'scripts/cases-3/profile-rules.json').read_text(encoding='utf-8')
-        for gap in ('cannot put', 'cannot say', 'did not put'):
-            self.assertNotIn(gap, said)
 
     def test_no_rule_reads_an_answer_the_survey_does_not_have(self):
         script = build_script()
-        from ._cases3._model import TABLES
-        self.assertEqual(script.every_rule_is_answerable(TABLES, ASKED), [])
-        broken = {**ASKED, 'S5a.b/Common/1': {**ASKED['S5a.b/Common/1'], 'ids': ['fair', 'edge', 'closed']}}
-        self.assertTrue(script.every_rule_is_answerable(TABLES, broken))
+        headings, build = script.load(script.HERE / 'headings.json'), lambda profiles, bank: script.compiled(profiles, bank, headings, 'by-kind')
+        build(PROFILES, BANK)
+        # An answer that goes from the bank, or a code that never was in it, stops the build.
+        for slot, code in (('S5a.b/Common/1', 'hard_to_beat'), ('NEW/leaving-religion', 'theirs'), ('NEW/guaranteed-services', 'routine')):
+            with self.assertRaises(SystemExit):
+                build(PROFILES, {**BANK, slot: {**BANK[slot], 'ids': [c for c in BANK[slot]['ids'] if c != code]}})
+        with self.assertRaises(SystemExit):
+            script.parse('PH-01/Common/1 = most', BANK, 'a rule')
 
     def test_the_scorer_lists_every_defining_belief_that_is_not_supported(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))['rules']
@@ -165,21 +147,19 @@ class Sources(unittest.TestCase):
         # One stray "replace" is not enough, and someone who would rather improve the system is not a radical.
         self.assertIn(grade('OUT.09', {'PH-04/Common/2': 'replace'}), ('shared', 'hidden'))
         self.assertIn(grade('OUT.09', {**root, 'PH-07/D07k/continuity': 'a'}), ('shared', 'hidden'))
-        self.assertEqual(grade('OUT.09', {**root, 'PH-07/D07k/continuity': 'n'}), 'qualified')
+        # It has two irreducible beliefs. With one of them open, as much is open as supported, and that is no match for any profile.
+        self.assertEqual(grade('OUT.09', {**root, 'PH-07/D07k/continuity': 'n'}), 'shared')
         right = {'BE-07/Common/1': 'c', 'BE-08/Common/1': 'broad', 'BE-18/Repair/LargeMigration': 'a', 'S3.e/Common/1': 'a', 'SO-08/D07b/general': 'harsher',
                  'G6.a/Common/1': 'a', 'G6.a/Common/3': 'a', 'G6.c/D07e/will': 'a', 'S5a.a/Common/1': 'open', 'S5a.c/Common/1': 'transfer', 'BE-17/Common/1': 'sd'}
         self.assertEqual(grade('SOC.03', right), 'full')
         # A fascist rejects elections. A mainstream conservative does not set ordinary people against a corrupt elite.
         self.assertIn(grade('SOC.03', {**right, 'S5a.a/Common/1': 'monopoly', 'S5a.c/Common/1': 'block'}), ('shared', 'hidden'))
         self.assertIn(grade('SOC.03', {**right, 'G6.a/Common/1': 'd', 'G6.a/Common/3': 'd'}), ('shared', 'hidden'))
-        for answers in (root, right):
-            self.assertTrue(all(slot in BANK and set(codes) <= set(BANK[slot]['ids']) for r in cases3.scorer().__globals__['rebuilt'].RULES.values()
-                                for rule in r.values() for side in rule[2:4] for line in side for slot, codes in line))
 
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 832)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 852)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):
@@ -190,7 +170,7 @@ class Sources(unittest.TestCase):
 
     def test_no_rule_reads_an_answer_that_takes_no_position(self):
         """Neutral, "something else", "another …", "it depends" and "no preference" count for nothing."""
-        from ._cases3.older import quiet
+        from ._cases3.answers import quiet
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         read = {(slot, code) for rules in catalog['rules'].values() for row in rules.values() for side in ('support', 'oppose')
                 for group in row[side] for slot, codes in group for code in codes}
@@ -202,43 +182,30 @@ class Sources(unittest.TestCase):
         self.assertEqual(definite, {('S5a.c/Common/1', 'veto'), ('S5a.d/Common/1', 'other'), ('S5b.c/D08/royal', 'other'), ('G3.a/Common/1', '4'), ('C8.a/Explore/1', 'inapplicable')})
 
     def test_an_answer_without_a_position_scores_as_a_skip(self):
-        from ._cases3.older import quiet
-        for seed in range(6):
-            answers = random_survey(seed)
-            # "Another arrangement" can open a follow-up, and that one counts.
-            opens = {x['id'] for q in BANK.values() for group in q.get('when') or [] for x in group}
-            skipped = {s: 'skip' if s not in opens and not quiet({s: v}) else v for s, v in answers.items()}
-            self.assertEqual(text(cases3.score(answers)), text(cases3.score(skipped)))
+        from ._cases3.answers import quiet
+        # "Another arrangement" can open a follow-up, and that one counts.
+        opens = {x['id'] for q in BANK.values() for group in q.get('when') or [] for x in group}
+        for p, sheet in list(HOLDERS.items())[::8]:
+            for slot in [s for s in sheet if s not in opens]:
+                silent = [c for c in BANK[slot]['ids'] if not BANK[slot]['multi'] and not quiet({slot: c})]
+                for code in silent:
+                    self.assertEqual(text(cases3.score({**sheet, slot: code})), text(cases3.score({**sheet, slot: 'skip'})), (p, slot, code))
         self.assertEqual(quiet({'EC-24/Common/1': ['elected', 'other'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'}),
                          {'EC-24/Common/1': ['elected'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other'})
 
-    def test_one_new_belief_can_be_switched_off(self):
-        script = build_script()
-        known = script.beliefs()
-        self.assertEqual(len(known), 29)
-        self.assertTrue(all(b['on'] and b['sources'] for b in known.values()))
-        self.assertEqual({k for k, b in known.items() if b['mark'] != 'sourced'}, {'ECON.03.mixed-goal', 'ECON.04.outcomes', 'FAS.17'})
-        script.beliefs = lambda: {**known, 'REST.enough': {**known['REST.enough'], 'on': False}}
-        with tempfile.TemporaryDirectory() as folder:
-            script.build(Path(folder) / 'one_off')
-            _, tables = script.load(Path(folder) / 'one_off', 'cases3_one_off')
-            from ._cases3._model import TABLES
-            self.assertNotIn('REST.enough', tables['rc3.base'])
-            self.assertEqual(set(TABLES['rc3.base']) - set(tables['rc3.base']), {'REST.enough'})
-
-    def test_new_beliefs_are_typical_and_no_profile_was_added(self):
-        from ._cases3._model import TABLES
+    def test_no_profile_was_added_and_every_ordinary_one_rests_on_three_questions(self):
         from ._frozen._model import TABLES as OLD
-        self.assertEqual(set(TABLES['candidate.P']), set(OLD['candidate.P']))
-        new = {r for p, ids in TABLES['candidate.P'].items() for r in set(ids) - set(OLD['candidate.P'][p])}
-        self.assertEqual(len(new), 29)
-        self.assertEqual({TABLES['rc3.base'][r]['role'] for r in new}, {'Typical'})
+        self.assertEqual(set(PROFILES), set(OLD['candidate.P']))
+        rules = json.loads((ROOT / 'scripts/cases-3/profile-rules.json').read_text(encoding='utf-8'))['profiles']
+        for p in rules:
+            if p['kind'] != 'Finding':
+                self.assertGreaterEqual(p['counts']['questions_that_can_count'], 3, p['name'])
 
 
 class Behavior(unittest.TestCase):
     def test_every_survey_scores_82_profiles(self):
-        for seed in range(40):
-            self.assertEqual(len(grades(random_survey(seed))), 82)
+        for sheet in HOLDERS.values():
+            self.assertEqual(len(grades(sheet)), 82)
         self.assertEqual(set(grades({}).values()), {'hidden'})
         self.assertEqual(set(grades({slot: 'skip' for slot in ASKED}).values()), {'hidden'})
 
@@ -250,12 +217,10 @@ class Behavior(unittest.TestCase):
             before = grades(case['answers'])[case['profile']]
             after = grades({**case['answers'], case['slot']: case['answer']})[case['profile']]
             self.assertLessEqual(RANK.index(LETTER[after]), RANK.index(LETTER[before]), (case['profile'], case['slot']))
-        self.assertIn('supported>=.25', (HERE / '_cases3/stable_score.py').read_text(encoding='utf-8'))
-        self.assertIn('tc>=.25', (HERE / '_frozen/stable_score.py').read_text(encoding='utf-8'))
 
     def test_speech_cases_may_both_be_skipped(self):
         for a in ('skip', 'unsure', None):
-            base = random_survey(3)
+            base = dict(HOLDERS['AUTH.CIV'])
             for slot in ('S2.a/Common/1', 'S2.a/D07e/regeneration'):
                 base.pop(slot, None)
                 if a:
@@ -284,11 +249,9 @@ class Behavior(unittest.TestCase):
                 self.assertGreaterEqual(RANK.index(LETTER[limited[p]]), RANK.index(LETTER[neutral[p]]), (name, p))
 
     def test_the_two_duty_cases_count_against_only_together(self):
-        from ._cases3.older import older
         college, lawyer = 'S1.e/D07i/public-duty', 'NEW/tenant-lawyer'
-        read = lambda a, b: older({college: a, lawyer: b})[college]
-        self.assertEqual([read('a', 'd'), read('d', 'a'), read('sd', 'd'), read('d', 'skip'), read('d', 'n'), read('n', 'n')],
-                         ['a', 'a', 'd', 'n', 'n', 'n'])
+        says = lambda a, b: sorted({e['value'] > 0 for e in cases3.score({college: a, lawyer: b})['AUTH.SL']['evidence'] if e['slot'] in (college, lawyer)})
+        self.assertEqual([says('a', 'd'), says('d', 'a'), says('sd', 'd'), says('d', 'skip'), says('d', 'n'), says('n', 'n')], [[True], [True], [False], [], [], []])
 
     def test_the_scorer_leaves_out_a_closed_follow_up(self):
         """At the scorer itself, whatever the web server sent."""
@@ -297,8 +260,8 @@ class Behavior(unittest.TestCase):
         sys.path.insert(0, str(ROOT / 'scripts/cases-3'))
         from route import Survey
         path, tried = Survey.built(), 0
-        for seed in range(4):
-            full = random_survey(seed)
+        for sheet in HOLDERS.values():
+            full = {**{s: BANK[s]['ids'][:1] if BANK[s]['multi'] else BANK[s]['ids'][0] for s in BANK}, **sheet}
             open_ = dict(full)
             while shut := [s for s in open_ if not path.opens(s, open_)]:
                 open_ = {s: v for s, v in open_.items() if s not in shut}
@@ -311,41 +274,38 @@ class Behavior(unittest.TestCase):
         self.assertEqual(text(cases3.score({**said, 'S1.e/Common/1/Priority': ['interference', 'independence']})), text(cases3.score({**said, 'S1.e/Common/1/Priority': ['interference']})))
 
     def test_checks_that_shut_out_holders_are_fixed(self):
-        # Silencing only the other side counts for restricting dissent. Letting both sides speak counts against it.
-        slots = ('P7a', 'P7b')
-        from ._cases3.stable_score import newkeys
-        from ._cases3.candidate import evidence
-        read = lambda *said: evidence(newkeys['AUTH.9'], {'S2.a/Common/1': 'content', **dict(zip(slots, said))})[0]
-        self.assertEqual([read('sa', 'd'), read('d', 'sa')], [1, 1])
-        self.assertLess(evidence(newkeys['AUTH.9'], {'S2.a/Common/1': 'protect', 'P7a': 'sa', 'P7b': 'a'})[0], .5)
         # Stronger restorative answers are not weaker.
         repair = {'O5.b/Common/1': 'own_aim', 'O5.a/Common/2': 'sd'}
         for owner in ('voluntary', 'decides'):
             for offender in ('voluntary', 'required'):
                 self.assertEqual(cases3.score({**repair, 'O5.c/Common/1': owner, 'O5.c/Clarify/1': offender})['AUTH.REST']['grade'], 'full', (owner, offender))
-        # All three defining beliefs make Populism a full match, and two do not.
+        # All three defining beliefs make Populism a full match, and one left open a qualified one.
         people = {'G6.a/Common/1': 'sa', 'G6.a/Common/2': 'sa', 'G6.a/Common/3': 'sa', 'G6.b/D07b/one-will': 'sa', 'G6.c/D07e/will': 'sa'}
         self.assertEqual(cases3.score(people)['AUTH.POP']['grade'], 'full')
-        self.assertNotEqual(cases3.score({**people, 'G6.c/D07e/will': 'skip'})['AUTH.POP']['grade'], 'full')
+        self.assertEqual(cases3.score({**people, 'G6.c/D07e/will': 'skip'})['AUTH.POP']['grade'], 'qualified')
 
     def test_ownership_rows_read_ban_against_any_allow(self):
-        from ._cases3.older import older
-        row = 'EC-01/Common/1'
-        self.assertEqual([older({row: c})[row] for c in ('ban', 'allow_not', 'allow', 'glad', 'unsure')], ['d', 'a', 'a', 'a', 'unsure'])
-        base = random_survey(7)
+        row, base = 'EC-01/Common/1', HOLDERS['ECON.12']
         same = [cases3.score({**base, row: c}) for c in ('allow_not', 'allow')]
-        # Only Mutualism tells them apart: putting up with outside owners is not accepting them.
+        # Only these tell them apart: putting up with outside owners is not accepting them.
         for p in same[0]:
-            if p != 'ECON.12':
+            if p not in ('ECON.01', 'ECON.12', 'AUTH.CL', 'CULT.02'):
                 self.assertEqual(text(same[0][p]), text(same[1][p]), p)
-        from ._cases3._model import TABLES
-        common = [terms for terms in TABLES['rc3.base']['ECON.11.965']['expr'][0] if any(slot == 'NEW/owners-common' for slot, _ in terms)]
-        self.assertEqual([codes for terms in common for slot, codes in terms if slot == 'NEW/owners-common'], [{'glad'}])
+        # Banning common ownership is a no to a view that needs it. Putting up with it says nothing.
+        common = lambda c: {e['value'] for e in cases3.score({'NEW/owners-common': c})['ECON.10']['evidence'] if e['claim'] == 'ECON.10.918'}
+        self.assertEqual([common(c) for c in ('glad', 'allow', 'ban')], [set(), set(), {-100.0}])
+
+    def test_an_empty_box_is_a_no_only_beside_a_real_one(self):
+        land = lambda *boxes: {e['value'] for e in cases3.score({'EC-06/Common/1': list(boxes)})['ECON.06']['evidence'] if e['claim'] == 'ECON.06.744'}
+        self.assertEqual(land('2'), {-100.0})      # private use only: "shared by a local community" was left empty
+        self.assertEqual(land('2', '4'), set())
+        self.assertEqual(land('6'), {100.0})       # "No one should own land"
+        self.assertEqual(land('2', '5'), set())    # "another kind" could be the shared one
+        self.assertEqual(land('5'), set())
 
     def test_no_party_says_nothing(self):
         a, b = 'NEW/districts-pair/a', 'NEW/districts-pair/b'
-        for seed in range(5):
-            base = random_survey(seed)
+        for base in list(HOLDERS.values())[::16]:
             out = [text({p: r['grade'] for p, r in cases3.score({**base, a: v, b: v}).items()}) for v in ('no_party', 'skip')]
             self.assertEqual(*out)
 

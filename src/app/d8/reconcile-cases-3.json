@@ -1763,7 +1763,8 @@
     "note": "The society you ultimately want has no government.",
     "source": "voters to choose lawmakers in fair elections and the winners to govern",
     "for": "pair",
-    "round": "r3"
+    "round": "r3",
+    "review": "RD-2"
    }
   ],
   "AUTH.REP": [
@@ -6011,7 +6012,7 @@
     ],
     "note": "You would let government do more than protect people, with a few basics such as roads.",
     "round": "r5",
-    "review": "MIN-1"
+    "review": "MIN-1, MIN-4"
    }
   ],
   "AUTH.OP": [
