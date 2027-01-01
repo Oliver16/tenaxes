@@ -37,3 +37,8 @@ def evaluate(given):
     shown = offered(given, export89.TABLES['when'], export89.TABLES['sources'])
     answers = quiet(shown, export89.TABLES['exclusive'])
     return {name: finding(s, answers) if 'finding' in s else graded(s, answers, shown) for name, s in STANCES['profiles'].items()}
+
+
+def everything(given):
+    """What the edition returns: the 82 profiles, then the issue stances. Neither reads the other."""
+    return {**export89.evaluate89(given), **evaluate(given)}
