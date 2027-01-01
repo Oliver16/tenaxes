@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
@@ -194,11 +194,14 @@ export default function Survey() {
     window.addEventListener('d8-owner-signed-out', left)
     return () => window.removeEventListener('d8-owner-signed-out', left)
   }, [])
-  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} />
-  return user ? <D8Account key={owner}>{survey}</D8Account> : survey
+  const findSaved = useRef(false)
+  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} findSaved={findSaved} />
+  return user ? <D8Account key={owner} findSaved={findSaved.current}>{survey}</D8Account> : survey
 }
 
-function SurveySession({ owner, initializing, signedOut }: { owner: string; initializing: boolean; signedOut: string }) {
+function SurveySession({ owner, initializing, signedOut, findSaved }: {
+  owner: string; initializing: boolean; signedOut: string; findSaved: MutableRefObject<boolean>
+}) {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
@@ -807,6 +810,10 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   useEffect(() => {
     if (owner !== 'guest') return
     const prepare = async () => {
+      // Nothing on the "can't find your answers" screen is waiting to be saved. Entries kept in this browser stay there.
+      findSaved.current = phase === 'missing'
+      if (phase === 'missing') return ''
+      if (blocked === 'gone') return 'This page still holds your answers. Close this window and choose Keep these answers or Start a new survey, then sign in.'
       if (phase !== 'ready' || submitting || blocked) return 'Wait for your survey to finish saving before signing in.'
       const answer = current ? answers[current] : undefined
       if (q?.multi && !same(picked, Array.isArray(answer) ? answer : []))
@@ -817,7 +824,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
     window.addEventListener('d8-before-auth', check)
     return () => window.removeEventListener('d8-before-auth', check)
-  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty])
+  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty, findSaved])
 
   useEffect(() => {
     if (owner === 'guest') return
@@ -870,6 +877,10 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             {missing && <button type="button" className="d8s-quiet" onClick={() => resolveGone(false)}>Start a new survey</button>}
             {deviceCopy && <button type="button" className="d8s-link" onClick={toggleDeviceCopy}>Delete the copy on this device</button>}
           </div>
+          {missing && owner === 'guest' && <>
+            <p className="d8s-note">If you saved your survey to an account, sign in to open it.</p>
+            <SaveGuest signInOnly />
+          </>}
           <p className="d8s-note" role="status">{deviceMessage}</p>
         </div></div></main>
     )
