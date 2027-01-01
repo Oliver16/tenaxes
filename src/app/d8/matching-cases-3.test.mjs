@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { reconcile, PAIR_STATE } from './reconcile.ts'
+import { reconcile, PAIR_RULE, PAIR_STATE } from './reconcile.ts'
 import { cases3Tables as T, matchCases3 } from './matching-cases-3.ts'
 import { presentProfiles } from './profile-presentation.ts'
 import readings from './readings-cases-3.json' with { type: 'json' }
@@ -125,6 +125,24 @@ test('a contradictory pair where one is only qualified keeps both, each with a n
   assert.equal(out[a].conflict.kind, 'pair'); assert.equal(out[b].conflict.with[0].id, a)
 })
 
+test('the pair rule decides which contradictory pairs move, and only that', () => {
+  assert.equal(PAIR_RULE, 'full')
+  const tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {}, mixes: [] }
+  const want = {   // [first, second] -> [grades after] for each rule
+    'full,full': { full: 'conflict,conflict', weaker: 'conflict,conflict', any: 'conflict,conflict' },
+    'full,qualified': { full: 'full,qualified', weaker: 'full,conflict', any: 'conflict,conflict' },
+    'qualified,qualified': { full: 'qualified,qualified', weaker: 'conflict,conflict', any: 'conflict,conflict' },
+    'full,shared': { full: 'full,shared', weaker: 'full,shared', any: 'full,shared' },
+  }
+  for (const [a, b] of T.incompatible.slice(0, 40)) for (const [pair, by] of Object.entries(want)) for (const [rule, after] of Object.entries(by)) {
+    const [x, y] = pair.split(','), rows = { ...all('hidden'), [a]: row(x), [b]: row(y) }
+    const out = reconcile({}, rows, tables, rule), other = reconcile({}, rows, { ...tables, incompatible: T.incompatible.map(([p, q, w, s]) => [q, p, w, s]).reverse() }, rule)
+    assert.equal([out[a].grade, out[b].grade].join(), after, pair + ' ' + rule)
+    assert.deepEqual(other[a].grade, out[a].grade)
+    if (y !== 'shared') for (const [me, them] of [[a, b], [b, a]]) assert.deepEqual(out[me].conflict.with.map(w => w.id), [them])
+  }
+})
+
 test('a limited profile beside one it contradicts keeps the limit and its answers', () => {
   const [a, b] = T.incompatible.find(([a]) => T.limits[a]?.some(r => r.all.length === 1)), rule = T.limits[a].find(r => r.all.length === 1)
   const out = reconcile(give([rule]), only(a, b), { ...T, blocks: {}, confirm: {}, deciding: {}, limits: { [a]: [rule] } })
@@ -185,10 +203,12 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles and adds 29 typical beliefs', () => {
+test('the cases-3 catalog has the same profiles and adds 29 typical beliefs, each marked with its source', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
   const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.role))
   assert.deepEqual([added.length, new Set(added)], [29, new Set(['Typical'])])
+  const marks = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.source))
+  assert.ok(marks.every(m => ['sourced', 'provisional', 'unsourced'].includes(m)))
 })
 
 // ---- the reading list

@@ -7,6 +7,13 @@ import type { Answer, Answers } from '@/lib/d8/bank'
  * 'conflict' is a group of its own below the matches, and it is not counted among them. 'qualified' would keep both as matches. */
 export const PAIR_STATE: 'conflict' | 'qualified' = 'conflict'
 
+/** Which contradictory pairs move to that state. Change it here only.
+ * 'full': both are full matches. Any other pair keeps both, each with a note.
+ * 'weaker': also a qualified match beside a full one, which stays a match with a note, and two qualified ones.
+ * 'any': every pair where both are at least qualified. */
+export type PairRule = 'full' | 'weaker' | 'any'
+export const PAIR_RULE: PairRule = 'full'
+
 type Row = { slot: string; codes: string[] }
 type Rule = { all: Row[]; note: string }
 type Pair = [a: string, b: string, why: string, questions: string[]]
@@ -40,7 +47,7 @@ const open = (v: unknown) => unanswered(v) || v === 'n'
 const list = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
 
-export function reconcile(answers: Answers, rows: Record<string, unknown>, tables: Tables): Record<string, unknown> {
+export function reconcile(answers: Answers, rows: Record<string, unknown>, tables: Tables, rule: PairRule = PAIR_RULE): Record<string, unknown> {
   const out = { ...rows }
   const at = (id: string) => out[id] as Match | undefined
   const holds = ({ slot, codes }: Row) => ([answers[slot]].flat() as Answer[]).some(v => codes.includes(String(v)))
@@ -77,7 +84,7 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
   }
   // Collect first, so the result does not depend on the order of the tables.
   const grades = Object.fromEntries(Object.keys(out).map(id => [id, at(id)?.grade]))
-  const both = (a: string, b: string) => grades[a] === 'full' && grades[b] === 'full'
+  const moves = (x: string, y: string) => rule === 'any' || grades[x] === 'full' && grades[y] === 'full' || rule === 'weaker' && grades[x] === 'qualified'
   const support = (id: string) => [...new Set((at(id)?.evidence ?? []).filter(e => e.role === 'Core' && (e.value ?? 0) > 0 && e.slot && e.slot in answers).map(e => e.slot!))]
   const facing = new Map<string, { clash: Against[]; beside: Against[] }>()
   for (const [a, b, why, questions] of tables.incompatible) {
@@ -85,15 +92,21 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     const question = questions.find(slot => open(answers[slot])) ?? questions[0]
     for (const [x, y] of [[a, b], [b, a]]) {
       const entry = facing.get(x) ?? { clash: [], beside: [] }
-      const kind = both(a, b) ? 'clash' : 'beside'
+      const kind = moves(x, y) ? 'clash' : 'beside'
       entry[kind].push({ kind: kind === 'clash' ? 'conflict' : 'pair', id: y, name: plain(tables.names[y]), why, question })
       facing.set(x, entry)
     }
   }
   for (const [id, { clash, beside }] of facing) {
-    if (clash.length) mark(id, { kind: 'conflict', slots: support(id), with: clash }, clash.length > 1
-      ? `Your answers also meet the defining beliefs of ${list(clash.map(x => x.name))}, which cannot hold beside this view. Until that is settled, none of them is counted as a match.`
-      : `Your answers also meet the defining beliefs of ${clash[0].name}, and the two cannot both hold. Until that is settled, neither is counted as a match.`, PAIR_STATE)
+    if (clash.length) {
+      const names = list(clash.map(x => x.name)), many = clash.length > 1
+      mark(id, { kind: 'conflict', slots: support(id), with: clash }, grades[id] === 'qualified' && clash.every(x => grades[x.id] === 'full') && rule === 'weaker'
+        ? `This view and ${names} cannot both hold, and your answers establish ${many ? 'those' : 'that one'} in full. So this one is not counted as a match.`
+        : grades[id] === 'full' && clash.every(x => grades[x.id] === 'full')
+          ? many ? `Your answers also meet the defining beliefs of ${names}, which cannot hold beside this view. Until that is settled, none of them is counted as a match.`
+            : `Your answers also meet the defining beliefs of ${names}, and the two cannot both hold. Until that is settled, neither is counted as a match.`
+          : `Your answers also fit ${names}, which cannot hold beside this view. Until that is settled, this one is not counted as a match.`, PAIR_STATE)
+    }
     else mark(id, { kind: 'pair', slots: support(id), with: beside }, `You are also close to ${list(beside.map(x => x.name))}, which ${beside.length > 1 ? 'disagree' : 'disagrees'} with this view.`)
   }
   for (const [a, b, note] of tables.mixes) {

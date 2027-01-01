@@ -52,7 +52,7 @@ def score3(p,a):
  if not z['show']:
   if p=='CULT.01' and yes('BE-01/D07h/unchosen') and a.old.get('CU-01/Common/1')=='weighed' and yes('CU-01/D07h/presumption') and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('PH-03/Common/2')=='gradual' and a.old.get('PH-07/Common/1')=='reform':
    return limited('Favors preserving inherited institutions and gradual reform. Longevity carries weight without creating a strong presumption.')
-  if p=='ECON.01' and a.old.get('EC-01/Common/1/Detail')=='open' and yes('EC-01/Common/1') and has('EC-04/Common/1','2','3') and has('EC-09/Common/1','2','3') and a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and a.old.get('EC-22/Common/1') in ('normal','open'):
+  if p=='ECON.01' and a.old.get('EC-01/Common/1/Detail')=='open' and yes('EC-01/Common/1') and has('EC-04/Common/1','2','3') and has('EC-09/Common/1','2','3') and a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and a.old.get('EC-22/Common/1') in (None,'skip','unsure','normal'):
    return limited('Permits investor ownership and supports owner profits and market income. No goal of predominantly private ownership is established.')
   if p=='OUT.06' and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('EN-06/Common/1') in ('important','joint','central') and has('EN-05/Common/1','future') and a.old.get('EN-05/D07/main-reason') in ('users','god'):
    return scope('Preservation and duties to future generations overlap. No explicit environmental inheritance rationale.')

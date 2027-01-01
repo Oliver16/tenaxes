@@ -393,7 +393,7 @@ CULT.07.622 | 293 three claims to be American | Contradictory claim.
 - BE-13/Common/1=helpful|irrelevant
 
 ECON.03.600 | 10 what government should run | Repointed from the two retired questions to the two that remain.
-+ EC-01/Common/6=investor|private_mix|working AND EC-01/D08b/public=regular|exception|permit AND EC-01/D08b/coop=regular|exception|permit
++ EC-01/Common/6=investor|private_mix|working AND EC-01/D08b/public=regular|exception AND EC-01/D08b/coop=regular|exception
 - EC-01/Common/6=common|community|consumer_coop|public|social_mix|worker_coop
 
 CULT.02.377 | 10 what government should run | "Some public firms tolerated."
@@ -695,7 +695,7 @@ ECON.12.1016 | 66 | Market earnings from your own work are equal exchange. "Most
 
 ECON.11.972 | 66 | Supported by work only.
 + EC-09/D07b/main-basis=work
-- EC-09/D07b/main-basis=market|market_labor|need|equal|mixed
+- EC-09/D07b/main-basis=market|market_labor|need|equal
 
 ECON.05.711 | 66 | Market earnings from work, with a public share of profit.
 + EC-09/D07b/main-basis=market_labor AND EC-04/Common/1=4
@@ -845,8 +845,8 @@ OUT.04.361 | 158 | Reads the innovation question.
 + EC-14/D07g/innovation=agree AND EN-07.N/Explore/1=agree AND EN-02/Common/2=permitted|required AND EN-02/D07/main-instrument=investment
 - EC-14/D07g/innovation=disagree OR EN-02/Common/2=opposed
 
-OUT.06.427 | 171, 173 | Inheritance need not be the main reason.
-+ EN-05/D07/main-reason=inheritance OR EN-05/D08/inherit=agree
+OUT.06.427 | 171, 173 | Both: nature is an inheritance to pass on, and that is the main reason to protect it. One alone made a full match too easy.
++ EN-05/D07/main-reason=inheritance AND EN-05/D08/inherit=agree
 - EN-05/Common/1=none
 
 OUT.01.242 | 174 | Adds a missing answer.
@@ -1358,3 +1358,28 @@ PH.6 | 532 | The same.
 CULT.06.579 | 293 | The checklist is gone. The ancestry question and the three people carry this.
 + BE-13/Common/1=irrelevant
 - NEW/american-claim=ancestry_person
+
+# ---- "Something else" on how goods are allocated counts for nothing (card 61)
+ECON.02.559 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=market
+- EC-08/Repair/main-endpoint-mechanism=association|plan|shared
+
+ECON.19.1262 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=market
+- EC-08/Repair/main-endpoint-mechanism=association|plan|shared
+
+OUT.07.469 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=market
+- EC-08/Repair/main-endpoint-mechanism=association|plan|shared
+
+ECON.01.525 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=association|plan
+- EC-08/Repair/main-endpoint-mechanism=market
+
+ECON.16.1165 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=market
+- EC-08/Repair/main-endpoint-mechanism=association|plan OR EC-08/Common/1=disagree AND EC-08/Repair/main-endpoint-mechanism=shared
+
+ECON.17.1197 | 61 | "Something else" counts for nothing.
++ EC-08/Repair/main-endpoint-mechanism=market
+- EC-08/Repair/main-endpoint-mechanism=association|plan OR EC-08/Common/1=disagree AND EC-08/Repair/main-endpoint-mechanism=shared

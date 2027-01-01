@@ -7,6 +7,75 @@ answer it does not know, which then counts for nothing. Nothing here is saved or
 
 AGREE, DISAGREE, NEITHER = 'a', 'd', 'n'
 
+# Answers that take no position: neutral, "something else", "another …", "it depends", "no preference". The scorer reads
+# each as a skipped question, so none can support or oppose anything. In a checklist only that box is left out.
+# "Allow it. No preference" on the ownership grid is not here: card W-owners says it counts as allowing.
+NO_POSITION = ('n', 'other', 'another')
+# In these questions the answer coded "other" says something definite, such as "only with conditions" or "another authority".
+DEFINITE_OTHER = ('BE-09/Common/1', 'BE-09/Common/2', 'C3b.a/Clarify/1', 'EC-15/Common/1', 'EC-15/Common/2',
+                  'EC-15/Common/3', 'EN-02/Common/2', 'EN-09/Common/1',
+                  'S1.c/D08/state', 'S5a.d/Common/1', 'S5b.c/D08/royal')
+MORE_NO_POSITION = {
+    'BE-05/D07b/main-loyalty': ['none'],
+    'C4b.a/Common/1': ['depends'],
+    'C8.a/Common/1': ['depends'],
+    'C8.a/Explore/1': ['depends'],
+    'CU-03/Common/1': ['5'],
+    'CU-06/Clarify/2': ['depends'],
+    'EC-01/D08b/majority': ['open'],
+    'EC-02/Cases/1': ['varies'],
+    'EC-02/Cases/2': ['varies'],
+    'EC-02/Common/1': ['varies'],
+    'EC-02/D08b/title': ['varies'],
+    'EC-04/Common/1': ['5'],
+    'EC-06/Common/1': ['5'],
+    'EC-06/Common/1/Rent': ['4'],
+    'EC-09/Clarify/2': ['4'],
+    'EC-09/Common/1': ['5'],
+    'EC-09/D07b/main-basis': ['mixed'],
+    'EC-11/D08b/health': ['varies'],
+    'EC-11/D08b/school': ['varies'],
+    'EC-22/Common/1': ['open'],
+    'EC-23/Common/1': ['varies'],
+    'EC-25/Common/1': ['varies'],
+    'EN-04/Clarify/1': ['5'],
+    'EN-09/D08/habitat': ['depends'],
+    'EN-12/Common/1': ['neutral'],
+    'EN-12/Common/2': ['neutral'],
+    'EN-12/D07/hiring-ai-routine': ['neutral'],
+    'EN-12/D07/sunlight-reflection-use': ['permitted'],
+    'EN-12/Repair/hiring-ai-research': ['neutral'],
+    'EN-12/Repair/hiring-ai-trials': ['neutral'],
+    'EN-12/Repair/sunlight-reflection-research': ['permitted'],
+    'EN-12/Repair/sunlight-reflection-trials': ['permitted'],
+    'NEW/districts-pair/a': ['no_party'],
+    'NEW/districts-pair/b': ['no_party'],
+    'NEW/permit-pollution': ['something_else'],
+    'PH-01/Clarify/1': ['other_account'],
+    'PH-03/Clarify/1': ['no_rule'],
+    'PH-03/Common/1': ['no_rule'],
+    'PH-03/Common/2': ['no_rule'],
+    'PH-03/D07/replacement-path': ['no_rule'],
+    'PH-07/Common/1': ['mixed'],
+    'S1.f/Common/1': ['different'],
+    'SO-01/Common/1': ['different'],
+    'SO-05/Common/1': ['none'],
+    'W1.a/D08/delegated': ['depends'],
+}
+
+
+def quiet(a):
+    out = {}
+    for slot, value in a.items():
+        none = (*(NO_POSITION if slot not in DEFINITE_OTHER else ('n',)), *MORE_NO_POSITION.get(slot, ()))
+        if isinstance(value, list):
+            value = [v for v in value if v not in none] or 'skip'
+        elif value in none:
+            value = 'skip'
+        out[slot] = value
+    return out
+
+
 # slot -> {new answer: older answer}. An answer that is not listed stands for itself.
 SAME_SLOT = {
     # W-owners: checks ask only whether the law allows this owner.
@@ -92,7 +161,7 @@ def older(a):
     # 14 and 15: the questions on today's public firms and co-ops now read the place each should have.
     for old, slot in (('EC-01/D07c/today-public', 'EC-01/D08b/public'), ('EC-01/D07c/today-coop', 'EC-01/D08b/coop')):
         place = a.get(slot)
-        put(old, None if place is None else AGREE if place in ('regular', 'exception', 'permit') else DISAGREE if place == 'ban' else NEITHER)
+        put(old, None if place is None else AGREE if place in ('regular', 'exception') else DISAGREE if place == 'ban' else NEITHER)
     # 101: now a checklist. One box alone is the old single answer. Several together are the old "only under conditions".
     trade = a.get('EC-18/Common/1')
     if isinstance(trade, list):
@@ -111,5 +180,5 @@ class Answers(dict):
     """Cases-3 answers, with the view that hand-written checks read."""
 
     def __init__(self, answers):
-        super().__init__(answers)
+        super().__init__(quiet(answers))
         self.old = older(self)

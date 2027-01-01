@@ -5,7 +5,7 @@
     python3 scripts/cases-3/build_scorer.py --empty FOLDER    a copy with no change at all, for the identity test
 
 Nothing under d8_runtime/_frozen is changed, and nothing under d8_runtime/_cases3 is edited by hand. Sources:
-d8_runtime/_frozen, d8_runtime/cases-3-bank.json, and beside this file rules.txt,
+d8_runtime/_frozen, d8_runtime/cases-3-bank.json, and beside this file rules.txt, beliefs.json,
 checks.py and older.py. The build stops on an answer code that the survey does not have.
 """
 import importlib.util
@@ -81,6 +81,11 @@ def questions():
 
 
 # ---- rules.txt
+def beliefs():
+    """The new beliefs: id -> on, mark (sourced, provisional, unsourced), source. Set "on" to false and build to leave one out."""
+    return json.loads((HERE / 'beliefs.json').read_text(encoding='utf-8'))
+
+
 def read_rules(path=HERE / 'rules.txt'):
     rules = {}
     now = None
@@ -107,7 +112,10 @@ def read_rules(path=HERE / 'rules.txt'):
         rules[key] = now
     for (rule, _), change in rules.items():
         need(('positive' in change) == ('negative' in change), f'{rule}: give both sides')
-    return rules
+    known = beliefs()
+    need({rule for (rule, _), change in rules.items() if 'new' in change} == set(known), 'beliefs.json and the NEW rules name different beliefs')
+    need({b['mark'] for b in known.values()} <= {'sourced', 'provisional', 'unsourced'}, 'beliefs.json: unknown mark')
+    return {key: change for key, change in rules.items() if 'new' not in change or known[key[0]]['on']}
 
 
 def grid_rows(alternative):
@@ -340,6 +348,11 @@ def catalog(folder):
         if profile in tables['candidate.P']:
             rules = engine.old.compare(profile, answers(asked), {})[1]
             out[profile] = {rule: rules[rule] for rule in [*(r for r in released['rules'].get(profile, {}) if r in rules), *(r for r in rules if r not in released['rules'].get(profile, {}))]}
+    marks = beliefs()
+    for rules in out.values():
+        for rule, row in rules.items():
+            if rule in marks:
+                row['source'] = marks[rule]['mark']
     return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping']}
 
 

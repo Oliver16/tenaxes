@@ -63,6 +63,8 @@ PATCHES = [
     ('rc3b.py', "  if main not in ('elected','shared') or ", "  if main not in ('elected','shared','unions','alternatives') or ", '139', 'So is building alternatives.'),
     ('rc3b.py', " if p=='ECON.01' and a.old.get('EC-22/Common/1')=='open':\n  return change('Allows wages without prescribing dependence on them.')\n", '',
      '134', 'Leaving wage work to free choice does not limit Capitalism.'),
+    ('rc3.py', "a.old.get('EC-22/Common/1') in ('normal','open')", "a.old.get('EC-22/Common/1') in (None,'skip','unsure','normal')",
+     '134', 'The same: no goal counts for nothing, as a skipped question does.'),
     ('collective.py', "v(67) in ('work','market')", "v(67) in ('work','market','market_labor')", '66', 'Earning from your own work in a market is the mutualist answer.'),
 
     # ---- Conservatism.

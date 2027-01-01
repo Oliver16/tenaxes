@@ -5,6 +5,7 @@ import importlib.util
 import json
 from pathlib import Path
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -124,11 +125,41 @@ class Sources(unittest.TestCase):
                             self.assertIn(slot, ASKED, rule)
                             self.assertLessEqual(set(codes), set(ASKED[slot]['ids']), (rule, slot))
 
-    def test_no_rule_takes_a_neutral_answer_as_a_position(self):
+    def test_no_rule_reads_an_answer_that_takes_no_position(self):
+        """Neutral, "something else", "another …", "it depends" and "no preference" count for nothing."""
+        from ._cases3.older import quiet
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         read = {(slot, code) for rules in catalog['rules'].values() for row in rules.values() for side in ('support', 'oppose')
                 for group in row[side] for slot, codes in group for code in codes}
-        self.assertEqual([x for x in read if BANK[x[0]]['options'][x[1]].lower().startswith(('neutral', 'neither agree')) or x[1] == 'no_party'], [])
+        silent = {(slot, code) for slot, q in BANK.items() for code in q['ids'] if quiet({slot: [code] if q['multi'] else code})[slot] == 'skip'}
+        self.assertEqual(read & silent, set())
+        # Every answer with such a label is either silent or listed here because it says something definite.
+        loose = re.compile(r'something else$|someone else$|another |other$|it (should )?depends|neutral$|neither agree|i have no|no general rule|i don.t favor', re.I)
+        definite = {(s, c) for s, q in BANK.items() for c in q['ids'] if loose.match(q['options'][c])} - silent
+        self.assertEqual(definite, {('S5a.c/Common/1', 'veto'), ('S5a.d/Common/1', 'other'), ('S5b.c/D08/royal', 'other'), ('G3.a/Common/1', '4'), ('C8.a/Explore/1', 'inapplicable')})
+
+    def test_an_answer_without_a_position_scores_as_a_skip(self):
+        from ._cases3.older import quiet
+        for seed in range(6):
+            answers = random_survey(seed)
+            self.assertEqual({p: r['grade'] for p, r in cases3.score(answers).items()}, {p: r['grade'] for p, r in cases3.score(quiet(answers)).items()})
+        self.assertEqual(quiet({'EC-24/Common/1': ['elected', 'other'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'}),
+                         {'EC-24/Common/1': ['elected'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'})
+
+    def test_one_new_belief_can_be_switched_off(self):
+        script = build_script()
+        known = script.beliefs()
+        self.assertEqual(len(known), 29)
+        self.assertTrue(all(b['on'] and b['source'] for b in known.values()))
+        for rule in ('REST.enough', 'ECON.16.same-rules'):
+            self.assertEqual(known[rule]['mark'], 'provisional')
+        script.beliefs = lambda: {**known, 'REST.enough': {**known['REST.enough'], 'on': False}}
+        with tempfile.TemporaryDirectory() as folder:
+            script.build(Path(folder) / 'one_off')
+            _, tables = script.load(Path(folder) / 'one_off', 'cases3_one_off')
+            from ._cases3._model import TABLES
+            self.assertNotIn('REST.enough', tables['rc3.base'])
+            self.assertEqual(set(TABLES['rc3.base']) - set(tables['rc3.base']), {'REST.enough'})
 
     def test_new_beliefs_are_typical_and_no_profile_was_added(self):
         from ._cases3._model import TABLES
