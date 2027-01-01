@@ -41,6 +41,8 @@ for (const name of views) mock.module(new URL('components/admin/matching/' + nam
 
 const drafts = await load('./route.ts'), exported = await load('./export/route.ts'), matching = await load('../matching/route.ts')
 const map = await load('../../../../lib/admin/matching-map.ts')
+// Drafts are for an edition before its release. The test of a released one is below.
+;(await load('../../../../lib/d8/editions.ts')).editions['cases-3'].released = false
 const site = 'https://polyaxis.test'
 const get = query => matching.GET(new Request(site + '/api/admin/matching?' + query))
 const post = (body, origin = site) => drafts.POST(new Request(site + '/api/admin/drafts', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }))
