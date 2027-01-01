@@ -63,7 +63,7 @@ PROFILES = build_script().written()   # with the shared beliefs filled in
 
 
 def grades(answers):
-    return {p: r['grade'] for p, r in cases3.score(answers).items()}
+    return {p: r['grade'] for p, r in cases3.score(answers).items() if p in PROFILES}   # the issue stances have their own tests
 
 
 class ReleasedEditions(unittest.TestCase):
