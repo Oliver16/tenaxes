@@ -222,8 +222,7 @@
   "PH-02/Clarify/1": {
     "lead": "A transit agency must balance freedom of movement and security. The risk is higher at a busy terminal than at a quiet bus stop.",
     "stem": "When two values conflict, the same one should always come first, even if the circumstances change.",
-    "help": "Agree if you would put the same value first in both places. Disagree if the difference in risk could change which value comes first.",
-    "help": null
+    "help": "Agree if you would put the same value first in both places. Disagree if the difference in risk could change which value comes first."
   },
   "PH-03/Common/1": {
     "stem": "A public system needs changes to funding, staffing and oversight. In a reform like this, how much should change at once?"
@@ -413,7 +412,8 @@
     "stem": "If a bill banning employers from rejecting qualified applicants because of their sex came to a vote, I would **support** it."
   },
   "SO-04/Common/3/Preference": {
-    "stem": "A county can help parents returning to paid work cover early-morning or evening child care. I favor public funding for child care like this to narrow the gap in job opportunities between women and men."
+    "lead": "A county proposes paying part of the cost of early-morning or evening child care for parents returning to work. The goal is to give women and men equal access to jobs.",
+    "stem": "I would **support** using county funds for this program."
   },
   "SO-05/Clarify/1": {
     "stem": "Parents should be legally free to choose how to divide paid work and day-to-day childcare."
