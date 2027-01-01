@@ -2,13 +2,21 @@
 
 Build the private results experience for **Deep Dive** on a new UI branch from the backend commit. Leave the survey bank, scoring, sharing, OpenAI provider, API, migrations and deployment to their existing owners. No production rollout from the UI branch.
 
+## Integration checkpoint
+
+Start from the reviewed head of [PR 115](https://github.com/Oliver16/tenaxes/pull/115) on `codex/deep-dive`. Work in a separate branch. Treat the v10 fixture as a static response for local development only. Keep the existing six sections, field names and privacy boundaries. The rubric version is for compatibility, never a visible heading.
+
+For the first review, show the same private result at three points in the flow. Capture the pre-consent page, the generated reading with evidence expanded and one revised finding alongside its previous version. Include mobile and desktop. No real profile data in recordings, logs or screenshots. Use the earlier paired fixture below for revision behavior.
+
 ## Where it belongs
 
 Add an action on the owner's genome page linking to `/d8/results/[sessionId]/deep-dive`. Include a clear return to the same genome. Reuse the existing `.d8g` results layout, type scale, warm paper, violet labels, restrained white cards, monochrome pill controls and real header. Scope new CSS. Keep generated genome files untouched. No separate dashboard aesthetic, chatbot, typing animation or new match score. Never mount this action on samples, invitations, friend comparisons or public results.
 
-## Six sections in deep-dive-9
+## Six sections in deep-dive-10
 
-Use [deep-dive-v9-sample.json](deep-dive-v9-sample.json) for the current first reading. Render one title followed by the full essay. Allow four to ten paragraphs and avoid fixed heights. Keep the section index available so readers can jump to questions or evidence. Split `reading` on blank lines into escaped paragraphs in a single column around 65ch wide with 1.6 line spacing. Avoid intervening headings, cards and truncation. Keep supporting and qualifying evidence together in a disclosure at the end. Keep follow-ups in their own section with the short setup above each question. On revision render the active reading and title together. Historical versions also have a complete plain text reading. Ignore any legacy passages when using that field.
+Use [deep-dive-v10-sample.json](deep-dive-v10-sample.json) for the current first reading. Render one title followed by the full essay. Allow four to ten paragraphs and avoid fixed heights. Keep the section index available so readers can jump to questions or evidence. Split `reading` on blank lines into escaped paragraphs in a single column around 65ch wide with 1.6 line spacing. Avoid intervening headings, cards and truncation. Keep supporting and qualifying evidence together in a disclosure at the end. Keep follow-ups in their own section with the short setup above each question. On revision render the active reading and title together. Historical versions also have a complete plain text reading. Ignore any legacy passages when using that field.
+
+The essay now develops a positive social vision and an economic argument before examining a specific tension. Preserve its order and paragraph breaks. Do not insert topic labels or extract a separate economy card, summary or quotation. Above the title show the section label only once. Keep a visible route to the optional questions without putting a form inside the essay. Use the full title in the question-to-finding link and bind by ID even after a title changes.
 
 Use the response's ordered `sections` array of `{id,title}`. For the first five entries group the active version's findings by `section` in server order. The sixth uses its questions. Preserve every finding. There is no three-card limit. Keep the first synthesis visible, use a compact section index with counts, and make individual details and evidence easy to expand. Keep navigation usable at phone widths. An empty section means the evidence did not support a finding. Say so briefly and never fill it with invented content.
 
@@ -22,6 +30,8 @@ Use the response's ordered `sections` array of `{id,title}`. For the first five 
 | questions | Questions worth exploring | Optional clarifications, each scoped to one finding |
 
 Every question has a stable `findingId`. Show “Updates [finding title]” beside it and a link back to the finding. A finding keeps its ID even if its title changes. On success, highlight just the IDs in `changedIds` relative to the immediately preceding version. Give each a “Compare with previous” toggle. A cleared reply restores the first reading for that finding. Never highlight another card just because its evidence overlaps. For non-adjacent comparisons compute differences by ID. Preserve open cards and scroll position.
+
+The v10 sample has 12 findings. Its four prompts point to `philosophy-1`, `tensions-5`, `tensions-6` and `tensions-7` in order. Check that the first link returns to “A stake beyond wages” and the next three open their own evidence. These are fixture assertions only. Read all counts and links from the active response.
 
 ## Reader experience
 

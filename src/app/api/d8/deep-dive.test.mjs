@@ -272,7 +272,7 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   assert.equal(accept(raw, thin, undefined, {}, 'fixture').findings.length, 1)
 })
 
-for (const version of [7, 8, 9]) {
+for (const version of [7, 8, 9, 10]) {
   test(`the live v${version} fictional sample cites every available essay theme`, async () => {
     const { evidence } = await import('../../../lib/d8/deep-dive.ts')
     const { essayEvidence } = evidence(result)
@@ -287,7 +287,7 @@ for (const version of [7, 8, 9]) {
         ids.some((id) => refs.has(id)),
         theme,
       )
-    if (version === 9) {
+    if (version >= 9) {
       const words = essay.title.trim().split(/\s+/).length
       assert.ok(words >= 3 && words <= 7)
     }
