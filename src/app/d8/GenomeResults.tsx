@@ -111,7 +111,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
           <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
           <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
             <div className="d8g-account">{account}</div>
-            {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {state.result.carried.from === 'original' ? 'original' : 'first scenario'} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
+            {state.result.carried && <p className="note">Some responses were carried forward from the {state.result.carried.from === 'original' ? 'original' : 'first scenario'} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
             <ProfileContext result={state.result} />
             <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
           </section>

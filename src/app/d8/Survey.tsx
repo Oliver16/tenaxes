@@ -39,7 +39,6 @@ const HISTORY_FINISHED = 'polyaxisD8Finished'
 const blank = (): Draft => ({ edition: newest, orderIndex: drawOrder(), answers: {}, revision: 0 })
 
 const plain = (text: string) => text.split('**').join('')
-const plural = (n: number, one: string, many = one + 's') => n + ' ' + (n === 1 ? one : many)
 const passed = (v: Answer | undefined) => v === 'unsure' || v === 'skip'
 
 /** Number keys reach the first nine answers; the few longer lists go on with letters. */
@@ -119,8 +118,6 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
   const words = find.trim().toLowerCase()
   const filtering = revised || only || words !== ''
   const shown = rows.filter(x => (!revised || own(revisions, x.slot)) && (!only || x.pass) && x.text.includes(words))
-  const passes = rows.filter(x => x.pass).length
-  const modern = edition === newest
   const list = (items: typeof rows) => (
     <ol>
       {items.map(x => (
@@ -141,17 +138,17 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
       <div className="d8s-find">
         <label><span className="d8s-sr">Search your answers</span>
           <input type="search" value={find} onChange={e => setFind(e.target.value)} placeholder="Search your answers" autoComplete="off" /></label>
-        <button type="button" className="d8s-quiet" aria-pressed={revised} onClick={toggleRevised}>Rewritten questions{!modern && ' (' + rows.filter(x => own(revisions, x.slot)).length + ')'}</button>
-        <button type="button" className="d8s-quiet" aria-pressed={only} onClick={() => setOnly(v => !v)}>Not sure or skipped{!modern && ' (' + passes + ')'}</button>
+        <button type="button" className="d8s-quiet" aria-pressed={revised} onClick={toggleRevised}>Rewritten questions</button>
+        <button type="button" className="d8s-quiet" aria-pressed={only} onClick={() => setOnly(v => !v)}>Not sure or skipped</button>
       </div>
-      <p className="d8s-note" role="status">{filtering ? (shown.length ? modern ? 'Matching answers' : plural(shown.length, 'answer') + ' found' : 'No answers match.') : 'Open a section, then choose an answer to change it.'}</p>
+      <p className="d8s-note" role="status">{filtering ? (shown.length ? 'Matching answers' : 'No answers match.') : 'Open a section, then choose an answer to change it.'}</p>
       {sections.map(([id, name]) => {
         const items = shown.filter(x => (modules.get(x.slot) ?? sectionOf(x.slot)) === id)
         if (!items.length) return null
         const isOpen = filtering || !!open[id]
         return (
           <details key={id} className="d8s-group" open={isOpen}>
-            <summary onClick={e => { e.preventDefault(); if (!filtering) setOpen(o => ({ ...o, [id]: !o[id] })) }}><span>{name}</span>{!modern && <small>{items.length}</small>}</summary>
+            <summary onClick={e => { e.preventDefault(); if (!filtering) setOpen(o => ({ ...o, [id]: !o[id] })) }}><span>{name}</span></summary>
             {isOpen && list(items)}
           </details>
         )
@@ -889,10 +886,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   }
 
   const done = Object.keys(r.used).length
-  const passes = Object.values(r.used).filter(passed).length
   const homeBand = current ? whereIs(current)?.band : undefined
-  const bands = map.flatMap(c => c.bands)
-  const readBands = bands.filter(b => b.state === 'read').length
   const flashing = pending !== null && pending === current
   const existing = current ? answers[current] : undefined
   // A ladder whose steps say "Also…" is cumulative: choosing a step takes in the steps before it, back to the base step.
@@ -901,7 +895,6 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const stacked = firstAlso > 0
   const chosenAt = typeof existing === 'string' ? steps.indexOf(existing) : -1
   const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
-  const position = screenIndex + 1
   const groupDone = !!screen && screen.slots.every(slot => own(r.used, slot))
   const topic = current === 'G1.a/Explore/1' ? 'Public transit'
     : current === 'G1.a/Common/1' || current === 'G1.a/Repair/education-delivery' ? 'Public schools'
@@ -934,25 +927,18 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
           </section>
         ) : (
           <section className="d8s-progress" aria-label="Progress">
-            <div className="d8s-meter" role="progressbar" aria-valuemin={0} aria-valuemax={modern ? 100 : r.active.length}
-              aria-valuenow={modern ? Math.round(percentage) : done}
-              aria-label={modern ? 'Survey progress' : done + ' of ' + r.active.length + ' questions done so far'}>
+            <div className="d8s-meter" role="progressbar" aria-valuemin={0} aria-valuemax={100}
+              aria-valuenow={Math.round(percentage)} aria-label="Survey progress">
               <i style={{ width: percentage + '%' }} />
             </div>
             <p className="d8s-count">
-              {modern ? (
-                <span>{screen?.module ? <b>Part {screen.module.part} of 7</b> : <b>Ready to finish</b>}</span>
-              ) : <>
-                <span><b>{done - passes}</b> answered</span>
-                {passes > 0 && <span><b>{passes}</b> not sure or skipped</span>}
-                <span><b>{r.remaining.length}</b> to go</span>
-              </>}
+              <span><b>{screen?.module ? 'Part ' + screen.module.part + ' of 7' : current ? sectionOf(current) : 'Ready to finish'}</b></span>
               {left && <span>Roughly {left} left at your pace</span>}
               <button type="button" className="d8s-link" aria-expanded={showMap} onClick={() => setShowMap(v => !v)}>{showMap ? 'Hide map' : 'Show map'}</button>
             </p>
             {showMap && <div className="d8s-mapbox">
               <svg className="d8s-map" viewBox={'0 0 ' + (map.length * 22) + ' 104'} preserveAspectRatio="none" role="img"
-                aria-label={readBands + ' of ' + bands.length + ' genome bands answered'}>
+                aria-label="Genome bands answered so far">
                 {map.map((c, ci) => {
                   const h = 96 / Math.max(...map.map(m => m.bands.length))
                   const states = c.bands.map(b => b.state).sort((a, b) => (a === '' ? 0 : a === 'pass' ? 1 : 2) - (b === '' ? 0 : b === 'pass' ? 1 : 2))
@@ -969,7 +955,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
                 })}
               </svg>
               <p className="d8s-key-row"><span className="read">Answered</span><span className="pass">Not sure or skipped</span>{!modern && <span className="now">This question</span>}<span>Still to come</span></p>
-              <p className="d8s-note">Each line is one band of the genome you will see at the end, and each column is one chromosome. {modern ? 'Some answers open follow-up questions.' : 'Some answers open follow-up questions, so the number to go can rise.'}{r.limited ? ' This path has been shortened.' : ''}</p>
+              <p className="d8s-note">Each line is one band of the genome you will see at the end, and each column is one chromosome. Some answers open follow-up questions.{r.limited ? ' This path has been shortened.' : ''}</p>
             </div>}
           </section>
         )}
@@ -1040,14 +1026,14 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
             </div>
           </section>
         ) : q && current ? (
-          <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label={modern ? 'Survey question' : 'Question ' + position}>
+          <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label="Survey question">
             <div className={'d8s-crumb' + (modern ? ' d8s-module' : '')}>
               {modern ? <p>{topic ?? (firstModuleScreen ? screen?.module?.lead : screen?.module?.chapter)}</p> :
-                <span>{existing !== undefined && !flashing ? 'Reviewing question' : 'Question'} {position}</span>}
+                <span>{existing !== undefined && !flashing ? 'Reviewing' : 'Question'}</span>}
               {tick}
             </div>
             <div className="d8s-in" key={current}>
-              {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {!modern && <>{done} answers recorded. </>}<button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
+              {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. <button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
               <fieldset disabled={!!blocked || submitting}>
                 <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /><Given text={aid.given} /></h2></legend>
                 {aid.help && <Help text={aid.help} fold={choices.length > 8} />}
@@ -1081,7 +1067,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
           <section ref={card} className="d8s-card d8s-done" aria-label="Finish">
             <div className="d8s-crumb"><span>Finish</span>{tick}</div>
             <h2 ref={heading} tabIndex={-1}>Every question on your path is answered</h2>
-            <p className="d8s-note">{!modern && <>You answered {plural(done - passes, 'question')}{passes ? ' and marked ' + passes + ' as not sure or skipped' : ''}. </>}You can still review or change your answers before you submit.</p>
+            <p className="d8s-note">You can still review or change your answers before you submit.</p>
             {failure && (
               <div className="d8s-notice d8s-fail" role="alert">
                 {failure === 'server' && <p><b>Your genome can’t be made right now.</b> Your answers are saved. The problem is on our side, not with your answers. Try again in a few minutes. You can also close this page and come back later in this browser.</p>}
@@ -1098,7 +1084,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
         )}
         {trouble && !blocked && (
           <div className="d8s-trouble">
-            <p><b>{trouble === 'offline' ? 'You’re offline.' : 'We can’t save right now.'}</b> {modern ? 'Your latest changes' : plural(unsent, 'answer')} {backedUp ? (!modern && unsent === 1 ? 'is' : 'are') + ' kept in this browser and will send ' + (trouble === 'offline' ? 'when you reconnect.' : 'as soon as we can.') : 'not saved yet. Keep this page open.'}</p>
+            <p><b>{trouble === 'offline' ? 'You’re offline.' : 'We can’t save right now.'}</b> Your latest changes {backedUp ? 'are kept in this browser and will send ' + (trouble === 'offline' ? 'when you reconnect.' : 'as soon as we can.') : 'not saved yet. Keep this page open.'}</p>
             <button type="button" disabled={save === 'saving'} onClick={() => { fails.current = 0; void flush() }}>{save === 'saving' ? 'Trying…' : 'Try now'}</button>
           </div>
         )}
@@ -1114,7 +1100,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
         </section>
 
         {done > 0 && <details className="d8s-review" open={reviewing}>
-          <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers{!modern && ' (' + done + ')'}</summary>
+          <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers</summary>
           {reviewing && <ReviewList edition={edition} questions={questions} r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
         </details>}
       </div>
