@@ -1,4 +1,5 @@
 import { page } from '@/lib/seo'
+import { BANDS } from '@/lib/d8/bands'
 import InfoPage from '@/components/InfoPage'
 export const metadata = page('/privacy', 'Privacy policy | Polyaxis', 'How Polyaxis stores your political test answers and results, who can see them, and how to delete them.')
 export default function Privacy(){
@@ -15,7 +16,7 @@ export default function Privacy(){
     <h2>Who has access</h2>
     <p>Vercel hosts the site and scoring service. Supabase provides authentication and database storage. These providers process requests and may log technical information such as IP addresses, request paths and times. Authorized administrators can access stored data for operations and support.</p>
     <h2>What a comparison reveals</h2>
-    <p>Anyone with a comparison link can open it and forward it. Each of the 412 bands comes from one question. Someone reading your positions may be able to reconstruct nearly every answer shown. A preview or downloaded image may also reveal positions.</p>
+    <p>Anyone with a comparison link can open it and forward it. Each of the {BANDS} bands comes from one question. Someone reading your positions may be able to reconstruct nearly every answer shown. A preview or downloaded image may also reveal positions.</p>
     <p>Links expire after 30 days. Revoking or replacing a link stops future access through it. Copies, screenshots and cached previews may remain. Pending invites are stored in this browser for up to seven days so you can finish in another tab. Guest friend labels and links are stored in this browser. Signed-in friend labels and references are saved to your account.</p>
     <h2>Managing your information</h2>
     <p>Use <a href="/d8/history">your history</a> to discard a draft or delete a result. Completing the survey normally clears its draft. Saved results remain until deleted. Expiry of a link or cookie does not itself erase stored records. Backups and operational logs may outlast deletion.</p>

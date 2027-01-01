@@ -1,4 +1,5 @@
 import { permanentRedirect } from 'next/navigation'
+import { BANDS } from '@/lib/d8/bands'
 import { editionOf, newest } from '@/lib/d8/edition'
 import { page } from '@/lib/seo'
 import Cases2 from './cases-2'
@@ -8,7 +9,7 @@ import Cases3 from './cases-3'
 const views: Record<typeof newest, typeof Cases2> = { 'cases-1': Cases2, 'cases-2': Cases2, 'cases-3': Cases3 }
 
 export const metadata = page('/methodology', 'How our political test works: scoring and matching | Polyaxis',
-  'How Polyaxis turns your answers into 412 positions and matches them with 82 ideologies and traditions: the equations, cutoffs, a worked example and known limits.')
+  `How Polyaxis turns your answers into ${BANDS} positions and matches them with 82 ideologies and traditions: the equations, cutoffs, a worked example and known limits.`)
 
 export const dynamic = 'force-dynamic'
 

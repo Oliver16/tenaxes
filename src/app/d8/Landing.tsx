@@ -2,23 +2,24 @@
 
 import { useCallback, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { DATA } from './landing-data'
+import { DATA, type Try } from './landing-data'
 import LandingStage from './landing-stage-view'
 import { Matches } from './landing-matches'
 import { Tension } from './landing-tension'
 import { TryBand, type Mine } from './landing-try'
+import { BANDS } from '@/lib/d8/bands'
 import { arc, tick } from './landing-stage'
 import { CHR, grad, NAMED } from './landing-data'
 import './landing.css'
 
-export default function Landing() {
+export default function Landing({ tries }: { tries: Try[] }) {
   const [mine, setMine] = useState<Mine>({})
   const set = useCallback((band: number, value: Mine[number]) => setMine(m => ({ ...m, [band]: value })), [])
   return (
     <main className="d8l">
       <div className="snaps" aria-hidden="true">{[0, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
       <LandingStage />
-      <TryBand mine={mine} onAnswer={set} />
+      <TryBand tries={tries} mine={mine} onAnswer={set} />
       <Tension />
       <Matches />
       <Privacy />
@@ -59,7 +60,7 @@ function Close({ mine }: { mine: Mine }) {
       </svg>
       <div className="c-in">
         <h2 id="c-h">This one is yours.</h2>
-        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}Your answers determine the follow-ups.</p>
+        <p>{set ? 'You set ' + set + ' of its ' + BANDS + ' bands on this page, for practice. ' : 'All ' + BANDS + ' bands are blank until you answer. '}Your answers determine the follow-ups.</p>
         <Link className="cta" href="/d8/survey">Start the survey</Link>
         <p className="len">Allow about 90 minutes. Progress saves automatically, so you can stop and come back.</p>
       </div>
