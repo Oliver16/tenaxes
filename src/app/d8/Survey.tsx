@@ -868,6 +868,9 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
   const position = screenIndex + 1
   const groupDone = !!screen && screen.slots.every(slot => own(r.used, slot))
+  const topic = current === 'G1.a/Explore/1' ? 'Public transit'
+    : current === 'G1.a/Common/1' || current === 'G1.a/Repair/education-delivery' ? 'Public schools'
+    : undefined
   const firstPartScreen = !!screen?.module && screens[screenIndex - 1]?.module?.part !== screen.module.part
   const firstModuleScreen = !!screen?.module && screens[screenIndex - 1]?.module?.id !== screen.module.id
   const percentage = r.active.length ? (done / r.active.length) * 100 : 0
@@ -1004,7 +1007,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
         ) : q && current ? (
           <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label={modern ? 'Survey question' : 'Question ' + position}>
             <div className={'d8s-crumb' + (modern ? ' d8s-module' : '')}>
-              {modern ? <p>{firstModuleScreen ? screen?.module?.lead : screen?.module?.chapter}</p> :
+              {modern ? <p>{topic ?? (firstModuleScreen ? screen?.module?.lead : screen?.module?.chapter)}</p> :
                 <span>{existing !== undefined && !flashing ? 'Reviewing question' : 'Question'} {position}</span>}
               {tick}
             </div>

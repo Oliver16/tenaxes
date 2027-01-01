@@ -1,4 +1,12 @@
 {
-  "EC-02/Cases/1": { "management": "Company management" },
-  "EC-02/Cases/2": { "management": "Company management" }
+  "EC-02/Cases/1": {
+    "management": "Company management"
+  },
+  "EC-02/Cases/2": {
+    "management": "Company management"
+  },
+  "EC-02/D08b/title": {
+    "working": "A private owner or partners who work at the factory",
+    "private": "Private owners, with no preference about whether they work there"
+  }
 }

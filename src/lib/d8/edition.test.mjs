@@ -27,3 +27,25 @@ test('the module order is required and historical drafts may not acquire it',()=
   assert.equal(validPresentation('cases-1',0,undefined),false)
   assert.equal(validPresentation(undefined,undefined,undefined),true)
 })
+
+test('worker-managed factory keeps private title choices distinct in private and shared results', async()=>{
+  const {buildGenome,personFromPositions}=await import('../../app/d8/genome-model.ts')
+  const {validateAnswers}=await import('./bank.ts')
+  const {case2Questions}=await import('./survey-questions.ts')
+  const slot='EC-02/D08b/title', band='EC-02~3'
+  for(const choice of ['working','private','investors','workers']){
+    const a={[slot]:choice}
+    assert.ok(validateAnswers(a,'cases-2'))
+    const snap=snapshot(a,'cases-2')
+    assert.ok(validGenome(snap))
+    assert.equal(snap.positions[band],choice)
+    const {D}=buildGenome(a,{},undefined,'cases-2')
+    const i=D.chars.findIndex(x=>x.id===band)
+    assert.deepEqual(personFromPositions(snap,'Friend').ps[i],D.people[0].ps[i])
+    assert.equal(D.chars[i].pos.labels[D.people[0].ps[i][0]],case2Questions[slot].options[choice])
+    if(['working','private'].includes(choice)){
+      assert.equal(validateAnswers(a,'cases-1'),false)
+      assert.equal(validGenome({...snap,version:comparisonVersion('cases-1')}),false)
+    }
+  }
+})

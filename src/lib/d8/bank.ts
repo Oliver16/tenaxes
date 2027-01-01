@@ -61,7 +61,7 @@ const cases2BySlot: Record<string, RoutedQuestion> = {
     const extra = optionExtensions[q.slot]
     if (!extra) return [q.slot, q]
     const ids = q.ids.slice()
-    const otherIndex = ids.indexOf('other')
+    const otherIndex = ids.indexOf(q.slot === 'EC-02/D08b/title' ? 'investors' : 'other')
     ids.splice(otherIndex < 0 ? ids.length : otherIndex, 0, ...Object.keys(extra))
     return [q.slot, { ...q, ids, options: { ...q.options, ...extra } }]
   })),

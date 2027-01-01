@@ -36,3 +36,9 @@ The narrow hard-paternalism finding is visible in the module edition when the fr
 ## Verification
 
 The runtime tests exercise the authenticated scorer with historical requests and module requests at order indices 0 and 127, as well as invalid metadata and response codes. Adding qualitative answers or the two new management options leaves the frozen score records identical for the same recognized inputs. Tests verify the two halves of P2, P6 and P7 carry equal weight and reversed presentation order leaves the grade and evidence stable. The result tests cover edition isolation, each approved new answer option, both duty questions, and exclusion of qualitative findings from shared positions.
+
+## Private equipment ownership clarification
+
+On the module edition, EC-02/D08b/title asks about legal ownership when workers already make daily decisions. Private owners can work there (working), own from outside (investors), or be preferred without a condition on employment (private). The workforce as a whole (workers) is a separate choice. Each response retains its own code in the result and the comparison band. The two additional private responses use the existing private-title check for collective ownership in ECON.11 and ECON.12. This provides no additional evidence for investor control or outside ownership on other items.
+
+Prior choices remain unchanged. The expanded menu may change how often respondents choose “Another arrangement” or “It depends”. Historical choices cannot establish which of the added responses someone would have chosen. Do not treat frequency differences as changes in political views.

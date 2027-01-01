@@ -11,6 +11,17 @@ from . import VERSION, score, validate
 
 
 class SavedScoreTests(unittest.TestCase):
+    def test_private_factory_title_is_distinct_from_collective_title(self):
+        slot = 'EC-02/D08b/title'
+        answers = json.loads((Path(__file__).parents[1] / 'src/app/sample/example.json').read_text())['answers']
+        for key in json.loads(Path(__file__).with_name('cases-2-retired.json').read_text()):
+            answers.pop(key, None)
+        expected = score({**answers, slot: 'investors'}, 'cases-2')
+        for code in ('working', 'private'):
+            with self.assertRaises(ValueError):
+                validate({slot: code}, 'cases-1')
+            self.assertEqual(score({**answers, slot: code}, 'cases-2'), expected)
+
     def test_edition_choices_are_validated_and_keep_frozen_scores(self):
         answers = {'EC-02/Cases/1': ['workers'], 'S1.b/P87/duty': 'none'}
         expected = score(answers)
