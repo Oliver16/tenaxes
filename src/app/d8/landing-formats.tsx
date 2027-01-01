@@ -38,9 +38,11 @@ function Cube() {
         <polygon points={poly([-10, -10, 10], [10, -10, 10], [10, 10, 10], [-10, 10, 10])} fill="#96bfec" />
         <polygon points={poly([-10, -10, -10], [10, -10, -10], [10, -10, 10], [-10, -10, 10])} fill="#a5d79f" />
         <polygon points={poly([-10, -10, -10], [-10, -10, 10], [-10, 10, 10], [-10, 10, -10])} fill="#f2a09b" />
-        {/* one drop line to a shadow on the floor shows the depth */}
-        <ellipse cx={fx} cy={fy} rx="4" ry="1.7" fill="#17171c" fillOpacity=".4" />
-        <path d={`M${x} ${y}V${fy}`} stroke="#17171c" strokeWidth=".8" strokeDasharray="2 1.8" />
+        {/* three numbers, three lines: height drops to the floor, and two lines along the floor reach its edges */}
+        <g stroke="#17171c" strokeWidth=".8" strokeDasharray="2 1.8" fill="none">
+          <path d={`M${x} ${y}V${fy}`} /><polyline points={poly([e, -10, f], [-10, -10, f])} /><polyline points={poly([e, -10, f], [e, -10, -10])} />
+        </g>
+        {[at(-10, -10, f), at(e, -10, -10), [fx, fy]].map(([px, py], i) => <circle key={i} cx={px} cy={py} r="1.3" fill="#17171c" />)}
         <circle cx={x} cy={y} r="4" fill="#d92f49" stroke="#17171c" strokeWidth="1.3" />
         <g stroke="#17171c" strokeWidth="1" fill="none" strokeLinejoin="round">
           <polygon points={poly([-10, -10, -10], [10, -10, -10], [10, 10, -10], [-10, 10, -10])} />
