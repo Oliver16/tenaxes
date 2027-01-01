@@ -2,17 +2,19 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
-See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v6-sample.json) and [the earlier paired example](deep-dive-sample.json).
+See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v7-sample.json) and [the earlier paired example](deep-dive-sample.json).
 
-## Writing rubric for deep-dive-6
+## Writing rubric for deep-dive-7
 
-Write one argument in four or five paragraphs under a title that makes a specific claim. Open with a choice that reveals a moral principle. Use the next paragraphs to test how that principle shapes freedom, legitimate authority and the shared purpose of society. Connect assumptions about human judgment to the discretion given to officials who can make the same mistakes. Weave these ideas together wherever evidence allows. A paragraph should depend on the one before it.
+Write one integrated portrait, typically 600–800 words in seven to nine paragraphs for a rich profile, under a title that makes a specific claim. Open with a choice that reveals a moral principle. Use the next paragraphs to test how that principle shapes freedom, legitimate authority and the shared purpose of society. Connect assumptions about human judgment to the discretion given to officials who can make the same mistakes. Weave these ideas together wherever evidence allows. A paragraph should depend on the one before it.
 
-Return to the opening case at the end. Use the strongest relevant exception to narrow the thesis. Explain what the evidence establishes and where it stops. Keep unrelated tensions in other findings. Leave hypothetical predictions out of the essay and put any clarifying question in the follow-up field.
+Develop the economic argument through the distinction between ownership and control, and between production and distribution. Relate it to moral obligations and the ability to act freely. Explain what people should be able to achieve together outside the economy, and how institutions could support that goal. Use shared ideas to connect the examples. Avoid organizing the essay around a single policy dispute.
+
+Return to the opening moral idea at the end. Use the strongest relevant exception to narrow the thesis. Explain what the evidence establishes and where it stops. Keep unrelated tensions in other findings. Leave hypothetical predictions out of the essay and put any clarifying question in the follow-up field.
 
 These are prompts for interpretation, never a diagnosis or a fixed moral typology. The same answers can sustain different explanations. The model should make uncertainty explicit and use fewer words when evidence is thin.
 
-The evidence index points to directly relevant answers already selected for the report. It adds no new questionnaire data. The server checks that the essay cites at least four distinct available topics and two distinct available moral topics, lowering each floor to the available count. These checks enforce breadth only. Reviewers must still judge whether the interpretation follows from the cited material.
+The evidence index points to directly relevant answers already selected for the report. It adds no new questionnaire data. The server checks that the essay cites at least four distinct available topics and two distinct available moral topics, lowering each floor to the available count. The prompt asks for a citation from each available group covering moral obligations, economic power, distribution and provision, shared life, freedom, legitimate power and human judgment. The seven groups are checked in the fictional sample test only. They do not reject a live reading. Reviewers must still judge whether the interpretation follows from the cited material.
 
 **Follow-ups.** State one concrete choice in ordinary speech. Aim for fewer than 20 words, with one short reason explaining what would change. Keep the decisive detail. A longer sentence might still be fair, so “harsher” alone loses the point of a question about an unfair sentence. Ask about a missing reason or boundary, avoiding a second vote on a settled question. Read the short setup and question together. Can someone answer it without looking up a term, decoding “the former” or remembering a case several hundred questions ago?
 

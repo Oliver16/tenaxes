@@ -106,7 +106,14 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
         reading: i === 1 ? ['Thesis', 'Freedom', 'Human nature', 'Purpose', 'Limit'] : 'Original ' + i,
         support:
           i === 1
-            ? [...new Set([primary.id, other.id, ...packet.moralEvidence.slice(0, 8).map((x) => x.id)])]
+            ? [
+                ...new Set([
+                  primary.id,
+                  other.id,
+                  ...packet.essayEvidence.map((g) => g.ids[0]),
+                  ...packet.moralEvidence.slice(0, 8).map((x) => x.id),
+                ]),
+              ]
             : [primary.id, other.id],
         counter: [],
         question:
@@ -242,7 +249,9 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   assert.throws(run, /Narrow synthesis/)
   essay.support.push(...other.slice(0, 2))
   assert.equal(run().findings[0].reading.split('\n\n').length, 5)
-  essay.reading.push('Sixth')
+  essay.reading.push('Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth')
+  assert.equal(run().findings[0].reading.split('\n\n').length, 10)
+  essay.reading.push('Eleventh')
   assert.throws(run)
   essay.reading.splice(4)
   essay.reading[0] = 'One\n\nthought'
@@ -256,8 +265,25 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   const thin = {
     ...packet,
     moralEvidence: [],
+    essayEvidence: [],
     sources: packet.sources.filter((s) => other.slice(0, 2).includes(s.id)),
   }
   essay.support = other.slice(0, 2)
   assert.equal(accept(raw, thin, undefined, {}, 'fixture').findings.length, 1)
+})
+
+test('the live v7 fictional sample cites every available essay theme', async () => {
+  const { evidence } = await import('../../../lib/d8/deep-dive.ts')
+  const { essayEvidence } = evidence(result)
+  const fixture = JSON.parse(
+    readFileSync(new URL('../../../../docs/analytics/deep-dive-v7-sample.json', import.meta.url)),
+  )
+  const essay = fixture.history[0].findings.find((f) => f.section === 'philosophy')
+  const refs = new Set([...essay.support, ...essay.counter])
+  assert.equal(essayEvidence.length, 7)
+  for (const { theme, ids } of essayEvidence)
+    assert.ok(
+      ids.some((id) => refs.has(id)),
+      theme,
+    )
 })
