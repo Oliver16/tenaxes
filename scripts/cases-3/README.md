@@ -7,7 +7,7 @@ The bank is generated. Nothing in these files is edited by hand:
 | | |
 | --- | --- |
 | `packet/packet.json` | Approved cards and decisions, and the wording fixes and cards the owner approved later, copied from the review folder |
-| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which old answers carry, which are always asked again, and which were reviewed. Each entry names its card |
+| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which questions a later card corrects (`revises`), which old answers carry, which are always asked again, and which were reviewed. Each entry names its card |
 | `build.py` | Builds the files. Stops with a list if anything does not fit, or if a card is undecided |
 | `check_bank.py` | Compares the files with the approved cards, independently of the build |
 | `burden.py` | What an update asks of one person, and time estimates |
@@ -62,6 +62,7 @@ without writing, and pytest runs that. They stop the build when:
 3. a contradictory pair has no answer behind it and no written reason, or an edit adds or removes a pair;
 4. a question is read by no rule and is not in `unscored.json`, or is in it and is read;
 5. two beliefs of one profile rest on exactly the same answers;
-6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`.
+6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`;
+7. the catalog loses an “anything but this answer” condition (`A != x`). The catalog lists those answers in `unless`, line by line.
 
 `apply_sentences.py FILE --check` shows what a list of approved sentences would change, and without `--check` writes them where they belong.

@@ -22,20 +22,22 @@ def read(folder):
     raw = {name: (source / name).read_bytes() for name in FILES}
     manifest = json.loads(raw['approved-manifest.json'])
     items = json.loads(raw['site/items.json'])
-    cards = [{k: i[k] for k in KEEP if k in i} for i in items if i['part'] in PARTS]
+    fixes = json.loads(raw['owner-authorized-fixes.json'])
+    # Cards the owner approved on the review page after the manifest was written are recorded in that file. A profile text
+    # approved there (`profile_texts`) is not survey text, and a card left out of it is not built.
+    later = [c for approval in fixes.get('page_approvals', []) for c in approval['cards']]
+    named = {c['card'] for c in later}
+    cards = [{k: i[k] for k in KEEP if k in i} for i in items if i['part'] in PARTS or i['id'] in named]
     missing = {c['id'] for c in manifest['cards']} - {c['id'] for c in cards}
     if missing:
         raise SystemExit('The manifest names cards the packet does not hold: ' + ', '.join(sorted(missing)))
     decisions = [{k: c[k] for k in ('id', 'part', 'slot', 'status', 'rev')} for c in manifest['cards']]
-    # Small wording fixes the owner authorized after the cards: module headings, and the line that opens a second case.
-    fixes = json.loads(raw['owner-authorized-fixes.json'])
-    # Cards the owner approved on the review page after the manifest was written are recorded in the same file.
-    later = [c for approval in fixes.get('page_approvals', []) for c in approval['cards']]
-    unknown = {c['card'] for c in later} - {c['id'] for c in cards}
-    twice = {c['card'] for c in later} & {d['id'] for d in decisions}
+    unknown = named - {c['id'] for c in cards}
+    twice = named & {d['id'] for d in decisions}
     if unknown or twice:
         raise SystemExit('Page approvals that do not fit the packet: ' + ', '.join(sorted(unknown | twice)))
     decisions += [{'id': c['card'], 'part': c['part'], 'slot': c['slot'], 'status': 'build', 'rev': c['rev']} for c in later]
+    # Small wording fixes the owner authorized after the cards: module headings, and the line that opens a second case.
     fixed = {
         'headings': [{k: h[k] for k in ('old', 'new')} for h in fixes['headings']],
         'when_second': [{k: w[k] for k in ('card', 'slot', 'half', 'setup') if k in w} for w in fixes['when_second']],

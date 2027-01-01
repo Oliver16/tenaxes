@@ -82,6 +82,18 @@ def run(tables, catalog, across, bank, need):
                 need(not want & {(t[0], c) for line in lines for t in line for c in t[1]}, f'{k}: one line needs a box ticked alone and another does not. The catalog cannot say that')
                 count += len(want)
     done['“ticked alone” conditions in the catalog'] = count
+
+    count = 0
+    for p, rules in catalog['rules'].items():
+        for k, rule in rules.items():
+            for side in SIDES:
+                lines = [line for line in profiles[p][k][side] if not any(c[0] == '~' for t in line for c in t[1])]
+                need(not any(len(t) > 2 and c[0] == '~' for line in profiles[p][k][side] for t in line for c in t[1]), f'{k}: “anything but” an empty box. The catalog cannot say that')
+                want = [sorted((t[0], *sorted(t[1])) for t in line if len(t) > 2) for line in lines]
+                have = [sorted((slot, *sorted(codes)) for slot, codes in line) for line in rule.get('unless', {}).get(side) or [[] for _ in rule[side]]]
+                need(want == have, f'{k}: the catalog lost or added an “anything but this answer” condition: {want} and {have}')
+                count += sum(map(len, want))
+    done['“anything but this answer” conditions in the catalog'] = count
     return done
 
 

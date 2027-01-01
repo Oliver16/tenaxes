@@ -659,6 +659,7 @@
    "multi": false,
    "ids": [
     "opposed",
+    "members",
     "steered",
     "permitted",
     "preferred",
@@ -667,6 +668,7 @@
    ],
    "options": {
     "opposed": "A public body should decide. Private investors shouldn't control where money goes",
+    "members": "The workers and communities involved should decide, not investors or government",
     "steered": "Investors should decide, but government should steer them",
     "permitted": "Investors should decide, and I have no view on government steering",
     "preferred": "Investors should decide, and government should rarely try to steer them",
@@ -2025,7 +2027,7 @@
    "slot": "NEW/guaranteed-services",
    "lead": "A parent of two loses a job and has almost no savings.",
    "stem": "Which of these should government make sure the family still has, using tax money if they cannot pay?",
-   "help": "Choose everything that should be guaranteed. Government could provide it directly or pay someone else to.",
+   "help": "Answer for the kind of society you would like to live in. Choose everything that should be guaranteed. Government could provide it directly or pay someone else to.",
    "multi": true,
    "ids": [
     "emergency",
@@ -3513,6 +3515,7 @@
    "multi": true,
    "ids": [
     "elected",
+    "ballot",
     "workers_state",
     "unions",
     "alternatives",
@@ -3522,6 +3525,7 @@
    ],
    "options": {
     "elected": "Electing representatives who pass new laws",
+    "ballot": "Putting the changes to a direct vote of the people, such as a ballot measure",
     "workers_state": "Having a workers’ government take power and run the country until the change is complete, without facing competing parties in elections",
     "unions": "Strikes and other action by workers and unions",
     "alternatives": "Building alternatives, such as worker-owned businesses and credit unions",
@@ -3587,6 +3591,7 @@
    "multi": false,
    "ids": [
     "elected",
+    "ballot",
     "workers_state",
     "unions",
     "alternatives",
@@ -3597,6 +3602,7 @@
    ],
    "options": {
     "elected": "Keep trying to win elections and pass laws",
+    "ballot": "Putting the changes to a direct vote of the people, such as a ballot measure",
     "workers_state": "Having a workers’ government take power and run the country until the change is complete, without facing competing parties in elections",
     "unions": "Strikes and other action by workers and unions",
     "alternatives": "Building alternatives, such as worker-owned businesses and credit unions",
@@ -4729,23 +4735,7 @@
     "partial": "No, some reduction is possible but not that much",
     "infeasible": "No, emissions cannot fall at all while output grows"
    },
-   "exclusive": [],
-   "when": [
-    [
-     {
-      "id": "EN-09/Common/1",
-      "values": [
-       "growth"
-      ]
-     },
-     {
-      "id": "EN-01/Common/1",
-      "values": [
-       "serious"
-      ]
-     }
-    ]
-   ]
+   "exclusive": []
   },
   "EN-11/Common/1": {
    "slot": "EN-11/Common/1",
@@ -5362,7 +5352,7 @@
    "slot": "PH-04/Common/1",
    "lead": "Today most American businesses are privately owned and compete in markets, with government rules and programs on top.",
    "stem": "What should happen to America’s economic system? Now",
-   "help": "Reforms could mean more government or less. Replacing the system means the economy would no longer mainly work through private ownership and markets.",
+   "help": "Reforms could mean more government or less. Replacing the system means changing one or both of its foundations: most businesses would belong to workers, communities or the public instead of private owners, or markets would no longer decide most of what gets made.",
    "multi": false,
    "ids": [
     "as_is",
@@ -5382,7 +5372,7 @@
    "slot": "PH-04/Common/2",
    "lead": "Today most American businesses are privately owned and compete in markets, with government rules and programs on top.",
    "stem": "What should happen to America’s economic system? In the long run",
-   "help": "Reforms could mean more government or less. Replacing the system means the economy would no longer mainly work through private ownership and markets.",
+   "help": "Reforms could mean more government or less. Replacing the system means changing one or both of its foundations: most businesses would belong to workers, communities or the public instead of private owners, or markets would no longer decide most of what gets made.",
    "multi": false,
    "ids": [
     "as_is",
@@ -6751,13 +6741,15 @@
     "equal",
     "conditional",
     "different",
-    "excluded"
+    "excluded",
+    "neither"
    ],
    "options": {
     "equal": "Yes, on the same terms as the citizen",
     "conditional": "Yes, but under stricter rules than the citizen",
     "different": "Yes, and under easier rules than the citizen",
-    "excluded": "No. That help should be for citizens only"
+    "excluded": "No. That help should be for citizens only",
+    "neither": "Neither should get it. Government should not give income support to anyone"
    },
    "exclusive": []
   },
@@ -7840,7 +7832,7 @@
    "slot": "C3a.d/Explore/1",
    "lead": null,
    "stem": "The Christian teaching to love your neighbor is one reason I feel responsible for helping people in need.",
-   "help": null,
+   "help": "If you are not Christian, or your reasons are different, choose \"Disagree\" or \"Strongly disagree\".",
    "multi": false,
    "ids": [
     "sd",
@@ -11028,7 +11020,7 @@
   "SO-12/Common/2": {
    "slot": "SO-12/Common/2",
    "lead": "Some countries let a husband legally stop his wife from taking a job or traveling abroad.",
-   "stem": "A law like that is unjust wherever it is in force.",
+   "stem": "A law like that is unjust.",
    "help": null,
    "multi": false,
    "ids": [
@@ -15309,6 +15301,7 @@
     "party",
     "military",
     "collective",
+    "voters",
     "divided",
     "other"
    ],
@@ -15317,6 +15310,7 @@
     "party": "Leaders of the governing party",
     "military": "Military leaders",
     "collective": "The elected legislature",
+    "voters": "The voters, in a direct vote",
     "divided": "The head of government and the legislature must both agree",
     "other": "Someone else"
    },
@@ -15333,6 +15327,7 @@
     "party",
     "military",
     "collective",
+    "voters",
     "divided",
     "other"
    ],
@@ -15341,6 +15336,7 @@
     "party": "Leaders of the governing party",
     "military": "Military leaders",
     "collective": "The elected legislature",
+    "voters": "The voters, in a direct vote",
     "divided": "The head of government and the legislature must both agree",
     "other": "Someone else"
    },
@@ -15596,33 +15592,17 @@
    "when": [
     [
      {
-      "id": "S6.a/Common/1",
+      "id": "PH-05/Common/1",
       "values": [
-       "a",
-       "sa"
-      ]
-     },
-     {
-      "id": "S6.a/Common/2",
-      "values": [
-       "a",
-       "sa"
+       "replace"
       ]
      }
     ],
     [
      {
-      "id": "S6.a/Common/1",
+      "id": "PH-05/Common/2",
       "values": [
-       "a",
-       "sa"
-      ]
-     },
-     {
-      "id": "S6.a/Common/3",
-      "values": [
-       "a",
-       "sa"
+       "replace"
       ]
      }
     ],
@@ -15633,12 +15613,13 @@
        "a",
        "sa"
       ]
-     },
+     }
+    ],
+    [
      {
-      "id": "S6.a/Common/3",
+      "id": "S6.a/Repair/preferred-route",
       "values": [
-       "a",
-       "sa"
+       "break"
       ]
      }
     ]
@@ -15738,13 +15719,6 @@
       "values": [
        "a",
        "sa"
-      ]
-     },
-     {
-      "id": "S6.b/Common/2",
-      "values": [
-       "sd",
-       "d"
       ]
      }
     ]
@@ -17251,12 +17225,14 @@
     "keep_coal",
     "gas",
     "renewables",
+    "nuclear",
     "other"
    ],
    "options": {
     "keep_coal": "**Keep the coal plant.** All 400 jobs stay. Electric rates and carbon emissions stay where they are.",
     "gas": "**Replace it with a natural gas plant.** The cheapest choice, with the lowest rates. About half the carbon. A few dozen jobs.",
     "renewables": "**Replace it with solar, wind and batteries.** Costs much more and raises rates. Almost no carbon. Almost no permanent jobs.",
+    "nuclear": "**Replace it with a nuclear plant.** Costs the most and takes the longest to build. Almost no carbon. A few hundred permanent jobs.",
     "other": "Something else"
    },
    "exclusive": []
@@ -17895,8 +17871,7 @@
    "EC-25/Common/1/Conditions"
   ],
   "EN-01/Common/1": [
-   "EN-01/Common/1/Conditions",
-   "EN-10/Explore/1"
+   "EN-01/Common/1/Conditions"
   ],
   "EN-01/Explore/1": [
    "EN-01/Explore/1/Conditions"
@@ -18169,19 +18144,10 @@
   "S5b.b/Common/1": [
    "S5b.c/D08/royal"
   ],
-  "S6.a/Common/1": [
-   "S6.a/Clarify/1"
-  ],
-  "S6.a/Common/2": [
-   "S6.a/Clarify/1"
-  ],
-  "S6.a/Common/3": [
+  "S6.a/Repair/preferred-route": [
    "S6.a/Clarify/1"
   ],
   "S6.b/Common/1": [
-   "S6.b/Explore/1"
-  ],
-  "S6.b/Common/2": [
    "S6.b/Explore/1"
   ],
   "W1.a/Common/1": [
