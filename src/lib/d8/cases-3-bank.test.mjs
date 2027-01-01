@@ -11,7 +11,7 @@ const order = require('./cases-3-order.json')
 const carry = require('./cases-3-carry.json')
 const cards = require('../../app/d8/cases-3-cards.json')
 const packet = require('../../../scripts/cases-3/packet/packet.json')
-const trace = require('../../../scripts/cases-3/out/trace.json')
+const trace = require('../../../scripts/cases-3/record/trace.json')
 const { questions, children, roots } = bank
 
 test('approved wording is on screen character for character', () => {
