@@ -1,0 +1,1957 @@
+{
+ "AUTH.ABS": [
+  {
+   "author": "Jacques-Bénigne Bossuet",
+   "title": "Politics Drawn from the Very Words of Holy Scripture (excerpts, Hanover Historical Texts)",
+   "year": "1709",
+   "type": "primary",
+   "url": "https://history.hanover.edu/texts/bossuet.html",
+   "opened": true,
+   "read": "Royal power is absolute; the prince accounts to no one; absolute is distinguished from arbitrary"
+  },
+  {
+   "author": "Sage Reference",
+   "title": "Absolutism, in The Encyclopedia of Political Science (opening of entry)",
+   "year": "2011",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/the-encyclopedia-of-political-science/chpt/absolutism",
+   "opened": true,
+   "read": "Definition: a ruler unrestricted by any other institution"
+  },
+  {
+   "author": "Gale, via Encyclopedia.com",
+   "title": "Absolutism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/absolutism",
+   "opened": true,
+   "read": "Early modern writers saw royal power as both absolute and limited"
+  }
+ ],
+ "AUTH.AUTH": [
+  {
+   "author": "Konstantin Pobedonostsev",
+   "title": "Reflections of a Russian Statesman",
+   "year": "1898",
+   "type": "primary",
+   "url": "https://archive.org/stream/reflectionsofrus00pobe/reflectionsofrus00pobe_djvu.txt",
+   "opened": true,
+   "read": "\"The Great Falsehood of Our Time\": rejection of popular sovereignty and parliaments"
+  },
+  {
+   "author": "University of Bielefeld, CIAS",
+   "title": "Authoritarian Regimes (after Linz)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://uni-bielefeld.de/einrichtungen/cias/publikationen/wiki/a/authoritarian-regimes.xml",
+   "opened": true,
+   "read": "Broad and narrow definitions; limited pluralism"
+  }
+ ],
+ "AUTH.CD": [
+  {
+   "author": "Pope Pius XI",
+   "title": "Quadragesimo Anno",
+   "year": "1931",
+   "type": "primary",
+   "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html",
+   "opened": true,
+   "read": "Section 79-80 on subsidiarity"
+  },
+  {
+   "author": "European People’s Party",
+   "title": "EPP Manifesto",
+   "year": "2019",
+   "type": "primary",
+   "url": "https://www.epp.eu/papers/epp-manifesto",
+   "opened": true,
+   "read": "Passages on Christian roots, solidarity and the social market economy"
+  },
+  {
+   "author": "Rodney P. Carlisle (ed.)",
+   "title": "Christian Democracy, in Encyclopedia of Politics (opening of entry)",
+   "year": "2005",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/politics/chpt/christian-democracy",
+   "opened": true,
+   "read": "Definition: a political philosophy founded on Christian principles; its place in Europe"
+  },
+  {
+   "author": "Kasey Neil",
+   "title": "The Unique Influence of Christian Democracy on Welfare Policy (student journal Concept, Villanova)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://concept.journals.villanova.edu/index.php/concept/article/download/331/294/336",
+   "opened": true,
+   "read": "Subsidiarity, solidarity and personalism; comparison with social democracy"
+  }
+ ],
+ "AUTH.CIV": [
+  {
+   "author": "John Stuart Mill",
+   "title": "On Liberty",
+   "year": "1859",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/34901",
+   "opened": true,
+   "read": "The harm principle; chapter II on silencing one dissenter"
+  },
+  {
+   "author": "Encyclopedia.com (Gale)",
+   "title": "Civil Liberties",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/law/encyclopedias-almanacs-transcripts-and-maps/civil-liberties",
+   "opened": true,
+   "read": "General account of civil liberties and wartime disputes over them"
+  }
+ ],
+ "AUTH.CL": [
+  {
+   "author": "Adam Smith",
+   "title": "The Wealth of Nations",
+   "year": "1776",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/3300",
+   "opened": true,
+   "read": "The system of natural liberty and the duties left to the sovereign"
+  },
+  {
+   "author": "John Locke",
+   "title": "Second Treatise of Government",
+   "year": "1689",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/7370",
+   "opened": true,
+   "read": "Section 22-23: freedom from the arbitrary will of another"
+  },
+  {
+   "author": "Shane D. Courtland, Gerald Gaus David Schmidtz",
+   "title": "Liberalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/liberalism/",
+   "opened": true,
+   "read": "Sections 2.1 and 2.2, classical and new liberalism"
+  }
+ ],
+ "AUTH.CM": [
+  {
+   "author": "Walter Bagehot",
+   "title": "The English Constitution",
+   "year": "1867",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/4351",
+   "opened": true,
+   "read": "The three rights of the sovereign; dignified parts of the constitution"
+  },
+  {
+   "author": "International IDEA",
+   "title": "Constitutional Monarchs in Parliamentary Democracies (primer)",
+   "year": "2017",
+   "type": "scholarly or reference",
+   "url": "https://www.idea.int/sites/default/files/publications/constitutional-monarchs-in-parliamentary-democracies-primer.pdf",
+   "opened": true,
+   "read": "Introduction and definition"
+  }
+ ],
+ "AUTH.CON": [
+  {
+   "author": "James Madison (attrib.)",
+   "title": "Federalist No. 51",
+   "year": "1788",
+   "type": "primary",
+   "url": "https://avalon.law.yale.edu/18th_century/fed51.asp",
+   "opened": true,
+   "read": "Obliging government to control itself"
+  },
+  {
+   "author": "Wil Waluchow, Dimitrios Kyritsis",
+   "title": "Constitutionalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/constitutionalism/",
+   "opened": true,
+   "read": "Opening definition; entrenchment"
+  }
+ ],
+ "AUTH.DD": [
+  {
+   "author": "Jean-Jacques Rousseau",
+   "title": "The Social Contract",
+   "year": "1762",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/46333",
+   "opened": true,
+   "read": "Sovereignty cannot be represented; laws must be ratified by the people in person"
+  },
+  {
+   "author": "International IDEA",
+   "title": "Direct Democracy: The International IDEA Handbook",
+   "year": "2008",
+   "type": "scholarly or reference",
+   "url": "https://www.idea.int/sites/default/files/publications/direct-democracy-the-international-idea-handbook.pdf",
+   "opened": true,
+   "read": "Instruments of direct democracy; binding and advisory referendums"
+  }
+ ],
+ "AUTH.DEF": [
+  {
+   "author": "NATO member states",
+   "title": "The North Atlantic Treaty, Article 5",
+   "year": "1949",
+   "type": "primary",
+   "url": "https://www.nato.int/cps/en/natohq/official_texts_17120.htm",
+   "opened": true,
+   "read": "Article 5"
+  },
+  {
+   "author": "Sage Reference",
+   "title": "Alliances, in International Encyclopedia of Political Science (opening of entry)",
+   "year": "2011",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/intlpoliticalscience/chpt/alliances",
+   "opened": true,
+   "read": "Definition of an alliance"
+  }
+ ],
+ "AUTH.EA": [
+  {
+   "author": "Our World in Data, after Lührmann, Tannenberg and Lindberg",
+   "title": "Regimes of the World data",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://ourworldindata.org/regimes-of-the-world-data",
+   "opened": true,
+   "read": "Definitions of closed and electoral autocracy and electoral democracy"
+  },
+  {
+   "author": "Steven Levitsky and Lucan A. Way",
+   "title": "Competitive Authoritarianism (excerpt)",
+   "year": "2010",
+   "type": "scholarly or reference",
+   "url": "https://assets.cambridge.org/97805217/09156/excerpt/9780521709156_excerpt.pdf",
+   "opened": true,
+   "read": "The uneven playing field"
+  }
+ ],
+ "AUTH.FAS": [
+  {
+   "author": "Benito Mussolini",
+   "title": "What Is Fascism (Fordham Sourcebook excerpt)",
+   "year": "1932",
+   "type": "primary",
+   "url": "https://sourcebooks.fordham.edu/mod/mussolini-fascism.asp",
+   "opened": true,
+   "read": "Rejection of pacifism and democracy; the Fascist state; war and struggle"
+  },
+  {
+   "author": "C-REX, University of Oslo",
+   "title": "What is fascism?",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html",
+   "opened": true,
+   "read": "Read through a fetch summary: Griffin, Payne and Eatwell on rebirth, violence and mobilization"
+  }
+ ],
+ "AUTH.FED": [
+  {
+   "author": "James Madison",
+   "title": "Federalist No. 39",
+   "year": "1788",
+   "type": "primary",
+   "url": "https://avalon.law.yale.edu/18th_century/fed39.asp",
+   "opened": true,
+   "read": "The states keep a residuary and inviolable sovereignty"
+  },
+  {
+   "author": "Andreas Follesdal",
+   "title": "Federalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2022 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/federalism/",
+   "opened": true,
+   "read": "Opening definition; subsidiarity traditions"
+  }
+ ],
+ "AUTH.HUM": [
+  {
+   "author": "International Commission on Intervention and State Sovereignty",
+   "title": "The Responsibility to Protect",
+   "year": "2001",
+   "type": "primary",
+   "url": "https://idrc-crdi.ca/sites/default/files/openebooks/960-7/index.html",
+   "opened": true,
+   "read": "Just cause threshold and precautionary principles"
+  },
+  {
+   "author": "Seth Lazar",
+   "title": "War (Stanford Encyclopedia of Philosophy)",
+   "year": "2016",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/war/",
+   "opened": true,
+   "read": "Passages on humanitarian intervention as a just cause"
+  }
+ ],
+ "AUTH.INT": [
+  {
+   "author": "United Nations",
+   "title": "Charter of the United Nations",
+   "year": "1945",
+   "type": "primary",
+   "url": "https://www.un.org/en/about-us/un-charter/full-text",
+   "opened": true,
+   "read": "Articles 2(7), 25 and 94"
+  },
+  {
+   "author": "Jonathan Kuyper",
+   "title": "Global Democracy (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/global-democracy/",
+   "opened": true,
+   "read": "Authority of international institutions"
+  }
+ ],
+ "AUTH.LL": [
+  {
+   "author": "Thomas Paine",
+   "title": "Agrarian Justice, in The Writings of Thomas Paine, vol. III",
+   "year": "1797",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/31271",
+   "opened": true,
+   "read": "Every proprietor of cultivated land owes the community a ground-rent"
+  },
+  {
+   "author": "Bas van der Vossen, Billy Christmas",
+   "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/libertarianism/",
+   "opened": true,
+   "read": "Left and right senses; Lockean proviso; minimal state"
+  }
+ ],
+ "AUTH.MIN": [
+  {
+   "author": "Frédéric Bastiat",
+   "title": "The Law, in Essays on Political Economy",
+   "year": "1850",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/44800",
+   "opened": true,
+   "read": "Law as the collective organization of lawful defense"
+  },
+  {
+   "author": "Edward Feser",
+   "title": "Robert Nozick: Political Philosophy (Internet Encyclopedia of Philosophy)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://iep.utm.edu/nozick/",
+   "opened": true,
+   "read": "The minimal or night-watchman state"
+  },
+  {
+   "author": "Matt Zwolinski",
+   "title": "Libertarianism (Internet Encyclopedia of Philosophy)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://iep.utm.edu/libertar/",
+   "opened": true,
+   "read": "Minimal state passage"
+  }
+ ],
+ "AUTH.MOR": [
+  {
+   "author": "James Fitzjames Stephen",
+   "title": "Liberty, Equality, Fraternity",
+   "year": "1873",
+   "type": "primary",
+   "url": "https://archive.org/stream/libertyequality00stepgoog/libertyequality00stepgoog_djvu.txt",
+   "opened": true,
+   "read": "Criminal law and the suppression of vice"
+  },
+  {
+   "author": "John Stanton-Ife",
+   "title": "The Limits of Law (Stanford Encyclopedia of Philosophy)",
+   "year": "2022",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/law-limits/",
+   "opened": true,
+   "read": "Opening and the account of legal moralism and Devlin"
+  }
+ ],
+ "AUTH.OP": [
+  {
+   "author": "Julius K. Nyerere",
+   "title": "Democracy and the Party System",
+   "year": "1963",
+   "type": "primary",
+   "url": null,
+   "opened": false,
+   "read": "Not opened: the copies tried were unavailable"
+  },
+  {
+   "author": "Democratic Theory (Cambridge; author not noted)",
+   "title": "Nyerere and the African Theory of Democracy",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.cambridge.org/core/product/8E9275055A5DE9B33143427B4C9E09F4/core-reader",
+   "opened": true,
+   "read": "Nyerere’s defense of one-party democracy, quoted and discussed"
+  },
+  {
+   "author": "Beatriz Magaloni and Ruth Kricheli",
+   "title": "Political Order and One-Party Rule, Annual Review of Political Science 13",
+   "year": "2010",
+   "type": "scholarly or reference",
+   "url": "https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/politicalorderandonepartyrule.pdf",
+   "opened": true,
+   "read": "Single-party and dominant-party regimes distinguished"
+  }
+ ],
+ "AUTH.PA": [
+  {
+   "author": "Errico Malatesta",
+   "title": "Anarchy",
+   "year": "1891",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/errico-malatesta-anarchy",
+   "opened": true,
+   "read": "Opening definition"
+  },
+  {
+   "author": "Peter Kropotkin",
+   "title": "Anarchism, from the Encyclopaedia Britannica",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica",
+   "opened": true,
+   "read": "Definition; account of Proudhon and of the schools"
+  },
+  {
+   "author": "Andrew Fiala",
+   "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/anarchism/",
+   "opened": true,
+   "read": "Political and philosophical anarchism; critique of hierarchy"
+  }
+ ],
+ "AUTH.PAT": [
+  {
+   "author": "Sarah Conly",
+   "title": "Against Autonomy: Justifying Coercive Paternalism (excerpt)",
+   "year": "2013",
+   "type": "primary",
+   "url": "https://assets.cambridge.org/97811070/24847/excerpt/9781107024847_excerpt.pdf",
+   "opened": true,
+   "read": "Her statement of the thesis"
+  },
+  {
+   "author": "Gerald Dworkin",
+   "title": "Paternalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2020 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/paternalism/",
+   "opened": true,
+   "read": "Section 2.1, hard and soft paternalism"
+  }
+ ],
+ "AUTH.PER": [
+  {
+   "author": "Louis-Napoleon Bonaparte",
+   "title": "Napoleonic Ideas",
+   "year": "1839 (1859 trans.)",
+   "type": "primary",
+   "url": "https://archive.org/stream/napoleonicideasd00napoiala/napoleonicideasd00napoiala_djvu.txt",
+   "opened": true,
+   "read": "Passages on centralizing power under the Emperor for the time being"
+  },
+  {
+   "author": "Barbara Geddes, Joseph Wright and Erica Frantz",
+   "title": "How Dictatorships Work (excerpt)",
+   "year": "2018",
+   "type": "scholarly or reference",
+   "url": "https://assets.cambridge.org/97811071/15828/excerpt/9781107115828_excerpt.pdf",
+   "opened": true,
+   "read": "A dictator who picks the leadership group cannot be limited by it"
+  },
+  {
+   "author": "Christopher Blattman, Scott Gehlbach and Zeyang Yu",
+   "title": "The Personalist Penalty: Varieties of Autocracy and Economic Growth (BFI working paper 2025-95)",
+   "year": "2026 version",
+   "type": "scholarly or reference",
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/07/BFI_WP_2025-95-1.pdf",
+   "opened": true,
+   "read": "Abstract: definition of personalist rule"
+  }
+ ],
+ "AUTH.PH": [
+  {
+   "author": "Robert Paul Wolff",
+   "title": "In Defense of Anarchism",
+   "year": "1970",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/robert-paul-wolff-in-defense-of-anarchism",
+   "opened": true,
+   "read": "Preface; authority as a right to command and be obeyed"
+  },
+  {
+   "author": "Richard Dagger David Lefkowitz",
+   "title": "Political Obligation (Stanford Encyclopedia of Philosophy)",
+   "year": "2021 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/political-obligation/",
+   "opened": true,
+   "read": "Introduction on philosophical anarchists"
+  },
+  {
+   "author": "Fabienne Peter",
+   "title": "Political Legitimacy (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/legitimacy/",
+   "opened": true,
+   "read": "Passage on Wolff and a general duty to obey"
+  }
+ ],
+ "AUTH.POP": [
+  {
+   "author": "Cas Mudde",
+   "title": "The Populist Zeitgeist, Government and Opposition 39",
+   "year": "2004",
+   "type": "scholarly or reference",
+   "url": "https://www.cambridge.org/core/product/2CD34F8B25C4FFF4F322316833DB94B7/core-reader",
+   "opened": true,
+   "read": "Definition of populism; elitism and pluralism as opposites"
+  },
+  {
+   "author": "Cas Mudde",
+   "title": "Populism in Europe: An Illiberal Democratic Response to Undemocratic Liberalism, Government and Opposition",
+   "year": "2020-21",
+   "type": "scholarly or reference",
+   "url": "https://www.cambridge.org/core/product/C624D1A36A8737434085C127BE310016/core-reader",
+   "opened": true,
+   "read": "Left and right forms of populism"
+  },
+  {
+   "author": "Alternative für Deutschland",
+   "title": "Manifesto for Germany (English version)",
+   "year": "2016",
+   "type": "primary",
+   "url": "https://www.afd.de/wp-content/uploads/2017/04/2017-04-12_afd-grundsatzprogramm-englisch_web.pdf",
+   "opened": true,
+   "read": "Preamble on the political class; contents on culture, Islam, crime and direct democracy"
+  }
+ ],
+ "AUTH.RAC": [
+  {
+   "author": "Alexander H. Stephens",
+   "title": "Cornerstone Speech",
+   "year": "1861",
+   "type": "primary",
+   "url": "https://www.battlefields.org/learn/primary-sources/cornerstone-speech",
+   "opened": true,
+   "read": "An explicit claim of racial rank by a holder"
+  },
+  {
+   "author": "Michael James, Adam Burgos",
+   "title": "Race (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/race/",
+   "opened": true,
+   "read": "Historical concept of race and hierarchy"
+  }
+ ],
+ "AUTH.RC": [
+  {
+   "author": "Robert George, Timothy George and Charles Colson (drafters)",
+   "title": "Manhattan Declaration",
+   "year": "2009",
+   "type": "primary",
+   "url": "https://www.manhattandeclaration.org/",
+   "opened": true,
+   "read": "Opening statement on life, marriage and religious liberty"
+  },
+  {
+   "author": "Chris Eberle, Terence Cuneo",
+   "title": "Religion and Political Theory (Stanford Encyclopedia of Philosophy)",
+   "year": "2015 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/religion-politics/",
+   "opened": true,
+   "read": "Section 1, religious reasons and coercive law"
+  }
+ ],
+ "AUTH.RD": [
+  {
+   "author": "Edmund Burke",
+   "title": "Speech to the Electors of Bristol",
+   "year": "1774",
+   "type": "primary",
+   "url": "https://press-pubs.uchicago.edu/founders/documents/v1ch13s7.html",
+   "opened": true,
+   "read": "A representative owes constituents judgment as well as industry"
+  },
+  {
+   "author": "James Madison",
+   "title": "Federalist No. 10",
+   "year": "1787",
+   "type": "primary",
+   "url": "https://avalon.law.yale.edu/18th_century/fed10.asp",
+   "opened": true,
+   "read": "Delegating government to elected citizens"
+  },
+  {
+   "author": "John Stuart Mill",
+   "title": "Considerations on Representative Government",
+   "year": "1861",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/5669",
+   "opened": true,
+   "read": "Chapter III opening; chapter XVI on nationality"
+  },
+  {
+   "author": "Tom Christiano, Sameer Bajaj",
+   "title": "Democracy (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/democracy/",
+   "opened": true,
+   "read": "Representative and direct democracy compared"
+  }
+ ],
+ "AUTH.REP": [
+  {
+   "author": "John Locke",
+   "title": "Second Treatise of Government",
+   "year": "1689",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/7370",
+   "opened": true,
+   "read": "Section 22-23: freedom from the arbitrary will of another"
+  },
+  {
+   "author": "Frank Lovett",
+   "title": "Republicanism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/republicanism/",
+   "opened": true,
+   "read": "Opening: liberty as non-domination"
+  }
+ ],
+ "AUTH.RES": [
+  {
+   "author": "John Quincy Adams",
+   "title": "Speech to the House of Representatives on Foreign Policy",
+   "year": "1821",
+   "type": "primary",
+   "url": "https://millercenter.org/the-presidency/presidential-speeches/july-4-1821-speech-us-house-representatives-foreign-policy",
+   "opened": true,
+   "read": "America does not go abroad to fight for others"
+  },
+  {
+   "author": "Miranda Priebe and others",
+   "title": "Article on competing visions of restraint, International Security",
+   "year": "2024",
+   "type": "scholarly or reference",
+   "url": "https://www.belfercenter.org/sites/default/files/2024-11/006-isec_c_00498_Priebe.pdf",
+   "opened": true,
+   "read": "Realist, conservative and progressive restrainers"
+  }
+ ],
+ "AUTH.REST": [
+  {
+   "author": "UN Office on Drugs and Crime",
+   "title": "Handbook on Restorative Justice Programmes",
+   "year": "2006",
+   "type": "primary",
+   "url": "https://digitallibrary.un.org/record/617572/files/HandbookRestorativeJusticeProgrammes.pdf",
+   "opened": true,
+   "read": "Voluntary participation; range of uses"
+  },
+  {
+   "author": "Zachary Hoskins, Antony Duff",
+   "title": "Legal Punishment (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/legal-punishment/",
+   "opened": true,
+   "read": "Restorative justice as an alternative to punishment and within the criminal process"
+  }
+ ],
+ "AUTH.RET": [
+  {
+   "author": "Immanuel Kant",
+   "title": "The Metaphysics of Morals / Science of Right",
+   "year": "1797",
+   "type": "primary",
+   "url": "https://www.marxists.org/reference/subject/ethics/kant/morals/ch04.htm",
+   "opened": true,
+   "read": "Punishment imposed only because a crime was committed"
+  },
+  {
+   "author": "Leora Dahan-Katz, Alec Walen",
+   "title": "Retributive Justice (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/justice-retributive/",
+   "opened": true,
+   "read": "The three defining principles"
+  }
+ ],
+ "AUTH.RL": [
+  {
+   "author": "Libertarian Party (US)",
+   "title": "Platform",
+   "year": "current",
+   "type": "primary",
+   "url": "https://lp.org/platform/",
+   "opened": true,
+   "read": "Read through a fetch summary: self-rule, force, property and taxation"
+  },
+  {
+   "author": "Edward Feser",
+   "title": "Robert Nozick: Political Philosophy (Internet Encyclopedia of Philosophy)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://iep.utm.edu/nozick/",
+   "opened": true,
+   "read": "The minimal or night-watchman state"
+  },
+  {
+   "author": "Bas van der Vossen, Billy Christmas",
+   "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/libertarianism/",
+   "opened": true,
+   "read": "Left and right senses; Lockean proviso; minimal state"
+  }
+ ],
+ "AUTH.SEC": [
+  {
+   "author": "James Madison",
+   "title": "Memorial and Remonstrance against Religious Assessments",
+   "year": "1785",
+   "type": "primary",
+   "url": "https://press-pubs.uchicago.edu/founders/documents/amendI_religions43.html",
+   "opened": true,
+   "read": "Religion is exempt from the authority of society and legislature"
+  },
+  {
+   "author": "Thomas Jefferson",
+   "title": "Letter to the Danbury Baptists",
+   "year": "1802",
+   "type": "primary",
+   "url": "https://www.loc.gov/loc/lcib/9806/danpre.html",
+   "opened": true,
+   "read": "The separation metaphor"
+  },
+  {
+   "author": "Chris Eberle, Terence Cuneo",
+   "title": "Religion and Political Theory (Stanford Encyclopedia of Philosophy)",
+   "year": "2015 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/religion-politics/",
+   "opened": true,
+   "read": "Section 1, religious reasons and coercive law"
+  }
+ ],
+ "AUTH.SL": [
+  {
+   "author": "L. T. Hobhouse",
+   "title": "Liberalism",
+   "year": "1911",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/28278",
+   "opened": true,
+   "read": "The state’s duty to secure conditions for citizens’ own efforts"
+  },
+  {
+   "author": "Shane D. Courtland, Gerald Gaus David Schmidtz",
+   "title": "Liberalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/liberalism/",
+   "opened": true,
+   "read": "Sections 2.1 and 2.2, classical and new liberalism"
+  }
+ ],
+ "AUTH.SOV": [
+  {
+   "author": "United Nations",
+   "title": "Charter of the United Nations",
+   "year": "1945",
+   "type": "primary",
+   "url": "https://www.un.org/en/about-us/un-charter/full-text",
+   "opened": true,
+   "read": "Articles 2(7), 25 and 94"
+  },
+  {
+   "author": "Daniel Philpott",
+   "title": "Sovereignty (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/sovereignty/",
+   "opened": true,
+   "read": "Supreme authority within a territory"
+  }
+ ],
+ "AUTH.SUB": [
+  {
+   "author": "Pope Pius XI",
+   "title": "Quadragesimo Anno",
+   "year": "1931",
+   "type": "primary",
+   "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html",
+   "opened": true,
+   "read": "Section 79-80 on subsidiarity"
+  },
+  {
+   "author": "European Union",
+   "title": "Treaty on European Union, Article 5",
+   "year": "2012",
+   "type": "primary",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12012M005",
+   "opened": true,
+   "read": "Subsidiarity clause"
+  },
+  {
+   "author": "Andreas Follesdal",
+   "title": "Federalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2022 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/federalism/",
+   "opened": true,
+   "read": "Opening definition; subsidiarity traditions"
+  }
+ ],
+ "AUTH.TEC": [
+  {
+   "author": "Thorstein Veblen",
+   "title": "The Engineers and the Price System",
+   "year": "1921",
+   "type": "primary",
+   "url": "https://archive.org/stream/cu31924013939149/cu31924013939149_djvu.txt",
+   "opened": true,
+   "read": "Technicians as a general staff of industry; the proposed directorate"
+  },
+  {
+   "author": "Daniele Caramani",
+   "title": "Will vs. Reason, American Political Science Review 111",
+   "year": "2017",
+   "type": "scholarly or reference",
+   "url": "https://www.cambridge.org/core/product/58444AC41CD6B6A4116F12CFF2585E15/core-reader",
+   "opened": true,
+   "read": "Abstract and comparison of technocracy, populism and party government"
+  }
+ ],
+ "AUTH.THEO": [
+  {
+   "author": "Flavius Josephus",
+   "title": "Against Apion, book II",
+   "year": "c. 100",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/2849",
+   "opened": true,
+   "read": "The passage that introduces the word theocracy"
+  },
+  {
+   "author": "Ruhollah Khomeini",
+   "title": "Islamic Government: Governance of the Jurist",
+   "year": "1970",
+   "type": "primary",
+   "url": null,
+   "opened": false,
+   "read": "Not opened: both copies tried refused the request"
+  },
+  {
+   "author": "Sage Reference",
+   "title": "Theocracy, in International Encyclopedia of Political Science (opening of entry)",
+   "year": "2011",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/intlpoliticalscience/chpt/theocracy",
+   "opened": true,
+   "read": "Origin and definition"
+  }
+ ],
+ "CULT.01": [
+  {
+   "author": "Edmund Burke",
+   "title": "Reflections on the Revolution in France (Works, vol. III)",
+   "year": "1790",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/15679",
+   "opened": true,
+   "read": "Society as a partnership of the living, the dead and the unborn"
+  },
+  {
+   "author": "Russell Kirk",
+   "title": "Ten Conservative Principles",
+   "year": "1993",
+   "type": "primary",
+   "url": "https://kirkcenter.org/conservatism/ten-conservative-principles/",
+   "opened": true,
+   "read": "Custom, moral order, prudence and variety"
+  },
+  {
+   "author": "Andy Hamilton",
+   "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/conservatism/",
+   "opened": true,
+   "read": "Tradition, reform against reaction, Hayek and liberal elements, Disraeli"
+  }
+ ],
+ "CULT.02": [
+  {
+   "author": "Alexis de Tocqueville",
+   "title": "Democracy in America, vol. I",
+   "year": "1835",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/815",
+   "opened": true,
+   "read": "Morality and religion as supports of law and freedom"
+  },
+  {
+   "author": "Andy Hamilton",
+   "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/conservatism/",
+   "opened": true,
+   "read": "Tradition, reform against reaction, Hayek and liberal elements, Disraeli"
+  }
+ ],
+ "CULT.03": [
+  {
+   "author": "Benjamin Disraeli",
+   "title": "Sybil, or The Two Nations",
+   "year": "1845",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/3760",
+   "opened": true,
+   "read": "The passage on the two nations, rich and poor"
+  },
+  {
+   "author": "EBSCO Research Starters",
+   "title": "One-nation conservatism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://ebsco.com/research-starters/religion-and-philosophy/one-nation-conservatism",
+   "opened": true,
+   "read": "Disraeli’s view that elites owe care to the lower classes"
+  }
+ ],
+ "CULT.04": [
+  {
+   "author": "Edmund Burke Foundation",
+   "title": "National Conservatism: A Statement of Principles",
+   "year": "2022",
+   "type": "primary",
+   "url": "https://nationalconservatism.org/national-conservatism-a-statement-of-principles/",
+   "opened": true,
+   "read": "Read through a fetch summary of all the numbered principles"
+  },
+  {
+   "author": "Michaela Quast-Neulinger",
+   "title": "Saving Nation, Faith and Family: Yoram Hazony’s National Conservativism and Its Theo-Political Mission, Religions 12",
+   "year": "2021",
+   "type": "scholarly or reference",
+   "url": "https://mdpi-res.com/d_attachment/religions/religions-12-01091/article_deploy/religions-12-01091.pdf",
+   "opened": true,
+   "read": "Abstract and outline (a critical account)"
+  },
+  {
+   "author": "David Miller",
+   "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/nationalism/",
+   "opened": true,
+   "read": "Liberal and conservative nationalism; civic identity"
+  }
+ ],
+ "CULT.05": [
+  {
+   "author": "Ernest Renan",
+   "title": "What Is a Nation?",
+   "year": "1882",
+   "type": "primary",
+   "url": "https://sourcebooks.fordham.edu/mod/1882Renan-nation-eng.asp",
+   "opened": true,
+   "read": "Shared memories and present consent"
+  },
+  {
+   "author": "David Miller",
+   "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/nationalism/",
+   "opened": true,
+   "read": "Liberal and conservative nationalism; civic identity"
+  },
+  {
+   "author": "Encyclopedia.com (Gale)",
+   "title": "Nationalism and Ethnicity: Definition and History of the Concept of Nationalism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/nationalism-and-ethnicty-definition-and-history-concept-nationalism",
+   "opened": true,
+   "read": "Ethnic and civic components and how they overlap"
+  }
+ ],
+ "CULT.06": [
+  {
+   "author": "Johann Gottlieb Fichte",
+   "title": "Addresses to the German Nation",
+   "year": "1808",
+   "type": "primary",
+   "url": "https://archive.org/stream/addressestothege00fichuoft/addressestothege00fichuoft_djvu.txt",
+   "opened": true,
+   "read": "Thirteenth address: a people joined by nature and language"
+  },
+  {
+   "author": "Igor Primoratz",
+   "title": "Patriotism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/patriotism/",
+   "opened": true,
+   "read": "Ethnic or cultural sense of nation: ancestry, history and cultural traits"
+  },
+  {
+   "author": "Encyclopedia.com (Gale)",
+   "title": "Nationalism and Ethnicity: Definition and History of the Concept of Nationalism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/nationalism-and-ethnicty-definition-and-history-concept-nationalism",
+   "opened": true,
+   "read": "Ethnic and civic components and how they overlap"
+  }
+ ],
+ "CULT.07": [
+  {
+   "author": "John Stuart Mill",
+   "title": "Considerations on Representative Government",
+   "year": "1861",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/5669",
+   "opened": true,
+   "read": "Chapter III opening; chapter XVI on nationality"
+  },
+  {
+   "author": "David Miller",
+   "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/nationalism/",
+   "opened": true,
+   "read": "Liberal and conservative nationalism; civic identity"
+  }
+ ],
+ "CULT.08": [
+  {
+   "author": "Amitai Etzioni",
+   "title": "Communitarianism Revisited",
+   "year": "2014",
+   "type": "primary",
+   "url": "https://www.uv.es/sasece/docum2015/Etzioni%20Communitarianism%20Revisited.pdf",
+   "opened": true,
+   "read": "Common good; balance of rights and responsibilities"
+  },
+  {
+   "author": "Daniel Bell",
+   "title": "Communitarianism (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/communitarianism/",
+   "opened": true,
+   "read": "Opening definition; MacIntyre and Taylor"
+  }
+ ],
+ "CULT.09": [
+  {
+   "author": "Martha Nussbaum",
+   "title": "Patriotism and Cosmopolitanism, Boston Review",
+   "year": "1994",
+   "type": "primary",
+   "url": "https://www.bostonreview.net/articles/martha-nussbaum-patriotism-and-cosmopolitanism/",
+   "opened": true,
+   "read": "Read through a fetch summary: primary allegiance and local ties"
+  },
+  {
+   "author": "Pauline Kleingeld, Eric Brown",
+   "title": "Cosmopolitanism (Stanford Encyclopedia of Philosophy)",
+   "year": "2019 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/cosmopolitanism/",
+   "opened": true,
+   "read": "Shared core and the different versions"
+  }
+ ],
+ "CULT.10": [
+  {
+   "author": "Parliament of Canada",
+   "title": "Canadian Multiculturalism Act",
+   "year": "1988",
+   "type": "primary",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-18.7/page-1.html",
+   "opened": true,
+   "read": "Read through a fetch summary of section 3"
+  },
+  {
+   "author": "Sarah Song",
+   "title": "Multiculturalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/multiculturalism/",
+   "opened": true,
+   "read": "Recognition, accommodation, group-differentiated rights and self-government claims"
+  }
+ ],
+ "ECON.01": [
+  {
+   "author": "Adam Smith",
+   "title": "The Wealth of Nations",
+   "year": "1776",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/3300",
+   "opened": true,
+   "read": "The system of natural liberty and the duties left to the sovereign"
+  },
+  {
+   "author": "Chiara Cordelli",
+   "title": "Capitalism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/capitalism/",
+   "opened": true,
+   "read": "Opening: disputed definition and its usual features"
+  },
+  {
+   "author": "Samuel Arnold",
+   "title": "Socialism (Internet Encyclopedia of Philosophy)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://iep.utm.edu/socialis/",
+   "opened": true,
+   "read": "Capitalism defined; socialism and communism; market socialism"
+  }
+ ],
+ "ECON.03": [
+  {
+   "author": "Social Democratic Party of Germany",
+   "title": "Godesberg Program",
+   "year": "1959",
+   "type": "primary",
+   "url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/godesberg-program-of-the-spd-november-1959",
+   "opened": true,
+   "read": "Economic order, ownership and power, collective bargaining"
+  },
+  {
+   "author": "Pablo Gilabert, Martin O’Neill",
+   "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/socialism/",
+   "opened": true,
+   "read": "Institutional designs; welfare-state capitalism; market socialism"
+  }
+ ],
+ "ECON.04": [
+  {
+   "author": "Democratic Socialists of America",
+   "title": "What Is Democratic Socialism?",
+   "year": "current",
+   "type": "primary",
+   "url": "https://www.dsausa.org/about-us/what-is-democratic-socialism/",
+   "opened": true,
+   "read": "Read through a fetch summary: ownership, democracy and route"
+  },
+  {
+   "author": "Pablo Gilabert, Martin O’Neill",
+   "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/socialism/",
+   "opened": true,
+   "read": "Institutional designs; welfare-state capitalism; market socialism"
+  }
+ ],
+ "ECON.05": [
+  {
+   "author": "David Schweickart",
+   "title": "Economic Democracy (Next System Project)",
+   "year": "2016",
+   "type": "primary",
+   "url": "https://www.transcend.org/tms/2016/07/economic-democracy",
+   "opened": true,
+   "read": "Workplace democracy, investment and the entrepreneurial sector"
+  },
+  {
+   "author": "Samuel Arnold",
+   "title": "Socialism (Internet Encyclopedia of Philosophy)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://iep.utm.edu/socialis/",
+   "opened": true,
+   "read": "Capitalism defined; socialism and communism; market socialism"
+  }
+ ],
+ "ECON.06": [
+  {
+   "author": "Karl Marx and Friedrich Engels",
+   "title": "Manifesto of the Communist Party, ch. II",
+   "year": "1848",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm",
+   "opened": true,
+   "read": "Abolition of bourgeois property; public power loses its political character"
+  },
+  {
+   "author": "Karl Marx",
+   "title": "Critique of the Gotha Programme",
+   "year": "1875",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm",
+   "opened": true,
+   "read": "Lower and higher phases; distribution by need"
+  },
+  {
+   "author": "Jonathan Wolff, David Leopold",
+   "title": "Karl Marx (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/marx/",
+   "opened": true,
+   "read": "Theory of history; exploitation; reluctance to describe communism"
+  }
+ ],
+ "ECON.07": [
+  {
+   "author": "Karl Marx",
+   "title": "Preface to A Contribution to the Critique of Political Economy",
+   "year": "1859",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/preface.htm",
+   "opened": true,
+   "read": "Relations of production as the base of society"
+  },
+  {
+   "author": "Karl Marx and Friedrich Engels",
+   "title": "Manifesto of the Communist Party, ch. II",
+   "year": "1848",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm",
+   "opened": true,
+   "read": "Abolition of bourgeois property; public power loses its political character"
+  },
+  {
+   "author": "Jonathan Wolff, David Leopold",
+   "title": "Karl Marx (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/marx/",
+   "opened": true,
+   "read": "Theory of history; exploitation; reluctance to describe communism"
+  }
+ ],
+ "ECON.08": [
+  {
+   "author": "Joseph Stalin",
+   "title": "The Foundations of Leninism, ch. VIII",
+   "year": "1924",
+   "type": "primary",
+   "url": "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch08.htm",
+   "opened": true,
+   "read": "The party as vanguard and instrument of proletarian rule"
+  },
+  {
+   "author": "V. I. Lenin",
+   "title": "The State and Revolution, ch. V",
+   "year": "1917",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/lenin/works/1917/staterev/ch05.htm",
+   "opened": true,
+   "read": "Phases of communism; withering away of the state"
+  },
+  {
+   "author": "Marxists Internet Archive",
+   "title": "Encyclopedia of Marxism: Marxism-Leninism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.marxists.org/glossary/terms/m/a.htm",
+   "opened": true,
+   "read": "Origin of the label and its official use in the Soviet Union (written by sympathizers of Marxism)"
+  }
+ ],
+ "ECON.09": [
+  {
+   "author": "Hilaire Belloc",
+   "title": "The Servile State",
+   "year": "1912",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/64882",
+   "opened": true,
+   "read": "The distributive system: most families owning productive property"
+  },
+  {
+   "author": "G. K. Chesterton",
+   "title": "What’s Wrong with the World",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/1717",
+   "opened": true,
+   "read": "Private property spread to every household"
+  },
+  {
+   "author": "Paweł Boruta",
+   "title": "Universalism versus Particularisms in Economic Systems: A Doctrinal Analysis from the Perspective of Distributism, Studia Iuridica Lublinensia 34(2)",
+   "year": "2025",
+   "type": "scholarly or reference",
+   "url": "https://reshistorica.journals.umcs.pl/sil/article/download/15356/pdf",
+   "opened": true,
+   "read": "Ownership as the key difference between systems"
+  }
+ ],
+ "ECON.10": [
+  {
+   "author": "Peter Kropotkin",
+   "title": "The Conquest of Bread",
+   "year": "1892",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/petr-kropotkin-the-conquest-of-bread",
+   "opened": true,
+   "read": "Right to well-being; rejection of reward by hours worked"
+  },
+  {
+   "author": "Peter Kropotkin",
+   "title": "Anarchism, from the Encyclopaedia Britannica",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica",
+   "opened": true,
+   "read": "Definition; account of Proudhon and of the schools"
+  },
+  {
+   "author": "Andrew Fiala",
+   "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/anarchism/",
+   "opened": true,
+   "read": "Political and philosophical anarchism; critique of hierarchy"
+  }
+ ],
+ "ECON.11": [
+  {
+   "author": "James Guillaume",
+   "title": "Ideas on Social Organization",
+   "year": "1876",
+   "type": "primary",
+   "url": "https://www.marxists.org/reference/archive/guillaume/works/ideas.htm",
+   "opened": true,
+   "read": "Collective labor, payment by work, communes free to choose"
+  },
+  {
+   "author": "Peter Kropotkin",
+   "title": "Anarchism, from the Encyclopaedia Britannica",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica",
+   "opened": true,
+   "read": "Definition; account of Proudhon and of the schools"
+  },
+  {
+   "author": "Andrew Fiala",
+   "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/anarchism/",
+   "opened": true,
+   "read": "Political and philosophical anarchism; critique of hierarchy"
+  }
+ ],
+ "ECON.12": [
+  {
+   "author": "Pierre-Joseph Proudhon",
+   "title": "General Idea of the Revolution in the Nineteenth Century",
+   "year": "1851",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-general-idea-of-the-revolution-in-the-19th-century",
+   "opened": true,
+   "read": "Reciprocity and cost-price exchange"
+  },
+  {
+   "author": "Peter Kropotkin",
+   "title": "Anarchism, from the Encyclopaedia Britannica",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica",
+   "opened": true,
+   "read": "Definition; account of Proudhon and of the schools"
+  },
+  {
+   "author": "Andrew Fiala",
+   "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/anarchism/",
+   "opened": true,
+   "read": "Political and philosophical anarchism; critique of hierarchy"
+  }
+ ],
+ "ECON.13": [
+  {
+   "author": "David Friedman",
+   "title": "The Machinery of Freedom",
+   "year": "1973, 2nd ed. 1989",
+   "type": "primary",
+   "url": "http://www.daviddfriedman.com/The_Machinery_of_Freedom_.pdf",
+   "opened": true,
+   "read": "Private protection agencies; doubts about a non-initiation rule"
+  },
+  {
+   "author": "Bas van der Vossen, Billy Christmas",
+   "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/libertarianism/",
+   "opened": true,
+   "read": "Left and right senses; Lockean proviso; minimal state"
+  }
+ ],
+ "ECON.14": [
+  {
+   "author": "Rudolf Rocker",
+   "title": "Anarcho-Syndicalism",
+   "year": "1938",
+   "type": "primary",
+   "url": "https://theanarchistlibrary.org/library/rudolf-rocker-anarchosyndicalism",
+   "opened": true,
+   "read": "Unions as cells of a future socialist order; the general strike"
+  },
+  {
+   "author": "Encyclopedia.com (International Encyclopedia of the Social Sciences)",
+   "title": "Syndicalism",
+   "year": "1968",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/labor/syndicalism",
+   "opened": true,
+   "read": "Basic concepts"
+  },
+  {
+   "author": "Marcel van der Linden",
+   "title": "Second Thoughts on Revolutionary Syndicalism",
+   "year": "1998",
+   "type": "scholarly or reference",
+   "url": "https://libcom.org/article/second-thoughts-revolutionary-syndicalism-marcel-van-der-linden",
+   "opened": true,
+   "read": "Dispute over how broadly to define the term"
+  }
+ ],
+ "ECON.15": [
+  {
+   "author": "Henry George",
+   "title": "Progress and Poverty",
+   "year": "1879",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/55308",
+   "opened": true,
+   "read": "Take the rent, leave the title"
+  },
+  {
+   "author": "EBSCO Research Starters",
+   "title": "Georgism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://ebsco.com/research-starters/history/georgism",
+   "opened": true,
+   "read": "Land value taxed, improvements left alone"
+  }
+ ],
+ "ECON.16": [
+  {
+   "author": "Walter Eucken",
+   "title": "Grundsätze der Wirtschaftspolitik (Principles of Economic Policy)",
+   "year": "1952",
+   "type": "primary",
+   "url": null,
+   "opened": false,
+   "read": "Not opened"
+  },
+  {
+   "author": "Viktor J. Vanberg",
+   "title": "Ordoliberalism and Ordnungspolitik: A Brief Explanation",
+   "year": "2017",
+   "type": "scholarly or reference",
+   "url": "https://www.eucken.de/app/uploads/Ordoliberalism-and-Ordnungspolitik-5.pdf",
+   "opened": true,
+   "read": "The economic constitution, rules of the game, refusal of privileges"
+  }
+ ],
+ "ECON.17": [
+  {
+   "author": "Tony Blair and Gerhard Schröder",
+   "title": "Europe: The Third Way / Die Neue Mitte",
+   "year": "1999",
+   "type": "primary",
+   "url": "https://sites.ualberta.ca/~yreshef/orga417/blair/thirdway.html",
+   "opened": true,
+   "read": "Market economy, opportunity, responsibilities and enterprise"
+  },
+  {
+   "author": "Pablo Gilabert, Martin O’Neill",
+   "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+   "year": "2024 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/socialism/",
+   "opened": true,
+   "read": "Institutional designs; welfare-state capitalism; market socialism"
+  }
+ ],
+ "OUT.01": [
+  {
+   "author": "Green Party of the United States",
+   "title": "Ten Key Values",
+   "year": "current",
+   "type": "primary",
+   "url": "https://www.gp.org/ten_key_values",
+   "opened": true,
+   "read": "Read through a fetch summary of six values"
+  },
+  {
+   "author": "Sarah Hards",
+   "title": "Ecologism, in Green Politics: An A-to-Z Guide (opening of entry)",
+   "year": "2011",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/greenpolitics/chpt/ecologism",
+   "opened": true,
+   "read": "Definition"
+  }
+ ],
+ "OUT.02": [
+  {
+   "author": "Arne Næss and George Sessions, quoted in The Trumpeter",
+   "title": "The platform principles of the deep ecology movement",
+   "year": "1984",
+   "type": "primary",
+   "url": "https://trumpeter.athabascau.ca/index.php/trumpet/article/download/425/694",
+   "opened": true,
+   "read": "The eight principles, including vital needs, life quality and population"
+  },
+  {
+   "author": "Andrew Brennan, Norva Y. S. Lo",
+   "title": "Environmental Ethics (Stanford Encyclopedia of Philosophy)",
+   "year": "2021 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/ethics-environmental/",
+   "opened": true,
+   "read": "Næss, shallow and deep ecology"
+  }
+ ],
+ "OUT.03": [
+  {
+   "author": "Joel Kovel and Michael Löwy",
+   "title": "An Ecosocialist Manifesto",
+   "year": "2001",
+   "type": "primary",
+   "url": "https://radicalsocialist.in/an-ecosocialist-manifesto/",
+   "opened": true,
+   "read": "Limits on accumulation; freely associated producers"
+  },
+  {
+   "author": "John O’Sullivan",
+   "title": "Ecosocialism, in Green Politics: An A-to-Z Guide (opening of entry)",
+   "year": "2011",
+   "type": "scholarly or reference",
+   "url": "https://sk.sagepub.com/ency/edvol/embed/greenpolitics/chpt/ecosocialism",
+   "opened": true,
+   "read": "Common beliefs of ecosocialists"
+  }
+ ],
+ "OUT.04": [
+  {
+   "author": "John Asafu-Adjaye and others",
+   "title": "An Ecomodernist Manifesto",
+   "year": "2015",
+   "type": "primary",
+   "url": "http://www.ecomodernism.org/manifesto-english",
+   "opened": true,
+   "read": "Intensification, decoupling and poverty"
+  },
+  {
+   "author": "TABLE Debates",
+   "title": "What Is Ecomodernism?",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.tabledebates.org/building-blocks/ecomodernism",
+   "opened": true,
+   "read": "Opening summary"
+  }
+ ],
+ "OUT.05": [
+  {
+   "author": "Gifford Pinchot",
+   "title": "The Fight for Conservation",
+   "year": "1910",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/11238",
+   "opened": true,
+   "read": "Development for the present generation first; prevention of waste"
+  },
+  {
+   "author": "Encyclopedia.com (Gale)",
+   "title": "Conservation and Preservation",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/conservation-and-preservation",
+   "opened": true,
+   "read": "Pinchot and Muir"
+  }
+ ],
+ "OUT.06": [
+  {
+   "author": "Roger Scruton",
+   "title": "Caring for One’s Country: A Naturally Green Aim for a Conservative Party, The Times",
+   "year": "2006",
+   "type": "primary",
+   "url": "https://www.almendron.com/tribuna/caring-for-ones-country-%e2%80%93-a-naturally-green-aim-for-a-conservative-party/",
+   "opened": true,
+   "read": "Trusteeship between the living, the dead and the unborn"
+  },
+  {
+   "author": "Joe DesJardins",
+   "title": "Review of Roger Scruton, How to Think Seriously About the Planet (Notre Dame Philosophical Reviews)",
+   "year": "2013",
+   "type": "scholarly or reference",
+   "url": "https://ndpr.nd.edu/news/how-to-think-seriously-about-the-planet-the-case-for-an-environmental-conservatism/",
+   "opened": true,
+   "read": "Love of home; local solutions"
+  }
+ ],
+ "OUT.07": [
+  {
+   "author": "Terry L. Anderson and Donald R. Leal",
+   "title": "Free market environmentalism article, Cornell Journal of Law and Public Policy 8",
+   "year": "1998",
+   "type": "primary",
+   "url": "https://ww3.lawschool.cornell.edu/research/JLPP/upload/Anderson-Leal-111.pdf",
+   "opened": true,
+   "read": "Well-specified, transferable property rights and environmental entrepreneurs"
+  },
+  {
+   "author": "Harvard Journal of Law and Public Policy 15 (author not noted)",
+   "title": "Review of Anderson and Leal, Free Market Environmentalism",
+   "year": "1992",
+   "type": "scholarly or reference",
+   "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2026/03/34_15HarvJLPubPoly3251992.pdf",
+   "opened": true,
+   "read": "Summary of the book’s core proposal"
+  }
+ ],
+ "OUT.08": [
+  {
+   "author": "Eduard Bernstein",
+   "title": "Evolutionary Socialism, conclusion",
+   "year": "1899",
+   "type": "primary",
+   "url": "https://www.marxists.org/reference/archive/bernstein/works/1899/evsoc/ch04-conc.htm",
+   "opened": true,
+   "read": "The movement and the final aim"
+  },
+  {
+   "author": "Stephen Thornton",
+   "title": "Karl Popper (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/popper/",
+   "opened": true,
+   "read": "Piecemeal social engineering"
+  }
+ ],
+ "OUT.09": [
+  {
+   "author": "Karl Marx",
+   "title": "Introduction to A Contribution to the Critique of Hegel’s Philosophy of Right",
+   "year": "1844",
+   "type": "primary",
+   "url": "https://www.marxists.org/archive/marx/works/1843/critique-hpr/intro.htm",
+   "opened": true,
+   "read": "To be radical is to go to the root"
+  },
+  {
+   "author": "Oxford reference entry, via Encyclopedia.com",
+   "title": "Radicalism",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/radicalism",
+   "opened": true,
+   "read": "Fundamental change through far-reaching constitutional reform"
+  },
+  {
+   "author": "Gale, via Encyclopedia.com",
+   "title": "Radicalism",
+   "year": "2018",
+   "type": "scholarly or reference",
+   "url": "https://www.encyclopedia.com/philosophy-and-religion/philosophy/philosophy-terms-and-concepts/radicalism",
+   "opened": true,
+   "read": "Meaning of the word and its dependence on context"
+  }
+ ],
+ "OUT.10": [
+  {
+   "author": "Second Continental Congress",
+   "title": "Declaration of Independence",
+   "year": "1776",
+   "type": "primary",
+   "url": "https://avalon.law.yale.edu/18th_century/declare.asp",
+   "opened": true,
+   "read": "The right to alter or abolish a government"
+  },
+  {
+   "author": "Allen Buchanan, Alexander Motchoulski",
+   "title": "Revolution (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/revolution/",
+   "opened": true,
+   "read": "Definition; violent and nonviolent revolution"
+  }
+ ],
+ "OUT.11": [
+  {
+   "author": "Joseph de Maistre",
+   "title": "Considerations on France",
+   "year": "1797",
+   "type": "primary",
+   "url": "https://archive.org/stream/joseph-de-maistre-texts-and-studies/Joseph%20de%20Maistre%20-%20Considerations%20on%20France_djvu.txt",
+   "opened": true,
+   "read": "Close of chapter X on restoring the monarchy"
+  },
+  {
+   "author": "National Endowment for the Humanities",
+   "title": "Interview with Mark Lilla about The Shipwrecked Mind",
+   "year": "2017",
+   "type": "scholarly or reference",
+   "url": "https://www.neh.gov/humanities/2017/winter/conversation/chat-mark-lilla-about-those-who-think-history-has-gone-course",
+   "opened": true,
+   "read": "Introduction on reactionary thinkers"
+  },
+  {
+   "author": "Andy Hamilton",
+   "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/conservatism/",
+   "opened": true,
+   "read": "Tradition, reform against reaction, Hayek and liberal elements, Disraeli"
+  }
+ ],
+ "OUT.12": [
+  {
+   "author": "Marcus Tullius Cicero",
+   "title": "On the Commonwealth, book III, in Yonge’s translation",
+   "year": "c. 51 BC",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/14988",
+   "opened": true,
+   "read": "One universal law of justice, the same at Rome and at Athens"
+  },
+  {
+   "author": "Geoff Sayre-McCord",
+   "title": "Moral Realism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/moral-realism/",
+   "opened": true,
+   "read": "Common ground of moral realism"
+  }
+ ],
+ "OUT.13": [
+  {
+   "author": "William Graham Sumner",
+   "title": "Folkways",
+   "year": "1906",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/24253",
+   "opened": true,
+   "read": "Mores shape what seems right to an age or group"
+  },
+  {
+   "author": "Chris Gowans",
+   "title": "Moral Relativism (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/moral-relativism/",
+   "opened": true,
+   "read": "Definition of metaethical moral relativism"
+  }
+ ],
+ "OUT.14": [
+  {
+   "author": "Isaiah Berlin",
+   "title": "Two Concepts of Liberty",
+   "year": "1958",
+   "type": "primary",
+   "url": "https://cactus.utahtech.edu/green/B_Readings/I_Berlin%20Two%20Concpets%20of%20Liberty.pdf",
+   "opened": true,
+   "read": "Closing section: not all good things are compatible"
+  },
+  {
+   "author": "Joshua L. Cherniss, Henry Hardy",
+   "title": "Isaiah Berlin (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/berlin/",
+   "opened": true,
+   "read": "Berlin’s definition of monism"
+  },
+  {
+   "author": "Elinor Mason",
+   "title": "Value Pluralism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/value-pluralism/",
+   "opened": true,
+   "read": "Monism, conflict, ranking and incommensurability"
+  }
+ ],
+ "OUT.15": [
+  {
+   "author": "John Stuart Mill",
+   "title": "Utilitarianism",
+   "year": "1861",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/11224",
+   "opened": true,
+   "read": "Happiness as the only thing desirable as an end; one umpire between rules"
+  },
+  {
+   "author": "Elinor Mason",
+   "title": "Value Pluralism (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/value-pluralism/",
+   "opened": true,
+   "read": "Monism, conflict, ranking and incommensurability"
+  },
+  {
+   "author": "Joshua L. Cherniss, Henry Hardy",
+   "title": "Isaiah Berlin (Stanford Encyclopedia of Philosophy)",
+   "year": "2026 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/berlin/",
+   "opened": true,
+   "read": "Berlin’s definition of monism"
+  }
+ ],
+ "SOC.01": [
+  {
+   "author": "Seneca Falls Convention",
+   "title": "Declaration of Sentiments",
+   "year": "1848",
+   "type": "primary",
+   "url": "https://sourcebooks.fordham.edu/mod/senecafalls.asp",
+   "opened": true,
+   "read": "Equal creation and the demand for an equal station"
+  },
+  {
+   "author": "Mary Wollstonecraft",
+   "title": "A Vindication of the Rights of Woman",
+   "year": "1792",
+   "type": "primary",
+   "url": "https://www.gutenberg.org/ebooks/3420",
+   "opened": true,
+   "read": "Dedication: exclusion of women from natural rights"
+  },
+  {
+   "author": "Noëlle McAfee, Ann Garry Anita Superson Heidi Grasswick Serene Khader",
+   "title": "Feminist Philosophy (Stanford Encyclopedia of Philosophy)",
+   "year": "2023 rev.",
+   "type": "scholarly or reference",
+   "url": "https://plato.stanford.edu/entries/feminist-philosophy/",
+   "opened": true,
+   "read": "Feminism as movement and set of beliefs"
+  }
+ ],
+ "SOC.02": [
+  {
+   "author": "Sherif Girgis, Robert P. George and Ryan T. Anderson",
+   "title": "What Is Marriage?, Harvard Journal of Law and Public Policy 34",
+   "year": "2010",
+   "type": "primary",
+   "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2013/10/GeorgeFinal-1.pdf",
+   "opened": true,
+   "read": "The denial that the case for marriage rests only on religion; the child-welfare link"
+  },
+  {
+   "author": "National Affairs",
+   "title": "Religion and the Marriage Problem (essay on James Q. Wilson)",
+   "year": "n.d.",
+   "type": "scholarly or reference",
+   "url": "https://www.nationalaffairs.com/publications/detail/religion-and-the-marriage-problem",
+   "opened": true,
+   "read": "Wilson’s reliance on social science where others used religion"
+  }
+ ],
+ "SOC.03": [
+  {
+   "author": "Cas Mudde",
+   "title": "Putting Our Own People First, Foreign Policy",
+   "year": "2019",
+   "type": "scholarly or reference",
+   "url": "https://foreignpolicy.com/2019/09/29/putting-our-own-people-first-nativism-us-vs-them-far-right-parties-lega-fpo-kkk-europe-usa/",
+   "opened": true,
+   "read": "Nativism and authoritarianism defined"
+  },
+  {
+   "author": "Cas Mudde",
+   "title": "Populism in Europe: An Illiberal Democratic Response to Undemocratic Liberalism, Government and Opposition",
+   "year": "2020-21",
+   "type": "scholarly or reference",
+   "url": "https://www.cambridge.org/core/product/C624D1A36A8737434085C127BE310016/core-reader",
+   "opened": true,
+   "read": "Left and right forms of populism"
+  },
+  {
+   "author": "Alternative für Deutschland",
+   "title": "Manifesto for Germany (English version)",
+   "year": "2016",
+   "type": "primary",
+   "url": "https://www.afd.de/wp-content/uploads/2017/04/2017-04-12_afd-grundsatzprogramm-englisch_web.pdf",
+   "opened": true,
+   "read": "Preamble on the political class; contents on culture, Islam, crime and direct democracy"
+  }
+ ],
+ "SOC.04": [
+  {
+   "author": "Progressive Party",
+   "title": "Platform",
+   "year": "1912",
+   "type": "primary",
+   "url": "https://teachingamericanhistory.org/document/progressive-party-platform-1912/",
+   "opened": true,
+   "read": "Equal opportunity, business influence, labor standards, equal suffrage"
+  },
+  {
+   "author": "John Halpin and Conor P. Williams",
+   "title": "The Progressive Intellectual Tradition in America (Center for American Progress, itself a progressive group)",
+   "year": "2010",
+   "type": "scholarly or reference",
+   "url": "https://www.americanprogress.org/article/the-progressive-intellectual-tradition-in-america/",
+   "opened": true,
+   "read": "Origins and the two main kinds of reform"
+  }
+ ]
+}

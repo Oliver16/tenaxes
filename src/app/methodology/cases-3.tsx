@@ -3,13 +3,14 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import 'katex/dist/katex.min.css'
 import catalogJson from '@/lib/d8/cases-3-catalog.json'
+import { names } from '@/lib/d8/cases-3-profiles'
 import readingsJson from '../d8/readings-cases-3.json'
 import matching from '../d8/reconcile-cases-3.json'
 import { Eq, M } from './math'
 import { example, type Line } from './example'
 import './methodology.css'
 
-const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, Record<string, { role: string; kind?: string }>> }
+const catalog = catalogJson as unknown as { rules: Record<string, Record<string, { role: string; kind?: string }>> }
 const readings = readingsJson as unknown as {
   bands: Record<string, { k: 'o' | 'c' }>; kinds: Record<string, string>; cases: unknown[]; prompts: { kind: string }[]; first: number
   chromosomes: { name: string; regions: { bands: string[] }[] }[]
@@ -25,7 +26,7 @@ const KINDS: [string, string][] = [
   ['Political tradition', 'Political traditions'], ['Political tendency', 'Political tendencies'], ['Governing arrangement', 'Governing arrangements'],
   ['Philosophical position', 'Philosophical positions'], ['Economic system', 'Economic systems'], ['Specific finding', 'Specific finding'],
 ]
-const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(readings.kinds).filter(([, k]) => k === kind).map(([id]) => plain(catalog.names[id])).sort() }))
+const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(readings.kinds).filter(([, k]) => k === kind).map(([id]) => plain(names[id])).sort() }))
 
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
@@ -109,13 +110,13 @@ export default function Methodology({ label }: { label: string }) {
           </Part>
 
           <Part id="profiles">
-            <p>A profile is a list of claims: short statements of belief that define or usually accompany a tradition, a tendency or a form of government. The published catalog has {claims.length} claims across {Object.keys(catalog.names).length} profiles, in three roles.</p>
+            <p>A profile is a list of claims: short statements of belief that define or usually accompany a tradition, a tendency or a form of government. The published catalog has {claims.length} claims across {Object.keys(names).length} profiles, in three roles.</p>
             <ul className="stats">
               <li><b>{roles('Core')}</b><span>Core</span>Beliefs that define the profile</li>
               <li><b>{roles('Typical')}</b><span>Typical</span>Beliefs that usually come with it</li>
               <li><b>{roles('Contradictory')}</b><span>Contradictory</span>Beliefs that conflict with it</li>
             </ul>
-            <details><summary>All {Object.keys(catalog.names).length} profiles</summary>
+            <details><summary>All {Object.keys(names).length} profiles</summary>
               {byKind.map(k => <p key={k.label}><b>{k.label} ({k.names.length}).</b> {k.names.join(', ')}.</p>)}
             </details>
             <p>The profiles overlap, and many answer different questions. One is about who should own firms, another about how punishment works. So each is graded on its own, and you can match several or none.</p>

@@ -3,9 +3,10 @@ import { matchCases3 } from '@/app/d8/matching-cases-3'
 export { cardDetails } from '@/app/d8/card-details'
 import { cases3Notes, cutNotes } from '@/app/d8/notes-cases-3'
 import catalogJson from './cases-3-catalog.json'
+import { names, texts } from './cases-3-profiles'
 import type { Catalog } from './catalogs'
 
-export const catalog = catalogJson as unknown as Catalog
+export const catalog: Catalog = { ...(catalogJson as unknown as Catalog), names, texts }
 export const matching = matchCases3
 /** Private sentences for the questions this edition rewords, and the older questions whose sentence it drops. */
 export const notes = cases3Notes

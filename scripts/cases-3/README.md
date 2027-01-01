@@ -37,6 +37,7 @@ An old answer carries only if the person would be saying the same thing to the s
 | The sentence and questions shown for such a pair | `pair-reasons.json` | |
 | A pair the rules do not find | `pair-exceptions.json`, with a reason | |
 | A pair the rules find and the scorer does not use | `pair-candidates.json`. To use it, move it to `pair-reasons.json` | |
+| A profile's name, description, "matches when" line or sources | `cases-3-profile-texts.json` and `cases-3-profile-sources.json` in `src/lib/d8/`, only with the owner's approval. Then update the checksum in `cases-3-profiles.test.mjs`. Readers never see the names in `profiles.json` | |
 | A question that no rule reads | `unscored.json`, with a reason | |
 | What a check lets through | `check-exceptions.json`, with a reason | |
 | How a full match is decided | `settings.json` | |
