@@ -1,0 +1,19 @@
+# Polyaxis question updates
+
+## For a respondent
+
+Finish your current draft in the browser or account where you started it. Open the private result, expand **Update your survey**, read the carryover and open counts, then choose **Take the update**. Existing drafts take precedence. The count can change as follow-ups open. The review list includes the carried answers so you can change a view that has evolved. Submit to get a separate result. Share the new one separately if you wish. **Edit a copy** stays on the source edition.
+
+## Release procedure
+
+1. Freeze the prior questionnaire, answer codes, route, scorer and band definitions. Identify an item by slot and edition. Screen numbers vary by path. Record the source and target editions for every migration. The first transition accepts only untagged 08.9 to cases-1. Older untagged records cannot distinguish historical copy clarifications.
+2. Inspect the full decision, context, instructions, options and routing. Carry an answer only when the same answer still means the same thing. Require a fresh choice for changes in stakes, actors, time, polarity, option meanings, response format or applicable population. Include new items and changed controls. In this edition the delta is scenarios.json and the explicit equivalence list is wording-only.json. Every other changed item defaults to fresh. A wording similarity score cannot certify equivalence.
+3. Verify the old path is complete. Remove invalidated keys, then run the actual router. Keep only reachable, valid answers. A dependent answer that drops out must be answered again if its branch reopens. Preserve existing skips and unsure responses on eligible items without assigning a position. Never infer a preferred choice from a checklist.
+4. Create a new owner-scoped draft only if there is no existing draft. Pin its edition through reload, local recovery and revision checks. Decline unsupported editions. Only a complete active path can generate a new result. Recompute the whole result from the new path. Never average grades, import prior scores, silently replace links or rewrite an earlier result.
+5. For future releases keep each prior edition immutable. Add an explicit migration for each supported source, or compose intervening invalidation lists conservatively. Never just edit cases-1 in place. For a construct, answer-code or scale change, version the scorer and comparison schema as needed. Exclude incompatible comparisons. If no trustworthy mapping exists, require new evidence for that construct. A scoring-only update may reuse compatible answers with a separate dated result.
+6. Test both sides of each branch, changed parents, skipped and unsure routes, repeat updates, interrupted saves, conflicts, original access and sharing. Compare identical target responses entered fresh and by update across all bands, grades and explanations. A fresh result and an updated result must agree for the same target responses. Never require people to give their old answers.
+7. Before claiming equivalence in people, pilot both editions in balanced order with consenting respondents. Compare within-person agreement, missing answers, profile transitions and completion burden against a same-edition retest. Inspect effects by branch, especially changes near match thresholds. Report uncertainty and withhold claims when the sample is inadequate. The automated checks establish software behavior only.
+
+## Interpreting the evidence
+
+The cases-1 edition keeps the 412 band definitions and 82 profile rules. A change can reflect the case presented. Comparisons summarize positions on common bands. Two questions on the same topic can legitimately differ. Every retained pair should elicit a distinct decision or identify a consequential boundary. Context shown in the private profile explorer does not contribute extra match evidence. A topic association alone does not demonstrate predictive value.

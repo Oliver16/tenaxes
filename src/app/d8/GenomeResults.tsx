@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import ProfileContext from './ProfileContext'
+import { caseQuestions } from '@/lib/d8/survey-questions'
 import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
 import { buildGenome, isSharedPositions, personFromPositions } from './genome-model'
@@ -10,7 +12,7 @@ import { ShareGenome, type SavedFriend } from './ShareGenome'
 import { useAuth } from '@/contexts/AuthContext'
 import './genome.css'
 
-type Result = { version: string; sessionId: string; answers: Answers; scores: Record<string, unknown>; createdAt: string }
+type Result = { edition?:string; version: string; sessionId: string; answers: Answers; scores: Record<string, unknown>; createdAt: string }
 type State =
   | { kind: 'loading' }
   | { kind: 'ready'; result: Result }
@@ -50,7 +52,7 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
   const result = state.kind === 'ready' ? state.result : null
   useEffect(() => {
     if (!result || !host.current) return
-    const { D, C } = buildGenome(result.answers, result.scores)
+    const { D, C } = buildGenome(result.answers, result.scores, result.edition === 'cases-1' ? caseQuestions : undefined)
     for(const f of friends) if(isSharedPositions(f.snapshot)) D.people.push(personFromPositions(f.snapshot,f.label))
     return mount(host.current, D, C)
   }, [result, friends])
@@ -59,10 +61,11 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
     return (
       <main className="d8g">
         <ShareGenome id={sessionId} setFriends={setFriends}/>
-        <EditCopy id={sessionId} owner={user?.id ?? 'guest'} />
+        <ProfileContext result={state.result} />
+        <EditCopy previous={state.result.answers} legacy={!state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
         <div ref={host} />
         <p className="d8g-foot">
-          Results version {state.result.version}
+          Results version {state.result.version} · {state.result.edition ? 'Scenario edition 1' : 'Original edition'}
           {state.result.createdAt ? ' · saved ' + new Date(state.result.createdAt).toLocaleDateString() : ''}
           {' · '}Each band is read from one answer. The genome is a display and does not affect matches.
         </p>
