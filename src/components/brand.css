@@ -1,12 +1,12 @@
 /* Colour flashing through the logo once per page load (see Brand.tsx). Each cell and band carries its own start time, and each cell its own length.
    Every part's own style is its finished state, so the logo is right with motion off. */
 .brand-cell {transform-box:fill-box;transform-origin:center;animation:brand-cell .55s both}
-.brand-band {animation:brand-band .1s linear both}
-.brand-ink {animation:brand-ink .1s linear both}
+.brand-band {animation:brand-band .14s linear both}
+.brand-ink {animation:brand-ink .14s linear both}
 /* kept on its own layer for good: Chrome redraws a part slightly differently once it stops being one, which shows as a twitch */
 .brand-x {will-change:opacity}
-.brand-set {animation:brand-set .6s 2s ease-in-out both}
-.brand-under {animation:brand-under .7s 2.6s ease-in-out both}
+.brand-set {animation:brand-set .6s 3s ease-in-out both}
+.brand-under {animation:brand-under .5s 3.5s ease-in-out both}
 
 /* opens like a slit, holds its colour, then closes back to solid lettering */
 @keyframes brand-cell {

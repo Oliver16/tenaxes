@@ -10,7 +10,7 @@ let played = false
 
 const at = (start: number, last?: number) => ({ animationDelay: `${start}s`, animationDuration: last ? `${last}s` : undefined })
 
-/** The header logo. On page load colour flashes through the black word from bottom left to top right and only the x
+/** The header logo. On page load colour flashes through the black word from bottom right to top left and only the x
     keeps it; after that it is a still drawing. */
 export default function Brand() {
   const [play, setPlay] = useState(!played)
