@@ -300,7 +300,7 @@ export default function LandingStage() {
             <h2>Two people. One label.</h2>
             <div>
               <Who />
-              <p>Both are full matches for <b>{SH.name.toLowerCase()}</b>. Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
+              <p>Both are full matches for <b>{SH.name.toLowerCase()}</b>. {SH.agree.every(n => n === SH.core) ? <>Both agree with all {SH.core} of its defining beliefs.</> : <>Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</>}</p>
               <ul className="key">
                 <li><i className="k" />supports a defining belief, shown on {SH.traits.length} bands</li>
               </ul>
@@ -308,7 +308,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(3)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">{HOME.length === FEW.length ? 'These ' + FEW.length + ' chromosomes hold all ' + SH.traits.length + ' bands.' : 'All ' + SH.traits.length + ' bands are on chromosome' + (HOME.length > 1 ? 's ' : ' ') + HOME.map(c => c + 1).join(' and ') + '.'}</span>{SH.offBands !== false && <span className="wide">Some defining beliefs are read from answers that do not color a band.</span>}</p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">{HOME.length === FEW.length ? <>These {FEW.length} chromosomes hold all {SH.traits.length} bands.</> : <>All {SH.traits.length} bands are on chromosome{HOME.length > 1 ? 's' : ''} {HOME.map(c => c + 1).join(' and ')}.</>}</span>{SH.offBands !== false && <span className="wide">Some defining beliefs are read from answers that do not color a band.</span>}</p>
         </div>
 
         <div ref={scene(5)} className="scene pair">

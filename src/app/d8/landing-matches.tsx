@@ -73,7 +73,7 @@ export function Matches() {
           onAnimationEnd={e => { if (e.animationName === 'd8l-close') (e.target as HTMLElement).classList.remove('run') }}>
           {DATA.names.map(([n, m]) => <li key={n} className={held(m, view) ? 'on' : undefined}>{n}{held(m, view) && <span className="sr"> (full match)</span>}</li>)}
         </ul>
-        <p className="m-foot"><b>{s.name}</b> is on both lists. {s.agree[0] === s.core && s.agree[1] === s.core ? 'Both examples agree with all ' + s.core + ' of its defining beliefs.' : 'Example A agrees with ' + s.agree[0] + ' of its ' + s.core + ' defining beliefs and Example B with ' + (s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]) + '.'} Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
+        <p className="m-foot"><b>{s.name}</b> is on both lists. {s.agree.every(n => n === s.core) ? <>Both examples agree with all {s.core} of its defining beliefs.</> : <>Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them.</>} These are the same two genomes that differ on {DATA.count.different} bands.</p>
       </div>
     </section>
   )
