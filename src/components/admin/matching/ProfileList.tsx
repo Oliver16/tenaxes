@@ -2,8 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { ProfileList as Data } from '@/lib/admin/matching-map'
-import { adminEditions } from '@/lib/admin/d8-editions'
-import { newest } from '@/lib/d8/editions'
+import { editions, newest } from '@/lib/d8/editions'
 import { Card, count, Empty, Table } from '../DashboardParts'
 import styles from '../d8-dashboard.module.css'
 import m from './matching.module.css'
@@ -29,7 +28,7 @@ export function ProfileList() {
   if (!ready) return null
   const rows = data?.profiles.filter(p => (!kind || p.kind === kind) && (p.name + ' ' + p.id).toLowerCase().includes(query.trim().toLowerCase())) ?? []
   const columns = grades?.total ? Object.keys(grades.profiles[0]?.displayed ?? {}) : []
-  const from = adminEditions.find(e => e.id === newest)?.label ?? newest
+  const from = editions[newest].label
   return (
     <Frame active="Profiles">
       {error && <Problem text={error} retry={reload} />}
