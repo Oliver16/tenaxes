@@ -140,12 +140,14 @@ test('a complete result opens to the same view, section by section', () => {
 
 test('the admin report counts each edition the same way', () => {
   const scores = viewScores(), rows = {}
+  // The report has two more lists since the pins were made. They stay empty for these editions.
+  const pinned = ({ stances, findings, ...report }) => { assert.deepEqual([stances, findings], [[], []]); return report }
   for (const edition of editions) {
-    const report = admin.createReport(edition), empty = print(report.finish())
+    const report = admin.createReport(edition), empty = print(pinned(report.finish()))
     // Thirty or more rows are needed before the report shows agreement and spread.
     for (const { name, on, answers } of sets) if (on !== 'all' && editionsOf(on).includes(edition))
       report.add(answers, scores[name] ?? {}, [], edition === 'cases-2' ? 7 : undefined)
-    const full = report.finish()
+    const full = pinned(report.finish())
     assert.ok(full.total >= 100)
     rows[nameOf(edition)] = { empty, ...Object.fromEntries(Object.entries(full).map(([k, v]) => [k, typeof v === 'number' ? v : print(v)])) }
   }
