@@ -1,7 +1,7 @@
 'use client'
 
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { DATA } from './landing-data'
+import { useExamples } from './landing-context'
 import { ComparedWith } from './landing-profiles'
 import { useReveal } from './landing-reveal'
 
@@ -30,6 +30,7 @@ const CELLS = {
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export function Matches() {
+  const { DATA } = useExamples()
   const [view, setView] = useState(1), compared = useContext(ComparedWith)
   const wall = useRef<HTMLUListElement>(null), state = useReveal(wall, .2), before = useRef(view)
   const held = (m: number, v: number) => (v === 3 ? m === 3 : (m & v) > 0)
@@ -72,7 +73,7 @@ export function Matches() {
           onAnimationEnd={e => { if (e.animationName === 'd8l-close') (e.target as HTMLElement).classList.remove('run') }}>
           {DATA.names.map(([n, m]) => <li key={n} className={held(m, view) ? 'on' : undefined}>{n}{held(m, view) && <span className="sr"> (full match)</span>}</li>)}
         </ul>
-        <p className="m-foot"><b>{s.name}</b> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
+        <p className="m-foot"><b>{s.name}</b>{s.agree.every(n => n === s.core) ? <> is on both lists. Both examples agree with all {s.core} of its defining beliefs. These are the same two genomes that differ on {DATA.count.different} bands.</> : <> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</>}</p>
       </div>
     </section>
   )

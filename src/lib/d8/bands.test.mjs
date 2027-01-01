@@ -6,8 +6,7 @@ const load = async path => { const m = await import(path); return m.default ?? m
 const { bandsIn, subjectsIn } = await load('./bands.ts')
 const { editions } = await load('./editions.ts')
 const { readingsFor } = await load('../../app/d8/readings.ts')
-const { currentTries } = await load('../../app/d8/landing-tries.ts')
-const { DATA } = await load('../../app/d8/landing-data.ts')
+const { currentTries } = await load('../../app/d8/landing-edition.ts')
 const marker = key => key === 'original' ? undefined : key
 
 test('public pages print the number of bands each edition really shows', () => {
@@ -21,11 +20,12 @@ test('the questions to try on the landing page keep their answers in order and i
   for (const key of ['cases-2', 'cases-3']) {
     const set = readingsFor(key), first = readingsFor()
     for (const [n, t] of currentTries(key).entries()) {
-      const band = set.bands[first.ids[t.i]], was = first.bands[first.ids[t.i]]
-      assert.equal(t.o.length, DATA.tries[n].o.length)
+      const id = set.ids[t.i], band = set.bands[id], was = first.bands[id]
+      assert.equal(id, first.ids[currentTries('cases-2')[n].i], key)
+      assert.equal(t.o.length, currentTries('cases-2')[n].o.length)
       assert.ok(t.q && t.o.every(([label]) => label), key)
       assert.ok(!t.q.includes('**') && t.o.every(([label]) => !label.includes('**')), key)
-      assert.deepEqual([band.k, band.map, set.codes(band)], [was.k, was.map, first.codes(was)], first.ids[t.i])
+      assert.deepEqual([band.k, band.map, set.codes(band)], [was.k, was.map, first.codes(was)], id)
     }
   }
 })
