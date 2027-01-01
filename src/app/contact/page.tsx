@@ -1,5 +1,6 @@
+import { page } from '@/lib/seo'
 import InfoPage from '@/components/InfoPage'
-export const metadata = {title:'Contact | Polyaxis'}
+export const metadata = page('/contact', 'Contact Polyaxis', 'Get help with your political test results or account, report a problem, or ask about your data.')
 export default function Contact(){
   return <InfoPage title="Contact us">
     <p>For support, feedback or a question about your data, email us at</p>

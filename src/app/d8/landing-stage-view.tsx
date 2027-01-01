@@ -217,7 +217,7 @@ export default function LandingStage() {
         <div ref={scene(0)} className="scene hero">
           <div className="h-text">
             <h1>Your worldview has a fingerprint.</h1>
-            <p>Polyaxis is a political assessment that reads 412 separate beliefs and draws every one of them. The result is your belief genome.</p>
+            <p>Polyaxis is an in-depth political test that reads 412 separate beliefs and draws every one of them. The result is your belief genome.</p>
             <div className="acts">
               <Link className="cta" href="/d8/survey" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Start the survey</Link>
               <Link className="more" href="/methodology" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Read the methodology</Link>
