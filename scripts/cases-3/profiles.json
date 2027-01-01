@@ -3,18 +3,12 @@
   "name": "Absolute monarchism",
   "beliefs": {
    "ABS.1": {
-    "claim": "A monarch should head the government.",
+    "shared": "monarch",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5b.b/Common/1 = hereditary|selected"
-    ],
-    "oppose": [
-     "S5b.b/Common/1 = appointed|collective|elected|none"
-    ]
+    "provisional": true
    },
    "ABS.2": {
     "claim": "The monarch should have real power in normal times.",
@@ -168,17 +162,11 @@
     ]
    },
    "AUTH.10": {
-    "claim": "A strong government that delivers matters more than being able to vote it out.",
+    "shared": "one-party-results",
     "role": "defining",
     "kind": "application",
     "why": "Better results are one defense of such rule. Order or unity are others.",
     "strength": "full",
-    "support": [
-     "NEW/results-or-elections = one_party"
-    ],
-    "oppose": [
-     "NEW/results-or-elections = elections"
-    ],
     "added": "promoted",
     "source": "sourced",
     "cites": [
@@ -226,20 +214,12 @@
     ]
    },
    "CD.3": {
-    "claim": "Rivals should be able to win elections and take office.",
+    "shared": "rivals-can-win",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5a.a/Common/1 = open AND S5a.b/Common/1 = fair AND S5a.c/Common/1 = transfer"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal",
-     "S5a.b/Common/1 = closed|hard_to_beat",
-     "S5a.c/Common/1 = block|veto"
-    ]
+    "provisional": true
    },
    "CD.4": {
     "claim": "Government has a duty to help people in poverty, beyond private charity.",
@@ -266,17 +246,11 @@
     ]
    },
    "CD.6": {
-    "claim": "Families, churches and local groups should keep the jobs they do well.",
+    "shared": "local-groups-keep-jobs",
     "role": "defining",
     "kind": "application",
     "why": "One case of leaving work to local groups. A holder may judge food banks differently.",
     "strength": "full",
-    "support": [
-     "CU-09/D07b/subsidiarity = agree"
-    ],
-    "oppose": [
-     "CU-09/D07b/subsidiarity = disagree"
-    ],
     "added": "promoted",
     "source": "sourced",
     "cites": [
@@ -354,27 +328,14 @@
   "name": "Civil libertarianism",
   "beliefs": {
    "AUTH.CIV.SO-08.add1.capital": {
-    "claim": "death penalty rejected",
+    "shared": "no-death-penalty",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "SO-08.capital/Common/1 = disagree"
-    ],
-    "oppose": [
-     "SO-08.capital/Common/1 = agree"
-    ]
+    "strength": "partial"
    },
    "AUTH.CIV.SO-10.add1": {
-    "claim": "Criminal punishment for personal use opposed",
+    "shared": "no-drug-use-punishment",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "SO-10/Common/1 = civil|permitted|regulated AND SO-10/Explore/1 = civil|permitted|regulated"
-    ],
-    "oppose": [
-     "SO-10/Common/1 = criminal",
-     "SO-10/Explore/1 = criminal"
-    ]
+    "strength": "partial"
    },
    "CIV.1": {
     "claim": "Unpopular political speech should be protected.",
@@ -458,17 +419,9 @@
     ]
    },
    "CIV.6": {
-    "claim": "Search and surveillance require justification",
+    "shared": "searches-need-grounds",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S3.b/Common/1 = evidence|evidence_or_threat|prohibited AND S3.b/Clarify/1 = evidence|evidence_or_threat|prohibited AND NEW/home-search = always|emergency"
-    ],
-    "oppose": [
-     "S3.b/Common/1 = unrestricted",
-     "S3.b/Clarify/1 = unrestricted",
-     "NEW/home-search = police_decide"
-    ]
+    "strength": "partial"
    },
    "CIV.7": {
     "claim": "Exceptional powers require constraints",
@@ -541,15 +494,9 @@
   "tradition": true,
   "beliefs": {
    "AUTH.CL.SO-03.add1": {
-    "claim": "The same legal rights (Wollstonecraft, Mill)",
+    "shared": "same-legal-rights-sexes",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-03/Common/1 = equal"
-    ],
-    "oppose": [
-     "SO-03/Common/1 = different"
-    ]
+    "strength": "full"
    },
    "CL.1": {
     "claim": "People should be free to act unless there is a good reason to stop them.",
@@ -590,15 +537,9 @@
     ]
    },
    "CL.3": {
-    "claim": "Individuals can pursue competing conceptions of a worthwhile life",
+    "shared": "live-as-you-choose",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S4.c/Common/1 = protected"
-    ],
-    "oppose": [
-     "S4.c/Common/1 = conformity"
-    ]
+    "strength": "partial"
    },
    "CL.4": {
     "claim": "Owning property helps keep people independent of those in power.",
@@ -615,18 +556,9 @@
     ]
    },
    "CL.8": {
-    "claim": "Independent expression protects criticism of government",
+    "shared": "free-criticism",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S2.a/Common/1 = protect|safety_only",
-     "S2.a/Clarify/1 = agree"
-    ],
-    "oppose": [
-     "S2.a/Common/1 = content",
-     "S2.a/Clarify/1 = disagree",
-     "S2.a/D07e/regeneration = agree"
-    ]
+    "strength": "partial"
    },
    "CL.9": {
     "claim": "Power to detain requires individual safeguards",
@@ -642,19 +574,11 @@
     ]
    },
    "ECON.02.552": {
-    "claim": "Most businesses should be privately owned, and outside investors may own them.",
+    "shared": "mostly-private-outside-investors",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = investor|private_mix|working AND EC-01/Common/1 = allow|glad",
-     "EC-01/Common/1/Detail = open AND EC-01/Common/1 = glad AND EC-04/D07b/main-recipient = owners AND EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|public|social_mix|worker_coop",
-     "EC-01/Common/1 = ban"
-    ]
+    "strength": "full"
    },
    "ECON.02.553": {
     "claim": "Private investors and competing banks",
@@ -668,30 +592,17 @@
     ]
    },
    "ECON.02.554": {
-    "claim": "Profit belongs to the owners, including those who do not work there.",
+    "shared": "profit-to-owners",
     "role": "defining",
     "kind": "application",
     "why": "Who should get the profit follows from ownership, but a holder may tick other groups too.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-04/Common/1 = 2 AND EC-04/Common/1 = 3"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 6",
-     "EC-04/D07b/main-recipient = none|public|workers"
-    ]
+    "provisional": true
    },
    "ECON.02.555": {
-    "claim": "No limit if gained lawfully",
+    "shared": "no-wealth-limit-if-lawful",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-05/Repair/lawful-concentration = agree"
-    ],
-    "oppose": [
-     "EC-05/Repair/lawful-concentration = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.02.556": {
     "claim": "Full private title",
@@ -711,17 +622,11 @@
     ]
    },
    "ECON.02.559": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-or-association",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared"
-    ]
+    "strength": "full"
    },
    "ECON.02.560": {
     "claim": "Central planning of the economy",
@@ -830,18 +735,12 @@
     ]
    },
    "ECON.02.571": {
-    "claim": "Trade with other countries should be open.",
+    "shared": "open-trade",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "provisional": true
    },
    "ECON.02.572": {
     "claim": "Unions as voluntary bodies, with no legal privileges",
@@ -857,26 +756,14 @@
     ]
    },
    "ECON.02.574": {
-    "claim": "Profit is a fair return",
+    "shared": "profit-fair-return",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-21/Common/1 = fair"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = inherent"
-    ]
+    "strength": "full"
    },
    "ECON.02.575": {
-    "claim": "Working for wages is normal",
+    "shared": "wage-work-normal",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = normal"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|end|none_needed"
-    ]
+    "strength": "full"
    },
    "ECON.02.576": {
     "claim": "Government has a right to rule, but its role should be small.",
@@ -895,19 +782,12 @@
     ]
    },
    "ECON.02.577": {
-    "claim": "Leaders must obey the legislature and the courts.",
+    "shared": "leaders-obey-courts-and-legislature",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "S5b.a/Common/1 = binding AND S5b.a/Common/2 = binding"
-    ],
-    "oppose": [
-     "S5b.a/Common/1 = unchecked",
-     "S5b.a/Common/2 = unchecked"
-    ]
+    "provisional": true
    },
    "ECON.02.578": {
     "claim": "General, stable rules rather than discretion",
@@ -921,23 +801,11 @@
     ]
    },
    "AUTH.CL.same-limits": {
-    "claim": "The same limits apply to leaders you like and leaders you dislike.",
+    "shared": "same-limits-liked-and-disliked",
     "role": "defining",
     "kind": "application",
     "why": "Review CL-5: consistency is a fair test, but no source makes one slip decisive.",
     "strength": "full",
-    "support": [
-     "P2a = agree AND P2b = agree AND P6a = agree AND P6b = agree",
-     "P2a = agree AND P2b = agree AND P6a = disagree AND P6b = disagree",
-     "P2a = disagree AND P2b = disagree AND P6a = agree AND P6b = agree",
-     "P2a = disagree AND P2b = disagree AND P6a = disagree AND P6b = disagree"
-    ],
-    "oppose": [
-     "P2a = agree AND P2b = disagree",
-     "P2a = disagree AND P2b = agree",
-     "P6a = agree AND P6b = disagree",
-     "P6a = disagree AND P6b = agree"
-    ],
     "added": "carded",
     "source": "provisional",
     "review": [
@@ -950,18 +818,12 @@
   "name": "Constitutional monarchy",
   "beliefs": {
    "CM.1": {
-    "claim": "The country should have a monarch.",
+    "shared": "monarch",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5b.b/Common/1 = hereditary|selected"
-    ],
-    "oppose": [
-     "S5b.b/Common/1 = appointed|collective|elected|none"
-    ]
+    "provisional": true
    },
    "CM.2": {
     "claim": "The constitution should limit what the monarch can do.",
@@ -1043,19 +905,12 @@
     ]
    },
    "CON.2": {
-    "claim": "Leaders must obey the courts and the legislature.",
+    "shared": "leaders-obey-courts-and-legislature",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "S5b.a/Common/1 = binding AND S5b.a/Common/2 = binding"
-    ],
-    "oppose": [
-     "S5b.a/Common/1 = unchecked",
-     "S5b.a/Common/2 = unchecked"
-    ]
+    "provisional": true
    },
    "CON.3": {
     "claim": "Review and remedy make limits effective",
@@ -1098,23 +953,11 @@
     "source": "sourced"
    },
    "AUTH.CON.same-limits": {
-    "claim": "The same limits apply to leaders you like and leaders you dislike.",
+    "shared": "same-limits-liked-and-disliked",
     "role": "defining",
     "kind": "application",
     "why": "Review CL-5: consistency is a fair test, but no source makes one slip decisive.",
     "strength": "full",
-    "support": [
-     "P2a = agree AND P2b = agree AND P6a = agree AND P6b = agree",
-     "P2a = agree AND P2b = agree AND P6a = disagree AND P6b = disagree",
-     "P2a = disagree AND P2b = disagree AND P6a = agree AND P6b = agree",
-     "P2a = disagree AND P2b = disagree AND P6a = disagree AND P6b = disagree"
-    ],
-    "oppose": [
-     "P2a = agree AND P2b = disagree",
-     "P2a = disagree AND P2b = agree",
-     "P6a = agree AND P6b = disagree",
-     "P6a = disagree AND P6b = agree"
-    ],
     "added": "carded",
     "source": "provisional",
     "review": [
@@ -1668,16 +1511,9 @@
     ]
    },
    "ECON.18.1235": {
-    "claim": "Markets",
+    "shared": "market-prices-also-against-broad-plan",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.18.1237": {
     "claim": "On resource values",
@@ -1740,15 +1576,9 @@
     ]
    },
    "LL.8": {
-    "claim": "Bodily autonomy is protected against compulsory social purposes",
+    "shared": "bodily-autonomy",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S1.d.body/D07b/principle = agree"
-    ],
-    "oppose": [
-     "S1.d.body/D07b/principle = disagree"
-    ]
+    "strength": "partial"
    },
    "LL.value": {
     "claim": "Whoever gets the only right to a natural resource owes its value to everyone, in equal shares.",
@@ -1816,16 +1646,10 @@
     ]
    },
    "MIN.10": {
-    "claim": "Permanent abolition of all compulsory public authority conflicts with this reading",
+    "shared": "no-state-in-the-end",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "provisional": true
    },
    "MIN.11": {
     "claim": "The market-libertarian strand permits privately owned productive firms.",
@@ -1840,16 +1664,9 @@
     ]
    },
    "MIN.12": {
-    "claim": "The market-libertarian strand favors voluntary exchange for ordinary economic coordination.",
+    "shared": "market-prices-over-plan",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "strength": "partial"
    },
    "MIN.13": {
     "claim": "The rights-based strand reserves force for defense against aggression or fraud.",
@@ -2088,17 +1905,11 @@
     ]
    },
    "OP.unity": {
-    "claim": "A country can be better governed by one party than by rival ones.",
+    "shared": "one-party-results",
     "role": "defining",
     "kind": "application",
     "why": "One argument for one-party rule.",
     "strength": "full",
-    "support": [
-     "NEW/results-or-elections = one_party"
-    ],
-    "oppose": [
-     "NEW/results-or-elections = elections"
-    ],
     "added": "new",
     "source": "sourced",
     "cites": [
@@ -2132,41 +1943,23 @@
     ]
    },
    "PA.12": {
-    "claim": "A permanently compulsory final state authority conflicts with the stateless endpoint",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "PA.2": {
-    "claim": "In the end, society should run without a government.",
+    "shared": "no-state-in-the-end",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "provisional": true
    },
    "PA.4": {
-    "claim": "Local self-management can substitute for centralized command",
+    "shared": "direct-assemblies",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "G5.a/D07e/assembly = agree"
-    ],
-    "oppose": [
-     "G5.a/D07e/assembly = disagree"
-    ]
+    "strength": "partial"
    },
    "PA.5": {
     "claim": "Unaccountable hierarchy is a recurring object of criticism",
@@ -2181,15 +1974,9 @@
     ]
    },
    "PA.13": {
-    "claim": "Open, peaceful lawbreaking to protest a policy can be justified.",
+    "shared": "peaceful-lawbreaking",
     "role": "common",
     "strength": "partial",
-    "support": [
-     "S6.b/Common/1 = agree"
-    ],
-    "oppose": [
-     "S6.b/Common/1 = disagree AND NEW/sit-in-opposed-cause = disagree"
-    ],
     "source": "sourced",
     "cites": [
      {
@@ -2553,17 +2340,11 @@
     ]
    },
    "RC.14": {
-    "claim": "Government should encourage marriage.",
+    "shared": "encourage-marriage",
     "role": "defining",
     "kind": "application",
     "why": "One policy.",
     "strength": "full",
-    "support": [
-     "CU-04/Common/1 = support"
-    ],
-    "oppose": [
-     "CU-04/Common/1 = neutral_policy|oppose"
-    ],
     "added": "promoted",
     "source": "sourced",
     "cites": [
@@ -2818,16 +2599,9 @@
     "source": "sourced"
    },
    "REP.7": {
-    "claim": "Checks prevent unilateral exercises of power",
+    "shared": "leaders-obey-courts-and-legislature",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S5b.a/Common/1 = binding AND S5b.a/Common/2 = binding"
-    ],
-    "oppose": [
-     "S5b.a/Common/1 = unchecked",
-     "S5b.a/Common/2 = unchecked"
-    ]
+    "strength": "partial"
    },
    "REP.rules": {
     "claim": "People in power should not write the rules for staying in power.",
@@ -2903,23 +2677,11 @@
     ]
    },
    "AUTH.REP.same-limits": {
-    "claim": "The same limits apply to leaders you like and leaders you dislike.",
+    "shared": "same-limits-liked-and-disliked",
     "role": "defining",
     "kind": "application",
     "why": "Review CL-5: consistency is a fair test, but no source makes one slip decisive.",
     "strength": "full",
-    "support": [
-     "P2a = agree AND P2b = agree AND P6a = agree AND P6b = agree",
-     "P2a = agree AND P2b = agree AND P6a = disagree AND P6b = disagree",
-     "P2a = disagree AND P2b = disagree AND P6a = agree AND P6b = agree",
-     "P2a = disagree AND P2b = disagree AND P6a = disagree AND P6b = disagree"
-    ],
-    "oppose": [
-     "P2a = agree AND P2b = disagree",
-     "P2a = disagree AND P2b = agree",
-     "P6a = agree AND P6b = disagree",
-     "P6a = disagree AND P6b = agree"
-    ],
     "added": "carded",
     "source": "provisional",
     "review": [
@@ -3192,15 +2954,9 @@
   "tradition": true,
   "beliefs": {
    "AUTH.RL.SO-03.add1": {
-    "claim": "The same legal rights",
+    "shared": "same-legal-rights-sexes",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-03/Common/1 = equal"
-    ],
-    "oppose": [
-     "SO-03/Common/1 = different"
-    ]
+    "strength": "full"
    },
    "AUTH.RL.SO-09.add1": {
     "claim": "Broad right to own and carry, for self-defence",
@@ -3217,16 +2973,9 @@
     ]
    },
    "AUTH.RL.SO-10.add1": {
-    "claim": "The US Libertarian Party opposes criminalizing recreational use. Terms of commercial supply remain unconfirmed.",
+    "shared": "no-drug-use-punishment",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "SO-10/Common/1 = civil|permitted|regulated AND SO-10/Explore/1 = civil|permitted|regulated"
-    ],
-    "oppose": [
-     "SO-10/Common/1 = criminal",
-     "SO-10/Explore/1 = criminal"
-    ]
+    "strength": "partial"
    },
    "ECON.19.1256": {
     "claim": "Any form owners freely choose, mostly private firms",
@@ -3241,19 +2990,12 @@
     ]
    },
    "ECON.19.1257": {
-    "claim": "Profit belongs to the owners, including those who do not work there.",
+    "shared": "profit-to-owners",
     "role": "defining",
     "kind": "application",
     "why": "Follows from ownership. A holder may also tick workers.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-04/Common/1 = 2 AND EC-04/Common/1 = 3"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 6",
-     "EC-04/D07b/main-recipient = none|public|workers"
-    ]
+    "provisional": true
    },
    "ECON.19.1258": {
     "claim": "No limit if gained justly",
@@ -3303,29 +3045,17 @@
     ]
    },
    "ECON.19.1262": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-or-association",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared"
-    ]
+    "provisional": true
    },
    "ECON.19.1263": {
-    "claim": "Market income and gifts",
+    "shared": "market-income",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-09/D07b/main-basis = market"
-    ],
-    "oppose": [
-     "EC-09/D07b/main-basis = equal|market_labor|need|work"
-    ]
+    "strength": "partial"
    },
    "ECON.19.1264": {
     "claim": "Leave results alone",
@@ -3380,26 +3110,14 @@
     ]
    },
    "ECON.19.1269": {
-    "claim": "Remove state privileges",
+    "shared": "end-state-privileges",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-15/Clarify/2 = agree"
-    ],
-    "oppose": [
-     "EC-15/Clarify/2 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.19.1271": {
-    "claim": "Open trade",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "ECON.19.1272": {
     "claim": "Individual contracts",
@@ -3414,15 +3132,9 @@
     ]
    },
    "ECON.19.1273": {
-    "claim": "Working for wages is normal",
+    "shared": "wage-work-normal",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = normal"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|end|none_needed"
-    ]
+    "strength": "full"
    },
    "ECON.19.1275": {
     "claim": "Force is wrong except against force or fraud.",
@@ -3488,31 +3200,14 @@
     ]
    },
    "RL.14": {
-    "claim": "Peaceful political criticism is protected against state suppression.",
+    "shared": "free-criticism",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S2.a/Common/1 = protect|safety_only",
-     "S2.a/Clarify/1 = agree"
-    ],
-    "oppose": [
-     "S2.a/Common/1 = content",
-     "S2.a/Clarify/1 = disagree",
-     "S2.a/D07e/regeneration = agree"
-    ]
+    "strength": "partial"
    },
    "RL.15": {
-    "claim": "The state must justify intrusions into private affairs.",
+    "shared": "searches-need-grounds",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S3.b/Common/1 = evidence|evidence_or_threat|prohibited AND S3.b/Clarify/1 = evidence|evidence_or_threat|prohibited AND NEW/home-search = always|emergency"
-    ],
-    "oppose": [
-     "S3.b/Common/1 = unrestricted",
-     "S3.b/Clarify/1 = unrestricted",
-     "NEW/home-search = police_decide"
-    ]
+    "strength": "partial"
    },
    "RL.3": {
     "claim": "Taking unowned land does not require leaving others an equal share.",
@@ -3670,18 +3365,12 @@
     ]
    },
    "SL.1": {
-    "claim": "People should be free to live as they choose if they harm no one else.",
+    "shared": "live-as-you-choose",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S4.c/Common/1 = protected"
-    ],
-    "oppose": [
-     "S4.c/Common/1 = conformity"
-    ]
+    "provisional": true
    },
    "SL.12": {
     "claim": "Permanent subordination of civil freedom to a single compulsory way of life conflicts with this reading",
@@ -3745,29 +3434,14 @@
     ]
    },
    "SL.17": {
-    "claim": "Rival political parties should be free to compete for office.",
+    "shared": "parties-may-compete",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "strength": "full"
    },
    "SL.18": {
-    "claim": "People must be free to criticize those who govern.",
+    "shared": "free-criticism",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S2.a/Common/1 = protect|safety_only",
-     "S2.a/Clarify/1 = agree"
-    ],
-    "oppose": [
-     "S2.a/Common/1 = content",
-     "S2.a/Clarify/1 = disagree",
-     "S2.a/D07e/regeneration = agree"
-    ]
+    "strength": "partial"
    },
    "SL.2": {
     "claim": "People are not really free to do something they have no means to do.",
@@ -3805,15 +3479,9 @@
     ]
    },
    "SL.disobedience": {
-    "claim": "Peaceful lawbreaking can be a justified answer to a serious injustice.",
+    "shared": "peaceful-lawbreaking",
     "role": "common",
     "strength": "partial",
-    "support": [
-     "S6.b/Common/1 = agree"
-    ],
-    "oppose": [
-     "S6.b/Common/1 = disagree AND NEW/sit-in-opposed-cause = disagree"
-    ],
     "source": "sourced",
     "cites": [
      {
@@ -3889,19 +3557,13 @@
   "name": "Subsidiarity",
   "beliefs": {
    "SUB.1": {
-    "claim": "A job should go to the most local level that can do it.",
+    "shared": "most-local-level-that-can",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "family": "AUTH.SUB/G1.c",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "G1.c/Common/1 = lowest_capable"
-    ],
-    "oppose": [
-     "G1.c/Common/1 = higher|local"
-    ]
+    "provisional": true
    },
    "SUB.2": {
     "claim": "When a town cannot cope alone, help it before taking over.",
@@ -3921,17 +3583,11 @@
     ]
    },
    "SUB.groups": {
-    "claim": "Local groups that do a job well should keep it.",
+    "shared": "local-groups-keep-jobs",
     "role": "defining",
     "kind": "application",
     "why": "One case: local groups, not levels of government.",
     "strength": "full",
-    "support": [
-     "CU-09/D07b/subsidiarity = agree"
-    ],
-    "oppose": [
-     "CU-09/D07b/subsidiarity = disagree"
-    ],
     "added": "new",
     "source": "sourced",
     "cites": [
@@ -4093,43 +3749,24 @@
   "tradition": true,
   "beliefs": {
    "CULT.01.309": {
-    "claim": "When a practice has lasted many generations, that tells us a great deal about whether it works.",
+    "shared": "long-lasting-practices",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "CU-01/Common/1 = strong"
-    ],
-    "oppose": [
-     "CU-01/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.01.310": {
-    "claim": "Customs handed down to us have a claim on our loyalty.",
+    "shared": "customs-claim-loyalty",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "CU-02/Common/1 = binding|defeasible"
-    ],
-    "oppose": [
-     "CU-02/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.01.311": {
-    "claim": "Inheritance carries no weight at all",
+    "shared": "no-weight-to-inheritance",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "CU-01/Common/1 = none AND CU-02/Common/1 = none"
-    ],
-    "oppose": [
-     "CU-01/Common/1 = strong|weighed",
-     "CU-02/Common/1 = binding|defeasible"
-    ]
+    "provisional": true
    },
    "CULT.01.313": {
     "claim": "Society joins past, present and future generations, and we owe something to each.",
@@ -4145,30 +3782,18 @@
     ]
    },
    "CULT.01.314": {
-    "claim": "Big changes should come gradually.",
+    "shared": "gradual-small-change",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "PH-03/Common/1 = small AND PH-03/Common/2 = gradual"
-    ],
-    "oppose": [
-     "PH-03/Common/1 = comprehensive AND PH-03/Common/2 = rapid"
-    ]
+    "strength": "partial"
    },
    "CULT.01.316": {
-    "claim": "Families, schools, churches and local communities should be kept, not replaced.",
+    "shared": "keep-institutions",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "PH-07/Common/1 = reform|unchanged"
-    ],
-    "oppose": [
-     "PH-07/Common/1 = replace"
-    ]
+    "strength": "full"
    },
    "CULT.01.317": {
     "claim": "Rebuild society from an abstract blueprint",
@@ -4221,63 +3846,32 @@
     ]
    },
    "CULT.01.321": {
-    "claim": "Historic form in law",
+    "shared": "historic-marriage-in-law",
     "role": "common",
     "strength": "full",
-    "support": [
-     "CU-03/Common/1 = 1"
-    ],
-    "oppose": [
-     "CU-03/Common/1 = 2|4",
-     "CU-03/Common/1 = 3"
-    ],
     "review": [
      "N9"
     ]
    },
    "CULT.01.323": {
-    "claim": "Favour the married family",
+    "shared": "encourage-marriage",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "CU-04/Common/1 = support"
-    ],
-    "oppose": [
-     "CU-04/Common/1 = neutral_policy|oppose"
-    ]
+    "strength": "full"
    },
    "CULT.01.324": {
-    "claim": "Parents",
+    "shared": "parents-decide",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "CU-05/Common/1 = parents"
-    ],
-    "oppose": [
-     "CU-05/Common/1 = public"
-    ]
+    "strength": "partial"
    },
    "CULT.01.325": {
-    "claim": "Strong priority to near ties",
+    "shared": "near-ties-first",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "BE-02/Common/1 = strong"
-    ],
-    "oppose": [
-     "BE-02/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.01.326": {
-    "claim": "Central: love of country, often local first",
+    "shared": "nation-central",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "BE-05/Common/1 = central"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.01.327": {
     "claim": "Protect it, as part of the inheritance",
@@ -4291,15 +3885,9 @@
     ]
    },
    "CULT.01.328": {
-    "claim": "Assimilation or strong integration",
+    "shared": "assimilation-or-integration",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-15/Common/1 = assimilation|integration"
-    ],
-    "oppose": [
-     "BE-15/Common/1 = accommodation|none|separation"
-    ]
+    "strength": "full"
    },
    "CULT.01.332": {
     "claim": "Private property, as a source of independence and duty",
@@ -4327,15 +3915,9 @@
     ]
    },
    "CULT.01.337": {
-    "claim": "Prefer local",
+    "shared": "prefer-local",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "G1.a/D07b/more-local = agree"
-    ],
-    "oppose": [
-     "G1.a/D07b/more-local = disagree"
-    ]
+    "strength": "partial"
    },
    "CULT.01.338": {
     "claim": "Representative",
@@ -4381,17 +3963,10 @@
     ]
    },
    "CULT.02.370": {
-    "claim": "Inheritance carries no weight at all",
+    "shared": "no-weight-to-inheritance",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "CU-01/Common/1 = none AND CU-02/Common/1 = none"
-    ],
-    "oppose": [
-     "CU-01/Common/1 = strong|weighed",
-     "CU-02/Common/1 = binding|defeasible"
-    ]
+    "provisional": true
    },
    "CULT.02.371": {
     "claim": "A claim that good reasons can outweigh",
@@ -4405,19 +3980,12 @@
     ]
    },
    "CULT.02.372": {
-    "claim": "Leaders must obey the constitution, the legislature and the courts.",
+    "shared": "leaders-obey-courts-and-legislature",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "S5b.a/Common/1 = binding AND S5b.a/Common/2 = binding"
-    ],
-    "oppose": [
-     "S5b.a/Common/1 = unchecked",
-     "S5b.a/Common/2 = unchecked"
-    ]
+    "provisional": true
    },
    "CULT.02.373": {
     "claim": "Government unbound by law",
@@ -4432,32 +4000,20 @@
     ]
    },
    "CULT.02.374": {
-    "claim": "Any serious party should be able to compete for power on equal terms.",
+    "shared": "parties-may-compete",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "provisional": true
    },
    "CULT.02.375": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-or-association",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared"
-    ]
+    "provisional": true
    },
    "CULT.02.376": {
     "claim": "Most businesses should be privately owned, and outside investors may own them.",
@@ -4502,28 +4058,16 @@
     ]
    },
    "CULT.02.379": {
-    "claim": "Families, schools, churches and local communities should be kept, not replaced.",
+    "shared": "keep-institutions",
     "role": "defining",
     "kind": "application",
     "why": "How much to change is a matter of degree among holders.",
-    "strength": "full",
-    "support": [
-     "PH-07/Common/1 = reform|unchanged"
-    ],
-    "oppose": [
-     "PH-07/Common/1 = replace"
-    ]
+    "strength": "full"
    },
    "CULT.02.383": {
-    "claim": "Favour marriage, sometimes for all couples",
+    "shared": "encourage-marriage",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "CU-04/Common/1 = support"
-    ],
-    "oppose": [
-     "CU-04/Common/1 = neutral_policy|oppose"
-    ]
+    "strength": "full"
    },
    "CULT.02.385": {
     "claim": "Acceptable when open to talent",
@@ -4572,15 +4116,9 @@
     ]
    },
    "CULT.02.390": {
-    "claim": "Open trade",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "CULT.02.391": {
     "claim": "Limited union power",
@@ -4608,26 +4146,14 @@
     ]
    },
    "CULT.02.393": {
-    "claim": "Fairly central",
+    "shared": "nation-central",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "BE-05/Common/1 = central"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.02.395": {
-    "claim": "Integration",
+    "shared": "integration",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-15/Common/1 = integration"
-    ],
-    "oppose": [
-     "BE-15/Common/1 = assimilation|none|separation"
-    ]
+    "strength": "full"
    },
    "CULT.02.396": {
     "claim": "Encourage a shared culture lightly",
@@ -4652,23 +4178,11 @@
     ]
    },
    "CULT.02.same-limits": {
-    "claim": "The same limits apply to leaders you like and leaders you dislike.",
+    "shared": "same-limits-liked-and-disliked",
     "role": "defining",
     "kind": "application",
     "why": "Review CL-5: consistency is a fair test, but no source makes one slip decisive.",
     "strength": "full",
-    "support": [
-     "P2a = agree AND P2b = agree AND P6a = agree AND P6b = agree",
-     "P2a = agree AND P2b = agree AND P6a = disagree AND P6b = disagree",
-     "P2a = disagree AND P2b = disagree AND P6a = agree AND P6b = agree",
-     "P2a = disagree AND P2b = disagree AND P6a = disagree AND P6b = disagree"
-    ],
-    "oppose": [
-     "P2a = agree AND P2b = disagree",
-     "P2a = disagree AND P2b = agree",
-     "P6a = agree AND P6b = disagree",
-     "P6a = disagree AND P6b = agree"
-    ],
     "added": "carded",
     "source": "provisional",
     "review": [
@@ -4680,18 +4194,6 @@
  "CULT.03": {
   "name": "One-nation (paternalist) conservatism (ON)",
   "beliefs": {
-   "CULT.03.424": {
-    "claim": "People of privilege owe special duties to those in poverty.",
-    "role": "common",
-    "strength": "full",
-    "provisional": true,
-    "support": [
-     "CU-10/Common/1 = agree"
-    ],
-    "oppose": [
-     "CU-10/Common/1 = disagree"
-    ]
-   },
    "CULT.03.425": {
     "claim": "No public duty to the poor",
     "role": "contrary",
@@ -4809,26 +4311,14 @@
     ]
    },
    "CULT.03.433": {
-    "claim": "A real claim on loyalty",
+    "shared": "customs-claim-loyalty",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "CU-02/Common/1 = binding|defeasible"
-    ],
-    "oppose": [
-     "CU-02/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.03.435": {
-    "claim": "Gradual and pragmatic",
+    "shared": "gradual-small-change",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "PH-03/Common/1 = small AND PH-03/Common/2 = gradual"
-    ],
-    "oppose": [
-     "PH-03/Common/1 = comprehensive AND PH-03/Common/2 = rapid"
-    ]
+    "strength": "partial"
    },
    "CULT.03.439": {
     "claim": "Work with unions; seek agreement between classes",
@@ -4864,48 +4354,24 @@
     "oppose": []
    },
    "CULT.03.444": {
-    "claim": "Middle to strong: compatriots owe each other help",
+    "shared": "more-owed-to-fellow-citizens",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-03/Common/1 = bounded|strong"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.03.445": {
-    "claim": "Central",
+    "shared": "nation-central",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-05/Common/1 = central"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.03.447": {
-    "claim": "Integration",
+    "shared": "integration",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-15/Common/1 = integration"
-    ],
-    "oppose": [
-     "BE-15/Common/1 = assimilation|none|separation"
-    ]
+    "strength": "full"
    },
    "CULT.03.449": {
-    "claim": "Support",
+    "shared": "parties-may-compete",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "strength": "full"
    },
    "NEW:CULT.03:social-unity": {
     "claim": "Narrowing the gap between rich and poor helps hold the country together.",
@@ -4927,17 +4393,11 @@
   "name": "National conservatism (NC)",
   "beliefs": {
    "CULT.04.475": {
-    "claim": "The nation is among the ties that matter most.",
+    "shared": "nation-central",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "BE-05/Common/1 = central"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.04.476": {
     "claim": "The nation deserves no special loyalty",
@@ -5010,29 +4470,17 @@
     ]
    },
    "CULT.04.482": {
-    "claim": "The nation’s inherited customs have a claim on our loyalty.",
+    "shared": "customs-claim-loyalty",
     "role": "defining",
     "kind": "application",
     "why": "General respect for customs is common, not required.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "CU-02/Common/1 = binding|defeasible"
-    ],
-    "oppose": [
-     "CU-02/Common/1 = none"
-    ]
+    "provisional": true
    },
    "CULT.04.483": {
-    "claim": "High",
+    "shared": "long-lasting-practices",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "CU-01/Common/1 = strong"
-    ],
-    "oppose": [
-     "CU-01/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.04.484": {
     "claim": "The nation and the family both matter, and government should back them.",
@@ -5110,15 +4558,9 @@
     ]
    },
    "CULT.04.491": {
-    "claim": "Assimilation, or strong integration",
+    "shared": "assimilation-or-integration",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "BE-15/Common/1 = assimilation|integration"
-    ],
-    "oppose": [
-     "BE-15/Common/1 = accommodation|none|separation"
-    ]
+    "strength": "full"
    },
    "CULT.04.493": {
     "claim": "Favour the traditional family and births",
@@ -5133,30 +4575,17 @@
     ]
    },
    "CULT.04.494": {
-    "claim": "Historic form",
+    "shared": "historic-marriage-in-law",
     "role": "common",
     "strength": "full",
-    "support": [
-     "CU-03/Common/1 = 1"
-    ],
-    "oppose": [
-     "CU-03/Common/1 = 2|4",
-     "CU-03/Common/1 = 3"
-    ],
     "review": [
      "N9"
     ]
    },
    "CULT.04.496": {
-    "claim": "Parents",
+    "shared": "parents-decide",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "CU-05/Common/1 = parents"
-    ],
-    "oppose": [
-     "CU-05/Common/1 = public"
-    ]
+    "strength": "partial"
    },
    "CULT.04.497": {
     "claim": "Promote a shared national and moral culture",
@@ -5183,15 +4612,9 @@
     ]
    },
    "CULT.04.500": {
-    "claim": "Private",
+    "shared": "private-ownership-main",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = investor|private_mix|working"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|mixed|public|social_mix|worker_coop"
-    ]
+    "strength": "full"
    },
    "CULT.04.505": {
     "claim": "Elected government over courts and agencies",
@@ -5210,42 +4633,24 @@
   "name": "Civic nationalism (CN)",
   "beliefs": {
    "CULT.05.534": {
-    "claim": "Attachment to the nation is an important part of life.",
+    "shared": "nation-important",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "BE-05/Common/1 = central|valued"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.05.535": {
-    "claim": "We owe fellow citizens more than we owe people elsewhere.",
+    "shared": "more-owed-to-fellow-citizens",
     "role": "defining",
     "kind": "application",
     "why": "A holder may base the nation on shared values without ranking who gets help.",
-    "strength": "full",
-    "support": [
-     "BE-03/Common/1 = bounded|strong"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.05.536": {
-    "claim": "No special duties to compatriots",
+    "shared": "no-duty-to-compatriots",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "BE-03/Common/1 = none"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = bounded|strong"
-    ]
+    "provisional": true
    },
    "CULT.05.537": {
     "claim": "The nation should keep the power to govern itself, even at a cost.",
@@ -5280,16 +4685,10 @@
     ]
    },
    "CULT.05.539": {
-    "claim": "Shared ancestry necessary",
+    "shared": "shared-ancestry",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "BE-13/Common/1 = necessary"
-    ],
-    "oppose": [
-     "BE-13/Common/1 = helpful|irrelevant"
-    ]
+    "provisional": true
    },
    "CULT.05.540": {
     "claim": "Birthplace, residence or open naturalisation; citizen parentage is also normal",
@@ -5315,15 +4714,9 @@
     ]
    },
    "CULT.05.547": {
-    "claim": "Support; citizens rule",
+    "shared": "parties-may-compete",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "strength": "partial"
    }
   }
  },
@@ -5453,17 +4846,11 @@
   "name": "Liberal nationalism (LN)",
   "beliefs": {
    "CULT.07.617": {
-    "claim": "Attachment to the nation is an important part of life.",
+    "shared": "nation-important",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "BE-05/Common/1 = central|valued"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "CULT.07.618": {
     "claim": "We owe fellow citizens more, but we also have duties to everyone.",
@@ -5479,16 +4866,10 @@
     ]
    },
    "CULT.07.619": {
-    "claim": "No special duties to compatriots",
+    "shared": "no-duty-to-compatriots",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "BE-03/Common/1 = none"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = bounded|strong"
-    ]
+    "provisional": true
    },
    "CULT.07.620": {
     "claim": "Every nation has the same claim to govern itself.",
@@ -5522,16 +4903,10 @@
     ]
    },
    "CULT.07.622": {
-    "claim": "Shared ancestry necessary",
+    "shared": "shared-ancestry",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "BE-13/Common/1 = necessary"
-    ],
-    "oppose": [
-     "BE-13/Common/1 = helpful|irrelevant"
-    ]
+    "provisional": true
    },
    "CULT.07.624": {
     "claim": "Integration, or multicultural accommodation",
@@ -5572,18 +4947,12 @@
     ]
    },
    "CULT.07.627": {
-    "claim": "Any serious party should be able to compete for power on equal terms.",
+    "shared": "parties-may-compete",
     "role": "defining",
     "kind": "application",
     "why": "Goes with liberal rights.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "provisional": true
    },
    "CULT.07.628": {
     "claim": "Basic duties to all",
@@ -5695,26 +5064,14 @@
     "source": "sourced"
    },
    "CULT.08.663": {
-    "claim": "Strong priority to near ties",
+    "shared": "near-ties-first",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "BE-02/Common/1 = strong"
-    ],
-    "oppose": [
-     "BE-02/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "CULT.08.671": {
-    "claim": "Prefer local",
+    "shared": "prefer-local",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "G1.a/D07b/more-local = agree"
-    ],
-    "oppose": [
-     "G1.a/D07b/more-local = disagree"
-    ]
+    "strength": "partial"
    },
    "CULT.08.family": {
     "claim": "Family counts when choosing whom to help.",
@@ -5977,19 +5334,11 @@
   "name": "Capitalism",
   "beliefs": {
    "ECON.01.515": {
-    "claim": "Most businesses should be privately owned, and outside investors may own them.",
+    "shared": "mostly-private-outside-investors",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = investor|private_mix|working AND EC-01/Common/1 = allow|glad",
-     "EC-01/Common/1/Detail = open AND EC-01/Common/1 = glad AND EC-04/D07b/main-recipient = owners AND EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|public|social_mix|worker_coop",
-     "EC-01/Common/1 = ban"
-    ]
+    "strength": "full"
    },
    "ECON.01.518": {
     "claim": "Public or common title to the bulk of the economy, or worker or co-operative ownership deliberately adopted as the general system in place of investor ownership",
@@ -6015,66 +5364,35 @@
     ]
    },
    "ECON.01.521": {
-    "claim": "Profit belongs to the owners, including those who do not work there.",
+    "shared": "profit-to-owners",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "EC-04/Common/1 = 2 AND EC-04/Common/1 = 3"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 6",
-     "EC-04/D07b/main-recipient = none|public|workers"
-    ]
+    "strength": "partial"
    },
    "ECON.01.522": {
-    "claim": "A ban on investor returns, or all profit shared equally",
+    "shared": "no-business-for-profit",
     "role": "contrary",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-04/Common/1 = 6"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 3"
-    ]
+    "provisional": true
    },
    "ECON.01.523": {
-    "claim": "No fixed limit",
+    "shared": "no-wealth-limit-if-lawful",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-05/Repair/lawful-concentration = agree"
-    ],
-    "oppose": [
-     "EC-05/Repair/lawful-concentration = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.01.524": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-or-association",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared"
-    ]
+    "strength": "full"
    },
    "ECON.01.525": {
-    "claim": "Anything else as the lasting main mechanism",
+    "shared": "plan-not-prices",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ]
+    "provisional": true
    },
    "ECON.01.526": {
     "claim": "People’s incomes should depend on what the market pays.",
@@ -6193,18 +5511,11 @@
     ]
    },
    "ECON.03.608": {
-    "claim": "Markets should decide most of what gets made, within rules set by government.",
+    "shared": "markets-within-rules",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market AND EC-13/Common/1 = extensive|harm|prevent"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-13/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "ECON.03.609": {
     "claim": "Market income, with essentials by need",
@@ -6219,18 +5530,11 @@
     ]
    },
    "ECON.03.610": {
-    "claim": "Government should narrow the gap between rich and poor.",
+    "shared": "narrow-rich-poor-gap",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-10/Common/1 = agree",
-     "EC-10/Clarify/1 = agree"
-    ],
-    "oppose": [
-     "EC-10/Common/1 = disagree AND EC-10/Clarify/1 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.03.611": {
     "claim": "Government should guarantee medical care and schooling.",
@@ -6253,17 +5557,11 @@
     ]
    },
    "ECON.03.613": {
-    "claim": "Government should set broad rules for how businesses treat people.",
+    "shared": "broad-business-rules",
     "role": "defining",
     "kind": "application",
     "why": "One tool.",
-    "strength": "full",
-    "support": [
-     "EC-13/Common/1 = extensive"
-    ],
-    "oppose": [
-     "EC-13/Common/1 = fraud_only|none"
-    ]
+    "strength": "full"
    },
    "ECON.03.614": {
     "claim": "Leaving markets and investor power unregulated",
@@ -6301,19 +5599,12 @@
     ]
    },
    "ECON.03.617": {
-    "claim": "People with higher incomes should pay a larger share of them in tax.",
+    "shared": "progressive-tax",
     "role": "defining",
     "kind": "application",
     "why": "One tool.",
     "strength": "full",
     "provisional": true,
-    "support": [
-     "NEW/tax-base = rise_all|rise_exempt"
-    ],
-    "oppose": [
-     "NEW/tax-base = fall|flat|none",
-     "NEW/top-tax = zero"
-    ],
     "review": [
      "N17"
     ]
@@ -6416,26 +5707,14 @@
     ]
    },
    "ECON.03.629": {
-    "claim": "Gradual",
+    "shared": "gradual-pace",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "PH-03/Common/2 = gradual"
-    ],
-    "oppose": [
-     "PH-03/Common/2 = rapid"
-    ]
+    "strength": "full"
    },
    "ECON.03.SO-03.add1": {
-    "claim": "The same legal rights",
+    "shared": "same-legal-rights-sexes",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-03/Common/1 = equal"
-    ],
-    "oppose": [
-     "SO-03/Common/1 = different"
-    ]
+    "strength": "full"
    },
    "ECON.03.SO-04.add1": {
     "claim": "Active measures: parental leave, childcare and equal pay",
@@ -6592,18 +5871,11 @@
   "tradition": true,
   "beliefs": {
    "ECON.04.652": {
-    "claim": "The public, workers or communities should own most businesses, in place of investors.",
+    "shared": "social-ownership",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|public|social_mix|worker_coop"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = investor|private_mix|working",
-     "EC-01/Common/3 = ban AND EC-01/Common/4 = ban AND EC-01/Common/5 = ban"
-    ],
     "review": [
      "G1"
     ]
@@ -6731,15 +6003,9 @@
     ]
    },
    "ECON.04.665": {
-    "claim": "Extensive rules",
+    "shared": "broad-business-rules",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-13/Common/1 = extensive"
-    ],
-    "oppose": [
-     "EC-13/Common/1 = fraud_only|none"
-    ]
+    "strength": "full"
    },
    "ECON.04.666": {
     "claim": "Government backs or directs key industries",
@@ -6765,16 +6031,9 @@
     ]
    },
    "ECON.04.668": {
-    "claim": "Progressive",
+    "shared": "progressive-tax",
     "role": "common",
     "strength": "full",
-    "support": [
-     "NEW/tax-base = rise_all|rise_exempt"
-    ],
-    "oppose": [
-     "NEW/tax-base = fall|flat|none",
-     "NEW/top-tax = zero"
-    ],
     "review": [
      "N17"
     ]
@@ -6860,44 +6119,24 @@
     ]
    },
    "ECON.04.681": {
-    "claim": "In the long run, a different economic system should replace today’s.",
+    "shared": "replace-system-long-run",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
    },
    "ECON.04.SO-01.add1": {
-    "claim": "On request",
+    "shared": "abortion-on-request",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-01/Common/1 = stage|throughout"
-    ],
-    "oppose": [
-     "SO-01/Common/1 = grounds|life|never"
-    ]
+    "strength": "full"
    },
    "ECON.04.SO-03.add1": {
-    "claim": "The same legal rights",
+    "shared": "same-legal-rights-sexes",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-03/Common/1 = equal"
-    ],
-    "oppose": [
-     "SO-03/Common/1 = different"
-    ]
+    "strength": "full"
    },
    "ECON.04.public-delivery": {
     "claim": "Public money should not go to services run for profit.",
@@ -7066,18 +6305,11 @@
     ]
    },
    "ECON.05.709": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.05.710": {
     "claim": "Planning in place of markets",
@@ -7130,44 +6362,22 @@
     ]
    },
    "ECON.05.717": {
-    "claim": "A state",
+    "shared": "accepts-a-state",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "strength": "partial"
    },
    "ECON.05.719": {
-    "claim": "Free elections",
+    "shared": "rivals-can-win",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "S5a.a/Common/1 = open AND S5a.b/Common/1 = fair AND S5a.c/Common/1 = transfer"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal",
-     "S5a.b/Common/1 = closed|hard_to_beat",
-     "S5a.c/Common/1 = block|veto"
-    ]
+    "strength": "full"
    },
    "ECON.05.720": {
-    "claim": "In the long run, a different economic system should replace today’s.",
+    "shared": "replace-system-long-run",
     "role": "defining",
     "kind": "application",
     "why": "Follows from ending investor ownership.",
     "strength": "full",
     "provisional": true,
-    "support": [
-     "PH-04/Common/2 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -7209,63 +6419,35 @@
     ]
    },
    "ECON.06.743": {
-    "claim": "Businesses should not be run for profit at all.",
+    "shared": "no-business-for-profit",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
-    "strength": "full",
-    "support": [
-     "EC-04/Common/1 = 6"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 3"
-    ]
+    "strength": "full"
    },
    "ECON.06.744": {
-    "claim": "Land should be held in common.",
+    "shared": "land-in-common",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
     "strength": "partial",
-    "support": [
-     "EC-06/Common/1 = 4 AND EC-06/Common/2 = forbid",
-     "EC-06/Common/1 = 4 AND NEW/farm-land = common",
-     "EC-06/Common/1 = 6"
-    ],
-    "oppose": [
-     "EC-06/Common/1 = 1",
-     "EC-06/Common/1 = ~4"
-    ],
     "review": [
      "N5",
      "C1"
     ]
    },
    "ECON.06.745": {
-    "claim": "A shared plan, not prices, should decide what gets made.",
+    "shared": "plan-not-prices",
     "role": "defining",
     "kind": "application",
     "why": "How to coordinate is left open by many.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ]
+    "strength": "full"
    },
    "ECON.06.746": {
-    "claim": "Markets as the lasting mechanism",
+    "shared": "market-prices-also-against-broad-plan",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "provisional": true
    },
    "ECON.06.747": {
     "claim": "What people receive should depend on what they need.",
@@ -7282,30 +6464,18 @@
     ]
    },
    "ECON.06.748": {
-    "claim": "Pay by work as the final rule",
+    "shared": "pay-by-work",
     "role": "contrary",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-09/D07b/main-basis = market_labor|work"
-    ],
-    "oppose": [
-     "EC-09/D07b/main-basis = need"
-    ]
+    "provisional": true
    },
    "ECON.06.749": {
-    "claim": "No one should have to work for an employer.",
+    "shared": "no-employers",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "provisional": true
    },
    "ECON.06.751": {
     "claim": "Large-scale industry under common control",
@@ -7319,61 +6489,35 @@
     ]
    },
    "ECON.06.752": {
-    "claim": "In the end, society should run without a government that forces people to obey.",
+    "shared": "no-state-in-the-end",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "strength": "partial"
    },
    "ECON.06.753": {
-    "claim": "A permanent state",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.06.754": {
-    "claim": "In the long run, a different economic system should replace today’s.",
+    "shared": "replace-system-long-run",
     "role": "defining",
     "kind": "application",
     "why": "Follows from the aim.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
    },
    "ECON.06.endpoint": {
-    "claim": "The goal is a society without economic classes.",
+    "shared": "classless-society",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-26/Common/1 = classless"
-    ],
-    "oppose": [
-     "EC-26/Common/1 = change|retain|retain_reduced"
-    ]
+    "provisional": true
    }
   }
  },
@@ -7439,15 +6583,9 @@
     ]
    },
    "ECON.07.779": {
-    "claim": "Common or public land",
+    "shared": "common-or-public-land",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-06/D07b/main-title = common|public"
-    ],
-    "oppose": [
-     "EC-06/D07b/main-title = private|use"
-    ]
+    "strength": "full"
    },
    "ECON.07.780": {
     "claim": "Planning by associated producers",
@@ -7462,16 +6600,9 @@
     ]
    },
    "ECON.07.782": {
-    "claim": "By work first, by need later",
+    "shared": "work-first-need-later",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-09/Clarify/2 = 1 AND EC-09/Repair/need-endpoint-scope = all|primary"
-    ],
-    "oppose": [
-     "EC-09/Repair/need-endpoint-scope = essentials|none|supplements",
-     "EC-09/Clarify/2 = 2"
-    ]
+    "strength": "partial"
    },
    "ECON.07.783": {
     "claim": "Steeply progressive, as a step in the transition only",
@@ -7497,43 +6628,25 @@
     ]
    },
    "ECON.07.786": {
-    "claim": "Profit made from someone else’s work is exploitation.",
+    "shared": "profit-is-exploitation",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "strength": "full"
    },
    "ECON.07.787": {
-    "claim": "Rejecting the exploitation analysis",
+    "shared": "profit-fair-return",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-21/Common/1 = fair"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = inherent"
-    ]
+    "provisional": true
    },
    "ECON.07.788": {
-    "claim": "No one should have to work for an employer.",
+    "shared": "no-employers",
     "role": "defining",
     "kind": "application",
     "why": "Follows from ending class divisions.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "provisional": true
    },
    "ECON.07.791": {
     "claim": "Large-scale industry",
@@ -7547,30 +6660,18 @@
     ]
    },
    "ECON.07.792": {
-    "claim": "In the end, society should run without a government that forces people to obey.",
+    "shared": "no-state-in-the-end",
     "role": "defining",
     "kind": "application",
     "why": "Many Marxists put this far off or leave it open.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "provisional": true
    },
    "ECON.07.793": {
-    "claim": "Not wanting a stateless end",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.07.796": {
     "claim": "Critical of religion's public role",
@@ -7584,19 +6685,11 @@
     ]
    },
    "ECON.07.797": {
-    "claim": "In the long run, a different economic system should replace today’s.",
+    "shared": "replace-system-long-run",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -7614,18 +6707,12 @@
     ]
    },
    "ECON.07.endpoint": {
-    "claim": "The goal is a society without economic classes.",
+    "shared": "classless-society",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-26/Common/1 = classless"
-    ],
-    "oppose": [
-     "EC-26/Common/1 = change|retain|retain_reduced"
-    ]
+    "provisional": true
    },
    "ECON.07.transition": {
     "claim": "Workers take political power during the change.",
@@ -7721,27 +6808,14 @@
     ]
    },
    "ECON.08.825": {
-    "claim": "State or collective land",
+    "shared": "common-or-public-land",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-06/D07b/main-title = common|public"
-    ],
-    "oppose": [
-     "EC-06/D07b/main-title = private|use"
-    ]
+    "strength": "full"
    },
    "ECON.08.827": {
-    "claim": "By work in the socialist stage, by need in the end",
+    "shared": "work-first-need-later",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-09/Clarify/2 = 1 AND EC-09/Repair/need-endpoint-scope = all|primary"
-    ],
-    "oppose": [
-     "EC-09/Repair/need-endpoint-scope = essentials|none|supplements",
-     "EC-09/Clarify/2 = 2"
-    ]
+    "strength": "partial"
    },
    "ECON.08.828": {
     "claim": "State provides nearly all services",
@@ -7780,28 +6854,16 @@
     ]
    },
    "ECON.08.833": {
-    "claim": "Profit made from someone else’s work is exploitation.",
+    "shared": "profit-is-exploitation",
     "role": "defining",
     "kind": "application",
     "why": "Shared with all Marxists.",
-    "strength": "full",
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "strength": "full"
    },
    "ECON.08.834": {
-    "claim": "State wages in the socialist stage; disappears in the end",
+    "shared": "no-employers",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "strength": "partial"
    },
    "ECON.08.836": {
     "claim": "A workers’ government should run the country during the change.",
@@ -7847,16 +6909,10 @@
     ]
    },
    "ECON.08.840": {
-    "claim": "A permanent state as the goal",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.08.841": {
     "claim": "One movement should lead and hold power during the change.",
@@ -7946,37 +7002,22 @@
     ]
    },
    "ECON.08.848": {
-    "claim": "A different economic system should replace today’s.",
+    "shared": "replace-system",
     "role": "defining",
     "kind": "application",
     "why": "Follows from the revolution.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace",
-     "PH-04/Common/1 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/1 = as_is|deep|keep AND PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
    },
    "ECON.08.endpoint": {
-    "claim": "The goal is a society without economic classes.",
+    "shared": "classless-society",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-26/Common/1 = classless"
-    ],
-    "oppose": [
-     "EC-26/Common/1 = change|retain|retain_reduced"
-    ]
+    "provisional": true
    }
   }
  },
@@ -8176,32 +7217,20 @@
     ]
    },
    "ECON.09.891": {
-    "claim": "Small, local producers should make most goods.",
+    "shared": "small-local-producers",
     "role": "defining",
     "kind": "application",
     "why": "A preference about scale.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-25/Common/1 = small"
-    ],
-    "oppose": [
-     "EC-25/Common/1 = large"
-    ]
+    "provisional": true
    },
    "ECON.09.893": {
-    "claim": "A job should be done by the most local level that can do it.",
+    "shared": "most-local-level-that-can",
     "role": "defining",
     "kind": "application",
     "why": "Shared with Catholic social teaching, and not about property.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "G1.c/Common/1 = lowest_capable"
-    ],
-    "oppose": [
-     "G1.c/Common/1 = higher|local"
-    ]
+    "provisional": true
    },
    "ECON.09.896": {
     "claim": "In stages",
@@ -8299,17 +7328,10 @@
     ]
    },
    "ECON.10.920": {
-    "claim": "Investor ownership or private title to the bulk",
+    "shared": "investor-title-allowed",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-01/Common/1 = allow|glad",
-     "EC-01/Common/1/Detail = investor|private_mix|working"
-    ],
-    "oppose": [
-     "EC-01/Common/1 = ban AND EC-01/Common/1/Detail = common|community|public"
-    ]
+    "provisional": true
    },
    "ECON.10.921": {
     "claim": "Workers should run their own workplaces.",
@@ -8341,36 +7363,21 @@
     ]
    },
    "ECON.10.923": {
-    "claim": "Businesses should not be run for profit at all.",
+    "shared": "no-business-for-profit",
     "role": "defining",
     "kind": "application",
     "why": "Follows from sharing by need.",
     "strength": "full",
-    "support": [
-     "EC-04/Common/1 = 6"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 3"
-    ],
     "review": [
      "C11"
     ]
    },
    "ECON.10.924": {
-    "claim": "Land should be held in common.",
+    "shared": "land-in-common",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
     "strength": "partial",
-    "support": [
-     "EC-06/Common/1 = 4 AND EC-06/Common/2 = forbid",
-     "EC-06/Common/1 = 4 AND NEW/farm-land = common",
-     "EC-06/Common/1 = 6"
-    ],
-    "oppose": [
-     "EC-06/Common/1 = 1",
-     "EC-06/Common/1 = ~4"
-    ],
     "review": [
      "N5",
      "C1"
@@ -8405,16 +7412,10 @@
     ]
    },
    "ECON.10.929": {
-    "claim": "Wages or pay by work as the lasting rule",
+    "shared": "pay-by-work",
     "role": "contrary",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EC-09/D07b/main-basis = market_labor|work"
-    ],
-    "oppose": [
-     "EC-09/D07b/main-basis = need"
-    ]
+    "provisional": true
    },
    "ECON.10.930": {
     "claim": "Communities and mutual-aid groups should provide care and schooling.",
@@ -8429,31 +7430,19 @@
     "oppose": []
    },
    "ECON.10.932": {
-    "claim": "Profit made from someone else’s work is exploitation.",
+    "shared": "profit-is-exploitation",
     "role": "defining",
     "kind": "application",
     "why": "Shared with other socialists.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "provisional": true
    },
    "ECON.10.933": {
-    "claim": "No one should have to work for an employer.",
+    "shared": "no-employers",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "strength": "full"
    },
    "ECON.10.934": {
     "claim": "People should bring about the change themselves, by taking over workplaces and homes.",
@@ -8482,15 +7471,9 @@
     "oppose": []
    },
    "ECON.10.936": {
-    "claim": "Small, integrated communes",
+    "shared": "small-local-producers",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-25/Common/1 = small"
-    ],
-    "oppose": [
-     "EC-25/Common/1 = large"
-    ]
+    "strength": "partial"
    },
    "ECON.10.937": {
     "claim": "No government has a right to rule, now or later.",
@@ -8506,56 +7489,29 @@
     ]
    },
    "ECON.10.938": {
-    "claim": "Accepting a state",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.10.940": {
-    "claim": "Local groups should work together in free federations.",
+    "shared": "free-federation",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "partial",
-    "support": [
-     "CU-11/Common/1 = voluntary"
-    ],
-    "oppose": [
-     "CU-11/Common/1 = central|compulsory"
-    ]
+    "strength": "partial"
    },
    "ECON.10.941": {
-    "claim": "Direct assemblies",
+    "shared": "direct-assemblies",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "G5.a/D07e/assembly = agree"
-    ],
-    "oppose": [
-     "G5.a/D07e/assembly = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.10.944": {
-    "claim": "A different economic system should replace today’s.",
+    "shared": "replace-system",
     "role": "defining",
     "kind": "application",
     "why": "Follows from the aim.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace",
-     "PH-04/Common/1 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/1 = as_is|deep|keep AND PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -8586,17 +7542,10 @@
     ]
    },
    "ECON.11.967": {
-    "claim": "Investor ownership or private title to the bulk",
+    "shared": "investor-title-allowed",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-01/Common/1 = allow|glad",
-     "EC-01/Common/1/Detail = investor|private_mix|working"
-    ],
-    "oppose": [
-     "EC-01/Common/1 = ban AND EC-01/Common/1/Detail = common|community|public"
-    ]
+    "provisional": true
    },
    "ECON.11.968": {
     "claim": "Workers should run their own workplaces.",
@@ -8672,29 +7621,17 @@
     ]
    },
    "ECON.11.976": {
-    "claim": "Profit made from someone else’s work is exploitation.",
+    "shared": "profit-is-exploitation",
     "role": "defining",
     "kind": "application",
     "why": "Shared with other socialists.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "provisional": true
    },
    "ECON.11.977": {
-    "claim": "Disappears",
+    "shared": "no-employers",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "strength": "full"
    },
    "ECON.11.978": {
     "claim": "Workers should bring about the change themselves, through strikes and by taking over workplaces.",
@@ -8725,70 +7662,36 @@
     ]
    },
    "ECON.11.980": {
-    "claim": "In the end, society should run without a government that forces people to obey.",
+    "shared": "no-state-in-the-end",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "strength": "full"
    },
    "ECON.11.981": {
-    "claim": "Accepting a state",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.11.982": {
-    "claim": "Popular revolution",
+    "shared": "break-with-constitution",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S6.a/Repair/preferred-route = break"
-    ],
-    "oppose": [
-     "S6.a/Repair/preferred-route = no_change|reform",
-     "S6.a/Common/2 = disagree AND NEW/break-canceled-elections = disagree"
-    ]
+    "strength": "partial"
    },
    "ECON.11.983": {
-    "claim": "Local groups should work together in free federations.",
+    "shared": "free-federation",
     "role": "defining",
     "kind": "application",
     "why": "One way to coordinate.",
-    "strength": "partial",
-    "support": [
-     "CU-11/Common/1 = voluntary"
-    ],
-    "oppose": [
-     "CU-11/Common/1 = central|compulsory"
-    ]
+    "strength": "partial"
    },
    "ECON.11.985": {
-    "claim": "A different economic system should replace today’s.",
+    "shared": "replace-system",
     "role": "defining",
     "kind": "application",
     "why": "Follows from the aim.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace",
-     "PH-04/Common/1 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/1 = as_is|deep|keep AND PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -8965,39 +7868,21 @@
     ]
    },
    "ECON.12.1018": {
-    "claim": "Remove state privileges, which cause monopoly",
+    "shared": "end-state-privileges",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-15/Clarify/2 = agree"
-    ],
-    "oppose": [
-     "EC-15/Clarify/2 = disagree"
-    ]
+    "strength": "partial"
    },
    "ECON.12.1019": {
-    "claim": "Open exchange",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "ECON.12.1020": {
-    "claim": "Profit made from someone else’s work is exploitation.",
+    "shared": "profit-is-exploitation",
     "role": "defining",
     "kind": "application",
     "why": "Close to the view on income from work.",
-    "strength": "partial",
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "strength": "partial"
    },
    "ECON.12.1022": {
     "claim": "Building alternatives such as mutual banks and worker companies",
@@ -9014,29 +7899,17 @@
     ]
    },
    "ECON.12.1024": {
-    "claim": "In the end, society should run without a government that forces people to obey.",
+    "shared": "no-state-in-the-end",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "S1.c/D08/state = no"
-    ],
-    "oppose": [
-     "S1.c/D08/state = yes"
-    ]
+    "strength": "full"
    },
    "ECON.12.1025": {
-    "claim": "A permanent central state, or a workers' state on the way. Proudhon's later federalism kept a limited state",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.12.transition": {
     "claim": "A workers' state on the way",
@@ -9055,35 +7928,19 @@
     "source": "provisional"
    },
    "ECON.12.1026": {
-    "claim": "Peaceful",
+    "shared": "peaceful-means",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S6.b/Common/2 = disagree"
-    ],
-    "oppose": []
+    "strength": "partial"
    },
    "ECON.12.1027": {
-    "claim": "Free federation",
+    "shared": "free-federation",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "CU-11/Common/1 = voluntary"
-    ],
-    "oppose": [
-     "CU-11/Common/1 = central|compulsory"
-    ]
+    "strength": "partial"
    },
    "ECON.12.1028": {
-    "claim": "Gradual",
+    "shared": "gradual-pace",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "PH-03/Common/2 = gradual"
-    ],
-    "oppose": [
-     "PH-03/Common/2 = rapid"
-    ]
+    "strength": "full"
    },
    "ECON.12.1029": {
     "claim": "Replace",
@@ -9192,18 +8049,11 @@
     ]
    },
    "ECON.13.1060": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-also-against-broad-plan",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.13.1061": {
     "claim": "Non-market allocation as a rule, or bans on voluntary ownership forms",
@@ -9219,15 +8069,9 @@
     ]
    },
    "ECON.13.1062": {
-    "claim": "Market income and gifts",
+    "shared": "market-income",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-09/D07b/main-basis = market"
-    ],
-    "oppose": [
-     "EC-09/D07b/main-basis = equal|market_labor|need|work"
-    ]
+    "strength": "partial"
    },
    "ECON.13.1063": {
     "claim": "Government should not try to change who ends up with how much.",
@@ -9310,15 +8154,9 @@
     ]
    },
    "ECON.13.1069": {
-    "claim": "Open trade",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "ECON.13.1070": {
     "claim": "Individual contracts; unions as voluntary bodies",
@@ -9334,26 +8172,14 @@
     ]
    },
    "ECON.13.1071": {
-    "claim": "Profit is a fair return",
+    "shared": "profit-fair-return",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-21/Common/1 = fair"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = inherent"
-    ]
+    "strength": "full"
    },
    "ECON.13.1072": {
-    "claim": "Working for wages is normal",
+    "shared": "wage-work-normal",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = normal"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|end|none_needed"
-    ]
+    "strength": "full"
    },
    "ECON.13.1073": {
     "claim": "No government has a right to rule.",
@@ -9370,16 +8196,10 @@
     ]
    },
    "ECON.13.1074": {
-    "claim": "A state, even a minimal one",
+    "shared": "accepts-a-state",
     "role": "contrary",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S1.c/D08/state = yes"
-    ],
-    "oppose": [
-     "S1.c/D08/state = no"
-    ]
+    "provisional": true
    },
    "ECON.13.1075": {
     "claim": "Force is wrong except against force or fraud.",
@@ -9477,28 +8297,16 @@
     ]
    },
    "ECON.14.1103": {
-    "claim": "Exploitation by its nature",
+    "shared": "profit-is-exploitation",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-21/Common/1 = inherent"
-    ],
-    "oppose": [
-     "EC-21/Common/1 = conditional|fair"
-    ]
+    "strength": "full"
    },
    "ECON.14.1104": {
-    "claim": "No one should have to work for an employer.",
+    "shared": "no-employers",
     "role": "defining",
     "kind": "application",
     "why": "Follows from worker control.",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = end"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|normal"
-    ]
+    "strength": "full"
    },
    "ECON.14.1105": {
     "claim": "Unions and workers should bring about the change themselves.",
@@ -9541,20 +8349,11 @@
     ]
    },
    "ECON.14.1111": {
-    "claim": "A different economic system should replace today’s.",
+    "shared": "replace-system",
     "role": "defining",
     "kind": "application",
     "why": "Follows from worker control.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace",
-     "PH-04/Common/1 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/1 = as_is|deep|keep AND PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -9566,15 +8365,9 @@
   "tradition": true,
   "beliefs": {
    "ECON.15.1129": {
-    "claim": "Private firms",
+    "shared": "private-ownership-main",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = investor|private_mix|working"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|mixed|public|social_mix|worker_coop"
-    ]
+    "strength": "full"
    },
    "ECON.15.1130": {
     "claim": "Owners keep returns on capital and improvements",
@@ -9628,16 +8421,9 @@
     ]
    },
    "ECON.15.1135": {
-    "claim": "Markets",
+    "shared": "market-prices-also-against-broad-plan",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree"
-    ]
+    "strength": "full"
    },
    "ECON.15.1137": {
     "claim": "Light",
@@ -9676,26 +8462,14 @@
     ]
    },
    "ECON.15.1141": {
-    "claim": "Open trade",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "ECON.15.1143": {
-    "claim": "Working for wages is normal",
+    "shared": "wage-work-normal",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-22/Common/1 = normal"
-    ],
-    "oppose": [
-     "EC-22/Common/1 = alternative|end|none_needed"
-    ]
+    "strength": "full"
    },
    "ECON.15.1144": {
     "claim": "Elected government, by tax law",
@@ -9783,19 +8557,12 @@
     ]
    },
    "ECON.16.1165": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-association-or-planned-mix",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree AND EC-08/Repair/main-endpoint-mechanism = shared"
-    ]
+    "provisional": true
    },
    "ECON.16.1166": {
     "claim": "Central planning",
@@ -9933,15 +8700,9 @@
   "name": "Third Way",
   "beliefs": {
    "ECON.17.1195": {
-    "claim": "Private enterprise as the main form",
+    "shared": "private-ownership-main",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-01/Common/1/Detail = investor|private_mix|working"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|mixed|public|social_mix|worker_coop"
-    ]
+    "strength": "full"
    },
    "ECON.17.1196": {
     "claim": "Lasting state control of the economy",
@@ -9957,18 +8718,11 @@
     ]
    },
    "ECON.17.1197": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-association-or-planned-mix",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-08/Common/1 = disagree AND EC-08/Repair/main-endpoint-mechanism = shared"
-    ]
+    "strength": "full"
    },
    "ECON.17.1198": {
     "claim": "Government should open chances for everyone, not make results equal.",
@@ -10071,15 +8825,9 @@
     ]
    },
    "ECON.17.1206": {
-    "claim": "Open trade",
+    "shared": "open-trade",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-18/Common/1 = open|strategic!"
-    ],
-    "oppose": [
-     "EC-18/Common/1 = managed"
-    ]
+    "strength": "partial"
    },
    "ECON.17.1207": {
     "claim": "Unions free, with legal minimum standards; no return to earlier powers",
@@ -10105,18 +8853,12 @@
     ]
    },
    "ECON.17.1210": {
-    "claim": "Any serious party should be able to compete for power.",
+    "shared": "parties-may-compete",
     "role": "defining",
     "kind": "application",
     "why": "Shared with every democratic view.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "provisional": true
    }
   }
  },
@@ -10139,37 +8881,22 @@
     ]
    },
    "OUT.01.210": {
-    "claim": "Protecting nature is worth a serious cost to my own household.",
+    "shared": "nature-worth-household-cost",
     "role": "defining",
     "kind": "application",
     "why": "How much one would pay differs.",
     "strength": "partial",
     "provisional": true,
-    "support": [
-     "EN-01/Common/1 = serious",
-     "EN-01/Explore/1 = serious",
-     "EN-01/Clarify/1 = agree AND EN-01/D07/general-cost = serious"
-    ],
-    "oppose": [
-     "EN-01/D07/general-cost = little"
-    ],
     "review": [
      "N6"
     ]
    },
    "OUT.01.211": {
-    "claim": "Government should narrow the gap between rich and poor.",
+    "shared": "narrow-rich-poor-gap",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "support": [
-     "EC-10/Common/1 = agree",
-     "EC-10/Clarify/1 = agree"
-    ],
-    "oppose": [
-     "EC-10/Common/1 = disagree AND EC-10/Clarify/1 = disagree"
-    ],
     "review": [
      "GREEN-4"
     ]
@@ -10190,27 +8917,17 @@
     ]
    },
    "OUT.01.213": {
-    "claim": "Non-violence as a guiding principle",
+    "shared": "peaceful-means",
     "role": "common",
     "strength": "partial",
-    "support": [
-     "S6.b/Common/2 = disagree"
-    ],
-    "oppose": [],
     "review": [
      "GREEN-2"
     ]
    },
    "OUT.01.215": {
-    "claim": "High caution (precautionary principle)",
+    "shared": "high-caution-technology",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EN-11/Common/1 = high"
-    ],
-    "oppose": [
-     "EN-11/Common/1 = low"
-    ]
+    "strength": "full"
    },
    "OUT.01.216": {
     "claim": "Opposed",
@@ -10226,26 +8943,14 @@
     ]
    },
    "OUT.01.218": {
-    "claim": "Opposed for commercial crops",
+    "shared": "against-gm-crops",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EN-12/Common/2 = against|ban"
-    ],
-    "oppose": [
-     "EN-12/Common/2 = support"
-    ]
+    "strength": "full"
    },
    "OUT.01.221": {
-    "claim": "Wary, especially of full use",
+    "shared": "against-sunlight-reflection",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/D07/sunlight-reflection-use = against|opposed"
-    ],
-    "oppose": [
-     "EN-12/D07/sunlight-reflection-use = preferred"
-    ]
+    "strength": "partial"
    },
    "OUT.01.222": {
     "claim": "Rules, public investment and community management preferred; pricing permitted",
@@ -10274,16 +8979,9 @@
     ]
    },
    "OUT.01.226": {
-    "claim": "Owed to future generations, and often to nature itself",
+    "shared": "future-generations",
     "role": "common",
     "strength": "full",
-    "support": [
-     "EN-05/Common/1 = future"
-    ],
-    "oppose": [
-     "EN-05/Common/1 = none",
-     "EN-05/D07/main-reason = none"
-    ],
     "review": [
      "N2"
     ]
@@ -10311,15 +9009,9 @@
     ]
    },
    "OUT.01.233": {
-    "claim": "Decentralise",
+    "shared": "prefer-local",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "G1.a/D07b/more-local = agree"
-    ],
-    "oppose": [
-     "G1.a/D07b/more-local = disagree"
-    ]
+    "strength": "full"
    },
    "OUT.01.235": {
     "claim": "Open and rights-based",
@@ -10334,15 +9026,9 @@
     ]
    },
    "OUT.01.236": {
-    "claim": "Permissive on personal conduct",
+    "shared": "live-as-you-choose",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S4.c/Common/1 = protected"
-    ],
-    "oppose": [
-     "S4.c/Common/1 = conformity"
-    ]
+    "strength": "partial"
    },
    "OUT.01.237": {
     "claim": "Supports treaties and international bodies",
@@ -10366,26 +9052,14 @@
     ]
    },
    "OUT.01.SO-01.add1": {
-    "claim": "On request",
+    "shared": "abortion-on-request",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-01/Common/1 = stage|throughout"
-    ],
-    "oppose": [
-     "SO-01/Common/1 = grounds|life|never"
-    ]
+    "strength": "full"
    },
    "OUT.01.SO-03.add1": {
-    "claim": "The same rights for women and men, within a feminist outlook",
+    "shared": "same-legal-rights-sexes",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "SO-03/Common/1 = equal"
-    ],
-    "oppose": [
-     "SO-03/Common/1 = different"
-    ]
+    "strength": "partial"
    },
    "OUT.01.SO-06.add1": {
     "claim": "Recognition on easy terms, often self-declaration",
@@ -10400,15 +9074,9 @@
     ]
    },
    "OUT.01.SO-08.add1.capital": {
-    "claim": "death penalty rejected",
+    "shared": "no-death-penalty",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "SO-08.capital/Common/1 = disagree"
-    ],
-    "oppose": [
-     "SO-08.capital/Common/1 = agree"
-    ]
+    "strength": "partial"
    },
    "OUT.01.SO-10.add1": {
     "claim": "Decriminalised use and regulated cannabis",
@@ -10424,15 +9092,9 @@
     ]
    },
    "OUT.01.fossil": {
-    "claim": "Replace coal power with renewables, even when that costs more.",
+    "shared": "renewables-over-coal",
     "role": "common",
     "strength": "partial",
-    "support": [
-     "NEW/coal-and-gas = renewables"
-    ],
-    "oppose": [
-     "NEW/coal-and-gas = gas|keep_coal"
-    ],
     "source": "sourced",
     "cites": [
      {
@@ -10559,15 +9221,9 @@
     ]
    },
    "OUT.02.269": {
-    "claim": "An organising outlook on life as well as politics",
+    "shared": "environment-main-goal",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-06/Common/1 = central|joint"
-    ],
-    "oppose": [
-     "EN-06/Common/1 = minor"
-    ]
+    "strength": "partial"
    },
    "OUT.02.270": {
     "claim": "Live lightly; keep large wild areas free from use",
@@ -10581,60 +9237,29 @@
     ]
    },
    "OUT.02.271": {
-    "claim": "High caution",
+    "shared": "high-caution-technology",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EN-11/Common/1 = high"
-    ],
-    "oppose": [
-     "EN-11/Common/1 = low"
-    ]
+    "strength": "full"
    },
    "OUT.02.272": {
-    "claim": "Opposed",
+    "shared": "against-nuclear-power",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/1 = against|ban"
-    ],
-    "oppose": [
-     "EN-12/Common/1 = support",
-     "NEW/nuclear-subsidy = yes"
-    ]
+    "strength": "partial"
    },
    "OUT.02.273": {
-    "claim": "Opposed",
+    "shared": "against-gm-crops",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/2 = against|ban"
-    ],
-    "oppose": [
-     "EN-12/Common/2 = support"
-    ]
+    "strength": "partial"
    },
    "OUT.02.275": {
-    "claim": "Opposed, as more large-scale interference",
+    "shared": "against-sunlight-reflection",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/D07/sunlight-reflection-use = against|opposed"
-    ],
-    "oppose": [
-     "EN-12/D07/sunlight-reflection-use = preferred"
-    ]
+    "strength": "partial"
    },
    "OUT.02.278": {
-    "claim": "Local, bioregional communities",
+    "shared": "prefer-local",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "G1.a/D07b/more-local = agree"
-    ],
-    "oppose": [
-     "G1.a/D07b/more-local = disagree"
-    ]
+    "strength": "partial"
    },
    "OUT.02.283": {
     "claim": "Nature matters only for human benefit",
@@ -10670,36 +9295,21 @@
   "tradition": true,
   "beliefs": {
    "OUT.03.303": {
-    "claim": "The public, workers or communities should own most businesses.",
+    "shared": "social-ownership",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "support": [
-     "EC-01/Common/1/Detail = common|community|consumer_coop|public|social_mix|worker_coop"
-    ],
-    "oppose": [
-     "EC-01/Common/1/Detail = investor|private_mix|working",
-     "EC-01/Common/3 = ban AND EC-01/Common/4 = ban AND EC-01/Common/5 = ban"
-    ],
     "review": [
      "G1"
     ]
    },
    "OUT.03.304": {
-    "claim": "In the long run, a different economic system should replace today’s.",
+    "shared": "replace-system-long-run",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "support": [
-     "PH-04/Common/2 = replace"
-    ],
-    "oppose": [
-     "PH-04/Common/2 = as_is|deep|keep",
-     "EC-24/Common/1 = none",
-     "EC-24/D07b/main-route = none"
-    ],
     "review": [
      "N1"
     ]
@@ -10718,34 +9328,20 @@
     ]
    },
    "OUT.03.308": {
-    "claim": "Protecting the environment is a main goal of politics.",
+    "shared": "environment-main-goal",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "partial",
-    "provisional": true,
-    "support": [
-     "EN-06/Common/1 = central|joint"
-    ],
-    "oppose": [
-     "EN-06/Common/1 = minor"
-    ]
+    "provisional": true
    },
    "OUT.03.309": {
-    "claim": "Protecting nature is worth a serious cost to my own household.",
+    "shared": "nature-worth-household-cost",
     "role": "defining",
     "kind": "application",
     "why": "How much one would pay differs.",
     "strength": "partial",
     "provisional": true,
-    "support": [
-     "EN-01/Common/1 = serious",
-     "EN-01/Explore/1 = serious",
-     "EN-01/Clarify/1 = agree AND EN-01/D07/general-cost = serious"
-    ],
-    "oppose": [
-     "EN-01/D07/general-cost = little"
-    ],
     "review": [
      "N6"
     ]
@@ -10802,49 +9398,24 @@
     ]
    },
    "OUT.03.318": {
-    "claim": "High caution toward profit-led technology",
+    "shared": "high-caution-technology",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-11/Common/1 = high"
-    ],
-    "oppose": [
-     "EN-11/Common/1 = low"
-    ]
+    "strength": "partial"
    },
    "OUT.03.319": {
-    "claim": "Opposed",
+    "shared": "against-nuclear-power",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/1 = against|ban"
-    ],
-    "oppose": [
-     "EN-12/Common/1 = support",
-     "NEW/nuclear-subsidy = yes"
-    ]
+    "strength": "partial"
    },
    "OUT.03.321": {
-    "claim": "Opposed, above all to corporate control",
+    "shared": "against-gm-crops",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/2 = against|ban"
-    ],
-    "oppose": [
-     "EN-12/Common/2 = support"
-    ]
+    "strength": "partial"
    },
    "OUT.03.323": {
-    "claim": "Wary",
+    "shared": "against-sunlight-reflection",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/D07/sunlight-reflection-use = against|opposed"
-    ],
-    "oppose": [
-     "EN-12/D07/sunlight-reflection-use = preferred"
-    ]
+    "strength": "partial"
    },
    "OUT.03.325": {
     "claim": "Critical of free trade; the global North owes the South",
@@ -10858,17 +9429,9 @@
     ]
    },
    "OUT.03.326": {
-    "claim": "Democratic",
+    "shared": "rivals-can-win",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S5a.a/Common/1 = open AND S5a.b/Common/1 = fair AND S5a.c/Common/1 = transfer"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal",
-     "S5a.b/Common/1 = closed|hard_to_beat",
-     "S5a.c/Common/1 = block|veto"
-    ]
+    "strength": "partial"
    },
    "OUT.03.332": {
     "claim": "Investor ownership as the main form in the end state",
@@ -10884,16 +9447,10 @@
     ]
    },
    "OUT.03.fossil": {
-    "claim": "Replace coal power with renewables, even when that costs more.",
+    "shared": "renewables-over-coal",
     "role": "common",
     "strength": "partial",
     "provisional": true,
-    "support": [
-     "NEW/coal-and-gas = renewables"
-    ],
-    "oppose": [
-     "NEW/coal-and-gas = gas|keep_coal"
-    ],
     "source": "sourced",
     "cites": [
      {
@@ -10975,15 +9532,9 @@
     ]
    },
    "OUT.04.358": {
-    "claim": "Preferred or permitted",
+    "shared": "allow-gm-crops",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/2 = support"
-    ],
-    "oppose": [
-     "EN-12/Common/2 = ban"
-    ]
+    "strength": "partial"
    },
    "OUT.04.361": {
     "claim": "Public investment in innovation preferred; pricing and rules permitted; markets alone are not enough",
@@ -11009,16 +9560,9 @@
     ]
    },
    "OUT.04.364": {
-    "claim": "Mainly human-centred, including spiritual and aesthetic reasons",
+    "shared": "human-centred-nature",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-05/D07/main-reason = users",
-     "EN-03/Repair/humans-only = agree"
-    ],
-    "oppose": [
-     "EN-05/D07/main-reason = nature"
-    ]
+    "strength": "partial"
    },
    "OUT.04.366": {
     "claim": "Human needs come first; sparing land is meant to avoid the conflict",
@@ -11102,34 +9646,20 @@
     ]
    },
    "OUT.05.395": {
-    "claim": "We owe care for nature to future generations.",
+    "shared": "future-generations",
     "role": "defining",
     "kind": "application",
     "why": "Goes with use that lasts.",
     "strength": "full",
     "provisional": true,
-    "support": [
-     "EN-05/Common/1 = future"
-    ],
-    "oppose": [
-     "EN-05/Common/1 = none",
-     "EN-05/D07/main-reason = none"
-    ],
     "review": [
      "N2"
     ]
    },
    "OUT.05.396": {
-    "claim": "Human-centred",
+    "shared": "human-centred-nature",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-05/D07/main-reason = users",
-     "EN-03/Repair/humans-only = agree"
-    ],
-    "oppose": [
-     "EN-05/D07/main-reason = nature"
-    ]
+    "strength": "partial"
    },
    "OUT.05.398": {
     "claim": "Middle: accept limits on use now to keep use going",
@@ -11254,15 +9784,9 @@
     ]
    },
    "OUT.06.430": {
-    "claim": "Attachment to home, place and nation",
+    "shared": "nation-important",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "BE-05/Common/1 = central|valued"
-    ],
-    "oppose": [
-     "BE-05/Common/1 = none"
-    ]
+    "strength": "partial"
    },
    "OUT.06.431": {
     "claim": "Middle, higher for cherished landscapes",
@@ -11309,15 +9833,9 @@
     ]
    },
    "OUT.06.440": {
-    "claim": "Local",
+    "shared": "prefer-local",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "G1.a/D07b/more-local = agree"
-    ],
-    "oppose": [
-     "G1.a/D07b/more-local = disagree"
-    ]
+    "strength": "partial"
    },
    "OUT.06.443": {
     "claim": "Small, correctable steps",
@@ -11389,18 +9907,12 @@
     ]
    },
    "OUT.07.469": {
-    "claim": "Market prices should be the main way to decide what gets made.",
+    "shared": "market-prices-over-plan-or-association",
     "role": "defining",
     "kind": "application",
     "why": "A holder may favor these tools without a view on the whole economy.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared"
-    ]
+    "provisional": true
    },
    "OUT.07.470": {
     "claim": "Private ownership, including some land now public",
@@ -11460,15 +9972,9 @@
     ]
    },
    "OUT.07.477": {
-    "claim": "Permitted",
+    "shared": "allow-gm-crops",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EN-12/Common/2 = support"
-    ],
-    "oppose": [
-     "EN-12/Common/2 = ban"
-    ]
+    "strength": "partial"
    },
    "OUT.07.479": {
     "claim": "Local knowledge and control over distant agencies",
@@ -11533,15 +10039,9 @@
     ]
    },
    "OUT.08.507": {
-    "claim": "Accepts electoral competition",
+    "shared": "parties-may-compete",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "strength": "full"
    },
    "OUT.08.512": {
     "claim": "One-step comprehensive change as the normal method. Exceptions do not count against it",
@@ -11580,17 +10080,11 @@
     ]
    },
    "OUT.08.pace": {
-    "claim": "Major laws are better phased in.",
+    "shared": "gradual-pace",
     "role": "defining",
     "kind": "application",
     "why": "One case: laws.",
     "strength": "full",
-    "support": [
-     "PH-03/Common/2 = gradual"
-    ],
-    "oppose": [
-     "PH-03/Common/2 = rapid"
-    ],
     "added": "new",
     "source": "sourced",
     "cites": [
@@ -11702,18 +10196,11 @@
   "name": "Revolutionary",
   "beliefs": {
    "OUT.10.555": {
-    "claim": "Change should come through a break with the constitution.",
+    "shared": "break-with-constitution",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full",
-    "support": [
-     "S6.a/Repair/preferred-route = break"
-    ],
-    "oppose": [
-     "S6.a/Repair/preferred-route = no_change|reform",
-     "S6.a/Common/2 = disagree AND NEW/break-canceled-elections = disagree"
-    ]
+    "strength": "full"
    },
    "OUT.10.556": {
     "claim": "Sweeping change once the break comes",
@@ -12387,26 +10874,14 @@
     ]
    },
    "SOC.01.185": {
-    "claim": "Legal on request, at least in the earlier part of pregnancy",
+    "shared": "abortion-on-request",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "SO-01/Common/1 = stage|throughout"
-    ],
-    "oppose": [
-     "SO-01/Common/1 = grounds|life|never"
-    ]
+    "strength": "full"
    },
    "SOC.01.189": {
-    "claim": "Strong authority of a woman over her own body. No claim about labour or property follows",
+    "shared": "bodily-autonomy",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "S1.d.body/D07b/principle = agree"
-    ],
-    "oppose": [
-     "S1.d.body/D07b/principle = disagree"
-    ]
+    "strength": "partial"
    },
    "SOC.01.192": {
     "claim": "Inherited practice has no binding claim where it subordinates women",
@@ -12570,15 +11045,9 @@
     ]
    },
    "SOC.02.251": {
-    "claim": "High: lasting family forms and customs carry tested know-how",
+    "shared": "long-lasting-practices",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "CU-01/Common/1 = strong"
-    ],
-    "oppose": [
-     "CU-01/Common/1 = none"
-    ]
+    "strength": "full"
    }
   }
  },
@@ -12807,18 +11276,12 @@
     ]
    },
    "SOC.04.361": {
-    "claim": "Any serious party should be able to compete for power.",
+    "shared": "parties-may-compete",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
-    "provisional": true,
-    "support": [
-     "S5a.a/Common/1 = open"
-    ],
-    "oppose": [
-     "S5a.a/Common/1 = monopoly|nominal"
-    ]
+    "provisional": true
    },
    "SOC.04.365": {
     "claim": "Everyone should have a fair chance, and gaps should be smaller.",
@@ -12858,15 +11321,9 @@
     ]
    },
    "SOC.04.367": {
-    "claim": "Firm rules on business for workers, consumers and the environment",
+    "shared": "broad-business-rules",
     "role": "common",
-    "strength": "partial",
-    "support": [
-     "EC-13/Common/1 = extensive"
-    ],
-    "oppose": [
-     "EC-13/Common/1 = fraud_only|none"
-    ]
+    "strength": "partial"
    },
    "SOC.04.368": {
     "claim": "Enforce competition; some want large firms broken up",
@@ -12881,16 +11338,9 @@
     ]
    },
    "SOC.04.370": {
-    "claim": "Markets, within public rules",
+    "shared": "markets-within-rules",
     "role": "common",
-    "strength": "full",
-    "support": [
-     "EC-08/Repair/main-endpoint-mechanism = market AND EC-13/Common/1 = extensive|harm|prevent"
-    ],
-    "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = association|plan",
-     "EC-13/Common/1 = none"
-    ]
+    "strength": "full"
    },
    "SOC.04.373": {
     "claim": "Women and men should have the same legal rights.",

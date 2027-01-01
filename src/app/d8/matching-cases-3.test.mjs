@@ -12,7 +12,7 @@ import { case2Questions } from '../../lib/d8/survey-questions.ts'
 import cards from './cases-3-cards.json' with { type: 'json' }
 import profileNotes from '../../../scripts/cases-3/profile-notes.json' with { type: 'json' }
 import tables from './reconcile-cases-3.json' with { type: 'json' }
-import unread from '../../../scripts/cases-3/feeds-nothing.json' with { type: 'json' }
+import unscored from '../../../scripts/cases-3/unscored.json' with { type: 'json' }
 import notes from './notes-cases-3.json' with { type: 'json' }
 import readings from './readings-cases-3.json' with { type: 'json' }
 import released from './genome-readings.json' with { type: 'json' }
@@ -403,6 +403,7 @@ test('every question feeds a rule, a position or a tension, apart from the liste
     ...Object.values(bands).flatMap(b => [b.slot, ...(b.cases ?? []).map(c => c.slot)]),
     ...readings.cases.flatMap(c => [c.p, c.c]), ...readings.prompts.flatMap(p => [p.l, p.r]),
   ])
+  const unread = unscored.private_note
   assert.deepEqual(Object.keys(Q).filter(slot => !read.has(slot)).sort(), [...unread.slots].sort())
   // Those still give the person a private sentence, so no question feeds nothing.
   for (const slot of unread.slots) assert.ok(cases3Notes[slot] || applicationTopics[slot] && !cutNotes.includes(slot), slot)
@@ -449,6 +450,15 @@ test('the faults the two reviews proved stay fixed, from the answers to the page
 test('on import limits, defense and some other reason is not defense alone', () => {
   const score = JSON.parse(execFileSync('python3', ['-c', "import json\nfrom d8_runtime import cases3\nprint(json.dumps([[e for e in cases3.score({'EC-18/Common/1': v})['AUTH.CL']['evidence'] if e['slot'] == 'EC-18/Common/1'] for v in (['strategic'], ['strategic', 'other'], ['other'])]))"], { maxBuffer: 2 ** 28 }).toString())
   assert.deepEqual(score.map(x => x.some(e => e.value > 0)), [true, false, false])
+})
+
+test('a box that counts only when ticked alone is still an open question beside another box', () => {
+  assert.deepEqual(catalog.rules['AUTH.CL']['ECON.02.571'].alone, { support: { 'EC-18/Common/1': ['strategic'] } })
+  const slot = 'EC-18/Common/1', base = JSON.parse(readFileSync('scripts/cases-3/holders.json', 'utf8'))['AUTH.CL']
+  const [alone, two, other, open] = shown([['strategic'], ['strategic', 'unfair'], ['strategic', 'other'], ['open']].map(v => ({ ...base, [slot]: v }))).map(r => r['AUTH.CL'])
+  for (const x of [alone, open]) assert.ok(!x.unsettled.includes('ECON.02.571') && !x.conflict?.slots.includes(slot), JSON.stringify(x.conflict))
+  for (const x of [two, other]) { assert.ok(x.unsettled.includes('ECON.02.571')); assert.ok(x.conflict.slots.includes(slot), JSON.stringify(x.conflict)) }
+  assert.deepEqual([alone, two, other, open].map(x => x.grade), ['full', 'qualified', 'qualified', 'full'])
 })
 
 test('the smallest example recorded for each profile gives a full match, and only the two findings have none', () => {

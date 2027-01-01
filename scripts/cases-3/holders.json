@@ -495,7 +495,6 @@
   "PH-07/D07k/continuity": "sa",
   "EC-01/Common/1/Detail": "working",
   "CU-01/D07h/presumption": "sa",
-  "EC-20/Common/1": "balanced",
   "CU-08/Common/1": "conditional",
   "CU-08/Common/1/Conditions": [
    "duties"
@@ -512,7 +511,8 @@
   "BE-03/Common/1": "strong",
   "BE-05/Common/1": "central",
   "BE-15/Common/1": "integration",
-  "S5a.a/Common/1": "open"
+  "S5a.a/Common/1": "open",
+  "EC-20/Common/1": "balanced"
  },
  "CULT.04": {
   "BE-05/Common/1": "central",

@@ -1,13 +1,15 @@
 """Build what the cases-3 scorer and the results page read from one table of profiles.
 
-    python3 scripts/cases-3/build_scorer.py            write d8_runtime/_cases3/tables.json and src/lib/d8/cases-3-catalog.json
+    python3 scripts/cases-3/build_scorer.py            write d8_runtime/_cases3/tables.json, src/lib/d8/cases-3-catalog.json
+                                                       and the list of contradictory pairs in src/app/d8/reconcile-cases-3.json
     python3 scripts/cases-3/build_scorer.py --check    fail if they are not what this script writes
 
-Sources: profiles.json (every belief and the answers that support or oppose it), headings.json (where the page shows a question
+Sources: profiles.json (every belief of every profile, with its role), beliefs.json (the sentence and the answers of each belief that
+two or more profiles hold; a profile points at one with "shared"), headings.json (where the page shows a question
 whose id does not say so), settings.json (how a full match is decided), and the bank. The step that looks across profiles has its
-own table, src/app/d8/reconcile-cases-3.json. The build stops on an answer that the survey does not have.
+own table, src/app/d8/reconcile-cases-3.json. In it only `incompatible` is written here, by pairs.py. The build stops on an answer that the survey does not have.
 
-How a line in profiles.json reads:
+How a line in profiles.json or beliefs.json reads:
     "A = x|y AND B = agree"   both answers are needed. Each line is one way on its own.
     "A != x"                  anything but x, and no answer as well
     "A = x!"                  on a checklist: that box and no other
@@ -18,10 +20,15 @@ from pathlib import Path
 import re
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import checks  # noqa: E402
+import pairs  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BUILT = ROOT / 'd8_runtime/_cases3/tables.json'
 CATALOG = ROOT / 'src/lib/d8/cases-3-catalog.json'
+ACROSS = ROOT / 'src/app/d8/reconcile-cases-3.json'
 SCALE = {'agree': ['a', 'sa'], 'disagree': ['d', 'sd']}
 
 
@@ -32,6 +39,27 @@ def need(condition, message):
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def written():
+    """profiles.json with every shared belief filled in from beliefs.json. Everything that reads profiles.json reads it through this."""
+    source, shared, used, seen = load(HERE / 'profiles.json'), load(HERE / 'beliefs.json'), set(), {}
+    for name, p in source.items():
+        for rule, b in p.get('beliefs', {}).items():
+            if 'shared' in b:
+                need(b['shared'] in shared, f'{rule} points at “{b["shared"]}”, which beliefs.json does not have')
+                need(not {'claim', 'support', 'oppose'} & set(b), f'{rule} is shared, so its sentence and answers belong in beliefs.json')
+                used.add(b['shared'])
+                p['beliefs'][rule] = {**shared[b['shared']], **b}
+            else:
+                need({'claim', 'support', 'oppose'} <= set(b), f'{rule} needs a sentence and answers, or “shared”')
+    need(used == set(shared), f'beliefs.json has beliefs that no profile holds: {sorted(set(shared) - used)}')
+    for name, p in source.items():
+        for rule, b in p.get('beliefs', {}).items():
+            key = b.get('shared'), name
+            same = seen.setdefault((tuple(b['support']), tuple(b['oppose'])), key)
+            need(same[0] == key[0] and (key[0] or same[1] == name), f'{rule} has exactly the answers of a belief of {same[1]}. Put it in beliefs.json once, and point both at it')
+    return source
 
 
 def parse(line, bank, where):
@@ -81,11 +109,21 @@ def compiled(source, bank, headings, mode):
 
 
 def catalog(source, tables):
-    """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give."""
+    """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give. `alone` names the boxes that
+    count only when no other box is ticked (“x!”), because the lines themselves name plain answers."""
     released = load(ROOT / 'src/lib/d8/catalog.json')
     mode, rules = tables['mode'], {}
     given = lambda lines: [[[s, sorted({c.rstrip('!') for c in codes})] for s, codes, *other in line if not other] for line in lines if not any(c[0] == '~' for _, codes, *_ in line for c in codes)]
     empty = lambda lines: [[[s, [c[1:] for c in codes]] for s, codes, *_ in line] for line in lines if any(c[0] == '~' for _, codes, *_ in line for c in codes)]
+    def alone(belief):
+        out = {}
+        for side in ('support', 'oppose'):
+            for line in belief[side]:
+                for slot, codes, *_ in line:
+                    for code in codes:
+                        if code[-1] == '!' and code[:-1] not in out.setdefault(side, {}).setdefault(slot, []):
+                            out[side][slot].append(code[:-1])
+        return {side: {slot: codes for slot, codes in slots.items() if codes} for side, slots in out.items() if any(slots.values())}
     for name in released['rules']:
         rules[name] = {}
         for rule, b in source[name]['beliefs'].items():
@@ -93,7 +131,7 @@ def catalog(source, tables):
             usual = b.get('kind') == 'application' and mode != 'minimum-three-defining'
             role = {'common': 'Typical', 'contrary': 'Contradictory'}.get(b['role']) or ('Typical' if usual else 'Core')
             rules[name][rule] = {'family': b.get('family', rule), 'claim': b['claim'], 'role': role, 'quality': b['strength'], 'tentative': b.get('provisional', False),
-                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), 'cases': [],
+                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), **({'alone': alone(t)} if alone(t) else {}), 'cases': [],
                                  **{k: b[k] for k in ('source',) if k in b}, **({'cites': b.get('cites', [])} if 'source' in b else {}), **({'defining': b['added']} if 'added' in b else {}),
                                  **({'kind': b['kind']} if 'kind' in b else {})}
             need(not empty(t['support']), f'{rule}: an empty box cannot support a belief')
@@ -101,11 +139,15 @@ def catalog(source, tables):
 
 
 def outputs():
-    source, bank = load(HERE / 'profiles.json'), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
+    source, bank = written(), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
     need(list(source) == list(load(ROOT / 'src/lib/d8/catalog.json')['rules']) or set(source) == set(load(ROOT / 'src/lib/d8/catalog.json')['rules']), 'profiles.json does not hold the same profiles as the released catalog')
     tables = compiled(source, bank, load(HERE / 'headings.json'), load(HERE / 'settings.json')['defining'])
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
-    return {BUILT: text(tables), CATALOG: text(catalog(source, tables))}
+    across = load(ACROSS)
+    across['incompatible'] = pairs.assembled(tables['profiles'], across, bank, need)
+    published = catalog(source, tables)
+    checks.run(tables, published, across, bank, need)
+    return {BUILT: text(tables), CATALOG: text(published), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n'}
 
 
 if __name__ == '__main__':
