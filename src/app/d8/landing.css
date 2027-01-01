@@ -21,10 +21,10 @@
    With a mouse nothing snaps, because snapping would pull single wheel steps back; a scene plus its change is longer than one flick. */
 .d8l{position:relative;--hold:65;--gap:50;--step:calc(var(--hold) + var(--gap));--u:1vh}
 @supports(height:1svh){.d8l{--u:1svh}}
-@media(hover:none) and (pointer:coarse){.d8l{--hold:10;--gap:66}}
+@media(hover:none) and (pointer:coarse){.d8l{--hold:10;--gap:58}}
 .d8l .stage{height:calc((100 + 5*var(--step) + var(--hold))*var(--u))}
 /* Snap points for touch. snap-stop holds a fling at the next scene. Scenes sit further apart than a thumb travels, or the
-   drag alone would pass one; the halfway points catch a gentle swipe so it is carried on instead of pulled back.
+   drag alone would pass one; the points between catch a gentle swipe so it is carried on instead of pulled back.
    The last area covers the rest of the page, so nothing pulls back there. */
 .d8l .snaps{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .d8l .snaps i{position:absolute;left:0;width:1px;height:1px;top:calc((var(--at)*var(--step) + var(--hold)/2)*var(--u));scroll-snap-align:start;scroll-snap-stop:always}
