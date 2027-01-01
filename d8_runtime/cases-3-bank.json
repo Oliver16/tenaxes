@@ -17660,6 +17660,170 @@
     "other": "Something else"
    },
    "exclusive": []
+  },
+  "NEW/sunday-closing": {
+   "slot": "NEW/sunday-closing",
+   "lead": "For many years, laws in most states kept stores closed on Sundays so that families could rest and worship. Most of those laws are gone.",
+   "stem": "What should your state do?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "bring_back",
+    "local",
+    "leave",
+    "other"
+   ],
+   "options": {
+    "bring_back": "Bring the old laws back",
+    "local": "Let each town decide",
+    "leave": "Leave things as they are",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/older-life-cost": {
+   "slot": "NEW/older-life-cost",
+   "lead": "Suppose a community could return to the way of life it had a few generations ago, with close families, shared worship and work near home. People would have fewer choices about jobs, travel and how to live.",
+   "stem": "Would the change be worth it?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "yes",
+    "partly",
+    "no",
+    "other"
+   ],
+   "options": {
+    "yes": "Yes",
+    "partly": "Only for some parts of that life",
+    "no": "No",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/leaving-religion": {
+   "slot": "NEW/leaving-religion",
+   "lead": "In some countries a person can be put to death for leaving the national religion, and most people there approve.",
+   "stem": "Is it wrong to do this there?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "wrong",
+    "theirs",
+    "fine",
+    "other"
+   ],
+   "options": {
+    "wrong": "Yes. It is wrong there too, whatever most people think",
+    "theirs": "It would be wrong here, but what is right there is up to them",
+    "fine": "No, it is not wrong",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/bribe-abroad": {
+   "slot": "NEW/bribe-abroad",
+   "lead": "An American engineer is building a bridge in a country where officials expect bribes and people see that as normal. If she refuses to pay, she will lose the project.",
+   "stem": "Would it be wrong for her to pay?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "wrong",
+    "custom",
+    "harm",
+    "other"
+   ],
+   "options": {
+    "wrong": "Yes. Paying a bribe is wrong wherever it happens",
+    "custom": "No. It is not wrong where people accept it",
+    "harm": "It depends on whether anyone gets hurt",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/judge-other-societies": {
+   "slot": "NEW/judge-other-societies",
+   "lead": null,
+   "stem": "When two societies disagree about what is right, neither of them can be mistaken.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "exclusive": []
+  },
+  "NEW/one-thing-behind": {
+   "slot": "NEW/one-thing-behind",
+   "lead": null,
+   "stem": "Freedom, love, knowledge and fairness are all worth having for the same reason in the end.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "exclusive": []
+  },
+  "NEW/library-or-crossing": {
+   "slot": "NEW/library-or-crossing",
+   "lead": "A town can pay for a new library or a safer road crossing, but not both.",
+   "stem": "What should the council ask?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "one",
+    "several",
+    "votes",
+    "other"
+   ],
+   "options": {
+    "one": "Which one does more for the single thing that matters in the end, such as people’s well-being",
+    "several": "How much learning and safety each matter, since no single measure covers both",
+    "votes": "Which one most residents want",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/unfair-but-happier": {
+   "slot": "NEW/unfair-but-happier",
+   "lead": "A new rule would make the people of a town better off overall, but it would treat a few of them unfairly.",
+   "stem": "Is the unfairness a loss of its own?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "separate",
+    "through",
+    "only_fair",
+    "other"
+   ],
+   "options": {
+    "separate": "Yes, even if no one ends up worse off",
+    "through": "Only if it leaves people worse off",
+    "only_fair": "Fairness is the one thing that matters here",
+    "other": "Something else"
+   },
+   "exclusive": []
   }
  },
  "children": {
@@ -18641,6 +18805,14 @@
   "NEW/nuclear-subsidy",
   "NEW/workers-on-board",
   "NEW/who-draws-districts",
-  "NEW/ar15"
+  "NEW/ar15",
+  "NEW/sunday-closing",
+  "NEW/older-life-cost",
+  "NEW/leaving-religion",
+  "NEW/bribe-abroad",
+  "NEW/judge-other-societies",
+  "NEW/one-thing-behind",
+  "NEW/library-or-crossing",
+  "NEW/unfair-but-happier"
  ]
 }
