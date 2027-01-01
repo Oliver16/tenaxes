@@ -9,7 +9,7 @@ const source = path => readFileSync(new URL(`../app${path === '/' ? '' : path}/p
 test('every public page has its own title, description and address for search engines', () => {
   const titles = new Set(), descriptions = new Set()
   for (const path of PUBLIC_PAGES) {
-    const s = source(path).replaceAll('${BANDS}', BANDS), call = s.match(/export const metadata = page\('([^']+)',\s*['`]([^'`]+)['`],\s*(?:['`]([^'`]+)['`]|description)\)/)
+    const s = source(path).replaceAll('${BANDS}', BANDS).replaceAll('${profiles}', '83'), call = s.match(/export const metadata = page\('([^']+)',\s*['`]([^'`]+)['`],\s*(?:['`]([^'`]+)['`]|description)\)/)
     assert.ok(call, path)
     const [, at, title] = call, description = call[3] ?? s.match(/const description = ['`]([^'`]+)['`]/)[1]
     assert.equal(at, path)
