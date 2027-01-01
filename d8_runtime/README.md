@@ -12,15 +12,16 @@ The reproducible builder scripts/package-d8.py projects functions and model tabl
 
 ## The cases-3 scorer
 
-`_cases3/` is a second copy of the scorer with the cases-3 rules. `scripts/cases-3/build_scorer.py` writes it, and `src/lib/d8/cases-3-catalog.json`, from `_frozen/`, `cases-3-bank.json` and four files beside the script:
+`_cases3/` is a scorer of its own. It shares no code with `_frozen/`, which is never edited, and the released editions never load it. `export89.py` scores, `answers.py` says which answers take no position, and `tables.json` holds the rules. The step that looks across profiles is `src/app/d8/reconcile.ts` with `reconcile-cases-3.json`.
 
-| File | Holds |
+Every rule is in one file, and nothing is written in code for one profile:
+
+| File in `scripts/cases-3` | Holds |
 |---|---|
-| `rules.txt` | Every rule that changed and the 25 new typical beliefs, with the card behind each |
-| `checks.py` | Every change to code, with the exact old text and the card |
-| `older.py` | What the hand-written checks see when a question has new answers. No rule reads it |
-| `scorer_slots.py` | The seven rows of the ownership grid |
+| `profiles.json` | Each profile, its beliefs, and the answers that support or oppose each one. `review` names the approved card |
+| `headings.json` | The heading a question is shown under, when its id does not say so |
+| `settings.json` | How a full match is decided |
 
-Run it after a change to any of them, or to the bank. It stops if a rule reads an answer the survey does not have. `--check` fails if the package is out of date, and `--empty FOLDER` builds a copy with no change at all. `_frozen/` is never edited, and the released editions never load `_cases3/`.
+After a change, run `build_scorer.py`, `holders.py` and `profile_rules.py`, in that order. The first writes `tables.json` and `src/lib/d8/cases-3-catalog.json`, and stops if a rule reads an answer the survey does not have. The second finds a sincere holder and the smallest full match for each view. The third writes every rule in words to `profile-rules.json`. Scoring one survey takes about 3 milliseconds.
 
-`cases3.py` has `schema`, `apart`, `scorer`, `validate` and `score`. `cases-3-golden.json.gz` holds 577 synthetic surveys with the scores 08.9 and cases-2 gave them on `main` at 834b29d. `cases-3-opposed.json.gz` holds the seven surveys that showed the engine fault. Both are synthetic.
+`cases3.py` has `schema`, `apart`, `scorer`, `validate` and `score`. `cases-3-golden.json.gz` holds 577 synthetic surveys with the scores 08.9 and cases-2 gave them on `main` at 834b29d. `cases-3-opposed.json.gz` holds the seven surveys that showed the engine fault of cases-2. Both are synthetic.
