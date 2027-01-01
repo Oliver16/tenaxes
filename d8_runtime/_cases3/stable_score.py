@@ -59,7 +59,7 @@ def score(p,a,order=None,explain=False,*,newkeys=newkeys,caps=caps):
         if v is not None and v<1:
             if x['role']=='Core':
                 (weak if x['tentative'] or x['quality']!='full' else direct).append(i)
-            if v>0:flags.append(i)
+            if v>0 and x['role']=='Core':flags.append(i)
     c,cc,cp,used,ct=aggregate(tiers['Core'],seen,set(),newkeys)
     t,tc,tp,extra,tt=aggregate(tiers['Typical'],seen,used,newkeys)
     # Only supported typical beliefs count toward the quarter a tradition needs.

@@ -163,12 +163,28 @@ PATCHES = [
      "  if z.get('breadth') and z.get('wider',1)<.5:return remain()\n", 'blind test', 'The same for the common beliefs of a tradition.'),
     ('release.py', "tick(77,'1') and isof(81,'24'):", "tick(77,'1') and isof(81,'4'):", 'blind test',
      'Leaving care and schooling to mutual-aid groups goes against a defining belief of Progressivism.'),
+    # ---- After the independent review.
+    ('stable_score.py', "            if v>0:flags.append(i)\n", "            if v>0 and x['role']=='Core':flags.append(i)\n",
+     'review C1a', 'A common belief that is half supported no longer costs more than one that is rejected.'),
+    ('candidate.py', "   if v>0:flags.append(i)\n", "   if v>0 and role=='Core':flags.append(i)\n", 'review C1a', 'The same.'),
+    ('candidate.py', "else [(41,['a','sa']),(42,['d','sd']),(388,['d','sd'])])", "else [(41,['a','sa']),(42,['d','sd'])])",
+     'review C2', 'Only an explicit claim of unequal worth or unequal voting rights by race is a finding. The question on police protection is not.'),
+    ('rc3.py', " if p=='CULT.02' and a.old.get('CU-01/D07b/main-reason') in ('knowledge','unity','loyalty'):\n"
+     "  return limited('Recognizes constitutional safeguards but gives a different primary reason for retaining institutions.')\n", '',
+     'review S6', '“They carry lessons tested over time” is the classic conservative reason.'),
+    ('release.py', " if p=='AUTH.INT' and isof(673,'12') and (isof(673,'2') or yes(672) or no(668)):", " if p=='AUTH.INT' and isof(673,'1') and (yes(672) or no(668)):",
+     'review S8', '“Except when a vital national interest is at stake” keeps a veto. It counts for National sovereignty only.'),
     ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
      " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
      " # Populism: all three defining beliefs supported is a full match.\n"
      " q=out['AUTH.POP']\n"
      " if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'\n"
-     " return out", 'blind test', 'It was capped at a narrow finding.'),
+     " # Below a match there is one question: is any defining belief supported? The checks above act on would-be matches\n"
+     " # only, so without this a further rejection could lift \"not a match\" to \"shared beliefs\".\n"
+     " for z in out.values():\n"
+     "  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:\n"
+     "   z['grade']='shared' if z['split']['support'] else 'hidden'\n"
+     " return out", 'blind test, review C1d', 'It was capped at a narrow finding.'),
 
     # ---- Text that was stored with the wrong character set.
 ]

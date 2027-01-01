@@ -245,6 +245,10 @@ def change_model(model):
         if rule not in CONDITIONAL:
             final[rule] = {**sides, **extra}
     model['cases3.final'], model['cases3.dedicated'] = final, dedicated
+    # What opens each follow-up, so the scorer itself can leave out an answer the survey had closed.
+    listed = json.loads((RUNTIME / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+    model['cases3.when'] = {slot: [[[test['id'], list(test['values'])] for test in group] for group in q['when']] for slot, q in listed.items() if q.get('when')}
+    model['cases3.sources'] = {slot: q['endorsedFrom'] for slot, q in listed.items() if q.get('endorsedFrom')}
 
     # Rules that nobody rewrote still read the old agree scale and checklist of owners. W-owners: every one reads the grid.
     for row in [row for table in tables for row in table.values()] + [row for _, row in model['repair07.direct'].values()]:

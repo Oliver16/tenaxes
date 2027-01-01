@@ -516,6 +516,42 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/Common/1",
+      "codes": [
+       "nominal"
+      ]
+     }
+    ],
+    "note": "You would let other parties run under rules that keep the party in power.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.b/Common/1",
+      "codes": [
+       "closed"
+      ]
+     }
+    ],
+    "note": "You would let the party in power make sure it always wins.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.c/Common/1",
+      "codes": [
+       "block"
+      ]
+     }
+    ],
+    "note": "You would let the government stay in power after it loses an election.",
+    "round": "r3"
    }
   ],
   "AUTH.EA": [
@@ -4188,19 +4224,6 @@
     "note": "You say going outside the constitution to replace a fairly elected government could be justified."
    }
   ],
-  "AUTH.DD": [
-   {
-    "all": [
-     {
-      "slot": "G5.a/D07i/regular",
-      "codes": [
-       "revisable"
-      ]
-     }
-    ],
-    "note": "You would let Congress pass a new version of a law that voters rejected."
-   }
-  ],
   "AUTH.EA": [
    {
     "all": [
@@ -6226,6 +6249,26 @@
     "note": "You say that protecting nature matters little or not at all in your politics.",
     "round": "r3"
    }
+  ],
+  "AUTH.DD": [
+   {
+    "all": [
+     {
+      "slot": "G5.a/Common/1",
+      "codes": [
+       "concurrent"
+      ]
+     },
+     {
+      "slot": "G5.a/D07i/regular",
+      "codes": [
+       "revisable"
+      ]
+     }
+    ],
+    "note": "Voters and legislators must both approve, and you would let Congress pass a new version of a law that voters rejected.",
+    "round": "r3"
+   }
   ]
  },
  "confirm": {
@@ -7265,227 +7308,582 @@
  "deciding": {
   "AUTH.ABS": [
    [
-    "S5b.c/Common/1"
+    {
+     "slot": "S5b.c/Common/1",
+     "codes": [
+      "final"
+     ]
+    }
    ],
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "restricted",
+      "nominal",
+      "monopoly"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "nominal",
+      "no",
+      "nonparty",
+      "none"
+     ]
+    }
    ]
   ],
   "AUTH.AUTH": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "nominal",
+      "monopoly"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "nominal",
+      "no",
+      "none"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "hard_to_beat",
+      "closed"
+     ]
+    }
    ],
    [
-    "S5a.c/Common/1"
+    {
+     "slot": "S5a.c/Common/1",
+     "codes": [
+      "veto",
+      "block"
+     ]
+    }
    ]
   ],
   "AUTH.CD": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "AUTH.CON": [
    [
-    "S5b.a/D07b/ruler-limits",
-    "S5b.a/Common/1"
+    {
+     "slot": "S5b.a/D07b/ruler-limits",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    },
+    {
+     "slot": "S5b.a/Common/1",
+     "codes": [
+      "binding",
+      "partial"
+     ]
+    }
    ],
    [
-    "S5b.c/Common/1"
+    {
+     "slot": "S5b.c/Common/1",
+     "codes": [
+      "ceremonial",
+      "bounded",
+      "none"
+     ]
+    }
    ]
   ],
   "AUTH.DD": [
    [
-    "G5.a/Common/1"
+    {
+     "slot": "G5.a/Common/1",
+     "codes": [
+      "binding",
+      "concurrent"
+     ]
+    }
    ]
   ],
   "AUTH.EA": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open",
+      "restricted",
+      "nominal"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "nominal"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "hard_to_beat",
+      "closed"
+     ]
+    }
    ],
    [
-    "S5a.c/Common/1"
+    {
+     "slot": "S5a.c/Common/1",
+     "codes": [
+      "veto",
+      "block"
+     ]
+    }
    ]
   ],
   "AUTH.HUM": [
    [
-    "W2b.a/Common/1"
+    {
+     "slot": "W2b.a/Common/1",
+     "codes": [
+      "a",
+      "sa"
+     ]
+    }
    ]
   ],
   "AUTH.LL": [
    [
-    "S4.a/Common/1"
+    {
+     "slot": "S4.a/Common/1",
+     "codes": [
+      "relevant",
+      "rejected"
+     ]
+    }
    ],
    [
-    "S4.b/Common/1"
+    {
+     "slot": "S4.b/Common/1",
+     "codes": [
+      "sufficient",
+      "relevant",
+      "rejected"
+     ]
+    }
    ]
   ],
   "AUTH.MIN": [
    [
-    "S1.f/Common/1"
+    {
+     "slot": "S1.f/Common/1",
+     "codes": [
+      "protection_only",
+      "exceptions"
+     ]
+    }
    ]
   ],
   "AUTH.MOR": [
    [
-    "S4.b/Common/1"
+    {
+     "slot": "S4.b/Common/1",
+     "codes": [
+      "sufficient"
+     ]
+    }
    ]
   ],
   "AUTH.OP": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "monopoly"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "AUTH.PA": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "AUTH.PAT": [
    [
-    "S4.a/Common/1"
+    {
+     "slot": "S4.a/Common/1",
+     "codes": [
+      "sufficient"
+     ]
+    }
    ]
   ],
   "AUTH.RD": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ],
    [
-    "S5a.c/Common/1"
+    {
+     "slot": "S5a.c/Common/1",
+     "codes": [
+      "transfer"
+     ]
+    }
    ],
    [
-    "G5.a/Common/1"
+    {
+     "slot": "G5.a/Common/1",
+     "codes": [
+      "some_binding",
+      "advisory",
+      "representatives"
+     ]
+    }
    ]
   ],
   "AUTH.RES": [
    [
-    "W2b.c/P87/purposes"
+    {
+     "slot": "W2b.c/P87/purposes",
+     "codes": [
+      "never",
+      "us_only",
+      "allies"
+     ]
+    }
    ]
   ],
   "AUTH.RL": [
    [
-    "S4.a/Common/1"
+    {
+     "slot": "S4.a/Common/1",
+     "codes": [
+      "relevant",
+      "rejected"
+     ]
+    }
    ],
    [
-    "S4.b/Common/1"
+    {
+     "slot": "S4.b/Common/1",
+     "codes": [
+      "rejected"
+     ]
+    }
    ]
   ],
   "AUTH.THEO": [
    [
-    "C3b.a/Common/1"
+    {
+     "slot": "C3b.a/Common/1",
+     "codes": [
+      "religious"
+     ]
+    }
    ],
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "yes",
+      "other"
+     ]
+    }
    ]
   ],
   "CULT.02": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "CULT.05": [
    [
-    "BE-13/Common/1"
+    {
+     "slot": "BE-13/Common/1",
+     "codes": [
+      "irrelevant",
+      "helpful"
+     ]
+    }
    ]
   ],
   "CULT.06": [
    [
-    "BE-13/Common/1"
+    {
+     "slot": "BE-13/Common/1",
+     "codes": [
+      "helpful",
+      "necessary"
+     ]
+    }
    ]
   ],
   "CULT.07": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "ECON.03": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "ECON.04": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "ECON.06": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.07": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.10": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.11": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.12": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.13": [
    [
-    "S1.c/D08/state"
+    {
+     "slot": "S1.c/D08/state",
+     "codes": [
+      "no"
+     ]
+    }
    ]
   ],
   "ECON.17": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ],
   "SOC.04": [
    [
-    "S5a.a/Common/1",
-    "S5a.a/D08b/rivals"
+    {
+     "slot": "S5a.a/Common/1",
+     "codes": [
+      "open"
+     ]
+    },
+    {
+     "slot": "S5a.a/D08b/rivals",
+     "codes": [
+      "yes",
+      "nonparty"
+     ]
+    }
    ],
    [
-    "S5a.b/Common/1"
+    {
+     "slot": "S5a.b/Common/1",
+     "codes": [
+      "fair"
+     ]
+    }
    ]
   ]
  },
@@ -7796,14 +8194,6 @@
   ],
   [
    "AUTH.CD",
-   "AUTH.EA",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.CD",
    "AUTH.FAS",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
@@ -7888,14 +8278,6 @@
    "They disagree on whether one movement should be guaranteed the leading role.",
    [
     "S5a.e/Common/1"
-   ]
-  ],
-  [
-   "AUTH.CL",
-   "AUTH.EA",
-   "They disagree on whether voters should be able to replace the people in power.",
-   [
-    "S5a.c/Common/1"
    ]
   ],
   [
@@ -8115,118 +8497,6 @@
    ]
   ],
   [
-   "AUTH.EA",
-   "AUTH.OP",
-   "One lets several parties run for office. The other lets only one.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "AUTH.PA",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "AUTH.RD",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "AUTH.SL",
-   "They disagree on whether voters should be able to replace the people in power.",
-   [
-    "S5a.c/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "CULT.02",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "CULT.07",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.03",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.10",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.11",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.12",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.13",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "ECON.17",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.EA",
-   "SOC.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
    "AUTH.FAS",
    "AUTH.LL",
    "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
@@ -8397,14 +8667,6 @@
   [
    "AUTH.FAS",
    "OUT.01",
-   "They disagree on whether voters should be able to replace the people in power.",
-   [
-    "S5a.c/Common/1"
-   ]
-  ],
-  [
-   "AUTH.FAS",
-   "SOC.03",
    "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
@@ -8788,14 +9050,6 @@
   ],
   [
    "AUTH.OP",
-   "SOC.03",
-   "They disagree on whether voters should be able to replace the people in power.",
-   [
-    "S5a.c/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
    "SOC.04",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
@@ -9008,46 +9262,6 @@
    "They disagree on who should set the country’s goals.",
    [
     "G4a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.RAC",
-   "CULT.05",
-   "They disagree on whether some races rank above others.",
-   [
-    "C4a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.RAC",
-   "CULT.07",
-   "They disagree on whether some races rank above others.",
-   [
-    "C4a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.RAC",
-   "CULT.09",
-   "They disagree on whether some races rank above others.",
-   [
-    "C4a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.RAC",
-   "CULT.10",
-   "They disagree on whether some races rank above others.",
-   [
-    "C4a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.RAC",
-   "SOC.04",
-   "They disagree on whether some races rank above others.",
-   [
-    "C4a.a/Common/1"
    ]
   ],
   [
@@ -9264,14 +9478,6 @@
    "One wants no government that can force people to obey. The other gives government lasting duties.",
    [
     "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.TEC",
-   "SOC.03",
-   "They disagree on who should set the country’s goals.",
-   [
-    "G4a.a/Common/1"
    ]
   ],
   [
@@ -9651,14 +9857,6 @@
    ]
   ],
   [
-   "CULT.05",
-   "SOC.03",
-   "They disagree on who may stay in the country for good.",
-   [
-    "BE-11/Common/2"
-   ]
-  ],
-  [
    "CULT.06",
    "CULT.07",
    "One says belonging to the nation depends mainly on ancestry. The other opens it to people of any ancestry.",
@@ -9672,22 +9870,6 @@
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
     "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "CULT.09",
-   "SOC.03",
-   "They disagree on whether fellow citizens come before everyone else.",
-   [
-    "BE-03/Common/1"
-   ]
-  ],
-  [
-   "CULT.10",
-   "SOC.03",
-   "They disagree on whether newcomers should give up their customs.",
-   [
-    "BE-15/Common/1"
    ]
   ],
   [
@@ -10108,14 +10290,6 @@
   ],
   [
    "ECON.08",
-   "SOC.03",
-   "They disagree on whether one movement should be guaranteed the leading role.",
-   [
-    "S5a.e/Common/1"
-   ]
-  ],
-  [
-   "ECON.08",
    "SOC.04",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
@@ -10477,25 +10651,13 @@
   ]
  ],
  "noSide": {
-  "G5.a/Common/1": [
-   "other"
-  ],
-  "S1.f/Common/1": [
-   "different"
-  ],
-  "S5a.a/Common/1": [
-   "other"
-  ],
-  "S5a.a/D08b/rivals": [
-   "other"
-  ],
-  "W2b.c/P87/purposes": [
-   "other"
-  ],
   "S5b.d.appointments/Common/1": [
    "other"
   ],
   "PH-02/Common/1": [
+   "other"
+  ],
+  "W2b.c/P87/purposes": [
    "other"
   ],
   "S1.a/Clarify/1": [
@@ -10540,5 +10702,9 @@
   "EC-10/D07g/priority": [
    "other"
   ]
- }
+ },
+ "findings": [
+  "AUTH.RAC",
+  "AUTH.EA"
+ ]
 }

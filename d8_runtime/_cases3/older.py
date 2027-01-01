@@ -73,8 +73,31 @@ def quiet(a):
             value = [v for v in value if v not in none] or 'skip'
         elif value in none:
             value = 'skip'
-        out[slot] = value
+        # No answer, "not sure", a skip and an answer without a position are one and the same from here on.
+        if value not in ('skip', 'unsure'):
+            out[slot] = value
     return out
+
+
+def offered(a, when, sources):
+    """The answers without the follow-ups that the survey closed for this person. A follow-up whose opening question is not
+    in the answers at all is kept, because then nobody can tell."""
+    def meets(slot, codes):
+        value = a.get(slot)
+        given = value if isinstance(value, list) else [] if value in ('skip', 'unsure') else [value]
+        return not set(given) & set(codes[1:]) if codes[0] == '$unless' else bool(set(given) & set(codes))
+
+    while True:
+        shut = [s for s in a if s in when and all(t in a for group in when[s] for t, _ in group)
+                and not any(all(meets(t, codes) for t, codes in group) for group in when[s])]
+        if not shut:
+            break
+        a = {s: v for s, v in a.items() if s not in shut}
+    for slot, source in sources.items():
+        if isinstance(a.get(slot), list):
+            kept = [c for c in a[slot] if source.get(c) not in a or a[source[c]] in ('a', 'sa')]
+            a = {**a, slot: kept or 'skip'}
+    return a
 
 
 # slot -> {new answer: older answer}. An answer that is not listed stands for itself.
@@ -177,9 +200,15 @@ def older(a):
     return out
 
 
+from ._model import TABLES
+WHEN = TABLES['cases3.when']
+SOURCES = TABLES['cases3.sources']
+
+
 class Answers(dict):
     """Cases-3 answers, with the view that hand-written checks read."""
 
     def __init__(self, answers):
-        super().__init__(quiet(answers))
-        self.old = older(self)
+        super().__init__(quiet(offered(answers, WHEN, SOURCES)))
+        # An older answer of "neither" is no answer either, so no check can read it as half a step toward a view.
+        self.old = {slot: value for slot, value in older(self).items() if value not in (NEITHER, 'skip', 'unsure')}

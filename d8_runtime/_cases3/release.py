@@ -91,7 +91,7 @@ def score(p,a,b=None,z=None,explain=True):
    return shared('Occasional binding votes alone do not establish regular use.',488)
  if p=='AUTH.SOV' and isof(673,'2') and (yes(670) or yes(672)):
   return limited('A national veto is reserved for vital interests within an agreement.',670,672,673)
- if p=='AUTH.INT' and isof(673,'12') and (isof(673,'2') or yes(672) or no(668)):
+ if p=='AUTH.INT' and isof(673,'1') and (yes(672) or no(668)):
   return limited('Delegated decisions can bind a losing member. Trade or vital interests limit the commitment.',668,670,672,673)
  # 08.2. Evaluate the allocation of profit separately from permission for passive income.
  if p=='ECON.01' and show:

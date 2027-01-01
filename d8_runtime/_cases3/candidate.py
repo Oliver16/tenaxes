@@ -88,7 +88,7 @@ def observe(a,j):return a.get(B[j]['slot'])
 
 def score(p,a):
  if p in ('OUT.09','AUTH.RAC'):
-  tests=([(174,['deep','replace']),(176,['reform','replace'])] if p=='OUT.09' else [(41,['a','sa']),(42,['d','sd']),(388,['d','sd'])])
+  tests=([(174,['deep','replace']),(176,['reform','replace'])] if p=='OUT.09' else [(41,['a','sa']),(42,['d','sd'])])
   signals=[B[j]['slot'] for j,vs in tests if observe(a,j) in vs]
   return dict(base=bool(signals),show=bool(signals),label='specific finding' if signals else 'no finding',signals=signals)
  direct=[];weak=[];flags=[];seen={};groups={'Core':{},'Typical':{}}
@@ -100,7 +100,7 @@ def score(p,a):
   if v!=None and v<1:
    if role=='Core':
     (weak if x['tentative'] or x['quality']!='full' else direct).append(i)
-   if v>0:flags.append(i)
+   if v>0 and role=='Core':flags.append(i)
   key=(x['positive'],x['negative']) if x['positive'] else i
   w={'full':1,'partial':.5,'none':0}[x['quality']]
   if key not in groups[role] or groups[role][key][0]<w:groups[role][key]=(w,v,s,i)

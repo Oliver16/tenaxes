@@ -1372,11 +1372,11 @@ AUTH.7 | blind test | A system with no national elections and a ruler who has th
 - S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
 
 ECON.01.515 | blind test | “Whoever people freely choose” is the accurate answer for many supporters of free markets. It counts with being glad of outside owners, markets, and profits that go mostly to owners.
-+ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|allow_not|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
 - EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban
 
 ECON.02.552 | blind test | The same.
-+ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|allow_not|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
 - EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban
 
 ECON.12.1005 | blind test | “Allow it, though I’d rather not see it” is not acceptance of investor ownership.
@@ -1394,3 +1394,7 @@ ECON.16.1170 | blind test | Help open to every industry does not steer any of th
 OUT.05.395 | blind test | Care for later users is the harder half. Use that goes on already serves people now, and an unticked box is not a rejection.
 + EN-05/Common/1=future
 - EN-05/Common/1=none
+
+CULT.02.376 | 1, blind test | “Allow it, though I’d rather not see it” is permission, not a wish for investor ownership.
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|glad
+- EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban

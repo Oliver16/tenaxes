@@ -14,4 +14,9 @@ def evaluate89(a):
  # Populism: all three defining beliefs supported is a full match.
  q=out['AUTH.POP']
  if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'
+ # Below a match there is one question: is any defining belief supported? The checks above act on would-be matches
+ # only, so without this a further rejection could lift "not a match" to "shared beliefs".
+ for z in out.values():
+  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:
+   z['grade']='shared' if z['split']['support'] else 'hidden'
  return out
