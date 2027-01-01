@@ -4750,7 +4750,6 @@
     "note": "You would have government make sure a struggling family still has things like routine medical care, child care or a home."
    }
   ],
-  "AUTH.SEC": [],
   "AUTH.SL": [
    {
     "all": [
@@ -7047,6 +7046,19 @@
    }
   ],
   "CULT.08": [
+   {
+    "all": [
+     {
+      "slot": "BE-01/Common/2",
+      "codes": [
+       "inherited",
+       "both"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say that ties you grew up with shaped your sense of where you belong, at least as much as ties you chose.",
+    "round": "r3"
+   },
    {
     "all": [
      {

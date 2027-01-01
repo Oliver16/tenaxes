@@ -161,6 +161,8 @@ PATCHES = [
      "  if (weak|missing)-set(permit):return remain()\n"
      "  # Nor does it pass over common beliefs that are mostly opposed. The general rule asks for at least half.\n"
      "  if z.get('breadth') and z.get('wider',1)<.5:return remain()\n", 'blind test', 'The same for the common beliefs of a tradition.'),
+    ('release.py', "tick(77,'1') and isof(81,'24'):", "tick(77,'1') and isof(81,'4'):", 'blind test',
+     'Leaving care and schooling to mutual-aid groups goes against a defining belief of Progressivism.'),
     ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
      " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
      " # Populism: all three defining beliefs supported is a full match.\n"

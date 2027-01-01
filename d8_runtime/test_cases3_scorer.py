@@ -224,13 +224,34 @@ class Behavior(unittest.TestCase):
         self.assertEqual([read('a', 'd'), read('d', 'a'), read('sd', 'd'), read('d', 'skip'), read('d', 'n'), read('n', 'n')],
                          ['a', 'a', 'd', 'n', 'n', 'n'])
 
+    def test_checks_that_shut_out_holders_are_fixed(self):
+        # Silencing only the other side counts for restricting dissent. Letting both sides speak counts against it.
+        slots = ('P7a', 'P7b')
+        from ._cases3.stable_score import newkeys
+        from ._cases3.candidate import evidence
+        read = lambda *said: evidence(newkeys['AUTH.9'], {'S2.a/Common/1': 'content', **dict(zip(slots, said))})[0]
+        self.assertEqual([read('sa', 'd'), read('d', 'sa')], [1, 1])
+        self.assertLess(evidence(newkeys['AUTH.9'], {'S2.a/Common/1': 'protect', 'P7a': 'sa', 'P7b': 'a'})[0], .5)
+        # Stronger restorative answers are not weaker.
+        repair = {'O5.b/Common/1': 'own_aim', 'O5.a/Common/2': 'sd'}
+        for owner in ('voluntary', 'decides'):
+            for offender in ('voluntary', 'required'):
+                self.assertEqual(cases3.score({**repair, 'O5.c/Common/1': owner, 'O5.c/Clarify/1': offender})['AUTH.REST']['grade'], 'full', (owner, offender))
+        # All three defining beliefs make Populism a full match, and two do not.
+        people = {'G6.a/Common/1': 'sa', 'G6.a/Common/2': 'sa', 'G6.a/Common/3': 'sa', 'G6.b/D07b/one-will': 'sa', 'G6.c/D07e/will': 'sa'}
+        self.assertEqual(cases3.score(people)['AUTH.POP']['grade'], 'full')
+        self.assertNotEqual(cases3.score({**people, 'G6.c/D07e/will': 'skip'})['AUTH.POP']['grade'], 'full')
+
     def test_ownership_rows_read_ban_against_any_allow(self):
         from ._cases3.older import older
         row = 'EC-01/Common/1'
         self.assertEqual([older({row: c})[row] for c in ('ban', 'allow_not', 'allow', 'glad', 'unsure')], ['d', 'a', 'a', 'a', 'unsure'])
         base = random_survey(7)
         same = [cases3.score({**base, row: c}) for c in ('allow_not', 'allow')]
-        self.assertEqual(text(same[0]), text(same[1]))
+        # Only Mutualism tells them apart: putting up with outside owners is not accepting them.
+        for p in same[0]:
+            if p != 'ECON.12':
+                self.assertEqual(text(same[0][p]), text(same[1][p]), p)
         from ._cases3._model import TABLES
         common = [terms for terms in TABLES['rc3.base']['ECON.11.965']['expr'][0] if any(slot == 'NEW/owners-common' for slot, _ in terms)]
         self.assertEqual([codes for terms in common for slot, codes in terms if slot == 'NEW/owners-common'], [{'glad'}])

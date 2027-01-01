@@ -149,7 +149,7 @@ def score(p,a,b=None,z=None,explain=True):
  if p=='SOC.01' and yes(456,457) and isof(421,'12') and not tick(422,'3') and yes(433):
   if isof(421,'1') or (b.get(422) and set(b[422])<={'1','2'}):
    return limited('Opposes subordination and supports family autonomy. Named exceptions or wider positions limit the match.',421,422,433,456,457,permit=['SOC.01.177'])
- if p=='SOC.04' and democracy and isof(421,'1') and yes(68,70,336) and no(335) and tick(77,'1') and isof(81,'24'):
+ if p=='SOC.04' and democracy and isof(421,'1') and yes(68,70,336) and no(335) and tick(77,'1') and isof(81,'4'):
   return limited('Public provision is one guarantee, but government does not have sole priority.',68,70,77,81,336,421,permit=['SOC.04.366'])
  if p=='SOC.02' and isof(374,'23') and yes(370,372) and isof(380,'45') and not no(319):
   return limited('Family policy has an independent secular rationale. The wider case for enforcement is incomplete.',370,372,374,380,319)
