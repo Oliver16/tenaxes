@@ -435,6 +435,13 @@ test('the other two ways to decide a full match: what is required, what lowers i
   assert.match(run('irreducible-plus-evidence', against).policy, /^You disagree with a belief that most holders share: “/)
   const need = { ...tables('irreducible-plus-evidence'), confirm: { [id]: [{ all: [{ slot: 'S2.a/Clarify/1', codes: ['sa'] }], note: 'A full match needs this.' }] } }, grade = value => reconcile({ ...answers, 'S2.a/Clarify/1': value }, { [id]: { ...row(), evidence: evidence.concat({ claim: 'CIV.1', slot: 'S3.b/Common/1', role: 'Core', value: 100 }) } }, need)[id].grade
   assert.deepEqual(['sa', 'skip', 'd'].map(grade), ['full', 'full', 'qualified'])
+  // No card says that a full match needs an answer that it can do without.
+  for (const [p, needs] of Object.entries(T.confirm)) for (const r of needs) {
+    const { slot, codes } = r.all[0], q = Q[slot], c = q.ids.find(x => x !== 'n' && !codes.includes(x) && !(T.noSide[slot] ?? []).includes(x))
+    if (q.multi || !c) continue
+    const out = reconcile({ [slot]: c }, { [p]: row() }, { ...tables('irreducible-plus-evidence'), confirm: { [p]: [r] } })[p]
+    assert.match(out.policy, /^(A typical holder would |For a typical holder, )\w.* You answered otherwise, so this match is qualified\.$/, p); assert.ok(!/ your /.test(out.policy.split(' You answered')[0]), out.policy)
+  }
 })
 
 test('a pair that no answers can show together is not in the table of contradictory pairs', () => {

@@ -78,6 +78,8 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   for (let shut; (shut = Object.keys(answers).filter(slot => closed(slot, v => v !== undefined))).length;) for (const slot of shut) delete answers[slot]
   const slotsOf = (rules: Rule[]) => [...new Set(rules.flatMap(r => r.all.map(x => x.slot)))]
   const notes = (rules: Rule[]) => [...new Set(rules.map(r => r.note))].slice(0, 3).join(' ')
+  // Where an answer is evidence and not a requirement, its note says what a holder usually thinks.
+  const typical = (rules: Rule[]) => notes(rules).replace(/A full match needs you to /g, 'A typical holder would ').replace(/A full match needs (\w+) to be your /g, 'For a typical holder, $1 would be the ')
   const mark = (id: string, conflict: Conflict, text: string, grade?: string) => {
     const row = at(id)!
     const lower = grade && grade !== row.grade ? { grade, display: 'position', publishable: false } : {}
@@ -114,7 +116,7 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
       continue
     }
     if (contrary.length) {
-      mark(id, { kind: 'confirm', slots: slotsOf(contrary) }, notes(contrary), 'qualified')
+      mark(id, { kind: 'confirm', slots: slotsOf(contrary) }, strictly ? notes(contrary) : `${typical(contrary)} You answered otherwise, so this match is qualified.`, 'qualified')
       continue
     }
     const against = counted ? at(id)?.against ?? [] : []
