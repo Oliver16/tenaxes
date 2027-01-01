@@ -379,6 +379,46 @@
     ],
     "note": "You would let one unpopular group organize, and not another.",
     "review": "CIV-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "P7a",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     },
+     {
+      "slot": "P7b",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let neither side’s speaker talk, even though the event could go ahead safely.",
+    "review": "CIV-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/unpopular-groups-pair/a",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     },
+     {
+      "slot": "NEW/unpopular-groups-pair/b",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let neither of two unpopular groups organize, though neither has used or called for violence.",
+    "review": "CIV-1"
    }
   ],
   "AUTH.CL": [

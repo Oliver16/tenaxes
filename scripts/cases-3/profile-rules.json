@@ -1910,7 +1910,7 @@
     "questions_that_can_count": 11,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Unpopular political speech should be protected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Unpopular groups may organize as freely as popular ones; Anyone held by police can have an independent judge review it; Even a serious threat does not justify searching everyone; Speakers from both sides of a political fight deserve the same freedom to be heard; Police need a reason to search a home or read messages. None of its 4 limits or 8 rule-outs may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Unpopular political speech should be protected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Unpopular groups may organize as freely as popular ones; Anyone held by police can have an independent judge review it; Even a serious threat does not justify searching everyone; Speakers from both sides of a political fight deserve the same freedom to be heard; Police need a reason to search a home or read messages. None of its 4 limits or 10 rule-outs may apply.",
    "defining": [
     {
      "id": "CIV.1",
@@ -3269,6 +3269,50 @@
       }
      ],
      "shown": "You would let one unpopular group organize, and not another.",
+     "review_ids": [
+      "CIV-1"
+     ]
+    },
+    {
+     "answers": [
+      {
+       "question": "A student group at a public university invites a speaker who wants to end nearly all immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk.",
+       "answers": [
+        "Disagree",
+        "Strongly disagree"
+       ]
+      },
+      {
+       "question": "A student group at a public university invites a speaker who wants to end nearly all limits on immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk.",
+       "answers": [
+        "Disagree",
+        "Strongly disagree"
+       ]
+      }
+     ],
+     "shown": "You would let neither side’s speaker talk, even though the event could go ahead safely.",
+     "review_ids": [
+      "CIV-1"
+     ]
+    },
+    {
+     "answers": [
+      {
+       "question": "A group wants to replace the U.S. Constitution with a communist government. It recruits members and holds meetings, and it has never used or called for violence. It should be legal for the group to keep organizing.",
+       "answers": [
+        "Disagree",
+        "Strongly disagree"
+       ]
+      },
+      {
+       "question": "A group wants to replace the U.S. Constitution with a government run by a church. It recruits members and holds meetings, and it has never used or called for violence. It should be legal for the group to keep organizing.",
+       "answers": [
+        "Disagree",
+        "Strongly disagree"
+       ]
+      }
+     ],
+     "shown": "You would let neither of two unpopular groups organize, though neither has used or called for violence.",
      "review_ids": [
       "CIV-1"
      ]
