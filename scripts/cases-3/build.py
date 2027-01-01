@@ -513,6 +513,19 @@ class Build:
                 table[slot] = entry
             self.sources[source] = table
 
+    def short_carry(self):
+        """The table the app loads. Any answer it does not mention carries as it is, if the new bank still accepts it:
+        `ask` lists questions that are asked again whole, and `some` has an entry for each old answer."""
+        out = {}
+        for source, table in self.sources.items():
+            some = {s: {k: v for k, v in e.items() if k != 'result'} for s, e in table.items() if e['result'] == 'some'}
+            out[source] = {'ask': [s for s, e in table.items() if e['result'] == 'ask'], 'some': some}
+            for slot, entry in table.items():
+                same = all(code == to for code, to in entry['codes'].items())
+                if entry['result'] == 'carry' and (not same or 'to' in entry) or entry['result'] == 'retired' and slot in self.bank:
+                    self.fail(f'{source} {slot}: the short table cannot say what happens to it')
+        return out
+
     def totals(self):
         """Counts by question and by answer. Skips and "not sure" are left out of the answer counts."""
         out = {}
@@ -559,7 +572,8 @@ class Build:
                      'children': self.children, 'roots': self.roots},
             'order': {'modules': self.modules, 'orders': self.orders},
             'cards': {'pairs': self.pairs, 'grids': self.grids},
-            'carry': self.sources,
+            'carry': self.short_carry(),
+            'carry_full': self.sources,
             'trace': {'packet': self.packet['source'], 'totals': self.totals(), 'cards': self.trace,
                       'renamed': self.renamed, 'retired': self.cut, 'new': sorted(
                           s for s in self.bank if s not in self.live.questions and s not in self.renamed.values()),

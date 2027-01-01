@@ -88,7 +88,7 @@ class Cases3Bank(unittest.TestCase):
         half = lambda c: c.cards['pairs'].pop()
         code = lambda c: c.removed['S1.b/Common/1']['removed'].remove('sa')
         closed = lambda c: c.questions['NEW/until-then'].update(when=[[{'id': 'S1.c/D08/state', 'values': ['gone']}]])
-        carried = lambda c: c.carry['cases-2']['EC-11/D08b/health']['codes'].update(stateless='oppose')
+        carried = lambda c: c.carry_full['cases-2']['EC-11/D08b/health']['codes'].update(stateless='oppose')
         for name, change in dict(label=label, half=half, code=code, closed=closed, carried=carried).items():
             with self.subTest(name):
                 self.assertTrue(damaged(change))
