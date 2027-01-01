@@ -199,14 +199,14 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
 
           <Part id="across">
             <p>Grading each profile alone can miss an answer that rules it out, and it can show two profiles that contradict each other. So one last step looks at the whole set. It can lower a grade and never raises one. When it acts, the card names the answers.</p>
-            <ol>
+            <ul>
               <li><b>Answers that rule a profile out.</b> Some answers cannot sit beside a definition, whatever the totals say. Wanting government to have no powers at all rules out one-party government. The grade becomes “shared beliefs only.” {Object.keys(matching.blocks).length} profiles have such a list.</li>
               <li><b>Answers that limit it.</b> Others fit badly without ruling the profile out. A full match becomes a qualified one.</li>
               <li><b>Questions that decide it.</b> Some full matches need an answer to one or more named questions. If you skipped one, the match is qualified until you answer.</li>
               <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that cannot both hold. If your answers would fully match both, neither is counted as a match. Both appear below your matches, under “In conflict.” Each names the other and links to the answers involved and to the question that could settle it. If one of the two is only a qualified match, both stay and each carries a note.</li>
               <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. Both are shown as qualified matches with a sentence about the mix.</li>
-            </ol>
-            <p>Only an answer you gave can do any of this. Skipped, unsure, neutral and unseen answers never count against a profile, and neither does a box you left empty.</p>
+            </ul>
+            <p>Skipped, unsure, neutral and unseen answers never rule a profile out, and neither does a box you left empty. The most an open answer can do is hold a full match at qualified.</p>
           </Part>
 
           <Part id="example">
