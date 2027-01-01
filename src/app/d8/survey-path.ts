@@ -82,3 +82,25 @@ export function nextOpenScreen(route: Route, screens: Screen[], from: string | n
   const ordered = [...screens.slice(at + 1), ...screens.slice(0, at + 1)]
   return ordered.map(screen => screen.slots.find(slot => open.has(slot))).find(slot => slot !== undefined) ?? null
 }
+
+// After reopening a draft, only reconstruct cards with a decision made in this edition.
+// An untouched update can have hundreds of prefilled cards before its first open one.
+export function resumeTrail(route: Route, screens: Screen[], carried: string[] = []) {
+  const inherited = new Set(carried)
+  const firstOpen = nextOpenScreen(route, screens, null)
+  const trail: string[] = []
+  for (const screen of screens) {
+    if (firstOpen && screen.slots.includes(firstOpen)) break
+    if (screen.slots.some(slot => !inherited.has(slot) && Object.hasOwn(route.used, slot))) trail.push(screen.key)
+  }
+  return trail
+}
+
+export function previousVisit(trail: string[], screens: Screen[], current?: string) {
+  const active = new Map(screens.map(s => [s.key, s]))
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const card = active.get(trail[i])
+    if (card && card.key !== current) return { slot: card.slots[0], index: i }
+  }
+  return null
+}

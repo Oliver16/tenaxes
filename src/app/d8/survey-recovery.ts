@@ -5,6 +5,7 @@ export const VERSION = '08.9'
 export type Interaction = 'same-answer' | 'edit-first' | 'same-for-all'
 export type Interactions = Record<string, Interaction>
 export type Draft = {
+  carried?: { slots: string[] }
   edition?: string
   orderIndex?: number
   answers: Answers
@@ -59,14 +60,15 @@ function readInteractions(raw: unknown, answers: Answers): Interactions {
 
 export function parseDraft(value: unknown): Draft {
   if (!value || typeof value !== 'object') throw new Error('Invalid draft')
-  const { answers: raw, edition, orderIndex, revision, interactions } = value as Draft
+  const { answers: raw, edition, orderIndex, revision, interactions, carried } = value as Draft
   if (!Number.isSafeInteger(revision) || revision < 0 || !validLayout(edition, orderIndex)) throw new Error('Invalid draft metadata')
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid draft answers')
   // Keep individual valid answers if an older draft contains an obsolete slot.
   const answers = (validateAnswers(raw, edition) ? raw : Object.fromEntries(
     Object.entries(raw).filter(([k, v]) => validateAnswers({ [k]: v }, edition)),
   )) as Answers
-  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers) }
+  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers),
+    ...(Array.isArray(carried?.slots) ? { carried: { slots: carried.slots } } : {}) }
 }
 
 export function sameLayout(a: Draft, b: Draft) {
