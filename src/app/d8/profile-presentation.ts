@@ -10,8 +10,14 @@ type Match = {
 
 // Keep the frozen score and the underlying evidence intact, including for previously saved results.
 export function presentProfiles(answers:Answers,scores:Record<string,unknown>,edition?:string){
+  const profiles=presentEachProfile(answers,scores,edition)
+  return edition==='cases-3'?matchCases3(answers,profiles):profiles
+}
+
+/** Each profile on its own, before the step that looks across profiles. */
+export function presentEachProfile(answers:Answers,scores:Record<string,unknown>,edition?:string){
   const catalog=edition==='cases-3'?cases3:released
-  const profiles=Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
+  return Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
     const row=raw as Match
     if(row?.kind!=='profile'||!row.split||row.grade==='hidden')return [id,raw]
     // Several rules can describe the same belief. Count its family once, as the scorer does.
@@ -53,5 +59,4 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>,ed
     }
     return [id,raw]
   }))
-  return edition==='cases-3'?matchCases3(answers,profiles):profiles
 }

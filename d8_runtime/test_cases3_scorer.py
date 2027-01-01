@@ -1,0 +1,226 @@
+"""The cases-3 scorer: older editions untouched, every rule answerable, and the decisions the owner approved."""
+import gzip
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import random
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import d8_runtime
+from . import cases3, score
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent
+CODES = json.loads((HERE / 'cases-3-codes.json').read_text(encoding='utf-8'))
+ASKED = CODES['questions']
+GOLDEN = json.loads(gzip.decompress((HERE / 'cases-3-golden.json.gz').read_bytes()))
+LETTER = {'full': 'F', 'qualified': 'Q', 'scoped': 'N', 'shared': 's', 'hidden': '-'}
+RANK = '-sNQF'
+DEMOCRATIC = 'AUTH.RD AUTH.CD AUTH.CL AUTH.SL CULT.02 CULT.07 ECON.03 ECON.04 ECON.17 SOC.04 OUT.01'.split()
+
+
+def build_script():
+    spec = importlib.util.spec_from_file_location('build_cases3_scorer', ROOT / 'scripts/cases-3/build_scorer.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def survey(name):
+    row = GOLDEN['sets'][name]
+    return {slot: seen[i] for slot, seen, i in zip(GOLDEN['slots'], GOLDEN['seen'], row) if i >= 0}
+
+
+def original(answers):
+    """The same survey as far as 08.9 knows the question and the choice."""
+    out = {}
+    for slot, value in answers.items():
+        if slot not in d8_runtime._SCHEMA:
+            continue
+        allowed = d8_runtime._SCHEMA[slot][1]
+        if isinstance(value, list):
+            value = [x for x in value if x in allowed]
+        if value and (value in ('skip', 'unsure') or isinstance(value, list) or value in allowed):
+            out[slot] = value
+    return out
+
+
+def text(scores):
+    return json.dumps(scores, ensure_ascii=False, separators=(',', ':'))
+
+
+def fingerprint(scores):
+    return [hashlib.sha256(text(scores).encode()).hexdigest()[:20], ''.join(LETTER[r['grade']] for r in scores.values())]
+
+
+def random_survey(seed, skip=.1):
+    r = random.Random(seed)
+    out = {}
+    for slot, q in ASKED.items():
+        if r.random() < skip:
+            out[slot] = r.choice(('skip', 'unsure'))
+        elif q['mode'] == 'multi':
+            free = [x for x in q['ids'] if x not in q['exclusive']]
+            out[slot] = [r.choice(q['ids'])] if r.random() < .3 or not free else r.sample(free, r.randint(1, len(free)))
+        else:
+            out[slot] = r.choice(q['ids'])
+    return out
+
+
+def grades(answers):
+    return {p: r['grade'] for p, r in cases3.score(answers).items()}
+
+
+class ReleasedEditions(unittest.TestCase):
+    def test_08_9_and_cases_2_score_exactly_as_before(self):
+        kinds = [name.split(':')[0] for name in GOLDEN['sets']]
+        self.assertEqual([kinds.count(k) for k in ('replay', 'pair', 'broad')], [42, 235, 300])
+        for name, (first, second) in GOLDEN['expected'].items():
+            answers = survey(name)
+            self.assertEqual(fingerprint(score(original(answers))), first, name)
+            self.assertEqual(fingerprint(score(answers, 'cases-2')), second, name)
+
+    def test_a_copy_without_changes_scores_the_same(self):
+        script = build_script()
+        with tempfile.TemporaryDirectory() as folder:
+            script.build(Path(folder) / 'same', empty=True)
+            same, _ = script.load(Path(folder) / 'same', 'cases3_same')
+            for name in list(GOLDEN['sets'])[::10]:
+                answers = original(survey(name))
+                self.assertEqual(text(same.evaluate89(dict(answers))), text(score(answers)), name)
+
+    def test_the_new_scorer_does_not_touch_the_old_one(self):
+        before = text(score(original(survey('replay:replay:Target0'))))
+        cases3.score(random_survey(1))
+        self.assertEqual(text(score(original(survey('replay:replay:Target0')))), before)
+        self.assertNotIn('_cases3', (HERE / '_frozen/export89.py').read_text(encoding='utf-8'))
+
+
+class Sources(unittest.TestCase):
+    def test_the_package_and_the_catalog_are_what_the_script_builds(self):
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/build_scorer.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
+
+    def test_no_rule_reads_an_answer_the_survey_does_not_have(self):
+        script = build_script()
+        from ._cases3._model import TABLES
+        self.assertEqual(script.every_rule_is_answerable(TABLES, ASKED), [])
+        broken = {**ASKED, 'S5a.b/Common/1': {**ASKED['S5a.b/Common/1'], 'ids': ['fair', 'edge', 'closed']}}
+        self.assertTrue(script.every_rule_is_answerable(TABLES, broken))
+
+    def test_the_published_catalog_reads_only_real_answers(self):
+        catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(catalog['names']), 82)
+        self.assertEqual(sum(map(len, catalog['rules'].values())), 775)
+        for rules in catalog['rules'].values():
+            for rule, row in rules.items():
+                for side in ('support', 'oppose'):
+                    for group in row[side]:
+                        for slot, codes in group:
+                            self.assertIn(slot, ASKED, rule)
+                            self.assertLessEqual(set(codes), set(ASKED[slot]['ids']), (rule, slot))
+
+    def test_the_bank_has_the_same_answers(self):
+        path = HERE / 'cases-3-bank.json'
+        if not path.exists():
+            self.skipTest('The bank is on its own branch.')
+        bank = json.loads(path.read_text(encoding='utf-8'))['questions']
+        self.assertEqual(set(bank), set(ASKED))
+        for slot, q in ASKED.items():
+            self.assertEqual((set(bank[slot]['ids']), bank[slot]['multi'], set(bank[slot]['exclusive'])),
+                             (set(q['ids']), q['mode'] == 'multi', set(q['exclusive'])), slot)
+
+    def test_new_beliefs_are_typical_and_no_profile_was_added(self):
+        from ._cases3._model import TABLES
+        from ._frozen._model import TABLES as OLD
+        self.assertEqual(set(TABLES['candidate.P']), set(OLD['candidate.P']))
+        new = {r for p, ids in TABLES['candidate.P'].items() for r in set(ids) - set(OLD['candidate.P'][p])}
+        self.assertEqual(len(new), 29)
+        self.assertEqual({TABLES['rc3.base'][r]['role'] for r in new}, {'Typical'})
+
+
+class Behavior(unittest.TestCase):
+    def test_every_survey_scores_82_profiles(self):
+        for seed in range(40):
+            self.assertEqual(len(grades(random_survey(seed))), 82)
+        self.assertEqual(set(grades({}).values()), {'hidden'})
+        self.assertEqual(set(grades({slot: 'skip' for slot in ASKED}).values()), {'hidden'})
+
+    def test_an_opposed_typical_belief_never_helps(self):
+        """The engine fault. Nine replays showed an opposed belief raising a tradition by adding to the quarter answered."""
+        from ._cases3 import stable_score
+        source = (HERE / '_cases3/stable_score.py').read_text(encoding='utf-8')
+        self.assertIn('supported>=.25', source)
+        self.assertNotIn('tc>=.25', source)
+        self.assertIn('tc>=.25', (HERE / '_frozen/stable_score.py').read_text(encoding='utf-8'))
+        self.assertTrue(stable_score)
+
+    def test_speech_cases_may_both_be_skipped(self):
+        for a in ('skip', 'unsure', None):
+            base = random_survey(3)
+            for slot in ('S2.a/Common/1', 'S2.a/D07e/regeneration'):
+                base.pop(slot, None)
+                if a:
+                    base[slot] = a
+            self.assertEqual(len(grades(base)), 82)
+
+    def test_philosophical_anarchism_needs_no_duty_and_no_duty_to_ones_own_government(self):
+        """532 no duty AND (704 none OR (704 not_mine AND 694 none)). 533 is supporting evidence only."""
+        law, own, today = 'S1.b/Common/1', 'NEW/duty-own-government', 'S1.b/P87/duty'
+        for general in ('always', 'limits', 'no', 'other', None):
+            for mine in ('yes', 'not_mine', 'none', 'other', None):
+                for any_today in ('yes', 'none', None):
+                    for wrong in ('always', 'harm_only', None):
+                        answers = {k: v for k, v in {law: general, own: mine, today: any_today, 'S1.b/Clarify/1': wrong}.items() if v}
+                        expected = general == 'no' and (mine == 'none' or mine == 'not_mine' and any_today == 'none')
+                        got = grades(answers)['AUTH.PH'] in ('full', 'qualified')
+                        self.assertEqual(got, expected, answers)
+
+    def test_restricted_ballot_access_is_never_opposition(self):
+        slot = 'S5a.a/Common/1'
+        for name in list(GOLDEN['sets'])[:12]:
+            answers = {s: v for s, v in survey(name).items() if s in ASKED and (v in ('skip', 'unsure')
+                       or set(v if isinstance(v, list) else [v]) <= set(ASKED[s]['ids']) and isinstance(v, list) == (ASKED[s]['mode'] == 'multi'))}
+            neutral, limited = grades({**answers, slot: 'unsure'}), grades({**answers, slot: 'restricted'})
+            for p in DEMOCRATIC:
+                self.assertGreaterEqual(RANK.index(LETTER[limited[p]]), RANK.index(LETTER[neutral[p]]), (name, p))
+
+    def test_the_two_duty_cases_count_against_only_together(self):
+        from ._cases3.older import older
+        college, lawyer = 'S1.e/D07i/public-duty', 'NEW/tenant-lawyer'
+        read = lambda a, b: older({college: a, lawyer: b})[college]
+        self.assertEqual([read('a', 'd'), read('d', 'a'), read('sd', 'd'), read('d', 'skip'), read('d', 'n'), read('n', 'n')],
+                         ['a', 'a', 'd', 'n', 'n', 'n'])
+
+    def test_ownership_rows_read_ban_against_any_allow(self):
+        from ._cases3.older import older
+        row = 'EC-01/Common/1'
+        self.assertEqual([older({row: c})[row] for c in ('ban', 'allow_not', 'allow', 'glad', 'unsure')], ['d', 'a', 'a', 'a', 'unsure'])
+        base = random_survey(7)
+        same = [cases3.score({**base, row: c}) for c in ('allow_not', 'allow')]
+        self.assertEqual(text(same[0]), text(same[1]))
+        from ._cases3._model import TABLES
+        common = [terms for terms in TABLES['rc3.base']['ECON.11.965']['expr'][0] if any(slot == 'NEW/owners-common' for slot, _ in terms)]
+        self.assertEqual([codes for terms in common for slot, codes in terms if slot == 'NEW/owners-common'], [{'glad'}])
+
+    def test_no_party_says_nothing(self):
+        a, b = 'NEW/districts-pair/a', 'NEW/districts-pair/b'
+        for seed in range(5):
+            base = random_survey(seed)
+            out = [text({p: r['grade'] for p, r in cases3.score({**base, a: v, b: v}).items()}) for v in ('no_party', 'skip')]
+            self.assertEqual(*out)
+
+    def test_validation(self):
+        cases3.validate({'EC-01/Common/1': 'glad', 'EC-18/Common/1': ['unfair', 'abusive'], 'S5a.b/Common/1': 'unsure'})
+        for bad in ({'EC-01/Common/1': 'a'}, {'EC-01/Common/1/Preference': ['investor']}, {'EC-18/Common/1': 'open'},
+                    {'EC-18/Common/1': ['open', 'managed']}, {'nope': 'a'}, {'S5a.b/Common/1': 'tilted'}, []):
+            with self.assertRaises(ValueError):
+                cases3.validate(bad)
+
+
+if __name__ == '__main__':
+    unittest.main()

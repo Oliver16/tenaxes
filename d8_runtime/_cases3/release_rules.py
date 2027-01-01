@@ -34,8 +34,8 @@ def evaluate(p,a,*,legacy=False,adjust=None):
   no='EC-19/Common/1=none OR EC-19/D07h/industry-agreements=disagree'
   keys['ECON.03.620']=dict(base['ECON.03.620'],positive=yes,negative=no,expr=[compile_side(yes,candidate),compile_side(no,candidate)])
  if adjust is not None:adjust(p,a,keys,ids)
- for i,change in final.items():
-  if i in keys:keys[i]=dict(keys[i],**change)
+ for i,edit in final.items():
+  if i in keys:keys[i]=dict(keys[i],**edit)
  if not any(keys[i]['role']=='Core' for i in ids):return dict(show=False,label='pending evidence')
  z=st.score(p,a,order=ids,newkeys=keys)
  missing=[i for i in required.get(p,[]) if not (legacy and i in new_rules) and (i not in ids or model.evidence(keys[i],a)[0]!=1)]

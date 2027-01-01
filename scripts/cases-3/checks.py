@@ -44,7 +44,7 @@ PATCHES = [
     # ---- Where a code-bound rule is replaced by the one in rules.txt.
     ('release_rules.py', " if adjust is not None:adjust(p,a,keys,ids)\n",
      " if adjust is not None:adjust(p,a,keys,ids)\n"
-     " for i,change in final.items():\n  if i in keys:keys[i]=dict(keys[i],**change)\n", 'all', 'The rule in rules.txt is the one that runs.'),
+     " for i,edit in final.items():\n  if i in keys:keys[i]=dict(keys[i],**edit)\n", 'all', 'The rule in rules.txt is the one that runs.'),
     ('release_rules.py', "P = TABLES['candidate.P']\n", "P = TABLES['candidate.P']\nfinal = TABLES['cases3.final']\n", 'all', 'The same.'),
     ('review_j.py',
      "  bind('LL.1','S1.d.body/Common/1=disagree AND S1.d.labor/D07j/control=agree','S1.d.body/Common/1=agree OR S1.d.labor/D07j/control=disagree',quality='full')",
@@ -131,5 +131,4 @@ PATCHES = [
     ('engine.py', "show('Press and association',577,578,581,582)", "show('Press and association',577,581,582)", '572', 'The same.'),
 
     # ---- Text that was stored with the wrong character set.
-    ('systems.py', 'workersâ€™', 'workers’', '-', 'Shown on the page.', ANY),
 ]
