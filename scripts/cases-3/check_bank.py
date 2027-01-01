@@ -13,7 +13,7 @@ import random
 import re
 import sys
 
-from common import AGREE, HERE, OUT, ROOT, Live, load
+from common import AGREE, CATCH_ALL, HERE, OUT, ROOT, Live, load
 from route import Survey
 
 COUNT = re.compile(r'\b(\d+|two|three|four|five|six|seven|eight|nine|ten|hundreds? of) (more |short |quick )?(questions?|decisions|items|screens)\b', re.I)
@@ -358,6 +358,27 @@ class Check:
                     same = code == to or card and card['card'] in self.manual['carry']
                     self.need(same, f'{source} {slot}={code}: turned into {to} without a card that says so')
 
+    def unseen(self):
+        """Nobody's answer carries past a choice they were never shown, unless the choice was looked at and recorded."""
+        ruled, reviewed = self.manual['ask_again']['cards'], self.manual['carry_reviewed']['cards']
+        for source, table in self.carry_full.items():
+            for slot, entry in table.items():
+                kept = {to for code, to in entry['codes'].items() if to and code not in ('skip', 'unsure')}
+                name = entry.get('to') or entry.get('replaced_by') or slot
+                card = self.trace['cards'].get(name, {}).get('card')
+                if card in ruled:
+                    self.need(not any(entry['codes'].values()), f'{source} {slot}: card {card} was ruled to be asked again')
+                if not kept:
+                    continue
+                q = self.questions[name]
+                for code in set(q['ids']) - kept:
+                    label, shown = q['options'][code], code in entry['codes']
+                    if q['multi']:
+                        self.need(shown, f'{source} {slot}: carries past a box nobody was shown: {label}')
+                    if shown or not label.startswith(CATCH_ALL):
+                        self.need(reviewed.get(card, {}).get('choices', {}).get(code) == label,
+                                  f'{source} {slot}: card {card} needs a review: an old answer carries beside {label!r}')
+
     def copy(self):
         text = [(s, t) for s, q in self.questions.items() for t in (q['lead'], q['stem'], q['help'], *q['options'].values())]
         text += [(m['id'], m['lead']) for m in self.order['modules']] + [(g['id'], g['stem']) for g in self.cards['grids']]
@@ -383,6 +404,7 @@ class Check:
             self.paths(runs)
         self.impact = self.readers(extra)
         self.old_answers()
+        self.unseen()
         self.copy()
         return self
 

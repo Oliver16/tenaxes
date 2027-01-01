@@ -18,7 +18,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from common import HERE, OUT, ROOT, Live, dump, load, revision, write
+from common import CATCH_ALL, HERE, OUT, ROOT, Live, dump, load, revision, write
 from sync_packet import read, save
 
 USED = {'build', 'retire', 'pending'}
@@ -453,6 +453,9 @@ class Build:
     def carry(self):
         """Where every old answer goes: the same meaning carries, anything else is asked again."""
         rules, live = self.manual['carry'], self.live
+        ruled = self.manual['ask_again']['cards']
+        for key in sorted(set(rules) & set(ruled)):
+            self.fail(f"{key}: has a carry rule, but was ruled to be asked again: {ruled[key]}")
         step = {}
         for slot, q in live.questions.items():
             card = self.winner.get(slot, (None, None))
@@ -464,7 +467,9 @@ class Build:
                 continue
             target = self.renamed.get(slot, slot)
             rule = rules.get(card['id']) if card else None
-            if status != 'build' or card['carry'] in ('yes', 'n/a'):
+            if card and card['id'] in ruled:
+                codes = nothing
+            elif status != 'build' or card['carry'] in ('yes', 'n/a'):
                 codes = {c: to if to in self.bank[target]['ids'] or c in ('skip', 'unsure') else None for c, to in own.items()}
             elif rule:
                 codes = {**nothing, **rule['codes']}
@@ -485,6 +490,9 @@ class Build:
         for key in rules:
             if key not in {c['id'] for c, _ in self.winner.values()}:
                 self.fail(f'manual.json has a carry rule for {key}, which settles nothing')
+        for key in ruled:
+            if key not in {c['id'] for c, _ in self.winner.values()}:
+                self.fail(f'manual.json asks {key} again, which settles nothing')
         older = load('src/lib/d8/cases-2-carry.json')
         copied = load('src/lib/d8/cases-2-copy.json')
         cosmetic = set(older['fromOriginalWordingOnly'])
@@ -512,6 +520,30 @@ class Build:
                         entry['replaced_by'] = self.renamed[slot]
                 table[slot] = entry
             self.sources[source] = table
+        self.choices_nobody_had()
+
+    def choices_nobody_had(self):
+        """An answer may not carry past a choice its giver never saw. A new box on a checklist stops the build: it would be
+        stored as left unticked. A new or reworded choice beside a carried answer may split that answer, so it is listed
+        until `carry_reviewed` in manual.json names exactly those choices."""
+        seen, reviewed = {}, self.manual['carry_reviewed']['cards']
+        for source, table in self.sources.items():
+            for slot, entry in table.items():
+                old = [c for c in entry['codes'] if c not in ('skip', 'unsure')]
+                kept = {entry['codes'][c] for c in old} - {None}
+                if not kept:
+                    continue
+                now = self.bank[entry.get('to', slot)]
+                added = {c: now['options'][c] for c in now['ids'] if c not in kept and c not in old}
+                if now['multi'] and added:
+                    self.fail(f'{source} {slot}: a checklist answer carries past boxes it was never shown: {added}')
+                split = {c: now['options'][c] for c in now['ids'] if c not in kept and
+                         (c in old or not now['options'][c].startswith(CATCH_ALL))}
+                if split:
+                    seen.setdefault(self.trace[entry.get('to', slot)]['card'], {}).update(split)
+        self.review = {card: split for card, split in sorted(seen.items()) if reviewed.get(card, {}).get('choices') != split}
+        for card in sorted(set(reviewed) - set(seen)):
+            self.fail(f'{card}: is recorded as reviewed, but has nothing to review')
 
     def short_carry(self):
         """The table the app loads. Any answer it does not mention carries as it is, if the new bank still accepts it:
@@ -578,6 +610,7 @@ class Build:
                       'renamed': self.renamed, 'retired': self.cut, 'new': sorted(
                           s for s in self.bank if s not in self.live.questions and s not in self.renamed.values()),
                       'second_cases_fixed': sorted('/'.join(key) for key in self.fixed),
+                      'carry_to_review': self.review,
                       'unchanged_conditions_on_changed_questions': self.auto_gates},
             'removed': self.gone,
         }
@@ -612,6 +645,8 @@ def main():
             save(packet)
     print(f"{len(built.bank)} questions, {len(built.pairs)} pairs, {len(built.grids)} grids, "
           f"{len(built.added)} added, {len(built.renamed)} replaced, {len(built.cut)} retired, {len(built.pending)} undecided")
+    for card, split in built.review.items():
+        print(f'REVIEW card {card}: an old answer carries beside choices it never had: {split}')
     return 0
 
 

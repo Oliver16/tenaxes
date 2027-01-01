@@ -18,6 +18,10 @@ OUT = {
 }
 
 
+# An added answer like these does not split an old one.
+CATCH_ALL = ('Something else', 'Another reason', 'Another rule')
+
+
 def load(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8'))
 

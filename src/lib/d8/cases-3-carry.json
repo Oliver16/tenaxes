@@ -12,7 +12,10 @@
    "EC-02/Cases/1",
    "EC-02/Cases/2",
    "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
    "EC-02/D08b/title",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
    "EC-03/Common/1/Conditions",
    "EC-03/Common/2/Conditions",
    "EC-03/D07e/communes",
@@ -49,8 +52,10 @@
    "EC-15/Clarify/1",
    "EC-15/Clarify/2",
    "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
    "EC-18/Common/1",
    "EC-19/Common/2",
+   "EC-19/Clarify/1",
    "EC-21/Common/1",
    "EC-24/Common/1",
    "EC-24/Clarify/1",
@@ -70,6 +75,7 @@
    "EN-03/Repair/species-standing",
    "EN-04/D07/vital-needs",
    "EN-05/D07g/places",
+   "EN-07.D/Explore/1",
    "EN-07.N/Common/1",
    "EN-07.N/Explore/1",
    "EN-08/Common/1",
@@ -135,6 +141,7 @@
    "BE-13/Common/1",
    "BE-13/Common/2",
    "BE-13/Common/4",
+   "BE-14/Clarify/1",
    "BE-14/Explore/1",
    "BE-14/D07b/culture",
    "BE-14/D07g/inheritance",
@@ -183,7 +190,10 @@
    "CU-11/Common/1",
    "O5.a/Cases/1",
    "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
    "O5.d/Repair/accountability",
+   "SO-03/Clarify/1",
    "SO-04/Common/3",
    "SO-04/Explore/1",
    "SO-04/Common/1/Preference",
@@ -215,6 +225,7 @@
    "G3.a/Common/1",
    "G3.a/Explore/1",
    "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
    "G4b.a/D07g/management",
    "G5.a/D07b/more-direct",
    "G5.a/D07e/assembly",
@@ -328,41 +339,6 @@
      "unsure": null
     }
    },
-   "EC-02/Common/1/leadership": {
-    "codes": {
-     "investors": "investors",
-     "workers": "workers",
-     "public": "public",
-     "community": "community",
-     "management": "management",
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/1": {
-    "codes": {
-     "opposed": "opposed",
-     "steered": "steered",
-     "permitted": "permitted",
-     "preferred": null,
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/2": {
-    "codes": {
-     "opposed": "opposed",
-     "permitted": "permitted",
-     "preferred": "preferred",
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-11/D08b/health": {
     "codes": {
      "both": "both",
@@ -400,18 +376,6 @@
      "unsure": null
     }
    },
-   "EC-15/Clarify/4": {
-    "codes": {
-     "public": "public",
-     "prices": "prices",
-     "split": null,
-     "entry": null,
-     "other": "other",
-     "none": "none",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-16/Common/1": {
     "codes": {
      "1": null,
@@ -423,15 +387,6 @@
      "unsure": null
     },
     "to": "NEW/tax-base"
-   },
-   "EC-19/Clarify/1": {
-    "codes": {
-     "state": "state",
-     "party": null,
-     "autonomous": null,
-     "skip": null,
-     "unsure": null
-    }
    },
    "EC-22/Common/1": {
     "codes": {
@@ -506,7 +461,7 @@
    },
    "PH-04/Common/1": {
     "codes": {
-     "keep": "keep",
+     "keep": null,
      "deep": "deep",
      "replace": "replace",
      "skip": null,
@@ -515,7 +470,7 @@
    },
    "PH-04/Common/2": {
     "codes": {
-     "keep": "keep",
+     "keep": null,
      "deep": "deep",
      "replace": "replace",
      "skip": null,
@@ -557,17 +512,6 @@
      "none": "none",
      "encourage": "encourage",
      "protect": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "BE-14/Clarify/1": {
-    "codes": {
-     "none": null,
-     "encourage": "encourage",
-     "protect": null,
-     "official": "official",
-     "other": "other",
      "skip": null,
      "unsure": null
     }
@@ -638,24 +582,6 @@
      "unsure": null
     }
    },
-   "O5.c/Common/1": {
-    "codes": {
-     "voluntary": null,
-     "required": null,
-     "unavailable": "unavailable",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "O5.c/Clarify/1": {
-    "codes": {
-     "voluntary": null,
-     "required": "required",
-     "unavailable": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
    "SO-02/Repair/FinalAct": {
     "codes": {
      "patient": "patient",
@@ -665,17 +591,6 @@
      "other": "other",
      "skip": "skip",
      "unsure": "unsure"
-    }
-   },
-   "SO-03/Clarify/1": {
-    "codes": {
-     "military": null,
-     "religious": "religious",
-     "family": "family",
-     "other": "other",
-     "none": null,
-     "skip": null,
-     "unsure": null
     }
    },
    "SO-08/Common/1": {
@@ -711,20 +626,10 @@
      "unsure": "unsure"
     }
    },
-   "G4b.a/Common/1": {
-    "codes": {
-     "independent": "independent",
-     "joint": "joint",
-     "approval": null,
-     "other": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
    "G6.c/Common/1": {
     "codes": {
      "binding": "binding",
-     "limited": "limited",
+     "limited": null,
      "compromise": null,
      "other": null,
      "skip": null,
@@ -808,7 +713,11 @@
    "EC-01/D08b/coop",
    "EC-02/Cases/1",
    "EC-02/Cases/2",
+   "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
    "EC-02/D08b/title",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
    "EC-03/Common/3",
    "EC-03/D07e/communes",
    "EC-04/Common/1",
@@ -842,12 +751,14 @@
    "EC-15/Clarify/1",
    "EC-15/Clarify/2",
    "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
    "EC-16/Common/2/Preference",
    "EC-16/Clarify/1/Preference",
    "EC-16/D07g/transition",
    "EC-16/D07g/endpoint",
    "EC-18/Common/1",
    "EC-19/Common/2",
+   "EC-19/Clarify/1",
    "EC-20/Common/1",
    "EC-21/Common/1",
    "EC-24/Common/1",
@@ -856,6 +767,7 @@
    "EN-01/Common/1",
    "EN-01/Clarify/1",
    "EN-01/Explore/1",
+   "EN-01/Common/1/Conditions",
    "EN-02/Common/2",
    "EN-02/Common/2/Preference",
    "EN-02/Common/3/Preference",
@@ -863,6 +775,7 @@
    "EN-03/Common/2",
    "EN-03/Repair/species-standing",
    "EN-04/D07/vital-needs",
+   "EN-07.D/Explore/1",
    "EN-07.N/Common/1",
    "EN-07.N/Common/2",
    "EN-07.N/Explore/1",
@@ -888,6 +801,7 @@
    "PH-03/Common/2",
    "PH-03/Cases/1",
    "PH-03/Cases/2",
+   "PH-03/Clarify/1",
    "PH-03/D07g/continuity",
    "PH-04/Common/2",
    "PH-05/Common/1",
@@ -929,6 +843,7 @@
    "BE-13/Common/4",
    "BE-13/Repair/Relevance-5",
    "BE-13/Repair/Relevance-6",
+   "BE-14/Clarify/1",
    "BE-14/D07b/culture",
    "BE-14/D07g/inheritance",
    "BE-15/Clarify/1",
@@ -948,6 +863,8 @@
    "C4b.a/Cases/1",
    "C4b.a/Cases/2",
    "C4b.a/Common/1/Conditions",
+   "C8.a/Common/1/Conditions",
+   "C8.a/Explore/1/Conditions",
    "C8.b/D07b/rebirth",
    "CU-01/Common/1",
    "CU-01/Clarify/1",
@@ -972,10 +889,13 @@
    "CU-11/Common/1",
    "O5.a/Cases/1",
    "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
    "O5.d/Explore/1",
    "O5.d/Repair/prevention",
    "O5.d/Repair/accountability",
    "O5.d/Repair/denunciation",
+   "SO-03/Clarify/1",
    "SO-04/Common/3",
    "SO-04/Explore/1",
    "SO-04/Cases/1",
@@ -993,6 +913,7 @@
    "SO-12/Common/2",
    "SO-12/D07i/custom",
    "SO-12/D07j/action",
+   "G1.a/Common/1",
    "G1.a/Explore/1",
    "G1.a/D07b/state-decisions",
    "G1.b.powers/Common/1",
@@ -1009,6 +930,7 @@
    "G4a.a/Common/1/defense",
    "G4a.a/Common/1/climate",
    "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
    "G5.a/D07e/assembly",
    "G5.a/D07i/regular",
    "G5.c/Common/1",
@@ -1066,6 +988,7 @@
    "S3.d/Repair/public",
    "S3.d/D07b/only-defense",
    "S3.e/Common/1",
+   "S3.e/Repair/sanction-range",
    "S4.a/Common/1",
    "S4.a/Cases/1",
    "S4.a/Cases/2",
@@ -1125,53 +1048,6 @@
      "unsure": null
     }
    },
-   "EC-02/Common/1/closure": {
-    "codes": {
-     "investors": "investors",
-     "workers": "workers",
-     "public": "public",
-     "community": "community",
-     "management": "management",
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-02/Common/1/leadership": {
-    "codes": {
-     "investors": "investors",
-     "workers": "workers",
-     "public": "public",
-     "community": "community",
-     "management": "management",
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/1": {
-    "codes": {
-     "opposed": "opposed",
-     "steered": "steered",
-     "permitted": "permitted",
-     "preferred": null,
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/2": {
-    "codes": {
-     "opposed": "opposed",
-     "permitted": "permitted",
-     "preferred": "preferred",
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-11/D08b/health": {
     "codes": {
      "both": "both",
@@ -1209,18 +1085,6 @@
      "unsure": null
     }
    },
-   "EC-15/Clarify/4": {
-    "codes": {
-     "public": "public",
-     "prices": "prices",
-     "split": null,
-     "entry": null,
-     "other": "other",
-     "none": "none",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-16/Common/1": {
     "codes": {
      "1": null,
@@ -1232,15 +1096,6 @@
      "unsure": null
     },
     "to": "NEW/tax-base"
-   },
-   "EC-19/Clarify/1": {
-    "codes": {
-     "state": "state",
-     "party": null,
-     "autonomous": null,
-     "skip": null,
-     "unsure": null
-    }
    },
    "EC-22/Common/1": {
     "codes": {
@@ -1259,17 +1114,6 @@
      "change": "change",
      "retain": null,
      "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EN-01/Common/1/Conditions": {
-    "codes": {
-     "income": "income",
-     "effect": "effect",
-     "distribution": "distribution",
-     "alternatives": "alternatives",
-     "another": "another",
      "skip": null,
      "unsure": null
     }
@@ -1294,17 +1138,9 @@
      "unsure": null
     }
    },
-   "PH-03/Clarify/1": {
-    "codes": {
-     "trial": "trial",
-     "accept": "accept",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "PH-04/Common/1": {
     "codes": {
-     "keep": "keep",
+     "keep": null,
      "deep": "deep",
      "replace": "replace",
      "skip": null,
@@ -1313,7 +1149,7 @@
    },
    "PH-06/Common/1": {
     "codes": {
-     "build": "build",
+     "build": null,
      "recover": "recover",
      "restore": "restore",
      "skip": null,
@@ -1322,7 +1158,7 @@
    },
    "PH-06/Clarify/1": {
     "codes": {
-     "build": "build",
+     "build": null,
      "recover": "recover",
      "restore": "restore",
      "skip": null,
@@ -1344,17 +1180,6 @@
      "none": "none",
      "encourage": "encourage",
      "protect": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "BE-14/Clarify/1": {
-    "codes": {
-     "none": null,
-     "encourage": "encourage",
-     "protect": null,
-     "official": "official",
-     "other": "other",
      "skip": null,
      "unsure": null
     }
@@ -1390,28 +1215,6 @@
      "unsure": null
     }
    },
-   "C8.a/Common/1/Conditions": {
-    "codes": {
-     "threat": "threat",
-     "harm": "harm",
-     "promise": "promise",
-     "severity": null,
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "C8.a/Explore/1/Conditions": {
-    "codes": {
-     "threat": "threat",
-     "harm": null,
-     "promise": "promise",
-     "severity": null,
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "CU-01/D07b/main-reason": {
     "codes": {
      "knowledge": "knowledge",
@@ -1436,24 +1239,6 @@
      "unsure": null
     }
    },
-   "O5.c/Common/1": {
-    "codes": {
-     "voluntary": null,
-     "required": null,
-     "unavailable": "unavailable",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "O5.c/Clarify/1": {
-    "codes": {
-     "voluntary": null,
-     "required": "required",
-     "unavailable": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
    "SO-02/Repair/FinalAct": {
     "codes": {
      "patient": "patient",
@@ -1463,17 +1248,6 @@
      "other": "other",
      "skip": "skip",
      "unsure": "unsure"
-    }
-   },
-   "SO-03/Clarify/1": {
-    "codes": {
-     "military": null,
-     "religious": "religious",
-     "family": "family",
-     "other": "other",
-     "none": null,
-     "skip": null,
-     "unsure": null
     }
    },
    "SO-08/Common/1": {
@@ -1493,17 +1267,6 @@
      "licensed": "licensed",
      "permitted": null,
      "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "G1.a/Common/1": {
-    "codes": {
-     "regional": "regional",
-     "delegated": null,
-     "central": null,
-     "shared": null,
-     "other": null,
      "skip": null,
      "unsure": null
     }
@@ -1540,20 +1303,10 @@
      "unsure": "unsure"
     }
    },
-   "G4b.a/Common/1": {
-    "codes": {
-     "independent": "independent",
-     "joint": "joint",
-     "approval": null,
-     "other": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
    "G6.c/Common/1": {
     "codes": {
      "binding": "binding",
-     "limited": "limited",
+     "limited": null,
      "compromise": null,
      "other": null,
      "skip": null,
@@ -1587,19 +1340,6 @@
      "suspicion": null,
      "preventive": null,
      "unrestricted": "unrestricted",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "S3.e/Repair/sanction-range": {
-    "codes": {
-     "none": "none",
-     "warning": "warning",
-     "noncustodial": "noncustodial",
-     "short_jail": null,
-     "six_months": null,
-     "longer_jail": "longer_jail",
-     "other": "other",
      "skip": null,
      "unsure": null
     }
@@ -1648,6 +1388,10 @@
    "EC-01/Explore/1",
    "EC-02/Cases/1",
    "EC-02/Cases/2",
+   "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
    "EC-03/D07e/communes",
    "EC-04/Common/1",
    "EC-04/Clarify/1",
@@ -1676,8 +1420,10 @@
    "EC-15/Clarify/1",
    "EC-15/Clarify/2",
    "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
    "EC-18/Common/1",
    "EC-19/Common/2",
+   "EC-19/Clarify/1",
    "EC-21/Common/1",
    "EC-24/Common/1",
    "EC-24/Clarify/1",
@@ -1685,11 +1431,13 @@
    "EN-01/Common/1",
    "EN-01/Clarify/1",
    "EN-01/Explore/1",
+   "EN-01/Common/1/Conditions",
    "EN-02/Common/2",
    "EN-02/Common/2/Preference",
    "EN-02/Common/3/Preference",
    "EN-02/Explore/1",
    "EN-04/D07/vital-needs",
+   "EN-07.D/Explore/1",
    "EN-07.N/Common/1",
    "EN-08/Common/1",
    "EN-08/Clarify/1",
@@ -1706,6 +1454,7 @@
    "PH-03/Common/2",
    "PH-03/Cases/1",
    "PH-03/Cases/2",
+   "PH-03/Clarify/1",
    "PH-03/D07g/continuity",
    "PH-05/Common/1",
    "PH-05/Common/2",
@@ -1733,6 +1482,7 @@
    "BE-13/Common/1",
    "BE-13/Common/2",
    "BE-13/Common/4",
+   "BE-14/Clarify/1",
    "BE-14/D07b/culture",
    "BE-14/D07g/inheritance",
    "BE-15/D07e/rights",
@@ -1745,6 +1495,8 @@
    "C4b.a/Cases/1",
    "C4b.a/Cases/2",
    "C4b.a/Common/1/Conditions",
+   "C8.a/Common/1/Conditions",
+   "C8.a/Explore/1/Conditions",
    "C8.b/D07b/rebirth",
    "CU-01/Common/1",
    "CU-01/Clarify/1",
@@ -1767,7 +1519,10 @@
    "CU-11/Common/1",
    "O5.a/Cases/1",
    "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
    "O5.d/Repair/accountability",
+   "SO-03/Clarify/1",
    "SO-04/Common/3",
    "SO-04/Explore/1",
    "SO-04/Common/3/Preference",
@@ -1783,6 +1538,7 @@
    "SO-12/Common/2",
    "SO-12/D07i/custom",
    "SO-12/D07j/action",
+   "G1.a/Common/1",
    "G1.a/Explore/1",
    "G1.a/D07b/state-decisions",
    "G1.b.powers/Common/1",
@@ -1794,6 +1550,7 @@
    "G3.a/Common/1",
    "G3.a/Explore/1",
    "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
    "G5.a/D07e/assembly",
    "G5.a/D07i/regular",
    "G5.c/Common/1",
@@ -1827,6 +1584,7 @@
    "S3.d/Repair/public",
    "S3.d/D07b/only-defense",
    "S3.e/Common/1",
+   "S3.e/Repair/sanction-range",
    "S4.a/Common/1",
    "S4.a/Cases/1",
    "S4.a/Cases/2",
@@ -1888,53 +1646,6 @@
      "unsure": null
     }
    },
-   "EC-02/Common/1/closure": {
-    "codes": {
-     "investors": "investors",
-     "workers": "workers",
-     "public": "public",
-     "community": "community",
-     "management": "management",
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-02/Common/1/leadership": {
-    "codes": {
-     "investors": "investors",
-     "workers": "workers",
-     "public": "public",
-     "community": "community",
-     "management": "management",
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/1": {
-    "codes": {
-     "opposed": "opposed",
-     "steered": "steered",
-     "permitted": "permitted",
-     "preferred": null,
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EC-03/Common/2": {
-    "codes": {
-     "opposed": "opposed",
-     "permitted": "permitted",
-     "preferred": "preferred",
-     "required": "required",
-     "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-11/D08b/health": {
     "codes": {
      "both": "both",
@@ -1972,18 +1683,6 @@
      "unsure": null
     }
    },
-   "EC-15/Clarify/4": {
-    "codes": {
-     "public": "public",
-     "prices": "prices",
-     "split": null,
-     "entry": null,
-     "other": "other",
-     "none": "none",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "EC-16/Common/1": {
     "codes": {
      "1": null,
@@ -1995,15 +1694,6 @@
      "unsure": null
     },
     "to": "NEW/tax-base"
-   },
-   "EC-19/Clarify/1": {
-    "codes": {
-     "state": "state",
-     "party": null,
-     "autonomous": null,
-     "skip": null,
-     "unsure": null
-    }
    },
    "EC-22/Common/1": {
     "codes": {
@@ -2022,17 +1712,6 @@
      "change": "change",
      "retain": null,
      "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "EN-01/Common/1/Conditions": {
-    "codes": {
-     "income": "income",
-     "effect": "effect",
-     "distribution": "distribution",
-     "alternatives": "alternatives",
-     "another": "another",
      "skip": null,
      "unsure": null
     }
@@ -2087,17 +1766,9 @@
      "unsure": null
     }
    },
-   "PH-03/Clarify/1": {
-    "codes": {
-     "trial": "trial",
-     "accept": "accept",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "PH-04/Common/1": {
     "codes": {
-     "keep": "keep",
+     "keep": null,
      "deep": "deep",
      "replace": "replace",
      "skip": null,
@@ -2106,7 +1777,7 @@
    },
    "PH-04/Common/2": {
     "codes": {
-     "keep": "keep",
+     "keep": null,
      "deep": "deep",
      "replace": "replace",
      "skip": null,
@@ -2115,7 +1786,7 @@
    },
    "PH-06/Common/1": {
     "codes": {
-     "build": "build",
+     "build": null,
      "recover": "recover",
      "restore": "restore",
      "skip": null,
@@ -2124,7 +1795,7 @@
    },
    "PH-06/Clarify/1": {
     "codes": {
-     "build": "build",
+     "build": null,
      "recover": "recover",
      "restore": "restore",
      "skip": null,
@@ -2166,17 +1837,6 @@
      "none": "none",
      "encourage": "encourage",
      "protect": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "BE-14/Clarify/1": {
-    "codes": {
-     "none": null,
-     "encourage": "encourage",
-     "protect": null,
-     "official": "official",
-     "other": "other",
      "skip": null,
      "unsure": null
     }
@@ -2223,28 +1883,6 @@
      "unsure": null
     }
    },
-   "C8.a/Common/1/Conditions": {
-    "codes": {
-     "threat": "threat",
-     "harm": "harm",
-     "promise": "promise",
-     "severity": null,
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "C8.a/Explore/1/Conditions": {
-    "codes": {
-     "threat": "threat",
-     "harm": null,
-     "promise": "promise",
-     "severity": null,
-     "another": "another",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "CU-01/D07b/main-reason": {
     "codes": {
      "knowledge": "knowledge",
@@ -2269,24 +1907,6 @@
      "unsure": null
     }
    },
-   "O5.c/Common/1": {
-    "codes": {
-     "unavailable": "unavailable",
-     "voluntary": null,
-     "required": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "O5.c/Clarify/1": {
-    "codes": {
-     "unavailable": null,
-     "voluntary": null,
-     "required": "required",
-     "skip": null,
-     "unsure": null
-    }
-   },
    "SO-02/Repair/FinalAct": {
     "codes": {
      "patient": "patient",
@@ -2296,17 +1916,6 @@
      "other": "other",
      "skip": "skip",
      "unsure": "unsure"
-    }
-   },
-   "SO-03/Clarify/1": {
-    "codes": {
-     "military": null,
-     "religious": "religious",
-     "family": "family",
-     "other": "other",
-     "none": null,
-     "skip": null,
-     "unsure": null
     }
    },
    "SO-08/Common/1": {
@@ -2326,17 +1935,6 @@
      "licensed": "licensed",
      "permitted": null,
      "other": "other",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "G1.a/Common/1": {
-    "codes": {
-     "regional": "regional",
-     "delegated": null,
-     "central": null,
-     "shared": null,
-     "other": null,
      "skip": null,
      "unsure": null
     }
@@ -2373,20 +1971,10 @@
      "unsure": "unsure"
     }
    },
-   "G4b.a/Common/1": {
-    "codes": {
-     "independent": "independent",
-     "joint": "joint",
-     "approval": null,
-     "other": null,
-     "skip": null,
-     "unsure": null
-    }
-   },
    "G6.c/Common/1": {
     "codes": {
      "binding": "binding",
-     "limited": "limited",
+     "limited": null,
      "compromise": null,
      "other": null,
      "skip": null,
@@ -2420,19 +2008,6 @@
      "suspicion": null,
      "preventive": null,
      "unrestricted": "unrestricted",
-     "skip": null,
-     "unsure": null
-    }
-   },
-   "S3.e/Repair/sanction-range": {
-    "codes": {
-     "none": "none",
-     "warning": "warning",
-     "noncustodial": "noncustodial",
-     "short_jail": null,
-     "six_months": null,
-     "longer_jail": "longer_jail",
-     "other": "other",
      "skip": null,
      "unsure": null
     }
