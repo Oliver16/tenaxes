@@ -35503,9 +35503,17 @@
        {
         "question": "A company has paid its wages, bills and taxes and still has money left over. Which groups have a fair claim to a share of that profit?",
         "answers": [
-         "Workers who own no part of the company",
-         "The public",
          "No one. Businesses shouldn't be run for profit at all"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "A furniture maker has $1 million left after paying its expenses and setting aside what it needs to grow. Its employees, the owners who work there and its outside shareholders all expect a share. In your ideal economy, who should get most of it?",
+        "answers": [
+         "No one. Businesses shouldn't be run for profit at all",
+         "The public, through government or equal payments to everyone",
+         "The employees, for the work they do, whether or not they own any of it"
         ]
        }
       ]
@@ -35611,7 +35619,8 @@
         "question": "Think of everyday things like bread, shoes, phones and haircuts. In the economy you ultimately want, what should be the main way to decide how much of each gets made or offered?",
         "answers": [
          "Agreements made by producers and communities",
-         "Production targets set by government"
+         "Production targets set by government",
+         "Several of these, in roughly equal parts"
         ]
        }
       ],

@@ -8003,17 +8003,11 @@
     ]
    },
    "ECON.13.1056": {
-    "claim": "Profit belongs to the owners, including those who do not work there.",
     "role": "defining",
     "kind": "application",
     "why": "Follows from ownership.",
     "strength": "partial",
-    "support": [
-     "EC-04/Common/1 = 2 AND EC-04/Common/1 = 3"
-    ],
-    "oppose": [
-     "EC-04/Common/1 = 1|4|6"
-    ]
+    "shared": "profit-to-owners"
    },
    "ECON.13.1057": {
     "claim": "No limit if gained justly",
@@ -8049,11 +8043,18 @@
     ]
    },
    "ECON.13.1060": {
-    "shared": "market-prices-also-against-broad-plan",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
-    "strength": "full"
+    "strength": "full",
+    "claim": "Market prices should be the main way to decide what gets made.",
+    "support": [
+     "EC-08/Repair/main-endpoint-mechanism = market"
+    ],
+    "oppose": [
+     "EC-08/Repair/main-endpoint-mechanism = association|plan|shared",
+     "EC-08/Common/1 = disagree"
+    ]
    },
    "ECON.13.1061": {
     "claim": "Non-market allocation as a rule, or bans on voluntary ownership forms",
