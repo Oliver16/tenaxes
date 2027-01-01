@@ -3196,7 +3196,7 @@
    "C4a.a/Common/1 = agree",
    "C4a.b/Common/1 = disagree",
    "BE-16/D07b/principle = race",
-   "C4a.b/Explore/1 = disagree"
+   "C4a.b/Explore/1 = disagree AND BE-16/Common/1 = disagree"
   ],
   "review": [
    "RAC-1"
