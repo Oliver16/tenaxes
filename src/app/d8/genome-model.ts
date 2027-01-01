@@ -48,10 +48,10 @@ const codesOf = (v: Answer) => (Array.isArray(v) ? v : [v])
 const index: Record<string, number> = {}
 VISIBLE_IDS.forEach((id, i) => { index[id] = i })
 
-function label(slot: string, v: Answer): string {
+function label(slot: string, v: Answer, bank = questions): string {
   if (v === 'unsure') return 'Unsure'
   if (v === 'skip') return 'Skipped'
-  const q = questions[slot]
+  const q = bank[slot]
   return codesOf(v).map(c => (q && has(q.options, c) ? q.options[c] : c)).join(' · ')
 }
 
@@ -86,13 +86,13 @@ function position(b: Reading, answers: Answers): { v: number | null; held: numbe
 }
 
 /** Reads one set of answers into the visible bands. Used for the respondent and for anyone laid beside them. */
-export function readPerson(answers: Answers, name: string): Person {
+export function readPerson(answers: Answers, name: string, bank = questions): Person {
   const w: BandValue[] = [], ev: Record<number, Evidence[]> = {}, ps: Record<number, number[]> = {}, cv: Comparable[] = []
   const followUps: Record<string, string[]> = {}
   for (const [id, b] of Object.entries(spec.bands)) if (b.host) (followUps[b.host] ||= []).push(id)
   const row = (slot: string, tag: string | null, decides: 0 | 1, pos: number | null, isCase: 0 | 1, heading?: string): Evidence => {
     const a = has(answers, slot) ? answers[slot] : undefined
-    return [slot, a === undefined ? '' : label(slot, a), status(slot, a), tag, decides, pos, isCase, heading]
+    return [slot, a === undefined ? '' : label(slot, a, bank), status(slot, a), tag, decides, pos, isCase, heading]
   }
   VISIBLE_IDS.forEach((id, i) => {
     const b = spec.bands[id], p = position(b, answers)
@@ -124,8 +124,8 @@ const shownAt = (id: string): number | undefined => {
 }
 
 /** Explicit question pairs worth a second look. Review prompts only: never a penalty, never a contradiction verdict. */
-function tensions(answers: Answers) {
-  const side = (slot: string, bi: number) => ({ slot, band: VISIBLE_IDS[bi], bi, question: questions[slot]?.stem ?? slot, answer: label(slot, answers[slot]) })
+function tensions(answers: Answers, bank = questions) {
+  const side = (slot: string, bi: number) => ({ slot, band: VISIBLE_IDS[bi], bi, question: bank[slot]?.stem ?? slot, answer: label(slot, answers[slot], bank) })
   const out: { id: string; kind: string; note: string; left: ReturnType<typeof side>; right: ReturnType<typeof side> }[] = []
   const seen = new Set<string>()
   for (const c of spec.cases) {
@@ -138,7 +138,7 @@ function tensions(answers: Answers) {
     const key = r.kind + '|' + [r.l, r.r].sort().join('|'), lb = shownAt(r.lb), rb = shownAt(r.rb)
     if (seen.has(key) || lb === undefined || rb === undefined) continue
     seen.add(key)
-    out.push({ id: r.id, kind: r.kind, note: r.note, left: side(r.l, lb), right: side(r.r, rb) })
+    out.push({ id: r.id, kind: r.kind, note: bank !== questions && r.kind === 'paired cases' ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note, left: side(r.l, lb), right: side(r.r, rb) })
   }
   return out
 }
@@ -181,10 +181,10 @@ function overlay(scores: Record<string, unknown>, me: Person): Record<string, Re
   return out
 }
 
-export function buildGenome(answers: Answers, scores: Record<string, unknown>) {
-  const me = readPerson(answers, 'You')
+export function buildGenome(answers: Answers, scores: Record<string, unknown>, bank = questions) {
+  const me = readPerson(answers, 'You', bank)
   const chars = VISIBLE_IDS.map(id => {
-    const b = spec.bands[id], q = questions[b.slot]
+    const b = spec.bands[id], q = bank[b.slot]
     return {
       id, t: b.t, lo: b.lo ?? '', hi: b.hi ?? '', fam: spec.groups[b.g]?.name ?? '', scaled: b.k === 'o', review: false,
       kind: '', form: b.k === 'o' ? 'two-ended' : 'named', rel: [] as string[],
@@ -199,13 +199,13 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>) {
     chars,
     chr: spec.chromosomes.map(c => ({ id: c.id, name: c.name, regions: c.regions.map(r => ({ id: r.id, name: r.name, bands: r.bands.map(b => index[b]) })) })),
     people: [me] as Person[],
-    rv: { [me01]: tensions(answers) },
+    rv: { [me01]: tensions(answers, bank) },
     prof: Object.fromEntries(Object.entries(spec.profiles).map(([id, bands]) => [id, [...new Set(bands.map(b => regionOf[b]).filter(Boolean))]])),
     kind: spec.kinds,
   }
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,
-    people: { [me01]: presentProfiles(answers,scores) }, answers: { [me01]: answers }, questions,
+    people: { [me01]: presentProfiles(answers,scores) }, answers: { [me01]: answers }, questions: bank,
     overlay: overlay(scores, me),
   }
   return { D, C }

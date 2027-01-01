@@ -6,8 +6,8 @@ import { useRouter } from 'next/navigation'
 import { choicesFor, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
 import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
-import { surveyQuestions as questions } from '@/lib/d8/survey-questions'
-import revisions from '@/lib/d8/survey-copy.json'
+import { surveyQuestions, caseQuestions, caseEdits } from '@/lib/d8/survey-questions'
+import originalEdits from '@/lib/d8/survey-copy.json'
 
 const VERSION = '08.9'
 const AGREEMENT = ['sd', 'd', 'n', 'a', 'sa']
@@ -21,7 +21,7 @@ type Save = 'idle' | 'pending' | 'saving' | 'saved'
 type Trouble = null | 'offline' | 'error'
 /** Saving has stopped until the person decides: the survey changed version, or the draft on the server is gone. */
 type Blocked = null | 'version' | 'gone'
-type Draft = { answers: Answers; revision: number }
+type Draft = { edition?: string; answers: Answers; revision: number }
 type Change = { slot: string; to: Answer; from?: Answer }
 type Clash = { slot: string; kept: Answer; dropped: Answer }
 type Notice = { text: string; clashes?: Clash[] }
@@ -65,7 +65,7 @@ function merge(server: Answers, mine: Change[]): { answers: Answers; clashes: Cl
    Each open page writes its own entry. An entry holds only the unsent changes, and is removed once they are saved. */
 const BACKUP = 'polyaxis-d8-unsent:', PACE = 'polyaxis-d8-pace'
 const BACKUP_AGE = 30 * 24 * 3600 * 1000
-type Backup = { v: string; rev: number; at: number; mine: Change[]; check: [string, Answer][] }
+type Backup = { edition?: string; v: string; rev: number; at: number; mine: Change[]; check: [string, Answer][] }
 
 function readBackups(server: Draft, prefix: string): { key: string; raw: string; mine: Change[] }[] {
   const found: { key: string; raw: string; at: number; mine: Change[] }[] = []
@@ -79,6 +79,8 @@ function readBackups(server: Draft, prefix: string): { key: string; raw: string;
       }
       // Only for the draft it was made from: a draft that has since been submitted, or someone else's, must not receive it.
       const fits = b.check.filter(([slot, v]) => same(server.answers[slot], v)).length
+      if (!server.revision && b.rev === 0 && !found.length) server.edition = b.edition
+      if (b.edition !== server.edition) continue
       if (b.rev > server.revision || fits < b.check.length * 0.6) continue
       const mine = b.mine.filter(c => c && typeof c.slot === 'string' && validateAnswers({ [c.slot]: c.to }))
       found.push({ key, raw, at: b.at, mine })
@@ -92,7 +94,7 @@ function writeBackup(key: string, stored: Draft, latest: Answers): boolean {
     const mine = changes(stored.answers, latest)
     if (!mine.length) { window.localStorage.removeItem(key); return true }
     const check = Object.entries(stored.answers).slice(-10)
-    const b: Backup = { v: VERSION, rev: stored.revision, at: Date.now(), mine, check }
+    const b: Backup = { v: VERSION, edition: stored.edition, rev: stored.revision, at: Date.now(), mine, check }
     window.localStorage.setItem(key, JSON.stringify(b))
     return true
   } catch { return false }
@@ -111,13 +113,13 @@ async function timed(url: string, init: RequestInit, ms: number): Promise<Respon
 
 async function readDraft(owner:string): Promise<Draft> {
   const res = await timed('/api/d8/progress', { cache: 'no-store', headers:{'x-d8-owner':owner} }, SAVE_TIMEOUT)
-  if (res.status === 404 || res.status === 204) return { answers: {}, revision: 0 }
+  if (res.status === 404 || res.status === 204) return { answers: {}, revision: 0, edition: 'cases-1' }
   if (!res.ok) throw new Error(String(res.status))
-  const b = (await res.json()) as { answers?: unknown; revision?: unknown } | null
+  const b = (await res.json()) as { answers?: unknown; revision?: unknown; edition?: string } | null
   const raw = b && b.answers && typeof b.answers === 'object' ? (b.answers as Record<string, unknown>) : {}
   // One answer that no longer fits the survey must not cost the person all the others.
   const answers = (validateAnswers(raw) ? raw : Object.fromEntries(Object.entries(raw).filter(([k, v]) => validateAnswers({ [k]: v })))) as Answers
-  return { answers, revision: b && typeof b.revision === 'number' ? b.revision : 0 }
+  return { answers, edition: b?.revision ? b.edition : 'cases-1', revision: b && typeof b.revision === 'number' ? b.revision : 0 }
 }
 
 /** Rough time left, from this person's own pace. Rounded coarsely because it is only an estimate. */
@@ -140,7 +142,7 @@ function tryRoute(answers: Answers): Route | null {
   try { return route(answers) } catch { return null }
 }
 
-function answerLabel(slot: string, v: Answer): string {
+function answerLabel(questions: typeof surveyQuestions, slot: string, v: Answer): string {
   if (v === 'unsure') return 'Not sure'
   if (v === 'skip') return 'Skipped'
   const q = questions[slot]
@@ -158,14 +160,15 @@ const sectionOf = (slot: string) => (SECTION[slot] ??= whereIs(slot)?.chromosome
 const SECTIONS = [...GENOME_MAP.map(c => c.name), 'Other questions']
 
 /** Every answer so far, by section. A section's rows are drawn only once it is opened or a search asks for them. */
-const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised }: { revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void }) {
+const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised, questions }: { questions: typeof surveyQuestions; revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void }) {
+  const revisions = questions === caseQuestions ? caseEdits : originalEdits
   const [find, setFind] = useState('')
   const [only, setOnly] = useState(false)
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const rows = useMemo(() => r.active.filter(s => own(r.used, s)).map(slot => {
-    const label = answerLabel(slot, r.used[slot])
+    const label = answerLabel(questions, slot, r.used[slot])
     return { slot, label, pass: passed(r.used[slot]), text: (plain(questions[slot].stem) + ' ' + plain(questions[slot].lead ?? '') + ' ' + label).toLowerCase() }
-  }), [r])
+  }), [r, questions])
   const words = find.trim().toLowerCase()
   const filtering = revised || only || words !== ''
   const shown = rows.filter(x => (!revised || own(revisions, x.slot)) && (!only || x.pass) && x.text.includes(words))
@@ -232,6 +235,8 @@ export default function Survey({showFirstQuestion}: {showFirstQuestion:boolean})
 
 function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;initializing:boolean;showFirstQuestion:boolean}) {
   const prefix = BACKUP + owner + ':'
+  const [edition, setEdition] = useState<string | undefined>('cases-1')
+  const questions = edition === 'cases-1' ? caseQuestions : surveyQuestions
   const paceKey = PACE + ':' + owner
   const [completed,setCompleted] = useState('')
   const [initialized,setInitialized] = useState(false)
@@ -250,9 +255,11 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const [showClashes, setShowClashes] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [failure, setFailure] = useState<null | 'server' | 'offline' | 'unsaved'>(null)
+  const [updating, setUpdating] = useState(false)
   const [reviewing, setReviewing] = useState(false)
   const [revised, setRevised] = useState(false)
   useEffect(() => {
+    setUpdating(window.location.hash === '#update')
     if (window.location.hash === '#revised') {
       setRevised(true)
       setReviewing(true)
@@ -263,7 +270,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const [paces, setPaces] = useState<number[]>([])
 
   // What the server last confirmed, and the newest answers here. They are the same object once everything is saved.
-  const stored = useRef<Draft>({ answers: {}, revision: 0 })
+  const stored = useRef<Draft>({ edition: 'cases-1', answers: {}, revision: 0 })
   const latest = useRef<Answers>(stored.current.answers)
   const running = useRef<Promise<boolean> | null>(null)
   const halted = useRef<Blocked>(null)
@@ -315,7 +322,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
       while (stored.current.answers !== latest.current) {
         const sending = latest.current
         setSave('saving')
-        const body = JSON.stringify({ answers: sending, revision: stored.current.revision, version: VERSION })
+        const body = JSON.stringify({ answers: sending, edition: stored.current.edition, revision: stored.current.revision, version: VERSION })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
         const res = await timed('/api/d8/progress', {
           method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner }, body, keepalive: body.length < 60000,
@@ -325,6 +332,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
           if (++tries > 5) throw new Error('409')
           const server = await readDraft(owner)
           if (server.revision < stored.current.revision) { halted.current = 'gone'; break }
+          if (server.edition !== stored.current.edition) { halted.current = 'version'; break }
           clashes.push(...absorb(server, changes(stored.current.answers, latest.current), false))
           merged = true
           backup()
@@ -333,7 +341,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
         if (!res.ok) throw new Error(String(res.status))
         const saved = (await res.json().catch(() => null)) as { revision?: unknown } | null
         if (!saved || typeof saved.revision !== 'number') throw new Error('revision')
-        stored.current = { answers: sending, revision: saved.revision }
+        stored.current = { edition: stored.current.edition, answers: sending, revision: saved.revision }
         backup()
       }
       if (clashes.length) setNotice(clashNotice(clashes))
@@ -386,6 +394,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     readDraft(owner).then(server => {
       if (!live) return
       const kept = readBackups(server, prefix)
+      setEdition(server.edition)
       let mine: Change[] = []
       for (const b of kept) mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
       adopted.current = kept.map(({ key, raw }) => ({ key, raw }))
@@ -553,12 +562,13 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
       if (dirty() && !(await flush())) { if (!halted.current) setFailure('unsaved'); return }
       const res = await timed('/api/d8/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
-        body: JSON.stringify({ version: VERSION, answers: latest.current, revision: stored.current.revision }),
+        body: JSON.stringify({ version: VERSION, edition: stored.current.edition, answers: latest.current, revision: stored.current.revision }),
       }, SUBMIT_TIMEOUT)
       if (res.status === 409) {
         if (/refresh/i.test(await errorText(res))) { halted.current = 'version'; setBlocked('version'); return }
         const server = await readDraft(owner)
         if (server.revision < stored.current.revision) { halted.current = 'gone'; setBlocked('gone'); return }
+        if (server.edition !== stored.current.edition) { halted.current = 'version'; setBlocked('version'); return }
         absorb(server, [], false); setSave('saved')
         setNotice({ text: 'Some answers were changed in another tab or on another device after this page loaded. The newest saved answers are now shown. Check them, then submit again.' })
         return
@@ -583,12 +593,13 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     } finally {
       setSubmitting(false)
     }
-  }, [submitting, flush, absorb, router, go, paceKey, owner])
+  }, [submitting, flush, absorb, router, go, paceKey, owner, questions])
 
   /** The draft on the server is gone. Either begin again, or save this page's answers as a new draft. */
   const resolveGone = useCallback((keep: boolean) => {
     setCompleted(''); halted.current = null; setBlocked(null); setFailure(null)
-    stored.current = { answers: {}, revision: 0 }
+    stored.current = { edition: keep ? stored.current.edition : 'cases-1', answers: {}, revision: 0 }
+    setEdition(stored.current.edition)
     if (keep) { latest.current = { ...latest.current }; backup(); setSave('pending'); void flush(); return }
     latest.current = stored.current.answers
     dropBackup(backupKey.current); fails.current = 0; troubled.current = false
@@ -688,6 +699,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
         <h1>Sequencing your worldview</h1>
         <p className="d8s-sr" role="status">{spoken}</p>
 
+        {updating && <p className="d8s-note" role="status">Survey update · Your unchanged answers are included in the total. The question numbers follow the full survey, so they can jump. Your previous result stays separate.</p>}
         {fresh ? (
           <section className="d8s-intro" aria-label="Before you start">
             <p><b>Allow about 90 minutes.</b> Your time will depend on how long you spend on each question.</p>
@@ -750,8 +762,8 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
               {notice.clashes.map(c => (
                 <li key={c.slot}>
                   <b><Rich text={questions[c.slot].stem} /></b>
-                  <span>Kept: {answerLabel(c.slot, c.kept)}</span>
-                  <span>Not used: {answerLabel(c.slot, c.dropped)}</span>
+                  <span>Kept: {answerLabel(questions, c.slot, c.kept)}</span>
+                  <span>Not used: {answerLabel(questions, c.slot, c.dropped)}</span>
                   <button type="button" className="d8s-link" onClick={() => {
                     update({ ...latest.current, [c.slot]: c.dropped })
                     setNotice(n => { const rest = n?.clashes?.filter(x => x.slot !== c.slot) ?? []; return rest.length && n ? { ...n, clashes: rest } : null })
@@ -768,8 +780,9 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
 
         {q && current ? (
           <section ref={card} className={'d8s-card' + (flashing ? ' d8s-busy' : '')} aria-label={'Question ' + position}>
-            <div className="d8s-crumb"><span>Question {position}</span>{tick}</div>
+            <div className="d8s-crumb"><span>{existing !== undefined && !flashing ? 'Reviewing question' : 'Question'} {position}</span>{tick}</div>
             <div className="d8s-in" key={current}>
+              {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {done} answers recorded. <button type="button" className="d8s-link" onClick={() => go(r.remaining[0] ?? null)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
               {q.lead && <p className="d8s-lead"><Rich text={q.lead} /></p>}
               <fieldset disabled={checkingProgress}>
                 <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}><Rich text={q.stem} /></h2></legend>
@@ -829,7 +842,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
 
         {done > 0 && <details className="d8s-review" open={reviewing}>
           <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers ({done})</summary>
-          {reviewing && <ReviewList r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
+          {reviewing && <ReviewList questions={questions} r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
         </details>}
       </div>
     </main>

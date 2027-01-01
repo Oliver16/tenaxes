@@ -15,7 +15,7 @@ export async function PUT(request: Request) {
   if (input instanceof Response) return input
   try {
     if (!await sameDraftOwner(request)) return failure('Account changed. Reload the survey.',412)
-    const saved = await saveProgress(input.answers,input.revision)
+    const saved = await saveProgress(input.answers,input.revision,input.edition)
     return saved ? reply(saved) : failure('Progress changed in another session',409)
   } catch { return failure('Unable to save progress',503) }
 }

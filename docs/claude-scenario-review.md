@@ -1,0 +1,10 @@
+# Independent Polyaxis review for Claude
+
+A tester thought the survey had looped or reset. Oliver saw a checklist return hundreds of questions later as a single choice. We want to spend the existing question budget on decisions that reveal more about the respondent.
+
+1. Work read-only in Oliver16/tenaxes. Record the baseline 7e424dd and the candidate SHA. Review the baseline independently before reading prior audits or the candidate diff. Use actual rendered stems, instructions, help, response modes and choices.
+2. Cover all 701 slots across opposing, mixed, unsure and conditional paths. Keep an ordered trace of slot IDs, screen numbers and saved answers. Distinguish literal repeats, navigation or persistence failures and distinct IDs a reasonable tester would experience as repeats. Exercise reload, offline recovery, review edits, simultaneous tabs and the late survey around screens 480–520.
+3. Find clusters independently, then check profit entitlement versus payout, reform, reflecting sunlight, hiring, school prayer, competing values and hearing loss. Inspect both directions of checklist and single-choice overlap. Flag any scenario where the answer is predictable from an earlier one or where the respondent cannot tell what new decision is being asked.
+4. Vary one response at a time in reachable paths. Trace 412 bands, 82 profiles, explanations and comparison effects. Distinguish a grade input, limiting condition, informative context and a question without demonstrated value. Identify changes that break a matched comparison by varying two facts at once. Propose concrete replacement cases and any scoring changes needed.
+5. Repeat on the candidate. Verify the update keeps only compatible answers, opens all required branches, preserves original results and matches a fresh submission given identical target answers. Include skipped answers, changed parents, interrupted saves and existing drafts.
+6. Return ranked findings with slot IDs, order, exact text, reproduction, scoring evidence, proposed wording, coverage gaps and launch verdict. Use isolated data. No production writes, commits or deployments. Send the report through Oliver.

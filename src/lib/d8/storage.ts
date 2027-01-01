@@ -7,7 +7,19 @@ import { privateResultId } from '../results/access-policy'
 import type { Answers } from './bank'
 
 export const STORAGE_VERSION = '08.9'
+// The scoring version and unique draft owner remain stable across wording editions.
+// This private envelope is unpacked before the router, scorer or sharing code sees answers.
+function pack(answers: Answers, edition?: string) {
+  return edition === 'cases-1' ? { ...answers, __wording: edition } : answers
+}
+function unpack(row: { answers: Answers }) {
+  const { __wording, ...answers } = row.answers
+  if (__wording === undefined) return { answers }
+  if (__wording !== 'cases-1') throw new Error('Unsupported survey wording')
+  return { answers, edition: __wording }
+}
 export type StoredResult = {
+  edition?: string
   sessionId: string
   version: string
   answers: Answers
@@ -15,6 +27,7 @@ export type StoredResult = {
   createdAt: string
 }
 export type StoredProgress = {
+  edition?: string
   answers: Answers
   revision: number
   version: string
@@ -83,7 +96,7 @@ async function expireProof(key: string) {
 }
 
 // The session ID locates a result. It is never sufficient to authorize a read.
-export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0): Promise<string|null> {
+export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0, edition?: string): Promise<string|null> {
   const sessionId = randomUUID()
   const user = await userId()
   const key = resultCookie(sessionId)
@@ -94,7 +107,7 @@ export async function saveResult(answers: Answers, scores: Record<string, unknow
     if (!user && !draftHash) return null
     const {data,error} = await supabaseAdmin.rpc('d8_finish_draft', {
       p_revision: revision, p_version: STORAGE_VERSION, p_user: user, p_draft_hash: draftHash,
-      p_session: sessionId, p_result_hash: resultHash, p_answers: answers, p_scores: scores,
+      p_session: sessionId, p_result_hash: resultHash, p_answers: pack(answers, edition), p_scores: scores,
     })
     if (error) throw new Error('Unable to save D8 result')
     if (data !== true) return null
@@ -102,7 +115,7 @@ export async function saveResult(answers: Answers, scores: Record<string, unknow
   } else {
     const { error } = await supabaseAdmin.from('d8_results').insert({
       session_id: sessionId, version: STORAGE_VERSION, user_id: user,
-      guest_hash: resultHash, answers, scores,
+      guest_hash: resultHash, answers: pack(answers, edition), scores,
     })
     if (error) throw new Error('Unable to save D8 result')
   }
@@ -125,7 +138,7 @@ export async function fetchResult(sessionId: string): Promise<StoredResult | nul
   const { data, error } = await query.maybeSingle()
   if (error) throw new Error('Unable to load D8 result')
   if (!data) return null
-  return { sessionId, version: data.version, answers: data.answers, scores: data.scores, createdAt: data.created_at }
+  return { sessionId, version: data.version, ...unpack(data), scores: data.scores, createdAt: data.created_at }
 }
 
 export async function deleteResult(sessionId: string): Promise<boolean> {
@@ -158,7 +171,7 @@ async function draftOwner(create: boolean) {
 
 const progressFields = 'answers,revision,version,updated_at'
 function progress(row: { answers: Answers; revision: number; version: string; updated_at: string }): StoredProgress {
-  return { answers: row.answers, revision: row.revision, version: row.version, updatedAt: row.updated_at }
+  return { ...unpack(row), revision: row.revision, version: row.version, updatedAt: row.updated_at }
 }
 
 export async function fetchProgress(): Promise<StoredProgress | null> {
@@ -172,14 +185,18 @@ export async function fetchProgress(): Promise<StoredProgress | null> {
 
 // Revision zero creates a draft. Every subsequent save must echo the revision
 // returned by the last successful read or write. A stale write returns null.
-export async function saveProgress(answers: Answers, expectedRevision: number): Promise<StoredProgress | null> {
+export async function saveProgress(answers: Answers, expectedRevision: number, edition?: string): Promise<StoredProgress | null> {
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) return null
   const owner = await draftOwner(expectedRevision === 0)
   if (!owner) return null
   const table = supabaseAdmin.from('d8_progress')
-  const query = expectedRevision === 0
-    ? table.insert({ ...owner.filter, version: STORAGE_VERSION, answers })
-    : table.update({ answers }).match(owner.filter).eq('version', STORAGE_VERSION).eq('revision', expectedRevision)
+  const payload = pack(answers, edition)
+  let query = expectedRevision === 0
+    ? table.insert({ ...owner.filter, version: STORAGE_VERSION, answers: payload })
+    : table.update({ answers: payload }).match(owner.filter).eq('version', STORAGE_VERSION).eq('revision', expectedRevision)
+  if (expectedRevision) query = edition === 'cases-1'
+    ? query.eq('answers->>__wording', edition)
+    : query.is('answers->>__wording', null)
   const { data, error } = await query.select(progressFields)
   if (error?.code === '23505') return null
   if (error) throw new Error('Unable to save D8 progress')

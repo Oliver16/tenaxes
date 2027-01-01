@@ -24,6 +24,8 @@ async function request(url, options) {
   const record = rows.find(row => [...searchParams].every(([key, expression]) => {
     if (key === 'select'||key==='order') return true
     if (expression.startsWith('in.(')) return expression.slice(4,-1).split(',').includes(row[key])
+    if (key === 'answers->>__wording') return expression === 'is.null'
+      ? !row.answers.__wording : expression === 'eq.' + row.answers.__wording
     if (key !== 'or') return match(row, key, expression)
     return expression.slice(1,-1).split(',').some(filter => {
       const [column, ...terms] = filter.split('.')
@@ -290,4 +292,21 @@ test('queued survey requests stay with the original owner after sign in or sign 
   assert.equal(await check('guest'),false)
   assert.equal(await check(other),false)
   assert.equal(await check(account),true)
+})
+
+test('wording edition stays private, persists on restore and cannot be silently switched',async()=>{
+  const first=await saveProgress(answers,0,'cases-1')
+  assert.equal(first.edition,'cases-1')
+  assert.deepEqual((await fetchProgress()).answers,answers)
+  assert.equal(await saveProgress(answers,first.revision),null)
+  const changed=await saveProgress(answers,first.revision,'cases-1')
+  assert.ok(changed.revision>first.revision)
+  const id=await saveResult(answers,scores,0,'cases-1')
+  const result=await fetchResult(id)
+  assert.equal(result.edition,'cases-1')
+  assert.deepEqual(result.answers,answers)
+  assert.deepEqual(result.scores,scores)
+  assert.ok(await clearProgress(changed.revision))
+  const legacy=await saveProgress(answers,0)
+  assert.equal(await saveProgress(answers,legacy.revision,'cases-1'),null)
 })

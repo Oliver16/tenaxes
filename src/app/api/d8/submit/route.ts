@@ -10,10 +10,11 @@ export async function POST(request: Request) {
     if (!await sameDraftOwner(request)) return failure('Account changed. Reload the survey.',412)
     const draft = await fetchProgress()
     if ((draft?.revision ?? 0) !== input.revision) return failure('Progress changed in another session',409)
+    if (draft && draft.edition !== input.edition) return failure('Refresh to load the current survey',409)
     stage = 'score'
     const scores = await scoreRouted(input.answers)
     stage = 'save-result'
-    const sessionId = await saveResult(input.answers,scores,input.revision)
+    const sessionId = await saveResult(input.answers,scores,input.revision,input.edition)
     if (!sessionId) return failure('Progress changed in another session',409)
     return reply({sessionId},201)
   } catch (error) {

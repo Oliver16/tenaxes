@@ -25,12 +25,12 @@ export async function parseWrite(req: Request, complete: boolean) {
     if (text.length > 131072) return failure('Body too large',413)
     body = JSON.parse(text)
   } catch { return failure('Invalid JSON',400) }
-  if (body?.version !== VERSION) return failure('Refresh to load the current survey',409)
+  if (body?.version !== VERSION || (body.edition !== undefined && body.edition !== 'cases-1')) return failure('Refresh to load the current survey',409)
   if (!Number.isSafeInteger(body.revision) || body.revision < 0 || !validateAnswers(body.answers))
     return failure('Invalid answers or revision',400)
   const {used,remaining,limited} = route(body.answers)
   if (limited || (complete && remaining.length)) return reply({error:'Survey incomplete',remaining},422)
-  return {answers:used, revision:body.revision as number}
+  return {answers:used, revision:body.revision as number, edition:body.edition as string | undefined}
 }
 
 export async function scoreRouted(answers: Answers): Promise<Record<string,unknown>> {
