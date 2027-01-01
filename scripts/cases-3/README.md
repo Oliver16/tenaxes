@@ -66,4 +66,19 @@ without writing, and pytest runs that. They stop the build when:
 6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`;
 7. the catalog loses an “anything but this answer” condition (`A != x`). The catalog lists those answers in `unless`, line by line.
 
+# Drafts from the admin pages
+
+`/admin/profiles` and `/admin/questions` show these rules, and an edit there saves a draft in the table `d8_rule_drafts`. No survey or
+scorer reads that table. `/admin/drafts` lists the drafts and downloads the approved ones:
+
+```
+python3 scripts/cases-3/apply_drafts.py FILE --check   # do everything, then put every file back
+python3 scripts/cases-3/apply_drafts.py FILE           # keep the result if every check passes
+```
+
+Question text goes into `packet/packet.json`, which then lists the edit under `admin_edits`. `sync_packet.py` stops if the review folder
+would undo one. The script refuses a draft whose text has changed since, and every draft once the edition is released. A draft that makes
+two profiles contradict each other, or starts to read a `NEW/` question without a heading, needs `pair-reasons.json` or `headings.json`
+changed by hand first. `admin_facts.py` prints what the pages should show, and a test compares the two.
+
 `apply_sentences.py FILE --check` shows what a list of approved sentences would change, and without `--check` writes them where they belong.

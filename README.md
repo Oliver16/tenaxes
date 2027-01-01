@@ -94,7 +94,9 @@ thresholds, caching, and evaluation.
 | `/results/[sessionId]` | Individual results with visualizations |
 | `/results/[sessionId]/analysis` | Optional candid AI-assisted interpretation and refinement |
 | `/admin` | Analytics dashboard |
-| `/admin/questions` | Question management (add/edit/delete) |
+| `/admin/questions` | The survey's questions and how each answer is scored. Edits are saved as drafts |
+| `/admin/profiles` | Profiles, their beliefs and how they relate |
+| `/admin/drafts` | Proposed changes: approve, reject, download |
 
 ---
 
@@ -164,11 +166,9 @@ polyaxis/
 - **Flavor Popularity**: Most common archetype matches weighted by rank
 - **Recent Sessions**: Quick links to individual results
 
-### Question Manager (`/admin/questions`)
-- **Axis Sidebar**: View all core axes and facets with question counts
-- **Question Editor**: Add new questions with text and pole direction
-- **Question List**: Edit, reorder, activate/deactivate, or delete questions
-- **Balance Indicator**: Shows if questions are balanced between poles
+### Questions, Profiles and Drafts
+Questions and matching rules live in the repository, not in the database. An edit in the dashboard saves a draft, which changes no survey and no score.
+See "Drafts from the admin pages" in `scripts/cases-3/README.md` for how approved drafts are applied.
 
 ---
 

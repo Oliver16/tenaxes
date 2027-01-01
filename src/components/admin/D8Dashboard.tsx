@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { AdminHeading } from './AdminHeading'
+import { Card, count, Empty, PageFooter, pageSize, Table } from './DashboardParts'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -29,7 +30,6 @@ type Topic = Report['topics'][number]
 type Jump = (tab: Tab, target?: { topic?: string; question?: string; metric?: string }) => void
 type Tone = 'teal' | 'violet' | 'amber' | 'muted'
 
-const count = (n: number) => n.toLocaleString('en-US')
 const rate = (n: number, d: number) => d > 0 ? n / d : 0
 const percent = (n: number, d: number) => d > 0 ? (100 * n / d).toFixed(1) + '%' : '—'
 const ratio = (n: number, d: number) => d > 0 ? percent(n, d) + ' (' + count(n) + '/' + count(d) + ')' : '—'
@@ -44,20 +44,6 @@ const utcFullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', time
 const dateText = (day: string, full = false) =>
   (full ? utcFullDate : utcDate).format(new Date(day))
 
-function Card({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
-  return (
-    <section className={styles.card}>
-      <h2>{title}</h2>
-      {note && <p className={styles.note}>{note}</p>}
-      {children}
-    </section>
-  )
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className={styles.empty}>{children}</p>
-}
-
 function Stat({ label, value, hint, onClick }: {
   label: string; value: string | number; hint: string; onClick?: () => void
 }) {
@@ -71,17 +57,6 @@ function Stat({ label, value, hint, onClick }: {
   return onClick
     ? <button className={styles.stat} type="button" onClick={onClick}>{content}</button>
     : <div className={styles.stat}>{content}</div>
-}
-
-function Table({ headers, label, children }: { headers: string[]; label: string; children: ReactNode }) {
-  return (
-    <div className={styles.table} tabIndex={0} role="region" aria-label={label}>
-      <table aria-label={label}>
-        <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  )
 }
 
 function Bars({ items, max, tone }: {
@@ -260,19 +235,6 @@ function QuestionDetail({ q, topic, close, openBand }: {
         : <Empty>No answer options are defined for this item.</Empty>}
       {openBand && <button className={styles.detailLink} type="button" onClick={openBand}>View the associated band →</button>}
     </section>
-  )
-}
-
-const pageSize = 30
-function PageFooter({ page, size = pageSize, total, onPage }: { page: number; size?: number; total: number; onPage: (page: number) => void }) {
-  return (
-    <div className={styles.tableFooter}>
-      <span>{count(Math.min(page * size + 1, total))}–{count(Math.min((page + 1) * size, total))} of {count(total)}</span>
-      {total > size && <div className={styles.pages}>
-        <button className={styles.secondary} type="button" disabled={page === 0} onClick={() => onPage(page - 1)}>Previous</button>
-        <button className={styles.secondary} type="button" disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}>Next</button>
-      </div>}
-    </div>
   )
 }
 
