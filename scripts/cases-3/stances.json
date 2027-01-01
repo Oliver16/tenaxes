@@ -1,0 +1,3987 @@
+{
+ "STANCE.PACIFISM": {
+  "name": "Pacifism",
+  "description": "Pacifists believe war is wrong, even when the cause is good. They reject political violence as well, and would answer aggression by peaceful means. Some refuse every kind of violence, while others oppose war but accept personal self-defense.",
+  "matches_when": "This appears as a match when you say the United States should never use force abroad, and that violence for a political cause is not justified when no one is under attack.",
+  "separating_answer": "W2b.c/P87/purposes. “Never” is a pacifist’s answer. Every other choice accepts some use of force.",
+  "beliefs": {
+   "PAC.never": {
+    "claim": "It is never acceptable for the United States to use force abroad.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Rejecting war is the core of the view.",
+    "support": [
+     "W2b.c/P87/purposes = never"
+    ],
+    "oppose": [
+     "W2b.c/P87/purposes = us_only|allies|rare|broad"
+    ]
+   },
+   "PAC.violence": {
+    "claim": "Violence against people for a political cause is wrong when no one is under attack.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Someone who accepts political violence is not a pacifist, even if they oppose wars abroad.",
+    "support": [
+     "S6.b/Common/2 = disagree"
+    ],
+    "oppose": [
+     "S6.b/Common/2 = agree"
+    ]
+   },
+   "PAC.crisis": {
+    "claim": "Mass killing abroad does not by itself justify American force.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The hardest case. Conditional pacifists may waver here, so it is not required.",
+    "support": [
+     "W2b.a/Common/1 = disagree"
+    ],
+    "oppose": [
+     "W2b.a/Common/1 = agree"
+    ]
+   },
+   "PAC.ally": {
+    "claim": "American troops should not be sent to fight, even for an ally under attack.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case: an ally.",
+    "support": [
+     "W2a.c/Common/1 = noncombat|no_aid"
+    ],
+    "oppose": [
+     "W2a.c/Common/1 = combat"
+    ]
+   },
+   "PAC.nuclear": {
+    "claim": "The United States should give up its nuclear weapons in the long run, at least if other countries do.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual among pacifists.",
+    "support": [
+     "W2a.d/Common/1 = unilateral|mutual"
+    ],
+    "oppose": [
+     "W2a.d/Common/1 = retain"
+    ]
+   },
+   "PAC.draft": {
+    "claim": "Government should not be allowed to draft people to fight.",
+    "role": "common",
+    "strength": "full",
+    "why": "Refusing military service is a common pacifist position. The question is about a major war.",
+    "support": [
+     "NEW/military-draft = disagree"
+    ],
+    "oppose": [
+     "NEW/military-draft = agree"
+    ]
+   },
+   "PAC.struggle": {
+    "claim": "Violent political struggle does not make a society stronger.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual among pacifists.",
+    "support": [
+     "S6.c/Common/1 = disagree"
+    ],
+    "oppose": [
+     "S6.c/Common/1 = agree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Andrew Fiala",
+    "title": "Pacifism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/pacifism/",
+    "opened": true,
+    "read": "Defines pacifism by its opposition to war, and separates an absolute form, which allows no exceptions, from conditional forms."
+   },
+   {
+    "author": "George Fox and other Quakers",
+    "title": "A Declaration from the Harmless and Innocent People of God, Called Quakers (the 1660 Declaration)",
+    "year": "1660",
+    "type": "primary",
+    "url": "https://en.wikisource.org/wiki/The_1660_Declaration_Regarding_Wars_and_Fightings",
+    "opened": true,
+    "read": "The signers refuse to fight with weapons for any cause, religious or worldly. Read in a Wikisource copy."
+   },
+   {
+    "author": "Quakers in Britain",
+    "title": "Quakers and the Peace Testimony (booklet)",
+    "year": "2025",
+    "type": "primary",
+    "url": "https://quaker.org.uk/documents/quakers-and-the-peace-testimony",
+    "opened": true,
+    "read": "A present-day statement of the same commitment. It adds that Quakers differ on what it requires in a given case."
+   }
+  ]
+ },
+ "STANCE.NONINTERVENTION": {
+  "name": "Non-interventionism",
+  "description": "Non-interventionists want the United States to stay out of other countries’ wars. Force is for defending the country itself, and treaties that promise to fight for others can pull it into conflicts that are not its own. Supporters are found on the left and the right, and most favor trade and diplomacy with the rest of the world.",
+  "matches_when": "This appears as a match when you would use force abroad only to defend the United States, if at all, and would not promise in advance to defend other countries.",
+  "pair_with": "STANCE.INTERVENTION",
+  "separating_answer": "W2b.c/P87/purposes. Non-interventionism needs “never” or “only to defend the United States”. Interventionism needs a choice that includes more than defense.",
+  "beliefs": {
+   "NONI.defense": {
+    "claim": "The United States should use force abroad only to defend itself, if at all.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core of the view.",
+    "support": [
+     "W2b.c/P87/purposes = us_only|never"
+    ],
+    "oppose": [
+     "W2b.c/P87/purposes = allies|rare|broad"
+    ]
+   },
+   "NONI.promise": {
+    "claim": "The United States should not promise in advance to defend another country.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Avoiding standing alliances is what separates this view from restraint.",
+    "support": [
+     "W2a.b/Common/1 = no_commitment|rejected"
+    ],
+    "oppose": [
+     "W2a.b/Common/1 = commit"
+    ]
+   },
+   "NONI.aid": {
+    "claim": "When an ally is attacked, the United States should not send military aid.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case. Some holders would honor a treaty already signed.",
+    "support": [
+     "W2a.c/Repair/recommended-response = civilian|no_aid"
+    ],
+    "oppose": [
+     "W2a.c/Repair/recommended-response = combat|noncombat|situational"
+    ]
+   },
+   "NONI.first": {
+    "claim": "A country that has not attacked should not be struck first.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case: striking first.",
+    "support": [
+     "W2b.a/Common/2 = disagree"
+    ],
+    "oppose": [
+     "W2b.a/Common/2 = agree"
+    ]
+   },
+   "NONI.crisis": {
+    "claim": "Mass killing abroad does not by itself justify American force.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual, though some would make an exception.",
+    "support": [
+     "W2b.a/Common/1 = disagree"
+    ],
+    "oppose": [
+     "W2b.a/Common/1 = agree"
+    ]
+   },
+   "NONI.allywar": {
+    "claim": "The United States should send no military help to an ally that started a war.",
+    "role": "common",
+    "strength": "full",
+    "why": "Many people outside the view agree, so it is common only.",
+    "support": [
+     "NEW/ally-starts-war = talks|nothing|end-treaty"
+    ],
+    "oppose": [
+     "NEW/ally-starts-war = troops|weapons"
+    ]
+   },
+   "NONI.route": {
+    "claim": "An armed attack on a distant trade route is for countries closer to it to handle.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "NEW/shipping-lane = leave"
+    ],
+    "oppose": [
+     "NEW/shipping-lane = strike"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "George Washington",
+    "title": "Farewell Address",
+    "year": "1796",
+    "type": "primary",
+    "url": "https://teachingamericanhistory.org/document/farewell-address-5/",
+    "opened": true,
+    "read": "Advises against permanent alliances with foreign countries. It allows temporary ones in an emergency, so it supports only the belief about standing promises."
+   },
+   {
+    "author": "Libertarian Party",
+    "title": "2014 platform, foreign policy section, as reproduced by OnTheIssues",
+    "year": "2014",
+    "type": "primary",
+    "url": "https://ontheissues.org/Celeb/Libertarian_Party_Foreign_Policy.htm",
+    "opened": true,
+    "read": "Wants foreign policy centered on defense against attack, an end to military aid, and no foreign entanglements. Read on a third-party site that copies the platform."
+   },
+   {
+    "author": "Rodney P. Carlisle (ed.)",
+    "title": "Isolationism, in Encyclopedia of Politics: The Left and the Right (opening of entry)",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/politics/chpt/isolationism",
+    "opened": true,
+    "read": "Describes an American tradition of avoiding alliances and collective security commitments without cutting the country off from the world. Only the opening is free to read."
+   }
+  ]
+ },
+ "STANCE.INTERVENTION": {
+  "name": "Military interventionism",
+  "description": "Military interventionists want the United States to be ready to use force before a threat reaches it. That can mean destroying a hostile country’s weapons program or removing a dangerous government. They argue that waiting can cost more lives and that American strength helps keep other countries free and safe.",
+  "matches_when": "This appears as a match when you would let the United States strike a hostile country’s weapons program first, and say force abroad can be right even when neither it nor an ally has been attacked.",
+  "pair_with": "STANCE.NONINTERVENTION",
+  "separating_answer": "W2b.c/P87/purposes, as for non-interventionism. Striking first (W2b.a/Common/2) also separates them.",
+  "beliefs": {
+   "INTV.first": {
+    "claim": "The United States may strike a hostile country’s weapons program before any attack is planned.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Acting before a threat is complete is the core claim.",
+    "support": [
+     "W2b.a/Common/2 = agree"
+    ],
+    "oppose": [
+     "W2b.a/Common/2 = disagree"
+    ]
+   },
+   "INTV.beyond": {
+    "claim": "Force abroad can be acceptable even when neither the United States nor an ally has been attacked.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The general principle. Both “rare cases” and “a wide range of goals” say it.",
+    "support": [
+     "W2b.c/P87/purposes = rare|broad"
+    ],
+    "oppose": [
+     "W2b.c/P87/purposes = never|us_only|allies"
+    ]
+   },
+   "INTV.regime": {
+    "claim": "The United States may use force to remove a hostile government, even one that has not attacked anyone.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case. The 1996 essay speaks of changing governments, but not of doing it by force.",
+    "support": [
+     "W2b.a/Explore/1 = agree"
+    ],
+    "oppose": [
+     "W2b.a/Explore/1 = disagree"
+    ]
+   },
+   "INTV.route": {
+    "claim": "When talks fail, the United States should strike the bases of a group attacking a major trade route.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case of using force for more than defense.",
+    "support": [
+     "NEW/shipping-lane = strike"
+    ],
+    "oppose": [
+     "NEW/shipping-lane = leave"
+    ]
+   },
+   "INTV.wide": {
+    "claim": "Force abroad is acceptable for a wide range of goals, such as protecting trade or spreading democracy.",
+    "role": "common",
+    "strength": "full",
+    "why": "The fullest version. Many holders would stop short of it.",
+    "support": [
+     "W2b.c/P87/purposes = broad"
+    ],
+    "oppose": [
+     "W2b.c/P87/purposes = never|us_only|allies"
+    ]
+   },
+   "INTV.un": {
+    "claim": "The United States may use force to stop a mass killing without approval from the United Nations.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "W2b.b/Common/1 = preferred|unneeded"
+    ],
+    "oppose": [
+     "W2b.b/Common/1 = required"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "William Kristol and Robert Kagan",
+    "title": "Toward a Neo-Reaganite Foreign Policy, Foreign Affairs",
+    "year": "1996",
+    "type": "primary",
+    "url": "https://carnegieendowment.org/posts/1996/06/toward-a-neo-reaganite-foreign-policy",
+    "opened": true,
+    "read": "Calls for American predominance, for promoting American principles abroad, and for working in the end to change the government in Beijing. It does not say that force should be the means there."
+   },
+   {
+    "author": "The White House",
+    "title": "The National Security Strategy of the United States, chapter V",
+    "year": "2002",
+    "type": "primary",
+    "url": "https://georgewbush-whitehouse.archives.gov/nsc/nss/2002/nss5.html",
+    "opened": true,
+    "read": "Says the country may act before a threat is fully formed, even when the time and place of an attack are uncertain, and adds that force will not be used in every case."
+   },
+   {
+    "author": "Nicholas Xenos",
+    "title": "Neoconservatism, International Encyclopedia of the Social Sciences",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/neoconservatism",
+    "opened": true,
+    "read": "Traces the label and links its later use to an assertive foreign policy and the Iraq war."
+   }
+  ]
+ },
+ "STANCE.LAWORDER": {
+  "name": "Law and order",
+  "description": "Supporters of law and order put public safety and order first. They want police to have room to deal with disorder before it grows, and they want sentences firm enough to keep offenders off the streets and show that the law means what it says. They see this as protection for ordinary people, above all in places where crime is high.",
+  "matches_when": "This appears as a match when you want criminal sentences to be tougher than they are now and would let police move along people who disturb others.",
+  "pair_with": "STANCE.JUSTICEREFORM",
+  "pair_label": "opposed to Criminal justice reform on how severe sentences should be; a person can hold parts of both",
+  "separating_answer": "SO-08/D07b/general, where “more severe” and “less severe” are separate choices.",
+  "beliefs": {
+   "LAW.general": {
+    "claim": "Criminal sentences should be more severe than they are now.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim about punishment.",
+    "support": [
+     "SO-08/D07b/general = harsher"
+    ],
+    "oppose": [
+     "SO-08/D07b/general = milder"
+    ]
+   },
+   "LAW.police": {
+    "claim": "Police should be able to move along people who disturb others, even if they break no law.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim about order.",
+    "support": [
+     "S3.e/Common/1 = agree"
+    ],
+    "oppose": [
+     "S3.e/Common/1 = disagree"
+    ]
+   },
+   "LAW.burglary": {
+    "claim": "A first home burglary should bring a tougher sentence than about a year in jail.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One crime.",
+    "support": [
+     "SO-08/Common/1 = harsher"
+    ],
+    "oppose": [
+     "SO-08/Common/1 = milder"
+    ]
+   },
+   "LAW.highway": {
+    "claim": "Police should arrest protesters who deliberately block a highway.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case. Many people outside the view agree.",
+    "support": [
+     "N6 = agree"
+    ],
+    "oppose": [
+     "N6 = disagree"
+    ]
+   },
+   "LAW.death": {
+    "claim": "Courts should be allowed to impose the death penalty for planned murder.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual, though some holders oppose it.",
+    "support": [
+     "SO-08.capital/Common/1 = agree"
+    ],
+    "oppose": [
+     "SO-08.capital/Common/1 = disagree"
+    ]
+   },
+   "LAW.riot": {
+    "claim": "A theft during a riot should bring a longer sentence than the same theft on an ordinary day.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case of disorder.",
+    "support": [
+     "SO-08/D08/authority = yes"
+    ],
+    "oppose": [
+     "SO-08/D08/authority = no"
+    ]
+   },
+   "LAW.park": {
+    "claim": "Refusing a police order to leave a closed park should bring jail.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case of disorder.",
+    "support": [
+     "S3.e/Repair/sanction-range = jail_30_days|jail_six_months|longer_jail"
+    ],
+    "oppose": [
+     "S3.e/Repair/sanction-range = none|warning"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "George L. Kelling and James Q. Wilson",
+    "title": "Broken Windows, The Atlantic",
+    "year": "1982",
+    "type": "primary",
+    "url": "https://faculty.washington.edu/matsueda/courses/587/readings/Broken%20Windows%20-%20The%20Atlantic.pdf",
+    "opened": true,
+    "read": "Argues that keeping order is a central police job, and describes officers quieting teenagers and moving strangers on through informal steps. It is about policing, not sentence length. Read in a university course copy."
+   },
+   {
+    "author": "Republican Party",
+    "title": "2016 Republican Party Platform",
+    "year": "2016",
+    "type": "primary",
+    "url": "https://www.presidency.ucsb.edu/documents/2016-republican-party-platform",
+    "opened": true,
+    "read": "Calls itself a party of law and order, defends mandatory minimum sentences as a tool, wants prison for serious assaults and defends capital punishment. It also accepts lighter treatment for some nonviolent offenders."
+   },
+   {
+    "author": "David Levinson (ed.)",
+    "title": "Crime Control Model, in Encyclopedia of Crime and Punishment (opening of entry)",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/crimepunishment/chpt/crime-control-model",
+    "opened": true,
+    "read": "Introduces Herbert Packer’s pair of models, crime control and due process, as two rival sets of values. Only the opening is free to read."
+   }
+  ]
+ },
+ "STANCE.JUSTICEREFORM": {
+  "name": "Criminal justice reform",
+  "description": "Supporters of criminal justice reform want punishment to be lighter and prison to be used less. They still want offenders held to account, but they argue that long sentences do more harm than good and that people need help to return to their communities. Many also want some acts, such as having drugs for personal use, taken out of the criminal law.",
+  "matches_when": "This appears as a match when you want criminal sentences to be lighter than they are now and want courts to treat helping offenders rejoin the community as a goal.",
+  "pair_with": "STANCE.LAWORDER",
+  "pair_label": "opposed to Law and order on how severe sentences should be; a person can hold parts of both",
+  "separating_answer": "SO-08/D07b/general, as for law and order.",
+  "beliefs": {
+   "CJR.general": {
+    "claim": "Criminal sentences should be less severe than they are now.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim about punishment.",
+    "support": [
+     "SO-08/D07b/general = milder"
+    ],
+    "oppose": [
+     "SO-08/D07b/general = harsher"
+    ]
+   },
+   "CJR.rejoin": {
+    "claim": "Courts should treat helping offenders rejoin the community as a goal in its own right.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Rehabilitation is part of how reformers and the UN define penal reform.",
+    "support": [
+     "O5.d/Explore/1 = agree"
+    ],
+    "oppose": [
+     "O5.d/Explore/1 = disagree"
+    ]
+   },
+   "CJR.burglary": {
+    "claim": "A first home burglary should bring a lighter sentence than about a year in jail.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One crime.",
+    "support": [
+     "SO-08/Common/1 = milder"
+    ],
+    "oppose": [
+     "SO-08/Common/1 = harsher"
+    ]
+   },
+   "CJR.drugs": {
+    "claim": "Having a small amount of drugs for personal use should not be a crime.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One area. The sentence and answers of the existing shared belief.",
+    "support": [
+     "SO-10/Common/1 = civil|permitted|regulated AND SO-10/Explore/1 = civil|permitted|regulated"
+    ],
+    "oppose": [
+     "SO-10/Common/1 = criminal",
+     "SO-10/Explore/1 = criminal"
+    ]
+   },
+   "CJR.death": {
+    "claim": "The death penalty should be abolished.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual. The existing shared belief.",
+    "support": [
+     "SO-08.capital/Common/1 = disagree"
+    ],
+    "oppose": [
+     "SO-08.capital/Common/1 = agree"
+    ]
+   },
+   "CJR.riot": {
+    "claim": "A theft during a riot should bring the same sentence as on an ordinary day.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case of disorder.",
+    "support": [
+     "SO-08/D08/authority = no"
+    ],
+    "oppose": [
+     "SO-08/D08/authority = yes"
+    ]
+   },
+   "CJR.park": {
+    "claim": "Refusing a police order to leave a closed park should not bring jail.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case of disorder.",
+    "support": [
+     "S3.e/Repair/sanction-range = none|warning|noncustodial"
+    ],
+    "oppose": [
+     "S3.e/Repair/sanction-range = jail_30_days|jail_six_months|longer_jail"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Liz Komar, Ashley Nellis and Kristen M. Budd, The Sentencing Project",
+    "title": "Counting Down: Paths to a 20-Year Maximum Prison Sentence",
+    "year": "2023",
+    "type": "primary",
+    "url": "https://www.sentencingproject.org/reports/counting-down-paths-to-a-20-year-maximum-prison-sentence/",
+    "opened": true,
+    "read": "Proposes shorter sentences for all offenses, a 20-year limit, ending the death penalty and removing some acts from the criminal law."
+   },
+   {
+    "author": "UN Office on Drugs and Crime",
+    "title": "Explainer: understanding prison and penal reform",
+    "year": "2024",
+    "type": "scholarly or reference",
+    "url": "https://unodc.org/unodc/frontpage/2024/December/explainer_-understanding-prison-and-penal-reform.html",
+    "opened": true,
+    "read": "Describes penal reform as making prison a last resort and putting rehabilitation first, while still holding offenders to account."
+   }
+  ]
+ },
+ "STANCE.PREVENTION": {
+  "name": "Punishment as prevention",
+  "description": "On this view, punishment is itself a harm, and only the good it does can justify it. The main good is less crime: a sentence may discourage others, keep a dangerous person away from the public or help an offender change. If a punishment would prevent nothing, the fact that someone did wrong is not reason enough to impose it.",
+  "matches_when": "This appears as a match when you want courts to aim at preventing crime and would not punish someone when it would do no good in the future.",
+  "pair_with": "AUTH.RET",
+  "separating_answer": "O5.a/Common/2, which asks whether to punish when the harm is repaired and nothing would be prevented. O5.a/Common/1 also separates them.",
+  "beliefs": {
+   "PREV.goal": {
+    "claim": "Preventing future crime should be a goal in its own right when a court sets a sentence.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The purpose that justifies punishment.",
+    "support": [
+     "O5.d/Repair/prevention = agree"
+    ],
+    "oppose": [
+     "O5.d/Repair/prevention = disagree"
+    ]
+   },
+   "PREV.nogood": {
+    "claim": "Committing a crime is not a reason to punish someone if the punishment would do no good.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Denies that desert is enough.",
+    "support": [
+     "O5.a/Common/1 = disagree"
+    ],
+    "oppose": [
+     "O5.a/Common/1 = agree"
+    ]
+   },
+   "PREV.repaired": {
+    "claim": "Once the harm is fully repaired, punishment is not needed for its own sake.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The same principle applied to what a court should do. The sentence and answers of the existing REST.settled.",
+    "support": [
+     "O5.a/Common/2 = disagree"
+    ],
+    "oppose": [
+     "O5.a/Common/2 = agree"
+    ]
+   },
+   "PREV.old": {
+    "claim": "A small theft that was repaid long ago should not be punished if that would prevent nothing.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case.",
+    "support": [
+     "O5.a/Cases/1 = disagree"
+    ],
+    "oppose": [
+     "O5.a/Cases/1 = agree"
+    ]
+   },
+   "PREV.harsher": {
+    "claim": "A sentence may be harsher than the crime deserves if that would prevent more crime.",
+    "role": "common",
+    "strength": "full",
+    "why": "Follows from the pure view, but many holders add a limit, so nothing counts against it.",
+    "support": [
+     "O5.a/Common/3 = disagree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Jeremy Bentham",
+    "title": "An Introduction to the Principles of Morals and Legislation, chapter XIII",
+    "year": "1789",
+    "type": "primary",
+    "url": "https://www.econlib.org/book-chapters/chapter-chapter-xiii-cases-unmeet-for-punishment/",
+    "opened": true,
+    "read": "Treats punishment as a harm that only the prevention of greater harm can justify, and lists cases where it should not be used. Read through a fetch summary."
+   },
+   {
+    "author": "Zachary Hoskins, Antony Duff",
+    "title": "Legal Punishment (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/legal-punishment/",
+    "opened": true,
+    "read": "Section 3: on consequentialist accounts punishment is justified by its benefits, usually less crime, through deterring, confining or reforming offenders."
+   }
+  ]
+ },
+ "STANCE.POLCON": {
+  "name": "Political constitutionalism",
+  "description": "Political constitutionalists think elections and legislatures, not judges, should have the last word on what the constitution allows. People disagree in good faith about rights, they argue, and in a democracy such disputes belong with voters and the lawmakers they can remove. Courts can still play a part, such as pointing out a conflict or making officials follow the law.",
+  "matches_when": "This appears as a match when you would not let a court strike down a law for good, and want voters to be the main check on a Congress that goes too far.",
+  "pair_with": "STANCE.COURTS",
+  "separating_answer": "G2.a/Common/1. “Struck down for good” belongs to one side, and every other choice to the other.",
+  "beliefs": {
+   "POLC.last": {
+    "claim": "Courts should not have the last word on whether a law stands.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core of the view.",
+    "support": [
+     "G2.a/Common/1 = declare|disapply|invalidate_override|none"
+    ],
+    "oppose": [
+     "G2.a/Common/1 = invalidate"
+    ]
+   },
+   "POLC.congress": {
+    "claim": "Voters should be the main check on a Congress that goes beyond its powers.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Says who decides in place of courts.",
+    "support": [
+     "G2.b/Explore/1 = political"
+    ],
+    "oppose": [
+     "G2.b/Explore/1 = judicial"
+    ]
+   },
+   "POLC.president": {
+    "claim": "Voters or the legislature should be the main check on a president who goes beyond the office’s powers.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "Waldron leaves review of executive action out of his argument, so a holder can answer either way.",
+    "support": [
+     "G2.b/Common/1 = political"
+    ],
+    "oppose": [
+     "G2.b/Common/1 = judicial"
+    ]
+   },
+   "POLC.obey": {
+    "claim": "A president must obey when the legislature lawfully blocks an order.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "S5b.a/Common/1 = binding"
+    ],
+    "oppose": [
+     "S5b.a/Common/1 = unchecked"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Jeremy Waldron",
+    "title": "The Core of the Case Against Judicial Review, Yale Law Journal 115",
+    "year": "2006",
+    "type": "scholarly or reference",
+    "url": "https://is.muni.cz/el/fss/jaro2020/POLb1118/um/Waldron_Core_Case.pdf?lang=en",
+    "opened": true,
+    "read": "Argues that judges should not make the final decision on legislation in a working democracy. He leaves out review of executive action, which is why the question about presidents is not a required belief here. Read through a fetch summary of the first half."
+   },
+   {
+    "author": "Richard Bellamy",
+    "title": "Political Constitutionalism and Populism, Journal of Law and Society",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://discovery.ucl.ac.uk/10163821/1/Journal%20of%20Law%20and%20Society%20-%202023%20-%20BELLAMY%20-%20Political%20constitutionalism%20and%20populism.pdf",
+    "opened": true,
+    "read": "Contrasts a constitution kept by elections and parliaments with one enforced by judges under a higher law. Read through a fetch summary."
+   }
+  ]
+ },
+ "STANCE.COURTS": {
+  "name": "Strong judicial review",
+  "description": "Supporters of strong judicial review want courts to have the last word on what the constitution allows. Limits on government mean little, they argue, if the officials being limited can decide for themselves when they have crossed the line. Judges do not need to win elections, so they can protect unpopular people and rights that a majority might ignore.",
+  "matches_when": "This appears as a match when you would let a court strike down a law unless the constitution itself is changed, and want courts to be the main check on a Congress that goes too far.",
+  "pair_with": "STANCE.POLCON",
+  "separating_answer": "G2.a/Common/1, as for political constitutionalism.",
+  "beliefs": {
+   "JUD.last": {
+    "claim": "When a court finds a law unconstitutional, only changing the constitution should bring it back.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core of the view.",
+    "support": [
+     "G2.a/Common/1 = invalidate"
+    ],
+    "oppose": [
+     "G2.a/Common/1 = declare|disapply|invalidate_override|none"
+    ]
+   },
+   "JUD.congress": {
+    "claim": "Courts should be the main check on a Congress that goes beyond its powers.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Says who decides.",
+    "support": [
+     "G2.b/Explore/1 = judicial"
+    ],
+    "oppose": [
+     "G2.b/Explore/1 = political"
+    ]
+   },
+   "JUD.president": {
+    "claim": "Courts should be the main check on a president who goes beyond the office’s powers.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "Mirrors the other side.",
+    "support": [
+     "G2.b/Common/1 = judicial"
+    ],
+    "oppose": [
+     "G2.b/Common/1 = political"
+    ]
+   },
+   "JUD.obey": {
+    "claim": "A president must obey a final ruling of the highest court.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "S5b.a/Common/2 = binding"
+    ],
+    "oppose": [
+     "S5b.a/Common/2 = unchecked"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Erwin Chemerinsky",
+    "title": "In Defense of Judicial Supremacy, William & Mary Law Review 58",
+    "year": "2017",
+    "type": "primary",
+    "url": "https://wmlawreview.org/sites/default/files/Chemerinsky.pdf",
+    "opened": true,
+    "read": "Defends treating Supreme Court rulings on the Constitution as binding on other branches until an amendment or a later ruling changes them."
+   },
+   {
+    "author": "Dale Carpenter",
+    "title": "Judicial Supremacy and Its Discontents, Constitutional Commentary 20",
+    "year": "2003",
+    "type": "scholarly or reference",
+    "url": "https://conservancy.umn.edu/server/api/core/bitstreams/4b669197-0be9-4fa9-9385-6dca19cd4d6f/content",
+    "opened": true,
+    "read": "Separates judicial review from the further claim that the Court has the final word, and surveys scholars who dispute that claim."
+   }
+  ]
+ },
+ "STANCE.EMERGENCY": {
+  "name": "Strong emergency powers",
+  "description": "Supporters of strong emergency powers think the executive must be free to act when a crisis hits. Lawmakers and judges move slowly, and no law can foresee every danger, so a president should be able to go beyond the usual approvals until the danger has passed. Normal limits would still apply in normal times.",
+  "matches_when": "This appears as a match when you would let a president extend emergency powers alone, and let a president act in a declared emergency even after Congress has lawfully said no.",
+  "pair_with": "STANCE.EMERGENCYCHECKS",
+  "separating_answer": "S5b.e/Common/1, where “the president alone” is a separate choice from approval by another body or no extension.",
+  "beliefs": {
+   "EMG.extend": {
+    "claim": "A president should be able to extend emergency powers alone.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core question of who ends an emergency.",
+    "support": [
+     "S5b.e/Common/1 = unilateral"
+    ],
+    "oppose": [
+     "S5b.e/Common/1 = independent|none"
+    ]
+   },
+   "EMG.override": {
+    "claim": "In a declared emergency, a president may go ahead even though Congress has lawfully said no.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Says that need can come before the usual limits. Both halves of the pair are needed, so that taking a side on the wall or the wind farms does not count.",
+    "support": [
+     "P2a = disagree AND P2b = disagree",
+     "S5b.a/Common/1/Conditions = emergency"
+    ],
+    "oppose": [
+     "P2a = agree AND P2b = agree"
+    ]
+   },
+   "EMG.governor": {
+    "claim": "A governor should be able to extend emergency powers alone while homes are still in danger.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case at the state level.",
+    "support": [
+     "S5b.e/Cases/1 = unilateral"
+    ],
+    "oppose": [
+     "S5b.e/Cases/1 = independent|none"
+    ]
+   },
+   "EMG.court": {
+    "claim": "In an emergency or to stop an immediate threat, a president may go ahead despite a ruling of the highest court.",
+    "role": "common",
+    "strength": "full",
+    "why": "A stronger claim that only some holders make.",
+    "support": [
+     "S5b.a/Common/2/Conditions = emergency|security"
+    ],
+    "oppose": [
+     "S5b.a/Common/2 = binding"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "John Locke",
+    "title": "Second Treatise of Government, chapter XIV, Of Prerogative",
+    "year": "1690",
+    "type": "primary",
+    "url": "https://www.marxists.org/reference/subject/politics/locke/ch14.htm",
+    "opened": true,
+    "read": "Defends leaving the executive room to act for the public good where the law is silent, and at times against it, because lawmakers cannot foresee everything."
+   },
+   {
+    "author": "Eric A. Posner",
+    "title": "Deference to the Executive in the United States After September 11, Harvard Journal of Law & Public Policy 35",
+    "year": "n.d. (vol. 35, no. 1)",
+    "type": "scholarly or reference",
+    "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2013/10/35_1_213_Posner-1.pdf",
+    "opened": true,
+    "read": "States and defends the view that legislatures and courts should defer to the executive on policy during national security emergencies."
+   }
+  ]
+ },
+ "STANCE.EMERGENCYCHECKS": {
+  "name": "Checks on emergency powers",
+  "description": "Supporters of checks on emergency powers accept that a president may need to act fast at the start of a crisis. They want those powers to end soon unless Congress, a court or another independent body agrees to extend them. Without that check, they argue, emergencies can be stretched or declared to get around the law.",
+  "matches_when": "This appears as a match when you would not let a president extend emergency powers alone, and say a president who declares an emergency must still follow a lawful decision of Congress.",
+  "pair_with": "STANCE.EMERGENCY",
+  "separating_answer": "S5b.e/Common/1, as for strong emergency powers.",
+  "beliefs": {
+   "EMC.extend": {
+    "claim": "The president should not be able to extend emergency powers alone.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core question of who ends an emergency.",
+    "support": [
+     "S5b.e/Common/1 = independent|none"
+    ],
+    "oppose": [
+     "S5b.e/Common/1 = unilateral"
+    ]
+   },
+   "EMC.override": {
+    "claim": "A president who declares an emergency must still follow a lawful decision of Congress.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Says the limits hold in an emergency too, whatever the order is for.",
+    "support": [
+     "P2a = agree AND P2b = agree"
+    ],
+    "oppose": [
+     "P2a = disagree AND P2b = disagree",
+     "S5b.a/Common/1/Conditions = emergency"
+    ]
+   },
+   "EMC.governor": {
+    "claim": "A governor should need approval to extend emergency powers, even while homes are still in danger.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case, where some holders would allow more room.",
+    "support": [
+     "S5b.e/Cases/1 = independent"
+    ],
+    "oppose": [
+     "S5b.e/Cases/1 = unilateral"
+    ]
+   },
+   "EMC.court": {
+    "claim": "A president must obey a final ruling of the highest court.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "S5b.a/Common/2 = binding"
+    ],
+    "oppose": [
+     "S5b.a/Common/2/Conditions = emergency|security",
+     "S5b.a/Common/2 = unchecked"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Elizabeth Goitein, Brennan Center for Justice",
+    "title": "2022 Update: Reforming Emergency Powers",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://www.brennancenter.org/our-work/analysis-opinion/2022-update-reforming-emergency-powers",
+    "opened": true,
+    "read": "Recommends that a declared emergency lapse unless Congress approves it within 30 days and again each year."
+   },
+   {
+    "author": "American Civil Liberties Union and coalition partners",
+    "title": "Coalition Letter on the ARTICLE ONE Act",
+    "year": "2020",
+    "type": "primary",
+    "url": "https://aclu.org/documents/coalition-letter-article-one-act-senate-fy2021-ndaa",
+    "opened": true,
+    "read": "Backs a bill under which an emergency ends unless Congress votes for it within 30 days, while letting a president act fast at the start."
+   }
+  ]
+ },
+ "STANCE.ADLIMITS": {
+  "name": "Limits on campaign spending",
+  "description": "Supporters of campaign spending limits want the law to cap what organizations can spend on election ads. They argue that a few very large spenders can drown out everyone else and gain influence over the people who win. The limits should apply alike to a company and a union, whichever side they help.",
+  "matches_when": "This appears as a match when you want a legal limit on what any organization spends on election ads, and would apply it to a company and a union alike.",
+  "pair_with": "STANCE.ADFREEDOM",
+  "separating_answer": "N3, which asks directly whether the law should limit this spending.",
+  "beliefs": {
+   "ADL.any": {
+    "claim": "The law should limit how much any organization can spend on election ads it buys on its own.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The rule itself.",
+    "support": [
+     "N3 = agree"
+    ],
+    "oppose": [
+     "N3 = disagree"
+    ]
+   },
+   "ADL.alike": {
+    "claim": "The law should limit large spending on election ads by a company and by a union alike.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Shows support for the rule and not for one side.",
+    "support": [
+     "P8a = agree AND P8b = agree"
+    ],
+    "oppose": [
+     "P8a = disagree",
+     "P8b = disagree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Senate Judiciary Committee",
+    "title": "Senate Report 113-223 on S.J. Res. 19",
+    "year": "2014",
+    "type": "primary",
+    "url": "https://www.govinfo.gov/content/pkg/CRPT-113srpt223/html/CRPT-113srpt223.htm",
+    "opened": true,
+    "read": "Majority report for an amendment that would let Congress and the states set reasonable limits on money spent by candidates and others to influence elections. It also prints minority views against."
+   },
+   {
+    "author": "Justice John Paul Stevens",
+    "title": "Opinion concurring in part and dissenting in part, Citizens United v. FEC",
+    "year": "2010",
+    "type": "primary",
+    "url": "https://www.law.cornell.edu/supremecourt/text/08-205.ZX.html",
+    "opened": true,
+    "read": "Argues that the law may regulate election spending by corporations and unions."
+   }
+  ]
+ },
+ "STANCE.ADFREEDOM": {
+  "name": "No limits on campaign ads",
+  "description": "People who hold this view want groups to be free to spend what they choose on election ads they buy on their own. Paying to spread a message is part of free speech, they argue, and government should not decide how much political speech is too much. The freedom should cover a company and a union alike, whichever side they help.",
+  "matches_when": "This appears as a match when you oppose a legal limit on what any organization spends on election ads, and would leave a company and a union alike free to buy them.",
+  "pair_with": "STANCE.ADLIMITS",
+  "separating_answer": "N3, as for limits on campaign spending.",
+  "beliefs": {
+   "ADF.any": {
+    "claim": "The law should not limit how much an organization can spend on election ads it buys on its own.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The rule itself.",
+    "support": [
+     "N3 = disagree"
+    ],
+    "oppose": [
+     "N3 = agree"
+    ]
+   },
+   "ADF.alike": {
+    "claim": "The law should not limit large spending on election ads by a company or by a union.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Shows support for the rule and not for one side.",
+    "support": [
+     "P8a = disagree AND P8b = disagree"
+    ],
+    "oppose": [
+     "P8a = agree",
+     "P8b = agree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Supreme Court of the United States",
+    "title": "Citizens United v. Federal Election Commission (syllabus)",
+    "year": "2010",
+    "type": "primary",
+    "url": "https://www.law.cornell.edu/supct/html/08-205.ZS.html",
+    "opened": true,
+    "read": "Holds that government may not restrict independent election spending by corporations, and treats such limits as limits on speech. The law struck down covered unions too."
+   },
+   {
+    "author": "American Civil Liberties Union",
+    "title": "The ACLU and Citizens United",
+    "year": "2012",
+    "type": "primary",
+    "url": "https://www.aclu.org/documents/aclu-and-citizens-united",
+    "opened": true,
+    "read": "Opposes an amendment to overturn the ruling and prefers public financing. It supports reasonable limits on contributions, which are a different matter from independent spending."
+   }
+  ]
+ },
+ "STANCE.IMMLESS": {
+  "name": "Immigration restriction",
+  "description": "People who favor immigration restriction want the country to admit fewer immigrants and to enforce its immigration laws. They argue that a slower pace protects wages and public services, gives newcomers time to settle in and leaves citizens in charge of who joins them. Letting people stay after entering illegally, they say, is unfair to those who followed the rules and invites more to come.",
+  "matches_when": "This appears as a match when you want fewer people admitted for permanent residence, and would make people without legal permission leave even after ten years.",
+  "pair_with": "STANCE.IMMMORE",
+  "separating_answer": "BE-07/Common/1, where “more” and “fewer” are separate choices.",
+  "beliefs": {
+   "IML.fewer": {
+    "claim": "The United States should admit fewer permanent residents than it does now.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim about numbers.",
+    "support": [
+     "BE-07/Common/1 = c"
+    ],
+    "oppose": [
+     "BE-07/Common/1 = a"
+    ]
+   },
+   "IML.status": {
+    "claim": "People who have lived here for years without legal permission should have to leave.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Opposing legalization is central for the group’s best-known advocates.",
+    "support": [
+     "BE-11/D07b/without-status = leave"
+    ],
+    "oppose": [
+     "BE-11/D07b/without-status = route|stay"
+    ]
+   },
+   "IML.refuse": {
+    "claim": "The country should be free to turn away people who want to settle here.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The principle behind the limits. Many people outside the view share it.",
+    "support": [
+     "BE-08/Common/1 = broad|limited"
+    ],
+    "oppose": [
+     "BE-08/Common/1 = none|open"
+    ]
+   },
+   "IML.recent": {
+    "claim": "Someone who recently crossed the border illegally to find work should have to leave.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case.",
+    "support": [
+     "NEW/recent-crossing = leave"
+    ],
+    "oppose": [
+     "NEW/recent-crossing = route|stay"
+    ]
+   },
+   "IML.refugees": {
+    "claim": "The government should never give refugees a path to settling here permanently.",
+    "role": "common",
+    "strength": "full",
+    "why": "A strict version that only some holders accept.",
+    "support": [
+     "BE-10/Repair/Policy-settlement = opposed"
+    ],
+    "oppose": [
+     "BE-10/Repair/Policy-settlement = favored|required"
+    ]
+   },
+   "IML.farm": {
+    "claim": "Congress should not add farmworker visas if that would lower the pay of citizens doing the same work.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case about wages.",
+    "support": [
+     "T14 = keep_current_limit"
+    ],
+    "oppose": [
+     "T14 = increase_visas"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Center for Immigration Studies",
+    "title": "About the Center for Immigration Studies",
+    "year": "current",
+    "type": "primary",
+    "url": "https://cis.org/about",
+    "opened": true,
+    "read": "States the goal of fewer immigrants and a warmer welcome for those admitted. Read through a fetch summary."
+   },
+   {
+    "author": "Mark Krikorian",
+    "title": "Testimony before the Senate Judiciary Committee",
+    "year": "2005",
+    "type": "primary",
+    "url": "https://www.judiciary.senate.gov/imo/media/doc/krikorian_testimony_10_18_05.pdf",
+    "opened": true,
+    "read": "Opposes legalization and large increases in permanent immigration, and proposes steady enforcement so that the number of people here illegally shrinks over time."
+   },
+   {
+    "author": "Christopher Heath Wellman",
+    "title": "Immigration (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/immigration/",
+    "opened": true,
+    "read": "Lays out the main arguments on both sides, including culture, jobs and self-rule for limits, and equality, liberty and human rights for openness."
+   }
+  ]
+ },
+ "STANCE.IMMMORE": {
+  "name": "Immigration expansion",
+  "description": "People who favor immigration expansion want the country to admit more immigrants and to let long-settled residents without legal status stay. They argue that newcomers strengthen the economy and that people should have a fair chance to build a life where they choose. Making people leave after many years, they say, breaks up families and communities that already depend on them.",
+  "matches_when": "This appears as a match when you want more people admitted for permanent residence, and would let people without legal permission stay after ten years.",
+  "pair_with": "STANCE.IMMLESS",
+  "separating_answer": "BE-07/Common/1, as for immigration restriction.",
+  "beliefs": {
+   "IMM.more": {
+    "claim": "The United States should admit more permanent residents than it does now.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim about numbers.",
+    "support": [
+     "BE-07/Common/1 = a"
+    ],
+    "oppose": [
+     "BE-07/Common/1 = c"
+    ]
+   },
+   "IMM.status": {
+    "claim": "People who have lived here for years without legal permission should be allowed to stay.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Supported by both groups of advocates consulted, Cato and FWD.us.",
+    "support": [
+     "BE-11/D07b/without-status = route|stay"
+    ],
+    "oppose": [
+     "BE-11/D07b/without-status = leave"
+    ]
+   },
+   "IMM.refuse": {
+    "claim": "The country should need a good reason to turn away someone who wants to settle here.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The principle behind the openness. Moderate holders accept a wider right to refuse.",
+    "support": [
+     "BE-08/Common/1 = none|open"
+    ],
+    "oppose": [
+     "BE-08/Common/1 = broad|limited"
+    ]
+   },
+   "IMM.recent": {
+    "claim": "Someone who recently crossed the border illegally to find work should be allowed to stay.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case.",
+    "support": [
+     "NEW/recent-crossing = route|stay"
+    ],
+    "oppose": [
+     "NEW/recent-crossing = leave"
+    ]
+   },
+   "IMM.refugees": {
+    "claim": "The government should give refugees a path to settling here permanently.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "BE-10/Repair/Policy-settlement = favored|required"
+    ],
+    "oppose": [
+     "BE-10/Repair/Policy-settlement = opposed"
+    ]
+   },
+   "IMM.farm": {
+    "claim": "Congress should add farmworker visas even if that would lower the pay of citizens doing the same work.",
+    "role": "common",
+    "strength": "full",
+    "why": "One case about wages.",
+    "support": [
+     "T14 = increase_visas"
+    ],
+    "oppose": [
+     "T14 = keep_current_limit"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "David J. Bier and Alex Nowrasteh, Cato Institute",
+    "title": "Immigration, in Cato Handbook for Policymakers, 9th ed.",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://www.cato.org/cato-handbook-policymakers/cato-handbook-policymakers-9th-edition-2022/immigration",
+    "opened": true,
+    "read": "Recommends lifting or raising green card caps and sparing noncriminal residents of ten years or more from deportation. Read through a fetch summary."
+   },
+   {
+    "author": "FWD.us",
+    "title": "Pathways to Citizenship for Undocumented Immigrants",
+    "year": "current",
+    "type": "primary",
+    "url": "https://fwd.us/undocumented-immigrants",
+    "opened": true,
+    "read": "Calls for laws that would let most people here without legal status become citizens."
+   },
+   {
+    "author": "Joseph H. Carens",
+    "title": "Aliens and Citizens: The Case for Open Borders, Review of Politics 49",
+    "year": "1987",
+    "type": "scholarly or reference",
+    "url": "https://cambridge.org/core/journals/review-of-politics/article/aliens-and-citizens-the-case-for-open-borders/5B0946DEB5203B576657C506C58F0FD6",
+    "opened": true,
+    "read": "Argues from three theories of justice that rich countries have little ground for keeping poor migrants out. It goes further than this stance requires. Read the extract."
+   },
+   {
+    "author": "Christopher Heath Wellman",
+    "title": "Immigration (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/immigration/",
+    "opened": true,
+    "read": "Lays out the main arguments on both sides, including culture, jobs and self-rule for limits, and equality, liberty and human rights for openness."
+   }
+  ]
+ },
+ "STANCE.ASSIMILATION": {
+  "name": "Assimilationism",
+  "description": "Assimilationists believe a country holds together best when its people share one culture and one language. They expect newcomers, and communities that have long lived apart, to take on the customs of the majority in place of their own. They see this as the way to full and equal membership, since anyone can join by adopting the common culture.",
+  "matches_when": "This appears as a match when you say both newcomers and long-settled communities should give up the customs that set them apart.",
+  "pair_with": "CULT.10",
+  "separating_answer": "BE-15/Common/1. Multiculturalism needs “make room for their customs” and this needs “give up the customs that set them apart”.",
+  "beliefs": {
+   "ASM.newcomers": {
+    "claim": "Newcomers should give up the customs that set them apart.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim.",
+    "support": [
+     "BE-15/Common/1 = assimilation"
+    ],
+    "oppose": [
+     "BE-15/Common/1 = accommodation|none|separation"
+    ]
+   },
+   "ASM.settled": {
+    "claim": "Long-settled communities should give up the customs that set them apart.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The same claim for everyone, which shows that it is about culture and not about immigration.",
+    "support": [
+     "BE-15/Clarify/1 = assimilation"
+    ],
+    "oppose": [
+     "BE-15/Clarify/1 = accommodation|none|separation"
+    ]
+   },
+   "ASM.english": {
+    "claim": "Adults should have to show that they know English to become citizens.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One requirement. Many people outside the view agree.",
+    "support": [
+     "BE-12/Clarify/2 = agree"
+    ],
+    "oppose": [
+     "BE-12/Clarify/2 = disagree"
+    ]
+   },
+   "ASM.business": {
+    "claim": "Government should do its official business in English only.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "BE-14/Common/1 = english_only"
+    ],
+    "oppose": [
+     "BE-14/Common/1 = none"
+    ]
+   },
+   "ASM.priority": {
+    "claim": "I favor giving priority to immigrants who know American customs.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual. Reads the question on what people favor, not the one on what the law should allow.",
+    "support": [
+     "BE-09/Common/2/Preference = agree"
+    ],
+    "oppose": [
+     "BE-09/Common/2/Preference = disagree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Sarah Song",
+    "title": "Multiculturalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/multiculturalism/",
+    "opened": true,
+    "read": "Defines multiculturalism by its rejection of the ideal that minorities should assimilate into the dominant culture."
+   },
+   {
+    "author": "Leonard Dinnerstein",
+    "title": "Assimilation (Encyclopedia.com)",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/assimilation-0",
+    "opened": true,
+    "read": "Summarizes Milton Gordon’s three theories and his judgment that the expectation of conforming to the majority was the most common one in American history."
+   },
+   {
+    "author": "Theodore Roosevelt",
+    "title": "Americanism, address to the Knights of Columbus",
+    "year": "1915",
+    "type": "primary",
+    "url": "https://www.gutenberg.org/files/68152/68152-0.txt",
+    "opened": true,
+    "read": "Calls for one common language and undivided national loyalty. It is an example on language and loyalty. It also insists that naturalized citizens are full Americans and that no creed be favored."
+   }
+  ]
+ },
+ "STANCE.CHRISTIANNATION": {
+  "name": "Favored place for Christianity",
+  "description": "People with this view see the United States as a Christian nation and want its government to treat Christianity as such. That can mean an official role, such as Christian prayer at public events, or protections other faiths do not get, along with leaders who look to Christian teaching. They argue that Christianity shaped the country’s laws and morals and that both weaken without it. The view can go along with elections and civil law.",
+  "matches_when": "This appears as a match when you want government to give Christianity an official role or special legal protection, and want more officials to ask what Christian teaching says before they vote.",
+  "pair_with": "AUTH.SEC",
+  "pair_label": "in tension with Political secularism, not its strict opposite: a country can give one faith a ceremonial place and keep its law secular",
+  "separating_answer": "NEW/holiday-display-pair, where secularism would keep neither display and this view would keep the Christian one. C3a.b/Common/1 separates them as well.",
+  "beliefs": {
+   "CHN.place": {
+    "claim": "Government should give Christianity a place that other religions do not get.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The core claim.",
+    "support": [
+     "BE-14/Clarify/1 = official|protect"
+    ],
+    "oppose": [
+     "BE-14/Clarify/1 = none"
+    ]
+   },
+   "CHN.guide": {
+    "claim": "Christian teaching about society should guide politics.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Shared with Christian democracy, which lacks the other required belief.",
+    "support": [
+     "C3a.c/D07e/christian = agree"
+    ],
+    "oppose": [
+     "C3a.c/D07e/christian = disagree"
+    ]
+   },
+   "CHN.display": {
+    "claim": "A town should keep a Christian holiday display but not a Muslim one.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "One case of favoring one faith. Some holders would allow both.",
+    "support": [
+     "NEW/holiday-display-pair/a = agree AND NEW/holiday-display-pair/b = disagree"
+    ],
+    "oppose": [
+     "NEW/holiday-display-pair/a = disagree",
+     "NEW/holiday-display-pair/b = agree"
+    ]
+   },
+   "CHN.role": {
+    "claim": "A religion should be the official national religion or have a guaranteed say in government.",
+    "role": "common",
+    "strength": "full",
+    "why": "The fullest version. Pew found that far more people want Christian values promoted than want an official religion.",
+    "support": [
+     "C3a.b/Common/1 = official|privilege"
+    ],
+    "oppose": [
+     "C3a.b/Common/1 = none"
+    ]
+   },
+   "CHN.schools": {
+    "claim": "Public life should pass on religious moral teaching.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual. The sentence and answers of the existing RC.1.",
+    "support": [
+     "C3a.c/Common/1 = agree"
+    ],
+    "oppose": [
+     "C3a.c/Common/1 = disagree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Chip Rotolo, Gregory A. Smith and Jonathan Evans, Pew Research Center",
+    "title": "Christianity’s Place in Politics, and “Christian Nationalism”",
+    "year": "2024",
+    "type": "scholarly or reference",
+    "url": "https://www.pewresearch.org/religion/2024/03/15/christianitys-place-in-politics-and-christian-nationalism/",
+    "opened": true,
+    "read": "Measures support for an official Christian religion and for government promotion of Christian values. 5% viewed Christian nationalism favorably and 25% unfavorably, and most had not heard of it."
+   },
+   {
+    "author": "Stephen Wolfe (interview)",
+    "title": "Transcript: Interview with Stephen Wolfe on Christian Nationalism, Christ Over All",
+    "year": "2023",
+    "type": "primary",
+    "url": "https://christoverall.com/article/concise/transcript-interview-with-stephen-wolfe-on-christian-nationalism/",
+    "opened": true,
+    "read": "A defender explains the idea as a nation that knows itself as Christian and orders its laws and customs to that end. Some of his views go far beyond this stance. Read through a fetch summary."
+   }
+  ]
+ },
+ "STANCE.SOCIALGOSPEL": {
+  "name": "Social Gospel (Christian left)",
+  "description": "The Social Gospel holds that loving your neighbor means changing unjust conditions as well as helping one person at a time. Supporters believe their Christian faith calls for public action against poverty and for a fairer sharing of wealth. The name comes from an American Protestant movement of the early 1900s, and the idea lives on among Christians on the left.",
+  "matches_when": "This appears as a match when Christian teaching is a reason you help people in need, your faith shapes the laws you support, and you want government to help the poor and narrow income gaps.",
+  "separating_answer": "None needed. It is not the strict opposite of any one profile.",
+  "beliefs": {
+   "SGO.neighbor": {
+    "claim": "Christian teaching to love your neighbor is one reason to help people in need.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Ties the view to Christianity.",
+    "support": [
+     "C3a.d/Explore/1 = agree"
+    ],
+    "oppose": [
+     "C3a.d/Explore/1 = disagree"
+    ]
+   },
+   "SGO.faith": {
+    "claim": "Faith shapes which laws a person supports.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Makes the view political. The sentence and answers of the existing RC.faith.",
+    "support": [
+     "C3a.a/Common/2 = agree"
+    ],
+    "oppose": [
+     "C3a.a/Common/2 = disagree"
+    ]
+   },
+   "SGO.poor": {
+    "claim": "Government has a duty to help people in poverty, beyond private charity.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The sentence and answers of the existing CD.4.",
+    "support": [
+     "CU-10/Clarify/1 = agree"
+    ],
+    "oppose": [
+     "CU-10/Clarify/1 = disagree"
+    ]
+   },
+   "SGO.gap": {
+    "claim": "Public policy should aim to narrow the gap between high and low incomes.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "What separates it from Christian democracy. The 1908 creed asks for the fairest possible division of what industry produces.",
+    "support": [
+     "EC-10/Common/1 = agree"
+    ],
+    "oppose": [
+     "EC-10/Common/1 = disagree"
+    ]
+   },
+   "SGO.dignity": {
+    "claim": "The Christian belief that everyone is made in God’s image is one reason to respect every person’s dignity.",
+    "role": "common",
+    "strength": "full",
+    "why": "Usual.",
+    "support": [
+     "C3a.d/Common/1 = agree"
+    ],
+    "oppose": [
+     "C3a.d/Common/1 = disagree"
+    ]
+   },
+   "SGO.adapt": {
+    "claim": "Religious communities should adapt their moral teachings as society changes.",
+    "role": "common",
+    "strength": "full",
+    "why": "True of many on today’s Christian left and not of the whole tradition, so nothing counts against it.",
+    "support": [
+     "C3a.c/Explore/1 = agree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Federal Council of Churches",
+    "title": "The Social Creed of the Churches",
+    "year": "1908",
+    "type": "primary",
+    "url": "https://nationalcouncilofchurches.us/?p=3863",
+    "opened": true,
+    "read": "Says churches must stand for a living wage, old-age support, less poverty and the fairest possible sharing of what industry produces."
+   },
+   {
+    "author": "Walter Rauschenbusch",
+    "title": "Christianity and the Social Crisis (excerpt)",
+    "year": "1907",
+    "type": "primary",
+    "url": "https://courses.lumenlearning.com/wm-ushistory2/chapter/primary-source-walter-rauschenbusch-christianity-and-the-social-crisis-1907/",
+    "opened": true,
+    "read": "Argues that Christianity has to take a side on concentrated wealth and the condition of working people."
+   },
+   {
+    "author": "Julian Gotobed",
+    "title": "Walter Rauschenbusch (Boston Collaborative Encyclopedia of Western Theology)",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://people.bu.edu/wwildman/bce/rauschenbusch.htm",
+    "opened": true,
+    "read": "Describes the Social Gospel as a Protestant movement that joined personal faith to political work for a more just society."
+   }
+  ]
+ },
+ "FINDING.NUKESFEWER": {
+  "name": "Nuclear disarmament",
+  "description": "You want the United States to have fewer nuclear weapons now and none in the long run, at least if other nuclear-armed countries give theirs up too. Supporters argue that as long as these weapons exist, one may be used by accident or on purpose.",
+  "matches_when": "This finding appears when you would reduce or eliminate the arsenal now and give up the weapons in the long run, alone or together with others.",
+  "pair_with": "FINDING.NUKESKEEP",
+  "separating_answer": "W2a.d/Common/1, where “keep them indefinitely” is a separate choice.",
+  "claim": "The United States should cut its nuclear arsenal now and give it up in the long run, at least if other countries do.",
+  "finding": [
+   "W2a.d/Common/1 = mutual|unilateral AND W2a.d/Repair/present-posture = smaller|eliminate"
+  ],
+  "sources": [
+   {
+    "author": "George P. Shultz, William J. Perry, Henry A. Kissinger and Sam Nunn",
+    "title": "A World Free of Nuclear Weapons, Wall Street Journal",
+    "year": "2007",
+    "type": "primary",
+    "url": "https://www.nti.org/media/pdfs/A-World-Free-of-Nuclear-Weapons.pdf",
+    "opened": true,
+    "read": "Four former officials endorse a world without nuclear weapons and call for large cuts by every country that has them. Read through a fetch summary."
+   },
+   {
+    "author": "Tim Wright, International Campaign to Abolish Nuclear Weapons",
+    "title": "No Nuclear Weapons (booklet)",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://assets.nationbuilder.com/ican/pages/12219/attachments/original/1783037589/ICAN-booklet-English.pdf",
+    "opened": true,
+    "read": "Argues that the weapons may be used on purpose or by accident as long as they exist, and that getting rid of them is the only sure protection."
+   }
+  ]
+ },
+ "FINDING.NUKESKEEP": {
+  "name": "Nuclear deterrence",
+  "description": "You want the United States to keep its nuclear weapons for good and not to shrink the arsenal now. Supporters argue that these weapons prevent major wars, because no country would risk attacking a nuclear power.",
+  "matches_when": "This finding appears when you would keep the weapons indefinitely and hold the arsenal at its present size or increase it.",
+  "pair_with": "FINDING.NUKESFEWER",
+  "separating_answer": "W2a.d/Common/1, as for nuclear disarmament.",
+  "claim": "The United States should keep its nuclear weapons indefinitely and should not shrink the arsenal now.",
+  "finding": [
+   "W2a.d/Common/1 = retain AND W2a.d/Repair/present-posture = same|larger"
+  ],
+  "sources": [
+   {
+    "author": "Baker Spring, The Heritage Foundation",
+    "title": "The Role of Nuclear Weapons in the 21st Century",
+    "year": "2005",
+    "type": "primary",
+    "url": "https://www.heritage.org/defense/report/the-role-nuclear-weapons-the-21st-century",
+    "opened": true,
+    "read": "Defends nuclear deterrence and modernization and opposes making disarmament the goal. It names no arsenal size. Read through a fetch summary."
+   },
+   {
+    "author": "Richard J. Samuels (ed.)",
+    "title": "Nuclear Deterrence, in Encyclopedia of United States National Security (opening of entry)",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/nationalsecurity/chpt/nuclear-deterrence",
+    "opened": true,
+    "read": "Defines the strategy: keep enough nuclear weapons that a rival fears retaliation too much to attack. Only the opening is free to read."
+   }
+  ]
+ },
+ "FINDING.FIXEDCORE": {
+  "name": "Protected constitutional core",
+  "description": "You think some parts of a constitution should be beyond change, even by an amendment that follows every step. Germany’s constitution works this way for its most basic principles.",
+  "matches_when": "This finding appears when you agree that some parts of the constitution should be impossible to change.",
+  "pair_with": "FINDING.OPENAMEND",
+  "separating_answer": "G3.a/Common/2, where agreeing and disagreeing are opposite answers.",
+  "claim": "Some parts of the constitution should be impossible to change, even by a lawful amendment.",
+  "finding": [
+   "G3.a/Common/2 = agree"
+  ],
+  "sources": [
+   {
+    "author": "Axel Tschentscher (trans.)",
+    "title": "The Basic Law (Grundgesetz) 2012, Article 79(3)",
+    "year": "2013",
+    "type": "primary",
+    "url": "https://www.servat.unibe.ch/jurisprudentia/lit/The_Basic_Law_SSRN_2013.pdf",
+    "opened": true,
+    "read": "Article 79(3) puts Germany’s federal structure and the principles of Articles 1 and 20 beyond amendment. A scholar’s translation, not the official one."
+   },
+   {
+    "author": "Yaniv Roznai",
+    "title": "Necrocracy or Democracy? Assessing Objections to Constitutional Unamendability",
+    "year": "2018",
+    "type": "scholarly or reference",
+    "url": "https://rd.springer.com/chapter/10.1007/978-3-319-95141-6_2",
+    "opened": true,
+    "read": "Sets out the objections, such as rule by the past and too much power for judges, and then defends limits on amendment if used with care. Read the abstract and notes."
+   }
+  ]
+ },
+ "FINDING.OPENAMEND": {
+  "name": "Fully amendable constitution",
+  "description": "You think every part of a constitution should be open to change if people follow the steps for amending it. Thomas Jefferson argued that one generation has no right to bind the next.",
+  "matches_when": "This finding appears when you disagree that some parts of the constitution should be impossible to change.",
+  "pair_with": "FINDING.FIXEDCORE",
+  "separating_answer": "G3.a/Common/2, as for a protected constitutional core.",
+  "claim": "Every part of the constitution should be open to change by a lawful amendment.",
+  "finding": [
+   "G3.a/Common/2 = disagree"
+  ],
+  "sources": [
+   {
+    "author": "Thomas Jefferson",
+    "title": "Letter to James Madison, September 6",
+    "year": "1789",
+    "type": "primary",
+    "url": "https://teachingamericanhistory.org/document/letter-to-james-madison-17/",
+    "opened": true,
+    "read": "Argues that each generation is entitled to govern itself, so no constitution can be made to last forever."
+   },
+   {
+    "author": "Yaniv Roznai",
+    "title": "Necrocracy or Democracy? Assessing Objections to Constitutional Unamendability",
+    "year": "2018",
+    "type": "scholarly or reference",
+    "url": "https://rd.springer.com/chapter/10.1007/978-3-319-95141-6_2",
+    "opened": true,
+    "read": "Sets out the objections, such as rule by the past and too much power for judges, and then defends limits on amendment if used with care. Read the abstract and notes."
+   }
+  ]
+ },
+ "FINDING.SAMERULES": {
+  "name": "Same rules for both parties",
+  "description": "You judged a court’s election ruling the same way whether it helped your side or hurt it, and you judged a district map the same way whichever party drew it.",
+  "matches_when": "This finding appears when your answers match within both pairs: the two court rulings and the two district maps.",
+  "separating_answer": "None. It compares a person’s own answers.",
+  "claim": "The same election rules should apply whichever party gains.",
+  "finding": [
+   "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree AND NEW/districts-pair/a = agree AND NEW/districts-pair/b = agree",
+   "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree AND NEW/districts-pair/a = disagree AND NEW/districts-pair/b = disagree",
+   "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = agree AND NEW/districts-pair/b = agree",
+   "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = disagree AND NEW/districts-pair/b = disagree"
+  ],
+  "sources": [
+   {
+    "author": "Matthew H. Graham and Milan W. Svolik",
+    "title": "Democracy in America? American Political Science Review 114",
+    "year": "2020",
+    "type": "scholarly or reference",
+    "url": "https://www.cambridge.org/core/product/C7C72745B1AD1FF9E363BBFBA9E18867/core-reader",
+    "opened": true,
+    "read": "In an experiment and a real election, few voters put democratic principles ahead of party and policy. Read the abstract. It supports the contrast, not the finding’s name."
+   },
+   {
+    "author": "League of Women Voters",
+    "title": "Statement on mid-cycle redistricting",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://my.lwv.org/node/68003",
+    "opened": true,
+    "read": "Rejects redrawing districts as payback for the other side’s maps and asks for the same fair process everywhere."
+   }
+  ]
+ },
+ "FINDING.CIVILUNION": {
+  "name": "Civil unions in place of same-sex marriage",
+  "description": "You would keep legal marriage for a man and a woman, and let other couples have the same legal rights through civil unions. Supporters see this as a way to keep the traditional meaning of marriage while treating couples fairly under the law.",
+  "matches_when": "This finding appears when you say only a man and a woman should be able to marry and agree that other couples should be able to register for a civil union.",
+  "pair_with": "FINDING.MANWOMAN",
+  "pair_label": "an alternative to Marriage for a man and a woman only; both keep legal marriage for a man and a woman",
+  "separating_answer": "CU-03/Common/1/Status, where agreeing and disagreeing are opposite answers.",
+  "claim": "Only a man and a woman should be able to marry, and other couples should have the same legal rights through civil unions.",
+  "finding": [
+   "CU-03/Common/1 = 1 AND CU-03/Common/1/Status = agree"
+  ],
+  "sources": [
+   {
+    "author": "Elizabeth Brake",
+    "title": "Marriage and Domestic Partnership (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/marriage/",
+    "opened": true,
+    "read": "Sections 4.2 to 4.4 cover same-sex marriage, the civil union compromise and its critics, and proposals to end legal marriage and offer civil unions."
+   },
+   {
+    "author": "David Blankenhorn and Jonathan Rauch",
+    "title": "A Reconciliation on Gay Marriage (Brookings copy of a New York Times essay)",
+    "year": "2009",
+    "type": "primary",
+    "url": "https://www.brookings.edu/articles/a-reconciliation-on-gay-marriage/",
+    "opened": true,
+    "read": "An opponent and a supporter of same-sex marriage propose federal civil unions with most of the rights of marriage, along with religious exemptions. A related compromise, not the same one."
+   }
+  ]
+ },
+ "FINDING.MANWOMAN": {
+  "name": "Marriage for a man and a woman only",
+  "description": "You would keep legal marriage for a man and a woman and would not create a civil union with the same rights for other couples. Supporters argue that marriage has a meaning the law should protect, and that a matching status under another name would weaken it.",
+  "matches_when": "This finding appears when you say only a man and a woman should be able to marry and disagree that other couples should be able to register for a civil union.",
+  "pair_with": "FINDING.CIVILUNION",
+  "pair_label": "an alternative to Civil unions in place of same-sex marriage; both keep legal marriage for a man and a woman",
+  "separating_answer": "CU-03/Common/1/Status, as for civil unions.",
+  "claim": "Only a man and a woman should be able to marry, and the law should not give other couples the same rights under another name.",
+  "finding": [
+   "CU-03/Common/1 = 1 AND CU-03/Common/1/Status = disagree"
+  ],
+  "sources": [
+   {
+    "author": "Virginia General Assembly",
+    "title": "Senate Joint Resolution 92, proposing Article I, Section 15-A",
+    "year": "2006",
+    "type": "primary",
+    "url": "https://law.lis.virginia.gov/uncodifiedacts/2006/session1/chapter947/",
+    "opened": true,
+    "read": "Limited marriage to one man and one woman and barred any similar legal status for other couples. Voters approved it in 2006 and replaced it in November 2026."
+   },
+   {
+    "author": "Sherif Girgis, Robert P. George and Ryan T. Anderson",
+    "title": "What Is Marriage? Harvard Journal of Law & Public Policy 34",
+    "year": "n.d. (vol. 34)",
+    "type": "primary",
+    "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2013/10/GeorgeFinal-1.pdf",
+    "opened": true,
+    "read": "Argues that marriage is by nature the union of a husband and wife and that the law teaches people what marriage is. Searched by term, not read in full."
+   }
+  ]
+ },
+ "FINDING.ANYTWO": {
+  "name": "Marriage for any two adults",
+  "description": "You would let any two adults marry, whatever their sex. Supporters argue that the law should treat couples equally and that marriage carries a standing in society that no other status matches.",
+  "matches_when": "This finding appears when you say any two people should be able to marry.",
+  "separating_answer": "CU-03/Common/1. Each marriage finding needs a different choice, so no two can appear together.",
+  "claim": "Any two adults should be able to marry, whatever their sex.",
+  "finding": [
+   "CU-03/Common/1 = 2"
+  ],
+  "sources": [
+   {
+    "author": "Supreme Court of the United States",
+    "title": "Obergefell v. Hodges",
+    "year": "2015",
+    "type": "primary",
+    "url": "https://www.justice.gov/sites/default/files/crt/legacy/2015/06/26/obergefellhodgesopinion.pdf",
+    "opened": true,
+    "read": "Holds that states must license and recognize marriages between two people of the same sex."
+   },
+   {
+    "author": "Elizabeth Brake",
+    "title": "Marriage and Domestic Partnership (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/marriage/",
+    "opened": true,
+    "read": "Sections 4.2 to 4.4 cover same-sex marriage, the civil union compromise and its critics, and proposals to end legal marriage and offer civil unions."
+   }
+  ]
+ },
+ "FINDING.NOMARRIAGELAW": {
+  "name": "Taking marriage out of the law",
+  "description": "You would end marriage as a legal status and let couples register for a civil union instead. Supporters argue that government should handle legal rights and leave the meaning of marriage to couples and their faiths or communities.",
+  "matches_when": "This finding appears when you say marriage should not be a legal status and agree that couples should be able to register for a civil union.",
+  "separating_answer": "CU-03/Common/1. Each marriage finding needs a different choice, so no two can appear together.",
+  "claim": "Marriage should not be a legal status, and couples should be able to register for civil unions instead.",
+  "finding": [
+   "CU-03/Common/1 = 3 AND CU-03/Common/1/Status = agree"
+  ],
+  "sources": [
+   {
+    "author": "Elizabeth Brake",
+    "title": "Marriage and Domestic Partnership (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/marriage/",
+    "opened": true,
+    "read": "Sections 4.2 to 4.4 cover same-sex marriage, the civil union compromise and its critics, and proposals to end legal marriage and offer civil unions."
+   },
+   {
+    "author": "Cass R. Sunstein and Richard H. Thaler",
+    "title": "Privatizing Marriage, The Monist 91 (repository page)",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://dash.harvard.edu/entities/publication/73120378-b9b5-6bd4-e053-0100007fdf3b",
+    "opened": true,
+    "read": "The abstract describes ending official marriage and recognizing civil unions. Only the abstract was read, through a fetch summary."
+   }
+  ]
+ },
+ "FINDING.NATUREFIXED": {
+  "name": "Limited view of human nature",
+  "description": "You think better upbringing and institutions can do very little to cure failings such as selfishness and poor judgment. People who see human nature this way often want rules that work even when people do not improve.",
+  "matches_when": "This finding appears when you say people could overcome common failings very little, even with better upbringing and institutions.",
+  "pair_with": "FINDING.NATUREOPEN",
+  "separating_answer": "CU-07.D/Explore/1, where “very little” and “almost entirely” are separate choices.",
+  "claim": "Better upbringing and institutions can do very little to overcome common human failings.",
+  "finding": [
+   "CU-07.D/Explore/1 = enduring"
+  ],
+  "sources": [
+   {
+    "author": "David M. Stewart",
+    "title": "Book Review: A Conflict of Visions, by Thomas Sowell, Foundation for Economic Education",
+    "year": "1987",
+    "type": "scholarly or reference",
+    "url": "https://fee.org/articles/book-review-a-conflict-of-visions-by-reviewed-by-david-m-stewart/",
+    "opened": true,
+    "read": "Sums up Sowell’s two outlooks: one holds that people’s moral and mental limits cannot be removed, the other that people can overcome them."
+   },
+   {
+    "author": "Hoover Institution",
+    "title": "A Conflict of Visions: Ideological Origins of Political Struggles (book page)",
+    "year": "2007",
+    "type": "scholarly or reference",
+    "url": "https://www.hoover.org/research/conflict-visions-ideological-origins-political-struggles",
+    "opened": true,
+    "read": "Describes the same contrast between a fixed and an improvable human nature."
+   }
+  ]
+ },
+ "FINDING.NATUREOPEN": {
+  "name": "Hopeful view of human nature",
+  "description": "You think better upbringing and institutions could cure nearly all of people’s common failings, such as selfishness and poor judgment. People who see human nature this way often look to education and social reform to bring that about.",
+  "matches_when": "This finding appears when you say people could overcome common failings almost entirely with better upbringing and institutions.",
+  "pair_with": "FINDING.NATUREFIXED",
+  "separating_answer": "CU-07.D/Explore/1, as for the limited view.",
+  "claim": "Better upbringing and institutions could overcome almost all common human failings.",
+  "finding": [
+   "CU-07.D/Explore/1 = remediable"
+  ],
+  "sources": [
+   {
+    "author": "Mark Philp",
+    "title": "William Godwin (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/godwin/",
+    "opened": true,
+    "read": "Explains Godwin’s view that experience and government shape character and that people can keep improving, and notes that he grew more doubtful later."
+   },
+   {
+    "author": "David M. Stewart",
+    "title": "Book Review: A Conflict of Visions, by Thomas Sowell, Foundation for Economic Education",
+    "year": "1987",
+    "type": "scholarly or reference",
+    "url": "https://fee.org/articles/book-review-a-conflict-of-visions-by-reviewed-by-david-m-stewart/",
+    "opened": true,
+    "read": "Sums up Sowell’s two outlooks: one holds that people’s moral and mental limits cannot be removed, the other that people can overcome them."
+   }
+  ]
+ },
+ "ST.ANTIMONO": {
+  "name": "Anti-monopolism",
+  "description": "Anti-monopolists believe concentrated business power is a danger to democracy as well as to shoppers. They want government to block mergers, break up companies that control a market, and keep a few owners from gaining sway over public life. Supporters of consumer-welfare antitrust would step in only when customers or competition are harmed, however large a firm becomes.",
+  "matches_when": "This appears as a match when you would limit how much a few people may own once it gives them unusual influence over government, and would limit how much of an industry one owner can hold.",
+  "pair_with": "ST.CONSUMERWELFARE",
+  "pair_label": "differs from Consumer-welfare antitrust on whether concentrated ownership is a danger in itself; both would act against a monopoly that shuts out rivals",
+  "separating_answer": "EC-05/Clarify/1: agree here, disagree there (whether to limit ownership that buys influence over government)",
+  "beliefs": {
+   "AM.influence": {
+    "claim": "Government should limit how much a few people may own when it gives them unusual influence over government.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-05/Clarify/1 = agree"
+    ],
+    "oppose": [
+     "EC-05/Clarify/1 = disagree"
+    ]
+   },
+   "AM.breakup": {
+    "claim": "A company that controls a market and shuts out rivals should be broken up.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-15/Common/2/Preference = agree"
+    ],
+    "oppose": [
+     "EC-15/Common/2/Preference = disagree"
+    ]
+   },
+   "AM.one-owner": {
+    "claim": "Government should limit how much of an industry one owner can hold.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-05/Repair/market-power-limit = agree"
+    ],
+    "oppose": [
+     "EC-05/Repair/market-power-limit = disagree"
+    ]
+   },
+   "AM.merger": {
+    "claim": "A merger that leaves buyers with few other choices should be blocked.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-15/Common/1/Preference = agree"
+    ],
+    "oppose": [
+     "EC-15/Common/1/Preference = disagree"
+    ]
+   },
+   "AM.size": {
+    "claim": "Very large companies should be broken up even when they face strong competition.",
+    "role": "common",
+    "strength": "full",
+    "why": "Candidate D had this as defining. The sources checked object to power, not to size when rivals are strong, so disagreeing counts for nothing.",
+    "support": [
+     "EC-15/D07b/size-breakup = agree"
+    ],
+    "oppose": []
+   },
+   "AM.homes": {
+    "claim": "A city should limit or ban the buying of family homes by large firms.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "NEW/home-buyers = cap|ban"
+    ],
+    "oppose": []
+   },
+   "AM.store": {
+    "claim": "A town should use its rules to protect its last locally owned store from a big chain.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "NEW/last-store = refuse|size-cap"
+    ],
+    "oppose": []
+   },
+   "AM.jobs": {
+    "claim": "A few firms that control most of a town’s jobs can limit workers’ freedom.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EC-05/D07g/private-power = agree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Lina Khan",
+    "title": "The New Brandeis Movement: America’s Anti-Monopoly Debate (Open Markets Institute page introducing the journal article)",
+    "year": "2018",
+    "type": "primary",
+    "url": "https://www.openmarketsinstitute.org/publications/the-new-brandeis-movement-americas-anti-monopoly-debate",
+    "opened": true,
+    "read": "Read through a fetch summary: the movement draws on Brandeis, wants power and opportunity spread democratically, and questions the Chicago School. The page does not itself discuss break-ups"
+   },
+   {
+    "author": "Tim Wu, interviewed by ProMarket",
+    "title": "Interview on The Curse of Bigness",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://www.promarket.org/?p=10607",
+    "opened": true,
+    "read": "Read through a fetch summary: antitrust should check concentrated private power, and dominant firms should be split and big mergers blocked"
+   },
+   {
+    "author": "Paul Gabrielsen, University of Utah",
+    "title": "What is the “Utah Statement”?",
+    "year": "2020",
+    "type": "scholarly or reference",
+    "url": "https://attheu.utah.edu/facultystaff/what-is-the-utah-statement/",
+    "opened": true,
+    "read": "Read through a fetch summary: spreading and democratizing power is the aim of antitrust, harmful mergers should be blocked, and abusive monopolies broken up"
+   }
+  ]
+ },
+ "ST.CONSUMERWELFARE": {
+  "name": "Consumer-welfare antitrust",
+  "description": "Supporters of consumer-welfare antitrust believe a company’s size is not a wrong in itself. They want government to act against mergers or conduct that raise prices, lower quality or shut out rivals, and otherwise to let successful firms grow. Some agree that corporate political influence is a problem but would use other laws for it, while anti-monopolists would limit the ownership itself.",
+  "matches_when": "This appears as a match when you would leave very large companies whole if they face strong competition, and would not have government limit how much people may own on the ground that it gives them influence over government.",
+  "pair_with": "ST.ANTIMONO",
+  "pair_label": "differs from Anti-monopolism on whether concentrated ownership is a danger in itself; both would act against a monopoly that shuts out rivals",
+  "separating_answer": "EC-05/Clarify/1: disagree here, agree there (whether to limit ownership that buys influence over government)",
+  "beliefs": {
+   "CW.size": {
+    "claim": "Government should not break up very large companies that face strong competition.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-15/D07b/size-breakup = disagree"
+    ],
+    "oppose": [
+     "EC-15/D07b/size-breakup = agree"
+    ]
+   },
+   "CW.influence": {
+    "claim": "Government should not limit how much people may own because it brings them influence over government.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-05/Clarify/1 = disagree"
+    ],
+    "oppose": [
+     "EC-05/Clarify/1 = agree"
+    ]
+   },
+   "CW.no-cap": {
+    "claim": "There should be no legal limit on how much a person can come to own by lawful means.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-05/Repair/lawful-concentration = agree"
+    ],
+    "oppose": [
+     "EC-05/Repair/lawful-concentration = disagree"
+    ]
+   },
+   "CW.merger": {
+    "claim": "The law should let regulators block a merger that would raise prices and face no strong rival.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "This is what separates the view from Right-libertarianism and Anarcho-capitalism.",
+    "support": [
+     "EC-15/Common/1 = permitted|required"
+    ],
+    "oppose": [
+     "EC-15/Common/1 = opposed"
+    ]
+   },
+   "CW.rivals": {
+    "claim": "Against a dominant ticket seller, government should only make it easier for rivals to start up.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EC-15/Clarify/1 = agree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Joe Kennedy, Information Technology and Innovation Foundation",
+    "title": "Why the Consumer Welfare Standard Should Remain the Bedrock of Antitrust Policy",
+    "year": "2018",
+    "type": "primary",
+    "url": "https://docs.house.gov/meetings/JU/JU05/20181212/108774/HHRG-115-JU05-20181212-SD004.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: size alone should not be challenged without harm, and antitrust is a poor remedy for real concerns about political power"
+   },
+   {
+    "author": "Russell Pittman, US Department of Justice Antitrust Division",
+    "title": "Consumer Surplus as the Appropriate Standard for Antitrust Enforcement",
+    "year": "2007",
+    "type": "scholarly or reference",
+    "url": "https://www.justice.gov/atr/consumer-surplus-appropriate-standard-antitrust-enforcement",
+    "opened": true,
+    "read": "Read through a fetch summary: enforcers should block mergers likely to raise prices to customers"
+   }
+  ]
+ },
+ "ST.ECONNAT": {
+  "name": "Economic nationalism",
+  "description": "Economic nationalists believe a country should build up and protect its own industries. They would tax or limit imports to keep jobs and factories at home, and some would also give tax breaks or other help to key producers. They accept that some prices may rise, at least for a time, while supporters of free trade say the cost to buyers outweighs the jobs saved.",
+  "matches_when": "This appears as a match when you would tax or limit imports to protect American jobs even from fair competition, and would pass a tariff that saves jobs in one region at a small cost to every household.",
+  "pair_with": "ST.FREETRADE",
+  "separating_answer": "T4 (pass or reject the steel tariff) and EC-18/Common/1 (protecting jobs from fair competition)",
+  "beliefs": {
+   "EN.protect": {
+    "claim": "Imports should be taxed or limited to protect American jobs and companies, even when the competition is fair.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-18/Common/1 = managed"
+    ],
+    "oppose": [
+     "EC-18/Common/1 = open"
+    ]
+   },
+   "EN.tariff": {
+    "claim": "Congress should pass a tariff that saves jobs in one region, even at a small cost to every household.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "T4 = pass_tariff"
+    ],
+    "oppose": [
+     "T4 = reject_tariff"
+    ]
+   },
+   "EN.home": {
+    "claim": "Government should use tax breaks to get key goods made at home.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-03/Common/2 = preferred|required"
+    ],
+    "oppose": [
+     "EC-03/Common/2 = opposed|tolerated"
+    ]
+   },
+   "EN.help": {
+    "claim": "Government should give extra help to industries it picks.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EC-14/Common/1 = targeted|direct"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Alexander Hamilton",
+    "title": "Report on Manufactures",
+    "year": "1791",
+    "type": "primary",
+    "url": "https://teachingamericanhistory.org/document/report-on-manufactures",
+    "opened": true,
+    "read": "Read through a fetch summary: government aid to new industries is needed, including duties on rival goods and bounties, and a temporary price rise is repaid later"
+   },
+   {
+    "author": "American Compass",
+    "title": "The Global Tariff, Policy Brief No. 3",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://americancompass.org/wp-content/uploads/2022/10/Global-Tariff-Policy-Brief_Final.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: proposes a uniform tariff on all imports to favor production at home, and says buyers would bear part of it"
+   },
+   {
+    "author": "Stefan Link",
+    "title": "Does Economic Nationalism Have a Philosophy?, Modern Intellectual History",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://www.cambridge.org/core/product/BF5A8F03D6DD701F97D9CC00FFE1F79F/core-reader",
+    "opened": true,
+    "read": "Read through a fetch summary: the tradition is wider than tariffs and is about the state shaping markets to build national productive power"
+   }
+  ]
+ },
+ "ST.FREETRADE": {
+  "name": "Free trade",
+  "description": "Supporters of free trade believe people should be able to buy from and sell to other countries with few limits. They say tariffs raise prices for everyone to help a few producers, and that trade makes most people better off even though some jobs are lost. The view leaves room for limits on goods vital to national defense, while economic nationalists would protect home industries more widely.",
+  "matches_when": "This appears as a match when you would leave imports free except at most for goods vital to defense, and would reject a tariff that saves jobs in one region at a small cost to every household.",
+  "pair_with": "ST.ECONNAT",
+  "separating_answer": "T4 (pass or reject the steel tariff) and EC-18/Common/1 (protecting jobs from fair competition)",
+  "beliefs": {
+   "FT.open": {
+    "claim": "Trade with other countries should be open.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The shared belief “open-trade” as it stands. Point at it and do not copy it.",
+    "support": [
+     "EC-18/Common/1 = open|strategic!"
+    ],
+    "oppose": [
+     "EC-18/Common/1 = managed"
+    ]
+   },
+   "FT.tariff": {
+    "claim": "Congress should not pass a tariff that saves jobs in one region at a small cost to every household.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "T4 = reject_tariff"
+    ],
+    "oppose": [
+     "T4 = pass_tariff"
+    ]
+   },
+   "FT.steer": {
+    "claim": "Government should not use tax breaks to draw industries home.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-03/Common/2 = opposed|tolerated"
+    ],
+    "oppose": [
+     "EC-03/Common/2 = preferred|required"
+    ]
+   },
+   "FT.pick": {
+    "claim": "Government should not give extra help to industries it picks.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EC-14/Common/1 = none|rules"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Scott Lincicome and Alfredo Carrillo Obregon, Cato Institute",
+    "title": "The (Updated) Case for Free Trade",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://www.cato.org/study/free-trade",
+    "opened": true,
+    "read": "Read through a fetch summary: protection costs far more than the jobs it saves and has not revived the industries it covered"
+   },
+   {
+    "author": "David Henderson, Econlib",
+    "title": "Why Trade Should Be Free",
+    "year": "2024",
+    "type": "primary",
+    "url": "https://www.econlib.org/why-trade-should-be-free/",
+    "opened": true,
+    "read": "Read through a fetch summary: workers displaced by imports can make other things, and where a product is made does not change the case"
+   },
+   {
+    "author": "Scott Lincicome, Cato Institute",
+    "title": "Should the U.S. Government Subsidize Domestic Chip Production?",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://cato.org/commentary/should-us-government-subsidize-domestic-chip-production",
+    "opened": true,
+    "read": "Read through a fetch summary: opposes broad subsidies for making chips at home, on grounds of glut, dependence and trade disputes"
+   }
+  ]
+ },
+ "ST.FISCAL": {
+  "name": "Fiscal conservatism",
+  "description": "Fiscal conservatives believe government should live within its means. They want firm limits on borrowing and restraint in spending, and they worry that debt burdens later generations. Some would hold back even in a recession, when Keynesians want government to borrow and spend so that people can get back to work.",
+  "matches_when": "This appears as a match when you want a firm limit on federal borrowing or none at all outside emergencies, and would use extra state money to save, pay down debt or cut taxes before expanding services.",
+  "pair_with": "ST.KEYNES",
+  "pair_label": "differs from Keynesian economics on what to do in a recession; not a strict opposite",
+  "separating_answer": "EC-17.F/Common/2: nothing more or cutting back here, new spending or tax cuts there (what to do in a recession)",
+  "beliefs": {
+   "FC.limit": {
+    "claim": "Outside recessions and emergencies, federal borrowing should have a firm limit or should not happen at all.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-17.F/Common/1 = balance|rule"
+    ],
+    "oppose": [
+     "EC-17.F/Common/1 = discretion"
+    ]
+   },
+   "FC.surplus": {
+    "claim": "A state with extra money and services in fair shape should mainly save it, pay down debt or cut taxes.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "NEW/surplus = save|cut"
+    ],
+    "oppose": [
+     "NEW/surplus = services"
+    ]
+   },
+   "FC.recession": {
+    "claim": "Even in a recession, government should not add new spending or tax cuts to get the economy moving.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EC-17.F/Common/2 = automatic|consolidate"
+    ],
+    "oppose": [
+     "EC-17.F/Common/2 = spend|both|tax_cut"
+    ]
+   },
+   "FC.bailout": {
+    "claim": "Government should not be allowed to rescue failing companies with public money.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EC-04/D07c/bailout = disagree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "James M. Buchanan and Richard E. Wagner",
+    "title": "Democracy in Deficit: The Political Legacy of Lord Keynes",
+    "year": "1977",
+    "type": "scholarly or reference",
+    "url": "https://www.econlib.org/library/Buchanan/buchCv8.html",
+    "opened": true,
+    "read": "Read in excerpts from the Liberty Fund online edition, not in full: before Keynes the accepted norm was that public budgets should balance or run a surplus, with deficits tolerated only in extraordinary circumstances; the authors argue Keynesian ideas removed that balanced-budget rule and left democratic politics biased toward deficits."
+   },
+   {
+    "author": "Chris Edwards, Cato Institute",
+    "title": "The Need to Balance the Budget and Reduce Federal Debt (testimony to the House Budget Committee)",
+    "year": "2015",
+    "type": "primary",
+    "url": "https://www.cato.org/testimony/need-balance-budget-reduce-federal-debt",
+    "opened": true,
+    "read": "Read through a fetch summary: borrowing burdens future generations and should be avoided except in major crises, with caps on spending growth"
+   },
+   {
+    "author": "Mike Johnson, US House of Representatives",
+    "title": "7 Core Principles of Conservatism",
+    "year": "2018",
+    "type": "primary",
+    "url": "https://mikejohnson.house.gov/7-core-principles-of-conservatism",
+    "opened": true,
+    "read": "Read through a fetch summary: Congress has a duty to control spending and balance the budget, and should also cut taxes"
+   },
+   {
+    "author": "Chris Edwards, Cato Institute",
+    "title": "Cutting Federal Spending, Cato Handbook for Policymakers, 9th edition",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://cato.org/sites/cato.org/files/2022-12/cato-handbook-9th-edition-38.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: calls deficits dangerous, wants the budget balanced by cutting spending, and rejects stimulus spending"
+   },
+   {
+    "author": "Citizendium",
+    "title": "Fiscal Conservatism",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://citizendium.org/wiki/Fiscal_Conservatism",
+    "opened": true,
+    "read": "Read through a fetch summary: a position for lower spending, taxes and debt that rejects Keynesian deficit spending. A wiki-type encyclopedia, so a weaker reference"
+   }
+  ]
+ },
+ "ST.KEYNES": {
+  "name": "Keynesian economics",
+  "description": "Keynesians believe recessions happen mainly because people and businesses cut back their spending together. They want government to fill the gap by spending more or cutting taxes, even if it has to borrow, and to pull back when the economy runs too hot. The idea comes from the economist John Maynard Keynes, and fiscal conservatives answer that the debt burdens later generations.",
+  "matches_when": "This appears as a match when you would have government spend more or cut taxes to get the economy moving in a recession, and would not require the federal budget to balance every year.",
+  "pair_with": "ST.FISCAL",
+  "pair_label": "differs from Fiscal conservatism on what to do in a recession; not a strict opposite",
+  "separating_answer": "EC-17.F/Common/2: new spending or tax cuts here, nothing more or cutting back there (what to do in a recession)",
+  "beliefs": {
+   "KE.recession": {
+    "claim": "In a recession, government should spend more or cut taxes to get the economy moving.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-17.F/Common/2 = spend|tax_cut|both"
+    ],
+    "oppose": [
+     "EC-17.F/Common/2 = automatic|consolidate"
+    ]
+   },
+   "KE.balance": {
+    "claim": "The federal budget should not have to balance every year.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EC-17.F/Common/1 = discretion|rule"
+    ],
+    "oppose": [
+     "EC-17.F/Common/1 = balance"
+    ]
+   },
+   "KE.jobs": {
+    "claim": "When many people are out of work and prices are rising slowly, the Federal Reserve should put jobs first.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "NEW/fed-jobs-first = jobs|jobs_first"
+    ],
+    "oppose": [
+     "NEW/fed-jobs-first = prices|prices_first"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Sarwat Jahan, Ahmed Saber Mahmud and Chris Papageorgiou, IMF",
+    "title": "What Is Keynesian Economics?, Finance & Development 51(3)",
+    "year": "2014",
+    "type": "scholarly or reference",
+    "url": "https://www.imf.org/external/pubs/ft/fandd/2014/09/basics.htm",
+    "opened": true,
+    "read": "Read through a fetch summary: weak demand causes downturns, deficits are right in a slump and restraint in a boom, and budgets need not always balance"
+   },
+   {
+    "author": "Alan S. Blinder, Econlib",
+    "title": "Keynesian Economics",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://www.econlib.org/library/Enc/KeynesianEconomics.html",
+    "opened": true,
+    "read": "Read through a fetch summary: many but not all Keynesians favor active policy, and they differ on unemployment against inflation"
+   }
+  ]
+ },
+ "ST.DEGROWTH": {
+  "name": "Degrowth",
+  "description": "Supporters of degrowth believe wealthy countries should plan to produce and consume less, so that their economies fit within nature’s limits. They want the change to be democratic and fair, and say people can live well without ever-rising output. Supporters of growth reply that rising living standards also make a society more open and fair.",
+  "matches_when": "This appears as a match when you want wealthy countries to produce less than they do now and would stop raising output that does lasting damage, even at a cost in jobs and income.",
+  "pair_with": "ST.PROGROWTH",
+  "separating_answer": "EN-09/Common/1: produce less here, produce more there",
+  "beliefs": {
+   "DG.less": {
+    "claim": "Wealthy countries should produce less over the next 20 years.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-09/Common/1 = reduce"
+    ],
+    "oppose": [
+     "EN-09/Common/1 = growth"
+    ]
+   },
+   "DG.limit": {
+    "claim": "A country should stop raising production that does lasting damage, even at a cost in jobs and income.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-09/D07/production-limit = agree"
+    ],
+    "oppose": [
+     "EN-09/D07/production-limit = disagree"
+    ]
+   },
+   "DG.households": {
+    "claim": "Getting households to buy less should be a priority for protecting the environment.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-07.N/Explore/3 = agree"
+    ],
+    "oppose": [
+     "EN-07.N/Explore/3 = disagree"
+    ]
+   },
+   "DG.goal": {
+    "claim": "Economic growth should not be a goal at all.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-09/Common/2 = reject"
+    ],
+    "oppose": [
+     "EN-09/Common/2 = end"
+    ]
+   },
+   "DG.halve": {
+    "claim": "A wealthy country could not halve its emissions in twenty years while its economy keeps growing.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-10/Explore/1 = infeasible|partial"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Jason Hickel",
+    "title": "What does degrowth mean? A few points of clarification, Globalizations (abstract)",
+    "year": "2020",
+    "type": "primary",
+    "url": "https://informahealthcare.com/doi/epub/10.1080/14747731.2020.1812222",
+    "opened": true,
+    "read": "Read through a fetch summary: a planned cut in energy and material use that lowers inequality and improves well-being. The page showed the abstract only. Title and journal are taken from the search and the DOI, not from the page"
+   },
+   {
+    "author": "Timothée Parrique",
+    "title": "Defining degrowth (working paper)",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://timotheeparrique.com/wp-content/uploads/2025/01/Parrique-T.-2025.-Defining-degrowth-V1-1.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: reviews 115 definitions, with less production and consumption at the core, planned democratically and fairly"
+   }
+  ]
+ },
+ "ST.PROGROWTH": {
+  "name": "Pro-growth view",
+  "description": "Supporters of economic growth believe that even wealthy countries should keep producing more. They say a growing economy raises living standards, opens opportunities and makes it easier for people to be generous and get along. Some count protecting nature as part of growth that can last, while supporters of degrowth say wealthy countries already produce too much.",
+  "matches_when": "This appears as a match when you want wealthy countries to produce more over the next 20 years and say growth is worth having, at least when it makes people’s lives better.",
+  "pair_with": "ST.DEGROWTH",
+  "separating_answer": "EN-09/Common/1: produce more here, produce less there",
+  "beliefs": {
+   "PG.more": {
+    "claim": "Wealthy countries should produce more over the next 20 years.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-09/Common/1 = growth"
+    ],
+    "oppose": [
+     "EN-09/Common/1 = reduce"
+    ]
+   },
+   "PG.worth": {
+    "claim": "Economic growth is a success, at least when it makes people’s lives better.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-09/Common/2 = end|means"
+    ],
+    "oppose": [
+     "EN-09/Common/2 = reject"
+    ]
+   },
+   "PG.households": {
+    "claim": "Getting households to buy less should not be a priority for protecting the environment.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-07.N/Explore/3 = disagree"
+    ],
+    "oppose": [
+     "EN-07.N/Explore/3 = agree"
+    ]
+   },
+   "PG.halve": {
+    "claim": "A wealthy country could halve its emissions in twenty years while its economy keeps growing.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-10/Explore/1 = adequate"
+    ],
+    "oppose": []
+   },
+   "PG.size": {
+    "claim": "Congress should reject a tax plan that helps the poorest but leaves the economy smaller.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "T3 = reject_plan"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Benjamin M. Friedman",
+    "title": "The Moral Case for Growth, The International Economy",
+    "year": "2005",
+    "type": "primary",
+    "url": "https://bfriedman.scholars.harvard.edu/file_url/150",
+    "opened": true,
+    "read": "Read through a fetch summary: rising living standards foster opportunity, tolerance, fairness and democracy, in wealthy countries too"
+   },
+   {
+    "author": "Tyler Cowen",
+    "title": "The Case for the Longer Term, Cato Unbound",
+    "year": "2019",
+    "type": "primary",
+    "url": "https://www.cato-unbound.org/2019/01/09/tyler-cowen/case-longer-term",
+    "opened": true,
+    "read": "Read through a fetch summary: sustainable growth should be a central goal, counted with the environment in mind"
+   }
+  ]
+ },
+ "ST.POLLUTIONPRICING": {
+  "name": "Pollution pricing",
+  "description": "Supporters of pollution pricing believe the best way to cut pollution is to make polluters pay for each ton they release. Government sets a fee, or a limit with permits that firms can trade, and each firm then finds its cheapest way to pollute less. Others rely mainly on fixed rules, public investment, or lawsuits between owners.",
+  "matches_when": "This appears as a match when you choose making polluters pay as the main way to protect the environment, and would charge a factory for its pollution even when it stays within legal limits.",
+  "separating_answer": "EN-02/D07/main-instrument: only “making polluters pay” supports it. Every other instrument opposes it",
+  "beliefs": {
+   "PP.main": {
+    "claim": "Making polluters pay should be the main way to protect the environment.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-02/D07/main-instrument = pricing"
+    ],
+    "oppose": [
+     "EN-02/D07/main-instrument = voluntary|liability|rules|investment|community"
+    ]
+   },
+   "PP.within-limits": {
+    "claim": "A factory should pay for the pollution it releases even when it stays within legal limits.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-02/Common/2/Preference = agree"
+    ],
+    "oppose": [
+     "EN-02/Common/2/Preference = disagree"
+    ]
+   },
+   "PP.fee": {
+    "claim": "The law should at least allow a fee on each ton of pollution a factory releases.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-02/Common/2 = permitted|required"
+    ],
+    "oppose": [
+     "EN-02/Common/2 = opposed"
+    ]
+   },
+   "PP.rewards": {
+    "claim": "Changing the rewards and costs businesses face should be a priority for protecting the environment.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-07.N/Common/2 = agree"
+    ],
+    "oppose": [
+     "EN-07.N/Common/2 = disagree"
+    ]
+   },
+   "PP.permits": {
+    "claim": "Companies should be allowed to buy and sell permits to pollute within a set limit.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-02/D07/tradable-permits = agree"
+    ],
+    "oppose": []
+   },
+   "PP.cleanup": {
+    "claim": "A plant should have to clean up its pollution and let its prices rise, without taxpayers covering the cost.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "NEW/who-pays-cleanup = require"
+    ],
+    "oppose": [
+     "NEW/who-pays-cleanup = public"
+    ]
+   },
+   "PP.cause": {
+    "claim": "Polluting being cheaper than not polluting is a main cause of environmental damage.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-07.D/Explore/1 = incentives"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "28 Nobel laureates, former Federal Reserve chairs and others",
+    "title": "Economists’ Statement on Carbon Dividends, The Wall Street Journal",
+    "year": "2019",
+    "type": "primary",
+    "url": "https://www.stern.nyu.edu/sites/default/files/assets/documents/Economists%E2%80%99%20Statement%20on%20Carbon%20Dividends%20-%20WSJ%201.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: a rising carbon tax should replace less efficient carbon regulations"
+   },
+   {
+    "author": "OECD",
+    "title": "The Polluter-Pays Principle as it relates to International Trade",
+    "year": "2002",
+    "type": "scholarly or reference",
+    "url": "https://one.oecd.org/document/COM/ENV/TD(2001)44/FINAL/en/pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: in the strict sense the principle requires no payment for pollution within the limits. Only the broad sense reaches charges and taxes"
+   }
+  ]
+ },
+ "ST.PRECAUTION": {
+  "name": "Precautionary principle",
+  "description": "Supporters of the precautionary principle believe new products and technologies should be shown to be safe before they come into wide use. When an activity may cause serious harm, they would act before the science is settled, and they put the burden of proof on the people who want to go ahead. Supporters of permissionless innovation put that burden on those who want limits.",
+  "matches_when": "This appears as a match when you would allow a new technology into wide use only with evidence that it is safe, and would say the same of a farm spray whose harm could last for decades.",
+  "pair_with": "ST.PERMISSIONLESS",
+  "separating_answer": "EN-11/Common/1: only with evidence of safety here, right away there",
+  "beliefs": {
+   "PR.technology": {
+    "claim": "New technologies should come into wide use only with evidence that they are safe.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "The shared belief “high-caution-technology” as it stands. Point at it and do not copy it.",
+    "support": [
+     "EN-11/Common/1 = high"
+    ],
+    "oppose": [
+     "EN-11/Common/1 = low"
+    ]
+   },
+   "PR.lasting": {
+    "claim": "A farm spray whose harm could last for decades should be used widely only with evidence that it is safe.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-11/Cases/2 = high"
+    ],
+    "oppose": [
+     "EN-11/Cases/2 = low"
+    ]
+   },
+   "PR.passing": {
+    "claim": "Even a spray whose harm would soon pass should be used widely only with evidence that it is safe.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-11/Cases/1 = high"
+    ],
+    "oppose": [
+     "EN-11/Cases/1 = low"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Participants in the Wingspread Conference",
+    "title": "Wingspread Statement on the Precautionary Principle",
+    "year": "1998",
+    "type": "primary",
+    "url": "https://www.iatp.org/sites/default/files/Wingspread_Statement_on_the_Precautionary_Prin.htm",
+    "opened": true,
+    "read": "Read through a fetch summary: act on threats of harm before cause and effect are fully established, and the proponent bears the burden of proof"
+   },
+   {
+    "author": "Internet Encyclopedia of Philosophy",
+    "title": "Precautionary Principles",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://iep.utm.edu/pre-caut/",
+    "opened": true,
+    "read": "Read through a fetch summary: a family of principles, strong and weak, with severe or irreversible harm the clearest case"
+   }
+  ]
+ },
+ "ST.PERMISSIONLESS": {
+  "name": "Permissionless innovation",
+  "description": "Supporters of permissionless innovation believe new products and technologies should be allowed by default. They would deal with problems as they appear, and they put the burden of proof on the people who want to stop something. The view leaves room for limits where a clear and catastrophic harm is at stake, while supporters of the precautionary principle want evidence of safety first.",
+  "matches_when": "This appears as a match when you would allow a new technology into wide use right away unless harm is shown, and would say the same of a farm spray whose possible harm would soon pass.",
+  "pair_with": "ST.PRECAUTION",
+  "separating_answer": "EN-11/Common/1: right away here, only with evidence of safety there",
+  "beliefs": {
+   "PI.technology": {
+    "claim": "New technologies should be allowed into wide use right away unless harm is shown.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-11/Common/1 = low"
+    ],
+    "oppose": [
+     "EN-11/Common/1 = high"
+    ]
+   },
+   "PI.passing": {
+    "claim": "A farm spray whose possible harm would soon pass should be allowed right away unless harm is shown.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "EN-11/Cases/1 = low"
+    ],
+    "oppose": [
+     "EN-11/Cases/1 = high"
+    ]
+   },
+   "PI.lasting": {
+    "claim": "Even a spray whose possible harm could last for decades should be allowed right away unless harm is shown.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "EN-11/Cases/2 = low"
+    ],
+    "oppose": [
+     "EN-11/Cases/2 = high"
+    ]
+   },
+   "PI.pesticide": {
+    "claim": "A new pesticide may be sold widely while its long-term effects on birds are still uncertain.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "EN-11/Explore/1 = general"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Mercatus Center, George Mason University",
+    "title": "Permissionless Innovation: A 10-Point Checklist for Public Policymakers",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://www.mercatus.org/research/policy-briefs/permissionless-innovation-10-point-checklist-public-policymakers",
+    "opened": true,
+    "read": "Read through a fetch summary: allowed by default, the burden is on those who would restrict, with exceptions for clear, catastrophic and irreversible harm"
+   },
+   {
+    "author": "Hodan Omaar, Information Technology and Innovation Foundation",
+    "title": "Principles to Promote Responsible Use of AI for Workforce Decisions",
+    "year": "2021",
+    "type": "primary",
+    "url": "https://itif.org/publications/2021/08/09/principles-promote-responsible-use-ai-workforce-decisions",
+    "opened": true,
+    "read": "Read through a fetch summary: argues that precautionary rules do more harm than good by raising costs and banning uses"
+   }
+  ]
+ },
+ "ST.MERIT": {
+  "name": "Meritocracy",
+  "description": "Meritocrats believe positions and rewards should go to people for their ability and effort, and not because of birth, wealth or connections. Most add that everyone needs a fair start first, so that the contest is a real one. Critics answer that luck still shapes who succeeds, or that need and equality should count as well.",
+  "matches_when": "This appears as a match when you say unequal results are fair after equal schooling and chances, and would not give a prominent family’s view more weight for its standing alone.",
+  "separating_answer": "NEW/equal-start and CU-08/Common/1",
+  "beliefs": {
+   "ME.fair": {
+    "claim": "When two people have had equal schooling and chances, unequal results are fair.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "NEW/equal-start = agree"
+    ],
+    "oppose": [
+     "NEW/equal-start = disagree"
+    ]
+   },
+   "ME.standing": {
+    "claim": "A prominent family’s standing alone should not give its view more weight.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "CU-08/Common/1 = unjustified|conditional"
+    ],
+    "oppose": [
+     "CU-08/Common/1 = justified"
+    ]
+   },
+   "ME.stranger": {
+    "claim": "I would hire a better qualified stranger over my own brother.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "T13 = hire_stranger"
+    ],
+    "oppose": [
+     "T13 = hire_brother"
+    ]
+   },
+   "ME.school": {
+    "claim": "A place in medical school should go to the applicant with the better record.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "Some holders would count a promise to serve the county as merit, so this is a usual case.",
+    "support": [
+     "T12 = better_academic_record"
+    ],
+    "oppose": [
+     "T12 = serve_county"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Thomas Mulligan",
+    "title": "Meritocracy, Stanford Encyclopedia of Philosophy",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/meritocracy/",
+    "opened": true,
+    "read": "Read through a fetch summary: an equal starting line, then distribution by merit, with nepotism condemned. Also sets out the critics"
+   },
+   {
+    "author": "Thomas Mulligan, interviewed by Steven Durlauf",
+    "title": "The Inequality Podcast, Stone Center, University of Chicago (transcript)",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://stonecenter.uchicago.edu/app/uploads/2026/06/Thomas-Mulligan-Transcript.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: prospects should not be set by family background, and jobs should go by merit and not connections"
+   },
+   {
+    "author": "Adrian Wooldridge",
+    "title": "In defence of meritocracy, New Statesman",
+    "year": "2021",
+    "type": "primary",
+    "url": "https://www.newstatesman.com/politics/2021/05/defence-meritocracy",
+    "opened": true,
+    "read": "Read through a fetch summary: opening and headings only, so nothing in the description rests on it"
+   }
+  ]
+ },
+ "ST.GUNRIGHTS": {
+  "name": "Gun rights",
+  "description": "Supporters of gun rights believe law-abiding adults have a right to own guns and carry them for self-defense. They oppose special licenses to own a gun and bans on common rifles such as the AR-15, and they say such rules keep law-abiding people from using a constitutional right. The view leaves room for a background check when a gun is bought, while supporters of gun control want further steps.",
+  "matches_when": "This appears as a match when you would let an adult with no criminal record own a handgun without a license and carry it in public with a license at most, and would sell rifles such as the AR-15 under the same rules as other guns.",
+  "pair_with": "ST.GUNCONTROL",
+  "separating_answer": "SO-09/Common/1 together with NEW/ar15: no license for handguns and the same rules for rifles such as the AR-15 here, a stricter rule for at least one of them there",
+  "beliefs": {
+   "GR.own": {
+    "claim": "An adult with no criminal record should be able to own a handgun at home without a license.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-09/Common/1 = permitted|check_only"
+    ],
+    "oppose": [
+     "SO-09/Common/1 = licensed|exceptions|prohibited"
+    ]
+   },
+   "GR.carry": {
+    "claim": "A legal handgun owner should be able to carry it in public, with a license at most.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "A license that requires showing a specific need is more than “a license at most”.",
+    "support": [
+     "SO-09/Clarify/1 = permitted",
+     "SO-09/Clarify/1 = licensed AND SO-09/Repair/CarryLicense != reason"
+    ],
+    "oppose": [
+     "SO-09/Clarify/1 = exceptions|prohibited",
+     "SO-09/Repair/CarryLicense = reason"
+    ]
+   },
+   "GR.rifle": {
+    "claim": "Rifles such as the AR-15 should be sold under the same rules as other guns.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "NEW/ar15 = same"
+    ],
+    "oppose": [
+     "NEW/ar15 = no|licensed"
+    ]
+   },
+   "GR.fee": {
+    "claim": "A city should have to lower a $1,000 handgun license fee that some residents cannot afford.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "NEW/fee-handgun = agree"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "NRA Institute for Legislative Action",
+    "title": "NRA Joins Legal Fight Against Colorado’s Permit-to-Purchase Law for Semiautomatic Firearms",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://www.nraila.org/articles/20260812/nra-joins-legal-fight-against-colorado-s-permit-to-purchase-law-for-semiautomatic-firearms",
+    "opened": true,
+    "read": "Read through a fetch summary: opposes a permit to buy common semiautomatic firearms. It does not name the AR-15"
+   },
+   {
+    "author": "NRA Institute for Legislative Action",
+    "title": "Bloomberg’s Concealed Carry Policy Guide Built on Bureaucracy, Not Public Safety",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://www.nraila.org/articles/20260526/bloomberg-s-concealed-carry-policy-guide-built-on-bureaucracy-not-public-safety",
+    "opened": true,
+    "read": "Read through a fetch summary: opposes added permit rules and official discretion over carrying, and defends carrying without a permit"
+   },
+   {
+    "author": "Michael Huemer",
+    "title": "Is There a Right to Own a Gun?, Social Theory and Practice 29(2)",
+    "year": "2003",
+    "type": "scholarly or reference",
+    "url": "https://spot.colorado.edu/%7Ehuemer/papers/guncontrol.htm",
+    "opened": true,
+    "read": "Read through a fetch summary: individuals have a weighty right to own guns that the social harms do not override"
+   }
+  ]
+ },
+ "ST.GUNCONTROL": {
+  "name": "Gun control",
+  "description": "Supporters of gun control believe tighter rules on guns would save lives. They want steps beyond an ordinary background check, such as licenses with safety training, permits to carry in public, and bans or stricter rules for rifles such as the AR-15. The view does not require banning all guns, while supporters of gun rights see these steps as burdens on a right.",
+  "matches_when": "This appears as a match when you would require at least a license to own a handgun at home and to carry one in public, and would ban rifles such as the AR-15 or require a special license or extra checks for them.",
+  "pair_with": "ST.GUNRIGHTS",
+  "separating_answer": "Owning a handgun at home and buying rifles such as the AR-15: the two stances require opposite answers on both. A carry license fits either.",
+  "beliefs": {
+   "GC.carry": {
+    "claim": "No one should carry a handgun in public without at least a license.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-09/Clarify/1 = licensed|exceptions|prohibited"
+    ],
+    "oppose": [
+     "SO-09/Clarify/1 = permitted"
+    ]
+   },
+   "GC.own": {
+    "claim": "No one should own a handgun at home without at least a license.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-09/Common/1 = licensed|exceptions|prohibited"
+    ],
+    "oppose": [
+     "SO-09/Common/1 = permitted|check_only"
+    ]
+   },
+   "GC.rifle": {
+    "claim": "Rifles such as the AR-15 should be banned or need a special license or extra checks.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "NEW/ar15 = no|licensed"
+    ],
+    "oppose": [
+     "NEW/ar15 = same"
+    ]
+   },
+   "GC.train-own": {
+    "claim": "A license to own a handgun should require safety training.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "SO-09/Repair/HomeLicense = training"
+    ],
+    "oppose": []
+   },
+   "GC.train-carry": {
+    "claim": "A license to carry a handgun in public should require safety training.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "SO-09/Repair/CarryLicense = training"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Giffords Law Center",
+    "title": "Licensing",
+    "year": "2025",
+    "type": "primary",
+    "url": "https://giffords.org/lawcenter/gun-laws/policy-areas/owner-responsibilities/licensing/",
+    "opened": true,
+    "read": "Read through a fetch summary: supports licenses for every purchase, with training, tests and fingerprint checks"
+   },
+   {
+    "author": "Kelly Drane, Giffords Law Center",
+    "title": "The Truth About Permitless Carry",
+    "year": "2023",
+    "type": "primary",
+    "url": "https://giffords.org/lawcenter/report/the-truth-about-permitless-carry/",
+    "opened": true,
+    "read": "Read through a fetch summary: opposes carrying in public without a permit and wants training"
+   },
+   {
+    "author": "Giffords",
+    "title": "Assault Weapons",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://giffords.org/issue/assault-weapons/",
+    "opened": true,
+    "read": "Read through a fetch summary: supports banning assault weapons, or regulating them where a ban is not in place"
+   },
+   {
+    "author": "Dustin Crummett and Philip Swenson",
+    "title": "Gun Control, the Right to Self-Defense, and Reasonable Beneficence to All, Ergo 6",
+    "year": "2019",
+    "type": "scholarly or reference",
+    "url": "https://philarchive.org/archive/CRUGCT",
+    "opened": true,
+    "read": "Read through a fetch summary: answers the self-defense argument against restrictive gun control and defines the term"
+   }
+  ]
+ },
+ "ST.TRANSINCLUSION": {
+  "name": "Transgender inclusion",
+  "description": "Supporters of transgender inclusion believe transgender people should be recognized and treated as the gender they live as. They want identity documents, prisons and sports to make room for this, and say that refusing it does real harm. Some would set conditions, such as a review of each prison placement or a medical limit in sports, while supporters of sex-based policy would go by sex at birth.",
+  "matches_when": "This appears as a match when you would let adults change the sex or gender on their official ID, and would let a transgender woman be placed in a women’s prison, at least after a review of her case.",
+  "pair_with": "ST.SEXBASED",
+  "separating_answer": "SO-07/Common/1: a women’s prison or a case-by-case review here, a men’s prison or a separate unit there",
+  "beliefs": {
+   "TI.id": {
+    "claim": "An adult should be able to change the sex or gender listed on an official ID.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-06/Common/1 = self|process"
+    ],
+    "oppose": [
+     "SO-06/Common/1 = birth"
+    ]
+   },
+   "TI.prison": {
+    "claim": "A transgender woman may be placed in a women’s prison, at least after a review of her case.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-07/Common/1 = womens|review"
+    ],
+    "oppose": [
+     "SO-07/Common/1 = mens|separate"
+    ]
+   },
+   "TI.sport": {
+    "claim": "At least some transgender women should be able to compete in women’s sports.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "SO-07/Explore/1 = all_trans|open|medical_limit"
+    ],
+    "oppose": [
+     "SO-07/Explore/1 = birth_only"
+    ]
+   },
+   "TI.self": {
+    "claim": "A signed statement should be enough to change the sex or gender on an official ID.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "SO-06/Common/1 = self"
+    ],
+    "oppose": [
+     "SO-06/Common/1 = process"
+    ]
+   },
+   "TI.no-limit": {
+    "claim": "Transgender women should be able to compete in women’s sports without a medical limit.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "SO-07/Explore/1 = all_trans|open"
+    ],
+    "oppose": [
+     "SO-07/Explore/1 = medical_limit"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Ronald Newman, American Civil Liberties Union",
+    "title": "Letter to President Biden on gender markers on federal IDs",
+    "year": "2021",
+    "type": "primary",
+    "url": "https://assets.aclu.org/live/uploads/document/ACLU_Letter_to_Biden_Gender_Markers_on_Federal_IDs.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: people should choose their own marker without medical papers"
+   },
+   {
+    "author": "Amanda Goad, ACLU of Southern California",
+    "title": "Trump Administration Threatens to Dismantle Safeguards for Trans Incarcerated Women",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://www.aclu.org/news/lgbtq-rights/trump-administration-threatens-to-dismantle-safeguards-for-trans-incarcerated-women",
+    "opened": true,
+    "read": "Read through a fetch summary: supports case-by-case placement and access to women’s facilities"
+   },
+   {
+    "author": "Chase Strangio and Gabriel Arkles, ACLU",
+    "title": "Four Myths About Trans Athletes, Debunked",
+    "year": "2020",
+    "type": "primary",
+    "url": "https://aclu.org/news/lgbtq-rights/four-myths-about-trans-athletes-debunked",
+    "opened": true,
+    "read": "Read through a fetch summary: defends transgender women and girls in women’s sports"
+   },
+   {
+    "author": "Talia Mae Bettcher",
+    "title": "Feminist Perspectives on Trans Issues, Stanford Encyclopedia of Philosophy",
+    "year": "2025 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/feminism-trans/",
+    "opened": true,
+    "read": "Read through a fetch summary: trans-inclusive and gender-critical positions, including the dispute over self-identification"
+   }
+  ]
+ },
+ "ST.SEXBASED": {
+  "name": "Sex-based policy",
+  "description": "Supporters of sex-based policy believe law and institutions should go by sex at birth and not by gender identity. They want women’s prisons, sports and shelters kept for people born female, for reasons of safety, privacy and fairness. Some holders are conservatives and some are gender-critical feminists. Supporters of transgender inclusion would go by the gender a person lives as.",
+  "matches_when": "This appears as a match when you would not place a transgender woman in a women’s prison, and would keep women’s sports for athletes recorded as female at birth.",
+  "pair_with": "ST.TRANSINCLUSION",
+  "separating_answer": "SO-07/Common/1: a men’s prison or a separate unit here, a women’s prison or a case-by-case review there",
+  "beliefs": {
+   "SB.prison": {
+    "claim": "A transgender woman should not be placed in a women’s prison.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-07/Common/1 = mens|separate"
+    ],
+    "oppose": [
+     "SO-07/Common/1 = womens|review"
+    ]
+   },
+   "SB.sport": {
+    "claim": "Women’s sports should be only for athletes recorded as female at birth.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-07/Explore/1 = birth_only"
+    ],
+    "oppose": [
+     "SO-07/Explore/1 = all_trans|open|medical_limit"
+    ]
+   },
+   "SB.id": {
+    "claim": "The sex on an official ID should stay as recorded at birth.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "SO-06/Common/1 = birth"
+    ],
+    "oppose": [
+     "SO-06/Common/1 = self|process"
+    ]
+   },
+   "SB.spaces": {
+    "claim": "The law should be allowed to keep separate spaces for women and men, such as prisons, shelters and locker rooms.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "SO-03/Clarify/1 = spaces"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "Women’s Liberation Front and Independent Women’s Voice",
+    "title": "Women’s Bill of Rights, Full Text",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://womensliberationfront.org/womens-bill-of-rights-full-text",
+    "opened": true,
+    "read": "Read through a fetch summary: sex in law means sex at birth, and separating the sexes can be legitimate in prisons, athletics, shelters and locker rooms. Two groups with different politics wrote it together"
+   },
+   {
+    "author": "Women’s Declaration International",
+    "title": "Declaration on Women’s Sex-Based Rights: Summary",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://www.womensdeclaration.com/declaration-womens-sex-based-rights-summary",
+    "opened": true,
+    "read": "Read through a fetch summary: rights should rest on sex and not on gender identity, with single-sex sports and victim services. It does not mention prisons"
+   },
+   {
+    "author": "Holly Lawford-Smith",
+    "title": "Sex Matters: Essays in Gender-Critical Philosophy",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://philarchive.org/archive/LAWWSA-5",
+    "opened": true,
+    "read": "Read through a fetch summary: defends female-only prisons and women-only sports and opposes legal sex by self-declaration"
+   },
+   {
+    "author": "Talia Mae Bettcher",
+    "title": "Feminist Perspectives on Trans Issues, Stanford Encyclopedia of Philosophy",
+    "year": "2025 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/feminism-trans/",
+    "opened": true,
+    "read": "Read through a fetch summary: describes gender-critical feminism as rejecting self-identification and supporting spaces separated by sex"
+   }
+  ]
+ },
+ "ST.LIFE": {
+  "name": "Consistent life ethic",
+  "description": "Supporters of a consistent life ethic believe human life should never be deliberately ended, whether by abortion, assisted death or execution. Many extend the same concern to war and poverty. Cardinal Joseph Bernardin set out the idea in a well-known lecture in 1983. He called these distinct problems that need the same respect for life.",
+  "matches_when": "This appears as a match when you would outlaw abortion except at most to save the woman’s life, would never allow medical help to die, and would not let courts impose the death penalty.",
+  "separating_answer": "SO-08.capital/Common/1 and SO-01/Common/1 together",
+  "beliefs": {
+   "CL.abortion": {
+    "claim": "Abortion should be illegal, except at most to save the woman’s life.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-01/Common/1 = never|life"
+    ],
+    "oppose": [
+     "SO-01/Common/1 = grounds|stage|throughout"
+    ]
+   },
+   "CL.dying": {
+    "claim": "The law should never allow medical help to die.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-02/Common/1 = never"
+    ],
+    "oppose": [
+     "SO-02/Common/1 = terminal|suffering|both|either|request"
+    ]
+   },
+   "CL.execution": {
+    "claim": "Courts should not be allowed to impose the death penalty.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "SO-08.capital/Common/1 = disagree"
+    ],
+    "oppose": [
+     "SO-08.capital/Common/1 = agree"
+    ]
+   },
+   "CL.poverty": {
+    "claim": "Government has a duty to help people in poverty, beyond private charity.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "CU-10/Clarify/1 = agree"
+    ],
+    "oppose": []
+   },
+   "CL.force": {
+    "claim": "Using force abroad needs an exceptionally strong reason.",
+    "role": "common",
+    "strength": "full",
+    "support": [
+     "W2b.c/D07e/threshold = agree"
+    ],
+    "oppose": [
+     "W2b.c/D07e/threshold = disagree"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Joseph Bernardin",
+    "title": "A Consistent Ethic of Life: An American-Catholic Dialogue (Gannon Lecture, Fordham University)",
+    "year": "1983",
+    "type": "primary",
+    "url": "https://www.priestsforlife.org/library/884-a-consistent-ethic-of-life-an-american-catholic-dialogue",
+    "opened": true,
+    "read": "Read through a fetch summary: links abortion, war, capital punishment and care of the dying, and ties the right to life to poverty, while calling them distinct problems"
+   },
+   {
+    "author": "Consistent Life Network",
+    "title": "Mission",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://www.consistentlifenetwork.org/mission",
+    "opened": true,
+    "read": "Read through a fetch summary: names war, abortion, poverty, racism, the death penalty and euthanasia"
+   }
+  ]
+ },
+ "ST.REPARATIONS": {
+  "name": "Reparations for racial exclusion",
+  "description": "Supporters of reparations believe a government that wrongly shut people out because of their race still owes them for it. They say that ending the rule did not repay what was lost, and that families can still feel the loss. Holders differ on who should be paid: only people who can show that they or their parents were harmed, later descendants, or everyone in the group.",
+  "matches_when": "This appears as a match when you say that people kept out of a state university, and people kept out of public housing, because of their race should be paid for it today.",
+  "pair_with": "ST.NOPAYMENTS",
+  "separating_answer": "C4b.a/Common/1 and C4b.a/Cases/2: someone should be paid here, no one there",
+  "beliefs": {
+   "RE.university": {
+    "claim": "Some people should be paid today for a state university’s past refusal to admit students of one race.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "C4b.a/Common/1 = explicit|neutral_rule"
+    ],
+    "oppose": [
+     "C4b.a/Common/1 = none"
+    ]
+   },
+   "RE.housing": {
+    "claim": "Some people should be paid today for a city’s past refusal to let one race into its public housing.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "C4b.a/Cases/2 = explicit|neutral_rule"
+    ],
+    "oppose": [
+     "C4b.a/Cases/2 = none"
+    ]
+   },
+   "RE.training": {
+    "claim": "Some people should be paid today for a city’s past refusal to let one race into its job training.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "C4b.a/Cases/1 = explicit|neutral_rule"
+    ],
+    "oppose": [
+     "C4b.a/Cases/1 = none"
+    ]
+   },
+   "RE.land": {
+    "claim": "A city that underpaid Black owners for their land in 1958 should pay for it today.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "NEW/repair-neighborhood = living|descendants|underpaid|community"
+    ],
+    "oppose": [
+     "NEW/repair-neighborhood = none"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Bernard R. Boxill and J. Angelo Corlett",
+    "title": "Black Reparations, Stanford Encyclopedia of Philosophy",
+    "year": "2022 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/ENTRIES/black-reparations/",
+    "opened": true,
+    "read": "Read through a fetch summary: reparations are owed for wrongful harm by a group or state, argued from continuing harm or from inheritance"
+   },
+   {
+    "author": "US Department of Housing and Urban Development",
+    "title": "Evanston Addresses Housing With the Nation’s First Local Reparations Program",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://huduser.gov/portal/node/9822",
+    "opened": true,
+    "read": "Read through a fetch summary: a city program for residents of 1919 to 1969, their descendants, and people who can show later discrimination"
+   },
+   {
+    "author": "Mark B. Brown",
+    "title": "Black Reparations for Whom? The Eligibility Debate in California",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://www.cambridge.org/core/product/14E452C832A6B5B77C65F7E2AEB0E9D6/core-reader",
+    "opened": true,
+    "read": "Read through a fetch summary: supporters divide between paying all Black residents and paying by descent from slavery"
+   }
+  ]
+ },
+ "ST.NOPAYMENTS": {
+  "name": "Against payments for past exclusion",
+  "description": "Holders of this view believe governments should not make payments today for racial discrimination of the past. Many say that people living now should not pay for wrongs they did not commit, that it is too hard to decide who is owed what, or that such payments divide people. Opposing payments does not mean approving of what was done, and supporters of reparations reply that the debt was never settled.",
+  "matches_when": "This appears as a match when you say that no one should be paid today because a state university, or a city’s public housing, once shut out people of one race.",
+  "pair_with": "ST.REPARATIONS",
+  "separating_answer": "C4b.a/Common/1 and C4b.a/Cases/2: no one should be paid here, someone there",
+  "beliefs": {
+   "NP.university": {
+    "claim": "No one should be paid today for a state university’s past refusal to admit students of one race.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "C4b.a/Common/1 = none"
+    ],
+    "oppose": [
+     "C4b.a/Common/1 = explicit|neutral_rule"
+    ]
+   },
+   "NP.housing": {
+    "claim": "No one should be paid today for a city’s past refusal to let one race into its public housing.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "support": [
+     "C4b.a/Cases/2 = none"
+    ],
+    "oppose": [
+     "C4b.a/Cases/2 = explicit|neutral_rule"
+    ]
+   },
+   "NP.training": {
+    "claim": "No one should be paid today for a city’s past refusal to let one race into its job training.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "C4b.a/Cases/1 = none"
+    ],
+    "oppose": [
+     "C4b.a/Cases/1 = explicit|neutral_rule"
+    ]
+   },
+   "NP.land": {
+    "claim": "A city that underpaid Black owners for their land in 1958 should do nothing about it today.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "support": [
+     "NEW/repair-neighborhood = none"
+    ],
+    "oppose": [
+     "NEW/repair-neighborhood = living|descendants|underpaid|community"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "NBC News",
+    "title": "McConnell on slavery reparations: not a good idea (report of remarks by Senator Mitch McConnell)",
+    "year": "2019",
+    "type": "primary",
+    "url": "https://www.nbcnews.com/politics/politics-news/mcconnell-slavery-reparations-not-good-idea-n1019091",
+    "opened": true,
+    "read": "Read through a fetch summary: no one now alive is responsible, and it would be hard to say who should be paid. Title inferred from the address, because the page text did not show it"
+   },
+   {
+    "author": "Alfred L. Brophy",
+    "title": "The Cultural War over Reparations for Slavery, DePaul Law Review 53",
+    "year": "2004",
+    "type": "scholarly or reference",
+    "url": "https://racism.org/articles/law-and-justice/479-reparation/531-repara29?start=3",
+    "opened": true,
+    "read": "Read through a fetch summary: sets out the main arguments against: no liability, already compensated, impractical and divisive"
+   }
+  ]
+ },
+ "ST.F.RACEWIDE": {
+  "name": "Payments to the whole group",
+  "description": "You would pay everyone of a race that a public body shut out, and not only people who can show that they or their parents were turned away.",
+  "matches_when": "This appears when you give that answer for a state university, a job training program and public housing.",
+  "pair_with": "ST.F.SHOWNHARM",
+  "pair_label": "an alternative to Payments to those shown to be harmed; both favor payments",
+  "separating_answer": "C4b.a/Common/1, Cases/1 and Cases/2: everyone of that race here, only those who can show it there",
+  "claim": "Payments for past racial exclusion should go to everyone of that race who lives there.",
+  "finding": [
+   "C4b.a/Common/1 = explicit AND C4b.a/Cases/1 = explicit AND C4b.a/Cases/2 = explicit"
+  ],
+  "sources": [
+   {
+    "author": "Mark B. Brown",
+    "title": "Black Reparations for Whom? The Eligibility Debate in California",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://www.cambridge.org/core/product/14E452C832A6B5B77C65F7E2AEB0E9D6/core-reader",
+    "opened": true,
+    "read": "Read through a fetch summary: one side of California’s debate would include all Black residents and the other only descendants of people enslaved in the United States"
+   }
+  ]
+ },
+ "ST.F.SHOWNHARM": {
+  "name": "Payments to those shown to be harmed",
+  "description": "You would pay only people who can show that they or their parents were shut out because of their race, and not everyone of that race.",
+  "matches_when": "This appears when you give that answer for a state university, a job training program and public housing.",
+  "pair_with": "ST.F.RACEWIDE",
+  "pair_label": "an alternative to Payments to the whole group; both favor payments",
+  "separating_answer": "C4b.a/Common/1, Cases/1 and Cases/2: only those who can show it here, everyone of that race there",
+  "claim": "Payments for past racial exclusion should go only to people who can show that they or their parents were turned away.",
+  "finding": [
+   "C4b.a/Common/1 = neutral_rule AND C4b.a/Cases/1 = neutral_rule AND C4b.a/Cases/2 = neutral_rule"
+  ],
+  "sources": [
+   {
+    "author": "Coleman Hughes",
+    "title": "My Testimony to Congress on Reparations, Quillette",
+    "year": "2019",
+    "type": "primary",
+    "url": "https://quillette.com/2019/06/20/my-testimony-to-congress-on-reparations/",
+    "opened": true,
+    "read": "Read through a fetch summary: supports paying people directly harmed under Jim Crow and opposes paying all descendants of slaves"
+   }
+  ]
+ },
+ "ST.F.ANIMALS": {
+  "name": "Moral concern for animals",
+  "description": "You say an animal’s suffering matters morally in its own right, even when it has no effect on people.",
+  "matches_when": "This appears when you say the suffering of a wild animal that no person will ever meet still matters.",
+  "pair_with": "ST.F.HUMANS",
+  "separating_answer": "EN-03/Common/1: agree here, disagree there",
+  "claim": "A wild animal’s suffering matters morally even when it has no effect on people.",
+  "finding": [
+   "EN-03/Common/1 = agree"
+  ],
+  "sources": [
+   {
+    "author": "Susana Monsó",
+    "title": "The Moral Status of Animals, Stanford Encyclopedia of Philosophy",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/moral-animal/",
+    "opened": true,
+    "read": "Read through a fetch summary: the view that the ability to suffer is what gives a being moral standing, from Bentham to Singer"
+   },
+   {
+    "author": "Carl Cohen",
+    "title": "The Case for the Use of Animals in Biomedical Research, New England Journal of Medicine",
+    "year": "1986",
+    "type": "primary",
+    "url": "https://hettingern.people.charleston.edu/EE_Fall_2014/Cohen_Case_for_use_of_animals_in_biomedical_research.htm",
+    "opened": true,
+    "read": "Read through a fetch summary: denies that animals have rights yet says we owe them duties, so this finding does not imply animal rights"
+   }
+  ]
+ },
+ "ST.F.HUMANS": {
+  "name": "Moral value for humans only",
+  "description": "You say only human beings have moral value in their own right, and that an animal’s suffering does not matter morally unless it affects people.",
+  "matches_when": "This appears when you say both of these things.",
+  "pair_with": "ST.F.ANIMALS",
+  "separating_answer": "EN-03/Common/1: disagree here, agree there",
+  "claim": "Only human beings have moral value in their own right, and an animal’s suffering matters only if it affects people.",
+  "finding": [
+   "EN-03/Repair/humans-only = agree AND EN-03/Common/1 = disagree"
+  ],
+  "sources": [
+   {
+    "author": "Norva Y. S. Lo",
+    "title": "Environmental Ethics, Stanford Encyclopedia of Philosophy",
+    "year": "2021 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/ethics-environmental/",
+    "opened": true,
+    "read": "Read through a fetch summary: strong human-centeredness holds that only human beings have value in themselves, and Kant thought cruelty to animals wrong for its effect on people"
+   }
+  ]
+ },
+ "ST.F.NOAUTO": {
+  "name": "Limits on automated decisions",
+  "description": "You would not have AI choose, as an everyday practice, which job applicants get considered.",
+  "matches_when": "This appears when you are against the practice or would ban it.",
+  "pair_with": "ST.F.AUTO",
+  "separating_answer": "EN-12/D07/hiring-ai-routine: against or ban here, favor there",
+  "claim": "AI should not be used every day to choose which job applicants are considered.",
+  "finding": [
+   "EN-12/D07/hiring-ai-routine = against|opposed"
+  ],
+  "sources": [
+   {
+    "author": "White House Office of Science and Technology Policy",
+    "title": "Human Alternatives, Consideration, and Fallback, in Blueprint for an AI Bill of Rights",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://bidenwhitehouse.archives.gov/ostp/ai-bill-of-rights/human-alternatives-consideration-and-fallback",
+    "opened": true,
+    "read": "Read through a fetch summary: in employment and other sensitive areas, automated systems need human oversight and should not alone make high-risk decisions"
+   },
+   {
+    "author": "Global Privacy Assembly",
+    "title": "Resolution on Artificial Intelligence and Employment",
+    "year": "2023",
+    "type": "primary",
+    "url": "https://www.edps.europa.eu/system/files/2023-10/1.-resolution-on-ai-and-employment-en.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: calls for meaningful human review of employment decisions made with AI"
+   }
+  ]
+ },
+ "ST.F.AUTO": {
+  "name": "Support for AI in hiring",
+  "description": "You favor having AI choose, as an everyday practice, which job applicants get considered.",
+  "matches_when": "This appears when you say you favor the practice.",
+  "pair_with": "ST.F.NOAUTO",
+  "separating_answer": "EN-12/D07/hiring-ai-routine: favor here, against or ban there",
+  "claim": "AI should be used every day to choose which job applicants are considered.",
+  "finding": [
+   "EN-12/D07/hiring-ai-routine = preferred"
+  ],
+  "sources": [
+   {
+    "author": "Hodan Omaar, Information Technology and Innovation Foundation",
+    "title": "Principles to Promote Responsible Use of AI for Workforce Decisions",
+    "year": "2021",
+    "type": "primary",
+    "url": "https://itif.org/publications/2021/08/09/principles-promote-responsible-use-ai-workforce-decisions",
+    "opened": true,
+    "read": "Read through a fetch summary: government should clear the way for wide use of AI at work, which can save time and reduce human bias"
+   },
+   {
+    "author": "MIT Global Opportunity Forum",
+    "title": "Should AI decide who gets the job?",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://gof.mit.edu/?p=904",
+    "opened": true,
+    "read": "Read through a fetch summary: sets out the supporters’ case and the critics’ case side by side"
+   }
+  ]
+ },
+ "ST.F.ABORTIONRIGHTS": {
+  "name": "Abortion rights",
+  "description": "You would keep abortion legal for any reason until well into the second trimester or later.",
+  "matches_when": "This appears when you would allow abortion for any reason throughout pregnancy, or up to 19 weeks or later.",
+  "pair_with": "ST.F.RIGHTTOLIFE",
+  "separating_answer": "SO-01/Common/1: for any reason, throughout or up to a late limit here, never or only to save the woman’s life there",
+  "claim": "Abortion should be legal for any reason until well into the second trimester or later.",
+  "finding": [
+   "SO-01/Common/1 = throughout",
+   "SO-01/Clarify/1 = twentyfour|viability|later"
+  ],
+  "sources": [
+   {
+    "author": "Planned Parenthood Action Fund",
+    "title": "Bans on Abortion at 20 Weeks",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://plannedparenthoodaction.org/issues/abortion/20-week-bans",
+    "opened": true,
+    "read": "Read through a fetch summary: opposes bans at 20 weeks and says no one should have to justify the decision"
+   },
+   {
+    "author": "Elizabeth Harman",
+    "title": "The Ethics of Abortion, Stanford Encyclopedia of Philosophy",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/abortion/",
+    "opened": true,
+    "read": "Read through a fetch summary: uses “pro-choice” for people who think abortion should be legally permitted"
+   }
+  ]
+ },
+ "ST.F.RIGHTTOLIFE": {
+  "name": "Right to life",
+  "description": "You would make abortion illegal, except at most to save the woman’s life.",
+  "matches_when": "This appears when you say abortion should never be legal, or only to save the woman’s life.",
+  "pair_with": "ST.F.ABORTIONRIGHTS",
+  "separating_answer": "SO-01/Common/1: never or only to save the woman’s life here, for any reason up to a late limit or throughout there",
+  "claim": "Abortion should be illegal, except at most to save the woman’s life.",
+  "finding": [
+   "SO-01/Common/1 = never|life"
+  ],
+  "sources": [
+   {
+    "author": "James Bopp, Jr., Courtney Turner Milbank and Joseph D. Maughon, for the National Right to Life Committee",
+    "title": "NRLC Post-Roe Model Abortion Law",
+    "year": "2022",
+    "type": "primary",
+    "url": "https://s3.documentcloud.org/documents/22075433/nrlc-model-legislation.pdf",
+    "opened": true,
+    "read": "Read through a fetch summary: would outlaw abortion except to prevent the woman’s death"
+   },
+   {
+    "author": "West’s Encyclopedia of American Law, on Encyclopedia.com",
+    "title": "National Right to Life Committee",
+    "year": "n.d.",
+    "type": "scholarly or reference",
+    "url": "https://www.encyclopedia.com/law/encyclopedias-almanacs-transcripts-and-maps/national-right-life-committee",
+    "opened": true,
+    "read": "Read through a fetch summary: the group seeks to end legal abortion"
+   }
+  ]
+ },
+ "ST.F.ASSISTEDDYING": {
+  "name": "Right to assisted dying",
+  "description": "You say the law should let at least some adults get medical help to die.",
+  "matches_when": "This appears when you would allow it for a terminal illness, for lasting and unbearable suffering, or on request.",
+  "pair_with": "ST.F.NOASSISTEDDYING",
+  "separating_answer": "SO-02/Common/1: any case allowed here, never there",
+  "claim": "The law should let at least some adults get medical help to die.",
+  "finding": [
+   "SO-02/Common/1 = terminal|suffering|both|either|request"
+  ],
+  "sources": [
+   {
+    "author": "Compassion & Choices",
+    "title": "Medical Aid in Dying",
+    "year": "2026",
+    "type": "primary",
+    "url": "https://compassionandchoices.org/our-issues/medical-aid-in-dying/",
+    "opened": true,
+    "read": "Read through a fetch summary: for mentally capable adults with six months or less to live, who take the medicine themselves"
+   },
+   {
+    "author": "Robert Young",
+    "title": "Voluntary Euthanasia, Stanford Encyclopedia of Philosophy",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/euthanasia-voluntary/",
+    "opened": true,
+    "read": "Read through a fetch summary: the case from personal choice and well-being, and five objections"
+   }
+  ]
+ },
+ "ST.F.NOASSISTEDDYING": {
+  "name": "Opposition to assisted dying",
+  "description": "You say the law should never allow medical help to die.",
+  "matches_when": "This appears when you say the law should never allow it, even for an adult who asks repeatedly.",
+  "pair_with": "ST.F.ASSISTEDDYING",
+  "separating_answer": "SO-02/Common/1: never here, any case allowed there",
+  "claim": "The law should never allow medical help to die.",
+  "finding": [
+   "SO-02/Common/1 = never"
+  ],
+  "sources": [
+   {
+    "author": "Not Dead Yet",
+    "title": "Who We Are",
+    "year": "n.d.",
+    "type": "primary",
+    "url": "https://notdeadyet.org/whoweare/",
+    "opened": true,
+    "read": "Read through a fetch summary: a disability-rights group that opposes legal assisted suicide and euthanasia and wants better care and support"
+   },
+   {
+    "author": "Robert Young",
+    "title": "Voluntary Euthanasia, Stanford Encyclopedia of Philosophy",
+    "year": "2024 rev.",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/archives/spr2026/entries/euthanasia-voluntary/",
+    "opened": true,
+    "read": "Read through a fetch summary: sets out the objections, including doubts about free choice and a slide toward cases without consent"
+   }
+  ]
+ }
+}

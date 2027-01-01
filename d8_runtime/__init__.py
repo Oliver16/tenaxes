@@ -63,7 +63,7 @@ def _frozen_scorer():
 @cache
 def _cases_3_scorer():
     """Loaded on first use, so no released edition pays for the second model file."""
-    from ._cases3.export89 import evaluate89 as evaluate
+    from ._cases3.stances import everything as evaluate
     return evaluate
 
 

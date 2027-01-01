@@ -69,8 +69,9 @@ export async function scoreRouted(answers: Answers, edition?: string, orderIndex
   })
   if (!result.ok) throw new Error('Scorer unavailable')
   const data = await result.json()
-  if (data?.version !== VERSION || !data.scores || Object.keys(data.scores).length !== 82 ||
-      Object.keys(catalogFor(edition).names).some(p => !['full','qualified','scoped','shared','hidden'].includes(data.scores[p]?.grade)))
+  const { names, stances } = catalogFor(edition), expected = Object.keys({ ...names, ...stances?.names })
+  if (data?.version !== VERSION || !data.scores || Object.keys(data.scores).length !== expected.length ||
+      expected.some(p => !['full','qualified','scoped','shared','hidden'].includes(data.scores[p]?.grade)))
     throw new Error('Unexpected score response')
   return data.scores
 }

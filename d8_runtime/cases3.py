@@ -30,8 +30,8 @@ def apart():
 @cache
 def scorer():
     """Loaded on first use, so the released editions never pay for the second model file."""
-    from ._cases3.export89 import evaluate89
-    return evaluate89
+    from ._cases3.stances import everything
+    return everything
 
 
 def validate(answers):

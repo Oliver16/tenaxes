@@ -23,6 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checks  # noqa: E402
 import pairs  # noqa: E402
+import stances  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -108,11 +109,11 @@ def compiled(source, bank, headings, mode):
         'exclusive': {s: q['exclusive'] for s, q in bank.items() if q.get('exclusive')}, 'profiles': profiles}
 
 
-def catalog(source, tables):
+def catalog(source, tables, released=None):
     """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give. `alone` names the boxes that
     count only when no other box is ticked (“x!”), because the lines themselves name plain answers. `unless` names the answers that keep a
     line from counting (“A != x”), one entry for each line of that side, in the same order."""
-    released = load(ROOT / 'src/lib/d8/catalog.json')
+    released = released or load(ROOT / 'src/lib/d8/catalog.json')
     mode, rules = tables['mode'], {}
     full = lambda lines: [line for line in lines if not any(c[0] == '~' for _, codes, *_ in line for c in codes)]
     given = lambda lines: [[[s, sorted({c.rstrip('!') for c in codes})] for s, codes, *other in line if not other] for line in full(lines)]
@@ -154,7 +155,8 @@ def outputs():
     across['incompatible'] = pairs.assembled(tables['profiles'], across, bank, need)
     published = catalog(source, tables)
     checks.run(tables, published, across, bank, need)
-    return {BUILT: text(tables), CATALOG: text(published), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n'}
+    return {BUILT: text(tables), CATALOG: text(published), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n',
+            **stances.outputs(tables['profiles'], across, bank, load(HERE / 'headings.json'), tables['mode'], compiled, catalog, need)}   # the issue stances, in files of their own
 
 
 if __name__ == '__main__':
