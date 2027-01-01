@@ -206,7 +206,7 @@ PA.5 | flat-company | Hierarchy comes back through habit and can be undone.
 
 CULT.02.385 | equal-start | "Acceptable when open to talent" is this question.
 + CU-08/Common/1=conditional AND CU-08/Common/1/Conditions=open OR NEW/equal-start=agree AND EC-10/D07b/main-aim=chances|floor
-- CU-08/Common/1=unjustified OR NEW/equal-start=disagree
+- NEW/equal-start=disagree
 
 ECON.19.1264 | equal-start | Calling the result unfair after an equal start rejects "leave results alone". Agreeing proves nothing, since most people agree.
 + EC-10/D07b/main-aim=none
@@ -380,7 +380,7 @@ CULT.05.539 | 293 three claims to be American | Contradictory claim.
 - BE-13/Common/1=helpful|irrelevant
 
 CULT.07.621 | 293 three claims to be American | A shared culture that can be learned.
-+ NEW/american-claim=culture_person OR BE-17/D08b/membership=depends
++ NEW/american-claim=culture_person OR BE-17/D08b/membership=depends OR BE-13/Common/1=irrelevant AND BE-13/Common/2=helpful|necessary AND BE-13/Common/4=necessary
 - BE-13/Common/2=irrelevant OR BE-17/D08b/membership=no
 
 CULT.07.622 | 293 three claims to be American | Contradictory claim.
@@ -618,7 +618,7 @@ ECON.15.1141 | 124 | The same.
 - EC-18/Common/1=managed
 
 ECON.16.1174 | 124 | The same.
-+ EC-18/Common/1=open|strategic!
++ EC-18/Common/1=open|strategic|unfair
 - EC-18/Common/1=managed
 
 ECON.17.1206 | 124 | The same.
@@ -945,8 +945,8 @@ OUT.11.594 | 223, 224 | The same.
 + PH-06/Common/1=build|new AND PH-06/Clarify/1=build|new
 - PH-06/Common/1=restore OR PH-06/Clarify/1=restore
 
-CULT.01.316 | 225 | Keeping institutions as they are does not count against a conservative.
-+ PH-07/Common/1=reform
+CULT.01.316 | 225 | Keeping institutions as they are is no less conservative than repairing them.
++ PH-07/Common/1=reform|unchanged
 - PH-07/Common/1=replace
 
 CULT.02.379 | 225 | The same.
@@ -1261,7 +1261,7 @@ RL.9 | 604, 605 | Named answers replace the agree scale.
 - S4.b/Common/1=sufficient OR S4.b/Common/1/Detail=agree
 
 EA.1 | 608 | An open ballot supports this only beside rules that tilt the contest.
-+ S5a.a/Common/1=nominal OR S5a.a/Common/1=open AND S5a.b/Common/1=hard_to_beat|closed
++ S5a.a/Common/1=nominal OR S5a.a/Common/1=open|restricted AND S5a.b/Common/1=hard_to_beat|closed
 - S5a.a/Common/1=monopoly
 
 EA.2 | 610, 611 | A veto after an open and fair vote is not a rigged contest.
@@ -1364,3 +1364,33 @@ ECON.16.1165 | 61 | "Something else" counts for nothing.
 ECON.17.1197 | 61 | "Something else" counts for nothing.
 + EC-08/Repair/main-endpoint-mechanism=market
 - EC-08/Repair/main-endpoint-mechanism=association|plan OR EC-08/Common/1=disagree AND EC-08/Repair/main-endpoint-mechanism=shared
+
+# ---- After the first blind test. Each of these kept a textbook holder from their own profile.
+
+AUTH.7 | blind test | A system with no national elections and a ruler who has the final word leaves no route to replace the ruler.
++ S5a.a/Common/1=monopoly|nominal OR S5a.b/Common/1=closed OR S5a.c/Common/1=block OR S5a.a/D08b/rivals=none AND S5b.c/Common/1=final
+- S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
+
+ECON.01.515 | blind test | “Whoever people freely choose” is the accurate answer for many supporters of free markets. It counts with being glad of outside owners, markets, and profits that go mostly to owners.
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|allow_not|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
+- EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban
+
+ECON.02.552 | blind test | The same.
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|allow_not|glad OR EC-01/Common/1/Detail=open AND EC-01/Common/1=glad AND EC-04/D07b/main-recipient=owners AND EC-08/Repair/main-endpoint-mechanism=market
+- EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban
+
+ECON.12.1005 | blind test | “Allow it, though I’d rather not see it” is not acceptance of investor ownership.
++ EC-01/Common/1=allow|glad
+- EC-01/Common/1=ban
+
+ECON.06.743 | blind test | Who has a fair claim to a company’s profit today does not oppose a later society without profit. Only a claim for outside owners does.
++ EC-04/Common/1=6
+- EC-04/Common/1=3
+
+ECON.16.1170 | blind test | Help open to every industry does not steer any of them.
++ EC-14/Common/1=rules|general
+- EC-14/Common/1=direct|none|targeted
+
+OUT.05.395 | blind test | Care for later users is the harder half. Use that goes on already serves people now, and an unticked box is not a rejection.
++ EN-05/Common/1=future
+- EN-05/Common/1=none

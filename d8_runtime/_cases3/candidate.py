@@ -74,7 +74,7 @@ def evidence(x,a):
   if x['id']!='AUTH.9' and a.get('S2.a/D07e/regeneration') in ('a','sa'):d.append(0)
   if d:
    v=mean(d)
-   if x['id']=='AUTH.9':v=1-v
+   if x['id']=='AUTH.9':v=1. if yes and not no else 1-v
   s.update(B[j]['slot'] for j in [544,545] if values(a,[j]))
  elif x['id'] in ('CON.2','REP.7','ECON.02.577','CULT.02.372','AUTH.8'):
   d=values(a,[223,224,534,535,542,543])

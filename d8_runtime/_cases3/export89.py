@@ -10,4 +10,8 @@ def evaluate89(a):
  a=Answers(a)
  b=r.index({k:v for k,v in a.old.items() if k in r.by})
  tests=proposals(a)
- return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}
+ out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}
+ # Populism: all three defining beliefs supported is a full match.
+ q=out['AUTH.POP']
+ if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'
+ return out

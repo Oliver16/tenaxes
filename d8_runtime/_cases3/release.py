@@ -52,6 +52,8 @@ def score(p,a,b=None,z=None,explain=True):
  weak=set(z.get('weak',[]));missing=set(z.get('missing',[]))
  def limited(note,*ii,permit=()):
   if (weak|missing)-set(permit):return remain()
+  # Nor does it pass over common beliefs that are mostly opposed. The general rule asks for at least half.
+  if z.get('breadth') and z.get('wider',1)<.5:return remain()
   return dict(qualify(note,*ii),missing=[],unconfirmed_claims=sorted(set(z.get('unconfirmed_claims',[]))|missing))
  closed=isof(614,'23') or isof(615,'235') or isof(616,'3') or isof(617,'23') or yes(620)
  democracy=isof(614,'1') and isof(616,'1') and isof(617,'1') and not yes(620)
@@ -63,9 +65,9 @@ def score(p,a,b=None,z=None,explain=True):
   return block('Enforceable limits on governing leaders are rejected or suspended for a renewal movement.',627,628)
  if p=='AUTH.RL' and yes(49,50):
   return block('Equal claims constrain private appropriation of resource value.',49,50,51)
- if p=='AUTH.REST' and isof(404,'1') and (isof(405,'23') or isof(407,'23')):
+ if p=='AUTH.REST' and isof(404,'1') and ('unavailable' in (a.old.get('O5.c/Common/1'),a.old.get('O5.c/Clarify/1'))):
   return shared('Repair matters, but voluntary participation on both sides is absent.',404,405,407)
- if p=='AUTH.REST' and show and not (isof(404,'1') and isof(405,'1') and isof(407,'1')):
+ if p=='AUTH.REST' and show and not (isof(404,'1') and a.old.get('O5.c/Common/1') in ('voluntary','decides') and a.old.get('O5.c/Clarify/1') in ('voluntary','required')):
   return block('Repair is not confirmed as an independent goal.',404) if not isof(404,'1') else shared('Repair is a goal. Voluntary participation on both sides remains unconfirmed.',404,405,407)
  if p=='AUTH.PA' and isof(530,'23') and isof(539,'2'):
   return shared('A stateless endpoint is preferred, but compulsory government can be legitimate.',530,539)
@@ -130,7 +132,7 @@ def score(p,a,b=None,z=None,explain=True):
  if show:
   if p in ('AUTH.CL','ECON.01') and isof(34,'2'):
    return qualify('Prefers working owners for most profits. Passive investment income is a separate question.',34,35)
-  if p=='ECON.01' and not isof(7,'123'):
+  if p=='ECON.01' and not isof(7,'123') and not (a.old.get('EC-01/Common/1/Detail')=='open' and a.get('EC-01/Common/1')=='glad' and a.old.get('EC-04/D07b/main-recipient')=='owners'):
    return shared('Markets or private ownership are supported without a private sector majority preference.',7,62)
   if p=='ECON.04' and (isof(539,'2') or isof(537,'3') or isof(141,'25') or isof(81,'23')) and not tick(139,'1') and not isof(141,'1'):
    return shared('Social ownership is supported. A democratic legislative route remains unconfirmed.',7,139,537,539)

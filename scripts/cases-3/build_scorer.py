@@ -333,6 +333,10 @@ def load(folder, name):
     return importlib.import_module(name + '.export89'), importlib.import_module(name + '._model').TABLES
 
 
+# A full match for most people whatever their politics. It changes no grade; src/app/d8/widely-held.ts says how they are shown.
+WIDELY_HELD = ('AUTH.RD', 'AUTH.CON', 'AUTH.CIV', 'AUTH.SEC', 'OUT.14', 'OUT.12', 'AUTH.SUB', 'AUTH.DEF')
+
+
 def catalog(folder):
     """The published rules, read from the scorer that runs, with each rule's own question taken as answered."""
     released = json.loads((ROOT / 'src/lib/d8/catalog.json').read_text(encoding='utf-8'))
@@ -358,7 +362,8 @@ def catalog(folder):
                 # were read, not the page. `part`: it supports the belief only in part.
                 row['cites'] = [{**{k: s[k] for k in ('author', 'title', 'year', 'url') if s.get(k)}, **({'extract': True} if s['read_as'] == 'extract' else {}), **({'part': True} if s['supports'] == 'part' else {})}
                                 for s in marks[rule]['sources'] if s['supports'] != 'against']
-    return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping']}
+    return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping'],
+            'profiles': {p: {'widely_held': True} for p in WIDELY_HELD}}
 
 
 def outputs(folder):

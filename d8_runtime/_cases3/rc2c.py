@@ -8,7 +8,7 @@ def score_c(p,a):
  def limited(note):
   return dict(z,show=True,label='qualified',reasons=z['reasons']+[note])
  if z.get('direct') or z.get('paired') or z.get('weak') or z.get('research_only'):return z
- if p=='ECON.17' and z.get('core')==1 and z['coverage']>=.5 and z['wider']>=.65 and z['extra']>=2 and not z['missing']:
+ if p=='ECON.17' and not z['show'] and z.get('core')==1 and z['coverage']>=.5 and z['wider']>=.65 and z['extra']>=2 and not z['missing']:
   if a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.old.get('EC-11/D07b/main-guarantor')=='public' and yes('EC-12/Clarify/1') and a.old.get('S5a.a/Common/1')=='open':
    return limited('Market provision, public guarantee, opportunity priority and work conditions. Mixed delivery or intervention preferences need separate confirmation.')
  if z['show']:return z

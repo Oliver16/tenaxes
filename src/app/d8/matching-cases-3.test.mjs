@@ -52,8 +52,8 @@ test('every table names only questions and answers the bank has', () => {
     }
   }
   for (const groups of Object.values(T.deciding)) for (const g of groups) for (const s of g) assert.ok(Q[s], s)
-  assert.equal(T.incompatible.length, 368)
-  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 368)
+  assert.equal(T.incompatible.length, 371)
+  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 371)
   for (const [a, b, why, slots] of T.incompatible) {
     assert.ok(catalog.names[a] && catalog.names[b] && why && slots.length, a + b)
     for (const s of slots) assert.ok(Q[s], s)
@@ -172,7 +172,7 @@ test('profiles that can be held together stay full, except the three named mixes
   }
 })
 
-test('a full match needs its confirming answers and an answer to its deciding questions', () => {
+test('the older confirming answers still only qualify a match, and a full match needs an answer to its deciding questions', () => {
   const sl = ready('AUTH.SL')
   assert.equal(matchCases3(sl, only('AUTH.SL'))['AUTH.SL'].grade, 'full')
   for (const slot of ['S1.e/D07i/public-duty', 'NEW/tenant-lawyer']) {
@@ -190,15 +190,50 @@ test('a full match needs its confirming answers and an answer to its deciding qu
   }
 })
 
+test('another answer to what a full match needs leaves shared beliefs, and no answer leaves it qualified', () => {
+  for (const [id, needs] of Object.entries(T.confirm)) {
+    const full = ready(id)
+    assert.equal(matchCases3(full, only(id))[id].grade, 'full', id)
+    for (const need of needs) for (const { slot, codes } of need.all) {
+      const q = Q[slot], grades = value => matchCases3({ ...full, [slot]: value }, only(id))[id]
+      for (const value of ['skip', 'unsure', ...(q.ids.includes('n') ? ['n'] : []), ...(T.noSide[slot] ?? []).filter(c => !codes.includes(c)).map(c => q.multi ? [c] : c)]) {
+        const out = grades(value); assert.equal(out.grade, 'qualified', `${id} ${slot} ${value}`); assert.ok(out.conflict.slots.includes(slot))
+      }
+      const others = q.ids.filter(c => c !== 'n' && !codes.includes(c) && !(T.noSide[slot] ?? []).includes(c))
+      for (const c of others) {
+        const out = grades(q.multi ? [c] : c)
+        // An unticked box is not a rejection. A requirement stricter than its sources never rules a match out.
+        if (q.multi) { assert.equal(out.grade, 'qualified', `${id} ${slot} ${c}`); continue }
+        const ruledOut = (T.blocks[id] ?? []).some(r => r.all.length === 1 && r.all[0].slot === slot && r.all[0].codes.includes(c)) || needs.some(n => !n.strict && n.all.some(x => x.slot === slot && !x.codes.includes(c)))
+        assert.equal(out.grade, ruledOut ? 'shared' : 'qualified', `${id} ${slot} ${c}`)
+      }
+    }
+  }
+})
+
+test('a question the survey never asked does not hold a match back', () => {
+  const gated = Object.entries(T.confirm).flatMap(([id, l]) => l.filter(n => n.opens).map(n => [id, n]))
+  assert.ok(gated.length >= 3)
+  const [, need] = gated.find(([id]) => id === 'AUTH.REP'), slot = need.all[0].slot
+  const { [slot]: _, ...rest } = ready('AUTH.REP')
+  const closed = { 'S1.e/Common/1': 'd', 'S1.e/Common/2': 'd', 'S1.e/Common/3': 'sa' }, asked = { ...closed, 'S1.e/Common/1': 'a' }
+  const grade = answers => matchCases3(answers, only('AUTH.REP'))['AUTH.REP'].grade
+  assert.deepEqual([grade({ ...rest, ...closed }), grade({ ...rest, ...asked }), grade({ ...rest, ...closed, 'S1.e/Common/1': 'skip' })], ['full', 'qualified', 'qualified'])
+  // Each gate is the one in the bank.
+  for (const [, n] of gated) for (const { slot } of n.all) assert.equal(n.opens.length, Q[slot].when.length)
+})
+
 test('an answer that takes no side does not settle a deciding question', () => {
   for (const [slot, codes] of Object.entries(T.noSide)) {
     assert.ok(codes.every(c => Q[slot].ids.includes(c)), slot)
-    assert.ok(Object.values(T.deciding).flat(2).includes(slot), slot)
+    assert.ok(Object.values(T.deciding).flat(2).includes(slot) || Object.values(T.confirm).flat().some(r => r.all.some(x => x.slot === slot)), slot)
   }
   const fits = purposes => reconcile({ ...ready('AUTH.RES'), 'W2b.c/P87/purposes': purposes }, only('AUTH.RES'), T)['AUTH.RES']
   assert.equal(fits('us_only').grade, 'full')
-  assert.deepEqual([fits('other').grade, fits('other').conflict.kind], ['qualified', 'unanswered'])
-  assert.match(fits('other').policy, /takes no side/)
+  assert.equal(fits('other').grade, 'qualified')
+  const noAnswer = reconcile({ ...ready('AUTH.DD'), 'G5.a/Common/1': 'other' }, only('AUTH.DD'), T)['AUTH.DD']
+  assert.deepEqual([noAnswer.grade, noAnswer.conflict.kind], ['qualified', 'unanswered'])
+  assert.match(noAnswer.policy, /takes no side/)
 })
 
 test('restricted ballot access and a small edge limit the democratic profiles and block none', () => {

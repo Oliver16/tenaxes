@@ -16,6 +16,13 @@ export const PAIR_RULE: PairRule = 'full'
 
 type Row = { slot: string; codes: string[] }
 type Rule = { all: Row[]; note: string }
+/** An answer that a full match needs. */
+type Need = Rule & {
+  /** More than the profile's sources ask. Another answer then holds the match at qualified and never rules it out. */
+  strict?: boolean
+  /** What makes the survey ask the question: any one of these groups. Someone who was never asked it is not held back by it. */
+  opens?: Row[][]
+}
 type Pair = [a: string, b: string, why: string, questions: string[]]
 export type Tables = {
   names: Record<string, string>
@@ -23,11 +30,11 @@ export type Tables = {
   blocks: Record<string, Rule[]>
   /** At most a qualified match. */
   limits: Record<string, Rule[]>
-  /** A full match needs these answers. */
-  confirm: Record<string, Rule[]>
+  /** A full match needs these answers. Another answer leaves shared beliefs. No answer, or one that takes no side, leaves a qualified match. */
+  confirm: Record<string, Need[]>
   /** A full match needs a real answer to one question of each group. Neutral is an answer. */
   deciding: Record<string, string[][]>
-  /** Answers such as “Another view” to a deciding question. They settle nothing, so the question counts as open. */
+  /** Answers such as “Another view” to one of these questions. They settle nothing, so the question counts as open. */
   noSide: Record<string, string[]>
   incompatible: Pair[]
   mixes: [a: string, b: string, note: string][]
@@ -54,6 +61,11 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
   const at = (id: string) => out[id] as Match | undefined
   const holds = ({ slot, codes }: Row) => ([answers[slot]].flat() as Answer[]).some(v => codes.includes(String(v)))
   const met = (rules: Rule[] | undefined) => (rules ?? []).filter(rule => rule.all.every(holds))
+  const takesNoSide = (slot: string) => holds({ slot, codes: tables.noSide[slot] ?? [] })
+  // An unticked box is not a rejection, so a checklist never counts as another answer.
+  const another = ({ slot }: Row) => !open(answers[slot]) && !Array.isArray(answers[slot]) && !takesNoSide(slot)
+  const neverAsked = (need: Need) => !!need.opens && need.all.every(({ slot }) => answers[slot] === undefined)
+    && need.opens.flat().every(({ slot }) => !unanswered(answers[slot])) && !need.opens.some(group => group.every(holds))
   const slotsOf = (rules: Rule[]) => [...new Set(rules.flatMap(r => r.all.map(x => x.slot)))]
   const notes = (rules: Rule[]) => [...new Set(rules.map(r => r.note))].slice(0, 3).join(' ')
   const mark = (id: string, conflict: Conflict, text: string, grade?: string) => {
@@ -69,18 +81,22 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
       mark(id, { kind: 'block', slots: slotsOf(against) }, `${against.length > 1 ? 'Some of your answers rule' : 'One of your answers rules'} out a match. ${notes(against)}`, 'shared')
       continue
     }
+    const missing = (tables.confirm[id] ?? []).filter(need => !need.all.every(holds) && !neverAsked(need))
+    const contrary = missing.filter(need => !need.strict && need.all.some(row => !holds(row) && another(row)))
+    if (contrary.length) {
+      mark(id, { kind: 'confirm', slots: slotsOf(contrary) }, `${contrary.length > 1 ? 'Some of your answers go' : 'One of your answers goes'} against a belief this view turns on. ${notes(contrary)}`, 'shared')
+      continue
+    }
     if (at(id)?.grade !== 'full') continue
     const limits = met(tables.limits[id])
     if (limits.length) {
       mark(id, { kind: 'limit', slots: slotsOf(limits) }, `${limits.length > 1 ? 'Some of your answers keep' : 'One of your answers keeps'} this from being a full match. ${notes(limits)}`, 'qualified')
       continue
     }
-    const missing = (tables.confirm[id] ?? []).filter(rule => !rule.all.every(holds))
     if (missing.length) {
       mark(id, { kind: 'confirm', slots: slotsOf(missing) }, notes(missing), 'qualified')
       continue
     }
-    const takesNoSide = (slot: string) => holds({ slot, codes: tables.noSide[slot] ?? [] })
     const undecided = (tables.deciding[id] ?? []).filter(group => group.every(slot => unanswered(answers[slot]) || takesNoSide(slot)))
     if (undecided.length) mark(id, { kind: 'unanswered', slots: undecided.map(group => group[0]) }, undecided.some(group => group.some(takesNoSide))
       ? 'Your answer to a question that could decide this match takes no side. So it stays qualified.'

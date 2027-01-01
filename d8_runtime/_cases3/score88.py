@@ -22,7 +22,7 @@ def proposals(a):
 def revise(p,t,tests):
  if p in accepted and t['grade'] in ('shared','hidden'):
   ok,ns,note=tests[p]
-  if ok:
+  if ok and not t.get('weak') and not t.get('direct'):
    t.update(prior87=t['grade'],grade='qualified',policy=note,display='position',publishable=False)
    t.setdefault('applications',{})['Qualified evidence']=[slot(n) for n in ns]
  return t

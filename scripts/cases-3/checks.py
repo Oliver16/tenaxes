@@ -132,5 +132,41 @@ PATCHES = [
     ('score89.py', "align. Offensive political expression remains unresolved.',575,577,578,581,", "align. Offensive political expression remains unresolved.',575,577,581,", '572', 'The same.'),
     ('engine.py', "show('Press and association',577,578,581,582)", "show('Press and association',577,581,582)", '572', 'The same.'),
 
+    # ---- After the first blind test: checks that kept textbook holders from their own profile.
+    ('rc2c.py', " if p=='ECON.17' and z.get('core')==1 and", " if p=='ECON.17' and not z['show'] and z.get('core')==1 and",
+     'blind test', 'This route may raise Third Way to qualified. It must not lower a full match.'),
+    ('candidate.py', "   if x['id']=='AUTH.9':v=1-v\n", "   if x['id']=='AUTH.9':v=1. if yes and not no else 1-v\n",
+     'blind test', 'Silencing only the other side is not tolerance, so it does not count against restricting dissent.'),
+    ('release.py', " if p=='AUTH.REST' and isof(404,'1') and (isof(405,'23') or isof(407,'23')):",
+     " if p=='AUTH.REST' and isof(404,'1') and ('unavailable' in (a.old.get('O5.c/Common/1'),a.old.get('O5.c/Clarify/1'))):",
+     'blind test', 'Giving the owner the final say, or asking the offender to take part, is more of the same belief and not less.'),
+    ('release.py', "not (isof(404,'1') and isof(405,'1') and isof(407,'1'))",
+     "not (isof(404,'1') and a.old.get('O5.c/Common/1') in ('voluntary','decides') and a.old.get('O5.c/Clarify/1') in ('voluntary','required'))",
+     'blind test', 'The same.'),
+    ('rc2b.py', " if p=='AUTH.REST' and a.old.get('O5.c/Clarify/1')=='required':\n"
+     "  return change('Voluntary participation for victims but compulsory participation for offenders.',True)\n", '', 'blind test', 'The same.'),
+    ('rc3.py', " if p in ('AUTH.CL','CULT.02') and a.old.get('EC-01/Common/1/Detail')=='open':", " if p=='CULT.02' and a.old.get('EC-01/Common/1/Detail')=='open':",
+     'blind test', 'ECON.02.552 now says when that answer counts.'),
+    ('release.py', "if p=='ECON.01' and not isof(7,'123'):",
+     "if p=='ECON.01' and not isof(7,'123') and not (a.old.get('EC-01/Common/1/Detail')=='open' and a.get('EC-01/Common/1')=='glad' and a.old.get('EC-04/D07b/main-recipient')=='owners'):",
+     'blind test', 'The same for Capitalism.'),
+    ('rc3.py', " if p=='ECON.01' and has('EC-04/Common/1','1','3'):", " if p=='ECON.01' and has('EC-04/Common/1','1','3') and a.old.get('EC-04/D07b/main-recipient')!='owners':",
+     'blind test', 'Someone who gives most profit to owners may still grant workers a fair claim to some.'),
+    ('rc3.py', " if p=='ECON.16' and a.old.get('EC-14/Common/1')!='rules':", " if p=='ECON.16' and a.old.get('EC-14/Common/1') not in ('rules','general'):", 'blind test', 'The same as ECON.16.1170.'),
+    ('rc3.py', " if p=='OUT.05' and a.old.get('EN-05/D07/main-reason') in ('god','inheritance','nature'):", " if p=='OUT.05' and a.old.get('EN-05/D07/main-reason')=='nature':",
+     'blind test', 'A duty to God or to past generations can be a reason to use resources so that they last.'),
+    ('score88.py', "  if ok:\n", "  if ok and not t.get('weak') and not t.get('direct'):\n", 'blind test',
+     'A special route to qualified does not pass over an answer against a defining belief.'),
+    ('release.py', "  if (weak|missing)-set(permit):return remain()\n",
+     "  if (weak|missing)-set(permit):return remain()\n"
+     "  # Nor does it pass over common beliefs that are mostly opposed. The general rule asks for at least half.\n"
+     "  if z.get('breadth') and z.get('wider',1)<.5:return remain()\n", 'blind test', 'The same for the common beliefs of a tradition.'),
+    ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
+     " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
+     " # Populism: all three defining beliefs supported is a full match.\n"
+     " q=out['AUTH.POP']\n"
+     " if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'\n"
+     " return out", 'blind test', 'It was capped at a narrow finding.'),
+
     # ---- Text that was stored with the wrong character set.
 ]

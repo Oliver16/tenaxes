@@ -33,8 +33,6 @@ def score_b(p,a):
   return change('Private self-defense restrictions do not establish a general nonaggression commitment.')
  if p=='SOC.04' and not yes('EC-10/Common/1'):
   return change('Public services and equal opportunities without an explicit income-gap objective.')
- if p=='AUTH.REST' and a.old.get('O5.c/Clarify/1')=='required':
-  return change('Voluntary participation for victims but compulsory participation for offenders.',True)
  if p=='AUTH.FED' and not yes('G1.b.voice/Common/1'):
   return change('State powers supported without affirmative evidence of a shared federal voice.',True)
  if p=='CULT.03' and a.old.get('CU-10/D07b/main-ground') not in ('unity','position'):

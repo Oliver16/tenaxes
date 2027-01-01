@@ -57,19 +57,19 @@ def score3(p,a):
   if p=='OUT.06' and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('EN-06/Common/1') in ('important','joint','central') and has('EN-05/Common/1','future') and a.old.get('EN-05/D07/main-reason') in ('users','god'):
    return scope('Preservation and duties to future generations overlap. No explicit environmental inheritance rationale.')
   return z
- if p in ('AUTH.CL','CULT.02') and a.old.get('EC-01/Common/1/Detail')=='open':
+ if p=='CULT.02' and a.old.get('EC-01/Common/1/Detail')=='open':
   return limited('Protects private enterprise without a preference for predominantly private ownership.')
  if p=='CULT.02' and a.old.get('CU-01/D07b/main-reason') in ('knowledge','unity','loyalty'):
   return limited('Recognizes constitutional safeguards but gives a different primary reason for retaining institutions.')
  if p=='CULT.07' and model.evidence(base['CULT.07.621'],a)[0]!=1:
   return limited('Shared culture and civic allegiance are not both established as membership criteria.')
- if p=='ECON.01' and has('EC-04/Common/1','1','3'):
+ if p=='ECON.01' and has('EC-04/Common/1','1','3') and a.old.get('EC-04/D07b/main-recipient')!='owners':
   return limited('Recognizes investor profits and a separate claim by employees without shares.')
- if p=='ECON.16' and a.old.get('EC-14/Common/1')!='rules':
+ if p=='ECON.16' and a.old.get('EC-14/Common/1') not in ('rules','general'):
   return limited('Competition framework supported without a clear limit to framework-setting interventions.')
  if p=='ECON.03' and model.evidence(base['ECON.03.608'],a)[0]!=1:
   return limited('Role of market regulation is incompletely established.')
- if p=='OUT.05' and a.old.get('EN-05/D07/main-reason') in ('god','inheritance','nature'):
+ if p=='OUT.05' and a.old.get('EN-05/D07/main-reason')=='nature':
   return limited('Supports continued use, but a different environmental rationale comes first.')
  if p=='AUTH.HUM' and not yes('W2b.a/Common/1'):
   return limited('Intervention supported in a specific massacre scenario. General justification is unconfirmed.')
