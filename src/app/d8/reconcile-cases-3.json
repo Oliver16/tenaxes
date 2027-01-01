@@ -2067,6 +2067,18 @@
     "note": "You say everyone has an equal right to the value of natural resources, and that a company owes everyone equal payments for sole use of a spring.",
     "round": "r5",
     "review": "RL-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/Common/1",
+      "codes": [
+       "nominal",
+       "monopoly"
+      ]
+     }
+    ],
+    "note": "You would allow no challengers, or only the ones the party in power approves."
    }
   ],
   "AUTH.SEC": [
@@ -3044,6 +3056,18 @@
      }
     ],
     "note": "You agreed that members of some racial groups are worth more as human beings than others."
+   },
+   {
+    "all": [
+     {
+      "slot": "C8.a/D07b/nation-first",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say loyalty to the nation should come before every other loyalty."
    }
   ],
   "CULT.10": [
@@ -4956,6 +4980,28 @@
     "note": "You would support a law that gives one party all the top offices.",
     "round": "r5",
     "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-24/Common/1",
+      "codes": [
+       "workers_state"
+      ]
+     }
+    ],
+    "note": "You would have a workers’ government hold power without facing other parties in elections."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-24/Clarify/1",
+      "codes": [
+       "workers_state"
+      ]
+     }
+    ],
+    "note": "You would have a workers’ government hold power without facing other parties in elections."
    }
   ],
   "OUT.02": [
@@ -5049,6 +5095,17 @@
     "source": "major industries owned and planned democratically",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-02/D07/main-instrument",
+      "codes": [
+       "liability"
+      ]
+     }
+    ],
+    "note": "You say property rights and lawsuits should be the main way to protect the environment."
    }
   ],
   "OUT.04": [
@@ -5078,6 +5135,17 @@
     "source": "clear property rights, trade and lawsuits over damage",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-24/Common/1",
+      "codes": [
+       "direct"
+      ]
+     }
+    ],
+    "note": "You would back workers or residents taking over workplaces or land without the owners’ permission."
    }
   ],
   "SOC.02": [
@@ -9795,6 +9863,7 @@
    "AUTH.RL",
    "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
    [
+    "S5a.a/Common/1",
     "C8.a/D07b/nation-first"
    ]
   ],
@@ -9827,6 +9896,7 @@
    "CULT.09",
    "One puts the nation above all else. The other says we owe as much to outsiders, or makes room for other cultures.",
    [
+    "C8.a/D07b/nation-first",
     "BE-03/Common/1"
    ]
   ],
@@ -10379,6 +10449,7 @@
    "AUTH.SL",
    "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
+    "S1.f/Common/1",
     "EC-10/Common/1"
    ]
   ],
@@ -10395,6 +10466,7 @@
    "CULT.03",
    "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
+    "S1.f/Common/1",
     "EC-10/Common/1"
    ]
   ],
@@ -11355,6 +11427,7 @@
    "OUT.01",
    "They disagree on whether one movement should be guaranteed the leading role.",
    [
+    "EC-24/Common/1",
     "S5a.e/Common/1"
    ]
   ],
@@ -11491,6 +11564,7 @@
    "OUT.07",
    "They disagree on who should own most of the economy.",
    [
+    "EC-24/Common/1",
     "EC-01/Common/1/Detail"
    ]
   ],
@@ -11659,6 +11733,7 @@
    "OUT.07",
    "One wants shared ownership and planning. The other relies on markets.",
    [
+    "EN-02/D07/main-instrument",
     "EC-08/Repair/main-endpoint-mechanism"
    ]
   ],
@@ -11691,6 +11766,7 @@
    "CULT.09",
    "The radical right puts the nation’s own people first. Cosmopolitanism gives everyone, in every country, the same claim.",
    [
+    "BE-08/Common/1",
     "BE-03/Common/1"
    ]
   ],

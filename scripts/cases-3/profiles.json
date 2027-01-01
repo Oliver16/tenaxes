@@ -3462,14 +3462,16 @@
     "provisional": true,
     "support": [
      "S3.d/Common/1 = rejected",
-     "S3.d/D07b/only-defense = agree"
+     "S3.d/D07b/only-defense = agree",
+     "S1.f/Common/1 = protection_only"
     ],
     "oppose": [
      "S3.d/Common/1 = sufficient",
      "S3.d/Repair/moral = sufficient",
      "S3.d/Repair/public = sufficient",
      "S3.d/Repair/welfare = sufficient",
-     "S3.d/D07b/only-defense = disagree"
+     "S3.d/D07b/only-defense = disagree",
+     "S1.f/Common/1 = broad|unrestricted"
     ],
     "review": [
      "RL-1"
@@ -5833,7 +5835,8 @@
      "BE-10/Common/1 = strong|manageable"
     ],
     "oppose": [
-     "BE-10/Common/1 = bounded|none"
+     "BE-10/Common/1 = bounded|none",
+     "BE-08/Common/1 = broad"
     ],
     "added": "promoted",
     "source": "sourced"
@@ -8542,7 +8545,7 @@
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
     "support": [
-     "S1.a/Common/1 = denied AND S1.a/Common/1/Consent = never"
+     "S1.a/Common/1 = denied AND S1.a/Common/1/Consent = never AND S1.c/D08/state = no"
     ],
     "oppose": [
      "S1.a/Common/1 = affirmed|conditional"
@@ -9392,7 +9395,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "S1.a/Common/1 = denied AND S1.a/Common/1/Consent = never|personal"
+     "S1.a/Common/1 = denied AND S1.a/Common/1/Consent = never|personal AND S1.c/D08/state = no"
     ],
     "oppose": [
      "S1.a/Common/1 = affirmed|conditional"
