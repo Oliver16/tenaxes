@@ -224,7 +224,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
   }
   const rows = withEvaluatedRules(presentProfiles(answers, scores, edition), catalog.rules, slot => has(bank!, slot))
   const C = {
-    names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,
+    names: catalog.names, rules: catalog.rules, grouping: catalog.grouping, ...(catalog.texts ? { texts: catalog.texts } : {}),
     people: { [me01]: rows }, answers: { [me01]: answers }, questions: bank,
     overlay: overlay(scores, me, set),
     ...(editionOf(edition).selfContained ? { cards: results().cardDetails(answers, rows, catalog.rules) } : {}),

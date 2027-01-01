@@ -146,7 +146,7 @@ test('two contradictory full matches are both put in conflict, each naming the o
       assert.equal(out[x].grade, 'conflict')
       assert.deepEqual(out[x].conflict.with.map(w => [w.id, w.why]), [[y, why]])
       assert.ok(slots.includes(out[x].conflict.with[0].question))
-      assert.ok(out[x].policy.includes(catalog.names[y].replace(/ \([A-Z]{2}\)$/, '')))
+      assert.ok(out[x].policy.includes(T.names[y].replace(/ \([A-Z]{2}\)$/, '')))
     }
   }
 })
