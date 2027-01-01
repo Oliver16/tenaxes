@@ -6,6 +6,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { privateResultId } from '../results/access-policy'
 import { newest, validPresentation, type Presentation, type Carry, type Interactions } from './edition'
 import type { Answers } from './bank'
+import type { Closed } from './closed'
 
 export const STORAGE_VERSION = '08.9'
 // The scoring version and unique draft owner remain stable across wording editions.
@@ -15,12 +16,13 @@ function pack(answers: Answers, edition?: string, presentation: Presentation = {
   if (!validPresentation(edition, orderIndex, interactions)) throw Error('Unsupported survey presentation')
   if (!edition) return answers
   if (edition !== newest) return { ...answers, __wording: edition }
-  return { ...answers, __wording: edition, __order: orderIndex, __actions: interactions, __carried: presentation.carried }
+  const closed = presentation.closed && Object.keys(presentation.closed).length ? presentation.closed : undefined
+  return { ...answers, __wording: edition, __order: orderIndex, __actions: interactions, __carried: presentation.carried, __closed: closed }
 }
 function unpack(row: { answers: Answers }) {
-  const { __wording, __order, __actions, __carried, ...answers } = row.answers as Record<string, unknown>
+  const { __wording, __order, __actions, __carried, __closed, ...answers } = row.answers as Record<string, unknown>
   if (!validPresentation(__wording, __order, __actions)) throw Error('Unsupported survey presentation')
-  return { answers: answers as Answers, carried: __carried as Carry | undefined, edition: __wording as string | undefined,
+  return { answers: answers as Answers, ...(__closed ? { closed: __closed as Closed } : {}), carried: __carried as Carry | undefined, edition: __wording as string | undefined,
     orderIndex: __order as number | undefined, interactions: __actions as Interactions | undefined }
 }
 export type StoredResult = Presentation & {
@@ -101,7 +103,9 @@ async function expireProof(key: string) {
 }
 
 // The session ID locates a result. It is never sufficient to authorize a read.
-export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0, edition?: string, presentation?: Presentation): Promise<string|null> {
+export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0, edition?: string, draft?: Presentation): Promise<string|null> {
+  // A result holds live answers only. Follow-ups that an edit closed end with the draft.
+  const presentation = { ...draft, closed: undefined }
   const sessionId = randomUUID()
   const user = await userId()
   const key = resultCookie(sessionId)

@@ -97,8 +97,8 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="questions">
-            <p>Allow about 90 minutes. This is a reading estimate; completion times for this edition have yet to be measured. You can return to a saved draft from your history in the same browser or account. Several decisions may share a screen, and earlier answers can open follow-ups. If you revise an answer, follow-ups that no longer apply are removed before scoring.</p>
-            <p>The questions come in 112 short modules, mixed in one of 128 orders. Your draft keeps the order it was given, including which case comes first in each pair, and a question always comes after the ones it depends on.</p>
+            <p>Allow about 90 minutes. This is a reading estimate; completion times for this edition have yet to be measured. You can return to a saved draft from your history in the same browser or account. Several decisions may share a screen, and earlier answers can open follow-ups. If you revise an answer, follow-ups that no longer apply are removed before scoring. Your draft sets those answers aside in case you change the first one back. They are never scored or shown in your result.</p>
+            <p>Questions on one topic come together in a short module, and the order of the modules varies from person to person. Your draft keeps the order it was given, including which case comes first in each pair, and a question always comes after the ones it depends on.</p>
             <p>In paired cases you see two situations together and can keep or change your first answer. That records a distinction you chose to draw after seeing the contrast. In a grid, each row is a separate answer. Connected choices such as less, equal and more are alternatives on one range, and only steps marked “Also” include the earlier ones.</p>
             <p>A skipped, unsure or unasked question is missing evidence. It never counts for or against a belief.</p>
           </Part>
@@ -238,7 +238,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="updates">
-            <p>A draft keeps its question edition. After you finish it, your private result may offer “Review my survey update” and will show how many answers carry over. A clarified wording can keep your answer. A new situation, a changed choice or a different decision needs a fresh one. Answers that depend on an earlier question are set aside until the new path reaches them.</p>
+            <p>A draft keeps its question edition. After you finish it, your private result may offer “Review my survey update” and will say roughly how long it takes. A clarified wording can keep your answer. A new situation, a changed choice or a different decision needs a fresh one. Answers that depend on an earlier question are set aside until the new path reaches them.</p>
             <p>The update is scored whole, as a separate result. The original and its links stay as they were. Across editions, a difference can come from the situation you were asked about as well as from a change in your views.</p>
           </Part>
 

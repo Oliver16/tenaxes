@@ -136,3 +136,13 @@ test('a newly created update never sends Back to a carried question', async () =
     }
   }
 })
+
+test('unsent recovery keeps follow-ups that an edit closed', () => withStorage(() => {
+  const slot = 'C4a.c/Common/1', child = slot + '/Conditions'
+  const closed = { [child]: { value: 'unsure', gates: { [slot]: 'equal' } } }
+  const stored = parseDraft({ edition: 'cases-2', orderIndex: 3, revision: 4, answers: { [slot]: 'equal' } })
+  assert.deepEqual(stored.closed, {})
+  assert.ok(writeBackup('polyaxis-d8-unsent:guest:test', stored, { [slot]: 'unsure' }, {}, closed))
+  assert.deepEqual(readBackups('guest', stored).found[0].closed, closed)
+  assert.deepEqual(parseDraft({ ...stored, closed }).closed, closed)
+}))
