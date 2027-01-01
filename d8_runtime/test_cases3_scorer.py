@@ -105,6 +105,8 @@ class Sources(unittest.TestCase):
         stops(lambda t, c, a: None, 'no rule across profiles reads', {**BANK, 'NEW/made-up': BANK['S1.a/Common/1']})
         stops(lambda t, c, a: belief(t, 'AUTH.ABS', 'ABS.5').update({s: belief(t, 'AUTH.ABS', 'ABS.1')[s] for s in ('support', 'oppose')}), 'exactly the same answers')
         stops(lambda t, c, a: c['rules']['AUTH.CL']['ECON.02.571'].pop('alone'), 'ticked alone')
+        stops(lambda t, c, a: c['rules']['OUT.04']['OUT.04.353'].pop('unless'), 'anything but this answer')
+        stops(lambda t, c, a: c['rules']['CULT.08']['CULT.08.659']['unless']['oppose'].reverse(), 'anything but this answer')
         # A belief that no longer contradicts another takes its pairs off the generated list, and the build says so.
         tables, _, across = broken(lambda t, c, a: [b.update(support=[], oppose=[]) for b in t['profiles']['AUTH.ABS']['beliefs'].values()])
         with self.assertRaises(SystemExit) as stopped:

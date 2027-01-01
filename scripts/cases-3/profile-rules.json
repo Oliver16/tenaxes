@@ -146,7 +146,7 @@
      "also_read_as": [
       {
        "id": "ABS.3",
-       "belief": "The monarch has the final word.",
+       "belief": "The monarch should have the final word.",
        "strength": "full, provisional",
        "supported_by": [
         [
@@ -260,7 +260,7 @@
    "typical": [
     {
      "id": "ABS.5",
-     "belief": "Hereditary succession is characteristic",
+     "belief": "A king or queen should inherit the throne.",
      "strength": "full",
      "supported_by": [
       [
@@ -292,7 +292,7 @@
    "contradictory": [
     {
      "id": "ABS.9",
-     "belief": "A ceremonial crown under binding constitutional control conflicts with absolutism",
+     "belief": "The country should have a monarch, but only in a ceremonial role with no real power.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -766,7 +766,7 @@
    "typical": [
     {
      "id": "AUTH.8",
-     "belief": "Independent checks on rulers are weakened or subordinated.",
+     "belief": "A leader should be able to override the legislature or the highest court.",
      "strength": "partial",
      "supported_by": [
       [
@@ -806,7 +806,7 @@
     },
     {
      "id": "AUTH.9",
-     "belief": "Authorities restrict dissent capable of challenging their rule.",
+     "belief": "Government should be able to stop people from expressing political views that are too offensive or extreme.",
      "strength": "partial",
      "supported_by": [
       [
@@ -1034,7 +1034,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 9
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Christian teaching about society should guide politics; Rivals should be able to win elections and take office; Government has a duty to help people in poverty, beyond private charity. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Families, churches and local groups should keep the jobs they do well. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 8 limits or 10 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Christian teaching about society should guide politics; Rivals should be able to win elections and take office; Government has a duty to help people in poverty, beyond private charity. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Local groups that do a job well should keep it. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 8 limits or 10 rule-outs may apply.",
    "defining": [
     {
      "id": "CD.1",
@@ -1157,7 +1157,7 @@
     },
     {
      "id": "CD.6",
-     "belief": "Families, churches and local groups should keep the jobs they do well.",
+     "belief": "Local groups that do a job well should keep it.",
      "strength": "full",
      "supported_by": [
       [
@@ -1189,7 +1189,7 @@
    "typical": [
     {
      "id": "CD.7",
-     "belief": "A higher public level can act when lower public levels cannot discharge the responsibility.",
+     "belief": "When a town is not handling a job well, a higher level of government may step in.",
      "strength": "partial",
      "supported_by": [
       [
@@ -1241,7 +1241,7 @@
     },
     {
      "id": "CD.8",
-     "belief": "Markets can operate within social obligations",
+     "belief": "Business owners have duties to workers or the community, but market demand should guide what they make.",
      "strength": "partial",
      "supported_by": [
       [
@@ -1304,7 +1304,7 @@
    "contradictory": [
     {
      "id": "CD.13",
-     "belief": "Permanent denial of legitimate electoral alternation conflicts with this democratic reading",
+     "belief": "Organized opponents should have no real way to replace the party in power.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -1732,7 +1732,7 @@
     "questions_that_can_count": 11,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Unpopular political speech should be protected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Unpopular groups may organize as freely as popular ones; Anyone held by police can have an independent judge review it; Even a serious threat does not justify searching everyone; A rally for the other side deserves the same freedom as a rally for yours; Police need a reason to search a home or read messages. None of its 4 limits or 4 rule-outs may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Unpopular political speech should be protected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Unpopular groups may organize as freely as popular ones; Anyone held by police can have an independent judge review it; Even a serious threat does not justify searching everyone; Speakers from both sides of a political fight deserve the same freedom to be heard; Police need a reason to search a home or read messages. None of its 4 limits or 4 rule-outs may apply.",
    "defining": [
     {
      "id": "CIV.1",
@@ -1922,7 +1922,7 @@
     },
     {
      "id": "CIV.both-sides",
-     "belief": "A rally for the other side deserves the same freedom as a rally for yours.",
+     "belief": "Speakers from both sides of a political fight deserve the same freedom to be heard.",
      "strength": "full",
      "supported_by": [
       [
@@ -2022,7 +2022,7 @@
    "typical": [
     {
      "id": "AUTH.CIV.SO-08.add1.capital",
-     "belief": "death penalty rejected",
+     "belief": "The death penalty should be abolished.",
      "strength": "partial",
      "supported_by": [
       [
@@ -2050,7 +2050,7 @@
     },
     {
      "id": "AUTH.CIV.SO-10.add1",
-     "belief": "Criminal punishment for personal use opposed",
+     "belief": "Having a small amount of drugs for personal use should not be a crime.",
      "strength": "partial",
      "supported_by": [
       [
@@ -2094,7 +2094,7 @@
     },
     {
      "id": "CIV.2",
-     "belief": "Independent information must remain accessible",
+     "belief": "People should be free to follow political news from sources the government does not control.",
      "strength": "full",
      "supported_by": [
       [
@@ -2121,7 +2121,7 @@
     },
     {
      "id": "CIV.3",
-     "belief": "Peaceful assembly is protected",
+     "belief": "Officials should not be allowed to shut down a peaceful demonstration because of its political message.",
      "strength": "partial",
      "supported_by": [
       [
@@ -2149,7 +2149,7 @@
     },
     {
      "id": "CIV.6",
-     "belief": "Search and surveillance require justification",
+     "belief": "Police should need a good reason to invade privacy, and usually a judge’s approval to search a home.",
      "strength": "partial",
      "supported_by": [
       [
@@ -2208,7 +2208,7 @@
     },
     {
      "id": "CIV.7",
-     "belief": "Exceptional powers require constraints",
+     "belief": "The president should not be able to extend emergency powers alone.",
      "strength": "partial",
      "supported_by": [
       [
@@ -2425,7 +2425,7 @@
     "questions_that_can_count": 19,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Most businesses should be privately owned, and outside investors may own them; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Trade with other countries should be open; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Private owners, including outside investors, should be free to own most businesses; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Trade with other countries should be open; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
    "defining": [
     {
      "id": "CL.1",
@@ -2487,7 +2487,7 @@
     },
     {
      "id": "ECON.02.552",
-     "belief": "Most businesses should be privately owned, and outside investors may own them.",
+     "belief": "Private owners, including outside investors, should be free to own most businesses.",
      "strength": "full",
      "supported_by": [
       [
@@ -3045,7 +3045,7 @@
    "typical": [
     {
      "id": "AUTH.CL.SO-03.add1",
-     "belief": "The same legal rights",
+     "belief": "Women and men should have the same legal rights in every area.",
      "strength": "full",
      "supported_by": [
       [
@@ -3071,7 +3071,7 @@
     },
     {
      "id": "CL.13",
-     "belief": "Opposition parties may lawfully replace the governing party in high office.",
+     "belief": "Any serious party should be able to run, and high office should not be limited to one party’s members.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3105,7 +3105,7 @@
     },
     {
      "id": "CL.2",
-     "belief": "Government owes a justification for coercive interference",
+     "belief": "Government should not restrict people’s freedoms without a good reason.",
      "strength": "full",
      "supported_by": [
       [
@@ -3191,7 +3191,7 @@
     },
     {
      "id": "CL.8",
-     "belief": "Independent expression protects criticism of government",
+     "belief": "Unpopular political speech should be protected.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3245,7 +3245,7 @@
     },
     {
      "id": "CL.9",
-     "belief": "Power to detain requires individual safeguards",
+     "belief": "Anyone held by police should have an independent legal review and go free if the detention is illegal.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3305,7 +3305,7 @@
     },
     {
      "id": "ECON.02.553",
-     "belief": "Private investors and competing banks",
+     "belief": "Private investors and banks, acting independently, should mainly decide which businesses get financing.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3332,7 +3332,7 @@
     },
     {
      "id": "ECON.02.555",
-     "belief": "No limit if gained lawfully",
+     "belief": "There should be no legal limit on how much one person can fairly own.",
      "strength": "full",
      "supported_by": [
       [
@@ -3360,7 +3360,7 @@
     },
     {
      "id": "ECON.02.556",
-     "belief": "Full private title",
+     "belief": "Most land should be privately owned, even when the owner does not use it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3423,7 +3423,7 @@
     },
     {
      "id": "ECON.02.562",
-     "belief": "A floor against destitution (Hayek, Friedman)",
+     "belief": "Government should make sure people can afford the basics.",
      "strength": "full",
      "supported_by": [
       [
@@ -3466,7 +3466,7 @@
     },
     {
      "id": "ECON.02.564",
-     "belief": "Market and voluntary provision first; the state pays for public goods and may fund basic schooling",
+     "belief": "Government may tax people for roads, but families should be free to choose private schooling.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3523,7 +3523,7 @@
     },
     {
      "id": "ECON.02.565",
-     "belief": "Only those in need",
+     "belief": "People should have to show they need money before getting cash help.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3557,7 +3557,7 @@
     },
     {
      "id": "ECON.02.567",
-     "belief": "None; set the rules only",
+     "belief": "Government should set the same basic rules for every industry and do nothing more for them.",
      "strength": "full",
      "supported_by": [
       [
@@ -3585,7 +3585,7 @@
     },
     {
      "id": "ECON.02.569",
-     "belief": "Low and broad",
+     "belief": "Extra revenue should go to tax cuts, and everyone should pay some income tax.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3618,7 +3618,7 @@
     },
     {
      "id": "ECON.02.572",
-     "belief": "Unions as voluntary bodies, with no legal privileges",
+     "belief": "Workers should have a right to unionize, but unions should not override the choices of individual workers.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3673,7 +3673,7 @@
     },
     {
      "id": "ECON.02.574",
-     "belief": "Profit is a fair return",
+     "belief": "A company’s profit from its workers is fair, even when they have few other choices.",
      "strength": "full",
      "supported_by": [
       [
@@ -3699,7 +3699,7 @@
     },
     {
      "id": "ECON.02.575",
-     "belief": "Working for wages is normal",
+     "belief": "It is normal for most people to depend on a paycheck from an employer.",
      "strength": "full",
      "supported_by": [
       [
@@ -3727,7 +3727,7 @@
     },
     {
      "id": "ECON.02.578",
-     "belief": "General, stable rules rather than discretion",
+     "belief": "Officials should follow published rules and not make exceptions whenever they like.",
      "strength": "partial",
      "supported_by": [
       [
@@ -3756,7 +3756,7 @@
    "contradictory": [
     {
      "id": "ECON.02.560",
-     "belief": "Central planning of the economy",
+     "belief": "Government production targets should be the main way to decide what gets made.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -4425,7 +4425,7 @@
    "contradictory": [
     {
      "id": "CM.6",
-     "belief": "Unrestricted final royal discretion conflicts with this reading",
+     "belief": "The monarch should have the final word.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -4899,7 +4899,7 @@
    "typical": [
     {
      "id": "CON.3",
-     "belief": "Review and remedy make limits effective",
+     "belief": "People should be able to get government decisions reviewed, and an independent body should be able to reverse wrong ones.",
      "strength": "partial",
      "supported_by": [
       [
@@ -4943,7 +4943,7 @@
    "contradictory": [
     {
      "id": "CON.8",
-     "belief": "A ruler or executive free to disregard all binding limits conflicts with this reading. Parliamentary supremacy alone leaves executive constraints open.",
+     "belief": "Leaders should be free to ignore both the legislature and the highest court.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -5259,11 +5259,11 @@
     "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Voters should decide laws themselves, in public votes; A public vote binds officials. It is not advice. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Citizens can call a vote, or some subjects always go to one. Each of its deciding questions must be answered in its favor. None of its 2 limits or 8 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Voters should have a binding vote on at least some national laws; A public vote should bind officials, not just advise them. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Some proposed laws should go to a binding public vote without politicians deciding whether to hold one. Each of its deciding questions must be answered in its favor. None of its 2 limits or 8 rule-outs may apply.",
    "defining": [
     {
      "id": "DD.1",
-     "belief": "Voters should decide laws themselves, in public votes.",
+     "belief": "Voters should have a binding vote on at least some national laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -5280,6 +5280,13 @@
         "question": "What role should voters have in deciding whether proposed national laws take effect?",
         "answers": [
          "Legislators decide most laws, but voters decide some by binding vote"
+        ]
+       },
+       {
+        "question": "Compared with today, voters should decide more policy questions directly.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
         ]
        }
       ]
@@ -5313,7 +5320,7 @@
      "also_read_as": [
       {
        "id": "DD.2",
-       "belief": "What voters decide becomes law.",
+       "belief": "Voters should have a binding say on most national laws.",
        "strength": "partial, provisional",
        "supported_by": [
         [
@@ -5345,7 +5352,7 @@
     },
     {
      "id": "DD.binding",
-     "belief": "A public vote binds officials. It is not advice.",
+     "belief": "A public vote should bind officials, not just advise them.",
      "strength": "full",
      "supported_by": [
       [
@@ -5375,7 +5382,7 @@
     },
     {
      "id": "DD.call",
-     "belief": "Citizens can call a vote, or some subjects always go to one.",
+     "belief": "Some proposed laws should go to a binding public vote without politicians deciding whether to hold one.",
      "strength": "full",
      "supported_by": [
       [
@@ -5646,7 +5653,7 @@
     "questions_that_can_count": 5,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Allies should promise in advance to defend each other; We must help defend an ally even when we are not attacked. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: When an ally is being overrun, members should send forces. None of its 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Allies should promise in advance to defend each other; We must help defend an ally even when we are not attacked. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: When an ally is being overrun, the United States should send troops to fight. None of its 1 rule-out may apply.",
    "defining": [
     {
      "id": "DEF.1",
@@ -5718,7 +5725,7 @@
     },
     {
      "id": "DEF.fight",
-     "belief": "When an ally is being overrun, members should send forces.",
+     "belief": "When an ally is being overrun, the United States should send troops to fight.",
      "strength": "full",
      "supported_by": [
       [
@@ -6062,7 +6069,7 @@
     "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 5
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The nation should come before every other loyalty; The nation can be reborn only through a complete break with the present; Rival political movements should not compete for power, because the nation must be united. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 7 limits or 12 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The nation should come before every other loyalty; The nation can be reborn only through a complete break with the present; Rival political movements should not have a real chance to win power. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 7 limits or 12 rule-outs may apply.",
    "defining": [
     {
      "id": "FAS.1",
@@ -6126,7 +6133,7 @@
     },
     {
      "id": "FAS.5",
-     "belief": "Rival political movements should not compete for power, because the nation must be united.",
+     "belief": "Rival political movements should not have a real chance to win power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -6164,7 +6171,7 @@
    "typical": [
     {
      "id": "FAS.15",
-     "belief": "Independent political dissent is subordinated to the project of national regeneration.",
+     "belief": "Government should be allowed to limit criticism that stands in the way of restoring national greatness.",
      "strength": "full",
      "supported_by": [
       [
@@ -6192,7 +6199,7 @@
     },
     {
      "id": "FAS.16",
-     "belief": "Independent institutional constraints on the movement's leadership are rejected.",
+     "belief": "A movement that wins power should be free to stop independent bodies from checking its leaders.",
      "strength": "full",
      "supported_by": [
       [
@@ -6220,7 +6227,7 @@
     },
     {
      "id": "FAS.4",
-     "belief": "Active mass mobilization is sought for the same project",
+     "belief": "The country needs a national rebirth, and as many ordinary people as possible should take part.",
      "strength": "partial",
      "supported_by": [
       [
@@ -6255,7 +6262,7 @@
     },
     {
      "id": "FAS.6",
-     "belief": "A political movement claims special authority to embody the nation",
+     "belief": "One political movement should have a special right to speak for the whole nation.",
      "strength": "partial",
      "supported_by": [
       [
@@ -6313,7 +6320,7 @@
    "contradictory": [
     {
      "id": "FAS.14",
-     "belief": "Endorsing lasting multiparty competition and the legitimate transfer of governing power to ideological rivals as permanent principles conflicts with this anti-pluralist account. Tactical electoral participation is distinct.",
+     "belief": "Rivals should be able to win elections and take office.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -7513,7 +7520,7 @@
    "typical": [
     {
      "id": "ECON.18.1233",
-     "belief": "Self-ownership gives title to one's labour, but not to raw nature",
+     "belief": "Everyone has an equal right to natural resources, but people own what they make, buy or are given.",
      "strength": "partial",
      "supported_by": [
       [
@@ -7583,7 +7590,7 @@
     },
     {
      "id": "ECON.18.1237",
-     "belief": "On resource values",
+     "belief": "The rental value of land, leaving out buildings, should be taxed.",
      "strength": "partial",
      "supported_by": [
       [
@@ -7627,7 +7634,7 @@
     },
     {
      "id": "LL.8",
-     "belief": "Bodily autonomy is protected against compulsory social purposes",
+     "belief": "Adults should have the final say over what is done to their own bodies.",
      "strength": "partial",
      "supported_by": [
       [
@@ -7684,7 +7691,7 @@
    "contradictory": [
     {
      "id": "LL.11",
-     "belief": "Unrestricted appropriation without regard to equal resource claims conflicts with this reading",
+     "belief": "People should be able to claim unowned land without using it or paying anyone.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -8088,7 +8095,7 @@
    "typical": [
     {
      "id": "MIN.11",
-     "belief": "The market-libertarian strand permits privately owned productive firms.",
+     "belief": "Private ownership of businesses should be allowed.",
      "strength": "full",
      "supported_by": [
       [
@@ -8167,7 +8174,7 @@
     },
     {
      "id": "MIN.13",
-     "belief": "The rights-based strand reserves force for defense against aggression or fraud.",
+     "belief": "Force is wrong except against force or fraud.",
      "strength": "full",
      "supported_by": [
       [
@@ -8203,7 +8210,7 @@
     },
     {
      "id": "MIN.14",
-     "belief": "The strict protective state has no independent mandate to equalize market outcomes.",
+     "belief": "Government should not try to narrow the gap between rich and poor.",
      "strength": "full",
      "supported_by": [
       [
@@ -8264,7 +8271,7 @@
     },
     {
      "id": "MIN.3",
-     "belief": "Protection against aggression is a public function",
+     "belief": "Government should be responsible for policing and may make residents pay for it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -8307,7 +8314,7 @@
     },
     {
      "id": "MIN.4",
-     "belief": "Courts may settle disputes with binding decisions",
+     "belief": "Courts should be able to settle private disputes with decisions that bind both sides.",
      "strength": "full",
      "supported_by": [
       [
@@ -8335,7 +8342,7 @@
     },
     {
      "id": "MIN.5",
-     "belief": "Protection of property and enforcement of agreements belong within the remit",
+     "belief": "Government should protect property and enforce agreements between people and businesses.",
      "strength": "full",
      "supported_by": [
       [
@@ -8380,7 +8387,7 @@
     },
     {
      "id": "MIN.7",
-     "belief": "Voluntary association can deliver other services",
+     "belief": "Nonprofits or mutual groups should provide care or schooling, and government should only protect people and settle disputes.",
      "strength": "partial",
      "supported_by": [
       [
@@ -8432,7 +8439,7 @@
     },
     {
      "id": "MIN.9",
-     "belief": "Protection itself must respect individual rights",
+     "belief": "Anyone held by police should have access to a court and go free if the detention is illegal.",
      "strength": "partial",
      "supported_by": [
       [
@@ -9122,7 +9129,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Only one party should be allowed to hold power; Organized opponents should have no real way to replace that party. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A country can be better governed by one party than by rival ones. Each of its deciding questions must be answered in its favor. None of its 3 limits or 5 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Only one party should be allowed to hold power; Organized opponents should have no real way to replace the party in power. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A country can be better governed by one party than by rival ones. Each of its deciding questions must be answered in its favor. None of its 3 limits or 5 rule-outs may apply.",
    "defining": [
     {
      "id": "OP.1",
@@ -9167,7 +9174,7 @@
     },
     {
      "id": "OP.2",
-     "belief": "Organized opponents should have no real way to replace that party.",
+     "belief": "Organized opponents should have no real way to replace the party in power.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -9255,7 +9262,7 @@
    "typical": [
     {
      "id": "OP.3",
-     "belief": "Selection occurs through party structures",
+     "belief": "Leaders of the governing party should choose who gets the top government jobs.",
      "strength": "partial",
      "supported_by": [
       [
@@ -9275,7 +9282,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "The head of government, even if the legislature objects",
-         "Military leaders"
+         "Military leaders",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -9472,11 +9480,11 @@
     "questions_that_can_count": 3,
     "separate_answers_in_the_smallest_full_match": 5
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: No government has a right to force people to obey; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: No government should force people to do things or to pay for them. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: No government has a right to rule people who never agreed to it; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: No government should force people to do things or to pay for them. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
    "defining": [
     {
      "id": "PA.1",
-     "belief": "No government has a right to force people to obey.",
+     "belief": "No government has a right to rule people who never agreed to it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -9566,7 +9574,7 @@
    "typical": [
     {
      "id": "PA.4",
-     "belief": "Local self-management can substitute for centralized command",
+     "belief": "Towns should make their main decisions at open meetings where every adult resident can vote.",
      "strength": "partial",
      "supported_by": [
       [
@@ -9594,7 +9602,7 @@
     },
     {
      "id": "PA.5",
-     "belief": "Unaccountable hierarchy is a recurring object of criticism",
+     "belief": "Power that does not have to answer to the people under it is a problem.",
      "strength": "partial",
      "supported_by": [
       [
@@ -9674,7 +9682,7 @@
    "contradictory": [
     {
      "id": "PA.12",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -9949,7 +9957,7 @@
     "questions_that_can_count": 3,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Government may stop adults from harming themselves, even when they know the risk and choose it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government may stop a person who knows the risk and accepts it, when the harm could be grave; It may use force to do so. Each of its deciding questions must be answered in its favor. None of its 2 rule-outs may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Government may stop adults from harming themselves, even when they know the risk and choose it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government may stop a person who knows the risk and accepts it, when the harm could be grave; Government may use force to stop a person from taking a deadly risk, solely to protect that person. Each of its deciding questions must be answered in its favor. None of its 2 rule-outs may apply.",
    "defining": [
     {
      "id": "PAT.3",
@@ -10021,7 +10029,7 @@
     },
     {
      "id": "PAT.force",
-     "belief": "It may use force to do so.",
+     "belief": "Government may use force to stop a person from taking a deadly risk, solely to protect that person.",
      "strength": "full",
      "supported_by": [
       [
@@ -10172,7 +10180,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "Military leaders",
-         "Leaders of the governing party"
+         "Leaders of the governing party",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -10203,7 +10212,8 @@
          "The elected legislature",
          "The head of government and the legislature must both agree",
          "Military leaders",
-         "Leaders of the governing party"
+         "Leaders of the governing party",
+         "The voters, in a direct vote"
         ]
        }
       ]
@@ -10412,7 +10422,7 @@
    "contradictory": [
     {
      "id": "PH.6",
-     "belief": "An unconditional duty to obey merely because the state enacted a rule conflicts with this account",
+     "belief": "People always have a moral duty to obey the law just because it is the law.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -10858,7 +10868,7 @@
    "typical": [
     {
      "id": "AUTH.RC.SO-01.add1",
-     "belief": "Prohibited, or permitted on very narrow grounds",
+     "belief": "Abortion should be illegal, except perhaps to save the woman’s life.",
      "strength": "partial",
      "supported_by": [
       [
@@ -10886,7 +10896,7 @@
     },
     {
      "id": "AUTH.RC.SO-02.add1",
-     "belief": "Prohibited: life is not ours to end",
+     "belief": "The law should never allow medical help to die.",
      "strength": "partial",
      "supported_by": [
       [
@@ -10916,7 +10926,7 @@
     },
     {
      "id": "RC.15",
-     "belief": "Parents have primary responsibility for children's moral formation.",
+     "belief": "Parents should have the final say on what their child is taught, at least beyond state requirements.",
      "strength": "partial",
      "supported_by": [
       [
@@ -10943,7 +10953,7 @@
     },
     {
      "id": "RC.16",
-     "belief": "Public institutions should encourage a shared moral order informed by inherited religious teaching.",
+     "belief": "Government should encourage people to live by a religious moral code.",
      "strength": "partial",
      "supported_by": [
       [
@@ -10976,7 +10986,7 @@
     },
     {
      "id": "RC.8",
-     "belief": "Public policy can be justified by religious reasoning",
+     "belief": "Religious teaching alone can be a good enough reason for lawmakers to adopt a law.",
      "strength": "partial",
      "supported_by": [
       [
@@ -10994,7 +11004,7 @@
     },
     {
      "id": "RC.display",
-     "belief": "A town may honor its religious tradition with a holiday display.",
+     "belief": "A town should keep a long-standing holiday display of its religious tradition.",
      "strength": "partial",
      "supported_by": [
       [
@@ -11270,7 +11280,7 @@
    "typical": [
     {
      "id": "RD.4",
-     "belief": "Independent political organization supports accountability",
+     "belief": "Peaceful political groups should not need government permission to organize.",
      "strength": "partial",
      "supported_by": [
       [
@@ -11983,7 +11993,7 @@
    "typical": [
     {
      "id": "REP.5",
-     "belief": "Officials ought to answer to those affected",
+     "belief": "Officials should have to answer to the people their decisions affect.",
      "strength": "partial",
      "supported_by": [
       [
@@ -12337,7 +12347,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Using force abroad needs an exceptionally strong reason; Force is for defense against attack. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A country that has not attacked should not be struck first; Mass killing abroad does not by itself justify American force. Each of its deciding questions must be answered in its favor. None of its 2 limits or 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Using force abroad needs an exceptionally strong reason; Military force is acceptable, but only to defend against an attack. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A country that has not attacked should not be struck first; Mass killing abroad does not by itself justify American force. Each of its deciding questions must be answered in its favor. None of its 2 limits or 1 rule-out may apply.",
    "defining": [
     {
      "id": "RES.1",
@@ -12401,7 +12411,7 @@
     },
     {
      "id": "RES.purposes",
-     "belief": "Force is for defense against attack.",
+     "belief": "Military force is acceptable, but only to defend against an attack.",
      "strength": "full",
      "supported_by": [
       [
@@ -12716,7 +12726,7 @@
    "typical": [
     {
      "id": "REST.4",
-     "belief": "Reintegration can be an aim",
+     "belief": "Courts should treat helping offenders rejoin the community as a goal in its own right.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13406,7 +13416,7 @@
    "typical": [
     {
      "id": "AUTH.RL.SO-03.add1",
-     "belief": "The same legal rights",
+     "belief": "Women and men should have the same legal rights in every area.",
      "strength": "full",
      "supported_by": [
       [
@@ -13432,7 +13442,7 @@
     },
     {
      "id": "AUTH.RL.SO-09.add1",
-     "belief": "Broad right to own and carry, for self-defence",
+     "belief": "Adults with no criminal record should be able to own a handgun without a license.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13498,7 +13508,7 @@
     },
     {
      "id": "AUTH.RL.SO-10.add1",
-     "belief": "Criminal punishment for personal use opposed",
+     "belief": "Having a small amount of drugs for personal use should not be a crime.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13542,7 +13552,7 @@
     },
     {
      "id": "ECON.19.1256",
-     "belief": "Any form owners freely choose, mostly private firms",
+     "belief": "People should be free to own businesses in whatever way they choose.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13592,7 +13602,7 @@
     },
     {
      "id": "ECON.19.1258",
-     "belief": "No limit if gained justly",
+     "belief": "There should be no limit on how much business one person can fairly own, even if it brings great power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13652,7 +13662,7 @@
     },
     {
      "id": "ECON.19.1261",
-     "belief": "Natural right from first use and transfer",
+     "belief": "People are entitled to control property they gained fairly.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13694,7 +13704,7 @@
     },
     {
      "id": "ECON.19.1263",
-     "belief": "Market income and gifts",
+     "belief": "What people earn in the market should decide who gets more, including income from property.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13723,7 +13733,7 @@
     },
     {
      "id": "ECON.19.1264",
-     "belief": "Leave results alone",
+     "belief": "Government should leave economic inequality alone.",
      "strength": "full",
      "supported_by": [
       [
@@ -13778,7 +13788,7 @@
     },
     {
      "id": "ECON.19.1266",
-     "belief": "Market and voluntary",
+     "belief": "Families should arrange their own medical care and schooling, with charity as a backup.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13812,7 +13822,7 @@
     },
     {
      "id": "ECON.19.1268",
-     "belief": "None",
+     "belief": "Government should have no role in the country’s industries.",
      "strength": "full",
      "supported_by": [
       [
@@ -13848,7 +13858,7 @@
     },
     {
      "id": "ECON.19.1269",
-     "belief": "Remove state privileges",
+     "belief": "Government should let any company that meets its standards compete.",
      "strength": "full",
      "supported_by": [
       [
@@ -13903,7 +13913,7 @@
     },
     {
      "id": "ECON.19.1272",
-     "belief": "Individual contracts",
+     "belief": "A worker’s pay should be set by the worker’s own agreement with the employer.",
      "strength": "partial",
      "supported_by": [
       [
@@ -13938,7 +13948,7 @@
     },
     {
      "id": "ECON.19.1273",
-     "belief": "Working for wages is normal",
+     "belief": "It is normal for most people to depend on a paycheck from an employer.",
      "strength": "full",
      "supported_by": [
       [
@@ -13966,7 +13976,7 @@
     },
     {
      "id": "RL.13",
-     "belief": "Protecting informed adults from their own voluntary choices alone is insufficient grounds for coercion.",
+     "belief": "Protecting adults from risks they freely choose is not, by itself, a good enough reason to stop them.",
      "strength": "full",
      "supported_by": [
       [
@@ -13993,7 +14003,7 @@
     },
     {
      "id": "RL.14",
-     "belief": "Independent expression protects criticism of government",
+     "belief": "Unpopular political speech should be protected.",
      "strength": "partial",
      "supported_by": [
       [
@@ -14047,7 +14057,7 @@
     },
     {
      "id": "RL.15",
-     "belief": "Search and surveillance require justification",
+     "belief": "Police should need a good reason to invade privacy, and usually a judge’s approval to search a home.",
      "strength": "partial",
      "supported_by": [
       [
@@ -14106,7 +14116,7 @@
     },
     {
      "id": "RL.7",
-     "belief": "Private investors may own enterprises",
+     "belief": "Investors who do not work in a business should be allowed to own it.",
      "strength": "full",
      "supported_by": [
       [
@@ -14134,7 +14144,7 @@
     },
     {
      "id": "RL.9",
-     "belief": "Moral disapproval alone does not warrant prohibiting consensual adult conduct that infringes no one else’s rights.",
+     "belief": "Moral disapproval alone is not a good enough reason to ban what adults freely agree to do.",
      "strength": "full",
      "supported_by": [
       [
@@ -14180,7 +14190,7 @@
    "contradictory": [
     {
      "id": "RL.12",
-     "belief": "A mandatory equal-share claim to initial resource value conflicts with this acquisition account.",
+     "belief": "Unowned land should be divided so that no one takes more than an equal share.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -14769,7 +14779,7 @@
    "typical": [
     {
      "id": "SEC.3",
-     "belief": "Equal public standing across belief and unbelief matters",
+     "belief": "People with no religion or a minority religion should be able to run for office on equal terms.",
      "strength": "partial",
      "supported_by": [
       [
@@ -14845,7 +14855,7 @@
    "contradictory": [
     {
      "id": "SEC.6",
-     "belief": "Compulsory broad sacred-law supremacy conflicts with this reading",
+     "belief": "Religious rulings should bind people who do not agree to them.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -15156,7 +15166,7 @@
    "typical": [
     {
      "id": "SL.13",
-     "belief": "Market exchange can support independent choice within public rules.",
+     "belief": "Businesses should decide what to make based on what people will pay, within public rules.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15200,7 +15210,7 @@
     },
     {
      "id": "SL.14",
-     "belief": "Reducing deprivation and barriers to opportunity protects effective freedom.",
+     "belief": "Government has a duty to help people in poverty and should pay for basic services in poorer communities.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15256,7 +15266,7 @@
     },
     {
      "id": "SL.15",
-     "belief": "Regulation can protect individuals against concentrated private power.",
+     "belief": "Government should limit ownership when it gives a few people too much power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15283,7 +15293,7 @@
     },
     {
      "id": "SL.16",
-     "belief": "Progressive taxation can fund broadly available opportunities and services.",
+     "belief": "Higher earners should pay a larger share in tax, and the state should help fund schools in poorer towns.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15330,7 +15340,7 @@
     },
     {
      "id": "SL.17",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full",
      "supported_by": [
       [
@@ -15357,7 +15367,7 @@
     },
     {
      "id": "SL.18",
-     "belief": "Independent expression protects criticism of government",
+     "belief": "Unpopular political speech should be protected.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15411,7 +15421,7 @@
     },
     {
      "id": "SL.7",
-     "belief": "Social insurance can be a public responsibility",
+     "belief": "Government should be able to make workers pay into a public pension.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15429,7 +15439,7 @@
     },
     {
      "id": "SL.9",
-     "belief": "Public power remains subject to enforceable rights",
+     "belief": "People should have a legal right to challenge unfair decisions, and even top leaders must obey the law.",
      "strength": "partial",
      "supported_by": [
       [
@@ -15510,7 +15520,7 @@
    "contradictory": [
     {
      "id": "SL.12",
-     "belief": "Permanent subordination of civil freedom to a single compulsory way of life conflicts with this reading",
+     "belief": "The law should require people to follow social custom, even when breaking it harms no one.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -16195,11 +16205,11 @@
     "questions_that_can_count": 5,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: A job should go to the most local level that can do it; When a town cannot cope alone, help it before taking over. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Families, churches and local groups should keep the jobs they do well.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: A job should be done by the most local level that can do it; When a town cannot cope alone, help it before taking over. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Local groups that do a job well should keep it.",
    "defining": [
     {
      "id": "SUB.1",
-     "belief": "A job should go to the most local level that can do it.",
+     "belief": "A job should be done by the most local level that can do it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -16260,7 +16270,7 @@
     },
     {
      "id": "SUB.groups",
-     "belief": "Families, churches and local groups should keep the jobs they do well.",
+     "belief": "Local groups that do a job well should keep it.",
      "strength": "full",
      "supported_by": [
       [
@@ -16372,7 +16382,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Specialists should have the final say over goals in their field; In at least one area, voters and Congress should not be able to overrule specialists. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Specialists should also have a say of their own in the methods. None of its 1 limit may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Specialists should have the final say over goals in their field; In at least one area, voters and Congress should not be able to overrule specialists. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Specialists should help choose how public goals are reached, not only give advice. None of its 1 limit may apply.",
    "defining": [
     {
      "id": "TEC.1",
@@ -16478,7 +16488,7 @@
     },
     {
      "id": "TEC.methods",
-     "belief": "Specialists should also have a say of their own in the methods.",
+     "belief": "Specialists should help choose how public goals are reached, not only give advice.",
      "strength": "full",
      "supported_by": [
       [
@@ -16739,7 +16749,7 @@
    "contradictory": [
     {
      "id": "THEO.9",
-     "belief": "Routine civil supremacy over all religious review conflicts with this model",
+     "belief": "Civil authorities, not religious ones, should have the final say on what is legally binding.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -16923,7 +16933,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 11
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: When a practice has lasted many generations, that tells us a great deal about whether it works; Customs handed down to us have a claim on our loyalty; Society joins past, present and future generations, and we owe something to each; Big changes should come gradually; Families, schools, churches and local communities should be kept, not replaced. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 3 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: When a practice has lasted many generations, that tells us a great deal about whether it works; Customs handed down to us have a claim on our loyalty; We have a duty to protect the natural places we inherited for the people who come after us; Big changes should come gradually; Families, schools, churches and local communities should be kept, not replaced. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 3 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.01.309",
@@ -16984,7 +16994,7 @@
     },
     {
      "id": "CULT.01.313",
-     "belief": "Society joins past, present and future generations, and we owe something to each.",
+     "belief": "We have a duty to protect the natural places we inherited for the people who come after us.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17085,7 +17095,7 @@
    "typical": [
     {
      "id": "CULT.01.318",
-     "belief": "Associations first: family, neighbourhood, church",
+     "belief": "Some kinds of help are better left to families or local groups than to government.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17127,7 +17137,7 @@
     },
     {
      "id": "CULT.01.319",
-     "belief": "Rank is natural and useful, and carries duties",
+     "belief": "High standing brings a greater duty to help others.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17218,7 +17228,7 @@
     },
     {
      "id": "CULT.01.320",
-     "belief": "Promote or encourage a shared moral order",
+     "belief": "Government should encourage religious or traditional moral standards in public life.",
      "strength": "full",
      "supported_by": [
       [
@@ -17252,7 +17262,7 @@
     },
     {
      "id": "CULT.01.321",
-     "belief": "Historic form in law",
+     "belief": "Only a man and a woman should be allowed to marry.",
      "strength": "full",
      "supported_by": [
       [
@@ -17317,7 +17327,7 @@
     },
     {
      "id": "CULT.01.324",
-     "belief": "Parents",
+     "belief": "A parent, not the school, should have the final say over what their child is taught.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17343,7 +17353,7 @@
     },
     {
      "id": "CULT.01.325",
-     "belief": "Strong priority to near ties",
+     "belief": "Family can come first, even when a stranger’s need is more urgent.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17395,7 +17405,7 @@
     },
     {
      "id": "CULT.01.327",
-     "belief": "Protect it, as part of the inheritance",
+     "belief": "The law should protect shared national culture, such as by requiring schools to teach it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17421,7 +17431,7 @@
     },
     {
      "id": "CULT.01.328",
-     "belief": "Assimilation or strong integration",
+     "belief": "Newcomers should fit in with most Americans, at least at school and at work.",
      "strength": "full",
      "supported_by": [
       [
@@ -17450,7 +17460,7 @@
     },
     {
      "id": "CULT.01.332",
-     "belief": "Private property, as a source of independence and duty",
+     "belief": "Private property protects people from the powerful, and it carries duties to employees or the community.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17506,7 +17516,7 @@
     },
     {
      "id": "CULT.01.334",
-     "belief": "Limited; relief of need accepted, equality not a goal",
+     "belief": "Government should make sure no one falls below a basic minimum, not reduce income differences.",
      "strength": "full",
      "supported_by": [
       [
@@ -17549,7 +17559,7 @@
     },
     {
      "id": "CULT.01.337",
-     "belief": "Prefer local",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17577,7 +17587,7 @@
     },
     {
      "id": "CULT.01.338",
-     "belief": "Representative",
+     "belief": "Legislators, not voters, should decide most laws.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17605,7 +17615,7 @@
     },
     {
      "id": "CULT.01.340",
-     "belief": "Settled constitution and rule of law",
+     "belief": "Even the top leader should have to obey the law, and another body should be able to enforce it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -17651,7 +17661,7 @@
    "contradictory": [
     {
      "id": "CULT.01.311",
-     "belief": "Inheritance carries no weight at all",
+     "belief": "A custom’s age tells us nothing, and only its worth today should matter.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -17693,7 +17703,7 @@
     },
     {
      "id": "CULT.01.317",
-     "belief": "Rebuild society from an abstract blueprint",
+     "belief": "Families, schools, churches and local communities should be replaced with different institutions.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -17872,7 +17882,7 @@
     "questions_that_can_count": 15,
     "separate_answers_in_the_smallest_full_match": 8
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Long-standing institutions and habits help keep people free; Leaders must obey the legislature and the courts; Any serious party should be able to compete for power on equal terms; Market prices should be the main way to decide what gets made; Most businesses should be privately owned, and outside investors may own them. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Families, schools, churches and local communities should be kept, not replaced; The same limits apply to leaders you like and leaders you dislike. Each of its deciding questions must be answered in its favor. None of its 8 limits or 16 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Long-standing institutions and habits help keep people free; Leaders must obey the legislature and the courts; Any serious party should be able to compete for power; Market prices should be the main way to decide what gets made; Most businesses should be privately owned, and outside investors may own them. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Families, schools, churches and local communities should be kept, not replaced; The same limits apply to leaders you like and leaders you dislike. Each of its deciding questions must be answered in its favor. None of its 8 limits or 16 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.02.369",
@@ -17948,7 +17958,7 @@
     },
     {
      "id": "CULT.02.374",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -18287,7 +18297,7 @@
    "typical": [
     {
      "id": "CULT.02.371",
-     "belief": "A claim that good reasons can outweigh",
+     "belief": "We should preserve what earlier generations handed down unless there are stronger reasons to change it.",
      "strength": "full",
      "supported_by": [
       [
@@ -18314,7 +18324,7 @@
     },
     {
      "id": "CULT.02.377",
-     "belief": "Low; some public firms tolerated",
+     "belief": "Most businesses should be privately owned, but government may own some.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18411,7 +18421,7 @@
     },
     {
      "id": "CULT.02.385",
-     "belief": "Acceptable when open to talent",
+     "belief": "Unequal standing is fair when people can earn it through ability or start with the same chances.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18460,7 +18470,7 @@
     },
     {
      "id": "CULT.02.386",
-     "belief": "Associations first, or partnership",
+     "belief": "Local churches and charities should have a leading role in helping people in need.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18492,7 +18502,7 @@
     },
     {
      "id": "CULT.02.387",
-     "belief": "Limited; safety net accepted",
+     "belief": "Government should make sure no one falls below a basic minimum.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18518,7 +18528,7 @@
     },
     {
      "id": "CULT.02.389",
-     "belief": "Low taxes, balanced budgets",
+     "belief": "Government should balance its budget every year and use extra money for tax cuts or savings.",
      "strength": "full",
      "supported_by": [
       [
@@ -18599,7 +18609,7 @@
     },
     {
      "id": "CULT.02.391",
-     "belief": "Limited union power",
+     "belief": "Unions should not be able to bind workers who would rather decide for themselves.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18647,7 +18657,7 @@
     },
     {
      "id": "CULT.02.392",
-     "belief": "Middle: ties and individual choice both matter",
+     "belief": "Ties I grew up with and ties I chose shape where I belong about equally.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18693,7 +18703,7 @@
     },
     {
      "id": "CULT.02.395",
-     "belief": "Integration",
+     "belief": "Newcomers should fit in at school and at work and keep their own customs at home.",
      "strength": "full",
      "supported_by": [
       [
@@ -18721,7 +18731,7 @@
     },
     {
      "id": "CULT.02.396",
-     "belief": "Encourage a shared culture lightly",
+     "belief": "Government should support a shared national culture without requiring anyone to take part.",
      "strength": "full",
      "supported_by": [
       [
@@ -18748,7 +18758,7 @@
     },
     {
      "id": "CULT.02.397",
-     "belief": "Support alliances and defence",
+     "belief": "Allies should promise in advance to defend each other.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18776,7 +18786,7 @@
    "contradictory": [
     {
      "id": "CULT.02.370",
-     "belief": "Inheritance carries no weight at all",
+     "belief": "A custom’s age tells us nothing, and only its worth today should matter.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -18818,7 +18828,7 @@
     },
     {
      "id": "CULT.02.373",
-     "belief": "Government unbound by law",
+     "belief": "Leaders should be free to ignore both the legislature and the highest court.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -18858,7 +18868,7 @@
     },
     {
      "id": "CULT.02.378",
-     "belief": "General state ownership or central planning",
+     "belief": "Government should have a leading role in running the economy.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -19367,11 +19377,11 @@
     "questions_that_can_count": 9,
     "separate_answers_in_the_smallest_full_match": 4
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: People in one society owe each other help, and the better-off owe more; Government should make sure that families in need still have the basics; Narrowing the gap between rich and poor helps hold the country together. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Easing divisions between classes helps the country’s order last; Most businesses should be privately owned; A long tradition is a strong reason to keep a practice. None of its 2 limits or 8 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The better-off have a greater duty than others to help neighbors in need; Government should make sure that families in need still have the basics; Narrowing the gap between rich and poor helps hold the country together. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Divisions between rich and poor should be eased by improving the system we have, not replacing it; Most businesses should be privately owned; A long tradition is a strong reason to keep a practice. None of its 2 limits or 8 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.03.426",
-     "belief": "People in one society owe each other help, and the better-off owe more.",
+     "belief": "The better-off have a greater duty than others to help neighbors in need.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -19454,7 +19464,7 @@
     },
     {
      "id": "CULT.03.428",
-     "belief": "Easing divisions between classes helps the country’s order last.",
+     "belief": "Divisions between rich and poor should be eased by improving the system we have, not replacing it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -19625,7 +19635,7 @@
    "typical": [
     {
      "id": "CULT.03.430",
-     "belief": "Rank accepted, with duties attached",
+     "belief": "High standing brings a greater duty to help others.",
      "strength": "partial",
      "supported_by": [
       [
@@ -19758,7 +19768,7 @@
     },
     {
      "id": "CULT.03.439",
-     "belief": "Work with unions; seek agreement between classes",
+     "belief": "The law should make employers share some decisions with workers’ representatives.",
      "strength": "partial",
      "supported_by": [
       [
@@ -19800,7 +19810,7 @@
     },
     {
      "id": "CULT.03.442",
-     "belief": "Favour the family, mildly",
+     "belief": "Government should encourage people to form families, through marriage or having children.",
      "strength": "partial",
      "supported_by": [
       [
@@ -19842,7 +19852,7 @@
     },
     {
      "id": "CULT.03.443",
-     "belief": "Partnership between associations and state",
+     "belief": "Charities and government should both be first to help someone too disabled to work.",
      "strength": "partial",
      "supported_by": [
       [
@@ -19918,7 +19928,7 @@
     },
     {
      "id": "CULT.03.447",
-     "belief": "Integration",
+     "belief": "Newcomers should fit in at school and at work and keep their own customs at home.",
      "strength": "full",
      "supported_by": [
       [
@@ -19946,7 +19956,7 @@
     },
     {
      "id": "CULT.03.449",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full",
      "supported_by": [
       [
@@ -19975,7 +19985,7 @@
    "contradictory": [
     {
      "id": "CULT.03.425",
-     "belief": "No public duty to the poor",
+     "belief": "Government has no duty to help people living in poverty.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -20009,7 +20019,7 @@
     },
     {
      "id": "CULT.03.431",
-     "belief": "Abolishing ranks or private ownership as a goal",
+     "belief": "Private ownership of businesses should be banned.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -20276,7 +20286,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The nation is among the ties that matter most; The nation should keep the power to govern itself, even at a cost; Government should help keep the national culture alive. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Fellow citizens should come first; The country may refuse a rule that other countries vote for; Customs handed down to us have a claim on our loyalty; The nation and the family both matter, and government should back them. None of its 5 limits or 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The nation is among the ties that matter most; The nation should keep the power to govern itself, even at a cost; Government should help keep the national culture alive. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Fellow citizens should come first; The country may refuse a rule that other countries vote for; Customs handed down to us have a claim on our loyalty; The nation matters, and government should encourage couples to marry. None of its 5 limits or 1 rule-out may apply.",
    "defining": [
     {
      "id": "CULT.04.475",
@@ -20482,7 +20492,7 @@
     },
     {
      "id": "CULT.04.484",
-     "belief": "The nation and the family both matter, and government should back them.",
+     "belief": "The nation matters, and government should encourage couples to marry.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -20545,7 +20555,7 @@
     },
     {
      "id": "CULT.04.485",
-     "belief": "Restrictive",
+     "belief": "The United States should admit fewer permanent residents than it does now.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20571,7 +20581,7 @@
     },
     {
      "id": "CULT.04.487",
-     "belief": "Broad right",
+     "belief": "The country should be able to turn away anyone who wants to settle here, for any reason.",
      "strength": "full",
      "supported_by": [
       [
@@ -20598,7 +20608,7 @@
     },
     {
      "id": "CULT.04.488",
-     "belief": "Cultural fit preferred; skill permitted",
+     "belief": "I favor priority for immigrants who know American customs, and the law should allow priority for needed skills.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20642,7 +20652,7 @@
     },
     {
      "id": "CULT.04.489",
-     "belief": "Limited duty; help nearby preferred",
+     "belief": "We owe refugees a home here only at small cost, but we should pay for their protection elsewhere.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20697,7 +20707,7 @@
     },
     {
      "id": "CULT.04.490",
-     "belief": "Earned slowly, with strict removal of people without status",
+     "belief": "Legal immigrants should earn citizenship, and people without legal permission should not be guaranteed the right to stay.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20767,7 +20777,7 @@
     },
     {
      "id": "CULT.04.491",
-     "belief": "Assimilation or strong integration",
+     "belief": "Newcomers should fit in with most Americans, at least at school and at work.",
      "strength": "full",
      "supported_by": [
       [
@@ -20796,7 +20806,7 @@
     },
     {
      "id": "CULT.04.493",
-     "belief": "Favour the traditional family and births",
+     "belief": "Government should encourage people to marry and have children.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20838,7 +20848,7 @@
     },
     {
      "id": "CULT.04.494",
-     "belief": "Historic form in law",
+     "belief": "Only a man and a woman should be allowed to marry.",
      "strength": "full",
      "supported_by": [
       [
@@ -20876,7 +20886,7 @@
     },
     {
      "id": "CULT.04.496",
-     "belief": "Parents",
+     "belief": "A parent, not the school, should have the final say over what their child is taught.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20902,7 +20912,7 @@
     },
     {
      "id": "CULT.04.497",
-     "belief": "Promote a shared national and moral culture",
+     "belief": "Government should support national culture and encourage tradition or religious morality in public life.",
      "strength": "full",
      "supported_by": [
       [
@@ -20945,7 +20955,7 @@
     },
     {
      "id": "CULT.04.498",
-     "belief": "Public role for the majority faith; weaker in secular countries",
+     "belief": "Government should give Christianity a special place in public life.",
      "strength": "partial",
      "supported_by": [
       [
@@ -20987,7 +20997,7 @@
     },
     {
      "id": "CULT.04.500",
-     "belief": "Private",
+     "belief": "Most businesses should be privately owned.",
      "strength": "full",
      "supported_by": [
       [
@@ -21021,7 +21031,7 @@
     },
     {
      "id": "CULT.04.505",
-     "belief": "Elected government over courts and agencies",
+     "belief": "Elected lawmakers should be able to keep or bring back laws that courts find unconstitutional.",
      "strength": "partial",
      "supported_by": [
       [
@@ -21051,7 +21061,7 @@
    "contradictory": [
     {
      "id": "CULT.04.476",
-     "belief": "The nation deserves no special loyalty",
+     "belief": "My country has no special importance to me, and citizenship should not decide whom we help.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -21230,7 +21240,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Citizenship and shared political values make someone American. Ancestry does not. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more than we owe people elsewhere; The nation should keep the power to govern itself, even at a cost. Each of its deciding questions must be answered in its favor. None of its 3 limits or 6 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; An immigrant who becomes a citizen can be fully American, whatever their ancestry. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more than we owe people elsewhere; The nation should keep the power to govern itself, even at a cost. Each of its deciding questions must be answered in its favor. None of its 3 limits or 6 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.05.534",
@@ -21315,7 +21325,7 @@
     },
     {
      "id": "CULT.05.538",
-     "belief": "Citizenship and shared political values make someone American. Ancestry does not.",
+     "belief": "An immigrant who becomes a citizen can be fully American, whatever their ancestry.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -21391,7 +21401,7 @@
    "typical": [
     {
      "id": "CULT.05.540",
-     "belief": "Birthplace, residence or open naturalisation; citizen parentage is also normal",
+     "belief": "Citizenship should pass automatically from a citizen parent to a child, but other routes should exist too.",
      "strength": "partial",
      "supported_by": [
       [
@@ -21448,7 +21458,7 @@
     },
     {
      "id": "CULT.05.543",
-     "belief": "A route to citizenship once settled",
+     "belief": "Legal immigrants who have lived here for years should have an assured path to citizenship.",
      "strength": "full",
      "supported_by": [
       [
@@ -21475,7 +21485,7 @@
     },
     {
      "id": "CULT.05.547",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -21504,7 +21514,7 @@
    "contradictory": [
     {
      "id": "CULT.05.536",
-     "belief": "No special duties to compatriots",
+     "belief": "Citizenship should make no difference to whom we owe help.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -21531,7 +21541,7 @@
     },
     {
      "id": "CULT.05.539",
-     "belief": "Shared ancestry necessary",
+     "belief": "Shared ancestry is essential to belonging to the American nation.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -21756,7 +21766,7 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 5
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Attachment to the nation means attachment to its people; A people should govern itself; Shared ancestry is the main thing that makes someone part of the nation. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe more help to people of our own nation. Each of its deciding questions must be answered in its favor. None of its 1 limit or 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Attachment to the nation means attachment to its people; The nation should keep the power to govern itself, even at a cost; Shared ancestry is the main thing that makes someone part of the nation. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe more help to people who share our ethnic background. Each of its deciding questions must be answered in its favor. None of its 1 limit or 1 rule-out may apply.",
    "defining": [
     {
      "id": "CULT.06.574",
@@ -21814,7 +21824,7 @@
     },
     {
      "id": "CULT.06.575",
-     "belief": "We owe more help to people of our own nation.",
+     "belief": "We owe more help to people who share our ethnic background.",
      "strength": "partial",
      "supported_by": [
       [
@@ -21844,7 +21854,7 @@
     },
     {
      "id": "CULT.06.577",
-     "belief": "A people should govern itself.",
+     "belief": "The nation should keep the power to govern itself, even at a cost.",
      "strength": "full",
      "supported_by": [
       [
@@ -21937,7 +21947,7 @@
    "typical": [
     {
      "id": "CULT.06.581",
-     "belief": "Shared ancestry preferred",
+     "belief": "Immigration officials should give priority to people with the same ethnic background as the country’s historic majority.",
      "strength": "full",
      "supported_by": [
       [
@@ -21965,7 +21975,7 @@
     },
     {
      "id": "CULT.06.582",
-     "belief": "Restrictive for others; open for co-ethnics",
+     "belief": "Immigration should be reduced, with special preference for people who share the historic majority’s ancestry.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22013,7 +22023,7 @@
     },
     {
      "id": "CULT.06.584",
-     "belief": "Protect ancestral language, customs and homeland",
+     "belief": "The law should protect national culture, and early settler ancestry gives people the strongest claim to be American.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22053,7 +22063,7 @@
    "contradictory": [
     {
      "id": "CULT.06.576",
-     "belief": "No special duties to co-nationals",
+     "belief": "Shared ethnic background should make no difference to whom we owe help.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -22081,7 +22091,7 @@
     },
     {
      "id": "CULT.06.579",
-     "belief": "Ancestry and inherited ethnicity play no primary role",
+     "belief": "Ancestry should make no difference to who belongs to the American nation.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -22216,7 +22226,7 @@
     "questions_that_can_count": 13,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Every nation has the same claim to govern itself; Newcomers can join the nation by learning its culture and taking part in its public life; Individual rights limit what may be done in the nation’s name. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more, but we also have duties to everyone; Any serious party should be able to compete for power on equal terms. Each of its deciding questions must be answered in its favor. None of its 10 limits or 12 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; Every nation has the same claim to govern itself; Newcomers can join the nation by learning its culture and taking part in its public life; Individual rights limit what may be done in the nation’s name. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more, but we also have duties to everyone; Any serious party should be able to compete for power. Each of its deciding questions must be answered in its favor. None of its 10 limits or 12 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.07.617",
@@ -22411,7 +22421,7 @@
     },
     {
      "id": "CULT.07.627",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -22442,7 +22452,7 @@
    "typical": [
     {
      "id": "CULT.07.624",
-     "belief": "Integration, or multicultural accommodation",
+     "belief": "Newcomers should take part in schools and workplaces while keeping their own customs.",
      "strength": "full",
      "supported_by": [
       [
@@ -22470,7 +22480,7 @@
     },
     {
      "id": "CULT.07.628",
-     "belief": "Basic duties to all",
+     "belief": "We must help prevent starvation in other countries when it costs us little.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22498,7 +22508,7 @@
     },
     {
      "id": "CULT.07.629",
-     "belief": "A right to limit entry (Miller)",
+     "belief": "The country should be able to turn away, for any reason, newcomers who do not qualify for protection.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22525,7 +22535,7 @@
     },
     {
      "id": "CULT.07.632",
-     "belief": "Open to all origins, earned",
+     "belief": "Long-settled legal immigrants should become citizens once they meet set requirements, such as a language test.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22560,7 +22570,7 @@
     },
     {
      "id": "CULT.07.633",
-     "belief": "Not neutral about national culture; nearer neutral on religion and lifestyle",
+     "belief": "Government should support national culture, treat Christianity like other religions, and leave people free to live harmlessly as they choose.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22615,7 +22625,7 @@
     },
     {
      "id": "CULT.07.635",
-     "belief": "Often supported, on the claim that identity builds trust. That claim is disputed",
+     "belief": "Government should narrow the gap between rich and poor.",
      "strength": "partial",
      "supported_by": [
       [
@@ -22660,7 +22670,7 @@
    "contradictory": [
     {
      "id": "CULT.07.619",
-     "belief": "No special duties to compatriots",
+     "belief": "Citizenship should make no difference to whom we owe help.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -22687,7 +22697,7 @@
     },
     {
      "id": "CULT.07.622",
-     "belief": "Shared ancestry necessary",
+     "belief": "Shared ancestry is essential to belonging to the American nation.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -22714,7 +22724,7 @@
     },
     {
      "id": "CULT.07.625",
-     "belief": "Forcible suppression of a minority culture",
+     "belief": "Government should ban some minority customs, even harmless ones.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -23274,7 +23284,7 @@
    "typical": [
     {
      "id": "CULT.08.661",
-     "belief": "Pursue a common good; do not stay neutral",
+     "belief": "Government should encourage shared responsibility for meeting people’s needs.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23307,7 +23317,7 @@
     },
     {
      "id": "CULT.08.663",
-     "belief": "Strong priority to near ties",
+     "belief": "Family can come first, even when a stranger’s need is more urgent.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23333,7 +23343,7 @@
     },
     {
      "id": "CULT.08.671",
-     "belief": "Prefer local",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23543,7 +23553,7 @@
    "typical": [
     {
      "id": "CULT.09.706",
-     "belief": "Near-equal",
+     "belief": "Long-settled legal immigrants should get the same income support as citizens and not be deported for losing a job.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23576,7 +23586,7 @@
     },
     {
      "id": "CULT.09.708",
-     "belief": "Stronger international institutions",
+     "belief": "Members of an international organization should have to follow its rules, even ones they voted against.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23620,7 +23630,7 @@
    "contradictory": [
     {
      "id": "CULT.09.700",
-     "belief": "Unequal ultimate worth (modern position)",
+     "belief": "People do not all have the same basic moral worth.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -23880,7 +23890,7 @@
    "typical": [
     {
      "id": "CULT.10.738",
-     "belief": "Any origin; ancestry irrelevant",
+     "belief": "Ancestry should make no difference to who belongs to the American nation.",
      "strength": "full",
      "supported_by": [
       [
@@ -23907,7 +23917,7 @@
     },
     {
      "id": "CULT.10.739",
-     "belief": "Near-equal, with a route to citizenship",
+     "belief": "Long-settled legal immigrants should get equal income support, protection from deportation over job loss, and a path to citizenship.",
      "strength": "partial",
      "supported_by": [
       [
@@ -23955,7 +23965,7 @@
     },
     {
      "id": "CULT.10.741",
-     "belief": "Middle to community: culture shapes the person",
+     "belief": "The ties I grew up with shape where I belong at least as much as ties I chose.",
      "strength": "partial",
      "supported_by": [
       [
@@ -24026,7 +24036,7 @@
    "contradictory": [
     {
      "id": "CULT.10.735",
-     "belief": "Full assimilation expected",
+     "belief": "Newcomers should give up the customs that set them apart.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -24143,11 +24153,11 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 4
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Most businesses should be privately owned, and outside investors may own them; Profit belongs to the owners, including those who do not work there; Market prices should be the main way to decide what gets made. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: People’s incomes should depend on what the market pays; Working for wages is a normal and fair way to earn a living. None of its 1 limit or 5 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Private owners, including outside investors, should be free to own most businesses; Profit belongs to the owners, including those who do not work there; Market prices should be the main way to decide what gets made. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: People’s incomes should depend on what the market pays; Working for wages is a normal and fair way to earn a living. None of its 1 limit or 5 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.01.515",
-     "belief": "Most businesses should be privately owned, and outside investors may own them.",
+     "belief": "Private owners, including outside investors, should be free to own most businesses.",
      "strength": "full",
      "supported_by": [
       [
@@ -24393,7 +24403,7 @@
    "typical": [
     {
      "id": "ECON.01.520",
-     "belief": "Private investors and banks",
+     "belief": "Private investors and banks should mainly decide which businesses get financing.",
      "strength": "full",
      "supported_by": [
       [
@@ -24421,7 +24431,7 @@
     },
     {
      "id": "ECON.01.523",
-     "belief": "No limit if gained lawfully",
+     "belief": "There should be no legal limit on how much one person can fairly own.",
      "strength": "full",
      "supported_by": [
       [
@@ -24451,7 +24461,7 @@
    "contradictory": [
     {
      "id": "ECON.01.518",
-     "belief": "Public or common title to the bulk of the economy, or worker or co-operative ownership deliberately adopted as the general system in place of investor ownership",
+     "belief": "Investor ownership should be banned, and most of the economy should be owned cooperatively, publicly or in common.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -25170,7 +25180,7 @@
    "typical": [
     {
      "id": "ECON.03.604",
-     "belief": "Private, steered by public policy",
+     "belief": "Private investors and banks should decide which businesses get financing, guided by public policy.",
      "strength": "full",
      "supported_by": [
       [
@@ -25198,7 +25208,7 @@
     },
     {
      "id": "ECON.03.605",
-     "belief": "Owners keep profit, subject to tax and social duties",
+     "belief": "Most of a company’s profit should go to its owners, whether or not they work there.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25226,7 +25236,7 @@
     },
     {
      "id": "ECON.03.606",
-     "belief": "Act when size gives too much power",
+     "belief": "Government should limit ownership when it gives a few people too much power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25270,7 +25280,7 @@
     },
     {
      "id": "ECON.03.607",
-     "belief": "Rightful but conditional on social justice",
+     "belief": "Owners of businesses should have duties to the people who work or live around them.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25297,7 +25307,7 @@
     },
     {
      "id": "ECON.03.609",
-     "belief": "Market income, with essentials by need",
+     "belief": "Everyone should be guaranteed the basics, and beyond that income should depend on what people earn.",
      "strength": "full",
      "supported_by": [
       [
@@ -25342,7 +25352,7 @@
     },
     {
      "id": "ECON.03.615",
-     "belief": "General support, and backing for chosen industries",
+     "belief": "Government should help all industries and give extra help to the ones it picks.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25370,7 +25380,7 @@
     },
     {
      "id": "ECON.03.616",
-     "belief": "Enforce competition; public ownership where power cannot be checked otherwise",
+     "belief": "Government should block harmful mergers and take over companies that no rival can challenge.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25413,7 +25423,7 @@
     },
     {
      "id": "ECON.03.619",
-     "belief": "Open, with conditions",
+     "belief": "Imports should be taxed or limited when they are made or sold unfairly.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25441,7 +25451,7 @@
     },
     {
      "id": "ECON.03.622",
-     "belief": "Normal, but protected",
+     "belief": "Working for an employer is normal, and the law should protect workers who do it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25516,7 +25526,7 @@
     },
     {
      "id": "ECON.03.SO-03.add1",
-     "belief": "The same legal rights",
+     "belief": "Women and men should have the same legal rights in every area.",
      "strength": "full",
      "supported_by": [
       [
@@ -25542,7 +25552,7 @@
     },
     {
      "id": "ECON.03.SO-04.add1",
-     "belief": "Active measures: parental leave, childcare and equal pay",
+     "belief": "Government should require equal pay and help working parents afford leave or child care.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25609,7 +25619,7 @@
     },
     {
      "id": "ECON.03.full-employment",
-     "belief": "Full employment is a main aim of economic policy.",
+     "belief": "When unemployment is high, creating jobs should come before holding down prices.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25683,7 +25693,7 @@
     },
     {
      "id": "ECON.03.mixed-goal",
-     "belief": "A mixed economy can last; it need not lead to something else.",
+     "belief": "A mix of private and public ownership can last and need not lead to something else.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25703,7 +25713,7 @@
    "contradictory": [
     {
      "id": "ECON.03.602",
-     "belief": "Now: takeover of most industry",
+     "belief": "Government should own much of the American economy.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -25738,7 +25748,7 @@
     },
     {
      "id": "ECON.03.614",
-     "belief": "Leaving markets and investor power unregulated",
+     "belief": "Government should not regulate business at all.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -25766,7 +25776,7 @@
     },
     {
      "id": "ECON.03.627",
-     "belief": "Rule without political democracy",
+     "belief": "The party in power should be able to decide whether anyone may run against it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -26302,7 +26312,7 @@
     "questions_that_can_count": 11,
     "separate_answers_in_the_smallest_full_match": 10
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; Change should come through elected representatives, with unions and movements behind them; Elections should be open to rivals, and losers should leave office; In the long run, a different economic system should replace today’s. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The gap between rich and poor should be small; Government should guarantee a wide range of services, including college or job training; The law should protect unions and their right to bargain. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 9 limits or 14 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; Change should come through elected representatives, with unions and movements behind them; Elections should be open to rivals, and losers should leave office; In the long run, a different economic system should replace today’s. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The gap between rich and poor should be small; Government should guarantee a wide range of services, well beyond medical care and schooling; The law should protect unions and their right to bargain. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 9 limits or 14 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.04.652",
@@ -26410,7 +26420,7 @@
     },
     {
      "id": "ECON.04.663",
-     "belief": "Government should guarantee a wide range of services, including college or job training.",
+     "belief": "Government should guarantee a wide range of services, well beyond medical care and schooling.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -26716,7 +26726,7 @@
    "typical": [
     {
      "id": "ECON.04.657",
-     "belief": "Public or social bodies",
+     "belief": "Public bodies or member-owned lenders, not private investors, should mainly decide which businesses get financing.",
      "strength": "full",
      "supported_by": [
       [
@@ -26744,7 +26754,7 @@
     },
     {
      "id": "ECON.04.658",
-     "belief": "Workers or the public share it",
+     "belief": "Profit should go to the workers or to all citizens, not to private investors.",
      "strength": "full",
      "supported_by": [
       [
@@ -26774,7 +26784,7 @@
     },
     {
      "id": "ECON.04.659",
-     "belief": "Large private holdings should be ended",
+     "belief": "There should be a legal limit on how much one person can own, and very large companies should be broken up.",
      "strength": "partial",
      "supported_by": [
       [
@@ -26809,7 +26819,7 @@
     },
     {
      "id": "ECON.04.661",
-     "belief": "Narrow pay gaps, essentials by need",
+     "belief": "Government should guarantee everyone the basics and narrow the gap between high and low incomes.",
      "strength": "partial",
      "supported_by": [
       [
@@ -26851,7 +26861,7 @@
     },
     {
      "id": "ECON.04.664",
-     "belief": "Everyone, as a right",
+     "belief": "People who lose their jobs should get cash help without having to prove anything more.",
      "strength": "partial",
      "supported_by": [
       [
@@ -26907,7 +26917,7 @@
     },
     {
      "id": "ECON.04.666",
-     "belief": "Government backs or directs key industries",
+     "belief": "Government should give extra help to the industries it picks.",
      "strength": "partial",
      "supported_by": [
       [
@@ -26936,7 +26946,7 @@
     },
     {
      "id": "ECON.04.667",
-     "belief": "Regulate it or take it into public ownership",
+     "belief": "Government should step in directly when one company controls a market.",
      "strength": "partial",
      "supported_by": [
       [
@@ -27013,7 +27023,7 @@
     },
     {
      "id": "ECON.04.675",
-     "belief": "A democratic state remains",
+     "belief": "Even an ideal society needs a government that people can vote out in open elections.",
      "strength": "partial",
      "supported_by": [
       [
@@ -27051,7 +27061,7 @@
     },
     {
      "id": "ECON.04.679",
-     "belief": "Peaceful and democratic",
+     "belief": "Political change should come through legal steps, not through violence.",
      "strength": "partial",
      "supported_by": [
       [
@@ -27085,7 +27095,7 @@
     },
     {
      "id": "ECON.04.SO-01.add1",
-     "belief": "On request",
+     "belief": "Abortion should be legal for any reason, at least up to a certain point in pregnancy.",
      "strength": "full",
      "supported_by": [
       [
@@ -27114,7 +27124,7 @@
     },
     {
      "id": "ECON.04.SO-03.add1",
-     "belief": "The same legal rights",
+     "belief": "Women and men should have the same legal rights in every area.",
      "strength": "full",
      "supported_by": [
       [
@@ -27140,7 +27150,7 @@
     },
     {
      "id": "ECON.04.public-delivery",
-     "belief": "Public money should not go to services run for profit.",
+     "belief": "Public school money should not go to schools run for profit.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -27221,7 +27231,7 @@
    "contradictory": [
     {
      "id": "ECON.04.654",
-     "belief": "Investor-led capitalism or a mixed economy as the final goal",
+     "belief": "Private ownership should remain a large part of the economy for good.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -27268,7 +27278,7 @@
     },
     {
      "id": "ECON.04.656",
-     "belief": "State control with no democratic check",
+     "belief": "Government officials who do not answer to elected representatives should have the final say at large companies.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -27294,7 +27304,7 @@
     },
     {
      "id": "ECON.04.678",
-     "belief": "One-party or undemocratic rule",
+     "belief": "Only one party should be allowed to hold power.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -27935,7 +27945,7 @@
    "typical": [
     {
      "id": "ECON.05.708",
-     "belief": "Productive wealth widely shared by design",
+     "belief": "Most people should own something they can earn a living from.",
      "strength": "full",
      "supported_by": [
       [
@@ -27963,7 +27973,7 @@
     },
     {
      "id": "ECON.05.711",
-     "belief": "Earnings through markets, plus a social share of profit",
+     "belief": "People should be rewarded for their own work, and the public should share in business profits.",
      "strength": "partial",
      "supported_by": [
       [
@@ -28005,7 +28015,7 @@
     },
     {
      "id": "ECON.05.712",
-     "belief": "Narrow the gaps",
+     "belief": "Government should narrow the gap between rich and poor.",
      "strength": "full",
      "supported_by": [
       [
@@ -28064,7 +28074,7 @@
     },
     {
      "id": "ECON.05.713",
-     "belief": "State guarantees essentials",
+     "belief": "Government should make sure people can get basic medical care.",
      "strength": "full",
      "supported_by": [
       [
@@ -28104,7 +28114,7 @@
     },
     {
      "id": "ECON.05.717",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "partial",
      "supported_by": [
       [
@@ -28189,7 +28199,7 @@
    "contradictory": [
     {
      "id": "ECON.05.707",
-     "belief": "Private control with privately kept profit as the main form",
+     "belief": "Private owners should own most businesses and receive most of the profit.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -28227,7 +28237,7 @@
     },
     {
      "id": "ECON.05.710",
-     "belief": "Planning in place of markets",
+     "belief": "Government targets, not what people will pay, should decide how much gets made.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -28742,7 +28752,7 @@
    "typical": [
     {
      "id": "ECON.06.751",
-     "belief": "Large-scale industry under common control",
+     "belief": "Farms, shops and factories should be held in common, with large producers making most goods.",
      "strength": "partial",
      "supported_by": [
       [
@@ -28776,7 +28786,7 @@
    "contradictory": [
     {
      "id": "ECON.06.741",
-     "belief": "Private productive property",
+     "belief": "It is fine for businesses to be privately owned.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -28864,7 +28874,7 @@
     },
     {
      "id": "ECON.06.748",
-     "belief": "Pay by work as the final rule",
+     "belief": "People who do or earn the most through their own work should receive the most.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -28891,7 +28901,7 @@
     },
     {
      "id": "ECON.06.753",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -29119,11 +29129,11 @@
     "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Common or public ownership should replace ownership by investors; Profit made from someone else’s work is exploitation; In the long run, a different economic system should replace today’s; The goal is a society without economic classes. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: No one should earn income just from owning something; No one should have to work for an employer; In the end, society should run without a government that forces people to obey. Each of its deciding questions must be answered in its favor. None of its 1 limit or 8 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Common, public or worker ownership should replace ownership by investors; Profit made from someone else’s work is exploitation; In the long run, a different economic system should replace today’s; The goal is a society without economic classes. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: No one should earn income just from owning something; No one should have to work for an employer; In the end, society should run without a government that forces people to obey. Each of its deciding questions must be answered in its favor. None of its 1 limit or 8 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.07.775",
-     "belief": "Common or public ownership should replace ownership by investors.",
+     "belief": "Common, public or worker ownership should replace ownership by investors.",
      "strength": "full",
      "supported_by": [
       [
@@ -29402,7 +29412,7 @@
    "typical": [
     {
      "id": "ECON.07.777",
-     "belief": "The associated producers",
+     "belief": "Workers should run their own workplaces.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29431,7 +29441,7 @@
     },
     {
      "id": "ECON.07.779",
-     "belief": "Common or public land",
+     "belief": "Most land should be owned by government or held in common.",
      "strength": "full",
      "supported_by": [
       [
@@ -29459,7 +29469,7 @@
     },
     {
      "id": "ECON.07.780",
-     "belief": "Planning by associated producers",
+     "belief": "Producers and communities should decide together how much gets made.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29494,7 +29504,7 @@
     },
     {
      "id": "ECON.07.782",
-     "belief": "By work first, by need later",
+     "belief": "Pay should depend on work during the change to a new economy, and mainly on need afterward.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29537,7 +29547,7 @@
     },
     {
      "id": "ECON.07.783",
-     "belief": "Steeply progressive, as a step in the transition only",
+     "belief": "Income taxes should rise steeply while the economic system is being replaced, but not afterward.",
      "strength": "full",
      "supported_by": [
       [
@@ -29581,7 +29591,7 @@
     },
     {
      "id": "ECON.07.784",
-     "belief": "Unions backed as a means of struggle, not as the final answer",
+     "belief": "Strikes and union action should help bring about economic change.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29607,7 +29617,7 @@
     },
     {
      "id": "ECON.07.791",
-     "belief": "Large-scale industry",
+     "belief": "Large producers should make most goods.",
      "strength": "full",
      "supported_by": [
       [
@@ -29633,7 +29643,7 @@
     },
     {
      "id": "ECON.07.796",
-     "belief": "Critical of religion's public role",
+     "belief": "Religious teaching alone cannot justify a law, and public schools should not teach religious duties.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29668,7 +29678,7 @@
     },
     {
      "id": "ECON.07.SO-03.add1",
-     "belief": "The same legal rights, though not sufficient alone",
+     "belief": "Women and men should have the same legal rights, but that alone is not enough to end inequality.",
      "strength": "full",
      "supported_by": [
       [
@@ -29710,7 +29720,7 @@
     },
     {
      "id": "ECON.07.transition",
-     "belief": "Workers take political power during the change.",
+     "belief": "People should take over the government and use its power to build the new society.",
      "strength": "partial",
      "supported_by": [
       [
@@ -29764,7 +29774,7 @@
    "contradictory": [
     {
      "id": "ECON.07.776",
-     "belief": "Capitalist ownership kept, or investor-owned firms in the end state",
+     "belief": "It is fine for investors who do not work in a business to own it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -29799,7 +29809,7 @@
     },
     {
      "id": "ECON.07.787",
-     "belief": "Profit is a fair return",
+     "belief": "A company’s profit from its workers is fair, even when they have few other choices.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -29825,7 +29835,7 @@
     },
     {
      "id": "ECON.07.793",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -30054,7 +30064,7 @@
     "questions_that_can_count": 15,
     "separate_answers_in_the_smallest_full_match": 13
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Government should own most businesses during the change, and no private investors should remain; A workers’ government should run the country during the change; One movement should lead and hold power during the change; The change should come through a revolution; The goal is a society without economic classes. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Public planners, not private investors, should decide where money goes; Profit made from someone else’s work is exploitation; The government should be taken over and used now, and disappear in the end; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 17 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Government should own most businesses during the change, and no private investors should remain; A workers’ government should run the country during the change; One movement should lead and hold power during the change; Change should come through a break with the constitution; The goal is a society without economic classes. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Public planners, not private investors, should decide where money goes; Profit made from someone else’s work is exploitation; The government should be taken over and used now, and disappear in the end; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 17 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.08.820",
@@ -30359,7 +30369,7 @@
     },
     {
      "id": "ECON.08.845",
-     "belief": "The change should come through a revolution.",
+     "belief": "Change should come through a break with the constitution.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -30502,7 +30512,7 @@
    "typical": [
     {
      "id": "ECON.08.825",
-     "belief": "Common or public land",
+     "belief": "Most land should be owned by government or held in common.",
      "strength": "full",
      "supported_by": [
       [
@@ -30530,7 +30540,7 @@
     },
     {
      "id": "ECON.08.827",
-     "belief": "By work first, by need later",
+     "belief": "Pay should depend on work during the change to a new economy, and mainly on need afterward.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30573,7 +30583,7 @@
     },
     {
      "id": "ECON.08.828",
-     "belief": "State provides nearly all services",
+     "belief": "Government should guarantee medical care and schooling and have public agencies provide them.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30619,7 +30629,7 @@
     },
     {
      "id": "ECON.08.829",
-     "belief": "Government directs production",
+     "belief": "Government should set targets for how much gets made.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30670,7 +30680,7 @@
     },
     {
      "id": "ECON.08.831",
-     "belief": "Off the scale: unions exist but work under party leadership",
+     "belief": "Leaders of the ruling party should be able to overrule a union’s decisions.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30723,7 +30733,7 @@
     },
     {
      "id": "ECON.08.843",
-     "belief": "Few outside limits on the party",
+     "belief": "An independent court should not be able to punish the party that controls the government.",
      "strength": "full",
      "supported_by": [
       [
@@ -30751,7 +30761,7 @@
     },
     {
      "id": "ECON.08.844",
-     "belief": "Restricted when judged hostile",
+     "belief": "Officials should be allowed to stop speakers whose political views they find extreme.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30778,7 +30788,7 @@
     },
     {
      "id": "ECON.08.846",
-     "belief": "Central direction",
+     "belief": "National rules should cover most subjects, and higher levels of government should run public services.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30816,7 +30826,7 @@
     },
     {
      "id": "ECON.08.847",
-     "belief": "Kept out of public life, often repressed",
+     "belief": "Citizens should not be free to argue for laws from religion, and religious teaching alone cannot justify one.",
      "strength": "partial",
      "supported_by": [
       [
@@ -30862,7 +30872,7 @@
    "contradictory": [
     {
      "id": "ECON.08.837",
-     "belief": "Rejecting a transitional workers' state",
+     "belief": "A workers’ government should not rule without facing elections, even while the economy is being changed.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -30897,7 +30907,7 @@
     },
     {
      "id": "ECON.08.840",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -30923,7 +30933,7 @@
     },
     {
      "id": "ECON.08.842",
-     "belief": "Rejecting vanguard leadership",
+     "belief": "A movement that changes the system should have no special power while the new one is set up.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -31328,7 +31338,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 13
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Most businesses should belong to the people or families who run them; Most people should own something they can earn a living from. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Very large companies should be broken up so that small ones can survive; Most people should be able to live without a paycheck from an employer; Small, local producers should make most goods; A job should go to the most local level that can do it. As a tradition it must also have enough of its common beliefs supported. None of its 2 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Most businesses should belong to the people or families who run them; Most people should own something they can earn a living from. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Very large companies should be broken up, even when they face strong competition; Most people should be able to live without a paycheck from an employer; Small, local producers should make most goods; A job should be done by the most local level that can do it. As a tradition it must also have enough of its common beliefs supported. None of its 2 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.09.870",
@@ -31393,7 +31403,7 @@
     },
     {
      "id": "ECON.09.884",
-     "belief": "Very large companies should be broken up so that small ones can survive.",
+     "belief": "Very large companies should be broken up, even when they face strong competition.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31500,7 +31510,7 @@
     },
     {
      "id": "ECON.09.893",
-     "belief": "A job should go to the most local level that can do it.",
+     "belief": "A job should be done by the most local level that can do it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -31531,7 +31541,7 @@
    "typical": [
     {
      "id": "ECON.09.874",
-     "belief": "The owner who works there; workers together in larger firms",
+     "belief": "Owner-run businesses are welcome, and workers should have the final say in large companies.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31563,7 +31573,7 @@
     },
     {
      "id": "ECON.09.875",
-     "belief": "Local and co-operative credit; dislike of high finance",
+     "belief": "Credit unions and cooperative banks should play a big part in funding businesses.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31599,7 +31609,7 @@
     },
     {
      "id": "ECON.09.876",
-     "belief": "Owners who work keep it; suspicion of usury and absentee profit",
+     "belief": "Most profit should go to owners who work in the business, and lenders should not charge whatever they like.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31655,7 +31665,7 @@
     },
     {
      "id": "ECON.09.878",
-     "belief": "Private family land, widely spread",
+     "belief": "Most families should own property they can earn a living from, and most land should be privately owned.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31690,7 +31700,7 @@
     },
     {
      "id": "ECON.09.879",
-     "belief": "Rightful but with social duties",
+     "belief": "Owners of businesses should have duties to the people who work or live around them.",
      "strength": "full",
      "supported_by": [
       [
@@ -31733,7 +31743,7 @@
     },
     {
      "id": "ECON.09.880",
-     "belief": "Markets, limited by guilds and rules; how limited is disputed",
+     "belief": "Markets should decide most of what gets made, within rules set by government.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31776,7 +31786,7 @@
     },
     {
      "id": "ECON.09.881",
-     "belief": "Spread ownership rather than equal wealth",
+     "belief": "Policy should help most families own property they can earn a living from, not make wealth nearly equal.",
      "strength": "full",
      "supported_by": [
       [
@@ -31844,7 +31854,7 @@
     },
     {
      "id": "ECON.09.882",
-     "belief": "Family, parish and local bodies first",
+     "belief": "Families and charities should be the first to help someone too disabled to work.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31882,7 +31892,7 @@
     },
     {
      "id": "ECON.09.885",
-     "belief": "Heavier on large holdings",
+     "belief": "Large fortunes or estates should be taxed.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31933,7 +31943,7 @@
     },
     {
      "id": "ECON.09.896",
-     "belief": "In stages",
+     "belief": "Major changes should be phased in over several years.",
      "strength": "partial",
      "supported_by": [
       [
@@ -31975,7 +31985,7 @@
     },
     {
      "id": "ECON.09.897",
-     "belief": "Replace concentrated capitalism",
+     "belief": "The economic system needs major change in the long run.",
      "strength": "partial",
      "supported_by": [
       [
@@ -32003,7 +32013,7 @@
     },
     {
      "id": "ECON.09.lighter",
-     "belief": "Taxes and charges should favor small owners over large ones.",
+     "belief": "Small businesses should pay lower fees than large ones to meet the same rules.",
      "strength": "partial",
      "supported_by": [
       [
@@ -32039,7 +32049,7 @@
    "contradictory": [
     {
      "id": "ECON.09.872",
-     "belief": "Investor ownership in few hands as the main form",
+     "belief": "Investors and other owners who do not work in a business should own most of the economy.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -32080,7 +32090,7 @@
     },
     {
      "id": "ECON.09.873",
-     "belief": "State or common title to the bulk of property. Member-owned co-ops are private and do not count",
+     "belief": "Most of the economy should belong to government, a community trust or everyone in common.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -32778,7 +32788,7 @@
    "typical": [
     {
      "id": "ECON.10.922",
-     "belief": "Decided by communes and federations",
+     "belief": "Local communities, not banks or investors, should decide which new businesses get funding.",
      "strength": "full",
      "supported_by": [
       [
@@ -32832,7 +32842,7 @@
     },
     {
      "id": "ECON.10.941",
-     "belief": "Local self-management can substitute for centralized command",
+     "belief": "Towns should make their main decisions at open meetings where every adult resident can vote.",
      "strength": "full",
      "supported_by": [
       [
@@ -32862,7 +32872,7 @@
    "contradictory": [
     {
      "id": "ECON.10.920",
-     "belief": "Investor ownership or private title to the bulk",
+     "belief": "It is fine for businesses to be privately owned.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -32907,7 +32917,7 @@
     },
     {
      "id": "ECON.10.929",
-     "belief": "Pay by work as the final rule",
+     "belief": "People who do or earn the most through their own work should receive the most.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -32934,7 +32944,7 @@
     },
     {
      "id": "ECON.10.935",
-     "belief": "A state used on the way",
+     "belief": "Government power should be used to bring about the change to a new society.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -32969,7 +32979,7 @@
     },
     {
      "id": "ECON.10.938",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -33288,7 +33298,7 @@
     "questions_that_can_count": 16,
     "separate_answers_in_the_smallest_full_match": 7
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Workplaces should be owned in common and used by the workers’ own associations; Workers should run their own workplaces; What people receive should depend on the work they do; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The people who do the work should share what it earns; Land should be held in common and used by those who work it; Profit made from someone else’s work is exploitation; Workers should bring about the change themselves, through strikes and by taking over workplaces; Local groups should work together in free federations; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 11 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Workplaces should be owned in common and used by the workers’ own associations; Workers should run their own workplaces; What people receive should depend on the work they do; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The people who do the work should share what it earns; Land should be held in common; Profit made from someone else’s work is exploitation; Workers should bring about the change themselves, through strikes and by taking over workplaces; Local groups should work together in free federations; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 11 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.11.965",
@@ -33444,7 +33454,7 @@
     },
     {
      "id": "ECON.11.970",
-     "belief": "Land should be held in common and used by those who work it.",
+     "belief": "Land should be held in common.",
      "strength": "partial",
      "supported_by": [
       [
@@ -33715,7 +33725,7 @@
    "typical": [
     {
      "id": "ECON.11.971",
-     "belief": "Association; whether associations trade in markets is not stated",
+     "belief": "Producers and communities should decide together how much gets made.",
      "strength": "partial",
      "supported_by": [
       [
@@ -33813,7 +33823,7 @@
    "contradictory": [
     {
      "id": "ECON.11.967",
-     "belief": "Investor ownership or private title to the bulk",
+     "belief": "It is fine for businesses to be privately owned.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -33858,7 +33868,7 @@
     },
     {
      "id": "ECON.11.979",
-     "belief": "A workers' state on the way",
+     "belief": "People should take over the government and use its power to bring about the new society.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -33908,7 +33918,7 @@
     },
     {
      "id": "ECON.11.981",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -34245,7 +34255,7 @@
     "questions_that_can_count": 10,
     "separate_answers_in_the_smallest_full_match": 13
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should belong to the people who run them, with worker-owned firms where more hands are needed; Lenders should charge only enough to cover their costs; Income should come from work, not from owning alone; Free producers should trade with each other at market prices; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Workers should run their own workplaces; People should receive what their own work earns; Profit made from someone else’s work is exploitation. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should belong to the people who run them, with worker-owned firms where more hands are needed; Lenders should charge only enough to cover their costs; Income should come from work, not from owning alone; Market prices should be the main way to decide what gets made; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Workers should run their own workplaces; People should receive what their own work earns; Profit made from someone else’s work is exploitation. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.12.1004",
@@ -34432,7 +34442,7 @@
     },
     {
      "id": "ECON.12.1014",
-     "belief": "Free producers should trade with each other at market prices.",
+     "belief": "Market prices should be the main way to decide what gets made.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34548,7 +34558,7 @@
    "typical": [
     {
      "id": "ECON.12.1011",
-     "belief": "Ownership spread among producers",
+     "belief": "Policy should aim for most families to own property they can earn a living from.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34604,7 +34614,7 @@
     },
     {
      "id": "ECON.12.1013",
-     "belief": "Only possession and use are rightful",
+     "belief": "Investor ownership should be banned, and property should belong to people who use it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34674,7 +34684,7 @@
     },
     {
      "id": "ECON.12.1017",
-     "belief": "Mutual societies",
+     "belief": "Mutual-aid groups and community organizations should make sure people get medical care and schooling.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34701,7 +34711,7 @@
     },
     {
      "id": "ECON.12.1018",
-     "belief": "Remove state privileges",
+     "belief": "Government should let any company that meets its standards compete.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34756,7 +34766,7 @@
     },
     {
      "id": "ECON.12.1022",
-     "belief": "Building alternatives such as mutual banks and worker companies",
+     "belief": "People should bring about change by building alternatives to existing institutions.",
      "strength": "full",
      "supported_by": [
       [
@@ -34806,7 +34816,7 @@
     },
     {
      "id": "ECON.12.1026",
-     "belief": "Peaceful",
+     "belief": "It is wrong to use violence to advance a political cause when no one is under attack.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34877,7 +34887,7 @@
     },
     {
      "id": "ECON.12.1029",
-     "belief": "Replace",
+     "belief": "In the long run, a different economic system should replace today’s.",
      "strength": "full",
      "supported_by": [
       [
@@ -34907,7 +34917,7 @@
    "contradictory": [
     {
      "id": "ECON.12.1005",
-     "belief": "Investor ownership as an accepted form",
+     "belief": "It is fine for investors who do not work in a business to own it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -34934,7 +34944,7 @@
     },
     {
      "id": "ECON.12.1006",
-     "belief": "Community title, or a ban on individual producers",
+     "belief": "Most businesses should not belong to the people who run them.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -34980,7 +34990,7 @@
     },
     {
      "id": "ECON.12.1010",
-     "belief": "Rent, interest or profit from owning alone",
+     "belief": "It is fine for people to earn income from owning or lending, not only from working.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -35030,7 +35040,7 @@
     },
     {
      "id": "ECON.12.1025",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -35056,7 +35066,7 @@
     },
     {
      "id": "ECON.12.transition",
-     "belief": "A workers' state on the way",
+     "belief": "People should take over the government and use its power to bring about the new society.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -35398,7 +35408,7 @@
     "questions_that_can_count": 23,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Land can become fully private through first use or claim; Market prices should be the main way to decide what gets made; Private businesses and voluntary groups should provide every service; Government should not be allowed to make people pay taxes; No government has a right to rule. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law should allow any kind of business ownership that people choose freely; Profit belongs to the owners, including those who do not work there; Government should not try to change who ends up with how much; Government should not regulate business at all; Government should have no role in the country’s industries; Force is wrong except against force or fraud. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 14 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Land can become fully private through first use or claim; Market prices should be the main way to decide what gets made; Private businesses and voluntary groups should provide every service; Government should not be allowed to make people pay taxes; No government has a right to rule people who never agreed to it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law should allow any kind of business ownership that people choose freely; Profit belongs to the owners, including those who do not work there; Government should not try to change who ends up with how much; Government should not regulate business at all; Government should have no role in the country’s industries; Force is wrong except against force or fraud. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 14 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.13.1051",
@@ -35946,7 +35956,7 @@
     },
     {
      "id": "ECON.13.1073",
-     "belief": "No government has a right to rule.",
+     "belief": "No government has a right to rule people who never agreed to it.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -36051,7 +36061,7 @@
    "typical": [
     {
      "id": "ECON.13.1055",
-     "belief": "Private investors and free banking",
+     "belief": "Private lenders should be largely free to act on their own terms.",
      "strength": "partial",
      "supported_by": [
       [
@@ -36102,7 +36112,7 @@
     },
     {
      "id": "ECON.13.1057",
-     "belief": "No limit if gained justly",
+     "belief": "There should be no limit on how much business one person can fairly own, even if it brings great power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -36162,7 +36172,7 @@
     },
     {
      "id": "ECON.13.1062",
-     "belief": "Market income and gifts",
+     "belief": "What people earn in the market should decide who gets more, including income from property.",
      "strength": "partial",
      "supported_by": [
       [
@@ -36218,7 +36228,7 @@
     },
     {
      "id": "ECON.13.1070",
-     "belief": "Individual contracts; unions as voluntary bodies",
+     "belief": "Workers should be free to form unions, but a worker’s own contract should come first.",
      "strength": "partial",
      "supported_by": [
       [
@@ -36273,7 +36283,7 @@
     },
     {
      "id": "ECON.13.1071",
-     "belief": "Profit is a fair return",
+     "belief": "A company’s profit from its workers is fair, even when they have few other choices.",
      "strength": "full",
      "supported_by": [
       [
@@ -36299,7 +36309,7 @@
     },
     {
      "id": "ECON.13.1072",
-     "belief": "Working for wages is normal",
+     "belief": "It is normal for most people to depend on a paycheck from an employer.",
      "strength": "full",
      "supported_by": [
       [
@@ -36329,7 +36339,7 @@
    "contradictory": [
     {
      "id": "ECON.13.1053",
-     "belief": "Public title or compulsory common title",
+     "belief": "It is fine for government to own businesses.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -36380,7 +36390,7 @@
     },
     {
      "id": "ECON.13.1061",
-     "belief": "Non-market allocation as a rule, or bans on voluntary ownership forms",
+     "belief": "Production should follow a plan, not market prices alone.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -36415,7 +36425,7 @@
     },
     {
      "id": "ECON.13.1074",
-     "belief": "Accepting a state",
+     "belief": "Even in an ideal society, there should be a government that can make people follow its laws.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -37119,7 +37129,7 @@
    "typical": [
     {
      "id": "ECON.14.1099",
-     "belief": "Workers",
+     "belief": "The people who do the work should share what it earns.",
      "strength": "full",
      "supported_by": [
       [
@@ -37149,7 +37159,7 @@
     },
     {
      "id": "ECON.14.1100",
-     "belief": "Federations of unions coordinate; how firms trade is not stated",
+     "belief": "Unions should run their industries, and producers and communities should agree on how much to make.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37208,7 +37218,7 @@
     },
     {
      "id": "ECON.14.1107",
-     "belief": "Parliamentary politics rejected as a route",
+     "belief": "Elections and constitutional amendments are not the way to get the system I want.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37297,7 +37307,7 @@
    "contradictory": [
     {
      "id": "ECON.14.1098",
-     "belief": "Industry managed by the state",
+     "belief": "Government should have the final say over major decisions at large companies.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -37605,7 +37615,7 @@
    "typical": [
     {
      "id": "ECON.15.1129",
-     "belief": "Private",
+     "belief": "Most businesses should be privately owned.",
      "strength": "full",
      "supported_by": [
       [
@@ -37639,7 +37649,7 @@
     },
     {
      "id": "ECON.15.1130",
-     "belief": "Owners keep returns on capital and improvements",
+     "belief": "Profit belongs to the owners, including those who do not work there.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37680,7 +37690,7 @@
     },
     {
      "id": "ECON.15.1134",
-     "belief": "Labour gives title to things made; nobody made land",
+     "belief": "Everyone has an equal right to natural resources, but people own what they make, buy or are given.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37758,7 +37768,7 @@
     },
     {
      "id": "ECON.15.1137",
-     "belief": "Light",
+     "belief": "Government should regulate business lightly, if at all.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37785,7 +37795,7 @@
     },
     {
      "id": "ECON.15.1138",
-     "belief": "Public ownership or control of natural monopolies",
+     "belief": "Government should own essential utilities or limit the prices they charge.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37848,7 +37858,7 @@
     },
     {
      "id": "ECON.15.1143",
-     "belief": "Working for wages is normal",
+     "belief": "It is normal for most people to depend on a paycheck from an employer.",
      "strength": "full",
      "supported_by": [
       [
@@ -37876,7 +37886,7 @@
     },
     {
      "id": "ECON.15.1144",
-     "belief": "Elected government, by tax law",
+     "belief": "Change should come through elected representatives who pass laws.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37920,7 +37930,7 @@
    "contradictory": [
     {
      "id": "ECON.15.1133",
-     "belief": "Private capture of land rent",
+     "belief": "Landowners should keep the rent their land earns, even when the community raises its value.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -38091,7 +38101,7 @@
     "questions_that_can_count": 15,
     "separate_answers_in_the_smallest_full_match": 10
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should be privately owned; Market prices should be the main way to decide what gets made; The same general rules should apply to every business; Government must stop companies from gaining too much control of a market; Government should keep prices stable and its borrowing limited. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owners keep the profit and must also pay for the losses; Government should be strong but limited; Basic rules of fair competition belong in the constitution. As a tradition it must also have enough of its common beliefs supported. None of its 4 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should be privately owned; Market prices should be the main way to decide what gets made; The same general rules should apply to every business; Government should stop companies from gaining too much control of a market; Government should keep prices stable and its borrowing limited. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owners keep the profit and must also pay for the losses; Government should do no more than it does today; Basic rules of fair competition belong in the constitution. As a tradition it must also have enough of its common beliefs supported. None of its 4 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.16.1162",
@@ -38297,7 +38307,7 @@
     },
     {
      "id": "ECON.16.1171",
-     "belief": "Government must stop companies from gaining too much control of a market.",
+     "belief": "Government should stop companies from gaining too much control of a market.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -38444,7 +38454,7 @@
     },
     {
      "id": "ECON.16.1175",
-     "belief": "Government should be strong but limited.",
+     "belief": "Government should do no more than it does today.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -38504,7 +38514,7 @@
    "typical": [
     {
      "id": "ECON.16.1164",
-     "belief": "Economic power should be dispersed",
+     "belief": "Government should limit ownership when it gives a few people too much power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -38548,7 +38558,7 @@
     },
     {
      "id": "ECON.16.1174",
-     "belief": "Open markets",
+     "belief": "Trade with other countries should be open in most cases.",
      "strength": "partial",
      "supported_by": [
       [
@@ -38578,7 +38588,7 @@
    "contradictory": [
     {
      "id": "ECON.16.1166",
-     "belief": "Central planning",
+     "belief": "Government production targets should be the main way to decide what gets made.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -38613,7 +38623,7 @@
     },
     {
      "id": "ECON.16.1172",
-     "belief": "Laissez-faire toward market power",
+     "belief": "Government should never block a merger or break up a company that controls a market.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -38858,7 +38868,7 @@
     "questions_that_can_count": 11,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Market prices should be the main way to decide what gets made; Government should open chances for everyone, not make results equal; People who get public help should do something in return, such as look for work. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government should pay for main services, and private and nonprofit groups may provide them; Government should help all industries with training, research and roads; Any serious party should be able to compete for power on equal terms. Each of its deciding questions must be answered in its favor. None of its 6 limits or 13 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Market prices should be the main way to decide what gets made; Government should open chances for everyone, not make results equal; People who get public help should do something in return, such as look for work. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: When government pays for medical care, businesses and nonprofits should be allowed to provide it; Government should help all industries with training, research and roads; Any serious party should be able to compete for power. Each of its deciding questions must be answered in its favor. None of its 6 limits or 13 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.17.1197",
@@ -38983,7 +38993,7 @@
     },
     {
      "id": "ECON.17.1199",
-     "belief": "Government should pay for main services, and private and nonprofit groups may provide them.",
+     "belief": "When government pays for medical care, businesses and nonprofits should be allowed to provide it.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -39095,7 +39105,7 @@
     },
     {
      "id": "ECON.17.1210",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -39126,7 +39136,7 @@
    "typical": [
     {
      "id": "ECON.17.1195",
-     "belief": "Private",
+     "belief": "Most businesses should be privately owned.",
      "strength": "full",
      "supported_by": [
       [
@@ -39160,7 +39170,7 @@
     },
     {
      "id": "ECON.17.1201",
-     "belief": "Moderate; flexible for business",
+     "belief": "Government should make businesses stop causing harm but should not set their pay or fees.",
      "strength": "partial",
      "supported_by": [
       [
@@ -39188,7 +39198,7 @@
     },
     {
      "id": "ECON.17.1205",
-     "belief": "Budget discipline",
+     "belief": "There should be a firm limit on federal borrowing outside of emergencies.",
      "strength": "full",
      "supported_by": [
       [
@@ -39242,7 +39252,7 @@
     },
     {
      "id": "ECON.17.1207",
-     "belief": "Unions free, with legal minimum standards; no return to earlier powers",
+     "belief": "The law should guarantee that workers can join a union without being punished for it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -39282,7 +39292,7 @@
     },
     {
      "id": "ECON.17.1209",
-     "belief": "Elected government",
+     "belief": "People who want economic change should keep trying to win elections and pass laws.",
      "strength": "full",
      "supported_by": [
       [
@@ -39313,7 +39323,7 @@
    "contradictory": [
     {
      "id": "ECON.17.1196",
-     "belief": "Lasting state control of the economy",
+     "belief": "Government should own most of the economy.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -39354,7 +39364,7 @@
     },
     {
      "id": "ECON.17.1202",
-     "belief": "Unregulated market-first policy",
+     "belief": "Government should do no more about business than enforce contracts, protect property and punish fraud.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -39738,7 +39748,7 @@
     "questions_that_can_count": 10,
     "separate_answers_in_the_smallest_full_match": 15
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Protecting the environment is a main goal of politics; Government should narrow the gap between rich and poor; Voters should decide more policy questions themselves. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 9 limits or 7 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Protecting the environment is a main goal of politics; Government should narrow the gap between rich and poor; Voters should decide more policy questions themselves. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious economic cost. As a tradition it must also have enough of its common beliefs supported. None of its 9 limits or 7 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.01.209",
@@ -39772,7 +39782,7 @@
     },
     {
      "id": "OUT.01.210",
-     "belief": "Protecting nature is worth a serious cost to my own household.",
+     "belief": "Protecting nature is worth a serious economic cost.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -39924,7 +39934,7 @@
    "typical": [
     {
      "id": "OUT.01.213",
-     "belief": "Peaceful",
+     "belief": "It is wrong to use violence to advance a political cause when no one is under attack.",
      "strength": "partial",
      "supported_by": [
       [
@@ -39945,7 +39955,7 @@
     },
     {
      "id": "OUT.01.215",
-     "belief": "High caution (precautionary principle)",
+     "belief": "New technologies should come into wide use only with evidence that they are safe.",
      "strength": "full",
      "supported_by": [
       [
@@ -39971,7 +39981,7 @@
     },
     {
      "id": "OUT.01.216",
-     "belief": "Opposed",
+     "belief": "The United States should move away from nuclear power.",
      "strength": "full",
      "supported_by": [
       [
@@ -40022,7 +40032,7 @@
     },
     {
      "id": "OUT.01.218",
-     "belief": "Opposed for commercial crops",
+     "belief": "Farms should not grow genetically modified food crops for sale.",
      "strength": "full",
      "supported_by": [
       [
@@ -40049,7 +40059,7 @@
     },
     {
      "id": "OUT.01.221",
-     "belief": "Wary, especially of full use",
+     "belief": "Countries should not release particles into the sky to cool the planet.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40076,7 +40086,7 @@
     },
     {
      "id": "OUT.01.222",
-     "belief": "Rules, public investment and community management preferred; pricing permitted",
+     "belief": "Pollution should be controlled through legal limits, fees, public spending and rules made by local users.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40159,7 +40169,7 @@
     },
     {
      "id": "OUT.01.223",
-     "belief": "Living things or ecosystems count for their own sake",
+     "belief": "Nature has moral value of its own, apart from its usefulness to people.",
      "strength": "full",
      "supported_by": [
       [
@@ -40233,7 +40243,7 @@
     },
     {
      "id": "OUT.01.228",
-     "belief": "Live lightly within natural limits; protect habitats",
+     "belief": "People should live lightly everywhere, in ways that suit the local land.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40259,7 +40269,7 @@
     },
     {
      "id": "OUT.01.231",
-     "belief": "Active state on welfare and environment",
+     "belief": "Government should guarantee medical care and schooling and take the lead in protecting the environment.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40292,7 +40302,7 @@
     },
     {
      "id": "OUT.01.233",
-     "belief": "Prefer local",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "full",
      "supported_by": [
       [
@@ -40320,7 +40330,7 @@
     },
     {
      "id": "OUT.01.235",
-     "belief": "Open and rights-based",
+     "belief": "The country should not be free to turn away everyone who wants to settle here.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40396,7 +40406,7 @@
     },
     {
      "id": "OUT.01.237",
-     "belief": "Supports treaties and international bodies",
+     "belief": "Countries should follow joint decisions they agreed to accept, and an international court should settle treaty disputes.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40420,7 +40430,7 @@
     },
     {
      "id": "OUT.01.SO-01.add1",
-     "belief": "On request",
+     "belief": "Abortion should be legal for any reason, at least up to a certain point in pregnancy.",
      "strength": "full",
      "supported_by": [
       [
@@ -40449,7 +40459,7 @@
     },
     {
      "id": "OUT.01.SO-03.add1",
-     "belief": "The same legal rights",
+     "belief": "Women and men should have the same legal rights in every area.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40475,7 +40485,7 @@
     },
     {
      "id": "OUT.01.SO-06.add1",
-     "belief": "Recognition on easy terms, often self-declaration",
+     "belief": "Adults should be able to change the sex or gender on their ID by signing a statement.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40515,7 +40525,7 @@
     },
     {
      "id": "OUT.01.SO-08.add1.capital",
-     "belief": "death penalty rejected",
+     "belief": "The death penalty should be abolished.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40543,7 +40553,7 @@
     },
     {
      "id": "OUT.01.SO-10.add1",
-     "belief": "Decriminalised use and regulated cannabis",
+     "belief": "Marijuana sales should be legal under special rules, and having a small amount of drugs should not be a crime.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40602,7 +40612,7 @@
     },
     {
      "id": "OUT.01.fossil",
-     "belief": "Replace coal power with renewables, even when that costs more.",
+     "belief": "Coal power should be replaced with renewables, even when that costs more.",
      "strength": "partial",
      "supported_by": [
       [
@@ -40657,7 +40667,7 @@
    "contradictory": [
     {
      "id": "OUT.01.242",
-     "belief": "Ecology is a minor issue",
+     "belief": "Protecting the environment matters little to my politics.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -41028,7 +41038,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 4
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Living things, species and ecosystems count for their own sake; People may harm nature only for something vital. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Economic growth should not be a goal. None of its 1 limit or 3 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Living things, species and ecosystems count for their own sake; People may harm nature only for something vital. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Economic growth should not be a goal for its own sake. None of its 1 limit or 3 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.02.263",
@@ -41122,7 +41132,7 @@
     },
     {
      "id": "OUT.02.266",
-     "belief": "Economic growth should not be a goal.",
+     "belief": "Economic growth should not be a goal for its own sake.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41170,7 +41180,7 @@
    "typical": [
     {
      "id": "OUT.02.267",
-     "belief": "Owed to nature itself; the deeper ground varies by person",
+     "belief": "We owe a duty of care to nature itself.",
      "strength": "full",
      "supported_by": [
       [
@@ -41207,7 +41217,7 @@
     },
     {
      "id": "OUT.02.268",
-     "belief": "Very high; extinction is often a line not to be crossed",
+     "belief": "Protecting nature is worth a large economic loss, and no profit justifies wiping out a species.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41267,7 +41277,7 @@
     },
     {
      "id": "OUT.02.270",
-     "belief": "Live lightly; keep large wild areas free from use",
+     "belief": "Wild land should not be built on, and people should leave nature alone or live lightly on it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41300,7 +41310,7 @@
     },
     {
      "id": "OUT.02.271",
-     "belief": "High caution (precautionary principle)",
+     "belief": "New technologies should come into wide use only with evidence that they are safe.",
      "strength": "full",
      "supported_by": [
       [
@@ -41326,7 +41336,7 @@
     },
     {
      "id": "OUT.02.272",
-     "belief": "Opposed",
+     "belief": "The United States should not build new nuclear power plants.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41361,7 +41371,7 @@
     },
     {
      "id": "OUT.02.273",
-     "belief": "Opposed for commercial crops",
+     "belief": "Farms should not grow genetically modified food crops for sale.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41388,7 +41398,7 @@
     },
     {
      "id": "OUT.02.275",
-     "belief": "Wary, especially of full use",
+     "belief": "Countries should not release particles into the sky to cool the planet.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41415,7 +41425,7 @@
     },
     {
      "id": "OUT.02.278",
-     "belief": "Prefer local",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41445,7 +41455,7 @@
    "contradictory": [
     {
      "id": "OUT.02.283",
-     "belief": "Nature matters only for human benefit",
+     "belief": "Only human beings have moral value in their own right.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -41491,7 +41501,7 @@
     },
     {
      "id": "OUT.02.284",
-     "belief": "An ever-rising material standard as society's aim",
+     "belief": "Wealthy countries should keep producing more, and economic growth is good in itself.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -41640,7 +41650,7 @@
     "questions_that_can_count": 9,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; In the long run, a different economic system should replace today’s; The economy should meet needs within nature’s limits, not produce more for its own sake; Protecting the environment is a main goal of politics. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 5 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; In the long run, a different economic system should replace today’s; The economy should meet needs within nature’s limits, not produce more for its own sake; Protecting the environment is a main goal of politics. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious economic cost. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 5 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.03.303",
@@ -41816,7 +41826,7 @@
     },
     {
      "id": "OUT.03.309",
-     "belief": "Protecting nature is worth a serious cost to my own household.",
+     "belief": "Protecting nature is worth a serious economic cost.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -41872,7 +41882,7 @@
    "typical": [
     {
      "id": "OUT.03.311",
-     "belief": "Strong redistribution",
+     "belief": "Government should narrow the gaps in both income and wealth between rich and poor.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41922,7 +41932,7 @@
     },
     {
      "id": "OUT.03.313",
-     "belief": "Public investment and rules preferred; tradable permits distrusted; property rights opposed as the main tool",
+     "belief": "Government should limit pollution and spend on cleanup, but companies should not trade permits to pollute.",
      "strength": "partial",
      "supported_by": [
       [
@@ -41990,7 +42000,7 @@
     },
     {
      "id": "OUT.03.315",
-     "belief": "Owed to people now and in future",
+     "belief": "We owe care for nature to people alive today and to future generations.",
      "strength": "full",
      "supported_by": [
       [
@@ -42033,7 +42043,7 @@
     },
     {
      "id": "OUT.03.316",
-     "belief": "Shared, planned care for land and commons",
+     "belief": "Land should be used at a pace that can last, and local users should help set the rules.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42067,7 +42077,7 @@
     },
     {
      "id": "OUT.03.318",
-     "belief": "High caution (precautionary principle)",
+     "belief": "New technologies should come into wide use only with evidence that they are safe.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42093,7 +42103,7 @@
     },
     {
      "id": "OUT.03.319",
-     "belief": "Opposed",
+     "belief": "The United States should not build new nuclear power plants.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42128,7 +42138,7 @@
     },
     {
      "id": "OUT.03.321",
-     "belief": "Opposed for commercial crops",
+     "belief": "Farms should not grow genetically modified food crops for sale.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42155,7 +42165,7 @@
     },
     {
      "id": "OUT.03.323",
-     "belief": "Wary, especially of full use",
+     "belief": "Countries should not release particles into the sky to cool the planet.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42182,7 +42192,7 @@
     },
     {
      "id": "OUT.03.325",
-     "belief": "Critical of free trade; the global North owes the South",
+     "belief": "We have a duty to help end discrimination abroad, and imports made in harmful ways should be taxed or limited.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42272,7 +42282,7 @@
     },
     {
      "id": "OUT.03.fossil",
-     "belief": "Replace coal power with renewables, even when that costs more.",
+     "belief": "Coal power should be replaced with renewables, even when that costs more.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -42301,7 +42311,7 @@
    "contradictory": [
     {
      "id": "OUT.03.332",
-     "belief": "Investor ownership as the main form in the end state",
+     "belief": "Investors and other owners who do not work in a business should own most of the economy.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -42588,7 +42598,7 @@
     "questions_that_can_count": 3,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Farms, cities and power plants should use less land, to leave more for nature; Prosperity should keep growing, above all in poorer countries. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Cleaner technology should be a priority for protecting nature. None of its 2 limits or 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Farms, cities and power plants should use less land, to leave more for nature; Raising living standards in poorer countries should be a major goal. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Cleaner technology should be a priority for protecting nature. None of its 2 limits or 1 rule-out may apply.",
    "defining": [
     {
      "id": "OUT.04.352",
@@ -42624,7 +42634,7 @@
     },
     {
      "id": "OUT.04.353",
-     "belief": "Prosperity should keep growing, above all in poorer countries.",
+     "belief": "Raising living standards in poorer countries should be a major goal.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42709,7 +42719,7 @@
    "typical": [
     {
      "id": "OUT.04.355",
-     "belief": "Middle: protection is a real aim, but routes that raise prosperity are preferred to sacrifice",
+     "belief": "The country should accept some economic loss to protect nature, but only when the benefits outweigh the cost.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42736,7 +42746,7 @@
     },
     {
      "id": "OUT.04.356",
-     "belief": "Preferred",
+     "belief": "The United States should build new nuclear power plants.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42771,7 +42781,7 @@
     },
     {
      "id": "OUT.04.358",
-     "belief": "Preferred or permitted",
+     "belief": "It is good for farms to grow genetically modified food crops for sale.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42797,7 +42807,7 @@
     },
     {
      "id": "OUT.04.361",
-     "belief": "Public investment in innovation preferred; pricing and rules permitted; markets alone are not enough",
+     "belief": "Government should spend on cleaner technology to protect the environment and may charge factories that pollute.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42853,7 +42863,7 @@
     },
     {
      "id": "OUT.04.363",
-     "belief": "Middle to low caution; count the harm of not using a technology",
+     "belief": "New technologies should not have to be proven safe before they come into wide use.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42880,7 +42890,7 @@
     },
     {
      "id": "OUT.04.364",
-     "belief": "Mainly human-centred, including spiritual and aesthetic reasons",
+     "belief": "Nature matters mainly because of what it means for people.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42915,7 +42925,7 @@
     },
     {
      "id": "OUT.04.366",
-     "belief": "Human needs come first; sparing land is meant to avoid the conflict",
+     "belief": "Filling in a wetland can be justified by everyday needs such as housing or power.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42942,7 +42952,7 @@
     },
     {
      "id": "OUT.04.367",
-     "belief": "A major aim beside human development",
+     "belief": "Protecting the environment matters in politics, but it is not the single most important goal.",
      "strength": "partial",
      "supported_by": [
       [
@@ -42972,7 +42982,7 @@
    "contradictory": [
     {
      "id": "OUT.04.373",
-     "belief": "Degrowth as the goal",
+     "belief": "Wealthy countries should produce less for good, now or after a period of change.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -43207,7 +43217,7 @@
    "typical": [
     {
      "id": "OUT.05.396",
-     "belief": "Mainly human-centred, including spiritual and aesthetic reasons",
+     "belief": "Nature matters mainly because of what it means for people.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43242,7 +43252,7 @@
     },
     {
      "id": "OUT.05.398",
-     "belief": "Middle: accept limits on use now to keep use going",
+     "belief": "Land should be used at a pace that can last, and protecting nature must be worth its cost.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43275,7 +43285,7 @@
     },
     {
      "id": "OUT.05.399",
-     "belief": "Public management, permits and limits preferred; private reserves permitted",
+     "belief": "Government rules and limits on pollution should be the main way to protect the environment.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43317,7 +43327,7 @@
     },
     {
      "id": "OUT.05.401",
-     "belief": "An important concern inside another outlook",
+     "belief": "Protecting the environment matters, alongside many other issues.",
      "strength": "full",
      "supported_by": [
       [
@@ -43347,7 +43357,7 @@
    "contradictory": [
     {
      "id": "OUT.05.409",
-     "belief": "Free use with no care for renewal",
+     "belief": "People should be able to use public forests however they want, including for logging and building.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -43642,7 +43652,7 @@
     },
     {
      "id": "OUT.06.431",
-     "belief": "Middle, higher for cherished landscapes",
+     "belief": "The country should accept some economic loss to protect nature, but only when the benefits outweigh the cost.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43668,7 +43678,7 @@
     },
     {
      "id": "OUT.06.435",
-     "belief": "Wise use, and keeping cherished landscapes",
+     "belief": "Land is for use, at a pace that can last.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43694,7 +43704,7 @@
     },
     {
      "id": "OUT.06.436",
-     "belief": "Growth accepted, but not above home and beauty",
+     "belief": "Wealthy countries should produce more, but growth counts only when it makes people’s lives better.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43726,7 +43736,7 @@
     },
     {
      "id": "OUT.06.437",
-     "belief": "Permitted or preferred",
+     "belief": "The United States should build new nuclear power plants.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43752,7 +43762,7 @@
     },
     {
      "id": "OUT.06.440",
-     "belief": "Prefer local",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "partial",
      "supported_by": [
       [
@@ -43780,7 +43790,7 @@
     },
     {
      "id": "OUT.06.443",
-     "belief": "Small, correctable steps",
+     "belief": "Big changes should come in small steps that can be checked and undone.",
      "strength": "full",
      "supported_by": [
       [
@@ -43820,7 +43830,7 @@
     },
     {
      "id": "OUT.06.446",
-     "belief": "Low to middle: start from what exists, recover some lost practices",
+     "belief": "Society should build on what it has now, without going back entirely to an earlier way of life.",
      "strength": "full",
      "supported_by": [
       [
@@ -44069,7 +44079,7 @@
    "typical": [
     {
      "id": "OUT.07.470",
-     "belief": "Private ownership, including some land now public",
+     "belief": "Most businesses should be privately owned, and some public land should be sold to private owners.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44108,7 +44118,7 @@
     },
     {
      "id": "OUT.07.472",
-     "belief": "Leave it to the owner, whether for use or for private reserves",
+     "belief": "Landowners should decide for themselves how to use their land, even when it is wild.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44142,7 +44152,7 @@
     },
     {
      "id": "OUT.07.473",
-     "belief": "Yes; wealth is seen as helping protection",
+     "belief": "Wealthy countries should produce more goods and services over the next 20 years.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44169,7 +44179,7 @@
     },
     {
      "id": "OUT.07.475",
-     "belief": "Low caution; liability after proven harm",
+     "belief": "New technologies should be allowed right away, and people harmed by pollution should be able to sue.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44211,7 +44221,7 @@
     },
     {
      "id": "OUT.07.476",
-     "belief": "Permitted, without subsidy",
+     "belief": "The United States should build new nuclear plants, but taxpayers should not help pay for them.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44251,7 +44261,7 @@
     },
     {
      "id": "OUT.07.477",
-     "belief": "Preferred or permitted",
+     "belief": "It is good for farms to grow genetically modified food crops for sale.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44277,7 +44287,7 @@
     },
     {
      "id": "OUT.07.479",
-     "belief": "Local knowledge and control over distant agencies",
+     "belief": "More public decisions should be made at the local level.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44475,7 +44485,7 @@
    "typical": [
     {
      "id": "OUT.08.503",
-     "belief": "Lawful, inside existing institutions. Central to reformism, usual in gradualism",
+     "belief": "Change should come through legal steps such as elections, new laws and constitutional amendments.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44501,7 +44511,7 @@
     },
     {
      "id": "OUT.08.507",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full",
      "supported_by": [
       [
@@ -44530,7 +44540,7 @@
    "contradictory": [
     {
      "id": "OUT.08.512",
-     "belief": "One-step comprehensive change as the normal method. Exceptions do not count against it",
+     "belief": "When a big change is needed, all the connected parts should change together.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -44663,7 +44673,7 @@
     "questions_that_can_count": 5,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: At least one of the country’s basic systems, the economy or the government, should be replaced for good; Improving the system we have does not reach the root of the problem. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The change should reach beyond one system, into both of them or into how people live together.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: At least one of the country’s basic systems, the economy or the government, should be replaced for good; Easing deep divisions takes more than improving the system we already have. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The country needs change that goes beyond the economy or the government alone.",
    "defining": [
     {
      "id": "RAD.1",
@@ -44712,7 +44722,7 @@
     },
     {
      "id": "RAD.2",
-     "belief": "Improving the system we have does not reach the root of the problem.",
+     "belief": "Easing deep divisions takes more than improving the system we already have.",
      "strength": "full",
      "supported_by": [
       [
@@ -44742,7 +44752,7 @@
     },
     {
      "id": "RAD.3",
-     "belief": "The change should reach beyond one system, into both of them or into how people live together.",
+     "belief": "The country needs change that goes beyond the economy or the government alone.",
      "strength": "full",
      "supported_by": [
       [
@@ -45046,7 +45056,7 @@
    "typical": [
     {
      "id": "OUT.10.556",
-     "belief": "Sweeping change once the break comes",
+     "belief": "A new system should replace the old one in one decisive change.",
      "strength": "partial",
      "supported_by": [
       [
@@ -45074,7 +45084,7 @@
    "contradictory": [
     {
      "id": "OUT.10.563",
-     "belief": "Keep both basic systems in place",
+     "belief": "The country should keep both its basic economic system and its basic system of government.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -45227,11 +45237,11 @@
     "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Society should go back to an earlier order. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government should bring back at least some of its earlier forms; Old laws that gave families a shared day of rest should come back; An older way of life is worth having back, even at the price of fewer choices. Each of its deciding questions must be answered in its favor.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: The country should go back to an earlier order in how it is governed or how people live. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government should bring back at least some of its earlier forms; Old laws that gave families a shared day of rest should come back; An older way of life is worth having back, even at the price of fewer choices. Each of its deciding questions must be answered in its favor.",
    "defining": [
     {
      "id": "OUT.11.582",
-     "belief": "Society should go back to an earlier order.",
+     "belief": "The country should go back to an earlier order in how it is governed or how people live.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -45378,7 +45388,7 @@
    "typical": [
     {
      "id": "OUT.11.586",
-     "belief": "Older family norms",
+     "belief": "Government should encourage marriage.",
      "strength": "partial",
      "supported_by": [
       [
@@ -45406,7 +45416,7 @@
    "contradictory": [
     {
      "id": "OUT.11.594",
-     "belief": "Start from what exists; nothing basic needs bringing back",
+     "belief": "Society and government should build on today or move forward, not return to an earlier time.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -45647,7 +45657,7 @@
    "contradictory": [
     {
      "id": "OUT.12.617",
-     "belief": "True only relative to a culture, about the same claims",
+     "belief": "No moral rule applies to everyone, and what is right depends on what a society accepts.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -45693,7 +45703,7 @@
     {
      "any_one_of": [
       {
-       "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+       "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
        "answers": [
         "Agree",
         "Strongly agree"
@@ -45730,7 +45740,7 @@
       ]
      },
      {
-      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
       "answers": [
        "Strongly agree"
       ]
@@ -45923,7 +45933,7 @@
    "contradictory": [
     {
      "id": "OUT.13.638",
-     "belief": "No moral claims are true",
+     "belief": "No moral rule applies to everyone, because nothing is really right or wrong.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -46422,7 +46432,7 @@
    "contradictory": [
     {
      "id": "OUT.15.679",
-     "belief": "Several goods with no order among them",
+     "belief": "Freedom, fairness and security sometimes clash, and no one of them should always come first.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -46522,7 +46532,7 @@
     "questions_that_can_count": 7,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Women and men should have the same legal rights; Keeping women below men is unjust and should end. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Customs still unfairly limit women today; Work and care are not divided by sex. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Women and men should have the same legal rights; Keeping women below men is unjust and should end. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Customs still unfairly limit women today; Work and care should not be divided by sex. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits may apply.",
    "defining": [
     {
      "id": "SOC.01.177",
@@ -46590,7 +46600,7 @@
      "supported_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46605,7 +46615,7 @@
       ],
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46637,7 +46647,7 @@
       ],
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Disagree",
          "Strongly disagree"
@@ -46681,7 +46691,7 @@
     },
     {
      "id": "SOC.01.roles",
-     "belief": "Work and care are not divided by sex.",
+     "belief": "Work and care should not be divided by sex.",
      "strength": "full",
      "supported_by": [
       [
@@ -46713,7 +46723,7 @@
    "typical": [
     {
      "id": "NEW:SOC.01:persisting-injustice",
-     "belief": "Support collective action against unfair customary barriers.",
+     "belief": "People should work together to change customs that keep women out of leadership.",
      "strength": "partial",
      "supported_by": [
       [
@@ -46741,7 +46751,7 @@
     },
     {
      "id": "SOC.01.181",
-     "belief": "Government acts against discrimination in work, pay and public office",
+     "belief": "Government should act against sex discrimination in the workplace.",
      "strength": "partial",
      "supported_by": [
       [
@@ -46808,7 +46818,7 @@
     },
     {
      "id": "SOC.01.183",
-     "belief": "Roles not fixed by sex: freely chosen or equally shared",
+     "belief": "A parent’s sex should not decide who earns a living and who cares for the children.",
      "strength": "full",
      "supported_by": [
       [
@@ -46859,7 +46869,7 @@
     },
     {
      "id": "SOC.01.185",
-     "belief": "On request",
+     "belief": "Abortion should be legal for any reason, at least up to a certain point in pregnancy.",
      "strength": "full",
      "supported_by": [
       [
@@ -46888,7 +46898,7 @@
     },
     {
      "id": "SOC.01.189",
-     "belief": "Bodily autonomy is protected against compulsory social purposes",
+     "belief": "Adults should have the final say over what is done to their own bodies.",
      "strength": "partial",
      "supported_by": [
       [
@@ -46916,12 +46926,12 @@
     },
     {
      "id": "SOC.01.192",
-     "belief": "Inherited practice has no binding claim where it subordinates women",
+     "belief": "Laws that let a husband bar his wife from work or travel are unjust, and good reasons can outweigh tradition.",
      "strength": "partial",
      "supported_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -46939,7 +46949,7 @@
      "opposed_by": [
       [
        {
-        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+        "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
         "answers": [
          "Disagree",
          "Strongly disagree"
@@ -46957,7 +46967,7 @@
     },
     {
      "id": "SOC.01.193",
-     "belief": "Support shared care and varied families",
+     "belief": "Families should get the same public support for their children whether or not the parents are married.",
      "strength": "partial",
      "supported_by": [
       [
@@ -47007,7 +47017,7 @@
     },
     {
      "id": "SOC.01.194",
-     "belief": "Any couple",
+     "belief": "Any two adults should be allowed to marry, whatever their sex.",
      "strength": "full",
      "supported_by": [
       [
@@ -47089,7 +47099,7 @@
       ]
      },
      {
-      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust wherever it is in force.",
+      "question": "Some countries let a husband legally stop his wife from taking a job or traveling abroad. A law like that is unjust.",
       "answers": [
        "Strongly agree"
       ]
@@ -47142,7 +47152,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 5
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Government should encourage a shared moral way of life; Policy should favor married couples raising children; Support for marriage should rest on social reasons, not on religion. It must also rest on at least three separate answers. None of its 1 limit or 5 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Government should encourage a shared moral way of life; Government policy should favor marriage; Support for marriage should rest on social reasons, not on religion. It must also rest on at least three separate answers. None of its 1 limit or 5 rule-outs may apply.",
    "defining": [
     {
      "id": "SOC.02.228",
@@ -47181,7 +47191,7 @@
     },
     {
      "id": "SOC.02.230",
-     "belief": "Policy should favor married couples raising children.",
+     "belief": "Government policy should favor marriage.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -47272,7 +47282,7 @@
    "typical": [
     {
      "id": "SOC.02.234",
-     "belief": "Distinct roles are valued, or at least the choice of a parent to stay at home",
+     "belief": "It is good for a family to have one parent at home caring for the children.",
      "strength": "partial",
      "supported_by": [
       [
@@ -47319,7 +47329,7 @@
     },
     {
      "id": "SOC.02.250",
-     "belief": "A preferred norm in public life, with private choice largely left alone",
+     "belief": "Government should fund the promotion of traditional morals, but leave adults free to choose any harmless way of life.",
      "strength": "partial",
      "supported_by": [
       [
@@ -48001,11 +48011,11 @@
     "questions_that_can_count": 10,
     "separate_answers_in_the_smallest_full_match": 6
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Any serious party should be able to compete for power on equal terms; Everyone should have a fair chance, and gaps should be smaller; Government should guarantee medical care and schooling; Women and men should have the same legal rights. It must also rest on at least three separate answers. Each of its deciding questions must be answered in its favor. None of its 9 limits or 15 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Any serious party should be able to compete for power; Everyone should have a fair chance, and gaps should be smaller; Government should guarantee medical care and schooling; Women and men should have the same legal rights. It must also rest on at least three separate answers. Each of its deciding questions must be answered in its favor. None of its 9 limits or 15 rule-outs may apply.",
    "defining": [
     {
      "id": "SOC.04.361",
-     "belief": "Any serious party should be able to compete for power on equal terms.",
+     "belief": "Any serious party should be able to compete for power.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -48193,7 +48203,7 @@
    "typical": [
     {
      "id": "SOC.04.360",
-     "belief": "Ordinary reform through law and elections",
+     "belief": "Change should come through legal steps such as elections, new laws and constitutional amendments.",
      "strength": "partial",
      "supported_by": [
       [
@@ -48252,7 +48262,7 @@
     },
     {
      "id": "SOC.04.368",
-     "belief": "Enforce competition; some want large firms broken up",
+     "belief": "Government should act when companies gain too much control of a market.",
      "strength": "partial",
      "supported_by": [
       [
@@ -48337,7 +48347,7 @@
     },
     {
      "id": "SOC.04.389",
-     "belief": "High: accept clear costs",
+     "belief": "The country should accept a large economic loss when protecting nature requires it.",
      "strength": "partial",
      "supported_by": [
       [
@@ -48379,7 +48389,7 @@
     },
     {
      "id": "SOC.04.390",
-     "belief": "Trust independent experts with the means, under elected goals",
+     "belief": "Specialists, not elected officials, should choose how to reach the goals that officials set.",
      "strength": "full",
      "supported_by": [
       [
@@ -48406,7 +48416,7 @@
     },
     {
      "id": "SOC.04.pattern",
-     "belief": "A lopsided pattern of promotions can be challenged in court without proof of intent.",
+     "belief": "A lopsided pattern of promotions should be open to challenge in court without proof of intent.",
      "strength": "partial, provisional",
      "supported_by": [
       [
@@ -48434,7 +48444,7 @@
    "contradictory": [
     {
      "id": "SOC.04.384",
-     "belief": "Unequal voting rights by race",
+     "belief": "Voting rights should not have to be equal across races.",
      "strength": "partial, provisional",
      "supported_by": [
       [

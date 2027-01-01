@@ -72,6 +72,29 @@ class Cases3Bank(unittest.TestCase):
         with self.assertRaisesRegex(build.Stop, '124: the text is not the revision'):
             build.Build(packet, copy.deepcopy(MANUAL), True)
 
+    def test_a_correction_changes_only_what_its_card_shows(self):
+        def stops(words, change, packet=PACKET):
+            manual = copy.deepcopy(MANUAL)
+            change(manual)
+            with self.assertRaisesRegex(build.Stop, words):
+                build.Build(copy.deepcopy(packet), manual, True)
+        # The owner approved these cards with the condition on them, so the build is held to both.
+        decided = 'the text and the condition of {} are not the revision'
+        stops('QD-07: ' + decided.format('S6.b/Explore/1'), lambda m: m['gates']['S6.b/Explore/1']['when'][0][0]['values'].append('n'))
+        stops('QD-06: ' + decided.format('EN-10/Explore/1'), lambda m: m['gates'].pop('EN-10/Explore/1'))
+        packet = copy.deepcopy(PACKET)
+        next(c for c in packet['cards'] if c['id'] == 'QD-11')['proposed']['context'] += ' '
+        stops('QD-11: ' + decided.format('NEW/guaranteed-services'), lambda m: None, packet)
+        stops('QD-01: changes more of PH-04/Common/1', lambda m: m['revises']['QD-01'].update(takes=[]))
+        # Two cards correct a whole grid, and its other row keeps its own question.
+        q = json.loads(OUT['bank'].read_text(encoding='utf-8'))['questions']
+        now, later, jobs, policy = (q[s] for s in ('PH-04/Common/1', 'PH-04/Common/2', 'S5b.d.appointments/Common/1', 'S5b.d.policy/Common/1'))
+        self.assertEqual(now['help'], later['help'])
+        self.assertTrue(later['stem'].endswith('In the long run'))
+        self.assertEqual(jobs['options'], policy['options'])
+        self.assertIn('voters', jobs['ids'])
+        self.assertIn('treasury', jobs['help'])
+
     def test_a_condition_on_a_missing_answer_stops_the_build(self):
         manual = copy.deepcopy(MANUAL)
         del manual['gates']['S1.c/Clarify/1']
@@ -127,6 +150,10 @@ class Cases3Bank(unittest.TestCase):
         self.assertEqual(kept, {'EC-11/D08b/school': 'neither', 'S2.a/Common/1': 'protect', 'NEW/tax-base': 'flat'})
         self.assertEqual(again, {'EC-11/D08b/health', 'EC-06/Common/1', 'EC-13/Common/1', 'PH-04/Common/1'})
         self.assertEqual(retired, {'S2.c/Common/1'})
+        # "Neither should get it" splits "for citizens only", and nobody unsure had seen it.
+        for source in ('cases-1', 'cases-2'):
+            kept = {v: update.split({'BE-11/Common/1': v}, source)[0] for v in ('equal', 'conditional', 'different', 'excluded', 'unsure')}
+            self.assertEqual([v for v, k in kept.items() if k], ['equal', 'conditional', 'different'])
 
     def test_an_update_leaves_nothing_unanswered_or_invalid(self):
         update, survey = Update(), Survey.built()

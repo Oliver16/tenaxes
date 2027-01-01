@@ -110,10 +110,12 @@ def compiled(source, bank, headings, mode):
 
 def catalog(source, tables):
     """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give. `alone` names the boxes that
-    count only when no other box is ticked (“x!”), because the lines themselves name plain answers."""
+    count only when no other box is ticked (“x!”), because the lines themselves name plain answers. `unless` names the answers that keep a
+    line from counting (“A != x”), one entry for each line of that side, in the same order."""
     released = load(ROOT / 'src/lib/d8/catalog.json')
     mode, rules = tables['mode'], {}
-    given = lambda lines: [[[s, sorted({c.rstrip('!') for c in codes})] for s, codes, *other in line if not other] for line in lines if not any(c[0] == '~' for _, codes, *_ in line for c in codes)]
+    full = lambda lines: [line for line in lines if not any(c[0] == '~' for _, codes, *_ in line for c in codes)]
+    given = lambda lines: [[[s, sorted({c.rstrip('!') for c in codes})] for s, codes, *other in line if not other] for line in full(lines)]
     empty = lambda lines: [[[s, [c[1:] for c in codes]] for s, codes, *_ in line] for line in lines if any(c[0] == '~' for _, codes, *_ in line for c in codes)]
     def alone(belief):
         out = {}
@@ -124,6 +126,9 @@ def catalog(source, tables):
                         if code[-1] == '!' and code[:-1] not in out.setdefault(side, {}).setdefault(slot, []):
                             out[side][slot].append(code[:-1])
         return {side: {slot: codes for slot, codes in slots.items() if codes} for side, slots in out.items() if any(slots.values())}
+    def unless(belief):
+        out = {side: [[[s, sorted(codes)] for s, codes, *other in line if other] for line in full(belief[side])] for side in ('support', 'oppose')}
+        return {side: lines for side, lines in out.items() if any(lines)}
     for name in released['rules']:
         rules[name] = {}
         for rule, b in source[name]['beliefs'].items():
@@ -131,7 +136,7 @@ def catalog(source, tables):
             usual = b.get('kind') == 'application' and mode != 'minimum-three-defining'
             role = {'common': 'Typical', 'contrary': 'Contradictory'}.get(b['role']) or ('Typical' if usual else 'Core')
             rules[name][rule] = {'family': b.get('family', rule), 'claim': b['claim'], 'role': role, 'quality': b['strength'], 'tentative': b.get('provisional', False),
-                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), **({'alone': alone(t)} if alone(t) else {}), 'cases': [],
+                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), **({'alone': alone(t)} if alone(t) else {}), **({'unless': unless(t)} if unless(t) else {}), 'cases': [],
                                  **{k: b[k] for k in ('source',) if k in b}, **({'cites': b.get('cites', [])} if 'source' in b else {}), **({'defining': b['added']} if 'added' in b else {}),
                                  **({'kind': b['kind']} if 'kind' in b else {})}
             need(not empty(t['support']), f'{rule}: an empty box cannot support a belief')

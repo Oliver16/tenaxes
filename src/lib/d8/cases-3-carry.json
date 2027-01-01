@@ -1175,6 +1175,16 @@
      "unsure": null
     }
    },
+   "BE-11/Common/1": {
+    "codes": {
+     "equal": "equal",
+     "conditional": "conditional",
+     "excluded": null,
+     "different": "different",
+     "skip": null,
+     "unsure": null
+    }
+   },
    "BE-14/Common/1": {
     "codes": {
      "none": "none",
@@ -1828,6 +1838,16 @@
      "reform": "reform",
      "replace": "replace",
      "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-11/Common/1": {
+    "codes": {
+     "different": "different",
+     "equal": "equal",
+     "conditional": "conditional",
+     "excluded": null,
      "skip": null,
      "unsure": null
     }

@@ -3,7 +3,7 @@
  "names": {
   "572": "NEW/fee-rally",
   "237": "NEW/ethnic-neighbor",
-  "76": "NEW/guaranteed-services",
+  "QD-11": "NEW/guaranteed-services",
   "293": "NEW/american-claim",
   "10": "NEW/public-run",
   "11": "NEW/mixed-next",
@@ -20,7 +20,22 @@
   "633": "NEW/unused-power",
   "692": "NEW/sovereignty-shield"
  },
- "acts_on": {"Qe5170e": {"slot": "EC-16/Common/1", "words": "I propose replacing row 108 with this and adding nothing"}},
+ "acts_on": {
+  "Qe5170e": {"slot": "EC-16/Common/1", "words": "I propose replacing row 108 with this and adding nothing"},
+  "QD-11": {"slot": "EC-11/Common/1", "words": "Corrects card 76, which put this question in place of EC-11/Common/1"}
+ },
+ "revises": {
+  "QD-01": {
+   "takes": ["context"],
+   "rows": {"PH-04/Common/1": "218", "PH-04/Common/2": "219"},
+   "words": "Apply it to both rows and to the econ-now-later card, which holds its own copy of the help."
+  },
+  "QD-04": {
+   "takes": ["answers"],
+   "rows": {"S5b.d.policy/Common/1": "629", "S5b.d.appointments/Common/1": "628"},
+   "words": "S5b.d.appointments/Common/1 too, because the appoint-policy grid shares one list of choices."
+  }
+ },
  "retires": {"Q3af410": {"slots": ["EN-01/Cases/1", "EN-01/Cases/2"], "words": "makes these two fixed-price cards redundant"}},
  "split": {
   "W-owners": {
@@ -48,6 +63,29 @@
   "EC-06/Common/1": {"codes": [["1", "2"]], "card": "42", "words": "Make codes 1 and 2 switch each other off"}
  },
  "gates": {
+  "S6.a/Clarify/1": {
+   "card": "QD-05",
+   "words": "Open it on any one of these four, and move it under S6.a/Repair/preferred-route.",
+   "under": ["S6.a/Repair/preferred-route"],
+   "when": [
+    [{"id": "PH-05/Common/1", "values": ["replace"]}],
+    [{"id": "PH-05/Common/2", "values": ["replace"]}],
+    [{"id": "S6.a/Common/2", "values": ["a", "sa"]}],
+    [{"id": "S6.a/Repair/preferred-route", "values": ["break"]}]
+   ]
+  },
+  "EN-10/Explore/1": {
+   "card": "QD-06",
+   "words": "Remove the condition and keep it under EN-09/Common/1 only. Everyone sees it.",
+   "under": ["EN-09/Common/1"],
+   "when": null
+  },
+  "S6.b/Explore/1": {
+   "card": "QD-07",
+   "words": "Open it on S6.b/Common/1 = a or sa alone. Keep it under S6.b/Common/1; the S6.b/Common/2 condition goes.",
+   "under": ["S6.b/Common/1"],
+   "when": [[{"id": "S6.b/Common/1", "values": ["a", "sa"]}]]
+  },
   "G1.a/Explore/1": {
    "card": "458",
    "words": "Show it to everyone: today only people who picked two of the school answers see it.",
@@ -626,7 +664,7 @@
  "ask_again": {
   "source": "/home/claude/impl/bank/carry-rulings.md",
   "cards": {
-   "23": "a general question became a specific case",
+   "QD-02": "a general question became a specific case",
    "24": "a general question became a specific case",
    "215": "a general question became a specific case",
    "402": "a general question became a specific case",
@@ -658,8 +696,8 @@
    "199": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
    "200": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
    "203": {"choices": {"against": "Against it, but would not ban it", "neutral": "Neutral"}},
-   "218": {"choices": {"as_is": "Leave it as it is", "keep": "Make small improvements"}},
-   "219": {"choices": {"as_is": "Leave it as it is", "keep": "Make small improvements"}},
+   "QD-01": {"choices": {"as_is": "Leave it as it is", "keep": "Make small improvements"}},
+   "QD-08": {"choices": {"excluded": "No. That help should be for citizens only", "neither": "Neither should get it. Government should not give income support to anyone"}},
    "223": {"choices": {"build": "Keep and improve what we have now", "new": "Move on to new ways of living"}},
    "224": {"choices": {"build": "Keep and improve the system we have now", "new": "Move on to a new system"}},
    "226": {"choices": {"other": "Something else"}},
@@ -734,8 +772,11 @@
    "codes": {"normal": "normal", "alternative": "alternative", "open": "open", "other": "other"},
    "words": "normal→normal; alternative→alternative; end→ask again; open→open; other→other"
   },
-  "218": {"codes": {"deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is. The new choice \"Leave it as it is\" splits keep, so it is asked again (carry-rulings.md)."},
-  "219": {"codes": {"deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is. The new choice \"Leave it as it is\" splits keep, so it is asked again (carry-rulings.md)."},
+  "QD-01": {"codes": {"deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is. The new choice \"Leave it as it is\" splits keep, so it is asked again (carry-rulings.md)."},
+  "QD-06": {"all": true, "words": "Old answers still carry unchanged. People who never saw it are asked once."},
+  "QD-07": {"all": true, "words": "Old answers still carry as they do now (cases-1 and cases-2)."},
+  "QD-08": {"codes": {"equal": "equal", "conditional": "conditional", "different": "different"}, "words": "The new choice splits \"excluded\", so ask that answer again, and \"unsure\" too. \"equal\", \"conditional\" and \"different\" can carry."},
+  "QD-12": {"all": true, "words": "Old answers can still carry; the question and choices do not change."},
   "223": {"codes": {"recover": "recover", "restore": "restore"}, "words": "Kept: build, recover, restore. New: new. The new choice \"Move on to new ways of living\" splits build, so it is asked again (carry-rulings.md)."},
   "224": {"codes": {"recover": "recover", "restore": "restore"}, "words": "Kept: build, recover, restore. New: new. The new choice \"Move on to a new system\" splits build, so it is asked again (carry-rulings.md)."},
   "226": {

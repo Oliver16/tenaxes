@@ -22,15 +22,34 @@ OUT = {
 CATCH_ALL = ('Something else', 'Another reason', 'Another rule')
 
 
+# Parts of the review whose cards were approved together with the condition that opens the question.
+WITH_CONDITION = (14,)
+
+
 def load(path):
     return json.loads((ROOT / path).read_text(encoding='utf-8'))
 
 
-def revision(card):
-    """The review page's own fingerprint of a card's text. Each part of the review hashed slightly different fields."""
-    text = {4: lambda: [card['proposed'], card['pair'], card['kind']], 6: lambda: [card['proposed'], card['pair']]}
+def revision(card, when=None):
+    """The review page's own fingerprint of a card's text. Each part of the review hashed slightly different fields. In the parts
+    of WITH_CONDITION it covers who sees the question too, so it is compared with the condition the bank ends up with."""
+    text = {14: lambda: [card['proposed'], when], 4: lambda: [card['proposed'], card['pair'], card['kind']], 6: lambda: [card['proposed'], card['pair']]}
     value = text.get(card['part'], lambda: card['proposed'])()
     return hashlib.sha1(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:8]
+
+
+def wording(cards, manual, card, slot):
+    """The approved text of one question. A card in `revises` corrects questions that other cards wrote: each keeps its own
+    card's text apart from the fields the correction names. Any other card holds the whole text."""
+    entry = manual['revises'].get(card['id'])
+    if not entry:
+        return card['pair'] if slot.endswith('/b') and card.get('pair') else card['proposed']
+    return {**cards[entry['rows'][slot]]['proposed'], **{field: card['proposed'][field] for field in entry['takes']}}
+
+
+def on_screen(text):
+    """What a person reads, without the packet's marks ("Grid row", "new")."""
+    return {**{k: text[k] for k in ('setup', 'prompt', 'context')}, 'answers': [(a['code'], a['label']) for a in text['answers']]}
 
 
 def display_steps():
