@@ -1,8 +1,8 @@
 {
  "source": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf",
-  "owner-authorized-fixes.json": "9eb154cd03cbc4e9a5d3094d6180ea4903c4e0e401a3c013668e3728bbacc9ef"
+  "site/items.json": "221f6f5c970af8dad07d0666d74681df34d97cee81be1101afae398e1f3f60b8",
+  "owner-authorized-fixes.json": "2a23ead3ccedd15e2dbb22d103a6c6a282ccc2719ecb94e0208ceb62d762fd14"
  },
  "generated": "2027-01-01T06:45Z",
  "decisions": [
@@ -4289,6 +4289,62 @@
    "slot": "NEW/court-ruling-pair",
    "status": "build",
    "rev": "25e12d38"
+  },
+  {
+   "id": "U-sunday-closing",
+   "part": 13,
+   "slot": "NEW/sunday-closing",
+   "status": "build",
+   "rev": "52ea12cb"
+  },
+  {
+   "id": "U-older-life-cost",
+   "part": 13,
+   "slot": "NEW/older-life-cost",
+   "status": "build",
+   "rev": "1f515469"
+  },
+  {
+   "id": "U-leaving-religion",
+   "part": 13,
+   "slot": "NEW/leaving-religion",
+   "status": "build",
+   "rev": "71a367aa"
+  },
+  {
+   "id": "U-bribe-abroad",
+   "part": 13,
+   "slot": "NEW/bribe-abroad",
+   "status": "build",
+   "rev": "7af14cd9"
+  },
+  {
+   "id": "U-judge-other-societies",
+   "part": 13,
+   "slot": "NEW/judge-other-societies",
+   "status": "build",
+   "rev": "64a0112e"
+  },
+  {
+   "id": "U-one-thing-behind",
+   "part": 13,
+   "slot": "NEW/one-thing-behind",
+   "status": "build",
+   "rev": "f4de7e9f"
+  },
+  {
+   "id": "U-library-or-crossing",
+   "part": 13,
+   "slot": "NEW/library-or-crossing",
+   "status": "build",
+   "rev": "561a8c46"
+  },
+  {
+   "id": "U-unfair-but-happier",
+   "part": 13,
+   "slot": "NEW/unfair-but-happier",
+   "status": "build",
+   "rev": "2fc6e150"
   }
  ],
  "fixes": {
@@ -28844,6 +28900,318 @@
     "when_second": null,
     "grid": null
    }
+  },
+  {
+   "id": "U-sunday-closing",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/sunday-closing",
+   "cls": "For Restorationist",
+   "carry": "new",
+   "codes": "",
+   "rev": "52ea12cb",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "For many years, laws in most states kept stores closed on Sundays so that families could rest and worship. Most of those laws are gone.",
+    "prompt": "What should your state do?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "bring_back",
+      "label": "Bring the old laws back"
+     },
+     {
+      "code": "local",
+      "label": "Let each town decide"
+     },
+     {
+      "code": "leave",
+      "label": "Leave things as they are"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-older-life-cost",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/older-life-cost",
+   "cls": "For Restorationist",
+   "carry": "new",
+   "codes": "",
+   "rev": "1f515469",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "Suppose a community could return to the way of life it had a few generations ago, with close families, shared worship and work near home. People would have fewer choices about jobs, travel and how to live.",
+    "prompt": "Would the change be worth it?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "yes",
+      "label": "Yes"
+     },
+     {
+      "code": "partly",
+      "label": "Only for some parts of that life"
+     },
+     {
+      "code": "no",
+      "label": "No"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-leaving-religion",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/leaving-religion",
+   "cls": "For Moral objectivist and Moral relativist",
+   "carry": "new",
+   "codes": "",
+   "rev": "71a367aa",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "In some countries a person can be put to death for leaving the national religion, and most people there approve.",
+    "prompt": "Is it wrong to do this there?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "wrong",
+      "label": "Yes. It is wrong there too, whatever most people think"
+     },
+     {
+      "code": "theirs",
+      "label": "It would be wrong here, but what is right there is up to them"
+     },
+     {
+      "code": "fine",
+      "label": "No, it is not wrong"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-bribe-abroad",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/bribe-abroad",
+   "cls": "For Moral objectivist and Moral relativist",
+   "carry": "new",
+   "codes": "",
+   "rev": "7af14cd9",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "An American engineer is building a bridge in a country where officials expect bribes and people see that as normal. If she refuses to pay, she will lose the project.",
+    "prompt": "Would it be wrong for her to pay?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "wrong",
+      "label": "Yes. Paying a bribe is wrong wherever it happens"
+     },
+     {
+      "code": "custom",
+      "label": "No. It is not wrong where people accept it"
+     },
+     {
+      "code": "harm",
+      "label": "It depends on whether anyone gets hurt"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-judge-other-societies",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/judge-other-societies",
+   "cls": "For Moral objectivist and Moral relativist",
+   "carry": "new",
+   "codes": "",
+   "rev": "64a0112e",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "",
+    "prompt": "When two societies disagree about what is right, neither of them can be mistaken.",
+    "context": "",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-one-thing-behind",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/one-thing-behind",
+   "cls": "For Value monist",
+   "carry": "new",
+   "codes": "",
+   "rev": "f4de7e9f",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "",
+    "prompt": "Freedom, love, knowledge and fairness are all worth having for the same reason in the end.",
+    "context": "",
+    "control": "Agree scale",
+    "answers": [
+     {
+      "code": "sd",
+      "label": "Strongly disagree"
+     },
+     {
+      "code": "d",
+      "label": "Disagree"
+     },
+     {
+      "code": "n",
+      "label": "Neither agree nor disagree"
+     },
+     {
+      "code": "a",
+      "label": "Agree"
+     },
+     {
+      "code": "sa",
+      "label": "Strongly agree"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-library-or-crossing",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/library-or-crossing",
+   "cls": "For Value monist",
+   "carry": "new",
+   "codes": "",
+   "rev": "561a8c46",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "A town can pay for a new library or a safer road crossing, but not both.",
+    "prompt": "What should the council ask?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "one",
+      "label": "Which one does more for the single thing that matters in the end, such as people’s well-being"
+     },
+     {
+      "code": "several",
+      "label": "How much learning and safety each matter, since no single measure covers both"
+     },
+     {
+      "code": "votes",
+      "label": "Which one most residents want"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
+  },
+  {
+   "id": "U-unfair-but-happier",
+   "part": 13,
+   "row": null,
+   "slot": "NEW/unfair-but-happier",
+   "cls": "For Value monist",
+   "carry": "new",
+   "codes": "",
+   "rev": "2fc6e150",
+   "kind": "new-question",
+   "proposed": {
+    "setup": "A new rule would make the people of a town better off overall, but it would treat a few of them unfairly.",
+    "prompt": "Is the unfairness a loss of its own?",
+    "context": "",
+    "control": "Choose one",
+    "answers": [
+     {
+      "code": "separate",
+      "label": "Yes, even if no one ends up worse off"
+     },
+     {
+      "code": "through",
+      "label": "Only if it leaves people worse off"
+     },
+     {
+      "code": "only_fair",
+      "label": "Fairness is the one thing that matters here"
+     },
+     {
+      "code": "other",
+      "label": "Something else"
+     }
+    ],
+    "when_second": null,
+    "grid": null
+   },
+   "pair": null
   }
  ]
 }

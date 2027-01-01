@@ -696,8 +696,14 @@
    "part": 3,
    "roots": [
     "PH-01/Common/1",
+    "NEW/leaving-religion",
+    "NEW/bribe-abroad",
+    "NEW/judge-other-societies",
     "PH-02/Common/1",
     "PH-02/D07/values-conflict",
+    "NEW/one-thing-behind",
+    "NEW/library-or-crossing",
+    "NEW/unfair-but-happier",
     "CU-07.D/Explore/1"
    ],
    "after": []
@@ -1597,6 +1603,8 @@
     "CU-01/D07b/main-reason",
     "CU-01/D07h/presumption",
     "PH-06/Common/1",
+    "NEW/sunday-closing",
+    "NEW/older-life-cost",
     "PH-08/Common/2",
     "CU-02/Common/1",
     "CU-02/D07b/places"

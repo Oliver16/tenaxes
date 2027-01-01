@@ -6,8 +6,8 @@ The bank is generated. Nothing in these files is edited by hand:
 
 | | |
 | --- | --- |
-| `packet/packet.json` | Approved cards and decisions, and the wording fixes the owner authorized later, copied from the review folder |
-| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which old answers carry. Each entry names its card |
+| `packet/packet.json` | Approved cards and decisions, and the wording fixes and cards the owner approved later, copied from the review folder |
+| `manual.json` | What the cards say only in words: new slot names, who sees a question, pairs, modules, which old answers carry, which are always asked again, and which were reviewed. Each entry names its card |
 | `build.py` | Builds the files. Stops with a list if anything does not fit, or if a card is undecided |
 | `check_bank.py` | Compares the files with the approved cards, independently of the build |
 | `burden.py` | What an update asks of one person, and time estimates |
@@ -19,3 +19,9 @@ The bank is generated. Nothing in these files is edited by hand:
 python3 scripts/cases-3/build.py --packet FOLDER   # refresh the packet and build
 python3 scripts/cases-3/check_bank.py
 ```
+
+An old answer carries only if the person would be saying the same thing to the same question:
+
+1. A general question that became a specific case is asked again. Such cards are under `ask_again`, and the build stops if one gets a carry rule. A script cannot recognize a new one.
+2. A new or reworded choice beside a carried answer may split it. The build lists these, and `check_bank.py` fails, until `carry_reviewed` names those choices in the same words. "Something else" and the like do not count.
+3. A checklist answer never carries onto a question with a box the old one lacked. The build stops.

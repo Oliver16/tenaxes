@@ -1,49 +1,49 @@
 {
  "packet": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf",
-  "owner-authorized-fixes.json": "9eb154cd03cbc4e9a5d3094d6180ea4903c4e0e401a3c013668e3728bbacc9ef"
+  "site/items.json": "221f6f5c970af8dad07d0666d74681df34d97cee81be1101afae398e1f3f60b8",
+  "owner-authorized-fixes.json": "2a23ead3ccedd15e2dbb22d103a6c6a282ccc2719ecb94e0208ceb62d762fd14"
  },
  "totals": {
   "original": {
    "questions": {
-    "ask": 311,
-    "carry": 305,
+    "ask": 322,
+    "carry": 304,
     "retired": 40,
-    "some": 45
+    "some": 35
    },
-   "new_questions": 64,
+   "new_questions": 72,
    "answers": {
-    "asked again": 1557,
-    "carries": 1589,
+    "asked again": 1599,
+    "carries": 1547,
     "retired": 199
    }
   },
   "cases-1": {
    "questions": {
-    "ask": 313,
-    "carry": 299,
+    "ask": 331,
+    "carry": 298,
     "retired": 40,
-    "some": 49
+    "some": 32
    },
-   "new_questions": 64,
+   "new_questions": 72,
    "answers": {
-    "asked again": 1542,
-    "carries": 1604,
+    "asked again": 1611,
+    "carries": 1535,
     "retired": 199
    }
   },
   "cases-2": {
    "questions": {
-    "ask": 234,
-    "carry": 380,
+    "ask": 252,
+    "carry": 379,
     "retired": 34,
-    "some": 57
+    "some": 40
    },
-   "new_questions": 54,
+   "new_questions": 62,
    "answers": {
-    "asked again": 1208,
-    "carries": 1991,
+    "asked again": 1278,
+    "carries": 1921,
     "retired": 169
    }
   }
@@ -2808,6 +2808,46 @@
    "card": "W-ar15",
    "rev": "d77436ec",
    "text": "79d3d38ffdd34cd4"
+  },
+  "NEW/sunday-closing": {
+   "card": "U-sunday-closing",
+   "rev": "52ea12cb",
+   "text": "129fed50d71a44b7"
+  },
+  "NEW/older-life-cost": {
+   "card": "U-older-life-cost",
+   "rev": "1f515469",
+   "text": "a45fa49e3728f7fc"
+  },
+  "NEW/leaving-religion": {
+   "card": "U-leaving-religion",
+   "rev": "71a367aa",
+   "text": "2abe07296f17c820"
+  },
+  "NEW/bribe-abroad": {
+   "card": "U-bribe-abroad",
+   "rev": "7af14cd9",
+   "text": "a26bd22715ab9dd8"
+  },
+  "NEW/judge-other-societies": {
+   "card": "U-judge-other-societies",
+   "rev": "64a0112e",
+   "text": "b87441dd5512e8c9"
+  },
+  "NEW/one-thing-behind": {
+   "card": "U-one-thing-behind",
+   "rev": "f4de7e9f",
+   "text": "ada95c3c3838ded5"
+  },
+  "NEW/library-or-crossing": {
+   "card": "U-library-or-crossing",
+   "rev": "561a8c46",
+   "text": "d112163708dc36d9"
+  },
+  "NEW/unfair-but-happier": {
+   "card": "U-unfair-but-happier",
+   "rev": "2fc6e150",
+   "text": "a5ff2efd025c1c79"
   }
  },
  "renamed": {
@@ -2852,6 +2892,7 @@
  "new": [
   "NEW/ar15",
   "NEW/break-canceled-elections",
+  "NEW/bribe-abroad",
   "NEW/coal-and-gas",
   "NEW/court-ruling-pair/a",
   "NEW/court-ruling-pair/b",
@@ -2863,9 +2904,14 @@
   "NEW/governor-women",
   "NEW/holiday-display-pair/a",
   "NEW/holiday-display-pair/b",
+  "NEW/judge-other-societies",
   "NEW/leave-the-plan",
+  "NEW/leaving-religion",
   "NEW/lending-at-cost",
+  "NEW/library-or-crossing",
   "NEW/nuclear-subsidy",
+  "NEW/older-life-cost",
+  "NEW/one-thing-behind",
   "NEW/owners-common",
   "NEW/owners-customers",
   "NEW/recent-crossing",
@@ -2874,7 +2920,9 @@
   "NEW/school-voucher",
   "NEW/shipping-lane",
   "NEW/sit-in-opposed-cause",
+  "NEW/sunday-closing",
   "NEW/tenant-lawyer",
+  "NEW/unfair-but-happier",
   "NEW/union-dues",
   "NEW/unpopular-groups-pair/a",
   "NEW/unpopular-groups-pair/b",
@@ -2898,6 +2946,7 @@
   "W-rigged/first",
   "W-rigged/second"
  ],
+ "carry_to_review": {},
  "unchanged_conditions_on_changed_questions": [
   {
    "slot": "EC-03/Common/2/Conditions",

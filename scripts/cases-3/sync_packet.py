@@ -13,8 +13,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FILES = ('approved-manifest.json', 'site/items.json', 'owner-authorized-fixes.json')
 KEEP = ('id', 'part', 'row', 'slot', 'key', 'cls', 'carry', 'codes', 'rev', 'kind', 'proposed', 'pair')
-# Part 5 holds scoring decisions between profiles. It has no survey text.
-PARTS = (1, 2, 3, 4, 6)
+# The parts that hold survey text. Part 5, for one, holds scoring decisions between profiles.
+PARTS = (1, 2, 3, 4, 6, 13)
 
 
 def read(folder):
@@ -29,6 +29,13 @@ def read(folder):
     decisions = [{k: c[k] for k in ('id', 'part', 'slot', 'status', 'rev')} for c in manifest['cards']]
     # Small wording fixes the owner authorized after the cards: module headings, and the line that opens a second case.
     fixes = json.loads(raw['owner-authorized-fixes.json'])
+    # Cards the owner approved on the review page after the manifest was written are recorded in the same file.
+    later = [c for approval in fixes.get('page_approvals', []) for c in approval['cards']]
+    unknown = {c['card'] for c in later} - {c['id'] for c in cards}
+    twice = {c['card'] for c in later} & {d['id'] for d in decisions}
+    if unknown or twice:
+        raise SystemExit('Page approvals that do not fit the packet: ' + ', '.join(sorted(unknown | twice)))
+    decisions += [{'id': c['card'], 'part': c['part'], 'slot': c['slot'], 'status': 'build', 'rev': c['rev']} for c in later]
     fixed = {
         'headings': [{k: h[k] for k in ('old', 'new')} for h in fixes['headings']],
         'when_second': [{k: w[k] for k in ('card', 'slot', 'half', 'setup') if k in w} for w in fixes['when_second']],
