@@ -21,6 +21,7 @@ SAME_SLOT = {
     'EC-26/Common/1': {'retain_reduced': 'retain'},
     'PH-04/Common/1': {'as_is': 'keep'},
     'PH-04/Common/2': {'as_is': 'keep'},
+    'BE-14/Common/1': {'english_only': 'protect'},  # 296: only this answer protects the language by rule
     'CU-04/D07e/marriage': {'married': AGREE, 'same': DISAGREE, 'single': NEITHER, 'no_break': NEITHER, 'other': NEITHER},
     'G1.b.voice/Common/1': {'equal': AGREE, 'weighted': AGREE, 'none': DISAGREE, 'other': NEITHER},
     'G3.a/Explore/1': {'entrenched': AGREE, 'no_rule': DISAGREE, 'ordinary': NEITHER, 'other': NEITHER},
