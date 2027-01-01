@@ -41,6 +41,7 @@ An old answer carries only if the person would be saying the same thing to the s
 | A question that no rule reads | `unscored.json`, with a reason | |
 | What a check lets through | `check-exceptions.json`, with a reason | |
 | How a full match is decided | `settings.json` | |
+| What a tradition’s quarter of common beliefs is counted over, and whether other profiles are held to the 60 percent | `common_quarter_of` and `common_for_all` in `settings.json` | |
 
 To give one profile its own version of a shared belief, replace `shared` in that profile with `claim`, `support` and `oppose`. The build stops
 if two profiles hold exactly the same answers in two places, so a second copy cannot creep back. Two beliefs with the same support and a

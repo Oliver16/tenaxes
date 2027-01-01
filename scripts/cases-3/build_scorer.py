@@ -145,8 +145,10 @@ def catalog(source, tables):
 
 def outputs():
     source, bank = written(), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
+    settings = load(HERE / 'settings.json')
+    need(settings['common_quarter_of'] in ('all', 'asked', 'settled') and settings['common_for_all'] in (True, False), 'settings.json: unknown common_quarter_of or common_for_all')
     need(list(source) == list(load(ROOT / 'src/lib/d8/catalog.json')['rules']) or set(source) == set(load(ROOT / 'src/lib/d8/catalog.json')['rules']), 'profiles.json does not hold the same profiles as the released catalog')
-    tables = compiled(source, bank, load(HERE / 'headings.json'), load(HERE / 'settings.json')['defining'])
+    tables = {**compiled(source, bank, load(HERE / 'headings.json'), settings['defining']), **{k: settings[k] for k in ('common_quarter_of', 'common_for_all')}}
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
     across = load(ACROSS)
     across['incompatible'] = pairs.assembled(tables['profiles'], across, bank, need)

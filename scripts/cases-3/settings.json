@@ -1,4 +1,6 @@
 {
- "note": "How a full match is decided. irreducible-plus-evidence: every belief that no holder can reject must be supported, the match must rest on three separate answers, and disagreeing with a usual case lowers it to qualified. by-kind: only those beliefs are required, and the rest count as common beliefs. minimum-three-defining: every defining belief must be supported. After a change, run build_scorer.py and profile_rules.py. To try another one without a build, set CASES3_MODE.",
- "defining": "irreducible-plus-evidence"
+ "note": "How a full match is decided. irreducible-plus-evidence: every belief that no holder can reject must be supported, the match must rest on three separate answers, and disagreeing with a usual case lowers it to qualified. by-kind: only those beliefs are required, and the rest count as common beliefs. minimum-three-defining: every defining belief must be supported. common_quarter_of says what a tradition’s quarter is a quarter of: all its common beliefs, answered or not (all), only those the person was asked about, where the survey showed every question of at least one supporting line, whether or not they took a position (asked), or only those their answers settle (settled). With settled, the 60 percent test nearly always decides. common_for_all: if true, every profile, not only a tradition, falls from a full match to qualified when less than 60 percent of its settled common beliefs are in favor. After a change, run build_scorer.py and profile_rules.py. To try another one without a build, set CASES3_MODE, CASES3_QUARTER_OF, or CASES3_FOR_ALL (true or false).",
+ "defining": "irreducible-plus-evidence",
+ "common_quarter_of": "all",
+ "common_for_all": false
 }

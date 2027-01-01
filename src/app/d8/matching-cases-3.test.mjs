@@ -239,7 +239,8 @@ test('another answer to what a full match needs leaves shared beliefs, and no an
         const out = grades(q.multi ? [c] : c)
         // An unticked box is not a rejection. A requirement stricter than its sources never rules a match out.
         if (q.multi) { assert.equal(out.grade, give1(id, slot, c) ? 'shared' : 'qualified', `${id} ${slot} ${c}`); continue }
-        const ruledOut = (T.blocks[id] ?? []).some(r => r.all.length === 1 && r.all[0].slot === slot && r.all[0].codes.includes(c)) || needs.some(n => !n.strict && n.all.some(x => x.slot === slot && !x.codes.includes(c)))
+        // A rule-out may need two answers together, such as one side's speaker allowed and the other's refused.
+        const now = { ...full, [slot]: c }, ruledOut = (T.blocks[id] ?? []).some(r => r.all.some(x => x.slot === slot) && r.all.every(x => [now[x.slot]].flat().some(v => x.codes.includes(v)))) || needs.some(n => !n.strict && n.all.some(x => x.slot === slot && !x.codes.includes(c)))
         assert.equal(out.grade, ruledOut ? 'shared' : 'qualified', `${id} ${slot} ${c}`)
       }
     }
@@ -292,14 +293,17 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles and adds 27 typical beliefs, and two are rebuilt, each with sources to cite', () => {
+test('the cases-3 catalog has the same profiles adds 27 sourced typical beliefs and 376 from the question review, and two are rebuilt', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
   const rebuilt = ['OUT.09', 'SOC.03']
   for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.kind).length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
-  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining).map(([, x]) => x.role))
+  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining && x.source).map(([, x]) => x.role))
   assert.deepEqual([added.length, new Set(added)], [27, new Set(['Typical'])])
   const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
-  assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && (x.cites.length || x.defining) && x.cites.every(c => c.title && /^https:/.test(c.url))))
+  // The beliefs from the question review have no source passage yet, and none of them is required for a match.
+  const reviewed = news.filter(x => !x.source && !x.defining)
+  assert.equal(reviewed.length, 376); assert.ok(reviewed.every(x => x.kind !== 'irreducible' && x.role !== 'Core'))
+  assert.ok(news.filter(x => !reviewed.includes(x)).every(x => ['sourced', 'provisional'].includes(x.source) && (x.cites.length || x.defining) && x.cites.every(c => c.title && /^https:/.test(c.url))))
 })
 
 test('every defining belief is marked irreducible or application, and every profile but one finding has an irreducible one', () => {
@@ -403,10 +407,10 @@ test('every question feeds a rule, a position or a tension, apart from the liste
     ...Object.values(bands).flatMap(b => [b.slot, ...(b.cases ?? []).map(c => c.slot)]),
     ...readings.cases.flatMap(c => [c.p, c.c]), ...readings.prompts.flatMap(p => [p.l, p.r]),
   ])
-  const unread = unscored.private_note
-  assert.deepEqual(Object.keys(Q).filter(slot => !read.has(slot)).sort(), [...unread.slots].sort())
+  const unread = Object.values(unscored).filter(g => g.reason?.endsWith('It feeds a private note.')).flatMap(g => g.slots)
+  assert.deepEqual(Object.keys(Q).filter(slot => !read.has(slot)).sort(), [...unread].sort())
   // Those still give the person a private sentence, so no question feeds nothing.
-  for (const slot of unread.slots) assert.ok(cases3Notes[slot] || applicationTopics[slot] && !cutNotes.includes(slot), slot)
+  for (const slot of unread) assert.ok(cases3Notes[slot] || applicationTopics[slot] && !cutNotes.includes(slot), slot)
 })
 
 test('a match that turns on few questions is still a match, and says which answers it rests on', () => {

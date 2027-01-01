@@ -211,7 +211,7 @@ class Sources(unittest.TestCase):
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 849)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 1225)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):
@@ -269,6 +269,22 @@ class Behavior(unittest.TestCase):
             before = grades(case['answers'])[case['profile']]
             after = grades({**case['answers'], case['slot']: case['answer']})[case['profile']]
             self.assertLessEqual(RANK.index(LETTER[after]), RANK.index(LETTER[before]), (case['profile'], case['slot']))
+
+    def test_what_the_quarter_of_common_beliefs_is_counted_over(self):
+        """Ten common beliefs, two supported, one opposed, one shown and skipped, six never shown."""
+        from unittest.mock import patch
+        from ._cases3 import export89 as scorer
+        belief = lambda role, slot, **more: dict(role=role, strength='full', support=[[[slot, ['a']]]], oppose=[[[slot, ['d']]]], **more)
+        beliefs = {'core': belief('defining', 'core', kind='irreducible'), **{f'c{i}': belief('common', f'c{i}') for i in range(10)}}
+        given = {'core': 'a', 'c0': 'a', 'c1': 'a', 'c2': 'd'}
+        def grade(answers, of='all', for_all=False, tradition=True):
+            with patch.object(scorer, 'QUARTER_OF', of), patch.object(scorer, 'FOR_ALL', for_all), patch.dict(scorer.TABLES['headings'], {k: 'x' for k in beliefs}):
+                return scorer.score(dict(beliefs=beliefs, headings=['x'], tradition=tradition), answers, {**answers, 'c3': 'skip'})['grade']
+        self.assertEqual([grade(given, of) for of in scorer.QUARTERS], ['shared', 'full', 'full'])
+        # The 60 percent is the same under each, and a profile that is not a tradition meets it only when the setting says so.
+        against = {**given, 'c1': 'd'}
+        self.assertEqual([grade(against, of) for of in scorer.QUARTERS], ['shared'] * 3)
+        self.assertEqual([grade(a, for_all=f, tradition=False) for a, f in ((against, False), (against, True), (given, True), ({'core': 'a'}, True))], ['full', 'qualified', 'full', 'full'])
 
     def test_speech_cases_may_both_be_skipped(self):
         for a in ('skip', 'unsure', None):
