@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import 'katex/dist/katex.min.css'
-import catalogJson from '@/lib/d8/catalog.json'
-import readingsJson from '../d8/genome-readings.json'
-import { applicationPrompts } from '../d8/application-prompts'
+import catalogJson from '@/lib/d8/cases-3-catalog.json'
+import readingsJson from '../d8/readings-cases-3.json'
+import matching from '../d8/reconcile-cases-3.json'
 import { Eq, M } from './math'
 import { example, type Line } from './example'
 import './methodology.css'
@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic'
 
 const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, Record<string, { role: string }>> }
 const readings = readingsJson as unknown as {
-  bands: Record<string, { k: 'o' | 'c' }>; kinds: Record<string, string>; cases: unknown[]; prompts: { kind: string }[]
+  bands: Record<string, { k: 'o' | 'c' }>; kinds: Record<string, string>; cases: unknown[]; prompts: { kind: string }[]; first: number
   chromosomes: { name: string; regions: { bands: string[] }[] }[]
 }
 const visible = readings.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
@@ -37,7 +37,7 @@ const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(read
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
   ['claims', 'Testing one claim'], ['weights', 'Weights and double counting'], ['fit', 'Fit and coverage'], ['conflicts', 'Conflicts'],
-  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
+  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
   ['comparison', 'Comparing two people'], ['tensions', 'Tensions'], ['updates', 'Updating a survey'], ['privacy', 'Privacy and earlier results'], ['limits', 'Checks and limits'],
 ]
 const Part = ({ id, children }: { id: string; children: ReactNode }) => {
@@ -90,7 +90,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
         <article>
 
           <Part id="overview">
-            <div className="flow" role="img" aria-label="Your answers feed two separate paths. One sets 412 bands, which are used for the genome and for comparing people. The other tests claims, which give a fit and a coverage for each profile, and then a grade.">
+            <div className="flow" role="img" aria-label="Your answers feed two separate paths. One sets the bands, which are used for the genome and for comparing people. The other tests claims, which give a fit and a coverage for each profile, and then a grade.">
               <b>Your answers</b>
               <div><span>Position on each band</span><span>Belief genome</span><span>Comparison with another person</span></div>
               <div><span>Claims supported or opposed</span><span>Fit and coverage</span><span>Grade for each profile</span></div>
@@ -175,6 +175,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
                 </tbody>
               </table>
             </div>
+            <p><b>What counts toward the 25%.</b> Only typical beliefs you support. In earlier editions a typical belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
             <p>The result is one of five grades:</p>
             <dl>
               <dt>Full match</dt><dd>Clears every step, with no stated reservation.</dd>
@@ -196,8 +197,20 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             </ul>
           </Part>
 
+          <Part id="across">
+            <p>Grading each profile alone can miss an answer that rules it out, and it can show two profiles that contradict each other. So one last step looks at the whole set. It can lower a grade and never raises one. When it acts, the card names the answers.</p>
+            <ol>
+              <li><b>Answers that rule a profile out.</b> Some answers cannot sit beside a definition, whatever the totals say. Wanting government to have no powers at all rules out one-party government. The grade becomes “shared beliefs only.” {Object.keys(matching.blocks).length} profiles have such a list.</li>
+              <li><b>Answers that limit it.</b> Others fit badly without ruling the profile out. A full match becomes a qualified one.</li>
+              <li><b>Questions that decide it.</b> Some full matches need an answer to one or more named questions. If you skipped one, the match is qualified until you answer.</li>
+              <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that cannot both hold. If your answers would fully match both, neither is counted as a match. Both appear below your matches, under “In conflict.” Each names the other and links to the answers involved and to the question that could settle it. If one of the two is only a qualified match, both stay and each carries a note.</li>
+              <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. Both are shown as qualified matches with a sentence about the mix.</li>
+            </ol>
+            <p>Only an answer you gave can do any of this. Skipped, unsure, neutral and unseen answers never count against a profile, and neither does a box you left empty.</p>
+          </Part>
+
           <Part id="example">
-            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record.</p>
+            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record, from an earlier edition with fewer typical claims. The arithmetic is the same.</p>
             <Claims title="Core claims" lines={core.lines} />
             <Eq>{String.raw`C=\frac{${core.support}}{${core.mass}}=${Math.round(core.fit * 100)}\%`}{String.raw`\kappa_C=\frac{${core.mass}}{${core.count}}=${Math.round(core.coverage * 100)}\%`}</Eq>
             <Claims title="Typical claims" lines={typical.lines} />
@@ -222,7 +235,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="tensions">
-            <p>A tension is a listed pair of questions with listed answers. It is raised when your two answers both fall on the list. There are {readings.cases.length + readings.prompts.length} of them: {readings.cases.length + prompts('principle and case')} set a principle against a concrete case, {prompts('paired cases')} put two similar cases side by side, and the rest check the scope of a view or a trade-off. The current edition adds {applicationPrompts.length} more.</p>
+            <p>A tension is a listed pair of questions with listed answers. It is raised when your two answers both fall on the list. There are {readings.cases.length + readings.prompts.length} of them: {readings.cases.length + prompts('principle and case')} set a principle against a concrete case, {prompts('paired cases')} put two similar cases side by side, and the rest check the scope of a view or a trade-off. Your results show the first {readings.first}, paired cases before the rest, and the others when you ask for them.</p>
             <p>A tension is a reason to look again. Context can explain it, and so can memory, tiredness or the order of the cases. We don’t treat one as proof of a double standard, and it does not lower a grade.</p>
           </Part>
 
@@ -236,13 +249,13 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="limits">
-            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. For this page, we rebuilt the equations and general cutoffs above from scratch and compared them with the live scorer on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
+            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. For this page, we rebuilt the equations and general cutoffs above from scratch and compared them with the 08.9 scorer on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
             <p><b>What has not.</b></p>
             <ul>
               <li><b>Accuracy for real people is unknown.</b> There is no study yet of whether people recognize themselves in their grades, or get the same result twice.</li>
               <li><b>The weights and cutoffs are judgments.</b> The values of 1 and ½ and the percentages above were chosen, not estimated from respondent data. We expect to revise them once there is enough of it.</li>
               <li><b>One question decides each band.</b> A misread question moves that band, and there is no second item to average it out.</li>
-              <li><b>Profiles are graded separately.</b> Nothing subtracts one from another, so two that pull against each other can sometimes both match.</li>
+              <li><b>Only listed contradictions are caught.</b> Two profiles that pull against each other can still both match if their pair is not on our list.</li>
               <li><b>Definitions are contested.</b> Scholars and adherents disagree about what defines many of these traditions, and a different list of claims would give different grades.</li>
               <li><b>The setting is the United States.</b> Many cases assume American institutions.</li>
             </ul>

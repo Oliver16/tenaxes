@@ -109,6 +109,8 @@ class Sources(unittest.TestCase):
         script = build_script()
         from ._cases3._model import TABLES
         self.assertEqual(script.every_rule_is_answerable(TABLES, ASKED), [])
+        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+        self.assertEqual(script.every_rule_is_answerable(TABLES, bank), [])
         broken = {**ASKED, 'S5a.b/Common/1': {**ASKED['S5a.b/Common/1'], 'ids': ['fair', 'edge', 'closed']}}
         self.assertTrue(script.every_rule_is_answerable(TABLES, broken))
 
@@ -124,11 +126,15 @@ class Sources(unittest.TestCase):
                             self.assertIn(slot, ASKED, rule)
                             self.assertLessEqual(set(codes), set(ASKED[slot]['ids']), (rule, slot))
 
+    def test_no_rule_takes_a_neutral_answer_as_a_position(self):
+        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+        catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
+        read = {(slot, code) for rules in catalog['rules'].values() for row in rules.values() for side in ('support', 'oppose')
+                for group in row[side] for slot, codes in group for code in codes}
+        self.assertEqual([x for x in read if bank[x[0]]['options'][x[1]].lower().startswith(('neutral', 'neither agree')) or x[1] == 'no_party'], [])
+
     def test_the_bank_has_the_same_answers(self):
-        path = HERE / 'cases-3-bank.json'
-        if not path.exists():
-            self.skipTest('The bank is on its own branch.')
-        bank = json.loads(path.read_text(encoding='utf-8'))['questions']
+        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
         self.assertEqual(set(bank), set(ASKED))
         for slot, q in ASKED.items():
             self.assertEqual((set(bank[slot]['ids']), bank[slot]['multi'], set(bank[slot]['exclusive'])),

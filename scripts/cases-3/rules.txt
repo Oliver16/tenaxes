@@ -273,7 +273,7 @@ ECON.02.569 | tax-base | "Low and broad": low comes from card 117, broad from ev
 - NEW/surplus=services
 
 OUT.07.476 | nuclear-subsidy | The claim is "permitted, without subsidy". Until now only the first half was read.
-+ EN-12/Common/1=neutral|support AND NEW/nuclear-subsidy=no_company
++ EN-12/Common/1=support AND NEW/nuclear-subsidy=no_company
 - EN-12/Common/1=ban OR NEW/nuclear-subsidy=yes
 
 OUT.01.216 | nuclear-subsidy | The Green Party platform opposes public subsidies for nuclear power.
@@ -282,11 +282,11 @@ OUT.01.216 | nuclear-subsidy | The Green Party platform opposes public subsidies
 
 OUT.03.319 | nuclear-subsidy | Opposed.
 + EN-12/Common/1=ban|against
-- EN-12/Common/1=neutral|support OR NEW/nuclear-subsidy=yes
+- EN-12/Common/1=support OR NEW/nuclear-subsidy=yes
 
 OUT.02.272 | nuclear-subsidy | Opposed.
 + EN-12/Common/1=ban|against
-- EN-12/Common/1=neutral|support OR NEW/nuclear-subsidy=yes
+- EN-12/Common/1=support OR NEW/nuclear-subsidy=yes
 
 OUT.04.356 | nuclear-subsidy | "Preferred".
 + EN-12/Common/1=support
@@ -870,27 +870,27 @@ OUT.04.373 | 186 | Removes a combination that can no longer occur.
 - EN-09/Common/2=end
 
 OUT.06.437 | 195 | "Against, but would not ban it" counts neither way.
-+ EN-12/Common/1=neutral|support
++ EN-12/Common/1=support
 - EN-12/Common/1=ban
 
 OUT.01.218 | 196 | Opposed includes a ban.
 + EN-12/Common/2=ban|against
-- EN-12/Common/2=neutral|support
+- EN-12/Common/2=support
 
 OUT.02.273 | 196 | The same.
 + EN-12/Common/2=ban|against
-- EN-12/Common/2=neutral|support
+- EN-12/Common/2=support
 
 OUT.03.321 | 196 | The same.
 + EN-12/Common/2=ban|against
-- EN-12/Common/2=neutral|support
+- EN-12/Common/2=support
 
 OUT.07.477 | 196 | "Against, but would not ban it" counts neither way.
-+ EN-12/Common/2=neutral|support
++ EN-12/Common/2=support
 - EN-12/Common/2=ban
 
 OUT.04.358 | 196 | The same.
-+ EN-12/Common/2=neutral|support
++ EN-12/Common/2=support
 - EN-12/Common/2=ban
 
 OUT.01.221 | 204 | "Require it" is gone.

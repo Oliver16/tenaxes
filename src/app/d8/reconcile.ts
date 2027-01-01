@@ -23,9 +23,10 @@ export type Tables = {
   incompatible: Pair[]
   mixes: [a: string, b: string, note: string][]
 }
-type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; evidence?: { slot?: string; role?: string; value?: number }[] }
-export type Against = { id: string; name: string; why: string; question: string }
+type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; evidence?: { slot?: string; role?: string; value?: number }[] }
+export type Against = { kind: 'conflict' | 'pair' | 'mix'; id: string; name: string; why: string; question: string }
 export type Conflict = {
+  /** The first thing found. A limited profile that also disagrees with another keeps its limit here and names the other in `with`. */
   kind: 'block' | 'limit' | 'confirm' | 'unanswered' | 'mix' | 'pair' | 'conflict'
   /** The person's answers this rests on, or the questions still open. */
   slots: string[]
@@ -49,7 +50,8 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
   const mark = (id: string, conflict: Conflict, text: string, grade?: string) => {
     const row = at(id)!
     const lower = grade && grade !== row.grade ? { grade, display: 'position', publishable: false } : {}
-    out[id] = { ...row, ...lower, baseline: row.baseline ?? row.grade, policy: [text, row.policy].filter(Boolean).join(' '), conflict }
+    const found = row.conflict ? { ...row.conflict, with: [...(row.conflict.with ?? []), ...(conflict.with ?? [])] } : conflict
+    out[id] = { ...row, ...lower, baseline: row.baseline ?? row.grade, policy: [text, row.policy].filter(Boolean).join(' '), conflict: found }
   }
   for (const id of Object.keys(rows)) {
     if (!shown(at(id)?.grade)) continue
@@ -83,7 +85,8 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     const question = questions.find(slot => open(answers[slot])) ?? questions[0]
     for (const [x, y] of [[a, b], [b, a]]) {
       const entry = facing.get(x) ?? { clash: [], beside: [] }
-      entry[both(a, b) ? 'clash' : 'beside'].push({ id: y, name: plain(tables.names[y]), why, question })
+      const kind = both(a, b) ? 'clash' : 'beside'
+      entry[kind].push({ kind: kind === 'clash' ? 'conflict' : 'pair', id: y, name: plain(tables.names[y]), why, question })
       facing.set(x, entry)
     }
   }
@@ -91,11 +94,11 @@ export function reconcile(answers: Answers, rows: Record<string, unknown>, table
     if (clash.length) mark(id, { kind: 'conflict', slots: support(id), with: clash }, clash.length > 1
       ? `Your answers also meet the defining beliefs of ${list(clash.map(x => x.name))}, which cannot hold beside this view. Until that is settled, none of them is counted as a match.`
       : `Your answers also meet the defining beliefs of ${clash[0].name}, and the two cannot both hold. Until that is settled, neither is counted as a match.`, PAIR_STATE)
-    else mark(id, { kind: 'pair', slots: support(id), with: beside }, `You are also close to ${list(beside.map(x => x.name))}, which disagrees with this view.`)
+    else mark(id, { kind: 'pair', slots: support(id), with: beside }, `You are also close to ${list(beside.map(x => x.name))}, which ${beside.length > 1 ? 'disagree' : 'disagrees'} with this view.`)
   }
   for (const [a, b, note] of tables.mixes) {
     if (!shown(grades[a]) || !shown(grades[b]) || facing.get(a)?.clash.length || facing.get(b)?.clash.length) continue
-    for (const [x, y] of [[a, b], [b, a]]) mark(x, { kind: 'mix', slots: support(x), with: [{ id: y, name: plain(tables.names[y]), why: note, question: '' }] },
+    for (const [x, y] of [[a, b], [b, a]]) mark(x, { kind: 'mix', slots: support(x), with: [{ kind: 'mix', id: y, name: plain(tables.names[y]), why: note, question: '' }] },
       `A mix with ${plain(tables.names[y])}. ${note}`, 'qualified')
   }
   return out

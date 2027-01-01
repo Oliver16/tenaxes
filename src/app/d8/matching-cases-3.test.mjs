@@ -125,6 +125,13 @@ test('a contradictory pair where one is only qualified keeps both, each with a n
   assert.equal(out[a].conflict.kind, 'pair'); assert.equal(out[b].conflict.with[0].id, a)
 })
 
+test('a limited profile beside one it contradicts keeps the limit and its answers', () => {
+  const [a, b] = T.incompatible.find(([a]) => T.limits[a]?.some(r => r.all.length === 1)), rule = T.limits[a].find(r => r.all.length === 1)
+  const out = reconcile(give([rule]), only(a, b), { ...T, blocks: {}, confirm: {}, deciding: {}, limits: { [a]: [rule] } })
+  assert.deepEqual([out[a].grade, out[a].conflict.kind, out[a].conflict.slots, out[a].conflict.with[0].id], ['qualified', 'limit', [rule.all[0].slot], b])
+  assert.ok(out[a].policy.includes(rule.note) && out[a].policy.includes('which disagrees'))
+})
+
 test('profiles that can be held together stay full, except the three named mixes', () => {
   const listed = new Set([...T.incompatible, ...T.mixes].map(p => [p[0], p[1]].sort().join()))
   const tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
