@@ -24,4 +24,4 @@ Every rule is in one file, and nothing is written in code for one profile:
 
 After a change, run `build_scorer.py`, `holders.py` and `profile_rules.py`, in that order. The first writes `tables.json` and `src/lib/d8/cases-3-catalog.json`, and stops if a rule reads an answer the survey does not have. The second finds a sincere holder and the smallest full match for each view. The third writes every rule in words to `profile-rules.json`. Scoring one survey takes about 3 milliseconds.
 
-`cases3.py` has `schema`, `apart`, `scorer`, `validate` and `score`. `cases-3-golden.json.gz` holds 577 synthetic surveys with the scores 08.9 and cases-2 gave them on `main` at 834b29d. `cases-3-opposed.json.gz` holds the seven surveys that showed the engine fault of cases-2. Both are synthetic.
+`cases3.py` has `schema`, `apart`, `scorer`, `validate` and `score`. `cases-3-golden.json.gz` holds 577 synthetic surveys with the scores 08.9 and cases-2 gave them on `main` at 834b29d. `cases-3-opposed.json.gz` holds the seven surveys that showed the engine fault. Both are synthetic.
