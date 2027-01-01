@@ -1,4 +1,6 @@
-import catalog from '@/lib/d8/catalog.json'
+import released from '@/lib/d8/catalog.json'
+import cases3 from '@/lib/d8/cases-3-catalog.json'
+import { matchCases3 } from './matching-cases-3'
 import type { Answers } from '@/lib/d8/bank'
 type Match = {
   kind?:string; grade?:string; policy?:string
@@ -8,7 +10,8 @@ type Match = {
 
 // Keep the frozen score and the underlying evidence intact, including for previously saved results.
 export function presentProfiles(answers:Answers,scores:Record<string,unknown>,edition?:string){
-  return Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
+  const catalog=edition==='cases-3'?cases3:released
+  const profiles=Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
     const row=raw as Match
     if(row?.kind!=='profile'||!row.split||row.grade==='hidden')return [id,raw]
     // Several rules can describe the same belief. Count its family once, as the scorer does.
@@ -22,7 +25,7 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>,ed
     // The scorer's narrow injury finding applies precisely when the general belief is opposed.
     const injuryCases = ['S4.a/Common/1','S4.a/Cases/2','S4.a/Clarify/1']
     const applied = row.policy ? row.applications?.[row.policy] : undefined
-    if(edition==='cases-2' && id==='AUTH.PAT' && row.grade==='scoped' &&
+    if((edition==='cases-2'||edition==='cases-3') && id==='AUTH.PAT' && row.grade==='scoped' &&
       applied && injuryCases.every(slot=>applied.includes(slot))){
       return [id,raw]
     }
@@ -50,4 +53,5 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>,ed
     }
     return [id,raw]
   }))
+  return edition==='cases-3'?matchCases3(answers,profiles):profiles
 }
