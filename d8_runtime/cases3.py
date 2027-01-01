@@ -11,17 +11,20 @@ _GUARD = RLock()
 
 
 @cache
+def bank():
+    return json.loads(Path(__file__).with_name('cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+
+
+@cache
 def schema():
-    """slot -> (checklist, allowed codes, codes that exclude the others). The bank file wins once it exists."""
-    here = Path(__file__).parent
-    bank = here / 'cases-3-bank.json'
-    if bank.exists():
-        found = json.loads(bank.read_text(encoding='utf-8'))
-        rows = found['questions']
-        rows = rows.values() if isinstance(rows, dict) else rows
-        return {q['slot']: (q['multi'], frozenset(q['ids']), frozenset(q['exclusive'])) for q in rows}
-    found = json.loads((here / 'cases-3-codes.json').read_text(encoding='utf-8'))['questions']
-    return {slot: (q['mode'] == 'multi', frozenset(q['ids']), frozenset(q['exclusive'])) for slot, q in found.items()}
+    """slot -> (checklist, allowed codes, codes that exclude the others), as the registry in `__init__.py` wants it."""
+    return {slot: (q['multi'], frozenset(q['ids']), frozenset(q['exclusive'])) for slot, q in bank().items()}
+
+
+@cache
+def apart():
+    """slot -> pairs of boxes that clear each other. A registry that only reads `schema` must check these as well."""
+    return {slot: [frozenset(pair) for pair in q['apart']] for slot, q in bank().items() if q.get('apart')}
 
 
 @cache
@@ -46,7 +49,8 @@ def validate(answers):
             if (not isinstance(value, list) or not 0 < len(value) <= len(allowed)
                     or any(not isinstance(x, str) or x not in allowed for x in value)
                     or len(set(value)) != len(value)
-                    or len(value) > 1 and exclusive.intersection(value)):
+                    or len(value) > 1 and exclusive.intersection(value)
+                    or any(pair <= set(value) for pair in apart().get(slot, ()))):
                 raise ValueError(f'Invalid selection for {slot}')
         elif not isinstance(value, str) or value not in allowed:
             raise ValueError(f'Invalid option for {slot}')

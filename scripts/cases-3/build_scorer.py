@@ -5,7 +5,7 @@
     python3 scripts/cases-3/build_scorer.py --empty FOLDER    a copy with no change at all, for the identity test
 
 Nothing under d8_runtime/_frozen is changed, and nothing under d8_runtime/_cases3 is edited by hand. Sources:
-d8_runtime/_frozen, d8_runtime/cases-3-codes.json (or cases-3-bank.json once it exists), and beside this file rules.txt,
+d8_runtime/_frozen, d8_runtime/cases-3-bank.json, and beside this file rules.txt,
 checks.py and older.py. The build stops on an answer code that the survey does not have.
 """
 import importlib.util
@@ -23,6 +23,8 @@ CATALOG = ROOT / 'src/lib/d8/cases-3-catalog.json'
 sys.path.insert(0, str(HERE))
 from scorer_slots import ALLOWED, BANNED, GLAD, OWNERS  # noqa: E402
 GRID = {'agree': ALLOWED, 'disagree': BANNED}
+# These three keep the number their checks use.
+REPLACED = {'EC-11/Common/1': 'NEW/guaranteed-services', 'BE-13/Clarify/1': 'NEW/american-claim', 'EC-16/Common/1': 'NEW/tax-base'}
 WELCOME = 'EC-01/Common/1/Preference'  # the retired checklist. In rules.txt it means "glad to see" on that owner's row
 # Rules that have a stand-in, or that code adjusts for one profile: rules.txt changes their tables, not the last step.
 CONDITIONAL = {'CULT.03.432', 'CULT.08.659', 'CULT.04.481', 'OUT.06.428', 'REP.3', 'ECON.17.1198', 'LL.1', 'ECON.03.620', 'DD.1', 'OUT.01.209'}
@@ -72,9 +74,10 @@ def encode(value):
 
 
 def questions():
-    """slot -> mode, ids, exclusive."""
-    found = json.loads((RUNTIME / 'cases-3-codes.json').read_text(encoding='utf-8'))
-    return found['questions'], found['retired']
+    """slot -> mode, ids, exclusive, from the bank."""
+    found = json.loads((RUNTIME / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+    mode = lambda q: 'multi' if q['multi'] else 'agreement' if {'sd', 'd', 'n', 'a', 'sa'} <= set(q['ids']) else 'single'
+    return {slot: {'mode': mode(q), 'ids': q['ids'], 'exclusive': q['exclusive']} for slot, q in sorted(found.items())}
 
 
 # ---- rules.txt
@@ -163,12 +166,13 @@ def compile_side(text, asked):
 
 
 def change_model(model):
-    asked, retired = questions()
+    asked = questions()
+    retired = [slot for slot in model['release_rules.candidate'] if slot not in asked]
     rules = read_rules()
     numbers = {q['slot']: int(n) for n, q in model['engine.q'].items()}
 
     # 1. Questions: the codes each table knows, the numbers that checks use, and the heading each is shown under.
-    renamed = {old: new for old, new in retired.items() if new in ('NEW/guaranteed-services', 'NEW/american-claim', 'NEW/tax-base')}
+    renamed = REPLACED
     for old, new in renamed.items():
         numbers[new] = numbers.pop(old)
         model['engine.q'][str(numbers[new])]['slot'] = new
@@ -353,7 +357,7 @@ if __name__ == '__main__':
         target = Path(tempfile.mkdtemp()) / '_cases3' if check else RUNTIME / '_cases3'
         build(target)
         _, tables = load(target, 'cases3_build')
-        bad = every_rule_is_answerable(tables, questions()[0])
+        bad = every_rule_is_answerable(tables, questions())
         need(not bad, 'rules read answers that cases-3 does not have:\n  ' + '\n  '.join(bad))
         text = json.dumps(catalog(target), ensure_ascii=False, separators=(',', ':')) + '\n'
         shutil.rmtree(target / '__pycache__', ignore_errors=True)

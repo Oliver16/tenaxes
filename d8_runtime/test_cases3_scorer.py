@@ -15,8 +15,8 @@ from . import cases3, score
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-CODES = json.loads((HERE / 'cases-3-codes.json').read_text(encoding='utf-8'))
-ASKED = CODES['questions']
+BANK = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
+ASKED = {slot: {'mode': 'multi' if q['multi'] else 'single', 'ids': q['ids'], 'exclusive': q['exclusive'], 'apart': q.get('apart', [])} for slot, q in BANK.items()}
 GOLDEN = json.loads(gzip.decompress((HERE / 'cases-3-golden.json.gz').read_bytes()))
 LETTER = {'full': 'F', 'qualified': 'Q', 'scoped': 'N', 'shared': 's', 'hidden': '-'}
 RANK = '-sNQF'
@@ -64,7 +64,7 @@ def random_survey(seed, skip=.1):
         if r.random() < skip:
             out[slot] = r.choice(('skip', 'unsure'))
         elif q['mode'] == 'multi':
-            free = [x for x in q['ids'] if x not in q['exclusive']]
+            free = [x for x in q['ids'] if x not in q['exclusive'] and not any(x == pair[1] for pair in q['apart'])]
             out[slot] = [r.choice(q['ids'])] if r.random() < .3 or not free else r.sample(free, r.randint(1, len(free)))
         else:
             out[slot] = r.choice(q['ids'])
@@ -109,8 +109,6 @@ class Sources(unittest.TestCase):
         script = build_script()
         from ._cases3._model import TABLES
         self.assertEqual(script.every_rule_is_answerable(TABLES, ASKED), [])
-        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
-        self.assertEqual(script.every_rule_is_answerable(TABLES, bank), [])
         broken = {**ASKED, 'S5a.b/Common/1': {**ASKED['S5a.b/Common/1'], 'ids': ['fair', 'edge', 'closed']}}
         self.assertTrue(script.every_rule_is_answerable(TABLES, broken))
 
@@ -127,18 +125,10 @@ class Sources(unittest.TestCase):
                             self.assertLessEqual(set(codes), set(ASKED[slot]['ids']), (rule, slot))
 
     def test_no_rule_takes_a_neutral_answer_as_a_position(self):
-        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         read = {(slot, code) for rules in catalog['rules'].values() for row in rules.values() for side in ('support', 'oppose')
                 for group in row[side] for slot, codes in group for code in codes}
-        self.assertEqual([x for x in read if bank[x[0]]['options'][x[1]].lower().startswith(('neutral', 'neither agree')) or x[1] == 'no_party'], [])
-
-    def test_the_bank_has_the_same_answers(self):
-        bank = json.loads((HERE / 'cases-3-bank.json').read_text(encoding='utf-8'))['questions']
-        self.assertEqual(set(bank), set(ASKED))
-        for slot, q in ASKED.items():
-            self.assertEqual((set(bank[slot]['ids']), bank[slot]['multi'], set(bank[slot]['exclusive'])),
-                             (set(q['ids']), q['mode'] == 'multi', set(q['exclusive'])), slot)
+        self.assertEqual([x for x in read if BANK[x[0]]['options'][x[1]].lower().startswith(('neutral', 'neither agree')) or x[1] == 'no_party'], [])
 
     def test_new_beliefs_are_typical_and_no_profile_was_added(self):
         from ._cases3._model import TABLES
@@ -157,13 +147,15 @@ class Behavior(unittest.TestCase):
         self.assertEqual(set(grades({slot: 'skip' for slot in ASKED}).values()), {'hidden'})
 
     def test_an_opposed_typical_belief_never_helps(self):
-        """The engine fault. Nine replays showed an opposed belief raising a tradition by adding to the quarter answered."""
-        from ._cases3 import stable_score
-        source = (HERE / '_cases3/stable_score.py').read_text(encoding='utf-8')
-        self.assertIn('supported>=.25', source)
-        self.assertNotIn('tc>=.25', source)
+        """The engine fault: seven recorded surveys where opposing one typical belief raised the tradition in cases-2."""
+        cases = json.loads(gzip.decompress((HERE / 'cases-3-opposed.json.gz').read_bytes()))
+        self.assertEqual(len(cases), 7)
+        for case in cases:
+            before = grades(case['answers'])[case['profile']]
+            after = grades({**case['answers'], case['slot']: case['answer']})[case['profile']]
+            self.assertLessEqual(RANK.index(LETTER[after]), RANK.index(LETTER[before]), (case['profile'], case['slot']))
+        self.assertIn('supported>=.25', (HERE / '_cases3/stable_score.py').read_text(encoding='utf-8'))
         self.assertIn('tc>=.25', (HERE / '_frozen/stable_score.py').read_text(encoding='utf-8'))
-        self.assertTrue(stable_score)
 
     def test_speech_cases_may_both_be_skipped(self):
         for a in ('skip', 'unsure', None):
@@ -223,7 +215,7 @@ class Behavior(unittest.TestCase):
     def test_validation(self):
         cases3.validate({'EC-01/Common/1': 'glad', 'EC-18/Common/1': ['unfair', 'abusive'], 'S5a.b/Common/1': 'unsure'})
         for bad in ({'EC-01/Common/1': 'a'}, {'EC-01/Common/1/Preference': ['investor']}, {'EC-18/Common/1': 'open'},
-                    {'EC-18/Common/1': ['open', 'managed']}, {'nope': 'a'}, {'S5a.b/Common/1': 'tilted'}, []):
+                    {'EC-18/Common/1': ['open', 'managed']}, {'nope': 'a'}, {'EC-06/Common/1': ['1', '2']}, {'S5a.b/Common/1': 'tilted'}, []):
             with self.assertRaises(ValueError):
                 cases3.validate(bad)
 
