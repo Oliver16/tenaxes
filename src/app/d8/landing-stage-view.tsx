@@ -1,15 +1,16 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
 import { BANDS, SUBJECTS } from '@/lib/d8/bands'
-import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
-import { contact, draw, FEW, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
+import { useExamples, type Drawn } from './landing-context'
+import { GRAD_CSS, NAMED } from './landing-data'
+import { contact, span, type Box, type Group, type Pose, type Slots } from './landing-stage'
 import { CAPTIONS, Formats } from './landing-formats'
 
-const [A, B] = DATA.people, SH = DATA.shared
 /** The hero reads one clear answer from each chromosome in turn. */
-const STOPS = DATA.chr.map((_, c) => {
+const stopsOf = ({ DATA, SIZE, START }: Drawn) => DATA.chr.map((_, c) => {
+  const [A] = DATA.people
   const all = Array.from({ length: SIZE[c] }, (_, k) => START[c] + k).filter(n => A.v[n] !== null && Math.abs(A.v[n] as number) === 100 && A.r[n].length < 26 && !/^(dis)?agrees?$/i.test(A.r[n]) && !/^(Oppose|Support|Reject|Affirm)$/.test(A.r[n]))
   const any = Array.from({ length: SIZE[c] }, (_, k) => START[c] + k).filter(n => A.v[n] !== null && Math.abs(A.v[n] as number) === 100)
   const pool = all.length ? all : any
@@ -33,13 +34,16 @@ const PACE = (p: number) => (p > 1 && p < 2 ? .00062 : p > 3 && p < 4 ? .0009 : 
 /** How each thing the ring hits flies: across, up and round, in fractions of the page and in turns. */
 const KICKS = [[-.5, -1.15, -.55], [-.34, -1.5, .5], [-.5, -1.5, -.7], [-.75, -1.1, .9], [-.3, -1.25, -1.1], [-.62, -.85, .6]]
 
-const FEW_DIFF = DATA.diff.filter((d, n) => d > 0 && FEW.includes(CHR[n])).length
-const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
-
 type Tip = { n: number; group: Group | null; x: number; y: number; scene: number; at: 'above' | 'below' | 'left' | 'right' } | null
 const count = (g: Group, f: (n: number) => boolean) => { let k = 0; for (let n = g.from; n < g.to; n++) if (f(n)) k++; return k }
 
 export default function LandingStage() {
+  const examples = useExamples(), { CHR, DATA, REGION, stage: { draw, FEW, hit, hitGroup, tally } } = examples
+  const [A, B] = DATA.people, SH = DATA.shared, STOPS = useMemo(() => stopsOf(examples), [examples])
+  const FEW_DIFF = DATA.diff.filter((d, n) => d > 0 && FEW.includes(CHR[n])).length
+  const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
+  /** The chromosomes the shared label is defined on. A narrow screen may show others beside them. */
+  const HOME = Array.from(new Set(SH.traits.map(t => CHR[t[0]])))
   const wrap = useRef<HTMLDivElement>(null), pin = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
   const scenes = useRef<(HTMLDivElement | null)[]>([]), slotEls = useRef<(HTMLDivElement | null)[]>([])
   const tests = useRef<HTMLDivElement>(null), testText = useRef<(HTMLDivElement | null)[]>([])
@@ -82,7 +86,7 @@ export default function LandingStage() {
     const quiet = s.flat ? 1 : 1 - span(s.p, 1.04, 1.24)
     testText.current.forEach(el => { if (el) el.style.opacity = quiet.toFixed(3) })
     if (nDiff.current) nDiff.current.textContent = String(tally(s.flat ? 1 : poseAt(s.p).count))
-  }, [])
+  }, [draw, tally])
 
   const wake = useCallback(() => {
     const s = st.current
@@ -192,8 +196,8 @@ export default function LandingStage() {
     if (flat || paused || ringHover >= 0) return
     const id = setInterval(() => { if (st.current.goal < .15 && !document.hidden) setStop(x => (x + 1) % STOPS.length) }, 3200)
     return () => clearInterval(id)
-  }, [flat, paused, ringHover])
-  useEffect(() => { st.current.scan = STOPS[stop]; wake() }, [stop, wake])
+  }, [STOPS, flat, paused, ringHover])
+  useEffect(() => { st.current.scan = STOPS[stop]; wake() }, [STOPS, stop, wake])
 
   const point = (e: RPointer) => {
     const s = st.current, el = pin.current
@@ -304,7 +308,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(3)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">These {FEW.length} chromosomes hold all {SH.traits.length} bands.</span><span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">{HOME.length === FEW.length ? 'These ' + FEW.length + ' chromosomes hold all ' + SH.traits.length + ' bands.' : 'All ' + SH.traits.length + ' bands are on chromosome' + (HOME.length > 1 ? 's ' : ' ') + HOME.map(c => c + 1).join(' and ') + '.'}</span>{SH.offBands !== false && <span className="wide">Some defining beliefs are read from answers that do not color a band.</span>}</p>
         </div>
 
         <div ref={scene(5)} className="scene pair">
@@ -320,7 +324,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(4)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length} of the 18 chromosomes, with {FEW_DIFF} of the {DATA.count.different} differences.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length} of the {DATA.chr.length} chromosomes, with {FEW_DIFF} of the {DATA.count.different} differences.</span></p>
         </div>
 
         {tip && <div className={'tip ' + tip.at} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
@@ -347,6 +351,7 @@ function Who() {
 
 /** A whole chromosome lists its regions; a region lists the beliefs in it. Comparison scenes add what the two do there. */
 function GroupTip({ g, scene }: { g: Group; scene: number }) {
+  const { DATA, TRAIT } = useExamples()
   const size = g.to - g.from, shared = count(g, n => !!TRAIT[n]), names = g.whole ? DATA.chr[g.c].r.map(r => r[0]) : DATA.b.slice(g.from, g.to).map(b => b[0]), most = g.whole ? names.length : 5
   return (
     <>

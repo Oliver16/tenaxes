@@ -2,21 +2,20 @@
 
 import { useCallback, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { DATA, type Try } from './landing-data'
 import LandingStage from './landing-stage-view'
 import { Matches } from './landing-matches'
 import { Tension } from './landing-tension'
 import { TryBand, type Mine } from './landing-try'
 import { BANDS } from '@/lib/d8/bands'
-import { arc, tick } from './landing-stage'
-import { CHR, grad, NAMED } from './landing-data'
+import { ExampleData, useExamples } from './landing-context'
+import { grad, NAMED, type Examples, type Tensions, type Try } from './landing-data'
 import './landing.css'
 
-export default function Landing({ tries }: { tries: Try[] }) {
+export default function Landing({ data, tensions, tries }: { data: Examples; tensions: Tensions; tries: Try[] }) {
   const [mine, setMine] = useState<Mine>({})
   const set = useCallback((band: number, value: Mine[number]) => setMine(m => ({ ...m, [band]: value })), [])
   return (
-    <main className="d8l">
+    <ExampleData data={data} tensions={tensions}><main className="d8l">
       <div className="snaps" aria-hidden="true">{[0, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
       <LandingStage />
       <TryBand tries={tries} mine={mine} onAnswer={set} />
@@ -24,7 +23,7 @@ export default function Landing({ tries }: { tries: Try[] }) {
       <Matches />
       <Privacy />
       <Close mine={mine} />
-    </main>
+    </main></ExampleData>
   )
 }
 
@@ -45,6 +44,7 @@ function Privacy() {
 
 /** The same ring with nothing in it, apart from any bands the visitor set further up the page. */
 function Close({ mine }: { mine: Mine }) {
+  const { CHR, DATA, stage: { arc, tick } } = useExamples()
   const set = Object.values(mine).filter(x => x.v !== null || x.k !== null).length
   return (
     <section className="close" aria-labelledby="c-h">

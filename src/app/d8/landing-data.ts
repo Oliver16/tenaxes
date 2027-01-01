@@ -1,38 +1,47 @@
-import raw from './landing-data.json'
-
-/** Two simulated respondents, reduced to positions. Built by tools/landing_data.ts. */
+/** Two simulated respondents, reduced to positions. Each edition has its own file, and the page hands the browser only the
+ *  one for the edition people get now: see landing-edition.ts. */
 export type Example = { v: (number | null)[]; s: number[]; k: Record<string, number[]>; r: string[] }
 export type Try = { i: number; q: string; o: [string, number | null, 0 | 1][] }
-type Data = {
+/** What the browser gets. */
+export type Examples = {
   chr: { n: string; r: [string, number][] }[]
   b: string[][]
   people: Example[]
   diff: number[]
   count: { common: number; different: number; strength: number }
   names: [string, number][]
-  shared: { name: string; core: number; agree: number[]; oppose: number[]; traits: [number, number, number][] }
-  tries: Try[]
-  tension: { q: string[]; a: string[][] }
+  /** offBands: some of its defining beliefs are read from answers that color no band. */
+  shared: { name: string; core: number; agree: number[]; oppose: number[]; traits: [number, number, number][]; offBands?: boolean }
 }
-export const DATA = raw as unknown as Data
-export const N = DATA.b.length
-/** The bands where the shared tradition's defining beliefs land: [supports or opposes for A, the same for B]. */
-export const TRAIT: Record<number, [number, number]> = Object.fromEntries(DATA.shared.traits.map(([i, a, b]) => [i, [a, b]]))
+/** A file also holds the questions to try, whose wording landing-edition.ts replaces with the survey's. */
+export type Data = Examples & { tries: Try[] }
+export type Pair = { i: number; v: [number, number]; lo: string; hi: string; q: string[]; a: string[] }
+/** The sample profile: how many pairs it has, where each of its bands sits, and the pairs the page shows. */
+export type Tensions = { total: number; w: (number | null)[]; pairs: Pair[] }
 
-/** Which chromosome and region each band sits in, and where each chromosome starts. */
-export const CHR: number[] = []
-export const REGION: string[] = []
-export const START: number[] = []
-/** Offset of a band inside its chromosome, counted in bands, plus the number of region gaps before it. */
-export const INDEX: number[] = []
-export const GAPS: number[] = []
-export const SIZE: number[] = []
-DATA.chr.forEach((c, ci) => {
-  START.push(CHR.length)
-  let k = 0
-  c.r.forEach(([name, n], ri) => { for (let j = 0; j < n; j++) { CHR.push(ci); REGION.push(name); INDEX.push(k++); GAPS.push(ri) } })
-  SIZE.push(k)
-})
+/** Where everything in one edition's genome sits. */
+export function genomeOf(DATA: Examples) {
+  const N = DATA.b.length
+  /** The bands where the shared tradition's defining beliefs land: [supports or opposes for A, the same for B]. */
+  const TRAIT: Record<number, [number, number]> = Object.fromEntries(DATA.shared.traits.map(([i, a, b]) => [i, [a, b]]))
+
+  /** Which chromosome and region each band sits in, and where each chromosome starts. */
+  const CHR: number[] = []
+  const REGION: string[] = []
+  const START: number[] = []
+  /** Offset of a band inside its chromosome, counted in bands, plus the number of region gaps before it. */
+  const INDEX: number[] = []
+  const GAPS: number[] = []
+  const SIZE: number[] = []
+  DATA.chr.forEach((c, ci) => {
+    START.push(CHR.length)
+    let k = 0
+    c.r.forEach(([name, n], ri) => { for (let j = 0; j < n; j++) { CHR.push(ci); REGION.push(name); INDEX.push(k++); GAPS.push(ri) } })
+    SIZE.push(k)
+  })
+  return { DATA, N, TRAIT, CHR, REGION, START, INDEX, GAPS, SIZE }
+}
+export type Genome = ReturnType<typeof genomeOf>
 
 const STOPS = [[0, 163, 155], [26, 143, 224], [89, 57, 223], [214, 51, 154]], PALE = [236, 234, 244]
 /** The genome gradient: hue is the side, strength of colour is how far. Same formula as the results page. */
