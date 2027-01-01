@@ -10274,7 +10274,8 @@
      "EC-16/Repair/consumption-tax = permitted|preferred|required",
      "EC-16/Repair/estate-tax = permitted|preferred|required",
      "S1.f/Cases/1 = agree",
-     "S1.f/Repair/environment-tax = agree"
+     "S1.f/Repair/environment-tax = agree",
+     "S1.f/Common/4 = agree"
     ]
    },
    "ECON.13.1069": {
