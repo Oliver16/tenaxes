@@ -255,6 +255,44 @@
    "read": "Read through a fetch summary: Griffin, Payne and Eatwell on rebirth, violence and mobilization"
   }
  ],
+ "AUTH.NS": [
+  {
+   "author": "National Socialist German Workers’ Party",
+   "title": "NSDAP Party Program (German History in Documents and Images)",
+   "year": "1920",
+   "type": "primary",
+   "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625",
+   "opened": true,
+   "read": "The 25 points in English, translation edited by the German Historical Institute: nation and citizenship by blood, with Jews excluded (4), the vote for citizens only (6), no further non-German immigration (8), a strong central power (25)"
+  },
+  {
+   "author": "United States Holocaust Memorial Museum",
+   "title": "Nazi Racism (Holocaust Encyclopedia)",
+   "year": "2025 rev.",
+   "type": "scholarly or reference",
+   "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism",
+   "opened": true,
+   "read": "Races ranked with “Aryans” at the top, racial struggle and purity, and racial antisemitism as the center of Nazi belief"
+  },
+  {
+   "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+   "title": "What is Nazism?",
+   "year": "2021, rev. 2025",
+   "type": "scholarly or reference",
+   "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html",
+   "opened": true,
+   "read": "Read through a fetch summary: racial community, antisemitism and violence as the most constant features; the dispute over whether Nazism is a kind of fascism; what neo-Nazism kept after 1945"
+  },
+  {
+   "author": "Elisabetta Cassina Wolff, C-REX, University of Oslo",
+   "title": "What is fascism?",
+   "year": "2020, rev. 2025",
+   "type": "scholarly or reference",
+   "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html",
+   "opened": true,
+   "read": "Read through a fetch summary: Griffin on national rebirth as the core of fascism, and German Nazism as a national form of it"
+  }
+ ],
  "AUTH.FED": [
   {
    "author": "James Madison",

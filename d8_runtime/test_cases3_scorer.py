@@ -210,8 +210,8 @@ class Sources(unittest.TestCase):
 
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 1225)
+        self.assertEqual(len(catalog['names']), 83)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 1233)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):
@@ -245,9 +245,9 @@ class Sources(unittest.TestCase):
         self.assertEqual(quiet({'EC-24/Common/1': ['elected', 'other'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other', 'T1': 'skip'}),
                          {'EC-24/Common/1': ['elected'], 'EC-01/Common/1': 'allow', 'BE-09/Common/1': 'other'})
 
-    def test_no_profile_was_added_and_every_ordinary_one_rests_on_three_questions(self):
+    def test_one_profile_was_added_and_every_ordinary_one_rests_on_three_questions(self):
         from ._frozen._model import TABLES as OLD
-        self.assertEqual(set(PROFILES), set(OLD['candidate.P']))
+        self.assertEqual(set(PROFILES), {*OLD['candidate.P'], 'AUTH.NS'})
         rules = json.loads((ROOT / 'scripts/cases-3/profile-rules.json').read_text(encoding='utf-8'))['profiles']
         for p in rules:
             if p['kind'] != 'Finding':
@@ -255,9 +255,9 @@ class Sources(unittest.TestCase):
 
 
 class Behavior(unittest.TestCase):
-    def test_every_survey_scores_82_profiles(self):
+    def test_every_survey_scores_83_profiles(self):
         for sheet in HOLDERS.values():
-            self.assertEqual(len(grades(sheet)), 82)
+            self.assertEqual(len(grades(sheet)), 83)
         self.assertEqual(set(grades({}).values()), {'hidden'})
         self.assertEqual(set(grades({slot: 'skip' for slot in ASKED}).values()), {'hidden'})
 
@@ -293,7 +293,7 @@ class Behavior(unittest.TestCase):
                 base.pop(slot, None)
                 if a:
                     base[slot] = a
-            self.assertEqual(len(grades(base)), 82)
+            self.assertEqual(len(grades(base)), 83)
 
     def test_philosophical_anarchism_needs_no_duty_and_no_duty_to_ones_own_government(self):
         """532 no duty AND (704 none OR (704 not_mine AND 694 none)). 533 is supporting evidence only."""

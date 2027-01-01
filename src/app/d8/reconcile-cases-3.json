@@ -1103,6 +1103,155 @@
     "round": "r3"
    }
   ],
+  "AUTH.NS": [
+   {
+    "all": [
+     {
+      "slot": "BE-03/Common/1",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say being a fellow citizen should make no difference to who gets help."
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-15/Clarify/1",
+      "codes": [
+       "accommodation"
+      ]
+     }
+    ],
+    "note": "You would have schools and workplaces make room for the customs of long-settled communities."
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-15/Common/1",
+      "codes": [
+       "accommodation"
+      ]
+     }
+    ],
+    "note": "You would have schools and workplaces make room for newcomers’ customs."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.d.labor/D07j/control",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say adults generally have the right to refuse work the government orders them to do."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions",
+       "protection_only"
+      ]
+     }
+    ],
+    "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
+   },
+   {
+    "all": [
+     {
+      "slot": "S2.a/Common/1",
+      "codes": [
+       "protect"
+      ]
+     }
+    ],
+    "note": "You would never let officials stop a political speaker."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/Common/1",
+      "codes": [
+       "open"
+      ]
+     }
+    ],
+    "note": "You would let serious challengers run against the party in power."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/D08b/rivals",
+      "codes": [
+       "yes"
+      ]
+     }
+    ],
+    "note": "In the system you have in mind, other parties could win and replace the party in power."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.d/D07b/one-party",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You would oppose a law that gives one party all the top offices."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.a/Common/1",
+      "codes": [
+       "binding"
+      ]
+     }
+    ],
+    "note": "You say a president must obey when the legislature lawfully blocks an order."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.a/Common/2",
+      "codes": [
+       "binding"
+      ]
+     }
+    ],
+    "note": "You say a president must obey when the highest court rules against an order."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government."
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-16/Common/1",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say everyone has the same moral worth."
+   }
+  ],
   "AUTH.FED": [
    {
     "all": [
@@ -6063,6 +6212,87 @@
     "note": "You say American workers should side with strikers in Mexico over their own American employer."
    }
   ],
+  "AUTH.NS": [
+   {
+    "all": [
+     {
+      "slot": "EC-26/Common/1",
+      "codes": [
+       "classless"
+      ]
+     }
+    ],
+    "note": "You want a society without classes."
+   },
+   {
+    "all": [
+     {
+      "slot": "S2.a/Common/1",
+      "codes": [
+       "safety_only"
+      ]
+     }
+    ],
+    "note": "You would let officials stop a political speaker only for danger or disruption."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.a/Common/1",
+      "codes": [
+       "denied"
+      ]
+     }
+    ],
+    "note": "You say no government has a right to rule people who never agreed to it."
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-15/D07e/rights",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would leave newspapers free to attack the country’s history, even if national unity suffers."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/military-draft",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would not let the government draft adults, even in a major war."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/results-or-elections",
+      "codes": [
+       "elections"
+      ]
+     }
+    ],
+    "note": "You say a country with free elections has the better system, even if it is poorer and less safe."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/strike-abroad",
+      "codes": [
+       "class"
+      ]
+     }
+    ],
+    "note": "You say American workers should side with strikers in Mexico over their own American employer."
+   }
+  ],
   "AUTH.HUM": [
    {
     "all": [
@@ -9723,6 +9953,14 @@
   ],
   [
    "AUTH.CD",
+   "AUTH.NS",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.CD",
    "AUTH.PA",
    "They disagree on whether there should be a government at all.",
    [
@@ -9796,6 +10034,14 @@
   [
    "AUTH.CL",
    "AUTH.FAS",
+   "One gives rulers very wide power. The other keeps government within tight limits.",
+   [
+    "S5b.a/D07b/ruler-limits"
+   ]
+  ],
+  [
+   "AUTH.CL",
+   "AUTH.NS",
    "One gives rulers very wide power. The other keeps government within tight limits.",
    [
     "S5b.a/D07b/ruler-limits"
@@ -9963,10 +10209,26 @@
   ],
   [
    "AUTH.CON",
+   "AUTH.NS",
+   "They disagree on whether rulers must obey the law.",
+   [
+    "S5b.a/D07b/ruler-limits"
+   ]
+  ],
+  [
+   "AUTH.CON",
    "ECON.08",
    "They disagree on whether rulers must obey the law.",
    [
     "S5b.a/D07b/ruler-limits"
+   ]
+  ],
+  [
+   "AUTH.DD",
+   "AUTH.NS",
+   "One gives rival movements no real chance at power. The other lets voters settle national questions in binding votes.",
+   [
+    "S5a.a/Common/1"
    ]
   ],
   [
@@ -10181,6 +10443,14 @@
   ],
   [
    "AUTH.LL",
+   "AUTH.NS",
+   "One puts the nation above everything else. The other puts a person’s own freedom ahead of the nation’s demands.",
+   [
+    "C8.a/D07b/nation-first"
+   ]
+  ],
+  [
+   "AUTH.LL",
    "AUTH.RL",
    "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
@@ -10361,6 +10631,177 @@
    "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "AUTH.PA",
+   "One wants no government that can force people to obey. The other needs a government like that.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "AUTH.RD",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "AUTH.REP",
+   "One leaves rulers unchecked. The other protects people from unchecked power.",
+   [
+    "S5b.a/D07b/ruler-limits"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "AUTH.SL",
+   "One gives a single party control. The other protects people’s freedom to shape their own lives.",
+   [
+    "S5a.d/D07b/one-party"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "CULT.02",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "CULT.05",
+   "One ranks racial groups and bases the nation on ancestry. The other opens it to people of any ancestry.",
+   [
+    "C4a.a/Common/1",
+    "BE-13/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "CULT.07",
+   "One ranks racial groups and bases the nation on ancestry. The other opens it to people of any ancestry.",
+   [
+    "C4a.a/Common/1",
+    "BE-13/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "CULT.09",
+   "One ranks racial groups and puts the nation first. The other counts every human being equally.",
+   [
+    "C4a.a/Common/1",
+    "C8.a/D07b/nation-first"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "CULT.10",
+   "One ranks racial groups. The other makes public room for the customs of different communities.",
+   [
+    "C4a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.03",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.04",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.06",
+   "One wants a society without a government in the end. The other wants a government that lasts.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.07",
+   "One wants a society without a government in the end. The other wants a government that lasts.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.08",
+   "One wants a national rebirth. The other wants workers of all countries to replace the system.",
+   [
+    "C8.a/D07b/nation-first"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.10",
+   "One wants no government that can force people to obey. The other needs a government like that.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.11",
+   "One wants no government that can force people to obey. The other needs a government like that.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.12",
+   "One wants no government that can force people to obey. The other needs a government like that.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.13",
+   "One wants no government that can force people to obey. The other needs a government like that.",
+   [
+    "S1.c/D08/state"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "ECON.17",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "OUT.01",
+   "They disagree on whether voters should be able to replace the people in power.",
+   [
+    "S5a.c/Common/1"
+   ]
+  ],
+  [
+   "AUTH.NS",
+   "SOC.04",
+   "One keeps rulers from being voted out. The other requires open, fair elections.",
+   [
+    "S5a.a/Common/1"
    ]
   ],
   [

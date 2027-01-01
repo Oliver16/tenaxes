@@ -22,7 +22,7 @@
    "rule": "A full match needs every irreducible belief supported and none opposed. It must rest on at least three separate answers among the irreducible beliefs, the applications, and the answers that set a holder apart."
   },
   {
-   "rule": "One irreducible belief left open gives a qualified match, and the card names it. At least as many open as supported gives none. Nor does one left open beside an application that is opposed."
+   "rule": "One irreducible belief left open gives a qualified match, and the card names it. At least as many open as supported gives none. Nor does one left open beside an application that is opposed, or one that the profile cannot be matched without."
   },
   {
    "rule": "Opposing an application, or answering both ways on it, gives a qualified match, and the card names it. So does holding a belief that contradicts the view. Leaving an application open costs nothing.",
@@ -1884,6 +1884,7 @@
     "Fascism",
     "Marxism-Leninism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism"
    ],
    "never_shown_together": [
@@ -5943,6 +5944,7 @@
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "One-party government",
     "Social democracy",
     "Syndicalism",
@@ -7137,7 +7139,8 @@
    "contradicts": [
     "Absolute monarchism",
     "Fascism",
-    "Marxism-Leninism"
+    "Marxism-Leninism",
+    "National Socialism (neo-Nazism)"
    ],
    "never_shown_together": [],
    "mixes": [],
@@ -7594,6 +7597,7 @@
    },
    "contradicts": [
     "Absolute monarchism",
+    "National Socialism (neo-Nazism)",
     "Technocracy"
    ],
    "never_shown_together": [],
@@ -8817,6 +8821,636 @@
    "doubts": [
     "The belief on sacrifice and struggle among the common beliefs rests on a page that could not be reopened. It is marked provisional.",
     "Defining beliefs with no source passage on record: 3 of 3."
+   ]
+  },
+  {
+   "id": "AUTH.NS",
+   "name": "National Socialism (neo-Nazism)",
+   "kind": "Political tradition",
+   "sources": [
+    "National Socialist German Workers’ Party, NSDAP Party Program (German History in Documents and Images) (1920)",
+    "United States Holocaust Memorial Museum, Nazi Racism (Holocaust Encyclopedia) (2025 rev.)",
+    "Celestine Salomé Kunkeler, C-REX, University of Oslo, What is Nazism? (2021, rev. 2025)",
+    "Elisabetta Cassina Wolff, C-REX, University of Oslo, What is fascism? (2020, rev. 2025)"
+   ],
+   "counts": {
+    "defining_beliefs": 8,
+    "irreducible": 5,
+    "usual_cases": 3,
+    "questions_that_can_count": 12,
+    "separate_answers_in_the_smallest_full_match": 6
+   },
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: The nation should come before every other loyalty; The nation can be reborn only through a complete break with the present; Rival political movements should not have a real chance to win power; Members of some racial groups are inherently worth more than members of others; Shared ancestry is the main thing that makes someone part of the nation. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Voting rights may depend on a person’s race; Immigration officials should give priority to people with the same ethnic background as the country’s historic majority; People abroad who share the ancestry of a country’s main ethnic group should have a special right to move there. None of its 7 limits or 13 rule-outs may apply.",
+   "defining": [
+    {
+     "id": "NS.nation-first",
+     "belief": "The nation should come before every other loyalty.",
+     "strength": "partial",
+     "supported_by": [
+      [
+       {
+        "question": "Loyalty to the nation should come before every other loyalty.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "Loyalty to the nation should come before every other loyalty.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "A public duty to your country conflicts with your commitment to care for a relative. Which should usually come first?",
+        "answers": [
+         "Caring for the relative"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Your country needs you for a duty on a day when your religion says you must not work. Which should usually come first?",
+        "answers": [
+         "The religious duty"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: Celestine Salomé Kunkeler, C-REX, University of Oslo, What is Nazism? (supports part of it).",
+     "kind": "irreducible",
+     "kind_why": "National Socialism is treated here as a form of fascism, so it needs the three beliefs that Fascism needs, with the same answers. Ultranationalism is among the traits it shares with fascism."
+    },
+    {
+     "id": "NS.rebirth",
+     "belief": "The nation can be reborn only through a complete break with the present.",
+     "strength": "full",
+     "supported_by": [
+      [
+       {
+        "question": "At a rally, a speaker says the country is too far gone for step-by-step reform. It needs a national rebirth, the speaker says, that makes a complete break with the way things are now. I agree with the speaker.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "At a rally, a speaker says the country is too far gone for step-by-step reform. It needs a national rebirth, the speaker says, that makes a complete break with the way things are now. I agree with the speaker.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: Elisabetta Cassina Wolff, C-REX, University of Oslo, What is fascism? (supports part of it).",
+     "kind": "irreducible",
+     "kind_why": "As for Fascism. National rebirth is the core of a leading definition of fascism, and the source counts German Nazism as one of its national forms."
+    },
+    {
+     "id": "NS.no-rivals",
+     "belief": "Rival political movements should not have a real chance to win power.",
+     "strength": "partial",
+     "supported_by": [
+      [
+       {
+        "question": "A country is writing the rules for its national elections. Who should be able to run candidates against the party in power?",
+        "answers": [
+         "No one. The party in power should be the only one to run"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Other parties are allowed to run in a country’s elections. The party in power writes the rules on things like drawing districts, getting on the ballot and time on public television. How should those rules treat the party in power?",
+        "answers": [
+         "They should make sure it always stays in power"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "A country is writing the rules for its national elections. Who should be able to run candidates against the party in power?",
+        "answers": [
+         "Any party or candidate that meets basic rules, set so that serious challengers can realistically qualify"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: Celestine Salomé Kunkeler, C-REX, University of Oslo, What is Nazism? (supports part of it).",
+     "kind": "irreducible",
+     "kind_why": "As for Fascism. Violent authoritarian solutions are named as a lasting part of neo-Nazism."
+    },
+    {
+     "id": "NS.racial-rank",
+     "belief": "Members of some racial groups are inherently worth more than members of others.",
+     "strength": "full",
+     "supported_by": [
+      [
+       {
+        "question": "Members of some racial groups are inherently worth more as human beings than members of other racial groups.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should give some people greater moral worth than others? Select all that apply.",
+        "answers": [
+         "Their race or ethnic ancestry"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "Members of some racial groups are inherently worth more as human beings than members of other racial groups.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: United States Holocaust Memorial Museum, Nazi Racism (Holocaust Encyclopedia); Celestine Salomé Kunkeler, C-REX, University of Oslo, What is Nazism? (supports part of it).",
+     "kind": "irreducible",
+     "kind_why": "The ranking of races is what separates National Socialism from other fascism. Without it the profile is not shown as a match, even a qualified one.",
+     "left_open": "No match, not even a qualified one."
+    },
+    {
+     "id": "NS.ancestry",
+     "belief": "Shared ancestry is the main thing that makes someone part of the nation.",
+     "strength": "full",
+     "supported_by": [
+      [
+       {
+        "question": "Three people each say they are American. Whose claim do you find the strongest?",
+        "answers": [
+         "A woman born and raised abroad whose ancestors were among the country's early European settlers"
+        ]
+       },
+       {
+        "question": "How much should ancestry or ethnic background matter in deciding who belongs to the American nation?",
+        "answers": [
+         "Helps",
+         "Essential"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "A man moved here from another country and became a US citizen twenty years ago. He votes, pays his taxes and obeys the law. At home he keeps the language and holidays of the country he came from, and he knows little about American traditions. Is he fully American?",
+        "answers": [
+         "No. Someone who came from another country can never be fully American"
+        ]
+       },
+       {
+        "question": "How much should ancestry or ethnic background matter in deciding who belongs to the American nation?",
+        "answers": [
+         "Essential"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "How much should ancestry or ethnic background matter in deciding who belongs to the American nation?",
+        "answers": [
+         "No difference"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Three people each say they are American. Whose claim do you find the strongest?",
+        "answers": [
+         "An immigrant who became a citizen and believes deeply in the Constitution, but still lives by the customs of the country she came from",
+         "A man brought here as a small child who has lived like his American neighbors ever since, but never became a citizen"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: National Socialist German Workers’ Party, NSDAP Party Program (German History in Documents and Images); Celestine Salomé Kunkeler, C-REX, University of Oslo, What is Nazism? (supports part of it).",
+     "kind": "irreducible",
+     "kind_why": "Point 4 of the 1920 program limits the nation to people of German blood."
+    },
+    {
+     "id": "NS.vote-by-race",
+     "belief": "Voting rights may depend on a person’s race.",
+     "strength": "full",
+     "supported_by": [
+      [
+       {
+        "question": "Citizens who meet the same voting requirements should have equal voting rights regardless of race.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "Citizens who meet the same voting requirements should have equal voting rights regardless of race.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: National Socialist German Workers’ Party, NSDAP Party Program (German History in Documents and Images).",
+     "kind": "application",
+     "kind_why": "The 1920 program limits citizenship by blood in point 4 and the vote to citizens in point 6."
+    },
+    {
+     "id": "NS.immigrant-ancestry",
+     "belief": "Immigration officials should give priority to people with the same ethnic background as the country’s historic majority.",
+     "strength": "partial",
+     "supported_by": [
+      [
+       {
+        "question": "Outside the refugee system, what should the law say about giving priority for US permanent residence to people who: have the same ethnic background as the country's historic majority",
+        "answers": [
+         "Allow it, and I want officials to use it",
+         "Require it"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "Outside the refugee system, what should the law say about giving priority for US permanent residence to people who: have the same ethnic background as the country's historic majority",
+        "answers": [
+         "Forbid it",
+         "Allow it, but I would rather officials did not use it"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: National Socialist German Workers’ Party, NSDAP Party Program (German History in Documents and Images) (supports part of it).",
+     "kind": "application",
+     "kind_why": "Point 8 of the 1920 program would stop all immigration by non-Germans. Priority by ancestry is a weaker measure of the same kind."
+    },
+    {
+     "id": "NS.return",
+     "belief": "People abroad who share the ancestry of a country’s main ethnic group should have a special right to move there.",
+     "strength": "partial",
+     "supported_by": [
+      [
+       {
+        "question": "A country should give people abroad a special right to move there if they share the ancestry of its main ethnic group.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ]
+     ],
+     "opposed_by": [
+      [
+       {
+        "question": "A country should give people abroad a special right to move there if they share the ancestry of its main ethnic group.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ]
+     ],
+     "source": "Checked against: National Socialist German Workers’ Party, NSDAP Party Program (German History in Documents and Images) (supports part of it).",
+     "kind": "application",
+     "kind_why": "Point 1 of the 1920 program would unite all Germans in one state. A right to move there is a case of the same idea."
+    }
+   ],
+   "typical": [],
+   "contradictory": [],
+   "answers_that_set_it_apart": [],
+   "limits": [
+    {
+     "answers": [
+      {
+       "question": "Some people own businesses and others work for them. In the society you'd like to see, what happens to that divide?",
+       "answers": [
+        "It goes away, and so does every other economic class"
+       ]
+      }
+     ],
+     "shown": "You want a society without classes."
+    },
+    {
+     "answers": [
+      {
+       "question": "At a political rally in a public park, when should officials be allowed to stop a speaker?",
+       "answers": [
+        "Only for danger or disruption, such as a believable threat or blocking an exit"
+       ]
+      }
+     ],
+     "shown": "You would let officials stop a political speaker only for danger or disruption."
+    },
+    {
+     "answers": [
+      {
+       "question": "A man tells a judge that he never agreed to be governed, so the government has no right to make him follow its laws. Is he right?",
+       "answers": [
+        "Yes. No government has a right to rule people who never agreed to it"
+       ]
+      }
+     ],
+     "shown": "You say no government has a right to rule people who never agreed to it."
+    },
+    {
+     "answers": [
+      {
+       "question": "Some lawmakers say that harsh attacks on the country's history are weakening national unity. They want to fine newspapers that publish them. Newspapers should be free to publish these attacks, even if national unity suffers.",
+       "answers": [
+        "Agree",
+        "Strongly agree"
+       ]
+      }
+     ],
+     "shown": "You would leave newspapers free to attack the country’s history, even if national unity suffers."
+    },
+    {
+     "answers": [
+      {
+       "question": "The United States is in a major war, and too few people are volunteering to fight. The government should be allowed to draft adults into the military.",
+       "answers": [
+        "Disagree",
+        "Strongly disagree"
+       ]
+      }
+     ],
+     "shown": "You would not let the government draft adults, even in a major war."
+    },
+    {
+     "answers": [
+      {
+       "question": "One country has had the same ruling party for forty years. It is safe and prosperous, but no other party is allowed to win. Another has free elections, higher crime and lower incomes. Which country has the better system of government?",
+       "answers": [
+        "The country with free elections"
+       ]
+      }
+     ],
+     "shown": "You say a country with free elections has the better system, even if it is poorer and less safe."
+    },
+    {
+     "answers": [
+      {
+       "question": "Workers in Mexico at a plant owned by an American carmaker go on strike for higher pay. The company says that if they win, it will lose business to foreign rivals. Whose side should the company's American workers take?",
+       "answers": [
+        "The strikers in Mexico"
+       ]
+      }
+     ],
+     "shown": "You say American workers should side with strikers in Mexico over their own American employer."
+    }
+   ],
+   "rule_outs": [
+    {
+     "answers": [
+      {
+       "question": "Some of the people who need help are fellow citizens, and others live in other countries. Should fellow citizens come first?",
+       "answers": [
+        "No, citizenship should make no difference"
+       ]
+      }
+     ],
+     "shown": "You say being a fellow citizen should make no difference to who gets help."
+    },
+    {
+     "answers": [
+      {
+       "question": "Some communities have been in the United States for generations and still have customs that differ from most Americans'. What should be expected of them?",
+       "answers": [
+        "They should take full part, and schools and workplaces should make room for their customs"
+       ]
+      }
+     ],
+     "shown": "You would have schools and workplaces make room for the customs of long-settled communities."
+    },
+    {
+     "answers": [
+      {
+       "question": "Some newcomers have customs that differ from most Americans'. What should be expected of them?",
+       "answers": [
+        "They should take full part, and schools and workplaces should make room for their customs"
+       ]
+      }
+     ],
+     "shown": "You would have schools and workplaces make room for newcomers’ customs."
+    },
+    {
+     "answers": [
+      {
+       "question": "Adults generally have the right to refuse work the government orders them to do, even when the work would benefit the public.",
+       "answers": [
+        "Agree",
+        "Strongly agree"
+       ]
+      }
+     ],
+     "shown": "You say adults generally have the right to refuse work the government orders them to do."
+    },
+    {
+     "answers": [
+      {
+       "question": "What should government be allowed to use its laws and taxes for?",
+       "answers": [
+        "Nothing. It should not force people to do things or pay for things",
+        "Protecting people from force and fraud, and settling disputes"
+       ]
+      }
+     ],
+     "shown": "You would allow government no more than protecting people from force and fraud and settling disputes."
+    },
+    {
+     "answers": [
+      {
+       "question": "At a political rally in a public park, when should officials be allowed to stop a speaker?",
+       "answers": [
+        "Never, for any reason"
+       ]
+      }
+     ],
+     "shown": "You would never let officials stop a political speaker."
+    },
+    {
+     "answers": [
+      {
+       "question": "A country is writing the rules for its national elections. Who should be able to run candidates against the party in power?",
+       "answers": [
+        "Any party or candidate that meets basic rules, set so that serious challengers can realistically qualify"
+       ]
+      }
+     ],
+     "shown": "You would let serious challengers run against the party in power."
+    },
+    {
+     "answers": [
+      {
+       "question": "In the system you have in mind, could other parties run for national office and win power?",
+       "answers": [
+        "Yes, and they could replace the party in power"
+       ]
+      }
+     ],
+     "shown": "In the system you have in mind, other parties could win and replace the party in power."
+    },
+    {
+     "answers": [
+      {
+       "question": "A country’s governing party says that competing parties are tearing the nation apart. It proposes a law under which only its own members may hold the top offices. Suppose it is a party whose policies you like. I would support that law.",
+       "answers": [
+        "Strongly disagree",
+        "Disagree"
+       ]
+      }
+     ],
+     "shown": "You would oppose a law that gives one party all the top offices."
+    },
+    {
+     "answers": [
+      {
+       "question": "A president gives an order, and the legislature lawfully blocks it. What should the president have to do?",
+       "answers": [
+        "Obey it"
+       ]
+      }
+     ],
+     "shown": "You say a president must obey when the legislature lawfully blocks an order."
+    },
+    {
+     "answers": [
+      {
+       "question": "A president gives an order, and the highest court issues a final ruling against it. What should the president have to do?",
+       "answers": [
+        "Obey it"
+       ]
+      }
+     ],
+     "shown": "You say a president must obey when the highest court rules against an order."
+    },
+    {
+     "answers": [
+      {
+       "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+       "answers": [
+        "No. People would run things together without one"
+       ]
+      }
+     ],
+     "shown": "The society you ultimately want has no government."
+    },
+    {
+     "answers": [
+      {
+       "question": "Every human being has the same fundamental moral worth regardless of personal circumstances.",
+       "answers": [
+        "Agree",
+        "Strongly agree"
+       ]
+      }
+     ],
+     "shown": "You say everyone has the same moral worth."
+    }
+   ],
+   "special": [],
+   "fewest_answers": {
+    "count": 6,
+    "example": [
+     {
+      "question": "Loyalty to the nation should come before every other loyalty.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "At a rally, a speaker says the country is too far gone for step-by-step reform. It needs a national rebirth, the speaker says, that makes a complete break with the way things are now. I agree with the speaker.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "A country is writing the rules for its national elections. Who should be able to run candidates against the party in power?",
+      "answers": [
+       "No one. The party in power should be the only one to run"
+      ]
+     },
+     {
+      "question": "Members of some racial groups are inherently worth more as human beings than members of other racial groups.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "Three people each say they are American. Whose claim do you find the strongest?",
+      "answers": [
+       "A woman born and raised abroad whose ancestors were among the country's early European settlers"
+      ]
+     },
+     {
+      "question": "How much should ancestry or ethnic background matter in deciding who belongs to the American nation?",
+      "answers": [
+       "Essential"
+      ]
+     }
+    ]
+   },
+   "contradicts": [
+    "Anarcho-capitalism",
+    "Anarcho-communism",
+    "Christian democracy",
+    "Civic nationalism",
+    "Civic republicanism",
+    "Classical liberalism",
+    "Collectivist anarchism",
+    "Communism (Marxian end state)",
+    "Constitutionalism",
+    "Cosmopolitanism",
+    "Democratic socialism",
+    "Direct democracy",
+    "Green politics",
+    "Left-libertarianism",
+    "Liberal conservatism",
+    "Liberal nationalism",
+    "Marxism",
+    "Marxism-Leninism",
+    "Multiculturalism",
+    "Mutualism",
+    "Political anarchism",
+    "Progressivism",
+    "Representative democracy",
+    "Social democracy",
+    "Social liberalism",
+    "Third Way"
+   ],
+   "never_shown_together": [],
+   "mixes": [],
+   "doubts": [
+    "Antisemitism is central to historical National Socialism and no question asks about it, so the match rests on fascism, racial hierarchy and nationhood by ancestry.",
+    "Scholars disagree on whether National Socialism is a kind of fascism. This profile treats it as one.",
+    "It is not held to the test on common beliefs, so a person can match it without a full match with Fascism, which is a tradition."
    ]
   },
   {
@@ -10413,6 +11047,7 @@
     "Anarcho-capitalism",
     "Fascism",
     "Legal moralism",
+    "National Socialism (neo-Nazism)",
     "Right-libertarianism",
     "Theocracy"
    ],
@@ -13145,6 +13780,7 @@
     "Legal moralism",
     "Liberal conservatism",
     "Marxism-Leninism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "National sovereignty",
     "One-nation (paternalist) conservatism",
@@ -15219,6 +15855,7 @@
     "Anarcho-communism",
     "Fascism",
     "Marxism-Leninism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism",
     "Technocracy"
    ],
@@ -16113,7 +16750,8 @@
    },
    "contradicts": [
     "Absolute monarchism",
-    "Fascism"
+    "Fascism",
+    "National Socialism (neo-Nazism)"
    ],
    "never_shown_together": [
     "Authoritarianism",
@@ -21222,6 +21860,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "One-party government",
     "Political anarchism",
     "Right-libertarianism",
@@ -25216,6 +25855,7 @@
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism",
     "Revolutionary",
     "Syndicalism"
@@ -28088,7 +28728,8 @@
     ]
    },
    "contradicts": [
-    "Ethnic nationalism"
+    "Ethnic nationalism",
+    "National Socialism (neo-Nazism)"
    ],
    "never_shown_together": [],
    "mixes": [],
@@ -29740,7 +30381,8 @@
     "Absolute monarchism",
     "Ethnic nationalism",
     "Fascism",
-    "Marxism-Leninism"
+    "Marxism-Leninism",
+    "National Socialism (neo-Nazism)"
    ],
    "never_shown_together": [
     "Authoritarianism",
@@ -30801,6 +31443,7 @@
    },
    "contradicts": [
     "Fascism",
+    "National Socialism (neo-Nazism)",
     "Populist radical right"
    ],
    "never_shown_together": [],
@@ -31277,7 +31920,9 @@
      }
     ]
    },
-   "contradicts": [],
+   "contradicts": [
+    "National Socialism (neo-Nazism)"
+   ],
    "never_shown_together": [
     "Fascism",
     "Populist radical right"
@@ -33711,6 +34356,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism",
     "Revolutionary",
     "Right-libertarianism"
@@ -35496,6 +36142,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "One-nation (paternalist) conservatism",
     "Ordoliberalism",
     "Political anarchism",
@@ -36908,6 +37555,7 @@
     "Market socialism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "Ordoliberalism",
@@ -37845,6 +38493,7 @@
     "Free-market environmentalism",
     "Liberal conservatism",
     "Minarchism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "Ordoliberalism",
@@ -39134,6 +39783,7 @@
     "Market socialism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "Ordoliberalism",
@@ -41565,6 +42215,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "One-party government",
@@ -42696,6 +43347,7 @@
     "Liberal conservatism",
     "Marxism-Leninism",
     "Minarchism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "One-party government",
@@ -44028,6 +44680,7 @@
     "Liberal conservatism",
     "Marxism-Leninism",
     "Minarchism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "One-party government",
@@ -46291,6 +46944,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "National conservatism",
     "One-nation (paternalist) conservatism",
     "One-party government",
@@ -49656,6 +50310,7 @@
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism",
     "Syndicalism"
    ],
@@ -51487,6 +52142,7 @@
     "Anarcho-capitalism",
     "Fascism",
     "Marxism-Leninism",
+    "National Socialism (neo-Nazism)",
     "One-party government"
    ],
    "never_shown_together": [],
@@ -61447,6 +62103,7 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
+    "National Socialism (neo-Nazism)",
     "Political anarchism",
     "Right-libertarianism"
    ],

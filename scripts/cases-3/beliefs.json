@@ -1560,5 +1560,55 @@
    "BE-03/Common/1 = none",
    "BE-03/Cases/1 = abroad|lottery"
   ]
+ },
+ "nation-before-every-loyalty": {
+  "claim": "The nation should come before every other loyalty.",
+  "support": [
+   "C8.a/D07b/nation-first = agree"
+  ],
+  "oppose": [
+   "C8.a/D07b/nation-first = disagree",
+   "C8.a/Common/1 = family",
+   "C8.a/Explore/1 = religion"
+  ]
+ },
+ "rebirth-by-complete-break": {
+  "claim": "The nation can be reborn only through a complete break with the present.",
+  "support": [
+   "C8.b/D07b/rebirth = agree"
+  ],
+  "oppose": [
+   "C8.b/D07b/rebirth = disagree"
+  ]
+ },
+ "rivals-no-real-chance": {
+  "claim": "Rival political movements should not have a real chance to win power.",
+  "support": [
+   "S5a.a/Common/1 = monopoly",
+   "S5a.b/Common/1 = closed"
+  ],
+  "oppose": [
+   "S5a.a/Common/1 = open"
+  ]
+ },
+ "ancestry-makes-the-nation": {
+  "claim": "Shared ancestry is the main thing that makes someone part of the nation.",
+  "support": [
+   "NEW/american-claim = ancestry_person AND BE-13/Common/1 = helpful|necessary",
+   "BE-17/D08b/membership = no AND BE-13/Common/1 = necessary"
+  ],
+  "oppose": [
+   "BE-13/Common/1 = irrelevant",
+   "NEW/american-claim = civic_person|culture_person"
+  ]
+ },
+ "priority-for-majority-ancestry": {
+  "claim": "Immigration officials should give priority to people with the same ethnic background as the country’s historic majority.",
+  "support": [
+   "BE-09/Clarify/1 = favored|required"
+  ],
+  "oppose": [
+   "BE-09/Clarify/1 = opposed|reluctant"
+  ]
  }
 }

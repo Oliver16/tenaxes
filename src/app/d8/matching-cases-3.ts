@@ -10,7 +10,7 @@ import rules from './reconcile-cases-3.json'
 const mode = (typeof process !== 'undefined' && process.env?.CASES3_MODE) || catalog.mode
 export const cases3Tables = { ...rules, names, rules: catalog.rules, mode } as unknown as Tables
 
-/** The issue stances have their own tables: pairs that cannot both match, and none of the lists about the 82 profiles. */
+/** The issue stances have their own tables: pairs that cannot both match, and none of the lists about the profiles. */
 export const stanceTables = {
   names: { ...names, ...stances.names }, rules: { ...catalog.rules, ...stances.rules }, mode, incompatible: stances.incompatible, gates: rules.gates, noSide: rules.noSide,
   findings: Object.keys(stances.kinds).filter(id => stances.kinds[id as keyof typeof stances.kinds] === 'Specific finding'),

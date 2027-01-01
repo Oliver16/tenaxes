@@ -261,6 +261,17 @@
   "C8.a/Explore/1": "supreme",
   "BE-03/Common/1": "strong"
  },
+ "AUTH.NS": {
+  "C8.a/D07b/nation-first": "sa",
+  "C8.b/D07b/rebirth": "sa",
+  "S5a.a/Common/1": "monopoly",
+  "C4a.a/Common/1": "sa",
+  "NEW/american-claim": "ancestry_person",
+  "BE-13/Common/1": "necessary",
+  "C4a.b/Common/1": "sd",
+  "BE-09/Clarify/1": "required",
+  "BE-12/D07g/return": "sa"
+ },
  "AUTH.FED": {
   "G1.a/D07b/state-decisions": "state_mostly",
   "G1.b.powers/Common/1": "sd",

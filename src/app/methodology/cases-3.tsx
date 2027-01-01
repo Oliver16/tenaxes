@@ -91,7 +91,7 @@ export default function Methodology({ label }: { label: string }) {
       <header>
         <p className="paper-kicker">Scoring rules for {label}</p>
         <h1>Methodology</h1>
-        <p className="lead">Polyaxis does two separate things with your answers. It draws each belief as its own band, and it tests your answers against the defining beliefs of 82 political profiles. This page sets out the rules and the arithmetic for both.</p>
+        <p className="lead">Polyaxis does two separate things with your answers. It draws each belief as its own band, and it tests your answers against the defining beliefs of {Object.keys(names).length} political profiles. It also covers positions on single issues, such as guns, immigration and trade. This page sets out the rules and the arithmetic for both.</p>
       </header>
       <div className="cols">
         <nav aria-label="On this page"><ol>{SECTIONS.map(([id, label]) => <li key={id}><a href={'#' + id}>{label}</a></li>)}</ol></nav>
@@ -201,6 +201,7 @@ export default function Methodology({ label }: { label: string }) {
             <p>Earlier editions had written exceptions for most profiles. This edition has almost none. What a profile needs is in its list of beliefs, and what rules it out or limits it is in the lists described below.</p>
             <ul>
               <li><b>Racism, explicit claims.</b> This finding needs a direct answer that some racial groups are worth more than others, or that voting rights should depend on race. No other question can show it.</li>
+              <li><b>National Socialism.</b> This profile needs the three defining beliefs of fascism, nationhood by ancestry, and the belief that some racial groups are worth more than others. If the racial belief is open, there is no match, not even a qualified one. The profile does not have to pass the test on common beliefs. Historical National Socialism centered on antisemitism, and the survey has no question about it.</li>
               <li><b>Immigration.</b> Views on the amount of immigration are never enough for the radical right.</li>
             </ul>
           </Part>

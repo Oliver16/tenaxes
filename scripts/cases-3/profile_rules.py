@@ -33,7 +33,7 @@ GENERAL = [
     {'rule': 'An empty box counts as a no only where a rule here says “left empty”. The person must have ticked at least one real box, and not “something else”.', 'review_ids': ['C1', 'C2', 'C3', 'C4', 'C5', 'C6']},
     {'rule': 'Each defining belief is irreducible or an application. Nobody who rejects an irreducible belief holds the view. An application is a case or a consequence that most holders accept.'},
     {'rule': 'A full match needs every irreducible belief supported and none opposed. It must rest on at least three separate answers among the irreducible beliefs, the applications, and the answers that set a holder apart.'},
-    {'rule': 'One irreducible belief left open gives a qualified match, and the card names it. At least as many open as supported gives none. Nor does one left open beside an application that is opposed.'},
+    {'rule': 'One irreducible belief left open gives a qualified match, and the card names it. At least as many open as supported gives none. Nor does one left open beside an application that is opposed, or one that the profile cannot be matched without.'},
     {'rule': 'Opposing an application, or answering both ways on it, gives a qualified match, and the card names it. So does holding a belief that contradicts the view. Leaving an application open costs nothing.', 'review_ids': ['M1']},
     {'rule': 'Below a match: shared beliefs if more irreducible beliefs are supported than opposed, otherwise not a match. An opposed irreducible belief always ends a match.', 'review_ids': ['END-1', 'PAGE-3', 'PAGE-6']},
     {'rule': f'A tradition also needs its common beliefs: {QUARTER}, at least 60 percent of the settled ones in favor, and support from two questions beyond those on its defining beliefs. A belief marked “partial” weighs half.'},
@@ -58,6 +58,8 @@ def belief(p, rule):
            'source': cites and f'Checked against: {cites}.' or 'No passage recorded for this belief.'}
     if 'kind' in b:
         row.update(kind=b['kind'], kind_why=b['why'])
+    if b.get('never_open'):
+        row['left_open'] = 'No match, not even a qualified one.'
     if b.get('review'):
         row['review_ids'] = b['review']
     return row

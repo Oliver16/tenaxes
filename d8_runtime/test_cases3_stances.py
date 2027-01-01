@@ -1,4 +1,4 @@
-"""The issue stances: graded by the same rules as the profiles, opposed pairs kept apart, and no way to reach the 82 profiles."""
+"""The issue stances: graded by the same rules as the profiles, opposed pairs kept apart, and no way to reach the 83 profiles."""
 import itertools
 import json
 from pathlib import Path
@@ -77,9 +77,9 @@ class Pairs(unittest.TestCase):
 
 
 class Apart(unittest.TestCase):
-    def test_no_stance_is_in_any_rule_of_the_82_profiles(self):
+    def test_no_stance_is_in_any_rule_of_the_83_profiles(self):
         ids = set(STANCES)
-        self.assertEqual((len(IDEOLOGIES), ids & set(IDEOLOGIES)), (82, set()))
+        self.assertEqual((len(IDEOLOGIES), ids & set(IDEOLOGIES)), (83, set()))
         strings = lambda value: {value} if isinstance(value, str) else set().union(*map(strings, value)) if isinstance(value, list) \
             else set(value).union(*map(strings, value.values())) if isinstance(value, dict) else set()
         for path in ('d8_runtime/_cases3/tables.json', 'src/app/d8/reconcile-cases-3.json', 'src/lib/d8/cases-3-catalog.json', *(f'scripts/cases-3/{name}.json' for name in
@@ -92,7 +92,7 @@ class Apart(unittest.TestCase):
         for answers in ({OWN: 'licensed', 'BE-07/Common/1': 'a', 'EC-18/Common/1': ['open']}, {'W2b.c/P87/purposes': 'never', 'EC-10/Common/1': 'sa'}, {}):
             whole = cases3.score(answers)
             self.assertEqual({p: whole[p] for p in IDEOLOGIES}, export89.evaluate89(answers))
-            self.assertEqual(len(whole), 82 + len(STANCES))
+            self.assertEqual(len(whole), 83 + len(STANCES))
 
 
 class Rules(unittest.TestCase):

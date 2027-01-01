@@ -40,5 +40,5 @@ def evaluate(given):
 
 
 def everything(given):
-    """What the edition returns: the 82 profiles, then the issue stances. Neither reads the other."""
+    """What the edition returns: the profiles, then the issue stances. Neither reads the other."""
     return {**export89.evaluate89(given), **evaluate(given)}
