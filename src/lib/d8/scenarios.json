@@ -16,7 +16,7 @@
     "help": null
   },
   "EC-01/D08b/public": {
-    "stem": "A city is considering operating a wholesale market. What place should government-owned businesses have in the US economy today?"
+    "stem": "A state is debating whether publicly owned enterprises belong in ordinary business life or only in special circumstances. What role should government-owned businesses have in the US today?"
   },
   "EC-01/D08b/coop": {
     "stem": "When US workers start or buy businesses today, what place should worker cooperatives have in the economy?",
@@ -703,7 +703,7 @@
     "stem": "An adult already lawfully owns a handgun and asks for an exception to carry it outside the home. Which circumstances should qualify them to carry it in public?"
   },
   "SO-09/Repair/HomeLicense": {
-    "stem": "An adult with no criminal record applies for a standard home-ownership license for a handgun. What conditions should apply?"
+    "stem": "A licensing office is drawing up a checklist for anyone seeking a standard license to own a handgun at home. Which requirements belong on it?"
   },
   "SO-09/Repair/CarryLicense": {
     "stem": "A lawful handgun owner applies for a standard license to carry it in public. Which requirements should apply specifically to that license?"
@@ -1112,5 +1112,8 @@
   },
   "EC-01/Common/5": {
     "lead": ""
+  },
+  "EC-24/D07b/main-route": {
+    "stem": "A coalition wants the same economic changes you do. It has volunteers and a budget, but members disagree about where to concentrate their efforts. What strategy, if any, should get top priority?"
   }
 }
