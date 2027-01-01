@@ -1,8 +1,12 @@
 import { page } from '@/lib/seo'
+import { BANDS } from '@/lib/d8/bands'
+import { catalogFor } from '@/lib/d8/catalogs'
+import { newest } from '@/lib/d8/editions'
 import Link from 'next/link'
 import SampleGenome from './SampleGenome'
 import './sample.css'
-export const metadata = page('/sample', 'Sample political test results | Polyaxis', 'Explore a full set of example results: 412 political positions, the answers that conflict, and how they compare with 82 ideologies and traditions.')
+const profiles = Object.keys(catalogFor(newest).names).length
+export const metadata = page('/sample', 'Sample political test results | Polyaxis', `Explore a full set of example results: ${BANDS} political positions, the answers that conflict, and how they compare with ${profiles} ideologies and traditions.`)
 export default function Sample(){
   return <main className="d8g">
     <div className="wrap d8g-head">
