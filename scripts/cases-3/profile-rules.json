@@ -8096,11 +8096,27 @@
          "Strongly disagree"
         ]
        }
+      ],
+      [
+       {
+        "question": "A public duty to your country conflicts with your commitment to care for a relative. Which should usually come first?",
+        "answers": [
+         "Caring for the relative"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Your country needs you for a duty on a day when your religion says you must not work. Which should usually come first?",
+        "answers": [
+         "The religious duty"
+        ]
+       }
       ]
      ],
      "source": "No passage recorded for this belief.",
      "kind": "irreducible",
-     "kind_why": "Judged from the approved description. No separate passage was looked up."
+     "kind_why": "Judged from the approved description. No separate passage was looked up. Ranking family or a religious duty level with the country is not counted against it, because several historical fascist movements fused nation and church."
     },
     {
      "id": "FAS.3",
@@ -9134,7 +9150,7 @@
     "defining_beliefs": 4,
     "irreducible": 1,
     "usual_cases": 3,
-    "questions_that_can_count": 4,
+    "questions_that_can_count": 5,
     "separate_answers_in_the_smallest_full_match": 3
    },
    "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Stopping mass killing abroad can be a reason to use military force. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Peaceful means come first when there is time for them; A government that kills its own people cannot shelter behind its right to rule; Stopping a massacre can justify an operation that harms far fewer people than it saves. Each of its deciding questions must be answered in its favor. None of its 2 limits or 1 rule-out may apply.",
@@ -9147,6 +9163,15 @@
       [
        {
         "question": "The United States would be justified in using military force to stop mass killings abroad even if it had not been attacked.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "A militia is killing thousands of civilians in a small country. Military planners say US forces could stop the killing, and they expect several hundred US soldiers to die. The United States would be justified in using force.",
         "answers": [
          "Agree",
          "Strongly agree"
@@ -13112,7 +13137,7 @@
     "defining_beliefs": 3,
     "irreducible": 1,
     "usual_cases": 2,
-    "questions_that_can_count": 3,
+    "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 3
    },
    "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Government may stop adults from harming themselves, even when they know the risk and choose it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government may stop a person who knows the risk and accepts it, when the harm could be grave; Government may use force to stop a person from taking a deadly risk, solely to protect that person. Each of its deciding questions must be answered in its favor. None of its 2 rule-outs may apply.",
@@ -13127,6 +13152,15 @@
         "question": "An adult understands that something is seriously risky and chooses to do it anyway. No one else is in danger. Should government be allowed to stop them, just to protect them?",
         "answers": [
          "Yes, protecting them is reason enough"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "A man in good health wants to ride his dirt bike off a high ramp on his own land. He knows a crash could break an arm or leg, which would heal. No one else is in danger. The government should be allowed to stop him, solely to protect him.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
         ]
        }
       ]
@@ -13959,6 +13993,23 @@
     [
      {
       "question": "Citizens who meet the same voting requirements should have equal voting rights regardless of race.",
+      "answers": [
+       "Disagree",
+       "Strongly disagree"
+      ]
+     }
+    ],
+    [
+     {
+      "question": "What should give some people greater moral worth than others? Select all that apply.",
+      "answers": [
+       "Their race or ethnic ancestry"
+      ]
+     }
+    ],
+    [
+     {
+      "question": "People facing the same threat of violence should receive equal protection from the police regardless of race.",
       "answers": [
        "Disagree",
        "Strongly disagree"
@@ -16751,7 +16802,7 @@
     "defining_beliefs": 3,
     "irreducible": 3,
     "usual_cases": 0,
-    "questions_that_can_count": 5,
+    "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 3
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Doing wrong is itself a reason to be punished; Punishment can still be right when it does no good in the future; No punishment should be more severe than the crime deserves. It must also rest on at least three separate answers. None of its 1 limit may apply.",
@@ -16838,6 +16889,15 @@
          "Strongly agree"
         ]
        }
+      ],
+      [
+       {
+        "question": "Shoplifting has surged in a city. A judge could give a first-time shoplifter five years in prison to scare off others. Suppose it would work, but is more than the crime deserves. The judge should be allowed to impose that sentence.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -16847,6 +16907,15 @@
         "answers": [
          "Disagree",
          "Strongly disagree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Shoplifting has surged in a city. A judge could give a first-time shoplifter five years in prison to scare off others. Suppose it would work, but is more than the crime deserves. The judge should be allowed to impose that sentence.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
         ]
        }
       ]
@@ -22317,7 +22386,7 @@
     "defining_beliefs": 5,
     "irreducible": 5,
     "usual_cases": 0,
-    "questions_that_can_count": 6,
+    "questions_that_can_count": 10,
     "separate_answers_in_the_smallest_full_match": 12
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: When a practice has lasted many generations, that tells us a great deal about whether it works; Customs handed down to us have a claim on our loyalty; We have a duty to protect the natural places we inherited for the people who come after us; Big changes should come gradually; Families, schools, churches and local communities should be kept, not replaced. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 3 rule-outs may apply.",
@@ -22462,6 +22531,36 @@
          "Keep them as they are"
         ]
        }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Public schools",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Family life",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Churches and other religious organizations",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Local community organizations",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -22470,6 +22569,30 @@
         "question": "Think about American families, schools, religious groups and local communities as a whole. What should happen to them in the long run?",
         "answers": [
          "Replace them with different institutions"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Family life",
+        "answers": [
+         "Replace with something different"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Churches and other religious organizations",
+        "answers": [
+         "Replace with something different"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Local community organizations",
+        "answers": [
+         "Replace with something different"
         ]
        }
       ]
@@ -23421,7 +23544,7 @@
     "defining_beliefs": 7,
     "irreducible": 5,
     "usual_cases": 2,
-    "questions_that_can_count": 15,
+    "questions_that_can_count": 19,
     "separate_answers_in_the_smallest_full_match": 8
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Long-standing institutions and habits help keep people free; Leaders must obey the legislature and the courts; Any serious party should be able to compete for power; Market prices should be the main way to decide what gets made; Most businesses should be privately owned, and outside investors may own them. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Families, schools, churches and local communities should be kept, not replaced; The same limits apply to leaders you like and leaders you dislike. Each of its deciding questions must be answered in its favor. None of its 8 limits or 16 rule-outs may apply.",
@@ -23620,6 +23743,36 @@
          "Keep them as they are"
         ]
        }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Public schools",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Family life",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Churches and other religious organizations",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       },
+       {
+        "question": "What should happen to each of these in the United States in the long run? Local community organizations",
+        "answers": [
+         "Keep as is",
+         "Keep, but improve"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -23628,6 +23781,30 @@
         "question": "Think about American families, schools, religious groups and local communities as a whole. What should happen to them in the long run?",
         "answers": [
          "Replace them with different institutions"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Family life",
+        "answers": [
+         "Replace with something different"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Churches and other religious organizations",
+        "answers": [
+         "Replace with something different"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Local community organizations",
+        "answers": [
+         "Replace with something different"
         ]
        }
       ]
@@ -27215,7 +27392,7 @@
     "defining_beliefs": 4,
     "irreducible": 2,
     "usual_cases": 2,
-    "questions_that_can_count": 8,
+    "questions_that_can_count": 9,
     "separate_answers_in_the_smallest_full_match": 3
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Attachment to the nation is an important part of life; An immigrant who becomes a citizen can be fully American, whatever their ancestry. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe fellow citizens more than we owe people elsewhere; The nation should keep the power to govern itself, even at a cost. Each of its deciding questions must be answered in its favor. None of its 3 limits or 6 rule-outs may apply.",
@@ -27262,6 +27439,14 @@
          "Yes, even when people in other countries need help more"
         ]
        }
+      ],
+      [
+       {
+        "question": "You can give $50 through a relief charity, enough to feed one family for a week. A family of fellow citizens has run out of food. A family in another country has run out of food. The money would reach either family just as fast and feed them just as well. Which one should get the money?",
+        "answers": [
+         "The family of fellow citizens"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -27270,6 +27455,15 @@
         "question": "Some of the people who need help are fellow citizens, and others live in other countries. Should fellow citizens come first?",
         "answers": [
          "No, citizenship should make no difference"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "You can give $50 through a relief charity, enough to feed one family for a week. A family of fellow citizens has run out of food. A family in another country has run out of food. The money would reach either family just as fast and feed them just as well. Which one should get the money?",
+        "answers": [
+         "The family in the other country",
+         "Pick one at random"
         ]
        }
       ]
@@ -55799,7 +55993,7 @@
     "defining_beliefs": 3,
     "irreducible": 2,
     "usual_cases": 1,
-    "questions_that_can_count": 6,
+    "questions_that_can_count": 8,
     "separate_answers_in_the_smallest_full_match": 3
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: At least one of the country’s basic systems, the economy or the government, should be replaced for good; Easing deep divisions takes more than improving the system we already have. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The country needs change that goes beyond the economy or the government alone.",
@@ -55921,6 +56115,22 @@
         "answers": [
          "Move on to new ways of living",
          "Go back to the basic way of life of an earlier time"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Family life",
+        "answers": [
+         "Replace with something different"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should happen to each of these in the United States in the long run? Local community organizations",
+        "answers": [
+         "Replace with something different"
         ]
        }
       ]
