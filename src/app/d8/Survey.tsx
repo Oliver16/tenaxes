@@ -13,7 +13,8 @@ import { newest, drawOrder } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Given, Rich } from './GroupedSurveyCard'
 import { splitHelp } from './card-help'
-import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
+import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, surveyScreens } from './survey-path'
+import { editEffect, same, settle, type Closed } from '@/lib/d8/closed'
 import {
   VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, refusal, sameLayout,
   sessionEndedText, trueInteractions, writeBackup, writeDeviceCopy,
@@ -237,12 +238,14 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   }, [])
   const [showMap, setShowMap] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [arrivals, setArrivals] = useState(0)
   const [paces, setPaces] = useState<number[]>([])
 
   // What the server last confirmed, and the newest answers here. They are the same object once everything is saved.
   const stored = useRef<Draft>({ answers: {}, revision: 0 })
   const latest = useRef<Answers>(stored.current.answers)
   const marks = useRef<Interactions>({})
+  const closed = useRef<Closed>({}) // answers to follow-ups an edit closed: kept with the draft, never live
   const suppressed = useRef(false)
   const running = useRef<Promise<boolean> | null>(null)
   const halted = useRef<Blocked>(null)
@@ -264,20 +267,27 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const backup = useCallback(() => {
     if (suppressed.current) return
     backupKey.current ||= prefix + Math.random().toString(36).slice(2)
-    backupOk.current = writeBackup(backupKey.current, stored.current, latest.current, marks.current)
+    backupOk.current = writeBackup(backupKey.current, stored.current, latest.current, marks.current, closed.current)
     setBackedUp(backupOk.current)
     if (optedIn(owner) && Object.keys(latest.current).length &&
-        !writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current })) {
+        !writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current, closed: closed.current })) {
       setDeviceMessage('The browser could not update its recovery copy.')
     }
   }, [owner, prefix])
 
   /** Take the server's draft and put unsent changes back on top of it. */
-  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: InteractionChanges = {}): Clash[] => {
+  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: InteractionChanges = {}, shut: Closed = {}): Clash[] => {
     const merged = merge(server.answers, mine)
     const clean = !changes(server.answers, merged.answers).length
     stored.current = server
     latest.current = clean ? server.answers : merged.answers
+    closed.current = server.closed ?? {}
+    if (!clean && server.edition === newest) {
+      const settled = settle({ before: server.answers, next: merged.answers, closed: { ...server.closed, ...shut }, edition: newest, orderIndex: server.orderIndex })
+      latest.current = settled.answers
+      closed.current = settled.closed
+    }
+    setArrivals(n => n + 1)
     const contested = new Set(merged.clashes.map(c => c.slot))
     marks.current = trueInteractions(latest.current, {
       ...server.interactions, ...Object.fromEntries(Object.entries(interactions).filter(([slot]) => !contested.has(slot))),
@@ -313,10 +323,11 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     try {
       while (dirty()) {
         const sending = latest.current
-        const sentMarks = marks.current
+        const sentMarks = marks.current, sentClosed = closed.current
         setSave('saving')
         const body = JSON.stringify({
           ...stored.current, carried: undefined, answers: sending, version: VERSION,
+          closed: stored.current.edition === newest ? sentClosed : undefined,
           interactions: stored.current.edition === newest ? sentMarks : undefined,
         })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
@@ -334,7 +345,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
           }
           const mine = changes(stored.current.answers, latest.current)
           const changed = interactionChanges(stored.current.interactions, marks.current)
-          clashes.push(...absorb(server, mine, false, changed))
+          clashes.push(...absorb(server, mine, false, changed, closed.current))
           merged = true
           backup()
           continue
@@ -342,7 +353,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
         if (!res.ok) throw new Error(String(res.status))
         const saved = parseDraft(await res.json())
         if (!sameLayout(saved, stored.current)) { halted.current = 'version'; break }
-        stored.current = { ...saved, answers: sending, interactions: sentMarks }
+        stored.current = { ...saved, answers: sending, interactions: sentMarks, closed: sentClosed }
         if (!suppressed.current) rememberSurveyDraft(owner)
         backup()
       }
@@ -383,12 +394,16 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
 
   const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
     const draft = stored.current
-    let routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    const routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
     if (routed) {
-      const asked = reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next)
-      if (asked !== next) { next = asked; routed = tryRoute(next, draft.edition, draft.orderIndex) }
+      const settled = settle({
+        before: latest.current, next: reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next),
+        closed: closed.current, edition: newest, orderIndex: draft.orderIndex,
+      })
+      next = settled.answers
+      closed.current = settled.closed
     }
-    latest.current = routed?.draftAnswers ?? next
+    latest.current = next
     marks.current = trueInteractions(latest.current, markEdit(marks.current, affected, interaction))
     setAnswers(latest.current)
     setSave('pending')
@@ -418,16 +433,19 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
       if (server.revision) rememberSurveyDraft(owner)
       let mine: Change[] = []
       let interactions: InteractionChanges = {}
+      let shut: Closed = {}
       for (const b of found) {
+        shut = { ...shut, ...b.closed }
         mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
         interactions = { ...interactions, ...b.interactions }
       }
       if (!server.revision && local?.revision === 0 && sameLayout(local, restoredLayout)) {
         mine = [...changes({}, local.answers).filter(c => !mine.some(d => d.slot === c.slot)), ...mine]
         interactions = { ...local.interactions, ...interactions }
+        shut = { ...local.closed, ...shut }
       }
       adopted.current = found.map(({ key, raw }) => ({ key, raw }))
-      const clashes = absorb({ ...draft, edition: restoredLayout.edition, orderIndex: restoredLayout.orderIndex }, mine, true, interactions)
+      const clashes = absorb({ ...draft, edition: restoredLayout.edition, orderIndex: restoredLayout.orderIndex }, mine, true, interactions, shut)
       if (clashes.length) setNotice(clashNotice(clashes))
       if (dirty()) { backup(); setSave('pending'); void flush() }
       else {
@@ -487,6 +505,15 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
   const rungs = useMemo(() => (q && current && !q.multi && !isScale && !(modern && current === 'S1.b/P87/duty')
     ? ladder(current, choices) : null), [q, current, choices, isScale, modern])
+
+  // What the path looked like on arrival, so an edit on this screen can say what it opened or closed.
+  const [arrival, setArrival] = useState<{ key?: string; route: Route | null }>({ route: null })
+  useLayoutEffect(() => {
+    setArrival({ key: screenKey, route: tryRoute(latest.current, stored.current.edition, stored.current.orderIndex) })
+  }, [screenKey, phase, arrivals])
+  const effectOf = useCallback((after: Route | null) =>
+    screen && arrival.route && after && arrival.key === screen.key ? editEffect(arrival.route, after, screen.slots) : '', [arrival, screen])
+  const effect = useMemo(() => effectOf(r), [effectOf, r])
 
   // A multi-select starts from what was already chosen for this question.
   useEffect(() => {
@@ -579,7 +606,16 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     const nr = tryRoute(latest.current, edition, orderIndex)
     if (nr) go(nextOpenScreen(nr, surveyScreens(nr, orderIndex), slot))
   }, [edition, orderIndex, go])
-  const give = useCallback((slot: string, value: Answer) => { commit({ [slot]: value }); advance(slot) }, [commit, advance])
+  /** Record an answer. Returns whether to stay, because the edit opened or closed follow-ups and the page has to say so first. */
+  const record = useCallback((slot: string, value: Answer) => {
+    const edited = !same(latest.current[slot], value)
+    commit({ [slot]: value })
+    return edited && effectOf(tryRoute(latest.current, edition, orderIndex)) !== ''
+  }, [commit, effectOf, edition, orderIndex])
+  const give = useCallback((slot: string, value: Answer) => {
+    setCursor(slot)
+    if (!record(slot, value)) advance(slot)
+  }, [record, advance])
 
   // A single-choice answer is one tap: the choice lights up for a moment so it is seen, then the next question arrives.
   const [pending, setPending] = useState<string | null>(null)
@@ -590,13 +626,13 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setCursor(slot); setPicked([])
     setPending(slot)
-    commit({ [slot]: value })
+    const stay = record(slot, value)
     pendingTimer.current = setTimeout(() => {
       pendingTimer.current = undefined
       setPending(null)
-      advance(slot)
+      if (!stay) advance(slot)
     }, still ? 120 : 340)
-  }, [commit, advance])
+  }, [record, advance])
 
   const toggle = useCallback((code: string) => {
     if (!q) return
@@ -622,7 +658,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
       const res = await timed('/api/d8/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
         body: JSON.stringify({
-          ...stored.current, carried: undefined, version: VERSION, answers: latest.current,
+          ...stored.current, carried: undefined, closed: undefined, version: VERSION, answers: latest.current,
           interactions: stored.current.edition === newest ? marks.current : undefined,
         }),
       }, SUBMIT_TIMEOUT)
@@ -667,10 +703,10 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   }, [submitting, completed, dirty, flush, absorb, backup, router, go, paceKey, owner, questions])
 
   const resolveGone = useCallback((keep: boolean) => {
-    const recover = keep ? (phase === 'missing' ? localDraft : { ...stored.current, answers: latest.current, interactions: marks.current }) : null
+    const recover = keep ? (phase === 'missing' ? localDraft : { ...stored.current, answers: latest.current, interactions: marks.current, closed: closed.current }) : null
     if (keep && !recover) return
     if (!keep && !window.confirm('Start a new survey? This will discard any answers waiting to be recovered on this device.')) return
-    const replacement = recover ? { ...recover, revision: 0, answers: {}, interactions: undefined } : blank()
+    const replacement = recover ? { ...recover, revision: 0, answers: {}, interactions: undefined, closed: undefined } : blank()
     setCompleted('')
     halted.current = null
     setBlocked(null)
@@ -684,6 +720,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     stored.current = replacement
     latest.current = recover?.answers ?? replacement.answers
     marks.current = recover?.interactions ?? {}
+    closed.current = recover?.closed ?? {}
     setAnswers(latest.current)
     setLocalDraft(null)
     setTrail([])
@@ -710,7 +747,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
       const server = await readDraft(owner)
       if (!server || server.revision < stored.current.revision || !sameLayout(server, stored.current)) return
       const mine = changes(stored.current.answers, latest.current)
-      const clashes = absorb(server, mine, false, interactionChanges(stored.current.interactions, marks.current))
+      const clashes = absorb(server, mine, false, interactionChanges(stored.current.interactions, marks.current), closed.current)
       if (clashes.length) setNotice(clashNotice(clashes))
       halted.current = null
       setBlocked(null)
@@ -732,7 +769,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
         return
       }
       window.localStorage.setItem(devicePreference(owner), '1')
-      if (!writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current })) {
+      if (!writeDeviceCopy(owner, { ...stored.current, answers: latest.current, interactions: marks.current, closed: closed.current })) {
         window.localStorage.removeItem(devicePreference(owner))
         setDeviceMessage('This browser could not keep a recovery copy.')
         return
@@ -972,7 +1009,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
         {modern && firstPartScreen && screen.module && <p className="d8s-part">
           {fresh ? 'Part 1 of 7' : 'A good place to pause.'}
         </p>}
-        {followUp && r.remaining.includes(followUp) && !blocked && <div className="d8s-notice" role="status">
+        {followUp && !effect && r.remaining.includes(followUp) && !blocked && <div className="d8s-notice" role="status">
           <p>Your edit opened a follow-up earlier in the survey.</p>
           <button type="button" className="d8s-link" onClick={() => { go(followUp); setFollowUp(null) }}>Go to the follow-up</button>
           <button type="button" className="d8s-link" onClick={() => setFollowUp(null)}>Keep going</button>
@@ -1034,6 +1071,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
                 setCursor(current)
                 commit(values, interaction)
               }} />
+            <p className="d8s-effect" role="status">{effect}</p>
             <div className="d8s-actions">
               <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !groupDone} onClick={() => advance(current)}>Continue</button>
               <button type="button" className="d8s-quiet d8s-back" disabled={!previous || submitting} onClick={back}>← Back</button>
@@ -1068,6 +1106,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
                   })}
                 </div>
               </fieldset>
+              <p className="d8s-effect" role="status">{effect}</p>
               <div className="d8s-actions">
                 {q.multi && !onward && <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !picked.length} onClick={() => { if (ready()) give(current, picked) }}>Continue</button>}
                 {onward && <button type="button" className="d8s-primary" onClick={() => go(resume)}>{r.remaining.length ? 'Next open question' : 'Back to the finish'}</button>}

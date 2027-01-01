@@ -1,6 +1,8 @@
+import type { Closed } from './closed'
+
 export const newest = 'cases-2'
 export type Interactions = Record<string, 'same-answer' | 'edit-first' | 'same-for-all'>
-export type Presentation = { orderIndex?: number; interactions?: Interactions; carried?: Carry }
+export type Presentation = { orderIndex?: number; interactions?: Interactions; carried?: Carry; closed?: Closed }
 export function validOrder(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 128
 }

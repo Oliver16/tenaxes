@@ -72,6 +72,8 @@
 .d8s-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
 .d8s-scale .d8s-option{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 8px;font-size:14.5px}
 @media(max-width:640px){.d8s-scale{grid-template-columns:1fr}.d8s-scale .d8s-option{grid-template-columns:26px minmax(0,1fr);justify-items:start;text-align:left;padding:13px 16px}}
+.d8s-effect{margin-top:16px;padding:10px 14px;border-radius:12px;background:#f1eeff;font-size:15px}
+.d8s-effect:empty{margin:0;padding:0}
 .d8s-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .d8s-actions .d8s-primary{order:1}
 .d8s-actions .d8s-back{margin-right:auto}

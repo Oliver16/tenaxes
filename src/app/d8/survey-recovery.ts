@@ -1,6 +1,7 @@
 import { validateAnswers, type Answer, type Answers } from '@/lib/d8/bank'
 import { deviceKey, devicePreference, dropUnsent, readUnsent, writeUnsent } from '@/lib/d8/browser-storage'
-import { otherCase, same } from './survey-path'
+import { parseClosed, same, type Closed } from '@/lib/d8/closed'
+import { otherCase } from './survey-path'
 
 export const VERSION = '08.9'
 export type Interaction = 'same-answer' | 'edit-first' | 'same-for-all'
@@ -13,6 +14,7 @@ export type Draft = {
   orderIndex?: number
   answers: Answers
   interactions?: Interactions
+  closed?: Closed
   revision: number
 }
 /** Without `to`, the answer was taken back so the question can be asked again. */
@@ -27,8 +29,9 @@ type Backup = {
   mine: Change[]
   check: [string, Answer][]
   interactions?: InteractionChanges
+  closed?: Closed
 }
-type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: InteractionChanges }
+type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: InteractionChanges; closed: Closed }
 
 const BACKUP_AGE = 30 * 24 * 3600 * 1000
 
@@ -87,14 +90,14 @@ function readInteractions(raw: unknown, answers: Answers): Interactions {
 
 export function parseDraft(value: unknown): Draft {
   if (!value || typeof value !== 'object') throw new Error('Invalid draft')
-  const { answers: raw, edition, orderIndex, revision, interactions, carried } = value as Draft
+  const { answers: raw, edition, orderIndex, revision, interactions, carried, closed } = value as Draft
   if (!Number.isSafeInteger(revision) || revision < 0 || !validLayout(edition, orderIndex)) throw new Error('Invalid draft metadata')
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid draft answers')
   // Keep individual valid answers if an older draft contains an obsolete slot.
   const answers = (validateAnswers(raw, edition) ? raw : Object.fromEntries(
     Object.entries(raw).filter(([k, v]) => validateAnswers({ [k]: v }, edition)),
   )) as Answers
-  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers),
+  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers), closed: parseClosed(closed, edition, answers),
     ...(Array.isArray(carried?.slots) ? { carried: { slots: carried.slots } } : {}) }
 }
 
@@ -153,13 +156,13 @@ export function readBackups(owner: string, server: Draft) {
         ...Object.fromEntries(Object.entries(b.interactions ?? {}).filter(([, mark]) => mark === null)),
         ...readInteractions(b.interactions, answers),
       }
-      found.push({ key, raw, at: b.at, mine, interactions })
+      found.push({ key, raw, at: b.at, mine, interactions, closed: parseClosed(b.closed, b.edition, {}) })
     }
   } catch { /* storage unavailable */ }
   return { draft: layout, found, missing }
 }
 
-export function writeBackup(key: string, stored: Draft, latest: Answers, interactions: Interactions): boolean {
+export function writeBackup(key: string, stored: Draft, latest: Answers, interactions: Interactions, closed: Closed = {}): boolean {
   try {
     const mine = changes(stored.answers, latest)
     const marks = interactionChanges(stored.interactions, interactions)
@@ -167,7 +170,7 @@ export function writeBackup(key: string, stored: Draft, latest: Answers, interac
     const check = Object.entries(stored.answers).slice(-10)
     const b: Backup = {
       v: VERSION, edition: stored.edition, orderIndex: stored.orderIndex, rev: stored.revision,
-      at: Date.now(), mine, check, interactions: marks,
+      at: Date.now(), mine, check, interactions: marks, closed,
     }
     return writeUnsent(key, JSON.stringify(b))
   } catch { return false }

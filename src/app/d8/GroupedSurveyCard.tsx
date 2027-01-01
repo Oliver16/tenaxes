@@ -1,7 +1,8 @@
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
 import { surveyChoices } from './genome-map'
-import { same, type Grid, type Screen } from './survey-path'
+import { same } from '@/lib/d8/closed'
+import type { Grid, Screen } from './survey-path'
 import type { Interaction } from './survey-recovery'
 import { splitHelp } from './card-help'
 

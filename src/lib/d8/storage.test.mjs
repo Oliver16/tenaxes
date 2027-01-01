@@ -333,3 +333,17 @@ test('module drafts pin the edition and order through saves and account transfer
   assert.equal(copy.orderIndex,0)
   await assert.rejects(saveProgress(answers,0,'cases-2',{orderIndex:128}))
 })
+
+test('closed follow-ups stay with a draft through account transfer and never enter a result', async () => {
+  const closed = { 'test/9': { value: 'a', gates: { 'test/2': 'yes' } } }
+  const first = await saveProgress(answers,0,'cases-2',{orderIndex:0,closed})
+  assert.deepEqual(first.answers,answers)
+  assert.deepEqual(first.closed,closed)
+  state.user = account
+  assert.equal(await history.attachGuestDraft(first.revision,account),true)
+  assert.deepEqual((await fetchProgress()).closed,closed)
+  const id = await saveResult(answers,scores,0,'cases-2',{orderIndex:0,closed})
+  assert.doesNotMatch(JSON.stringify(state.d8_results),/__closed|test\/9/)
+  assert.equal((await fetchResult(id)).closed,undefined)
+  assert.equal((await saveProgress(answers,(await fetchProgress()).revision,'cases-2',{orderIndex:0,closed:{}})).closed,undefined)
+})
