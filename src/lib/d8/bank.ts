@@ -1,4 +1,9 @@
 import data from './bank.generated.json'
+import additions from '../../../d8_runtime/cases-2-additions.json'
+import extensionsJson from '../../../d8_runtime/cases-2-option-extensions.json'
+import retirements from '../../../d8_runtime/cases-2-retired.json'
+import moduleData from './cases-2-order.json'
+import { newest, validOrder } from './edition'
 
 export type Answer = string | string[]
 export type Answers = Record<string, Answer>
@@ -17,11 +22,20 @@ type RoutedQuestion = Question & {
   states?: Record<string, string | null>
   endorsedFrom?: Record<string, string>
 }
+export type SurveyModule = {
+  id: string
+  chapter: string
+  lead: string
+  part: number
+  slots: string[]
+}
 export type Route = {
   used: Answers
   remaining: string[]
   active: string[]
   limited: boolean
+  modules?: SurveyModule[]
+  draftAnswers?: Answers
 }
 
 const { questions: list, children, roots } = data as unknown as {
@@ -31,12 +45,57 @@ const { questions: list, children, roots } = data as unknown as {
 }
 const bySlot: Record<string, RoutedQuestion> = Object.fromEntries(list.map(q => [q.slot, q]))
 export const questions: Record<string, Question> = bySlot
-// Frozen packet numbers are 1-based. Presentation order comes from route().active.
 export const order = list.map(q => q.slot)
 const domains = order.slice(479, 484)
 const pilots = order.slice(698)
+const authority = 'G4a.a/D07e/authority'
+const publicGoals = 'G4a.a/Common/1'
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 const agrees = (v: Answer | undefined) => v === 'a' || v === 'sa'
+
+// Repurposed screens have new IDs so their answers cannot stand in for older claims.
+export const retiredCases2Slots: ReadonlySet<string> = new Set(retirements)
+const optionExtensions: Record<string, Record<string, string>> = extensionsJson
+const cases2BySlot: Record<string, RoutedQuestion> = {
+  ...Object.fromEntries(list.filter(q => !retiredCases2Slots.has(q.slot)).map(q => {
+    const extra = optionExtensions[q.slot]
+    if (!extra) return [q.slot, q]
+    const ids = q.ids.slice()
+    const otherIndex = ids.indexOf('other')
+    ids.splice(otherIndex < 0 ? ids.length : otherIndex, 0, ...Object.keys(extra))
+    return [q.slot, { ...q, ids, options: { ...q.options, ...extra } }]
+  })),
+  ...additions,
+}
+export const cases2Bank: Record<string, Question> = cases2BySlot
+
+const moduleById = new Map(moduleData.modules.map(m => [m.id, m]))
+const additionsAtEnd: Record<string, string[]> = {
+  'com-repair': ['NEW/repair-neighborhood'],
+  'env-need': ['NEW/flood-town'],
+  'own-size': ['NEW/home-buyers'],
+  'law-police': ['NEW/face-cameras'],
+  'pol-tech': ['NEW/loan-program'],
+  'tax-who': ['NEW/top-tax'],
+  'int-ally': ['NEW/ally-starts-war'],
+}
+// These immediately follow their topic's question and its regular follow-ups.
+const inlineSlots: Record<string, string[]> = {
+  'BE-01/D08/identity': ['BE-01/P87/sustain'],
+  'S1.b/Common/1': ['NEW/duty-own-government', 'NEW/duty-abusive-government', 'S1.b/P87/duty'],
+  'W2b.c/D07e/threshold': ['W2b.c/P87/purposes'],
+  'EC-25/D07c/equal-terms': ['NEW/last-store'],
+}
+const transitionSlots = ['EC-16/D07g/transition', 'EC-16/D07g/endpoint']
+const transitionSlotSet = new Set(transitionSlots)
+const transitionGoalSlots = ['PH-04/Common/1', 'PH-04/Common/2']
+const ownership = 'EC-01/Common/1/Detail'
+const collectiveOwnership = new Set<Answer>(['worker_coop', 'consumer_coop', 'public', 'community', 'social_mix', 'common'])
+const cases2Roots = new Set([...roots, ...pilots, ...Object.keys(additions)])
+const parents = new Map<string, string[]>()
+for (const [parent, slots] of Object.entries(children)) {
+  for (const slot of slots) parents.set(slot, [...(parents.get(slot) ?? []), parent])
+}
 
 function valid(q: Question, v: unknown): v is Answer {
   if (v === 'skip' || v === 'unsure') return true
@@ -51,16 +110,19 @@ function valid(q: Question, v: unknown): v is Answer {
   return true
 }
 
-export function validateAnswers(value: unknown): value is Answers {
+export function validateAnswers(value: unknown, edition?: string): value is Answers {
+  if (edition !== undefined && edition !== 'cases-1' && edition !== newest) return false
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const proto = Object.getPrototypeOf(value)
   if (proto !== Object.prototype && proto !== null) return false
-  return Object.entries(value).every(([key,v]) => own(bySlot,key) && valid(bySlot[key],v))
+  const bank = edition === newest ? cases2BySlot : bySlot
+  return Object.entries(value).every(([key,v]) => own(bank,key) && valid(bank[key],v))
 }
 
-export function choicesFor(slot: string, used: Answers): string[] {
-  if (!own(bySlot, slot)) throw new TypeError('Unknown question')
-  const {ids, endorsedFrom, exclusive} = bySlot[slot]
+export function choicesFor(slot: string, used: Answers, edition?: string): string[] {
+  const bank = edition === newest ? cases2BySlot : bySlot
+  if (!own(bank, slot)) throw new TypeError('Unknown question')
+  const {ids, endorsedFrom, exclusive} = bank[slot]
   if (!endorsedFrom) return ids.slice()
   return ids.filter(id => exclusive.includes(id) || agrees(used[endorsedFrom[id]]))
 }
@@ -75,38 +137,102 @@ function signals(q: RoutedQuestion, v: Answer): string[] {
 
 // Exhaustive Draft 08 traversal. Only a reached question can open a child.
 // Recompute from the roots so edits close stale branches on both client and server.
-export function route(answers: Answers): Route {
-  if (!validateAnswers(answers)) throw new TypeError('Invalid Draft 08 answers')
+export function route(answers: Answers, edition?: string, orderIndex?: number): Route {
+  if (!validateAnswers(answers, edition)) throw new TypeError('Invalid Draft 08 answers')
+  const modern = edition === newest
+  if (modern && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
+  const bank = modern ? cases2BySlot : bySlot
   const active: string[] = [], remaining: string[] = []
   const used: Answers = {}
   const evidence: Record<string,string[]> = {}
   const seen = new Set<string>()
+  const modules: SurveyModule[] = []
+  let currentModule: SurveyModule | undefined
+  function matches(id: string, values: string[]) {
+    if (values.includes('$notAffirmed')) return !evidence[id].includes('affirmed')
+    return evidence[id].some(v => values.includes('*') || values.includes(v))
+  }
   function visit(slot: string, extra = false) {
     if (seen.has(slot)) return
-    const q = bySlot[slot]
-    if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(k => own(used,k))) return
-    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => {
-      if (!own(used,id)) return false
-      if (values.includes('$notAffirmed')) return !evidence[id].includes('affirmed')
-      return evidence[id].some(v => values.includes('*') || values.includes(v))
-    }))) return
-    seen.add(slot)
-    active.push(slot)
-    const v = answers[slot]
-    if (!own(answers,slot) || (q.endorsedFrom && Array.isArray(v) &&
-      v.some(id => !choicesFor(slot,used).includes(id)))) {
-      remaining.push(slot)
+    if (modern && !own(bank, slot)) {
+      for (const next of inlineSlots[slot] ?? []) visit(next)
       return
     }
-    used[slot] = v
-    evidence[slot] = signals(q,v)
-    for (const child of children[slot] ?? []) visit(child)
+    const q = bank[slot]
+    if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(k => own(used,k))) return
+    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => own(used,id) && matches(id,values)))) return
+    seen.add(slot)
+    active.push(slot)
+    currentModule?.slots.push(slot)
+    const v = answers[slot]
+    if (!own(answers,slot) || (q.endorsedFrom && Array.isArray(v) &&
+      v.some(id => !choicesFor(slot,used,edition).includes(id)))) {
+      remaining.push(slot)
+    } else {
+      used[slot] = v
+      evidence[slot] = signals(q,v)
+      for (const child of children[slot] ?? []) visit(child)
+    }
+    if (!modern) return
+    if (slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
+      for (const domain of domains) visit(domain,true)
+    }
+    for (const next of inlineSlots[slot] ?? []) visit(next)
   }
-  for (const root of roots) visit(root)
-  // genome87/packet.py supplements the base traversal after all regular branches.
-  if (agrees(used[order[484]]) && used[order[477]] !== 'experts') {
-    for (const slot of domains) visit(slot,true)
+
+  if (!modern) {
+    for (const root of roots) visit(root)
+    // genome87/packet.py supplements the base traversal after all regular branches.
+    if (agrees(used[authority]) && used[publicGoals] !== 'experts') {
+      for (const slot of domains) visit(slot,true)
+    }
+    for (const slot of pilots) visit(slot)
+    return {used, remaining, active, limited:false}
   }
-  for (const slot of pilots) visit(slot)
-  return {used, remaining, active, limited:false}
+
+  const variant = moduleData.orders[orderIndex!]
+  const transitionModule = variant[Math.max(variant.indexOf('chg-econ'), variant.indexOf('own-mix'))]
+  for (const [index, id] of variant.entries()) {
+    const mod = moduleById.get(id)!
+    currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / 16), slots: [] }
+    for (const slot of mod.roots) {
+      if (!transitionSlotSet.has(slot)) visit(slot)
+    }
+    for (const slot of additionsAtEnd[id] ?? []) visit(slot)
+    if (id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
+      for (const slot of transitionSlots) visit(slot)
+    }
+    if (currentModule.slots.length) modules.push(currentModule)
+  }
+
+  // A compatible answer can wait in a draft while a prerequisite is blank. Keep it out
+  // of the visible route and scoring until that prerequisite actually opens the branch.
+  const reachable = new Map<string, boolean>()
+  const mightMatch = (id: string, predicate: () => boolean) => own(used,id) ? predicate() : couldReach(id)
+  function hasPossiblePath(slot: string) {
+    if (transitionSlotSet.has(slot)) {
+      return transitionGoalSlots.some(id => mightMatch(id, () => used[id] === 'replace')) &&
+        mightMatch(ownership, () => collectiveOwnership.has(used[ownership]))
+    }
+    if (domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
+      mightMatch(authority, () => agrees(used[authority]))) return true
+    if (!cases2Roots.has(slot) && !parents.get(slot)?.some(couldReach)) return false
+    const q = bank[slot]
+    if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(couldReach)) return false
+    return !q.when || q.when.some(group => group.every(({id,values}) => mightMatch(id, () => matches(id,values))))
+  }
+  function couldReach(slot: string): boolean {
+    if (seen.has(slot)) return true
+    if (reachable.has(slot)) return reachable.get(slot)!
+    if (!own(bank,slot)) return false
+    reachable.set(slot, false)
+    const possible = hasPossiblePath(slot)
+    reachable.set(slot, possible)
+    return possible
+  }
+  const draftAnswers: Answers = { ...used }
+  for (const [slot, value] of Object.entries(answers)) {
+    if (!seen.has(slot) && couldReach(slot)) draftAnswers[slot] = value
+  }
+  return {used, remaining, active, limited:false, modules, draftAnswers}
 }

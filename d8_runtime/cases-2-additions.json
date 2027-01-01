@@ -1,0 +1,220 @@
+{
+  "NEW/repair-neighborhood": {
+    "slot": "NEW/repair-neighborhood",
+    "stem": "Who should the city pay today?",
+    "lead": "In 1958 a city tore down a Black neighborhood for a highway. It paid the owners about half what it paid white owners nearby. Most of those owners have since died.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "none",
+      "living",
+      "descendants",
+      "community",
+      "underpaid",
+      "other"
+    ],
+    "options": {
+      "none": "No one",
+      "living": "Only the owners who are still alive",
+      "descendants": "Those owners, and the children of owners who have died",
+      "community": "All Black residents of the city today",
+      "underpaid": "Anyone who was underpaid, whatever their race",
+      "other": "Something else"
+    },
+    "exclusive": []
+  },
+  "NEW/flood-town": {
+    "slot": "NEW/flood-town",
+    "stem": "Each plan costs about the same. Which should it pay for?",
+    "lead": "A river town floods every few years. The state can pay for one plan.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "wall",
+      "wetland",
+      "buyout",
+      "none"
+    ],
+    "options": {
+      "wall": "A higher flood wall. Every house is protected, and the wetland downstream dries out",
+      "wetland": "Restoring the wetland. Floods get smaller, and about fifty houses stay at risk",
+      "buyout": "Buying the fifty houses and letting that land flood. The owners have to move",
+      "none": "None of these"
+    },
+    "exclusive": []
+  },
+  "NEW/home-buyers": {
+    "slot": "NEW/home-buyers",
+    "stem": "What should the city do?",
+    "lead": "Investment firms are buying hundreds of family homes in a city to rent them out.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "none",
+      "tax",
+      "cap",
+      "ban",
+      "other"
+    ],
+    "options": {
+      "none": "Nothing",
+      "tax": "Tax homes owned by large investors more heavily",
+      "cap": "Limit how many homes one firm may own",
+      "ban": "Ban large firms from buying family homes",
+      "other": "Something else"
+    },
+    "exclusive": []
+  },
+  "NEW/last-store": {
+    "slot": "NEW/last-store",
+    "stem": "What should the town do?",
+    "lead": "A town’s last hardware store will close if a large chain opens outside town. The chain would charge less.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "allow",
+      "tax-break",
+      "size-cap",
+      "refuse",
+      "other"
+    ],
+    "options": {
+      "allow": "Let the chain open",
+      "tax-break": "Let it open, and give the local store a tax break",
+      "size-cap": "Let it open only if its store is smaller",
+      "refuse": "Refuse permission",
+      "other": "Something else"
+    },
+    "exclusive": []
+  },
+  "NEW/face-cameras": {
+    "slot": "NEW/face-cameras",
+    "stem": "Should the city use them?",
+    "lead": "A city could put up cameras that recognize faces. They would alert police when someone wanted for a crime walks by. They would also record everyone else.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "yes",
+      "erase",
+      "targeted",
+      "no"
+    ],
+    "options": {
+      "yes": "Yes",
+      "erase": "Yes, if recordings of everyone else are erased within a day",
+      "targeted": "Only while police are looking for someone dangerous",
+      "no": "No"
+    },
+    "exclusive": []
+  },
+  "NEW/loan-program": {
+    "slot": "NEW/loan-program",
+    "stem": "What should the law give her a right to?",
+    "lead": "A bank uses a computer program to decide who gets a loan. It turned a woman down, and the bank cannot explain why.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "none",
+      "disclosure",
+      "review",
+      "explanation",
+      "other"
+    ],
+    "options": {
+      "none": "Nothing more",
+      "disclosure": "To be told that a computer decided",
+      "review": "To have a person look at her case again",
+      "explanation": "To a reason she can check. Without one, the bank may not use the program",
+      "other": "Something else"
+    },
+    "exclusive": []
+  },
+  "NEW/top-tax": {
+    "slot": "NEW/top-tax",
+    "stem": "About how much of it should go to federal income tax?",
+    "lead": "A surgeon earns $2 million this year. Think only about the second million.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "zero",
+      "quarter",
+      "third",
+      "half",
+      "three-quarters"
+    ],
+    "options": {
+      "zero": "None",
+      "quarter": "A quarter",
+      "third": "A third",
+      "half": "Half",
+      "three-quarters": "Three quarters or more"
+    },
+    "exclusive": []
+  },
+  "NEW/ally-starts-war": {
+    "slot": "NEW/ally-starts-war",
+    "stem": "What is the most the United States should do?",
+    "lead": "A treaty ally starts a war with its neighbor against US advice. It is now losing.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "troops",
+      "weapons",
+      "talks",
+      "nothing",
+      "end-treaty"
+    ],
+    "options": {
+      "troops": "Send troops",
+      "weapons": "Send weapons, but no troops",
+      "talks": "Help arrange peace talks, and nothing more",
+      "nothing": "Nothing",
+      "end-treaty": "End the treaty"
+    },
+    "exclusive": []
+  },
+  "NEW/duty-own-government": {
+    "slot": "NEW/duty-own-government",
+    "stem": "Do you have a moral duty to follow its laws, even when no one would ever find out?",
+    "lead": "Now think about the government of the country where you live.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "all",
+      "unjust",
+      "not-earned",
+      "impossible",
+      "other"
+    ],
+    "options": {
+      "all": "Yes, all of them",
+      "unjust": "Yes, except laws that are seriously unjust",
+      "not-earned": "No. This government has not earned it",
+      "impossible": "No. No government could earn it",
+      "other": "Another view"
+    },
+    "exclusive": []
+  },
+  "NEW/duty-abusive-government": {
+    "slot": "NEW/duty-abusive-government",
+    "stem": "Do people there have a moral duty to follow those ordinary laws?",
+    "lead": "A government jails its critics and has canceled elections. It still has ordinary laws, such as paying taxes and registering cars.",
+    "help": null,
+    "multi": false,
+    "ids": [
+      "all",
+      "protective",
+      "lost",
+      "none",
+      "other"
+    ],
+    "options": {
+      "all": "Yes, all of them",
+      "protective": "Only laws that protect other people, such as traffic rules",
+      "lost": "No. That government has lost the right to be obeyed",
+      "none": "No. No government has that right",
+      "other": "Another view"
+    },
+    "exclusive": []
+  }
+}

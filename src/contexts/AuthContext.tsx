@@ -1,9 +1,10 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { User, Session, AuthError } from '@supabase/supabase-js'
 import { supabase, Profile, Role } from '@/lib/supabase'
 import { getUserRoles } from '@/lib/roles'
+import { clearLocalSurvey } from '@/lib/d8/browser-storage'
 
 interface AuthContextType {
   user: User | null
@@ -28,10 +29,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const [roles, setRoles] = useState<Role[]>([])
+  const lastUser = useRef<string | null>(null)
 
   useEffect(() => {
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
+      lastUser.current = session?.user.id ?? null
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
@@ -44,7 +47,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Listen for auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT' && lastUser.current) {
+        window.dispatchEvent(new CustomEvent('d8-owner-signed-out', { detail: lastUser.current }))
+        clearLocalSurvey(lastUser.current, true)
+      }
+      lastUser.current = session?.user.id ?? null
       setLoading(true)
       setSession(session)
       setUser(session?.user ?? null)
@@ -108,6 +116,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   const signOut = async () => {
+    const detail: { ready?: Promise<boolean> } = {}
+    window.dispatchEvent(new CustomEvent('d8-before-sign-out', { detail }))
+    if (detail.ready && !await detail.ready) return
     await supabase.auth.signOut()
   }
 

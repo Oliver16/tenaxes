@@ -1,9 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { askAgain, prepareUpdate } from './patch.ts'
-import { route, order } from './bank.ts'
-import { caseQuestions, surveyQuestions } from './survey-questions.ts'
+import { askAgain, latestEdition, prepareUpdate, slotsToAskAgain } from './patch.ts'
+import { route, order, retiredCases2Slots } from './bank.ts'
+import { case2Questions, caseQuestions, surveyQuestions } from './survey-questions.ts'
 import { topics } from '../../app/d8/profile-context.ts'
 import { readPerson } from '../../app/d8/genome-model.ts'
 
@@ -31,21 +31,47 @@ test('scenario edition preserves routing, choice codes, answer modes and profile
   assert.ok(groups.every(t=>t.profiles.length))
   assert.deepEqual(new Set(groups.flatMap(t=>t.profiles)),new Set(Object.keys(require('./catalog.json').names)))
 })
-test('update starts with only compatible reachable answers, then recomputes the complete path',()=>{
+test('original and cases-1 still resolve the same complete historical route',()=>{
+  const prior=structuredClone(answers)
+  assert.deepEqual(route(prior).used,prior)
+  assert.deepEqual(route(prior,'cases-1').used,prior)
+  const a=readPerson(prior,'test'), b=readPerson(prior,'test',caseQuestions)
+  assert.equal(a.w.length,412)
+  for(const key of ['w','cv','ps'])assert.deepEqual(a[key],b[key])
+})
+
+test('update carries answers based on the source edition and can complete without a retake',()=>{
   const prior=structuredClone(answers)
   assert.throws(()=>prepareUpdate({}))
   let plan=prepareUpdate(answers)
   assert.ok(plan.remaining.length && Object.keys(plan.used).length)
-  for(const [key,value] of Object.entries(plan.used)){
-    assert.ok(!askAgain.has(key))
+  assert.equal(plan.used.P2b, answers.P2b)
+  assert.equal(prepareUpdate(answers,'cases-1',42).used.P2b, undefined)
+  assert.equal(plan.used.P9a, undefined)
+  assert.equal(prepareUpdate(answers,'cases-1',42).used.P9a, answers.P9a)
+  for(const [key,value] of Object.entries(plan.draftAnswers)){
+    assert.ok(!slotsToAskAgain().has(key))
+    assert.ok(!retiredCases2Slots.has(key))
     assert.deepEqual(value,answers[key])
   }
+  assert.equal(plan.used['S1.b/Clarify/1'], undefined)
+  assert.equal(plan.draftAnswers['S1.b/Clarify/1'], answers['S1.b/Clarify/1'])
+  const unableToCarry = route({...plan.draftAnswers, 'S1.b/Common/1': 'd'},latestEdition,0)
+  assert.equal(unableToCarry.draftAnswers['S1.b/Clarify/1'], undefined)
+  const canCarry = route({...plan.draftAnswers, 'S1.b/Common/1': 'a'},latestEdition,0)
+  assert.equal(canCarry.used['S1.b/Clarify/1'], answers['S1.b/Clarify/1'])
   for(let i=0;i<10 && plan.remaining.length;i++){
-    plan=route({...plan.used,...Object.fromEntries(plan.remaining.map(id=>[id,answers[id]]))})
+    plan=route({...plan.draftAnswers,...Object.fromEntries(plan.remaining.map(id=>[id,answers[id] ?? case2Questions[id].ids[0]]))},latestEdition,0)
   }
-  assert.deepEqual(plan.used,prior)
+  assert.deepEqual(plan.remaining,[])
   assert.deepEqual(answers,prior)
-  const a=readPerson(prior,'test'), b=readPerson(plan.used,'test',caseQuestions)
-  assert.equal(a.w.length,412)
-  for(const key of ['w','cv','ps'])assert.deepEqual(a[key],b[key])
+})
+
+test('older complete results with stale conditional answers still update safely',()=>{
+  const branch='S1.b/Clarify/1'
+  const prior=route({...answers,'S1.b/Common/1':'d'},'cases-1')
+  assert.equal(prior.used[branch],undefined)
+  assert.deepEqual(prior.remaining,[])
+  const update=prepareUpdate({...prior.used,[branch]:'sa'},'cases-1',25)
+  assert.equal(update.draftAnswers[branch],undefined)
 })

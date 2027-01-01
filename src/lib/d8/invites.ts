@@ -19,10 +19,10 @@ function signedToken(id:string,expiresAt:string){
 
 export async function readInvite(token:string){
   if(!sharing()||!tokenPattern.test(token))return null
-  const {data,error}=await supabaseAdmin.from('d8_genome_invites').select('snapshot')
+  const {data,error}=await supabaseAdmin.from('d8_genome_invites').select('snapshot,d8_results(edition:answers->>__wording)')
     .eq('token_hash',hash(token)).gt('expires_at',new Date().toISOString()).maybeSingle()
   if(error)throw Error('Share unavailable')
-  return unpack(data?.snapshot)
+  return unpack(data?.snapshot,data?.d8_results)
 }
 export async function manageInvite(id:string,action:InviteAction){
   if(!sharing())return null
@@ -48,7 +48,7 @@ export async function manageInvite(id:string,action:InviteAction){
   // A replacement within the same millisecond must still change the token.
   const expiresAt=new Date(Math.max(now+30*86400000,previousExpiry+1)).toISOString()
   const token=signedToken(id,expiresAt)??randomBytes(32).toString('hex')
-  const projection=snapshot(row.answers)
+  const projection=snapshot(row.answers,row.edition)
   if(!validGenome(projection))throw Error('Invalid projection')
   const {error}=await db.upsert({session_id:id,token_hash:hash(token),expires_at:expiresAt,
     snapshot:{version:'08.9',key:projection.version,bands:projection.positions}},{onConflict:'session_id'})

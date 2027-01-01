@@ -1,5 +1,6 @@
 import 'server-only'
 import { route, validateAnswers, type Answers } from './bank'
+import { validPresentation, type Interactions } from './edition'
 import catalog from './catalog.json'
 
 export const VERSION = '08.9'
@@ -25,15 +26,19 @@ export async function parseWrite(req: Request, complete: boolean) {
     if (text.length > 131072) return failure('Body too large',413)
     body = JSON.parse(text)
   } catch { return failure('Invalid JSON',400) }
-  if (body?.version !== VERSION || (body.edition !== undefined && body.edition !== 'cases-1')) return failure('Refresh to load the current survey',409)
-  if (!Number.isSafeInteger(body.revision) || body.revision < 0 || !validateAnswers(body.answers))
+  if (body?.version !== VERSION || !validPresentation(body.edition,body.orderIndex,body.interactions)) return failure('Refresh to load the current survey',409)
+  if (!Number.isSafeInteger(body.revision) || body.revision < 0 || !validateAnswers(body.answers,body.edition))
     return failure('Invalid answers or revision',400)
-  const {used,remaining,limited} = route(body.answers)
+  const {used,remaining,limited,draftAnswers} = route(body.answers,body.edition,body.orderIndex)
   if (limited || (complete && remaining.length)) return reply({error:'Survey incomplete',remaining},422)
-  return {answers:used, revision:body.revision as number, edition:body.edition as string | undefined}
+  const answers = complete ? used : draftAnswers ?? used
+  const interactions = body.interactions && Object.fromEntries(
+    Object.entries(body.interactions).filter(([key]) => Object.prototype.hasOwnProperty.call(answers,key))
+  ) as Interactions | undefined
+  return {answers, interactions, orderIndex:body.orderIndex as number | undefined, revision:body.revision as number, edition:body.edition as string | undefined}
 }
 
-export async function scoreRouted(answers: Answers): Promise<Record<string,unknown>> {
+export async function scoreRouted(answers: Answers, edition?: string, orderIndex?: number): Promise<Record<string,unknown>> {
   const secret = process.env.D8_SCORER_SECRET
   const endpoint = process.env.D8_SCORER_URL
   if (!endpoint || !secret || secret.length < 32) throw new Error('Scorer unavailable')
@@ -57,7 +62,7 @@ export async function scoreRouted(answers: Answers): Promise<Record<string,unkno
   const result = await fetch(url, {
     method:'POST', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(20000),
     headers,
-    body:JSON.stringify({version:VERSION,answers})
+    body:JSON.stringify({version:VERSION,answers,edition,orderIndex})
   })
   if (!result.ok) throw new Error('Scorer unavailable')
   const data = await result.json()

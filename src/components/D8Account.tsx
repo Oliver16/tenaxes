@@ -1,5 +1,7 @@
 'use client'
 
+import { clearLocalSurvey } from '@/lib/d8/browser-storage'
+import { pendingAnswers } from '@/lib/d8/pending'
 import SaveGuest from './SaveGuest'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -14,14 +16,6 @@ type History = {
   records: { id: string, date: string, guest: boolean }[]
   guestDraft: Draft | null
   accountDraft: Draft | null
-}
-
-function hasUnsentGuestAnswers() {
-  try {
-    return Object.keys(localStorage).some(key => key.startsWith('polyaxis-d8-unsent:guest:'))
-  } catch {
-    return false
-  }
 }
 
 export default function D8Account({ children, sessionId, compact = false, initialNotice = '' }: {
@@ -48,7 +42,7 @@ export default function D8Account({ children, sessionId, compact = false, initia
       if (!response.ok) throw new Error('History unavailable')
       const result: History = await response.json()
       if (!controller.signal.aborted) {
-        setUnsentGuest(hasUnsentGuestAnswers())
+        setUnsentGuest(pendingAnswers('guest',result.guestDraft?.revision ?? 0))
         setLoadedFor(userId)
         setData(result)
       }
@@ -63,7 +57,7 @@ export default function D8Account({ children, sessionId, compact = false, initia
 
   async function change(action: 'delete' | 'attach', target: Target) {
     if (busy) return
-    if (action === 'attach' && target.type === 'draft' && hasUnsentGuestAnswers()) {
+    if (action === 'attach' && target.type === 'draft' && pendingAnswers('guest',target.revision)) {
       setNotice('This browser has unsent answers. Sign out and resume the guest survey here to sync them before saving to your account.')
       return
     }
@@ -90,6 +84,7 @@ export default function D8Account({ children, sessionId, compact = false, initia
         return
       }
       if (!response.ok) throw new Error('Change failed')
+      if (target.type === 'draft' && (target.scope === 'guest' || userId)) clearLocalSurvey(target.scope === 'guest' ? 'guest' : userId!)
       if (action === 'delete') {
         if (target.type === 'draft') {
           const key = target.scope === 'account' ? 'accountDraft' : 'guestDraft'
@@ -132,13 +127,13 @@ export default function D8Account({ children, sessionId, compact = false, initia
     return <main className="mx-auto max-w-xl px-5 py-12">
       <h1 className="text-2xl font-semibold">Your progress is still here</h1>
       <p className="my-4 break-words">Signed in as {user?.email}. {unsentGuest
-        ? 'This browser still has unsent guest answers. Sign out and wait for the survey to finish saving before transferring it.'
+        ? 'Guest changes may still be on this device. You can use your account separately or sign out to recover those changes.'
         : data.accountDraft
         ? 'This account already has a survey in progress. Your guest answers are separate. Neither draft has been overwritten.'
         : 'Save this browser’s guest answers privately to your account and continue where you left off.'}</p>
       <div className="flex flex-wrap gap-3">
-        {unsentGuest || !draft ? null : data.accountDraft
-          ? <button className="rounded-lg bg-violet-700 p-3 text-white" onClick={() => setContinueAccount(true)}>Resume account draft</button>
+        {data.accountDraft || unsentGuest || !draft
+          ? <button className="rounded-lg bg-violet-700 p-3 text-white" onClick={() => setContinueAccount(true)}>{data.accountDraft ? 'Resume account draft' : 'Start a separate account draft'}</button>
           : <button className="rounded-lg bg-violet-700 p-3 text-white" disabled={busy}
               onClick={() => change('attach', { type: 'draft', scope: 'guest', revision: draft.revision })}>
               {busy ? 'Saving…' : 'Save my progress and continue'}

@@ -13,11 +13,11 @@ const failed=()=>failure('Could not refresh friends. Try again.',503)
 async function resolve(rows:Row[]){
   const live=new Map<string,unknown>()
   for(let i=0;i<rows.length;i+=40){
-    const {data,error}=await db.from('d8_genome_invites').select('token_hash,snapshot')
+    const {data,error}=await db.from('d8_genome_invites').select('token_hash,snapshot,d8_results(edition:answers->>__wording)')
       .in('token_hash',rows.slice(i,i+40).map(x=>x.token_hash)).gt('expires_at',new Date().toISOString())
     if(error)throw error
     for(const row of data??[]){
-      const valid=unpack(row.snapshot)
+      const valid=unpack(row.snapshot,row.d8_results)
       if(valid)live.set(row.token_hash,valid)
     }
   }

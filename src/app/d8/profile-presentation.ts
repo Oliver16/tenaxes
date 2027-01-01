@@ -3,10 +3,11 @@ import type { Answers } from '@/lib/d8/bank'
 type Match = {
   kind?:string; grade?:string; policy?:string
   split?:{support:string[];oppose:string[]}
+  applications?:Record<string,string[]>
 }
 
 // Keep the frozen score and the underlying evidence intact, including for previously saved results.
-export function presentProfiles(answers:Answers,scores:Record<string,unknown>){
+export function presentProfiles(answers:Answers,scores:Record<string,unknown>,edition?:string){
   return Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
     const row=raw as Match
     if(row?.kind!=='profile'||!row.split||row.grade==='hidden')return [id,raw]
@@ -17,6 +18,13 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>){
     const classify=(grade:'hidden'|'scoped',policy:string)=>[id,{...row,grade,policy,display:'position',publishable:false,baseline:grade}]
     if(id==='CULT.06'&&(answers['BE-13/Common/1']==='irrelevant'||['irrelevant','none'].includes(String(answers['BE-13/Clarify/1'])))){
       return classify('hidden','You reject an ancestry requirement. Other views you hold about national belonging do not establish ethnic nationalism.')
+    }
+    // The scorer's narrow injury finding applies precisely when the general belief is opposed.
+    const injuryCases = ['S4.a/Common/1','S4.a/Cases/2','S4.a/Clarify/1']
+    const applied = row.policy ? row.applications?.[row.policy] : undefined
+    if(edition==='cases-2' && id==='AUTH.PAT' && row.grade==='scoped' &&
+      applied && injuryCases.every(slot=>applied.includes(slot))){
+      return [id,raw]
     }
     if(oppose.size>support.size){
       return classify('hidden','You oppose more defining beliefs than you support. Agreement on individual points does not establish a match.')

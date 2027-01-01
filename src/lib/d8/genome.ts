@@ -1,4 +1,4 @@
-import {visiblePositions,isSharedPositions,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
+import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
 import readings from '@/app/d8/genome-readings.json'
 export const tokenPattern=/^[a-f0-9]{64}$/
 export const ids=VISIBLE_IDS
@@ -16,10 +16,17 @@ export function validGenome(x:unknown):x is Genome {
     return (b.multi||codes.length===1)&&[...new Set(codes)].sort().join('|')===v
   })
 }
-export function unpack(value:unknown):Genome|null{
+export function unpack(value:unknown, source?:unknown):Genome|null{
   const stored=value as {version?:string,key?:string,bands?:unknown}
   if(stored?.version!=='08.9')return null
-  const g={version:stored.key,positions:stored.bands}
+  let version=stored.key
+  // Older active links had no edition in the snapshot. Read only the
+  // edition marker of the linked result, never its private answers.
+  if(version===COMPARISON_VERSION && source && typeof source==='object' && 'edition' in source) {
+    const e=source.edition
+    if(e===null || e==='cases-1' || e==='cases-2') version=comparisonVersion(e ?? undefined)
+  }
+  const g={version,positions:stored.bands}
   return validGenome(g)?g:null
 }
 export function parseInvite(input:string,origin:string){

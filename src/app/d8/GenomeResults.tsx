@@ -1,18 +1,20 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import ProfileContext from './ProfileContext'
-import { caseQuestions } from '@/lib/d8/survey-questions'
+import { validPresentation, newest, type Carry } from '@/lib/d8/edition'
+import { questionsForEdition } from '@/lib/d8/survey-questions'
 import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
-import { buildGenome, isSharedPositions, personFromPositions } from './genome-model'
+import { comparisonVersion, buildGenome, isSharedPositions, personFromPositions } from './genome-model'
 import { mount } from './genome-view'
 import { ShareGenome, type SavedFriend } from './ShareGenome'
 import { useAuth } from '@/contexts/AuthContext'
 import './genome.css'
+import './results-top.css'
 
-type Result = { edition?:string; version: string; sessionId: string; answers: Answers; scores: Record<string, unknown>; createdAt: string }
+type Result = { carried?:Carry; edition?:string; orderIndex?:number; version: string; sessionId: string; answers: Answers; scores: Record<string, unknown>; createdAt: string }
 type State =
   | { kind: 'loading' }
   | { kind: 'ready'; result: Result }
@@ -22,16 +24,34 @@ type State =
 function isResult(x: unknown): x is Result {
   if (!x || typeof x !== 'object') return false
   const r = x as Record<string, unknown>
-  return typeof r.version === 'string' && validateAnswers(r.answers) &&
+  return typeof r.version === 'string' && validPresentation(r.edition,r.orderIndex,r.interactions) && validateAnswers(r.answers,r.edition as string | undefined) &&
     !!r.scores && typeof r.scores === 'object' && !Array.isArray(r.scores)
 }
 
-export default function GenomeResults({ sessionId }: { sessionId: string }) {
+export default function GenomeResults({ sessionId, account }: { sessionId: string; account?: ReactNode }) {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const host = useRef<HTMLDivElement>(null)
   const [friends,setFriends] = useState<SavedFriend[]>([])
   const {user,loading}=useAuth()
+  const [panel, setPanel] = useState<'share' | 'manage' | null>(null)
+  const toggle = (name: 'share' | 'manage') => setPanel(current => current === name ? null : name)
+  const showShare = useCallback(() => setPanel('share'), [])
+  const userId = user?.id
+
+  // Someone who signed in to keep a guest result still has to confirm the save, so show that step.
+  useEffect(() => {
+    if (loading || !userId) return
+    const stop = new AbortController()
+    fetch('/api/d8/account', { signal: stop.signal, cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        const unsaved = data?.records?.some((r: { id: string; guest: boolean }) => r.id === sessionId && r.guest)
+        if (unsaved && !stop.signal.aborted) setPanel(current => current ?? 'manage')
+      })
+      .catch(() => {})
+    return () => stop.abort()
+  }, [sessionId, loading, userId])
 
   useEffect(() => {
     if(loading)return
@@ -52,20 +72,39 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
   const result = state.kind === 'ready' ? state.result : null
   useEffect(() => {
     if (!result || !host.current) return
-    const { D, C } = buildGenome(result.answers, result.scores, result.edition === 'cases-1' ? caseQuestions : undefined)
-    for(const f of friends) if(isSharedPositions(f.snapshot)) D.people.push(personFromPositions(f.snapshot,f.label))
+    const { D, C } = buildGenome(result.answers, result.scores, result.edition ? questionsForEdition(result.edition) : undefined, result.edition)
+    for(const f of friends) if(isSharedPositions(f.snapshot) && f.snapshot.version === comparisonVersion(result.edition)) D.people.push(personFromPositions(f.snapshot,f.label))
     return mount(host.current, D, C)
   }, [result, friends])
 
   if (state.kind === 'ready') {
     return (
       <main className="d8g">
-        <ShareGenome id={sessionId} setFriends={setFriends}/>
-        <ProfileContext result={state.result} />
-        <EditCopy previous={state.result.answers} legacy={!state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
-        <div ref={host} />
+        <div className="wrap d8g-head">
+          <div className="d8g-title">
+            <div>
+              <p className="k">Your results</p>
+              <h1>Your belief genome</h1>
+            </div>
+            <div className="d8g-actions" role="group" aria-label="Share and manage this result">
+              <button type="button" className="d8g-main-action" aria-expanded={panel === 'share'} aria-controls="d8g-share" onClick={() => toggle('share')}>Share or compare</button>
+              <button type="button" aria-expanded={panel === 'manage'} aria-controls="d8g-manage" onClick={() => toggle('manage')}>Save, explore, edit</button>
+            </div>
+          </div>
+          {state.result.edition !== newest && panel !== 'manage' &&
+            <button className="d8g-btn" type="button" onClick={() => setPanel('manage')}>Review my survey update</button>}
+          {/* Both panels stay mounted while closed: sharing keeps saved friends in sync with the view below. */}
+          <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} setFriends={setFriends}/>
+          <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
+            <div className="d8g-account">{account}</div>
+            {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {state.result.carried.from === 'original' ? 'original' : 'first scenario'} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
+            <ProfileContext result={state.result} />
+            <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
+          </section>
+        </div>
+        <div ref={host} className="d8g-view" />
         <p className="d8g-foot">
-          Results version {state.result.version} · {state.result.edition ? 'Scenario edition 1' : 'Original edition'}
+          Results version {state.result.version} · {state.result.edition === newest ? 'Module edition' : state.result.edition ? 'Scenario edition 1' : 'Original edition'}
           {state.result.createdAt ? ' · saved ' + new Date(state.result.createdAt).toLocaleDateString() : ''}
           {' · '}Each band is read from one answer. The genome is a display and does not affect matches.
         </p>
@@ -90,6 +129,7 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
             <p style={{ marginTop: 14 }}><button className="d8g-btn" type="button" onClick={() => setAttempt(n => n + 1)}>Try again</button></p>
           </>)}
         </div>
+        {state.kind !== 'loading' && <div className="d8g-account">{account}</div>}
       </div>
     </main>
   )
