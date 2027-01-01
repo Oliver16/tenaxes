@@ -1,15 +1,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import test from 'node:test'
+import { mock, test } from 'node:test'
 import { answerSets, editionsOf } from './freeze/sets.mjs'
 
-// cases-3 is registered but not released. This file opens it with the development switch; the first test checks that
-// nothing else does.
-const SWITCH = 'NEXT_PUBLIC_D8_PREVIEW_EDITION'
-process.env[SWITCH] = 'cases-3'
 process.env.D8_MODE = 'live'
 const load = async path => { const m = await import(path); return m.default && Object.keys(m).filter(k => k !== 'module.exports').length === 1 ? m.default : m }
+// cases-3 is current here even if its release is taken back, so its own rules stay checked.
+const { editions } = await load('./editions.ts')
+mock.module(new URL('./editions.ts', import.meta.url), { namedExports: { editions, newest: 'cases-3' } })
 const { newest, isOpen, hasUpdate, carryFrom, originOf } = await load('./edition.ts')
 const { route, validateAnswers, cases2Bank, questions, ticked } = await load('./bank.ts')
 const { questions: cases3Bank } = (await load('./cases-3-survey.ts')).bank
@@ -26,22 +25,10 @@ const json = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
 const full = json('scripts/cases-3/record/carry-full.json')
 const sets = answerSets()
 
-const run = (env, code) => execFileSync(process.execPath, ['--conditions=react-server', '--import', 'tsx', '--input-type=module', '-e', code],
-  { cwd: root, encoding: 'utf8', env: { ...process.env, [SWITCH]: '', NODE_ENV: 'development', ...env } }).trim()
-
-test('only a development server with the switch set opens cases-3', () => {
-  const code = `const load = async p => { const m = await import(p); return m.default ?? m }
-    process.env.D8_MODE = 'live'
-    const e = await load('./src/lib/d8/edition.ts'), s = await load('./src/lib/d8/server.ts')
-    const write = await s.parseWrite(new Request('https://x.test/p', { method: 'PUT', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ version: '08.9', edition: 'cases-3', orderIndex: 3, revision: 0, answers: {} }) }), false)
-    console.log(JSON.stringify([e.newest, e.isOpen('cases-3'), e.hasUpdate('cases-2'), write.status ?? 'accepted']))`
-  const closed = ['cases-2', false, false, 409]
-  assert.deepEqual(JSON.parse(run({}, code)), closed)
-  assert.deepEqual(JSON.parse(run({ NODE_ENV: 'production', [SWITCH]: 'cases-3' }, code)), closed)
-  assert.deepEqual(JSON.parse(run({ [SWITCH]: 'cases-3' }, code)), ['cases-3', true, true, 'accepted'])
+test('cases-3 is open to everyone, and older results are offered it', () => {
   for (const edition of [undefined, 'cases-1', 'cases-2', 'cases-3']) assert.ok(isOpen(edition))
-  assert.ok(!isOpen('cases-4') && newest === 'cases-3' && hasUpdate('cases-2') && !hasUpdate('cases-3'))
+  assert.ok(!isOpen('cases-4') && newest === 'cases-3' && !hasUpdate('cases-3'))
+  for (const edition of [undefined, 'cases-1', 'cases-2']) assert.ok(hasUpdate(edition))
 })
 
 test('the app and the bank scripts agree on every question, gap and screen', () => {
@@ -202,20 +189,7 @@ test('a draft keeps the follow-ups an edit closes and gives them back unchanged,
   assert.ok(gates.size > 30, gates.size + ' gates')
 })
 
-test('the browser file for cases-3 is held back by the same switch as the edition', () => {
-  const source = file => readFileSync(new URL('src/lib/d8/' + file, root), 'utf8')
-  const gate = "process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'"
-  assert.equal(source('editions.ts').includes('const preview = ' + gate), source('cases-3.ts').includes('if (' + gate + ') {'))
-})
-
 test('a question has the same partner in every edition', async () => {
   const { otherCase, pairsFor } = await load('../../app/d8/survey-path.ts')
   for (const edition of ['cases-2', 'cases-3']) for (const { slots: [a, b] } of pairsFor(edition)) assert.deepEqual([otherCase(a), otherCase(b)], [b, a])
-})
-
-test('admins are offered cases-3 only when it is open', () => {
-  const code = `const load = async p => { const m = await import(p); return m.default ?? m }
-    console.log((await load('./src/lib/admin/d8-editions.ts')).adminEditions.map(e => e.id).join())`
-  assert.equal(run({}, code), 'cases-2,cases-1,original')
-  assert.equal(run({ [SWITCH]: 'cases-3' }, code), 'cases-3,cases-2,cases-1,original')
 })

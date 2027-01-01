@@ -140,8 +140,6 @@ test('code asks the registry what an edition can do and never tests for one by n
       const source = readFileSync(new URL(folder + file.replaceAll('\\', '/'), here), 'utf8')
         // The one real question about being current: a result from that edition has nothing to ask again.
         .replace('if (source === newest) return new Set()', '')
-        // And the development switch, which names the edition it opens.
-        .replace("NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'", '')
       assert.doesNotMatch(source, /[=!]==?\s*(['"]cases-\d|newest\b)|(['"]cases-\d+['"]|\bnewest)\s*[=!]==?/, folder + file)
     }
   }
