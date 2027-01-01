@@ -31,7 +31,7 @@ export default function AuthModal({ onClose, defaultMode, opener, fallbackFocus 
   const dialog = useRef<HTMLDialogElement>(null)
   const emailInput = useRef<HTMLInputElement>(null)
   const fieldId = useId()
-  const { signIn, signUp, requestPasswordReset } = useAuth()
+  const { user, signIn, signUp, requestPasswordReset } = useAuth()
 
   useEffect(() => {
     const modal = dialog.current
@@ -49,6 +49,10 @@ export default function AuthModal({ onClose, defaultMode, opener, fallbackFocus 
   useEffect(() => {
     emailInput.current?.focus()
   }, [mode])
+
+  useEffect(() => {
+    if (user) onClose()
+  }, [user, onClose])
 
   function trapTab(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key !== 'Tab') return
@@ -87,12 +91,25 @@ export default function AuthModal({ onClose, defaultMode, opener, fallbackFocus 
         return
       }
 
+      // The header and both inline actions must drain the guest save queue first.
+      if (location.pathname === '/d8/survey') {
+        const detail: { ready?: Promise<string> } = {}
+        window.dispatchEvent(new CustomEvent('d8-before-auth', { detail }))
+        const problem = await detail.ready
+        if (problem || problem === undefined) {
+          setError(problem || 'Wait for your survey to load, then try again.')
+          return
+        }
+      }
       if (mode === 'register') {
+        const path = location.pathname
+        const target = path === '/d8/survey' ? 'survey' : path.match(/^\/d8\/results\/([a-f0-9-]{36})$/)?.[1]
+        document.cookie = 'd8-return=' + (target || '') + '; Path=/auth/callback; SameSite=Lax; Max-Age=' + (target ? 3600 : 0) + (location.protocol === 'https:' ? '; Secure' : '')
         const { error: signUpError } = await signUp(email, password)
         if (signUpError) {
           setError(signUpError.message)
         } else {
-          setMessage('Check your email to confirm your account.')
+          setMessage(target ? 'Confirm your email, then return to this browser and sign in to finish saving. Your guest record stays here until you confirm the transfer.' : 'Check your email to confirm your account.')
           setEmail('')
           setPassword('')
           setConfirmPassword('')
@@ -128,12 +145,13 @@ export default function AuthModal({ onClose, defaultMode, opener, fallbackFocus 
       onKeyDown={trapTab}
       onCancel={event => {
         event.preventDefault()
-        onClose()
+        if (!loading) onClose()
       }}
     >
       <div className="relative w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
         <button
           type="button"
+          disabled={loading}
           onClick={onClose}
           className="absolute right-4 top-4 text-gray-400 hover:text-gray-600"
           aria-label="Close"

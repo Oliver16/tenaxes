@@ -1,6 +1,8 @@
 'use client'
 
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import SaveGuest from '@/components/SaveGuest'
+import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import { choicesFor, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
@@ -230,7 +232,8 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
 export default function Survey({showFirstQuestion}: {showFirstQuestion:boolean}) {
   const {user,loading}=useAuth()
   const owner=user?.id ?? 'guest'
-  return <SurveySession key={owner} owner={owner} initializing={loading} showFirstQuestion={showFirstQuestion}/>
+  const survey = <SurveySession key={owner} owner={owner} initializing={loading} showFirstQuestion={!user && showFirstQuestion}/>
+  return user ? <D8Account key={owner}>{survey}</D8Account> : survey
 }
 
 function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;initializing:boolean;showFirstQuestion:boolean}) {
@@ -611,7 +614,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     if (phase !== 'ready' || !q || !current || reviewing || completed) return
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
-      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || t?.isContentEditable || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || t?.closest('dialog') || t?.isContentEditable || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
       const i = choices.findIndex((_, n) => keyFor(n) === e.key.toUpperCase())
       if (i >= 0) {
         e.preventDefault()
@@ -655,6 +658,21 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
     }
     return () => channel.close()
   }, [owner])
+
+  useEffect(() => {
+    if (owner !== 'guest') return
+    const prepare = async () => {
+      if (phase !== 'ready' || submitting || blocked) return 'Wait for your survey to finish saving before signing in.'
+      const answer = current ? answers[current] : undefined
+      if (q?.multi && !same(picked, Array.isArray(answer) ? answer : []))
+        return 'Close this window and press Continue to record your selections before signing in.'
+      if (!await flush() || dirty()) return 'Your latest answers haven’t synced. Reconnect and try again before signing in.'
+      return ''
+    }
+    const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
+    window.addEventListener('d8-before-auth', check)
+    return () => window.removeEventListener('d8-before-auth', check)
+  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush])
 
   const checkingProgress = phase === 'loading'
   if (checkingProgress && !showFirstQuestion) return <main className="d8s"><div className="d8s-wrap"><p className="d8s-k">Survey</p><h1>Polyaxis</h1><div className="d8s-card" role="status">Loading your progress…</div></div></main>
@@ -838,7 +856,8 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
             <button type="button" disabled={save === 'saving'} onClick={() => { fails.current = 0; void flush() }}>{save === 'saving' ? 'Trying…' : 'Try now'}</button>
           </div>
         )}
-        {!fresh && !trouble && !blocked && <p className="d8s-note d8s-rest">Answers save as you go. You can close this page and come back later in this browser.</p>}
+        {!fresh && !trouble && !blocked && <p className="d8s-note d8s-rest">{owner === 'guest' ? 'Your progress is private to this browser. Save it to an account to continue on another device.' : 'Your progress saves to your account as you go.'}</p>}
+        {owner === 'guest' && !checkingProgress && !blocked && !submitting && <SaveGuest />}
 
         {done > 0 && <details className="d8s-review" open={reviewing}>
           <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers ({done})</summary>

@@ -1,3 +1,4 @@
+import { privateResultId } from '@/lib/results/access-policy'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase-server'
 
@@ -10,6 +11,10 @@ export async function GET(request: NextRequest) {
     await supabase.auth.exchangeCodeForSession(code)
   }
 
-  // Redirect to home page after successful authentication
-  return NextResponse.redirect(new URL('/', requestUrl.origin))
+  const target = request.cookies.get('d8-return')?.value
+  const path = target === 'survey' ? '/d8/survey'
+    : target && privateResultId.test(target) ? '/d8/results/' + target : '/'
+  const response = NextResponse.redirect(new URL(path, requestUrl.origin))
+  response.cookies.set('d8-return', '', { path: '/auth/callback', maxAge: 0 })
+  return response
 }
