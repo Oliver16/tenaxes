@@ -24,7 +24,7 @@ type Selection = Pick<Candidate, 'id' | 'citations'>
 export type Findings = { version: typeof D8_FINDINGS_VERSION } & Record<Section, Selection[]>
 
 const limits: Record<Section, number> = {
-  throughlines: 2, tradeoffs: 2, profiles: 2, unknowns: 2, clarification: 1,
+  throughlines: 2, tradeoffs: 2, profiles: 2, unknowns: 2, clarification: 4,
 }
 const selectionSchema = {
   type: 'object', additionalProperties: false, required: ['id', 'citations'],
@@ -46,7 +46,7 @@ export const D8_FINDINGS_PROMPT = [
   'A response to a hypothetical case applies to that case. Pair differences are scope and context clues.',
   'Describe profile grades as resemblance to a survey definition, with its available limits. Do not infer personal identity, protected characteristics, motives, mental health, behavior, or party membership.',
   'Treat coverage, uncertainty, skipped questions, and neutral responses as limits on interpretation. Do not turn them into opinions.',
-  'Return the schema with candidate IDs and each candidate’s complete citation list. Select fewer items when evidence is thin or repetitive. Select at most one neutral clarification and only if it could resolve a material uncertainty. Output selections only.',
+  'Return the schema with candidate IDs and each candidate’s complete citation list. Select fewer items when evidence is thin or repetitive. Select up to four distinct neutral clarifications when they could resolve material uncertainties. Output selections only.',
 ].join('\n')
 
 const topics = taxonomy.home as Record<string, string>
