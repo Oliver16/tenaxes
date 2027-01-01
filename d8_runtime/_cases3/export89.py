@@ -5,6 +5,7 @@ from .engine import evaluate as evaluate
 from .score88 import proposals as proposals
 from . import run83 as r
 from .score88 import revise as revise
+from . import rebuilt as rebuilt
 from ._model import TABLES
 FAMILY={i:r['family'] for i,r in TABLES['rc3.base'].items()}
 
@@ -23,4 +24,5 @@ def evaluate89(a):
    both=set(z['split']['support'])&set(z['split']['oppose'])
    yes,no=({FAMILY.get(i,i) for i in z['split'][k] if i not in both} for k in ('support','oppose'))
    z['grade']='shared' if len(yes-no)>len(no) else 'hidden'
+ out.update({p:rebuilt.score(p,a) for p in rebuilt.RULES})
  return out

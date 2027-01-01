@@ -10,7 +10,7 @@ import { cases3Tables as T } from './matching-cases-3.ts'
 // FLIP="surveys changes seed" runs a larger search.
 const ORDER = ['hidden', 'shared', 'scoped', 'conflict', 'qualified', 'full']
 // A profile that is never more than a finding. Handing one a better grade in another test would prove nothing.
-const NEVER_MORE_THAN_A_FINDING = ['AUTH.RAC', 'AUTH.EA', 'OUT.09', 'SOC.03']
+const NEVER_MORE_THAN_A_FINDING = ['AUTH.RAC', 'AUTH.EA']
 
 test('no answer against a profile, and no open question, improves it', async () => {
   const size = (process.env.FLIP ?? '14 6 11').split(' ')

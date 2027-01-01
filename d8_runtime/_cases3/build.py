@@ -68,6 +68,10 @@ def compare(p,a,b):
   for obj in [row,*row['fields'].values()]:
    parts=[e for e in obj['evidence'] if e['role']==role]
    if parts:obj[role]=round(sum(e['value']*e['weight'] for e in parts)/sum(e['weight'] for e in parts),1)
+ settled={}
+ for i,x in keys.items():
+  if x['role']=='Core':settled.setdefault(x['family'],{})[i]=seen[i][0]
+ row['unsettled']=[next(iter(v)) for v in settled.values() if 1 not in v.values() or any(x is not None and x<1 for x in v.values())]
  row['publishable']=row['observed']>=2 and 2*row['observed']>=row['possible'] and len({e['slot'] for e in row['evidence'] if e['role']=='Core'})>=2
  row['eligible']=row['publishable']
  row['publishable']=row['eligible'] and row['grade'] in ('full','qualified') and not (row['direct'] or row['missing'] or z.get('paired'))

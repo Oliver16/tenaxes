@@ -113,10 +113,40 @@ class Sources(unittest.TestCase):
         broken = {**ASKED, 'S5a.b/Common/1': {**ASKED['S5a.b/Common/1'], 'ids': ['fair', 'edge', 'closed']}}
         self.assertTrue(script.every_rule_is_answerable(TABLES, broken))
 
+    def test_the_scorer_lists_every_defining_belief_that_is_not_supported(self):
+        catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))['rules']
+        core = {p: {r['family'] for r in rules.values() if r['role'] == 'Core'} for p, rules in catalog.items()}
+        empty = cases3.score({})
+        for p, families in core.items():
+            if p == 'AUTH.RAC':
+                continue   # a finding, with no beliefs
+            self.assertTrue(families and all(any(r['support'] for r in catalog[p].values() if r['family'] == f) for f in families), p)
+            self.assertEqual({catalog[p][k]['family'] for k in empty[p]['unsettled']}, families, p)
+        one = cases3.score({'S1.a/Common/1': 'denied'})['AUTH.PA']['unsettled']
+        self.assertEqual(one, ['PA.2'])
+
+    def test_radicalism_and_the_radical_right_are_read_from_their_beliefs(self):
+        grade = lambda p, a: cases3.score(a)[p]['grade']
+        root = {'PH-04/Common/2': 'replace', 'PH-07/D07k/continuity': 'd', 'PH-06/Common/1': 'new', 'PH-07/Common/1': 'reform', 'PH-05/Common/2': 'reform'}
+        self.assertEqual(grade('OUT.09', root), 'full')
+        # One stray "replace" is not enough, and someone who would rather improve the system is not a radical.
+        self.assertIn(grade('OUT.09', {'PH-04/Common/2': 'replace'}), ('shared', 'hidden'))
+        self.assertIn(grade('OUT.09', {**root, 'PH-07/D07k/continuity': 'a'}), ('shared', 'hidden'))
+        self.assertEqual(grade('OUT.09', {**root, 'PH-07/D07k/continuity': 'n'}), 'qualified')
+        right = {'BE-07/Common/1': 'c', 'BE-08/Common/1': 'broad', 'BE-18/Repair/LargeMigration': 'a', 'S3.e/Common/1': 'a', 'SO-08/D07b/general': 'harsher',
+                 'G6.a/Common/1': 'a', 'G6.a/Common/3': 'a', 'G6.c/D07e/will': 'a', 'S5a.a/Common/1': 'open', 'S5a.c/Common/1': 'transfer', 'BE-17/Common/1': 'sd'}
+        self.assertEqual(grade('SOC.03', right), 'full')
+        # A fascist rejects elections. A mainstream conservative does not set ordinary people against a corrupt elite.
+        self.assertIn(grade('SOC.03', {**right, 'S5a.a/Common/1': 'monopoly', 'S5a.c/Common/1': 'block'}), ('shared', 'hidden'))
+        self.assertIn(grade('SOC.03', {**right, 'G6.a/Common/1': 'd', 'G6.a/Common/3': 'd'}), ('shared', 'hidden'))
+        for answers in (root, right):
+            self.assertTrue(all(slot in BANK and set(codes) <= set(BANK[slot]['ids']) for r in cases3.scorer().__globals__['rebuilt'].RULES.values()
+                                for rule in r.values() for side in rule[2:4] for line in side for slot, codes in line))
+
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 771)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 785)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):
@@ -152,9 +182,9 @@ class Sources(unittest.TestCase):
     def test_one_new_belief_can_be_switched_off(self):
         script = build_script()
         known = script.beliefs()
-        self.assertEqual(len(known), 25)
+        self.assertEqual(len(known), 29)
         self.assertTrue(all(b['on'] and b['sources'] for b in known.values()))
-        self.assertEqual({k for k, b in known.items() if b['mark'] != 'sourced'}, {'ECON.03.mixed-goal', 'ECON.04.outcomes'})
+        self.assertEqual({k for k, b in known.items() if b['mark'] != 'sourced'}, {'ECON.03.mixed-goal', 'ECON.04.outcomes', 'FAS.17'})
         script.beliefs = lambda: {**known, 'REST.enough': {**known['REST.enough'], 'on': False}}
         with tempfile.TemporaryDirectory() as folder:
             script.build(Path(folder) / 'one_off')
@@ -168,7 +198,7 @@ class Sources(unittest.TestCase):
         from ._frozen._model import TABLES as OLD
         self.assertEqual(set(TABLES['candidate.P']), set(OLD['candidate.P']))
         new = {r for p, ids in TABLES['candidate.P'].items() for r in set(ids) - set(OLD['candidate.P'][p])}
-        self.assertEqual(len(new), 25)
+        self.assertEqual(len(new), 29)
         self.assertEqual({TABLES['rc3.base'][r]['role'] for r in new}, {'Typical'})
 
 

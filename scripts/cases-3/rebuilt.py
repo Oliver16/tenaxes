@@ -1,0 +1,115 @@
+"""Radicalism and the Populist radical right, scored like any other profile: by beliefs, each read from named answers.
+
+The older checks could give either one a narrow finding at most. Radicalism came from any single "replace" answer.
+The Populist radical right asked whether only the native-born may live here, which is stricter than what such parties say.
+Each belief below rests on the sources named beside it. They are the ones the published descriptions cite.
+"""
+from ._model import TABLES
+
+A, D = ('a', 'sa'), ('d', 'sd')
+MARX = {'author': 'Karl Marx', 'title': 'Introduction to A Contribution to the Critique of Hegel’s Philosophy of Right', 'year': 1844,
+        'url': 'https://www.marxists.org/archive/marx/works/1843/critique-hpr/intro.htm'}
+OXFORD = {'author': 'Oxford reference entry, via Encyclopedia.com', 'title': 'Radicalism',
+          'url': 'https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/radicalism'}
+GALE = {'author': 'Gale, via Encyclopedia.com', 'title': 'Radicalism', 'year': 2018,
+        'url': 'https://www.encyclopedia.com/philosophy-and-religion/philosophy/philosophy-terms-and-concepts/radicalism'}
+NATIVE = {'author': 'Cas Mudde', 'title': 'Putting Our Own People First, Foreign Policy', 'year': 2019,
+          'url': 'https://foreignpolicy.com/2019/09/29/putting-our-own-people-first-nativism-us-vs-them-far-right-parties-lega-fpo-kkk-europe-usa/'}
+LEFT_RIGHT = {'author': 'Cas Mudde', 'title': 'Populism in Europe: An Illiberal Democratic Response to Undemocratic Liberalism',
+              'year': 2020, 'url': 'https://www.cambridge.org/core/product/C624D1A36A8737434085C127BE310016/core-reader'}
+AFD = {'author': 'Alternative für Deutschland', 'title': 'Manifesto for Germany (English version)', 'year': 2016,
+       'url': 'https://www.afd.de/wp-content/uploads/2017/04/2017-04-12_afd-grundsatzprogramm-englisch_web.pdf'}
+
+# profile -> belief -> role, claim, support, oppose, sources. Support and oppose: any one line, and every answer in it.
+RULES = {
+    'OUT.09': {
+        'RAD.1': ('Core', 'At least one of the country’s basic systems, the economy or the government, should be replaced for good.',
+                  [[('PH-04/Common/2', ('replace',))], [('PH-05/Common/2', ('replace',))]],
+                  [[('PH-04/Common/2', ('as_is', 'keep', 'deep')), ('PH-05/Common/2', ('keep', 'reform'))]], [OXFORD, GALE]),
+        'RAD.2': ('Core', 'Improving the system we have does not reach the root of the problem.',
+                  [[('PH-07/D07k/continuity', D)]], [[('PH-07/D07k/continuity', A)]], [MARX]),
+        'RAD.3': ('Core', 'The change should reach beyond one system, into both of them or into how people live together.',
+                  [[('PH-04/Common/2', ('replace',)), ('PH-05/Common/2', ('replace',))], [('PH-07/Common/1', ('replace',))], [('PH-06/Common/1', ('new', 'restore'))]],
+                  [[('PH-06/Common/1', ('build', 'recover')), ('PH-07/Common/1', ('unchanged', 'reform')), ('PH-04/Common/2', ('as_is', 'keep', 'deep'))],
+                   [('PH-06/Common/1', ('build', 'recover')), ('PH-07/Common/1', ('unchanged', 'reform')), ('PH-05/Common/2', ('keep', 'reform'))]], [MARX, OXFORD]),
+    },
+    'SOC.03': {
+        'PRR.1': ('Core', 'The country should take in fewer people and be free to turn anyone away.',
+                  [[('BE-07/Common/1', ('c',)), ('BE-08/Common/1', ('broad',))]], [[('BE-07/Common/1', ('a',))], [('BE-08/Common/1', ('none', 'open'))]], [NATIVE, AFD]),
+        'PRR.2': ('Core', 'People or ideas from abroad can threaten the nation itself.',
+                  [[('BE-18/Repair/LargeMigration', A)], [('BE-18/Common/1', A)], [('BE-18/Common/2', A)]],
+                  [[('BE-18/Repair/LargeMigration', D)]], [NATIVE]),
+        'PRR.3': ('Core', 'Order needs firm policing and tougher sentences.',
+                  [[('S3.e/Common/1', A), ('SO-08/D07b/general', ('harsher',))]], [[('S3.e/Common/1', D)], [('SO-08/D07b/general', ('milder',))]], [NATIVE, AFD]),
+        'PRR.4': ('Core', 'A corrupt elite stands against ordinary, decent people.',
+                  [[('G6.a/Common/1', A), ('G6.a/Common/3', A)]], [[('G6.a/Common/1', D)], [('G6.a/Common/3', D)]], [LEFT_RIGHT, AFD]),
+        'PRR.5': ('Core', 'Officials should do what most ordinary people want.',
+                  [[('G6.c/D07e/will', A)], [('G6.c/Common/1', ('binding', 'limited')), ('G6.a/Common/2', A)]],
+                  [[('G6.c/D07e/will', D)], [('G6.c/Common/1', ('judgment',))]], [LEFT_RIGHT, AFD]),
+        'PRR.6': ('Core', 'Rival parties may run, and the winners of an election take office.',
+                  [[('S5a.a/Common/1', ('open', 'restricted')), ('S5a.c/Common/1', ('transfer',))]],
+                  [[('S5a.a/Common/1', ('monopoly',))], [('S5a.c/Common/1', ('block', 'veto'))]], [LEFT_RIGHT]),
+        'PRR.7': ('Typical', 'Newcomers should give up the customs that set them apart.',
+                  [[('BE-15/Common/1', ('assimilation',))]], [[('BE-15/Common/1', ('accommodation',))]], [NATIVE, AFD]),
+    },
+}
+
+
+def holds(answers, slot, codes):
+    value = answers.get(slot)
+    return bool(set(value) & set(codes)) if isinstance(value, list) else value in codes
+
+
+def read(rule, answers):
+    """Supported (1), opposed (-1), both (0) or open (None), and the answers that say so."""
+    hits = [[s for line in side if all(holds(answers, *x) for x in line) for s, _ in line] for side in (rule[2], rule[3])]
+    return (None if not any(hits) else 0 if all(hits) else 1 if hits[0] else -1), hits
+
+
+def score(profile, answers):
+    """All defining beliefs supported is a full match, and one left open a qualified one. An opposed one rules a match out."""
+    blank = lambda: dict(Core=None, Typical=None, conflicts=[], evidence=[])
+    row = dict(**blank(), fields={}, kind='profile', boundarySlots=[], missing=[], publishable=False, direct=[], weak=[], source=[],
+               superseded=[], scope=[], paired=False, split=dict(support=[], oppose=[]))
+    core = {}
+    for name, rule in RULES[profile].items():
+        value, hits = read(rule, answers)
+        fields = {s: row['fields'].setdefault(TABLES['build.Q'][s]['field'], blank()) for side in (rule[2], rule[3]) for line in side for s, _ in line}
+        for sign, slots in zip((1, -1), hits):
+            for slot in sorted(set(slots)):
+                item = dict(claim=name, slot=slot, role=rule[0], weight=round(1 / len(set(slots)), 4), value=100.0 * sign)
+                row['evidence'].append(item)
+                fields[slot]['evidence'].append(item)
+                if sign < 0:
+                    fields[slot]['conflicts'].append(name)
+        if hits[1]:
+            row['conflicts'].append(name)
+        if rule[0] == 'Core':
+            core[name] = value
+            for side, found in zip(('support', 'oppose'), hits):
+                if found:
+                    row['split'][side].append(name)
+    for part in (row, *row['fields'].values()):
+        for role in ('Core', 'Typical'):
+            items = [e for e in part['evidence'] if e['role'] == role]
+            if items:
+                part[role] = round(sum(e['value'] * e['weight'] for e in items) / sum(e['weight'] for e in items), 1)
+    yes, no = [k for k, v in core.items() if v == 1], [k for k, v in core.items() if v in (0, -1)]
+    left = [k for k in core if k not in yes + no]
+    grade = 'hidden' if len([k for k in no if core[k] == -1]) >= len(yes) else 'shared'
+    if not no and len(left) < 2 and len(yes) > 1:
+        grade = 'qualified' if left else 'full'
+    policy = ''   # the matching step names the open belief
+    row['unsettled'] = [k for k in core if core[k] != 1]
+    row.update(grade=grade, baseline=grade, policy=policy, missing=left if grade == 'qualified' else [], possible=len(core), observed=len(yes + no),
+               eligible=grade in ('full', 'qualified'), publishable=grade == 'full', review=bool(policy or row['conflicts']),
+               display='balance' if grade == 'full' else 'position' if yes or no else 'insufficient')
+    return row
+
+
+def rules(profile):
+    """The published form, as the other profiles have it."""
+    side = lambda lines: [[[s, sorted(codes)] for s, codes in line] for line in lines]
+    return {k: {'family': k, 'claim': r[1], 'role': r[0], 'quality': 'full', 'tentative': False, 'support': side(r[2]), 'oppose': side(r[3]), 'cases': [],
+                'source': 'sourced', 'cites': [{**s, 'extract': True} for s in r[4]]}
+            for k, r in RULES[profile].items()}

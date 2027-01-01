@@ -25,7 +25,7 @@ def revise_k(p,a,keys,ids):
  if p=='CULT.04':
   bind('CULT.04.477','BE-06/D07k/own-nation=agree','BE-06/D07k/own-nation=disagree')
  if p=='SOC.02':
-  bind('SOC.02.246','CU-04/D07k/public-reasons=agree AND C3a.a/Repair/OfficialGrounds=disagree AND C3a.a/Common/1=agree','CU-04/D07k/public-reasons=disagree OR C3a.a/Repair/OfficialGrounds=agree')
+  bind('SOC.02.246','CU-04/D07k/public-reasons=agree AND C3a.a/Repair/OfficialGrounds=disagree','CU-04/D07k/public-reasons=disagree OR C3a.a/Repair/OfficialGrounds=agree')
  if p=='AUTH.REP':
   bind('REP.6','S5b.f/D07k/challenge=agree AND S5b.f/Common/1=accessible','S5b.f/D07k/challenge=disagree OR S5b.f/Common/1=none')
 

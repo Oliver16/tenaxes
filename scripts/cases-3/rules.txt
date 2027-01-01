@@ -104,8 +104,8 @@ ECON.10.926 | leave-the-plan | Free agreement means a commune may leave.
 + EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=free
 - EC-08/Repair/main-endpoint-mechanism=market|plan OR EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=bound
 
-ECON.06.745 | leave-the-plan | A common plan binds its members. "Free to leave" leaves the claim open, because Marx also speaks of a free association.
-+ EC-08/Repair/main-endpoint-mechanism=plan OR EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=bound
+ECON.06.745 | every defining belief | Marx writes of a common plan and of free association. Either one is his.
++ EC-08/Repair/main-endpoint-mechanism=plan|association
 - EC-08/Repair/main-endpoint-mechanism=market
 
 ECON.02.564 | school-voucher | The claim already says the state "may fund basic schooling". "No" is not opposition: a classical liberal may want no public money in schools at all.
@@ -412,8 +412,8 @@ ECON.04.654 | 11 what next for the mixed economy | Contradictory: a mixed econom
 + EC-01/Common/1/Detail=investor|mixed|private_mix OR NEW/mixed-next=keep
 - EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop AND EC-01/Common/1=disagree
 
-RL.3 | 12 who owns the cleared farm | Two answers together: work makes it yours (card 45), and it is yours outright (here). "Outright" alone is not support, because most people will say it.
-+ EC-06/Common/2=none OR EC-06/Common/2=use AND NEW/farm-land=full
+RL.3 | 12 who owns the cleared farm | Two answers together: work makes it yours (card 45), and it is yours outright (here). "Outright" alone is not support, because most people will say it. Most libertarians accept a condition that enough be left for others (Stanford Encyclopedia, "Libertarianism", section 4), so that answer counts like work does.
++ EC-06/Common/2=none OR EC-06/Common/2=use|enough AND NEW/farm-land=full
 - EC-06/Common/2=equal OR NEW/farm-land=rent|share|common
 
 LL.2 | 12 who owns the cleared farm | Equal claims to land value.
@@ -485,9 +485,9 @@ REP.2 | 633 power never misused | "Free as long as it is not used" denies the be
 
 # ---- Approved cards in parts 1 to 3
 
-ECON.08.820 | 7, 9 | Common ownership is read from the answer that says so.
-+ EC-01/Explore/1=public AND EC-01/Common/1/Detail=common AND EC-01/Common/1=disagree
-- EC-01/Common/1/Detail=investor|working|private_mix OR EC-01/Explore/1=private_mix|worker_coop|community|mixed
+ECON.08.820 | every defining belief | Official doctrine put the last stage far off, so public ownership as the aim fits.
++ EC-01/Explore/1=public AND EC-01/Common/1/Detail=common|public AND EC-01/Common/1=ban
+- EC-01/Common/1/Detail=investor|private_mix|working OR EC-01/Explore/1=community|mixed|private_mix|worker_coop
 
 ECON.11.965 | 6, 7 | "No one owns it" now counts as common title.
 + EC-01/Common/1/Detail=common|community AND EC-01/Common/1/Preference=worker_coop OR EC-01/Common/1/Detail=worker_coop AND EC-01/Common/1/Preference=common|community
@@ -549,8 +549,8 @@ ECON.19.1257 | 31, 33 | Who comes first decides who keeps the profit.
 + EC-04/Common/1=2 AND EC-04/Common/1=3
 - EC-04/Common/1=6 OR EC-04/D07b/main-recipient=workers|public|none
 
-ECON.05.706 | 33 | "In place of private investor returns" needs the investor answer too.
-+ EC-04/D07b/main-recipient=workers|public AND EC-01/Common/1=disagree
+ECON.05.706 | 33 | "In place of private investor returns" needs the investor answer too. Round four: no ban is asked for, since David Schweickart keeps a sector of investor-owned firms. Who gets most of the profit already says it.
++ EC-04/D07b/main-recipient=public|workers
 - EC-04/D07b/main-recipient=owners|none
 
 ECON.07.778 | 32, 34; lending-at-cost | Reads income from ownership, not interest alone.
@@ -633,9 +633,9 @@ OUT.03.325 | 124 | Reads the abusive labor or pollution answer.
 + EC-18/Common/1=abusive AND BE-04/Common/2=agree
 - EC-18/Common/1=open
 
-ECON.01.531 | 134 | Nobody needing a wage is not "wages are normal".
-+ EC-22/Common/1=normal
-- EC-22/Common/1=alternative|none_needed|end
+ECON.01.531 | every defining belief | Hiring for wages and keeping the profit is what the sources name. “It should come down to people’s free choices” left it open.
++ EC-22/Common/1=normal OR EC-21/Common/1=fair
+- EC-22/Common/1=alternative|end|none_needed OR EC-21/Common/1=inherent
 
 ECON.02.575 | 134 | The same.
 + EC-22/Common/1=normal
@@ -657,9 +657,9 @@ ECON.09.889 | 134 | Ending wage work altogether is not the distributist aim.
 + EC-22/Common/1=alternative|none_needed
 - EC-22/Common/1=normal
 
-ECON.06.747 | 64, 66 | Pay from ownership during the change is what this tradition rejects.
-+ EC-09/D07b/main-basis=need AND EC-09/Clarify/2=1
-- EC-09/D07b/main-basis=work|market|market_labor OR EC-09/Clarify/2=2
+ECON.06.747 | every defining belief | Sharing by need is the belief. How people are paid on the way there is a second one.
++ EC-09/D07b/main-basis=need
+- EC-09/D07b/main-basis=market|market_labor|work OR EC-09/Clarify/2=2
 
 ECON.07.782 | 64 | The same.
 + EC-09/Clarify/2=1 AND EC-09/Repair/need-endpoint-scope=primary|all
@@ -673,9 +673,9 @@ ECON.12.1016 | 66 | Market earnings from your own work are equal exchange. "Most
 + EC-09/D07b/main-basis=market_labor
 - EC-09/D07b/main-basis=need|equal
 
-ECON.11.972 | 66 | Supported by work only.
+ECON.11.972 | 66 | Supported by work only. Round four: James Guillaume lets each community choose its own way of paying, and sharing by need may come later, so "by need" leaves this open and no longer counts against it.
 + EC-09/D07b/main-basis=work
-- EC-09/D07b/main-basis=market|market_labor|need|equal
+- EC-09/D07b/main-basis=market|market_labor|equal
 
 ECON.05.711 | 66 | Market earnings from work, with a public share of profit.
 + EC-09/D07b/main-basis=market_labor AND EC-04/Common/1=4
@@ -725,8 +725,8 @@ MIN.7 | 77, 78 | A tick for nonprofits counts only beside a protection-only stat
 + EC-11/Common/2=3 AND S1.f/Common/1=protection_only OR EC-11/Common/3=3 AND S1.f/Common/1=protection_only
 - EC-11/Common/2=4 AND EC-11/Common/3=4
 
-ECON.17.1199 | 77, 83 | Reads the question that asks exactly this claim.
-+ EC-11/D08b/health=both
+ECON.17.1199 | 77, 83 | Reads the question that asks exactly this claim. Round four: the older rule asked for nonprofit partners as well, so the question on who should deliver care counts again.
++ EC-11/D08b/health=both AND EC-11/Common/2=3
 - EC-11/D08b/health=neither|oppose
 
 ECON.03.608 | 88 | Safety rules set before harm are public rules.
@@ -949,8 +949,8 @@ CULT.01.316 | 225 | Keeping institutions as they are is no less conservative tha
 + PH-07/Common/1=reform|unchanged
 - PH-07/Common/1=replace
 
-CULT.02.379 | 225 | The same.
-+ PH-07/Common/1=reform
+CULT.02.379 | every defining belief | Keeping families, churches and schools as they are is keeping them.
++ PH-07/Common/1=reform|unchanged
 - PH-07/Common/1=replace
 
 CULT.03.428 | 225, 231 | Reads the question that asks this claim.
@@ -961,12 +961,12 @@ ECON.08.841 | 615, 616 | Open elections with a transfer of power rule out a part
 + S5a.e/Common/1=monopoly|privilege
 - S5a.e/Common/1=none|persuasion OR S5a.e/Explore/1=persuasion OR S5a.a/Common/1=open AND S5a.c/Common/1=transfer
 
-CULT.05.534 | 249 | Valuing a tie is not rejecting it.
-+ BE-05/Common/1=central
+CULT.05.534 | every defining belief | Renan asks for a wish to go on living together. “A tie I value among others” is that.
++ BE-05/Common/1=central|valued
 - BE-05/Common/1=none
 
-CULT.07.617 | 249 | The same.
-+ BE-05/Common/1=central
+CULT.07.617 | every defining belief | “Central and valuable”: a tie a person values supports it too.
++ BE-05/Common/1=central|valued
 - BE-05/Common/1=none
 
 CULT.01.326 | 249 | The same.
@@ -989,8 +989,8 @@ CULT.06.577 | 252, 257 | Reads self-rule for your own nation.
 + BE-06/D07k/own-nation=agree
 - BE-06/Common/1=none OR BE-06/D07k/own-nation=disagree
 
-CULT.07.620 | 252, 256 | Reads "every nation alike".
-+ BE-06/D07b/every-nation=agree
+CULT.07.620 | every defining belief | Self-rule for every nation does not have to mean a state of its own for each.
++ BE-06/D07b/every-nation=agree OR BE-06/Common/1=statehood|unspecified
 - BE-06/Common/1=none
 
 CULT.10.736 | 252 | Outright independence is not a multicultural claim.
@@ -1170,8 +1170,8 @@ ECON.02.576 | 534, 536, 551 | Limited means less than today. "A wide range of se
 + S1.a/Common/1=conditional|affirmed AND S1.c/Common/1=less|minimal AND S1.f/Common/1=protection_only|exceptions
 - S1.a/Common/1=denied OR S1.c/D08/state=no OR S1.f/Common/1=no_functions
 
-ECON.16.1175 | 534, 536 | The same.
-+ S1.c/Common/1=less|minimal
+ECON.16.1175 | every defining belief | A strong state that sets the rules can be as large as today’s.
++ S1.c/Common/1=less|minimal|same
 - S1.c/D08/state=no
 
 ECON.04.675 | 536 | Whether there is a government is now its own question.
@@ -1400,3 +1400,80 @@ OUT.05.395 | blind test | Care for later users is the harder half. Use that goes
 CULT.02.376 | 1, blind test | “Allow it, though I’d rather not see it” is permission, not a wish for investor ownership.
 + EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/1=allow|glad
 - EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop OR EC-01/Common/1=ban
+
+# ---- Round four: what the source check of the profile texts found
+
+SOC.02.246 | source check | Letting citizens argue from faith is a separate belief that a secular conservative can reject.
+= claim Public reasons are social and practical. The case does not rest on religion.
++ CU-04/D07k/public-reasons=agree AND C3a.a/Repair/OfficialGrounds=disagree
+- CU-04/D07k/public-reasons=disagree OR C3a.a/Repair/OfficialGrounds=agree
+
+FAS.17 NEW AUTH.FAS Typical partial | S6.c | Praise of struggle is central in Mussolini's text. Common among fascists, and never enough alone.
+= claim Violent struggle can make a nation stronger.
++ S6.c/Common/1=agree
+- S6.c/Common/1=disagree
+
+ECON.07.history NEW ECON.07 Typical partial | EC-23 | Marx's 1859 Preface makes economic relations the base on which politics, law and ideas rest.
+= claim Economic forces explain the major changes in history more than power or ideas do.
++ EC-23/Common/1=primary
+- EC-23/Common/1=secondary
+
+REP.private NEW AUTH.REP Typical partial | EC-05/D07g/private-power | Republicans hold that private groups can gain arbitrary power over others, and many want employers kept from dominating workers.
+= claim A few employers who control a town's jobs can make its workers less free.
++ EC-05/D07g/private-power=agree
+- EC-05/D07g/private-power=disagree
+
+LL.value NEW AUTH.LL Typical partial | EC-06/D08b/value | The value of a resource that no one made is owed to everyone in equal terms.
+= claim Whoever gets the only right to a natural resource owes its value to everyone, in equal shares.
++ EC-06/D08b/value=world|country
+- EC-06/D08b/value=user
+
+# ---- A full match needs every defining belief, so each has to be read from answers that a holder would give
+
+CULT.01.313 | every defining belief | Burke calls society a partnership of the living, the dead and the unborn. The older question asked about owing the people of Ireland help, which few holders would say.
++ CU-02/Common/1=binding|defeasible
+- CU-02/Common/1=none
+
+CULT.03.426 | every defining belief | Disraeli’s rich owe care to the poor of the same nation. The older question was about Ireland.
++ CU-10/Common/1=agree OR BE-01/Common/1=conditional AND BE-01/Common/1/Conditions=reciprocity
+- CU-10/Common/1=disagree
+
+CULT.04.484 | every defining belief | The movement’s statement puts nation and family first. The older question was about Ireland.
++ BE-05/Common/1=central|valued AND CU-04/Common/1=support
+- BE-05/Common/1=none OR CU-04/Common/1=oppose
+
+ECON.01.526 | every defining belief | What the market pays for work is market income. A box left empty is not a rejection.
++ EC-09/Common/1=2
+- EC-09/Repair/need-endpoint-scope=all|primary OR EC-09/Common/1=6
+
+ECON.04.652 | every defining belief | The aim is who owns most of the economy. No source asks for a ban on every investor-owned firm.
++ EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop
+- EC-01/Common/1/Detail=investor|private_mix|working
+
+ECON.07.775 | every defining belief | The Manifesto puts production in the hands of the whole nation. Public and community ownership fit it as well.
++ EC-01/Common/1=ban AND EC-01/Common/1/Detail=common|worker_coop|public|community
+- EC-01/Common/1/Detail=investor|private_mix|working OR EC-01/Common/1=allow|allow_not|glad
+
+ECON.11.968 | every defining belief | Guillaume joins the associations of one trade in a wider union.
++ EC-02/D07b/main-control=employees|unions
+- EC-02/Common/1=investors
+
+ECON.11.970 | every defining belief | Common land is the belief. Guillaume lets peasants keep their own plots, so that box is not needed.
++ EC-06/Common/1=4
+- EC-06/Common/1=1
+
+OUT.03.308 | every defining belief | “My main goal” is more than a joint goal, not less.
++ EN-06/Common/1=joint|central
+- EN-06/Common/1=minor
+
+SOC.01.177 | every defining belief | Separate prisons or locker rooms leave legal rights equal.
++ SO-03/Common/1=equal OR SO-03/Common/1=exceptions AND SO-03/Clarify/1=spaces!
+- SO-03/Common/1=different OR SO-03/Common/1=exceptions AND SO-03/Clarify/1=family
+
+SOC.04.373 | every defining belief | The same.
++ SO-03/Common/1=equal OR SO-03/Common/1=exceptions AND SO-03/Clarify/1=spaces!
+- SO-03/Common/1=different
+
+ECON.02.561 | every defining belief | What the market pays for work is market income. A box left empty is not a rejection.
++ EC-09/Common/1=2
+- EC-09/Common/1=6 OR EC-09/Repair/need-endpoint-scope=all|primary

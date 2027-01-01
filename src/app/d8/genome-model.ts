@@ -11,7 +11,6 @@ import { applicationPrompts } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
 import { resultQuestions } from './question-text'
 import cards3 from './cases-3-cards.json'
-import { widelyHeld } from './widely-held'
 import readingsJson from './genome-readings.json'
 
 type Case = { slot: string; map: Record<string, number | null> }
@@ -234,7 +233,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
   })
   const regionOf: Record<string, string> = {}
   spec.chromosomes.forEach(c => c.regions.forEach(r => r.bands.forEach(b => { regionOf[b] = r.id })))
-  const me01 = '01', wide = widelyHeld(catalog)
+  const me01 = '01'
   const D = {
     chars,
     chr: spec.chromosomes.map(c => ({ id: c.id, name: c.name, regions: c.regions.map(r => ({ id: r.id, name: r.name, bands: r.bands.map(b => index[b]) })) })),
@@ -242,7 +241,6 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
     rv: { [me01]: tensions(answers, bank, edition) },
     prof: Object.fromEntries(Object.entries(spec.profiles).map(([id, bands]) => [id, [...new Set(bands.map(b => regionOf[b]).filter(Boolean))]])),
     kind: spec.kinds,
-    ...(wide.length ? { wide } : {}),
   }
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,

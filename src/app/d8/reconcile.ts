@@ -10,13 +10,13 @@ import type { Answer, Answers } from '@/lib/d8/bank'
  * 'both': two qualified ones move as well.
  * 'any': every pair where both are at least qualified, so a full match moves beside a qualified one. */
 export type PairRule = 'full' | 'both' | 'any'
-export const PAIR_RULE: PairRule = 'full'
+export const PAIR_RULE: PairRule = 'both'
 
 type Row = { slot: string; codes: string[] }
 type Rule = { all: Row[]; note: string }
 /** An answer that a full match needs. */
 type Need = Rule & {
-  /** More than the profile's sources ask. Another answer then holds the match at qualified and never rules it out. */
+  /** A holder can answer otherwise. Another answer then holds the match at qualified and never rules it out. */
   strict?: boolean
 }
 /** What makes the survey ask a follow-up: these answers, or anything but them. */
@@ -39,13 +39,15 @@ export type Tables = {
   /** For each follow-up these tables read: any one of these groups opens it. */
   gates: Record<string, Gate[][]>
   incompatible: Pair[]
+  /** The published beliefs, so that a card can name the one that is still open and the question that would settle it. */
+  rules?: Record<string, Record<string, { claim?: string; family?: string; role?: string; support: [slot: string, codes: string[]][][] }>>
   mixes: [a: string, b: string, note: string][]
 }
-type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; rests?: string[]; evidence?: { slot?: string; role?: string; value?: number }[] }
+type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; rests?: string[]; unsettled?: string[]; evidence?: { slot?: string; role?: string; value?: number }[] }
 export type Against = { kind: 'conflict' | 'pair' | 'mix'; id: string; name: string; why: string; question: string }
 export type Conflict = {
   /** The first thing found. A limited profile that also disagrees with another keeps its limit here and names the other in `with`. */
-  kind: 'block' | 'limit' | 'confirm' | 'unanswered' | 'mix' | 'pair' | 'conflict'
+  kind: 'block' | 'limit' | 'confirm' | 'unanswered' | 'unsettled' | 'mix' | 'pair' | 'conflict'
   /** The person's answers this rests on, or the questions still open. */
   slots: string[]
   /** The other profiles, what each pair disagrees about and the question that settles it. */
@@ -122,6 +124,25 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
     waiting[id] = { conflict: { kind: 'unanswered', slots: undecided.map(row => row.slot) }, text: given
       ? `Your answer${plural ? 's' : ''} to ${plural ? 'questions' : 'a question'} that could decide this match ${plural ? 'do' : 'does'} not settle it for this view. So it stays qualified.`
       : `You have not answered ${plural ? 'some questions' : 'one question'} that could decide this match. Until you do, it stays qualified.` }
+  }
+  // A full match has every defining belief. One that is open, for whatever reason, holds the match at qualified.
+  const openBeliefs = (id: string) => {
+    const claims = at(id)?.unsettled ?? [], all = tables.rules?.[id] ?? {}
+    const toAsk = claims.flatMap(claim => {
+      const lines = all[claim]?.support ?? []
+      // The shortest way left to support it that the survey has not closed.
+      const ways = lines.map(line => line.filter(([slot, codes]) => !holds({ slot, codes })).map(([slot]) => slot)).filter(way => way.length)
+      return (ways.filter(way => !way.some(slot => closed(slot, v => v !== undefined))).sort((a, b) => a.length - b.length)[0] ?? ways[0] ?? [])
+    })
+    const names = claims.map(claim => `“${(all[claim]?.claim ?? '').replace(/\.$/, '')}”`)
+    return claims.length ? { slots: [...new Set(toAsk)], text: `Your answers do not settle ${claims.length > 1 ? `${claims.length} of its defining beliefs` : 'one of its defining beliefs'}: ${list(names)}. A full match needs every one of them.` } : undefined
+  }
+  for (const id of Object.keys(rows)) {
+    if (!shown(at(id)?.grade)) continue
+    const left = openBeliefs(id)
+    if (!left) continue
+    if (at(id)!.grade === 'qualified') mark(id, { kind: 'unsettled', slots: left.slots }, left.text)
+    else waiting[id] = { conflict: { kind: 'unsettled', slots: [...new Set([...left.slots, ...(waiting[id]?.conflict.slots ?? [])])] }, text: [left.text, waiting[id]?.text].filter(Boolean).join(' ') }
   }
   // 3. Contradictory pairs. Collect first, so the result does not depend on the order of the tables.
   const grades = Object.fromEntries(Object.keys(out).map(id => [id, tables.findings.includes(id) ? undefined : at(id)?.grade]))

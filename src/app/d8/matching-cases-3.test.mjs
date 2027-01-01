@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { reconcile, PAIR_RULE } from './reconcile.ts'
 import { cases3Tables as T, matchCases3 } from './matching-cases-3.ts'
+import { applicationTopics } from './application-readings.ts'
+import { cases3Notes, cutNotes } from './notes-cases-3.ts'
 import { presentProfiles } from './profile-presentation.ts'
 import { buildGenome } from './genome-model.ts'
 import { case2Questions } from '../../lib/d8/survey-questions.ts'
@@ -20,7 +22,7 @@ import sample from '../sample/example.json' with { type: 'json' }
 const Q = bank.questions, ids = Object.keys(catalog.names), rank = { hidden: 0, shared: 1, scoped: 2, conflict: 2.5, qualified: 3, full: 4 }
 const row = (grade = 'full') => ({ kind: 'profile', grade, policy: '', evidence: [], split: { support: ['x'], oppose: [] } })
 // The best grade the scorer can give. No test may hand a profile more than that. The flip test checks it against the scorer.
-const BEST = { 'AUTH.RAC': 'scoped', 'OUT.09': 'scoped', 'SOC.03': 'scoped' }
+const BEST = { 'AUTH.RAC': 'scoped' }
 /** What a full or a qualified match is shown as: a finding is never a match. */
 const shownAs = (id, grade = 'full') => T.findings.includes(id) && ['full', 'qualified'].includes(upTo(id, grade)) ? 'scoped' : upTo(id, grade)
 const ruled = id => T.findings.includes(id) ? 'hidden' : 'shared'
@@ -58,8 +60,8 @@ test('every table names only questions and answers the bank has', () => {
     }
   }
   for (const groups of Object.values(T.deciding)) for (const g of groups) for (const { slot, codes } of g) assert.ok(codes.length && codes.every(c => Q[slot].ids.includes(c)), slot)
-  assert.equal(T.incompatible.length, 343)
-  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 343)
+  assert.equal(T.incompatible.length, 346)
+  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 346)
   for (const [a, b, why, slots] of T.incompatible) {
     assert.ok(catalog.names[a] && catalog.names[b] && why && slots.length, a + b)
     for (const s of slots) assert.ok(Q[s], s)
@@ -72,12 +74,12 @@ test('neutral, skipped, unsure and missing answers, and an unticked box, never b
     assert.ok(!x.codes.some(c => ['n', 'neutral', 'other', 'skip', 'unsure', 'no_party'].includes(c)), x.slot)
   }
   for (const answers of [{}, Object.fromEntries(Object.keys(Q).map(s => [s, 'skip'])), Object.fromEntries(Object.keys(Q).map(s => [s, 'unsure']))]) {
-    const out = matchCases3(answers, all('qualified'))
+    const out = reconcile(answers, all('qualified'), { ...T, incompatible: [] })
     for (const id of ids) assert.ok(rank[out[id].grade] >= rank[shownAs(id, 'qualified')], id)
   }
   const agree = Object.fromEntries(Object.values(Q).filter(q => q.ids.includes('n')).map(q => [q.slot, 'n']))
-  const out = matchCases3(agree, all('qualified'))
-  // Two qualified matches that contradict each other both stay, so nothing moves here.
+  // Two qualified matches that contradict each other would both move, so the pairs are left out here.
+  const out = reconcile(agree, all('qualified'), { ...T, incompatible: [] })
   for (const id of ids) assert.equal(out[id].grade, shownAs(id, 'qualified'), id)
 })
 
@@ -119,6 +121,17 @@ test('a limit that needs several answers does not fire on one of them', () => {
   for (const id of ['AUTH.RD', 'AUTH.CD']) assert.equal(matchCases3({ ...ready(id), ...map }, only(id))[id].grade, 'full', id)
 })
 
+test('a full match has every defining belief, and the card names the one that is open', () => {
+  const core = Object.entries(catalog.rules['CULT.02']).filter(([, r]) => r.role === 'Core').map(([k]) => k), open = core.find(k => k === 'CULT.02.379')
+  const rows = { ...only('CULT.02'), 'CULT.02': { ...row(), unsettled: [open] } }, out = matchCases3(ready('CULT.02'), rows)['CULT.02']
+  assert.deepEqual([out.grade, out.conflict.kind, out.conflict.slots], ['qualified', 'unsettled', ['PH-07/Common/1']])
+  assert.match(out.policy, /does|do not settle one of its defining beliefs: “Keep and improve”/)
+  assert.equal(matchCases3(ready('CULT.02'), { ...rows, 'CULT.02': { ...row(), unsettled: [] } })['CULT.02'].grade, 'full')
+  // It still counts in a contradictory pair, so leaving a belief open never takes a profile out of a conflict.
+  const [a, b] = T.incompatible[0], tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
+  assert.equal(reconcile({}, { ...only(a, b), [a]: { ...row(), unsettled: [Object.keys(catalog.rules[a])[0]] } }, tables)[a].grade, 'conflict')
+})
+
 test('two contradictory full matches are both put in conflict, each naming the other and the deciding question', () => {
   assert.ok(T.incompatible.every(([a, b]) => shownAs(a) === 'full' && shownAs(b) === 'full'))
   for (const [a, b, why, slots] of T.incompatible) {
@@ -132,16 +145,16 @@ test('two contradictory full matches are both put in conflict, each naming the o
   }
 })
 
-test('beside a full match, a qualified one that contradicts it moves to "In conflict", and two qualified ones stay with a note', () => {
+test('beside a full match, a qualified one that contradicts it moves to "In conflict", and two qualified ones both move', () => {
   const [a, b] = T.incompatible[0], tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
   const out = reconcile({}, { ...only(a), [b]: row('qualified') }, tables)
   assert.deepEqual([out[a].grade, out[b].grade, out[b].conflict.with[0].id], ['full', 'conflict', a])
   const both = reconcile({}, { ...all('hidden'), [a]: row('qualified'), [b]: row('qualified') }, tables)
-  assert.deepEqual([both[a].grade, both[b].grade, both[a].conflict.kind], ['qualified', 'qualified', 'pair'])
+  assert.deepEqual([both[a].grade, both[b].grade, both[a].conflict.kind], ['conflict', 'conflict', 'conflict'])
 })
 
 test('the pair rule decides which contradictory pairs move, and only that', () => {
-  assert.equal(PAIR_RULE, 'full')
+  assert.equal(PAIR_RULE, 'both')
   const tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {}, mixes: [] }
   const want = {   // [first, second] -> [grades after] for each rule
     'full,full': { full: 'conflict,conflict', both: 'conflict,conflict', any: 'conflict,conflict' },
@@ -184,12 +197,9 @@ test('profiles that can be held together stay full, except the three named mixes
 })
 
 test('the older confirming answers still only qualify a match, and a full match needs an answer to its deciding questions', () => {
-  const sl = ready('AUTH.SL')
-  assert.equal(matchCases3(sl, only('AUTH.SL'))['AUTH.SL'].grade, 'full')
-  for (const slot of ['S1.e/D07i/public-duty', 'NEW/tenant-lawyer']) {
-    const one = matchCases3({ ...sl, [slot]: 'd' }, only('AUTH.SL'))['AUTH.SL']
-    assert.deepEqual([one.grade, one.conflict.kind], ['qualified', 'confirm'])
-  }
+  const sl = ready('AUTH.SL'), help = ['S1.e/D07i/public-duty', 'NEW/tenant-lawyer'], sl2 = answers => matchCases3({ ...sl, ...answers }, only('AUTH.SL'))['AUTH.SL'].grade
+  // Either one shows that a right needs the means to use it.
+  assert.deepEqual([sl2({}), sl2({ [help[0]]: 'd', [help[1]]: 'a' }), sl2({ [help[0]]: 'a', [help[1]]: 'd' }), sl2({ [help[0]]: 'd', [help[1]]: 'd' })], ['full', 'full', 'full', 'qualified'])
   for (const [id, groups] of Object.entries(T.deciding)) {
     const full = ready(id)
     assert.equal(matchCases3(full, only(id))[id].grade, shownAs(id), id)
@@ -275,18 +285,20 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles and adds 25 typical beliefs, each with sources to cite', () => {
+test('the cases-3 catalog has the same profiles and adds 29 typical beliefs, and two are rebuilt, each with sources to cite', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
-  const added = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.role))
-  assert.deepEqual([added.length, new Set(added)], [25, new Set(['Typical'])])
+  const rebuilt = ['OUT.09', 'SOC.03']
+  for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.role === 'Core').length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
+  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.role))
+  assert.deepEqual([added.length, new Set(added)], [29, new Set(['Typical'])])
   const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
   assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && x.cites.length && x.cites.every(c => c.title && /^https:/.test(c.url))))
 })
 
 // ---- the reading list
 const bands = readings.bands, visible = readings.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
-test('432 visible positions, each on a real question with a place for every answer', () => {
-  assert.equal(visible.length, 432); assert.equal(new Set(visible).size, 432)
+test('446 visible positions, each on a real question with a place for every answer', () => {
+  assert.equal(visible.length, 446); assert.equal(new Set(visible).size, 446)
   const before = released.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
   assert.deepEqual(visible.filter(b => before.includes(b)), before)
   for (const [id, b] of Object.entries(bands)) {
@@ -316,9 +328,9 @@ test('every tension reads real answers and has a position to show it on', () => 
       assert.ok(codes.length && codes.every(c => Q[slot]?.ids.includes(c)), `${p.id} ${slot}`)
       assert.ok(visible.includes(home(band)), `${p.id} ${band}`)
     }
-    assert.ok(p.note && !/\bn\b|neutral/.test([...p.lc, ...p.rc].join(' ')), p.id)
+    assert.ok(p.note && !/\bn\b|\bneutral\b/.test([...p.lc, ...p.rc].join(' ')), p.id)
   }
-  assert.deepEqual([readings.cases.length, readings.prompts.length], [31, 174])
+  assert.deepEqual([readings.cases.length, readings.prompts.length], [31, 191])
   assert.deepEqual([readings.first, readings.order], [10, ['paired cases', 'principle and case', 'scope check', 'trade-off']])
 })
 
@@ -373,4 +385,12 @@ test('every question feeds a rule, a position or a tension, apart from the liste
     ...readings.cases.flatMap(c => [c.p, c.c]), ...readings.prompts.flatMap(p => [p.l, p.r]),
   ])
   assert.deepEqual(Object.keys(Q).filter(slot => !read.has(slot)).sort(), [...unread.slots].sort())
+  // Those still give the person a private sentence, so no question feeds nothing.
+  for (const slot of unread.slots) assert.ok(cases3Notes[slot] || applicationTopics[slot] && !cutNotes.includes(slot), slot)
+})
+
+test('a match that turns on few questions is still a match, and says which answers it rests on', () => {
+  const answers = { 'PH-01/Common/1': 'core', 'SO-12/Common/2': 'a' }
+  const out = matchCases3(answers, { ...only('OUT.12'), 'OUT.12': { ...row(), evidence: [{ slot: 'PH-01/Common/1', role: 'Core', value: 1 }] } })['OUT.12']
+  assert.deepEqual([out.grade, out.rests], ['full', ['PH-01/Common/1', 'SO-12/Common/2']])
 })

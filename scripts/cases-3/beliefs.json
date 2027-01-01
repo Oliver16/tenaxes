@@ -781,5 +781,74 @@
     "supports": "part"
    }
   ]
+ },
+ "FAS.17": {
+  "on": true,
+  "mark": "provisional",
+  "sources": [
+   {
+    "author": "Benito Mussolini",
+    "title": "What Is Fascism (Fordham Sourcebook excerpt)",
+    "year": "1932",
+    "url": "https://sourcebooks.fordham.edu/mod/mussolini-fascism.asp",
+    "locator": "passage on pacifism, war and struggle, as recorded when the profile text was sourced. The page could not be opened again in round four",
+    "read_as": "extract",
+    "supports": "for"
+   },
+   {
+    "author": "C-REX, University of Oslo",
+    "title": "What is fascism?",
+    "year": "n.d.",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html",
+    "locator": "on violence and mobilization, as recorded when the profile text was sourced",
+    "read_as": "extract",
+    "supports": "for"
+   }
+  ]
+ },
+ "ECON.07.history": {
+  "on": true,
+  "mark": "sourced",
+  "sources": [
+   {
+    "author": "Karl Marx",
+    "title": "Preface to A Contribution to the Critique of Political Economy",
+    "year": "1859",
+    "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/preface.htm",
+    "locator": "the paragraph on relations of production as the base of society",
+    "read_as": "extract",
+    "supports": "for"
+   }
+  ]
+ },
+ "REP.private": {
+  "on": true,
+  "mark": "sourced",
+  "sources": [
+   {
+    "author": "Frank Lovett",
+    "title": "Republicanism, Stanford Encyclopedia of Philosophy",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/republicanism/",
+    "locator": "sections 1.2 and 4.1, on private power and employers. It does not name a few firms controlling a town",
+    "read_as": "extract",
+    "supports": "part"
+   }
+  ]
+ },
+ "LL.value": {
+  "on": true,
+  "mark": "sourced",
+  "sources": [
+   {
+    "author": "Bas van der Vossen and Billy Christmas",
+    "title": "Libertarianism, Stanford Encyclopedia of Philosophy",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/libertarianism/",
+    "locator": "introduction and section 4, on equal shares in natural resources and payment to others",
+    "read_as": "extract",
+    "supports": "for"
+   }
+  ]
  }
 }
