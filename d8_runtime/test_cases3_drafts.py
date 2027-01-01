@@ -4,6 +4,7 @@ Each test works in a copy of the files the script needs."""
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -37,6 +38,13 @@ class Drafts(unittest.TestCase):
         for part in ('tsconfig.json', 'package.json'):
             shutil.copy(ROOT / part, self.root / part)
         os.symlink((ROOT / 'node_modules').resolve(), self.root / 'node_modules')
+        # The tool edits only an unreleased edition. These tests are about how it edits, so the copy is put back to
+        # unreleased when the repository has released cases-3. One test below releases it and expects a refusal.
+        registry = self.root / 'src/lib/d8/editions.ts'
+        text = registry.read_text(encoding='utf-8')
+        opened = re.sub(r'(const cases3: Edition = \{.*?\breleased: )\w+', r'\1false', text, count=1, flags=re.S)
+        self.assertRegex(opened, r'const cases3: Edition = \{[^}]*\breleased: false')
+        registry.write_text(opened, encoding='utf-8')
         self.before = self.files()
 
     def files(self):
@@ -83,7 +91,10 @@ class Drafts(unittest.TestCase):
 
     def test_it_refuses_everything_once_the_edition_is_released(self):
         registry = self.root / 'src/lib/d8/editions.ts'
-        registry.write_text(registry.read_text(encoding='utf-8').replace('released: preview', 'released: true'), encoding='utf-8')
+        text = registry.read_text(encoding='utf-8')
+        closed = re.sub(r'(const cases3: Edition = \{.*?\breleased: )\w+', r'\1true', text, count=1, flags=re.S)
+        self.assertNotEqual(closed, text)
+        registry.write_text(closed, encoding='utf-8')
         self.before = self.files()
         self.refused([draft('S5a.a/Common/1', prompt='Who may run?')], 'is released')
 
