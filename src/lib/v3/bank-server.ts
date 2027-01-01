@@ -27,19 +27,3 @@ export async function loadBank(edition?: number) {
   const row = await published(edition)
   return row && activeBank(row.content, row.edition)
 }
-export async function editorState(): Promise<EditorState> {
-  const { data, error } = await db
-    .from(editions)
-    .select(fields)
-    .order('edition', { ascending: false })
-    .limit(2)
-  if (error || !data?.length) throw Error('Cannot load survey versions')
-  const live = data.find((row) => row.published_at)
-  if (!live) throw Error('Missing published bank')
-  const draft = data.find((row) => !row.published_at)
-  return {
-    live: { ...live, content: live.edition === 1 ? launch : contentSchema.parse(live.content) },
-    draft: draft ? { ...draft, content: contentSchema.parse(draft.content) } : null,
-    history: await editionList(),
-  } as EditorState
-}

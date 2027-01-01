@@ -36,7 +36,7 @@ mock.module(new URL('lib/supabase-admin.ts', src), { namedExports: { supabaseAdm
   return q
 } } } })
 mock.module('next/navigation', { namedExports: { notFound: () => { throw Error('NOT FOUND') } } })
-const views = ['ProfileList', 'ProfilePage', 'PairPage', 'QuestionPage', 'DraftList']
+const views = ['QuestionLibrary', 'ProfileList', 'ProfilePage', 'PairPage', 'QuestionPage', 'DraftList']
 for (const name of views) mock.module(new URL('components/admin/matching/' + name + '.tsx', src), { namedExports: { [name]: () => null } })
 
 const drafts = await load('./route.ts'), exported = await load('./export/route.ts'), matching = await load('../matching/route.ts')
@@ -53,7 +53,7 @@ test('every new route refuses anyone who is not an administrator, before it read
       assert.equal((await get(query)).status, status, query)
     assert.equal((await drafts.GET()).status, status)
     assert.equal((await post(question({ prompt: 'Changed?' }))).status, status)
-    assert.equal((await post({ action: 'status', id: randomUUID(), token: randomUUID(), status: 'approved' })).status, status)
+    for (const to of ['approved', 'rejected', 'applied', 'draft']) assert.equal((await post({ action: 'status', id: randomUUID(), token: randomUUID(), status: to })).status, status, to)
     assert.equal((await exported.GET()).status, status)
   }
   assert.equal(touched, 0)
@@ -61,7 +61,7 @@ test('every new route refuses anyone who is not an administrator, before it read
 
 test('every new page refuses anyone who is not an administrator', async () => {
   const pages = [
-    ['profiles/page.tsx', {}], ['drafts/page.tsx', {}], ['profiles/[id]/page.tsx', { id: 'AUTH.CL' }],
+    ['questions/page.tsx', {}], ['profiles/page.tsx', {}], ['drafts/page.tsx', {}], ['profiles/[id]/page.tsx', { id: 'AUTH.CL' }],
     ['profiles/[id]/[other]/page.tsx', { id: 'AUTH.CL', other: 'AUTH.ABS' }], ['questions/bank/[...slot]/page.tsx', { slot: ['S5a.a', 'Common', '1'] }],
   ]
   for (const [path, params] of pages) {
@@ -71,7 +71,7 @@ test('every new page refuses anyone who is not an administrator', async () => {
     assert.ok(await Page({ params }), path)
   }
   // A page added later has to ask as well.
-  for (const folder of ['profiles', 'drafts', 'questions/bank'])
+  for (const folder of ['profiles', 'drafts', 'questions'])
     for (const file of readdirSync(new URL('app/admin/' + folder, src), { recursive: true }).filter(f => f.endsWith('page.tsx')))
       assert.match(readFileSync(new URL('app/admin/' + folder + '/' + file.replaceAll('[', '%5B').replaceAll(']', '%5D'), src), 'utf8'), /if \(\(await requireAdmin\(\)\)\.response\) notFound\(\)/, file)
 })
@@ -105,6 +105,16 @@ test('a draft is stored, and the survey files it was written from do not move', 
   assert.equal((await post(question({ prompt: 'Again' }))).status, 409, 'one open draft for each question')
   assert.deepEqual(rows[0].base, map.questionValue(slot))
   assert.equal(JSON.stringify([map.questionView(slot), map.profileView('AUTH.CL')]), before)
+})
+
+test('only an administrator can approve, reject, mark applied or export a draft that exists', async () => {
+  const held = structuredClone(rows)
+  for (status of [401, 403]) {
+    for (const to of ['approved', 'rejected', 'applied']) assert.equal((await post({ action: 'status', id: rows[0].id, token: rows[0].token, status: to })).status, status, to)
+    assert.equal((await exported.GET()).status, status)
+  }
+  status = 200
+  assert.deepEqual(rows, held)
 })
 
 test('only approved drafts are exported, and an edit takes the approval back', async () => {

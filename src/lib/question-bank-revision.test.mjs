@@ -10,7 +10,7 @@ const freshInstall = readFileSync(
   new URL('../../supabase/fresh_install.sql', import.meta.url),
   'utf8'
 )
-const questionClient = readFileSync(new URL('./questions.ts', import.meta.url), 'utf8')
+const questionLoader = readFileSync(new URL('./api/questions.ts', import.meta.url), 'utf8')
 
 test('question bank revision migration clones the complete scoring instrument', () => {
   assert.match(migration, /CREATE OR REPLACE FUNCTION public\.clone_question_bank_version/)
@@ -45,6 +45,6 @@ test('only an explicitly published revision can drive the live survey', () => {
   assert.match(migration, /CREATE UNIQUE INDEX IF NOT EXISTS one_published_question_bank/)
   assert.match(migration, /CREATE OR REPLACE FUNCTION public\.publish_question_bank_version/)
   assert.match(migration, /VALUES \(trim\(p_new_version\)[\s\S]*'draft'\)/)
-  assert.match(questionClient, /\.eq\('status', 'published'\)/)
-  assert.match(questionClient, /\.eq\('bank_version', liveBankVersion\)/)
+  assert.match(questionLoader, /\.eq\('status', 'published'\)/)
+  assert.match(questionLoader, /\.eq\('bank_version', liveBankVersion\)/)
 })
