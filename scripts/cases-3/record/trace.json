@@ -1,7 +1,8 @@
 {
  "packet": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf"
+  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf",
+  "owner-authorized-fixes.json": "9eb154cd03cbc4e9a5d3094d6180ea4903c4e0e401a3c013668e3728bbacc9ef"
  },
  "totals": {
   "original": {
@@ -2881,20 +2882,21 @@
   "NEW/who-pays-cleanup",
   "NEW/workers-on-board"
  ],
- "second_case_shown_in_full": [
-  "EC-17.M/Common/1",
-  "NEW/break-canceled-elections",
-  "NEW/court-ruling-pair/a",
-  "NEW/court-ruling-pair/b",
-  "NEW/districts-pair/a",
-  "NEW/districts-pair/b",
-  "NEW/fed-jobs-first",
-  "NEW/fee-rally",
-  "NEW/holiday-display-pair/a",
-  "NEW/holiday-display-pair/b",
-  "NEW/sit-in-opposed-cause",
-  "NEW/unpopular-groups-pair/a",
-  "NEW/unpopular-groups-pair/b"
+ "second_cases_fixed": [
+  "123/first",
+  "572/first",
+  "643/first",
+  "Q0393a5/first",
+  "Q582971/first",
+  "Q668484/first",
+  "Q8715f9/first",
+  "Q8715f9/second",
+  "Qff77d8/first",
+  "Qff77d8/second",
+  "W-court/first",
+  "W-court/second",
+  "W-rigged/first",
+  "W-rigged/second"
  ],
  "unchanged_conditions_on_changed_questions": [
   {

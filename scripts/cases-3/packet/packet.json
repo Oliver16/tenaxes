@@ -1,7 +1,8 @@
 {
  "source": {
   "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
-  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf"
+  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf",
+  "owner-authorized-fixes.json": "9eb154cd03cbc4e9a5d3094d6180ea4903c4e0e401a3c013668e3728bbacc9ef"
  },
  "generated": "2027-01-01T06:45Z",
  "decisions": [
@@ -4290,6 +4291,90 @@
    "rev": "25e12d38"
   }
  ],
+ "fixes": {
+  "headings": [
+   {
+    "old": "Four technologies to judge",
+    "new": "Technologies to judge"
+   },
+   {
+    "old": "Immigrants who have lived here for years",
+    "new": "Immigrants already in the country"
+   }
+  ],
+  "when_second": [
+   {
+    "card": "643",
+    "slot": "S6.b/Common/1",
+    "setup": "Now suppose they are protesting a policy that you strongly oppose. Everything else is the same."
+   },
+   {
+    "card": "Q0393a5",
+    "slot": "NEW/sit-in-opposed-cause",
+    "setup": "Now suppose they are protesting a policy that you strongly support. Everything else is the same."
+   },
+   {
+    "card": "572",
+    "slot": "S2.c/Common/1",
+    "setup": "Now suppose the $1,000 fee is for a permit to hold a rally in a public park, not a license to own a handgun at home. Everything else is the same."
+   },
+   {
+    "card": "Q668484",
+    "slot": "NEW/break-canceled-elections",
+    "setup": "Now suppose the government has canceled elections. Everything else is the same."
+   },
+   {
+    "card": "123",
+    "slot": "EC-17.M/Common/1",
+    "setup": "Now suppose the situation is reversed. Prices are rising fast. The Federal Reserve can slow the rise by raising interest rates, but many people would lose their jobs. If it waits, more people keep their jobs for now, but rising prices eat into everyone’s wages and savings."
+   },
+   {
+    "card": "Q582971",
+    "slot": "EC-12/Common/1/Conditions",
+    "setup": "Now suppose the situation is reversed. Prices are rising slowly, but 8 percent of workers cannot find a job. The Federal Reserve could lower interest rates. More people would find work, but prices would start to rise faster."
+   },
+   {
+    "card": "Q8715f9",
+    "half": "first (nativity scene)",
+    "setup": "Now suppose the display is a nativity scene. Everything else is the same."
+   },
+   {
+    "card": "Q8715f9",
+    "half": "second (Ramadan display)",
+    "setup": "Now suppose the display is for Ramadan. Everything else is the same."
+   },
+   {
+    "card": "Qff77d8",
+    "half": "first (communist government)",
+    "setup": "Now suppose the group wants a communist government instead. Everything else is the same."
+   },
+   {
+    "card": "Qff77d8",
+    "half": "second (government run by a church)",
+    "setup": "Now suppose the group wants a government run by a church instead. Everything else is the same."
+   },
+   {
+    "card": "W-rigged",
+    "half": "first (the party you usually favor)",
+    "setup": "Now suppose it is the party you usually favor that controls the legislature and redraws the districts. Everything else is the same."
+   },
+   {
+    "card": "W-rigged",
+    "half": "second (the party you usually oppose)",
+    "setup": "Now suppose it is the party you usually oppose that controls the legislature and redraws the districts. Everything else is the same."
+   },
+   {
+    "card": "W-court",
+    "half": "first (the candidate you wanted wins)",
+    "setup": "Now suppose the same ruling means the candidate you wanted wins."
+   },
+   {
+    "card": "W-court",
+    "half": "second (the candidate you wanted loses)",
+    "setup": "Now suppose the same ruling means the candidate you wanted loses."
+   }
+  ]
+ },
  "cards": [
   {
    "id": "7",

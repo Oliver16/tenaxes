@@ -380,7 +380,7 @@
    ],
    "switches": [
     "Now suppose the $1,000 fee is for a license to own a handgun at home, not a permit to hold a rally. Everything else is the same.",
-    "A city charges every group $1,000 for a permit to hold a rally in a public park, whatever the group's views. Handling a permit costs the city about $100. Some local groups cannot afford the fee."
+    "Now suppose the $1,000 fee is for a permit to hold a rally in a public park, not a license to own a handgun at home. Everything else is the same."
    ],
    "prompts": [
     "The city should have to lower the fee.",
@@ -395,7 +395,7 @@
     "NEW/break-canceled-elections"
    ],
    "switches": [
-    "A government has canceled elections, and it will never pass the changes to the political system that you want.",
+    "Now suppose the government has canceled elections. Everything else is the same.",
     "Now suppose the government won a fair election, but it will never pass the changes to the political system that you want. Everything else is the same."
    ],
    "prompts": [
@@ -411,8 +411,8 @@
     "NEW/sit-in-opposed-cause"
    ],
    "switches": [
-    "People protesting a policy that you strongly support refuse to leave a government office when it closes. They are peaceful, but they know they are breaking the law.",
-    "Now suppose they are protesting a policy that you also strongly oppose. Everything else is the same."
+    "Now suppose they are protesting a policy that you strongly support. Everything else is the same.",
+    "Now suppose they are protesting a policy that you strongly oppose. Everything else is the same."
    ],
    "prompts": [
     "What they are doing can be morally justified.",
@@ -427,8 +427,8 @@
     "NEW/fed-jobs-first"
    ],
    "switches": [
-    "Prices are rising slowly, but 8 percent of workers cannot find a job. The Federal Reserve could lower interest rates. More people would find work, but prices would start to rise faster.",
-    "Prices are rising fast. The Federal Reserve can slow the rise by raising interest rates, but many people would lose their jobs. If it waits, more people keep their jobs for now, but rising prices eat into everyone’s wages and savings."
+    "Now suppose the situation is reversed. Prices are rising slowly, but 8 percent of workers cannot find a job. The Federal Reserve could lower interest rates. More people would find work, but prices would start to rise faster.",
+    "Now suppose the situation is reversed. Prices are rising fast. The Federal Reserve can slow the rise by raising interest rates, but many people would lose their jobs. If it waits, more people keep their jobs for now, but rising prices eat into everyone’s wages and savings."
    ],
    "prompts": [
     "Which goal should come first?",
@@ -475,8 +475,8 @@
     "NEW/districts-pair/b"
    ],
    "switches": [
-    "The party you usually oppose controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side.",
-    "The party you usually favor controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side."
+    "Now suppose it is the party you usually oppose that controls the legislature and redraws the districts. Everything else is the same.",
+    "Now suppose it is the party you usually favor that controls the legislature and redraws the districts. Everything else is the same."
    ],
    "prompts": [
     "A court should throw out the new map.",
@@ -491,8 +491,8 @@
     "NEW/holiday-display-pair/b"
    ],
    "switches": [
-    "Every year a town pays for a Ramadan display in the lobby of its city hall. Some residents object.",
-    "Every year a town pays for a nativity scene in the lobby of its city hall. Some residents object."
+    "Now suppose the display is for Ramadan. Everything else is the same.",
+    "Now suppose the display is a nativity scene. Everything else is the same."
    ],
    "prompts": [
     "The town should keep the display.",
@@ -507,8 +507,8 @@
     "NEW/court-ruling-pair/b"
    ],
    "switches": [
-    "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted loses.",
-    "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted wins."
+    "Now suppose the same ruling means the candidate you wanted loses.",
+    "Now suppose the same ruling means the candidate you wanted wins."
    ],
    "prompts": [
     "I would trust that the court decided fairly.",
@@ -523,8 +523,8 @@
     "NEW/unpopular-groups-pair/b"
    ],
    "switches": [
-    "A group wants to replace the U.S. Constitution with a government run by a church. It recruits members and holds meetings, and it has never used or called for violence.",
-    "A group wants to replace the U.S. Constitution with a communist government. It recruits members and holds meetings, and it has never used or called for violence."
+    "Now suppose the group wants a government run by a church instead. Everything else is the same.",
+    "Now suppose the group wants a communist government instead. Everything else is the same."
    ],
    "prompts": [
     "It should be legal for the group to keep organizing.",

@@ -17,6 +17,10 @@ const { questions, children, roots } = bank
 test('approved wording is on screen character for character', () => {
   const byId = new Map(packet.cards.map(card => [card.id, card]))
   const rows = new Map(cards.grids.flatMap(grid => grid.rows.map(row => [row.slot, { grid, row }])))
+  const half = { first: '/a', second: '/b' }
+  const fixed = new Map(packet.fixes.when_second.map(f => [f.card + (f.half ? half[f.half.split(' ')[0]] : ''), f.setup]))
+  const shown = new Set(cards.pairs.flatMap(pair => pair.switches))
+  for (const setup of fixed.values()) assert.ok(shown.has(setup), setup)
   let compared = 0
   for (const [slot, { card: id }] of Object.entries(trace.cards)) {
     const card = byId.get(id)
@@ -29,7 +33,7 @@ test('approved wording is on screen character for character', () => {
     if (text.when_second) {
       const pair = cards.pairs.find(p => p.slots.includes(slot))
       const first = 1 - pair.slots.indexOf(slot)
-      assert.deepEqual([pair.switches[first], pair.prompts[first]], [text.when_second.setup, text.when_second.prompt], slot)
+      assert.deepEqual([pair.switches[first], pair.prompts[first]], [fixed.get(id + slot.slice(-2)) ?? fixed.get(id) ?? text.when_second.setup, text.when_second.prompt], slot)
     }
     compared++
   }
