@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { reconcile, PAIR_RULE } from './reconcile.ts'
 import { cases3Tables as T, matchCases3 } from './matching-cases-3.ts'
 import { applicationTopics } from './application-readings.ts'
@@ -9,6 +10,7 @@ import { presentProfiles } from './profile-presentation.ts'
 import { buildGenome } from './genome-model.ts'
 import { case2Questions } from '../../lib/d8/survey-questions.ts'
 import cards from './cases-3-cards.json' with { type: 'json' }
+import profileNotes from '../../../scripts/cases-3/profile-notes.json' with { type: 'json' }
 import tables from './reconcile-cases-3.json' with { type: 'json' }
 import unread from '../../../scripts/cases-3/feeds-nothing.json' with { type: 'json' }
 import notes from './notes-cases-3.json' with { type: 'json' }
@@ -125,7 +127,7 @@ test('a full match has every defining belief, and the card names the one that is
   const core = Object.entries(catalog.rules['CULT.02']).filter(([, r]) => r.role === 'Core').map(([k]) => k), open = core.find(k => k === 'CULT.02.379')
   const rows = { ...only('CULT.02'), 'CULT.02': { ...row(), unsettled: [open] } }, out = matchCases3(ready('CULT.02'), rows)['CULT.02']
   assert.deepEqual([out.grade, out.conflict.kind, out.conflict.slots], ['qualified', 'unsettled', ['PH-07/Common/1']])
-  assert.match(out.policy, /does|do not settle one of its defining beliefs: “Keep and improve”/)
+  assert.match(out.policy, /^Your answers do not settle one of its defining beliefs: “The country’s basic institutions should be kept and improved, not replaced”/)
   assert.equal(matchCases3(ready('CULT.02'), { ...rows, 'CULT.02': { ...row(), unsettled: [] } })['CULT.02'].grade, 'full')
   // It still counts in a contradictory pair, so leaving a belief open never takes a profile out of a conflict.
   const [a, b] = T.incompatible[0], tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
@@ -402,4 +404,12 @@ test('a match that turns on few questions is still a match, and says which answe
   const answers = { 'PH-01/Common/1': 'core', 'SO-12/Common/2': 'a' }
   const out = matchCases3(answers, { ...only('OUT.12'), 'OUT.12': { ...row(), evidence: [{ slot: 'PH-01/Common/1', role: 'Core', value: 1 }] } })['OUT.12']
   assert.deepEqual([out.grade, out.rests], ['full', ['PH-01/Common/1', 'SO-12/Common/2']])
+})
+
+test('the smallest example recorded for each profile gives a full match, and every profile but the two findings has one', () => {
+  const surveys = Object.entries(profileNotes.fewest)
+  assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC'])
+  const code = "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps([cases3.score(a) for a in json.load(sys.stdin)]))"
+  const scores = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(surveys.map(x => x[1])), maxBuffer: 2 ** 30 }).toString())
+  assert.deepEqual(surveys.filter(([id, a], i) => presentProfiles(a, scores[i], 'cases-3')[id].grade !== 'full').map(x => x[0]), [])
 })

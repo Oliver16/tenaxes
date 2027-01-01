@@ -1442,7 +1442,7 @@ CULT.03.426 | every defining belief | Disraeli’s rich owe care to the poor of 
 
 CULT.04.484 | every defining belief | The movement’s statement puts nation and family first. The older question was about Ireland.
 + BE-05/Common/1=central|valued AND CU-04/Common/1=support
-- BE-05/Common/1=none OR CU-04/Common/1=oppose
+- CU-04/Common/1=oppose
 
 ECON.01.526 | every defining belief | What the market pays for work is market income. A box left empty is not a rejection.
 + EC-09/Common/1=2

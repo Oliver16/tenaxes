@@ -370,6 +370,14 @@ def catalog(folder):
                 # were read, not the page. `part`: it supports the belief only in part.
                 row['cites'] = [{**{k: s[k] for k in ('author', 'title', 'year', 'url') if s.get(k)}, **({'extract': True} if s['read_as'] == 'extract' else {}), **({'part': True} if s['supports'] == 'part' else {})}
                                 for s in marks[rule]['sources'] if s['supports'] != 'against']
+    # The older names of defining beliefs are notes from a table, such as “Central”. The page shows a sentence for each.
+    sentences = json.loads((HERE / 'belief-sentences.json').read_text(encoding='utf-8'))
+    for rules in out.values():
+        for rule in rules:
+            if rule in sentences:
+                need(rules[rule]['role'] == 'Core', f'belief-sentences.json: {rule} is not a defining belief')
+                rules[rule]['claim'] = sentences.pop(rule)
+    need(not sentences, f'belief-sentences.json: unknown rules {sorted(sentences)}')
     return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping']}
 
 

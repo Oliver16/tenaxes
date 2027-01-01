@@ -106,6 +106,13 @@ class Sources(unittest.TestCase):
         done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/build_scorer.py'), '--check'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
 
+    def test_the_written_rules_are_what_the_scorer_runs(self):
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/profile_rules.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        said = (ROOT / 'scripts/cases-3/profile-rules.json').read_text(encoding='utf-8')
+        for gap in ('cannot put', 'cannot say', 'did not put'):
+            self.assertNotIn(gap, said)
+
     def test_no_rule_reads_an_answer_the_survey_does_not_have(self):
         script = build_script()
         from ._cases3._model import TABLES
