@@ -37,15 +37,15 @@ def score_k(p,a):
   if z['show']:
    z['label']='partial' if hold else 'qualified'
    z['show']=not hold
- def yes(k):return a.get(k) in ('a','sa')
+ def yes(k):return a.old.get(k) in ('a','sa')
  if p=='AUTH.SOV' and yes('W1.a/D07j/consent') and not yes(veto):
   z['scope_notes'].append('Reserves consent on additional commitments. No general veto inferred.')
- if p=='AUTH.ABS' and a.get(court) not in ('d','sd'):limit('No explicit rejection of independent judicial review of a monarch',True)
+ if p=='AUTH.ABS' and a.old.get(court) not in ('d','sd'):limit('No explicit rejection of independent judicial review of a monarch',True)
  if p=='CULT.03':
-  if a.get('PH-07/D07k/continuity') in ('sd','d'):
+  if a.old.get('PH-07/D07k/continuity') in ('sd','d'):
    z['flags'].append('Rejects continuity for social reform')
    limit('Unity is not tied to preservation of the institutional order',True)
-  elif a.get('C8.b/Common/1')=='replace':
+  elif a.old.get('C8.b/Common/1')=='replace':
    z['flags'].append('Long-run replacement alongside social reform')
    limit('Distinguish the institutions to be replaced from those to be reformed')
  if p=='AUTH.REP' and not (yes('S5b.f/D07k/challenge') and yes('S1.e/D07g/private-dependence')):
@@ -56,6 +56,6 @@ def score_k(p,a):
  if p=='CULT.04' and not yes('BE-06/D07k/own-nation'):limit('No affirmative self-government preference for own nation',True)
  if p=='AUTH.CON' and not yes('S5b.a/D07b/ruler-limits') and model.evidence(base['CON.2'],a)[0]!=1:
   limit('No independent evidence of enforceable limits',True)
- if p=='OUT.07' and a.get('EN-02/D07/tradable-permits') in ('sd','d'):
+ if p=='OUT.07' and a.old.get('EN-02/D07/tradable-permits') in ('sd','d'):
   limit('Property-based protection without support for permit trading')
  return z

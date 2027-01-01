@@ -1,0 +1,1360 @@
+# The cases-3 rules: every rule that differs from the 08.9 scorer, and the beliefs that are new.
+#
+# ID | cards or added question | reason          an existing rule. Both sides are complete replacements.
+# ID NEW profile role quality | ... | ...         a new belief. New beliefs are always Typical.
+# ID @dedicated                                   the version used when the rule's own question is answered
+#                                                 (ID without the mark is then the stand-in).
+# = claim ... / = role ...                        other changes
+# + support      - opposition                     alternatives joined by OR, conditions by AND. "-" alone means none.
+# agree = agree or strongly agree. strategic! = that box ticked and no other.
+
+# ---- Added questions, and the questions that took over a retired slot
+
+OUT.10.555 | break-canceled-elections | Rejecting a break with an elected government is not a rejection of revolution. Rejecting it even after elections are canceled is.
++ S6.a/Repair/preferred-route=break
+- S6.a/Repair/preferred-route=no_change|reform OR S6.a/Common/2=disagree AND NEW/break-canceled-elections=disagree
+
+ECON.08.845 | break-canceled-elections | Same reason.
++ S6.a/Repair/preferred-route=break
+- S6.a/Repair/preferred-route=alternatives|no_change|reform OR S6.a/Common/2=disagree AND NEW/break-canceled-elections=disagree
+
+ECON.11.982 | break-canceled-elections | Same reason.
++ S6.a/Repair/preferred-route=break
+- S6.a/Repair/preferred-route=no_change|reform OR S6.a/Common/2=disagree AND NEW/break-canceled-elections=disagree
+
+PA.13 NEW AUTH.PA Typical partial | sit-in-opposed-cause | A view that denies the state a right to be obeyed cannot treat every peaceful breach as wrong.
+= claim Open, peaceful lawbreaking against an unjust policy can be justified.
++ S6.b/Common/1=agree
+- S6.b/Common/1=disagree AND NEW/sit-in-opposed-cause=disagree
+
+SL.disobedience NEW AUTH.SL Typical partial | sit-in-opposed-cause | Rawls and Dworkin, the standard liberal sources, both defend it (Stanford Encyclopedia, "Civil Disobedience").
+= claim Peaceful lawbreaking can be a justified answer to a serious injustice.
++ S6.b/Common/1=agree
+- S6.b/Common/1=disagree AND NEW/sit-in-opposed-cause=disagree
+
+ECON.16.1173 | fed-jobs-first | Stable money is the defining belief. "Jobs first, but prices still count" at 8 percent unemployment is not evidence against it.
++ EC-17.F/Common/1=balance|rule AND EC-17.M/Common/1=prices|prices_first OR EC-17.F/Common/1=balance|rule AND NEW/fed-jobs-first=prices|prices_first AND EC-17.M/Common/1=both
+- EC-17.F/Common/1=discretion OR EC-17.M/Common/1=jobs|jobs_first OR NEW/fed-jobs-first=jobs
+
+ECON.03.full-employment NEW ECON.03 Typical partial tentative | fed-jobs-first | The 1951 Frankfurt Declaration of the Socialist International lists full employment as an aim. I read a summary of it, not the text.
+= claim Full employment is a main aim of economic policy.
++ NEW/fed-jobs-first=jobs_first|jobs
+- NEW/fed-jobs-first=prices
+
+MIN.6 | clinic-tax | "Part of government's job" is the belief Minarchism denies.
++ S1.f/Common/1=protection_only|exceptions
+- S1.f/Common/1=broad|unrestricted OR NEW/clinic-tax=job
+
+ECON.19.1266 | clinic-tax | Same belief, held as typical.
++ EC-11/D07b/main-guarantor=private
+- EC-11/D07b/main-guarantor=public OR NEW/clinic-tax=job
+
+SL.14 | clinic-tax | Keeping care within reach removes a barrier to opportunity.
++ CU-10/Clarify/1=agree AND EC-10/Common/3=equalize|adequate OR CU-10/Clarify/1=agree AND NEW/clinic-tax=job
+- CU-10/Clarify/1=disagree AND EC-10/Common/3=local
+
+ECON.08.839 | until-then | The claim has two halves, a strong state now and none later. Today only the second is read.
++ S1.c/D08/state=no AND NEW/until-then=seize OR S1.c/D08/state=no AND EC-24/Common/1=workers_state
+- S1.c/D08/state=yes OR NEW/until-then=outside
+
+ECON.07.transition NEW ECON.07 Typical partial | until-then | Marx separated himself from the anarchists on exactly this.
+= claim Workers take political power during the change.
++ NEW/until-then=seize OR EC-24/Common/1=workers_state
+- NEW/until-then=outside
+
+ECON.10.935 | until-then | Using the state on the way is what anarchists reject.
++ EC-24/Common/1=elected|workers_state OR EC-24/Clarify/1=elected|workers_state OR NEW/until-then=seize
+- -
+
+ECON.11.979 | until-then | Same.
++ EC-24/Common/1=workers_state OR EC-24/Clarify/1=workers_state OR NEW/until-then=seize
+- EC-24/Clarify/1=no_state OR NEW/until-then=outside
+
+ECON.12.1025 | until-then | Same.
++ S1.c/D08/state=yes OR EC-24/Common/1=workers_state OR NEW/until-then=seize
+- S1.c/D08/state=no AND EC-24/Clarify/1=no_state OR S1.c/D08/state=no AND NEW/until-then=outside
+
+ECON.12.1022 | until-then | Building alternatives is the mutualist route.
++ EC-24/D07b/main-route=alternatives OR EC-24/Common/1=alternatives OR NEW/until-then=outside
+- EC-24/Common/1=none OR EC-24/D07b/main-route=none
+
+THEO.3 | religious-council | This is a working body that settles conformity, which is what the claim says. Disagreeing alone must not be a veto: a believer whose faith is a minority would reject a council for the majority faith.
++ NEW/religious-council=agree
+- NEW/religious-council=disagree AND C3b.a/Common/1=civil
+
+RL.1 | military-draft | The Libertarian Party platform opposes any form of compulsory national service. Refusing the draft is not counted as support, because pacifists refuse too.
++ S1.d.body/Common/1=disagree
+- S1.d.body/Common/1=agree OR NEW/military-draft=agree
+
+LL.1 @dedicated | military-draft | Same belief about self-ownership.
++ S1.d.body/Common/1=disagree AND S1.d.labor/D07j/control=agree
+- S1.d.body/Common/1=agree OR S1.d.labor/D07j/control=disagree OR NEW/military-draft=agree
+
+RD.rules NEW AUTH.RD Typical partial | districts-pair | Needs both halves. Representative democracy is not a tradition, so this is shown as evidence and does not move the grade.
+= claim Election rules should not be rigged for the party in power.
++ NEW/districts-pair/a=agree AND NEW/districts-pair/b=agree
+- NEW/districts-pair/a=disagree AND NEW/districts-pair/b=disagree AND NEW/who-draws-districts=legislature
+
+AUTH.10 NEW AUTH.AUTH Typical partial | results-or-elections | Kept out of AUTH.7 on purpose. AUTH.7 is the only Core belief, so one answer here would hand out a full match.
+= claim Good results can outweigh the right to vote rulers out.
++ NEW/results-or-elections=one_party
+- NEW/results-or-elections=elections
+
+ECON.10.926 | leave-the-plan | Free agreement means a commune may leave.
++ EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=free
+- EC-08/Repair/main-endpoint-mechanism=market|plan OR EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=bound
+
+ECON.06.745 | leave-the-plan | A common plan binds its members. "Free to leave" leaves the claim open, because Marx also speaks of a free association.
++ EC-08/Repair/main-endpoint-mechanism=plan OR EC-08/Repair/main-endpoint-mechanism=association AND NEW/leave-the-plan=bound
+- EC-08/Repair/main-endpoint-mechanism=market
+
+ECON.02.564 | school-voucher | The claim already says the state "may fund basic schooling". "No" is not opposition: a classical liberal may want no public money in schools at all.
++ EC-11/D07b/main-guarantor=private AND S1.f/Common/4=agree OR NEW/school-voucher=any AND S1.f/Common/4=agree
+- EC-11/D07b/main-guarantor=public OR S1.f/Common/4=disagree
+
+ECON.04.public-delivery NEW ECON.04 Typical partial tentative | school-voucher | Needs the school-operator answer too, because many people who are not socialists say no to vouchers.
+= claim Public money should stay in publicly run services.
++ NEW/school-voucher=no AND EC-11/D08b/school=neither
+- NEW/school-voucher=any
+
+ECON.03.SO-04.add1 | paid-leave | The claim names parental leave, and until now no question asked about it.
++ SO-04/Common/3/Preference=agree AND SO-04/Explore/1=agree OR NEW/paid-leave=public AND SO-04/Explore/1=agree
+- SO-04/Common/3/Preference=disagree OR SO-04/Explore/1=disagree OR NEW/paid-leave=family
+
+SOC.01.193 | paid-leave | Support for shared care.
++ CU-04/D07b/varied-families=agree AND SO-05/Common/1=shared OR CU-04/D07b/varied-families=agree AND NEW/paid-leave=public|employer_law
+- CU-04/D07b/varied-families=disagree
+
+CULT.01.318 | paid-leave | "Family" adds to the existing evidence that care belongs first to family.
++ CU-09/D07b/subsidiarity=agree OR NEW/paid-leave=family AND CU-09/Repair/Family=first
+- CU-09/D07b/subsidiarity=disagree
+
+OUT.01.fossil NEW OUT.01 Typical partial | coal-and-gas | The Green Party platform calls for a halt to new gas plants and the phase-out of coal and nuclear.
+= claim Replace fossil fuel power with renewables even when that costs more.
++ NEW/coal-and-gas=renewables
+- NEW/coal-and-gas=keep_coal|gas
+
+OUT.03.fossil NEW OUT.03 Typical partial tentative | coal-and-gas | Same belief. No party text was checked for this one.
+= claim Replace fossil fuel power with renewables even when that costs more.
++ NEW/coal-and-gas=renewables
+- NEW/coal-and-gas=keep_coal|gas
+
+SEC.3 | holiday-display-pair | Public space for one faith and not another is unequal standing.
++ C4a.c/Common/1=equal AND C4a.c/Clarify/1=equal
+- C4a.c/Common/1=denied|differentiated OR C4a.c/Clarify/1=denied|differentiated OR NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=disagree OR NEW/holiday-display-pair/a=disagree AND NEW/holiday-display-pair/b=agree
+
+SEC.7 NEW AUTH.SEC Typical partial | holiday-display-pair | Agreeing to both is equal treatment, so it is not opposition.
+= claim Government should not pay for religious displays.
++ NEW/holiday-display-pair/a=disagree AND NEW/holiday-display-pair/b=disagree
+- -
+
+CULT.04.498 | holiday-display-pair | A display for the majority faith only is a public role for that faith.
++ BE-14/Clarify/1=official OR NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=disagree
+- BE-14/Clarify/1=none
+
+CULT.10.display NEW CULT.10 Typical partial | holiday-display-pair | Recognition on equal terms.
+= claim A minority faith deserves the same public recognition as the majority faith.
++ NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=agree
+- NEW/holiday-display-pair/a=agree AND NEW/holiday-display-pair/b=disagree
+
+RC.display NEW AUTH.RC Typical partial | holiday-display-pair | Religious conservatism is a tradition, so this can help or hurt a near miss.
+= claim Public institutions may honor the community's religious tradition.
++ NEW/holiday-display-pair/a=agree
+- NEW/holiday-display-pair/a=disagree
+
+RES.trade NEW AUTH.RES Typical partial | shipping-lane | Escorting ships is defensive, so it fits restraint. RES.1 stays as it is: it is the only Core belief, and one answer here must not grant or veto the match.
+= claim Protecting trade does not by itself justify striking another territory.
++ NEW/shipping-lane=leave|escort
+- NEW/shipping-lane=strike
+
+ECON.12.1008 | lending-at-cost | The claim is "mutual credit at cost". The current question asks only whether credit unions should play a big part. "Capped" leaves it open.
++ NEW/lending-at-cost=at_cost
+- EC-03/Common/4=disagree OR NEW/lending-at-cost=agreed
+
+ECON.09.876 | lending-at-cost | Suspicion of usury.
++ EC-04/D07b/main-recipient=working AND EC-04/Clarify/1=disagree OR EC-04/D07b/main-recipient=working AND NEW/lending-at-cost=at_cost|capped
+- EC-04/D07b/main-recipient=owners OR NEW/lending-at-cost=agreed
+
+ECON.13.1055 | lending-at-cost | Free banking.
++ EC-03/D07b/main-finance=private OR NEW/lending-at-cost=agreed
+- EC-03/D07b/main-finance=public|steered OR EC-03/Common/1=opposed OR NEW/lending-at-cost=capped
+
+OUT.01.polluter NEW OUT.01 Typical partial | who-pays-cleanup | The Green Party platform holds corporations strictly liable for their pollution. "Taxpayers pay" is left open: it still gets the river cleaned.
+= claim Polluters, not taxpayers, should bear the cost of cleaning up.
++ NEW/who-pays-cleanup=require
+- NEW/who-pays-cleanup=no
+
+CIV.4 | unpopular-groups-pair | Independent association is protected only if it covers groups you dislike.
++ S2.d/Common/1=free AND NEW/unpopular-groups-pair/a=agree AND NEW/unpopular-groups-pair/b=agree
+- S2.d/Common/1=licensing|prohibited OR NEW/unpopular-groups-pair/a=disagree OR NEW/unpopular-groups-pair/b=disagree
+
+AUTH.3 | unpopular-groups-pair | Banning both is suppression of opposition. Banning one is not enough.
++ S2.d/Common/1=licensing|prohibited OR NEW/unpopular-groups-pair/a=disagree AND NEW/unpopular-groups-pair/b=disagree
+- S2.d/Common/1=free AND NEW/unpopular-groups-pair/a=agree AND NEW/unpopular-groups-pair/b=agree
+
+CULT.01.319 | flat-company | "Rank is natural and useful, and carries duties" needs all three parts: natural (here and card 383) and duties (card 390).
++ CU-08/Common/1=conditional AND CU-08/Common/1/Conditions=duties OR CU-08/Common/1=justified AND CU-10/Common/1=agree OR NEW/flat-company=natural AND CU-08/Repair/Origin=natural AND CU-10/Common/1=agree
+- CU-08/Common/1=unjustified OR CU-10/Common/1=disagree OR NEW/flat-company=learned AND CU-08/Repair/Origin=social
+
+CULT.03.430 | flat-company | The one-nation version accepts rank but does not say it is natural, so "learned" is not opposition.
++ CU-08/Common/1=conditional AND CU-08/Common/1/Conditions=duties OR CU-08/Common/1=justified AND CU-10/Common/1=agree OR NEW/flat-company=natural AND CU-08/Repair/Origin=natural AND CU-10/Common/1=agree
+- CU-08/Common/1=unjustified
+
+PA.5 | flat-company | Hierarchy comes back through habit and can be undone.
++ G1.c/D07e/hierarchy=agree OR NEW/flat-company=learned AND S1.e/D07g/private-dependence=agree
+- G1.c/D07e/hierarchy=disagree
+
+CULT.02.385 | equal-start | "Acceptable when open to talent" is this question.
++ CU-08/Common/1=conditional AND CU-08/Common/1/Conditions=open OR NEW/equal-start=agree AND EC-10/D07b/main-aim=chances|floor
+- CU-08/Common/1=unjustified OR NEW/equal-start=disagree
+
+ECON.19.1264 | equal-start | Calling the result unfair after an equal start rejects "leave results alone". Agreeing proves nothing, since most people agree.
++ EC-10/D07b/main-aim=none
+- EC-10/D07b/main-aim=equal|floor|narrow OR EC-10/Common/1=agree OR EC-10/Clarify/1=agree OR NEW/equal-start=disagree
+
+ECON.04.outcomes NEW ECON.04 Typical partial tentative | equal-start | Separates equal results from equal chances. Agreeing is left open.
+= claim Very unequal results are unfair even after an equal start.
++ NEW/equal-start=disagree
+- -
+
+CULT.04.490 | recent-crossing | "Strict removal" should show on the easier case too.
++ BE-11/Common/2=earned AND BE-11/D07b/without-status=leave OR BE-11/Common/2=earned AND BE-11/D07b/without-status=discretion AND NEW/recent-crossing=leave
+- BE-11/Common/2=assured OR BE-11/D07b/without-status=route|stay OR NEW/recent-crossing=route|stay
+
+OUT.01.235 | recent-crossing | Open and rights-based. The platform text was not checked.
++ BE-07/Common/1=a AND BE-08/Common/1=limited|none|open OR NEW/recent-crossing=route AND BE-08/Common/1=limited|none|open
+- BE-08/Common/1=broad
+
+CULT.02.391 | union-dues | Right-to-work is the policy form of this claim.
++ EC-19/Common/2=individual OR NEW/union-dues=never
+- EC-19/Common/1=extend AND EC-19/Common/2=sector OR NEW/union-dues=full
+
+ECON.02.572 | union-dues | "Voluntary bodies with no legal privileges" rules out required membership.
++ EC-19/Common/1=organize AND EC-19/Common/2=individual OR EC-19/Common/1=organize AND NEW/union-dues=never
+- EC-19/Common/1=bargain|extend OR NEW/union-dues=full
+
+ECON.03.union-share NEW ECON.03 Typical partial tentative | union-dues | An American form of a wider belief, so tentative.
+= claim Workers a union bargains for can be asked to share the cost.
++ NEW/union-dues=share|full
+- NEW/union-dues=never
+
+ECON.14.union-share NEW ECON.14 Typical partial tentative | union-dues | If unions are to run industry, everyone must be in one.
+= claim Everyone in the industry belongs in its union.
++ NEW/union-dues=full
+- NEW/union-dues=never
+
+SOC.01.181 | governor-women | Action against discrimination in public office. "Intent" counts neither way: it asks for proof, not for inaction. A hand-written check also accepts this claim for a full Feminism match, so re-test it.
++ SO-04/Common/1/Preference=agree AND SO-04/Explore/1=agree OR SO-04/Common/1/Preference=agree AND NEW/governor-women=pattern
+- SO-04/Common/1/Preference=disagree OR SO-04/Explore/1=disagree OR NEW/governor-women=no
+
+SOC.04.pattern NEW SOC.04 Typical partial tentative | governor-women | Shown as evidence; Progressivism is not a tradition.
+= claim A lopsided pattern can be challenged without proof of intent.
++ NEW/governor-women=pattern
+- NEW/governor-women=no
+
+SL.16 | tax-base | Old 1 becomes either rising answer; old 2, 3, 5 become flat, fall, none.
++ NEW/tax-base=rise_all|rise_exempt AND EC-10/Common/3=equalize|adequate
+- NEW/tax-base=flat|fall|none
+
+ECON.03.617 | tax-base | "None" is added to the opposing answers. Today "no income tax" leaves Social democracy full in 7 of 12 sets, which looks like a slip: SL.16 and ECON.04.668 already count it.
++ NEW/tax-base=rise_all|rise_exempt
+- NEW/tax-base=flat|fall|none
+
+ECON.04.668 | tax-base | Straight remap.
++ NEW/tax-base=rise_all|rise_exempt
+- NEW/tax-base=flat|fall|none
+
+ECON.13.1068 | tax-base | Any income tax opposes it. "None" is not support: a person may prefer another compulsory tax.
++ EC-16/Common/1/Other=disagree
+- EC-16/Common/1/Other=agree OR NEW/tax-base=flat|rise_all|rise_exempt|fall OR EC-16/Common/2=agree OR EC-16/Clarify/1=agree OR EC-16/Repair/consumption-tax=permitted|preferred|required OR EC-16/Repair/estate-tax=permitted|preferred|required
+
+ECON.02.569 | tax-base | "Low and broad": low comes from card 117, broad from everyone paying something. Exempting the lowest earner leaves it open.
++ NEW/surplus=cut AND NEW/tax-base=flat|rise_all
+- NEW/surplus=services
+
+OUT.07.476 | nuclear-subsidy | The claim is "permitted, without subsidy". Until now only the first half was read.
++ EN-12/Common/1=support AND NEW/nuclear-subsidy=no_company
+- EN-12/Common/1=ban OR NEW/nuclear-subsidy=yes
+
+OUT.01.216 | nuclear-subsidy | The Green Party platform opposes public subsidies for nuclear power.
++ EN-12/D07j/phaseout=agree OR NEW/nuclear-subsidy=no_nuclear AND EN-12/Common/1=ban|against
+- EN-12/D07j/phaseout=disagree OR NEW/nuclear-subsidy=yes
+
+OUT.03.319 | nuclear-subsidy | Opposed.
++ EN-12/Common/1=ban|against
+- EN-12/Common/1=support OR NEW/nuclear-subsidy=yes
+
+OUT.02.272 | nuclear-subsidy | Opposed.
++ EN-12/Common/1=ban|against
+- EN-12/Common/1=support OR NEW/nuclear-subsidy=yes
+
+OUT.04.356 | nuclear-subsidy | "Preferred".
++ EN-12/Common/1=support
+- EN-12/Common/1=ban|against OR NEW/nuclear-subsidy=no_nuclear
+
+ECON.19.1268 | nuclear-subsidy | The Libertarian platform opposes subsidy for any form of energy.
++ EC-14/Common/1=none
+- EC-14/Common/1=direct|general|targeted OR NEW/nuclear-subsidy=yes
+
+ECON.03.board NEW ECON.03 Typical partial | workers-on-board | German and Nordic social democracy's best-known company reform, missing from the profile.
+= claim Workers should elect part of the boards of large companies.
++ NEW/workers-on-board=minority|half|majority
+- NEW/workers-on-board=ban|free
+
+ECON.04.board NEW ECON.04 Typical partial tentative | workers-on-board | Democracy at work.
+= claim Workers should hold at least half the power in large companies.
++ NEW/workers-on-board=half|majority
+- NEW/workers-on-board=ban|free
+
+CD.14 NEW AUTH.CD Typical partial tentative | workers-on-board | The Christian-social wing of the CDU has long backed it; the party's business wing opposed extending it. "Leave it to each company" is therefore left open.
+= claim Workers should share in running large companies.
++ NEW/workers-on-board=minority|half
+- NEW/workers-on-board=ban
+
+CULT.03.439 | workers-on-board | "Seek agreement between classes" is the idea behind shared boards.
++ EC-19/Common/1=bargain OR NEW/workers-on-board=minority|half AND EC-20/Common/1=shared|balanced
+- EC-19/Common/1=none
+
+REP.rules NEW AUTH.REP Typical partial | who-draws-districts | Philip Pettit, the leading modern civic republican, argues that an electoral commission should set boundaries because politicians cannot judge their own case. Needs the own-party map answer, since a commission alone is popular with everyone.
+= claim People in power should not write the rules for staying in power.
++ NEW/who-draws-districts=commission|parties AND NEW/districts-pair/a=agree
+- NEW/who-draws-districts=legislature AND NEW/districts-pair/a=disagree
+
+AUTH.RL.SO-09.add1 | ar15 | The Libertarian platform opposes any law restricting firearms.
++ SO-09/Common/1=permitted|check_only AND SO-09/Clarify/1=permitted OR NEW/ar15=same AND SO-09/Common/1=permitted|check_only
+- SO-09/Common/1=exceptions|prohibited OR SO-09/Clarify/1=exceptions|prohibited OR NEW/ar15=no
+
+CIV.3 | 572 rally fee | Drop the retired question from this claim.
++ S2.c/D07b/viewpoint=disagree
+- S2.c/D07b/viewpoint=agree
+
+CL.2 | N1 handgun fee | Objecting to both fees, whatever the right, is the principle. Objecting to one is not.
++ S1.e/07/default=agree OR NEW/fee-rally=agree AND NEW/fee-handgun=agree
+- S1.e/07/default=disagree OR NEW/fee-rally=disagree AND NEW/fee-handgun=disagree
+
+NEW:AUTH.SL:public-duty | N2 tenant lawyer | Either case shows the belief; only rejecting both denies it.
++ S1.e/D07i/public-duty=agree OR NEW/tenant-lawyer=agree
+- S1.e/D07i/public-duty=disagree AND NEW/tenant-lawyer=disagree
+
+CULT.06.575 | 237 same-ethnicity family | Duties to people of the same ethnicity, not to fellow citizens.
++ NEW/ethnic-neighbor=agree
+- NEW/ethnic-neighbor=disagree
+
+CULT.06.576 | 237 same-ethnicity family | Mirror claim.
++ NEW/ethnic-neighbor=disagree
+- NEW/ethnic-neighbor=agree
+
+ECON.03.611 | 76 guaranteed services | As the card proposes.
++ NEW/guaranteed-services=routine AND NEW/guaranteed-services=school
+- NEW/guaranteed-services=no_guarantee
+
+ECON.04.663 | 76 guaranteed services | At least two of college, child care and housing.
++ NEW/guaranteed-services=routine AND NEW/guaranteed-services=school AND NEW/guaranteed-services=college AND NEW/guaranteed-services=childcare OR NEW/guaranteed-services=routine AND NEW/guaranteed-services=school AND NEW/guaranteed-services=college AND NEW/guaranteed-services=housing OR NEW/guaranteed-services=routine AND NEW/guaranteed-services=school AND NEW/guaranteed-services=childcare AND NEW/guaranteed-services=housing
+- NEW/guaranteed-services=no_guarantee
+
+CULT.03.427 | 76 guaranteed services | As proposed.
++ NEW/guaranteed-services=routine|housing|food
+- NEW/guaranteed-services=no_guarantee
+
+ECON.05.713 | 76 guaranteed services | As proposed.
++ NEW/guaranteed-services=routine AND NEW/guaranteed-services=food OR EC-11/D07b/main-guarantor=public
+- NEW/guaranteed-services=no_guarantee
+
+ECON.10.930 | 76 guaranteed services | "None" no longer opposes it.
++ EC-11/D07b/main-guarantor=mutual AND EC-11/Common/2=3
+- -
+
+ECON.12.1017 | 76 guaranteed services | Same.
++ EC-11/D07b/main-guarantor=mutual
+- EC-11/D07b/main-guarantor=private|public
+
+OUT.01.231 | 76 guaranteed services | As proposed.
++ EC-11/D07b/main-guarantor=public AND EN-02/D07/main-instrument=investment|rules
+- NEW/guaranteed-services=no_guarantee
+
+CULT.06.578 | 293 three claims to be American | Ancestry must win the comparison, not just be one ticked factor.
++ NEW/american-claim=ancestry_person AND BE-13/Common/1=helpful|necessary OR BE-17/D08b/membership=no AND BE-13/Common/1=necessary
+- BE-13/Common/1=irrelevant OR NEW/american-claim=culture_person|civic_person
+
+CULT.05.538 | 293 three claims to be American | Citizenship and principles make a member.
++ BE-13/Common/1=irrelevant AND NEW/american-claim=civic_person OR BE-13/Common/1=irrelevant AND BE-17/D08b/membership=yes
+- BE-13/Common/1=helpful|necessary OR BE-13/Common/3=irrelevant OR BE-13/Common/4=irrelevant OR BE-17/D08b/membership=depends|no
+
+CULT.05.539 | 293 three claims to be American | Contradictory claim.
++ BE-13/Common/1=necessary OR NEW/american-claim=ancestry_person
+- BE-13/Common/1=helpful|irrelevant
+
+CULT.07.621 | 293 three claims to be American | A shared culture that can be learned.
++ NEW/american-claim=culture_person OR BE-17/D08b/membership=depends
+- BE-13/Common/2=irrelevant OR BE-17/D08b/membership=no
+
+CULT.07.622 | 293 three claims to be American | Contradictory claim.
++ BE-13/Common/1=necessary OR NEW/american-claim=ancestry_person
+- BE-13/Common/1=helpful|irrelevant
+
+ECON.03.600 | 10 what government should run | Repointed from the two retired questions to the two that remain.
++ EC-01/Common/6=investor|private_mix|working AND EC-01/D08b/public=regular|exception|permit AND EC-01/D08b/coop=regular|exception|permit
+- EC-01/Common/6=common|community|consumer_coop|public|social_mix|worker_coop
+
+CULT.02.377 | 10 what government should run | "Some public firms tolerated."
++ EC-01/Common/1/Detail=investor|private_mix|working AND EC-01/Common/4=agree OR EC-01/Common/1/Detail=investor|private_mix|working AND NEW/public-run=water|electric|trains
+- EC-01/Common/4=disagree OR EC-01/Common/1/Detail=public OR NEW/public-run=most
+
+ECON.03.602 | 10 what government should run | Contradictory: takeover of most industry.
++ EC-01/Common/6=public OR NEW/public-run=most
+- EC-01/Common/6=investor|working
+
+ECON.15.1138 | 10 what government should run | Natural monopolies.
++ EC-15/Clarify/4=prices|public OR NEW/public-run=water|electric
+- EC-15/Clarify/4=none
+
+ECON.03.mixed-goal NEW ECON.03 Typical partial | 11 what next for the mixed economy | This is the line between social democracy and democratic socialism.
+= claim A mixed economy is the goal, not a stage on the way.
++ NEW/mixed-next=keep|if_needed
+- NEW/mixed-next=further
+
+ECON.04.654 | 11 what next for the mixed economy | Contradictory: a mixed economy as the final goal.
++ EC-01/Common/1/Detail=investor|mixed|private_mix OR NEW/mixed-next=keep
+- EC-01/Common/1/Detail=common|community|consumer_coop|public|social_mix|worker_coop AND EC-01/Common/1=disagree
+
+RL.3 | 12 who owns the cleared farm | Two answers together: work makes it yours (card 45), and it is yours outright (here). "Outright" alone is not support, because most people will say it.
++ EC-06/Common/2=none OR EC-06/Common/2=use AND NEW/farm-land=full
+- EC-06/Common/2=equal OR NEW/farm-land=rent|share|common
+
+LL.2 | 12 who owns the cleared farm | Equal claims to land value.
++ EC-06/D07b/equal-resource-claim=agree AND EC-06/D07e/exclusive=equal_share OR EC-06/D07b/equal-resource-claim=agree AND NEW/farm-land=rent|share
+- EC-06/D07b/equal-resource-claim=disagree OR EC-06/D07e/exclusive=nothing
+
+ECON.15.1131 | 12 who owns the cleared farm | Private title, shared rent.
++ EC-06/07/rent=agree AND EC-06/07/conditional-title=agree OR EC-06/07/rent=agree AND NEW/farm-land=rent
+- EC-06/07/rent=disagree OR EC-06/Common/1=6
+
+ECON.06.744 | 12 who owns the cleared farm | Common land.
++ EC-06/Common/1=4 AND EC-06/Common/2=forbid OR EC-06/Common/1=4 AND NEW/farm-land=common
+- EC-06/Common/1=1
+
+ECON.10.924 | 12 who owns the cleared farm | Common land.
++ EC-06/Common/1=4 AND EC-06/Common/2=forbid OR EC-06/Common/1=4 AND NEW/farm-land=common
+- EC-06/Common/1=1
+
+ECON.16.same-rules NEW ECON.16 Typical partial | 129 restaurant inspection fee | General rules, not special cases.
+= claim The same rules should apply to every firm, large or small.
++ NEW/inspection-fee=same
+- NEW/inspection-fee=lighter_rule
+
+ECON.09.lighter NEW ECON.09 Typical partial | 129 restaurant inspection fee | Small owners need protection to survive.
+= claim Rules should be lighter on small and family firms.
++ NEW/inspection-fee=lighter_fee|lighter_rule
+- -
+
+ECON.19.1272 | 129 restaurant inspection fee | The two retired contract questions drop out.
++ EC-19/Common/2=individual OR NEW/cashier-pay=leave
+- EC-19/Common/2=sector|workplace
+
+ECON.03.622 | 130 low-paid cashier | "Normal, but protected."
++ EC-22/Common/1=normal AND EC-19/Common/1=retaliation OR EC-22/Common/1=normal AND NEW/cashier-pay=floor|union
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.02.562 | 130 low-paid cashier | Leaving the wage alone and adding public money is the Friedman route.
++ EC-10/D07b/main-aim=floor OR EC-10/Common/2=agree OR NEW/cashier-pay=topup
+- EC-10/D07b/main-aim=none
+
+ECON.09.cashier NEW ECON.09 Typical partial | 130 low-paid cashier | The distributist answer to low pay.
+= claim More people should earn a living from property they own.
++ NEW/cashier-pay=ownership
+- -
+
+CULT.02.389 | 117 the state surplus | "Low taxes, balanced budgets": paying down debt fits the second half.
++ NEW/surplus=cut AND EC-17.F/Common/1=balance OR NEW/surplus=save AND EC-17.F/Common/1=balance
+- NEW/surplus=services OR EC-17.F/Common/1=discretion
+
+OUT.07.466 | 155 pollution within a permit | Liability even inside a permit is the clean test. "Pay" alone is popular, so it needs the main-tool answer.
++ EN-02/D07/main-instrument=liability AND EN-02/Common/3/Preference=agree OR EN-02/D07/main-instrument=liability AND NEW/permit-pollution=pay
+- EN-02/D07/main-instrument=investment|rules OR EN-02/Common/3/Preference=disagree OR NEW/permit-pollution=no_pay
+
+CIV.5 | 437 terrorism suspect review | The hard case of the same right. Agreeing adds nothing.
++ S3.a/Common/1=agree AND S3.a/Common/2=agree AND S3.a/Common/3=agree
+- S3.a/Common/1=disagree OR S3.a/Common/2=disagree OR S3.a/Common/3=disagree OR NEW/terror-review=disagree
+
+REST.enough NEW AUTH.REST Typical partial | 439 burglary already made right | The reviewer asked for a Core claim. I suggest Typical plus limits: as Core, "usual sentence" would be a veto, which the card says it should not be.
+= claim Repair can take the place of punishment.
++ NEW/repaired-burglary=repair_enough
+- NEW/repaired-burglary=usual
+
+CIV.6 | 598 judge before a home search | A judge's approval is the check.
++ S3.b/Common/1=prohibited|evidence|evidence_or_threat AND S3.b/Clarify/1=prohibited|evidence|evidence_or_threat AND NEW/home-search=always|emergency
+- S3.b/Common/1=unrestricted OR S3.b/Clarify/1=unrestricted OR NEW/home-search=police_decide
+
+RL.15 | 598 judge before a home search | Same rule.
++ S3.b/Common/1=prohibited|evidence|evidence_or_threat AND S3.b/Clarify/1=prohibited|evidence|evidence_or_threat AND NEW/home-search=always|emergency
+- S3.b/Common/1=unrestricted OR S3.b/Clarify/1=unrestricted OR NEW/home-search=police_decide
+
+REP.2 | 633 power never misused | "Free as long as it is not used" denies the belief. "Less free" is not counted as support: it will be a very common answer, and this is a required belief.
++ S1.e/Common/3=agree
+- S1.e/Common/3=disagree OR NEW/unused-power=free
+
+SOV.shield NEW AUTH.SOV Typical partial tentative | 692 sovereignty and mass killing | Shown as evidence.
+= claim A country's sovereignty protects it even from invasion to stop mass killing.
++ NEW/sovereignty-shield=settles
+- NEW/sovereignty-shield=none_here
+
+CULT.04.sovereign NEW CULT.04 Typical partial tentative | 692 sovereignty and mass killing | Shown as evidence.
+= claim A country's sovereignty protects it even from invasion to stop mass killing.
++ NEW/sovereignty-shield=settles
+- NEW/sovereignty-shield=none_here
+
+# ---- Approved cards in parts 1 to 3
+
+ECON.08.820 | 7, 9 | Common ownership is read from the answer that says so.
++ EC-01/Explore/1=public AND EC-01/Common/1/Detail=common AND EC-01/Common/1=disagree
+- EC-01/Common/1/Detail=investor|working|private_mix OR EC-01/Explore/1=private_mix|worker_coop|community|mixed
+
+ECON.11.965 | 6, 7 | "No one owns it" now counts as common title.
++ EC-01/Common/1/Detail=common|community AND EC-01/Common/1/Preference=worker_coop OR EC-01/Common/1/Detail=worker_coop AND EC-01/Common/1/Preference=common|community
+- EC-01/Common/1/Detail=investor|working|private_mix
+
+ECON.11.967 | 7 | Common ownership is not private title.
++ EC-01/Common/1=agree OR EC-01/Common/1/Detail=investor|working|private_mix
+- EC-01/Common/1=disagree AND EC-01/Common/1/Detail=community|public|common
+
+ECON.10.920 | 7 | Common ownership is not private title.
++ EC-01/Common/1=agree OR EC-01/Common/1/Detail=investor|working|private_mix
+- EC-01/Common/1=disagree AND EC-01/Common/1/Detail=community|public|common
+
+ECON.14.1096 | 7 | Society may hold industry in common. State-run industry contradicts syndicalism.
++ EC-01/Common/1=disagree AND EC-01/Common/1/Detail=worker_coop|community|common|social_mix
+- EC-01/Common/1/Detail=investor
+
+ECON.05.702 | 7 | The answer that defines communism no longer meets market socialism.
++ EC-01/Common/1/Detail=worker_coop|consumer_coop|public|community|social_mix
+- EC-01/Common/1/Detail=investor|working|private_mix
+
+ECON.09.870 | 7 | Member-owned co-ops count as private for distributism.
++ EC-01/Common/1/Detail=working
+- EC-01/Common/1/Detail=investor|consumer_coop|public|community|common|social_mix OR EC-01/Common/2=disagree
+
+ECON.09.872 | 7 | Adds two missing answers.
++ EC-01/Common/1/Detail=investor
+- EC-01/Common/1/Detail=working|worker_coop|consumer_coop|public|community|common|social_mix|mixed OR EC-01/Common/1=disagree
+
+ECON.09.873 | 7 | The claim names common title.
++ EC-01/Common/1/Detail=public|community|common
+- EC-01/Common/1/Detail=investor|working|private_mix|worker_coop|consumer_coop
+
+OUT.03.332 | 7 | Adds two missing answers.
++ EC-01/Common/1/Detail=investor
+- EC-01/Common/1=disagree OR EC-01/Common/1/Detail=working|worker_coop|consumer_coop|public|community|common|social_mix|mixed
+
+ECON.17.1196 | 7 | Adds two missing answers.
++ EC-01/Common/1/Detail=public
+- EC-01/Common/4=disagree OR EC-01/Common/1/Detail=investor|working|private_mix|worker_coop|consumer_coop|community|common|social_mix
+
+ECON.11.969 | 31, 33 | One tick no longer supports two opposed profiles.
++ EC-04/D07b/main-recipient=workers
+- EC-04/Common/1=3 OR EC-04/D07b/main-recipient=owners
+
+ECON.16.1163 | 31, 35 | The claim includes liability for losses.
++ EC-04/Common/1=2|3 AND EC-04/D07b/loss-liability=agree
+- EC-04/Common/1=6 OR EC-04/D07b/loss-liability=disagree
+
+ECON.01.521 | 31, 33 | Who comes first decides who keeps the profit.
++ EC-04/Common/1=2 AND EC-04/Common/1=3
+- EC-04/Common/1=6 OR EC-04/D07b/main-recipient=workers|public|none
+
+ECON.02.554 | 31, 33 | Who comes first decides who keeps the profit.
++ EC-04/Common/1=2 AND EC-04/Common/1=3
+- EC-04/Common/1=6 OR EC-04/D07b/main-recipient=workers|public|none
+
+ECON.19.1257 | 31, 33 | Who comes first decides who keeps the profit.
++ EC-04/Common/1=2 AND EC-04/Common/1=3
+- EC-04/Common/1=6 OR EC-04/D07b/main-recipient=workers|public|none
+
+ECON.05.706 | 33 | "In place of private investor returns" needs the investor answer too.
++ EC-04/D07b/main-recipient=workers|public AND EC-01/Common/1=disagree
+- EC-04/D07b/main-recipient=owners|none
+
+ECON.07.778 | 32, 34; lending-at-cost | Reads income from ownership, not interest alone.
++ EC-04/D07b/ownership-income=disagree
+- EC-04/Common/1=3 OR EC-04/D07b/ownership-income=agree OR NEW/lending-at-cost=agreed
+
+ECON.12.1009 | 32, 34 | Reads income from ownership, not interest alone.
++ EC-04/D07b/ownership-income=disagree AND EC-04/Common/1=1|2|6
+- EC-04/Common/1=3 OR EC-04/D07b/ownership-income=agree
+
+ECON.12.1010 | 32, 34; lending-at-cost | Reads income from ownership, not interest alone.
++ EC-04/Common/1=3 OR EC-04/D07b/ownership-income=agree OR NEW/lending-at-cost=agreed
+- EC-04/D07b/ownership-income=disagree AND EC-04/Common/1=6
+
+ECON.19.1259 | 42, 12 | Full title and community rent do not fit together.
++ EC-06/Common/1=1
+- EC-06/Common/1=2|6 OR EC-06/07/rent=agree OR NEW/farm-land=rent
+
+ECON.02.556 | 42 | Full title and community rent do not fit together.
++ EC-06/D07b/main-title=private AND EC-06/Common/1=1
+- EC-06/D07b/main-title=use|public|common OR EC-06/Common/1=2|6 OR EC-06/07/rent=agree
+
+ECON.13.1058 | 42, 45, 12 | First use is enough. Community rent is not full title.
++ EC-06/Common/1=1 AND EC-06/Common/2=none|use
+- EC-06/Common/2=compensate|enough|equal|forbid OR EC-06/Common/1=6 OR EC-06/07/rent=agree OR NEW/farm-land=rent|share|common|use
+
+ECON.12.1013 | 42, 12 | Reads who should hold land as well.
++ EC-07/D07b/main-reason=possession AND EC-01/Common/1=disagree OR NEW/farm-land=use AND EC-01/Common/1=disagree OR EC-06/D07b/main-title=use AND EC-01/Common/1=disagree
+- EC-07/D07b/main-reason=none OR EC-01/Common/1=agree
+
+RL.12 | 12 | An equal share of first-used land is this claim.
++ EC-06/Common/2=equal OR NEW/farm-land=share
+- EC-06/Common/2=none
+
+ECON.15.1134 | 53 | The claim is about owning what you make.
++ EC-07/Common/1=natural AND EC-06/D07b/equal-resource-claim=agree
+- EC-07/D07b/main-reason=none OR EC-06/D07b/equal-resource-claim=disagree
+
+ECON.18.1233 | 53 | The claim is about owning what you make.
++ EC-07/Common/1=natural AND EC-06/D07b/equal-resource-claim=agree
+- EC-06/D07b/equal-resource-claim=disagree
+
+ECON.02.571 | 124 | "Only for defense" counts as open trade when it is the only reason ticked.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.19.1271 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+CULT.02.390 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.12.1019 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.13.1069 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.15.1141 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.16.1174 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.17.1206 | 124 | The same.
++ EC-18/Common/1=open|strategic!
+- EC-18/Common/1=managed
+
+ECON.03.619 | 124 | Unfair subsidies and abusive labor are the old "only under conditions".
++ EC-18/Common/1=unfair|abusive
+- EC-18/Common/1=open|managed
+
+OUT.03.325 | 124 | Reads the abusive labor or pollution answer.
++ EC-18/Common/1=abusive AND BE-04/Common/2=agree
+- EC-18/Common/1=open
+
+ECON.01.531 | 134 | Nobody needing a wage is not "wages are normal".
++ EC-22/Common/1=normal
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.02.575 | 134 | The same.
++ EC-22/Common/1=normal
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.13.1072 | 134 | The same.
++ EC-22/Common/1=normal
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.15.1143 | 134 | The same.
++ EC-22/Common/1=normal
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.19.1273 | 134 | The same.
++ EC-22/Common/1=normal
+- EC-22/Common/1=alternative|none_needed|end
+
+ECON.09.889 | 134 | Ending wage work altogether is not the distributist aim.
++ EC-22/Common/1=alternative|none_needed
+- EC-22/Common/1=normal
+
+ECON.06.747 | 64, 66 | Pay from ownership during the change is what this tradition rejects.
++ EC-09/D07b/main-basis=need AND EC-09/Clarify/2=1
+- EC-09/D07b/main-basis=work|market|market_labor OR EC-09/Clarify/2=2
+
+ECON.07.782 | 64 | The same.
++ EC-09/Clarify/2=1 AND EC-09/Repair/need-endpoint-scope=primary|all
+- EC-09/Repair/need-endpoint-scope=none|supplements|essentials OR EC-09/Clarify/2=2
+
+ECON.08.827 | 64 | The same.
++ EC-09/Clarify/2=1 AND EC-09/Repair/need-endpoint-scope=primary|all
+- EC-09/Repair/need-endpoint-scope=none|supplements|essentials OR EC-09/Clarify/2=2
+
+ECON.12.1016 | 66 | Market earnings from your own work are equal exchange. "Most hours" counts neither way.
++ EC-09/D07b/main-basis=market_labor
+- EC-09/D07b/main-basis=need|equal
+
+ECON.11.972 | 66 | Supported by work only.
++ EC-09/D07b/main-basis=work
+- EC-09/D07b/main-basis=market|market_labor|need|equal|mixed
+
+ECON.05.711 | 66 | Market earnings from work, with a public share of profit.
++ EC-09/D07b/main-basis=market_labor AND EC-04/Common/1=4
+- EC-09/D07b/main-basis=work|need|equal OR EC-04/Common/1=6
+
+ECON.19.1263 | 66 | Excluding rent is not market income as such.
++ EC-09/D07b/main-basis=market
+- EC-09/D07b/main-basis=market_labor|work|need|equal
+
+ECON.13.1062 | 66 | The same.
++ EC-09/D07b/main-basis=market
+- EC-09/D07b/main-basis=market_labor|work|need|equal
+
+ECON.03.609 | 66 | Either market answer fits.
++ EC-09/D07b/main-basis=market|market_labor AND EC-09/Repair/need-endpoint-scope=essentials
+- EC-09/D07b/main-basis=work|need|equal OR EC-09/Repair/need-endpoint-scope=none|primary|all
+
+ECON.06.748 | 66 | Both are pay by work.
++ EC-09/D07b/main-basis=work|market_labor
+- EC-09/D07b/main-basis=need
+
+ECON.10.929 | 66 | Both are pay by work.
++ EC-09/D07b/main-basis=work|market_labor
+- EC-09/D07b/main-basis=need
+
+SOC.04.365 | 69 | "Leave it alone" counts against only together with "leave differences alone".
++ EC-10/Common/1=agree AND EC-10/Common/3=equalize|adequate
+- EC-10/Common/1=disagree OR EC-10/Common/3=local AND EC-10/D07b/main-aim=none
+
+ECON.17.1198 | 69, 71, 75 | The stand-in, used when the two-plans question is not answered.
++ EC-10/D07b/main-aim=chances AND EC-10/Common/3=equalize|adequate OR EC-10/Common/3=equalize|adequate AND EC-10/Common/1=disagree AND EC-10/Clarify/1=disagree OR EC-10/Common/3=equalize|adequate AND EC-10/Common/1=disagree AND EC-10/Clarify/1/Detail=disagree OR EC-10/Common/3=equalize|adequate AND EC-10/Common/1/Detail=small|large|market AND EC-10/Clarify/1=disagree OR EC-10/Common/3=equalize|adequate AND EC-10/Common/1/Detail=small|large|market AND EC-10/Clarify/1/Detail=disagree
+- EC-10/Common/3=local AND EC-10/D07b/main-aim=none OR EC-10/Common/1/Detail=equal OR EC-10/Clarify/1/Detail=agree OR EC-10/D07b/main-aim=equal
+
+ECON.17.1198 @dedicated | 69, 71, 75 | "Neither plan" counts neither way.
++ EC-10/D07g/priority=chances AND EC-10/Common/3=equalize|adequate
+- EC-10/D07g/priority=gap OR EC-10/Common/3=local AND EC-10/D07b/main-aim=none OR EC-10/Common/1/Detail=equal OR EC-10/Clarify/1/Detail=agree OR EC-10/D07b/main-aim=equal
+
+ECON.04.662 | 71 | Almost no gap, or less than twice as much.
++ EC-10/Common/1/Detail=equal|small OR EC-10/Clarify/1/Detail=agree
+- EC-10/Common/1=disagree AND EC-10/Clarify/1=disagree
+
+ECON.13.1064 | 76, 77, 81; clinic-tax | The claim names courts and police.
++ NEW/guaranteed-services=no_guarantee AND EC-11/Common/2=2 AND EC-11/Common/3=2 AND EC-11/D07c/private-courts=agree AND EC-11/D07c/private-police=agree
+- NEW/guaranteed-services=emergency|routine|school|college|childcare|housing|food OR EC-11/Common/2=1 OR EC-11/Common/3=1 OR EC-11/D07c/private-courts=disagree OR EC-11/D07c/private-police=disagree OR NEW/clinic-tax=job|exception
+
+MIN.7 | 77, 78 | A tick for nonprofits counts only beside a protection-only state.
++ EC-11/Common/2=3 AND S1.f/Common/1=protection_only OR EC-11/Common/3=3 AND S1.f/Common/1=protection_only
+- EC-11/Common/2=4 AND EC-11/Common/3=4
+
+ECON.17.1199 | 77, 83 | Reads the question that asks exactly this claim.
++ EC-11/D08b/health=both
+- EC-11/D08b/health=neither|oppose
+
+ECON.03.608 | 88 | Safety rules set before harm are public rules.
++ EC-08/Repair/main-endpoint-mechanism=market AND EC-13/Common/1=harm|prevent|extensive
+- EC-08/Repair/main-endpoint-mechanism=plan|association OR EC-13/Common/1=none
+
+ECON.03.614 | 88 | The same.
++ EC-13/Common/1=none
+- EC-13/Common/1=harm|prevent|extensive
+
+SOC.04.370 | 88 | The same.
++ EC-08/Repair/main-endpoint-mechanism=market AND EC-13/Common/1=harm|prevent|extensive
+- EC-08/Repair/main-endpoint-mechanism=plan|association OR EC-13/Common/1=none
+
+ECON.09.880 | 88 | The same.
++ EC-08/Repair/main-endpoint-mechanism=market AND EC-13/Common/1=harm|prevent|extensive
+- EC-08/Common/1=disagree OR EC-13/Common/1=none
+
+ECON.17.1201 | 88 | The same.
++ EC-13/Common/1=harm|prevent
+- EC-13/Common/1=none|fraud_only
+
+ECON.17.1202 | 88 | The same.
++ EC-13/Common/1=none|fraud_only
+- EC-13/Common/1=harm|prevent|extensive
+
+ECON.13.1065 | 88 | A state that sets safety rules is not "none from a state".
++ EC-13/Common/1=none
+- EC-13/Common/1=fraud_only|harm|prevent|extensive
+
+ECON.19.1267 | 88 | Rules that prevent harm in advance are more than light.
++ EC-13/Common/1=fraud_only|harm
+- EC-13/Common/1=prevent|extensive
+
+SL.13 | 88 | Punishing fraud alone is hardly a public rule.
++ EC-08/Common/1=agree AND EC-13/Common/1=harm|prevent|extensive
+- EC-08/Common/1=disagree OR EC-13/Common/1=none
+
+MIN.5 | 88 | The new answer includes contracts and property.
++ EC-13/Common/1=fraud_only|harm|prevent|extensive AND S1.f/Clarify/2=agree
+- EC-13/Common/1=none OR S1.f/Clarify/2=disagree
+
+ECON.09.884 | 91, 97, 98, 107 | Breaking up a monopoly is not the same as keeping firms small.
++ EC-15/D07b/size-breakup=agree OR EC-13/D07g/proprietors=agree
+- EC-15/Common/2/Preference=disagree OR EC-15/Common/2=opposed
+
+ECON.17.1203 | 92 | Ordering companies what to make is not the Third Way.
++ EC-14/Common/1=general|targeted
+- EC-14/Common/1=rules|none
+
+ECON.17.1205 | 121 | Spending at officials' discretion is not budget discipline.
++ EC-17.F/Common/1=balance|rule
+- EC-17.F/Common/1=discretion
+
+ECON.14.1105 | 137 | Ordinary union supporters tick unions. The main route shows more.
++ EC-24/Common/1=unions AND EC-24/D07b/main-route=unions
+- -
+
+ECON.08.836 | 138 | Named answers replace the agree scale.
++ EC-24/Common/1=workers_state OR EC-24/Clarify/1=workers_state
+- EC-24/Clarify/1=elected|no_state OR EC-24/Common/1=none
+
+ECON.08.837 | 138 | The same.
++ EC-24/Clarify/1=elected|no_state
+- EC-24/Common/1=workers_state OR EC-24/Clarify/1=workers_state
+
+ECON.04.677 | 138 | A government that faces no competing party is not free elections.
++ S5a.a/Common/1=open AND S5a.c/Common/1=transfer
+- S5a.a/Common/1=nominal|monopoly OR S5a.c/Common/1=veto|block OR EC-24/Clarify/1=workers_state
+
+ECON.06.endpoint | 142 | Keeping classes, even with a fairer balance, is not a classless aim.
++ EC-26/Common/1=classless
+- EC-26/Common/1=change|retain_reduced|retain
+
+ECON.07.endpoint | 142 | The same.
++ EC-26/Common/1=classless
+- EC-26/Common/1=change|retain_reduced|retain
+
+ECON.08.endpoint | 142 | The same.
++ EC-26/Common/1=classless
+- EC-26/Common/1=change|retain_reduced|retain
+
+OUT.01.210 | 143, 146 | Agreeing in one case needs the general answer. "Nothing" may mean that polluters should pay.
++ EN-01/Common/1=serious OR EN-01/Explore/1=serious OR EN-01/Clarify/1=agree AND EN-01/D07/general-cost=serious
+- -
+
+OUT.03.309 | 143, 146 | The same.
++ EN-01/Common/1=serious OR EN-01/Explore/1=serious OR EN-01/Clarify/1=agree AND EN-01/D07/general-cost=serious
+- -
+
+SOC.04.389 | 150; coal-and-gas, who-pays-cleanup | Weighing some cost is the moderate view.
++ EN-01/D07/general-cost=serious
+- EN-01/D07/general-cost=little OR NEW/coal-and-gas=keep_coal OR NEW/who-pays-cleanup=no
+
+OUT.04.361 | 158 | Reads the innovation question.
++ EC-14/D07g/innovation=agree AND EN-07.N/Explore/1=agree AND EN-02/Common/2=permitted|required AND EN-02/D07/main-instrument=investment
+- EC-14/D07g/innovation=disagree OR EN-02/Common/2=opposed
+
+OUT.06.427 | 171, 173 | Inheritance need not be the main reason.
++ EN-05/D07/main-reason=inheritance OR EN-05/D08/inherit=agree
+- EN-05/Common/1=none
+
+OUT.01.242 | 174 | Adds a missing answer.
++ EN-06/Common/1=minor
+- EN-06/Common/1=important|joint|central
+
+OUT.02.270 | 183 | Setting land aside is the other half of the claim.
++ EN-08/D07/main-approach=light|set_aside AND EN-08/Clarify/1=set_aside
+- EN-08/D07/main-approach=free
+
+OUT.04.353 | 184, 189 | The claim says "above all for poor countries".
++ EN-09/Common/1=growth AND EN-09/D08/prosperity=agree
+- EN-09/Common/1=reduce AND EN-09/Common/2=reject OR EN-09/D08/prosperity=disagree
+
+OUT.03.306 | 185, 187 | "Within ecological limits" is asked directly.
++ EN-09/Common/2=means|reject AND EN-09/D07/production-limit=agree
+- EN-09/Common/2=end
+
+OUT.04.373 | 186 | Removes a combination that can no longer occur.
++ EN-09/Common/1=reduce AND EN-09/Clarify/1=endpoint|both
+- EN-09/Common/2=end
+
+OUT.06.437 | 195 | "Against, but would not ban it" counts neither way.
++ EN-12/Common/1=support
+- EN-12/Common/1=ban
+
+OUT.01.218 | 196 | Opposed includes a ban.
++ EN-12/Common/2=ban|against
+- EN-12/Common/2=support
+
+OUT.02.273 | 196 | The same.
++ EN-12/Common/2=ban|against
+- EN-12/Common/2=support
+
+OUT.03.321 | 196 | The same.
++ EN-12/Common/2=ban|against
+- EN-12/Common/2=support
+
+OUT.07.477 | 196 | "Against, but would not ban it" counts neither way.
++ EN-12/Common/2=support
+- EN-12/Common/2=ban
+
+OUT.04.358 | 196 | The same.
++ EN-12/Common/2=support
+- EN-12/Common/2=ban
+
+OUT.01.221 | 204 | "Require it" is gone.
++ EN-12/D07/sunlight-reflection-use=against|opposed
+- EN-12/D07/sunlight-reflection-use=preferred
+
+OUT.02.275 | 204 | The same.
++ EN-12/D07/sunlight-reflection-use=against|opposed
+- EN-12/D07/sunlight-reflection-use=preferred
+
+OUT.03.323 | 204 | The same.
++ EN-12/D07/sunlight-reflection-use=against|opposed
+- EN-12/D07/sunlight-reflection-use=preferred
+
+OUT.08.502 | 211, 215, 216 | Replacing a system in stages is gradual. One decisive change is not.
++ PH-03/Common/1=small AND PH-03/Clarify/1=trial OR PH-03/D07/replacement-path=stages AND PH-03/Clarify/1=trial
+- PH-03/Common/1=comprehensive OR PH-03/Clarify/1=accept OR PH-03/D07/replacement-path=break
+
+OUT.10.563 | 218, 219 | "Leave it as it is" joins "make small improvements".
++ PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep AND PH-05/Common/1=keep|reform AND PH-05/Common/2=keep|reform
+- PH-04/Common/2=replace OR PH-04/Common/1=replace OR PH-05/Common/2=replace OR PH-05/Common/1=replace
+
+ECON.04.681 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+ECON.05.720 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+ECON.06.754 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+ECON.07.797 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+ECON.12.1029 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+OUT.03.304 | 219 | The same.
++ PH-04/Common/2=replace
+- PH-04/Common/2=as_is|keep|deep
+
+ECON.08.848 | 218, 219 | The same.
++ PH-04/Common/2=replace OR PH-04/Common/1=replace
+- PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep
+
+ECON.10.944 | 218, 219 | The same.
++ PH-04/Common/2=replace OR PH-04/Common/1=replace
+- PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep
+
+ECON.11.985 | 218, 219 | The same.
++ PH-04/Common/2=replace OR PH-04/Common/1=replace
+- PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep
+
+ECON.14.1111 | 218, 219 | The same.
++ PH-04/Common/2=replace OR PH-04/Common/1=replace
+- PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep
+
+ECON.09.897 | 219 | A distributist keeps private ownership and spreads it.
++ PH-04/Common/2=replace|deep
+- PH-04/Common/2=as_is|keep
+
+OUT.11.582 | 223, 224 | "Move on to new ways" is not restoring.
++ PH-06/Common/1=restore OR PH-06/Clarify/1=restore
+- PH-06/Common/1=build|recover|new AND PH-06/Clarify/1=build|recover|new
+
+OUT.11.594 | 223, 224 | The same.
++ PH-06/Common/1=build|new AND PH-06/Clarify/1=build|new
+- PH-06/Common/1=restore OR PH-06/Clarify/1=restore
+
+CULT.01.316 | 225 | Keeping institutions as they are does not count against a conservative.
++ PH-07/Common/1=reform
+- PH-07/Common/1=replace
+
+CULT.02.379 | 225 | The same.
++ PH-07/Common/1=reform
+- PH-07/Common/1=replace
+
+CULT.03.428 | 225, 231 | Reads the question that asks this claim.
++ PH-07/D07k/continuity=agree
+- PH-07/Common/1=replace OR PH-07/D07k/continuity=disagree
+
+ECON.08.841 | 615, 616 | Open elections with a transfer of power rule out a party that holds on.
++ S5a.e/Common/1=monopoly|privilege
+- S5a.e/Common/1=none|persuasion OR S5a.e/Explore/1=persuasion OR S5a.a/Common/1=open AND S5a.c/Common/1=transfer
+
+CULT.05.534 | 249 | Valuing a tie is not rejecting it.
++ BE-05/Common/1=central
+- BE-05/Common/1=none
+
+CULT.07.617 | 249 | The same.
++ BE-05/Common/1=central
+- BE-05/Common/1=none
+
+CULT.01.326 | 249 | The same.
++ BE-05/Common/1=central
+- BE-05/Common/1=none
+
+CULT.03.445 | 249 | The same.
++ BE-05/Common/1=central
+- BE-05/Common/1=none
+
+CULT.06.574 | 250 | Loving the country's people is not an ethnic belief by itself.
++ BE-05/Common/1=central AND BE-05/Clarify/1=people AND NEW/american-claim=ancestry_person OR BE-05/Common/1=central AND BE-05/D07b/main-loyalty=ethnic
+- BE-05/Common/1=none
+
+CULT.05.537 | 252, 257 | Reads self-rule for your own nation. Refusing counts neither way.
++ BE-06/D07k/own-nation=agree
+- BE-06/Common/1=none
+
+CULT.06.577 | 252, 257 | Reads self-rule for your own nation.
++ BE-06/D07k/own-nation=agree
+- BE-06/Common/1=none OR BE-06/D07k/own-nation=disagree
+
+CULT.07.620 | 252, 256 | Reads "every nation alike".
++ BE-06/D07b/every-nation=agree
+- BE-06/Common/1=none
+
+CULT.10.736 | 252 | Outright independence is not a multicultural claim.
++ BE-06/Common/1=autonomy|unspecified
+- BE-06/Common/1=none
+
+CULT.04.487 | 261 | Open entry counts against a broad right to refuse.
++ BE-08/Common/1=broad
+- BE-08/Common/1=none|open
+
+SOC.03.296 | 261 | The same.
++ BE-08/Common/1=broad
+- BE-08/Common/1=none|open
+
+CULT.07.629 | 261 | Open entry counts against a right to limit it.
++ BE-08/Common/1=broad|limited
+- BE-08/Common/1=open
+
+CULT.07.632 | 268 | Wanting ethnic preference is not "open to all origins".
++ BE-11/Common/2=earned
+- BE-11/Common/2=unavailable OR BE-09/Clarify/1=favored|required
+
+CULT.06.582 | 288 | A right of return for the largest group is direct evidence.
++ BE-07/Common/1=c AND BE-09/Clarify/1=favored|required OR BE-07/Common/1=c AND BE-12/D07g/return=agree
+- BE-09/Clarify/1=opposed
+
+CULT.04.489 | 271 | "No duty here, but help them nearby" is a common national conservative view.
++ BE-10/Common/1=bounded AND BE-10/Repair/Policy-elsewhere=favored|required
+- BE-10/Common/1=strong OR BE-10/Repair/Policy-elsewhere=opposed OR BE-10/Common/1=none AND BE-10/Repair/Policy-elsewhere=permitted
+
+CULT.04.481 | 296, 297 | The stand-in. Doing official business in English is not protecting an inherited culture.
++ BE-14/Clarify/1=protect
+- BE-14/Common/1=none AND BE-14/Clarify/1=none
+
+CULT.06.584 | 296, 299 | Needs the ancestry answer.
++ BE-14/D07b/culture=protect AND NEW/american-claim=ancestry_person
+- BE-14/Common/1=none AND BE-14/D07b/culture=none
+
+CULT.07.624 | 301 | "Nothing should be expected" may mean not forcing anyone.
++ BE-15/Common/1=integration|accommodation
+- BE-15/Common/1=assimilation|separation
+
+SEC.2 | 319 | An official religion is a formal privilege.
++ C3a.b/Common/1=none|ceremonial
+- C3a.b/Common/1=privilege|official OR C3a.b/Clarify/1=agree
+
+SOC.04.384 | 333 | Nearly every other profile agrees, so agreeing proves nothing.
++ -
+- C4a.b/Common/1=disagree
+
+NEW:CULT.03:social-unity | 391 | Rejecting one source of aid is not rejecting every public duty.
++ PH-07/D07/unity-reason=agree AND CU-10/Clarify/1=agree
+- PH-07/D07/unity-reason=disagree OR CU-10/Clarify/1=disagree AND CU-09/Repair/Government=none
+
+CULT.03.425 | 391 | The same.
++ CU-10/Clarify/1=disagree AND CU-09/Repair/Government=none
+- CU-10/Clarify/1=agree
+
+CULT.03.432 @dedicated | 357 | Disagreeing with the direct question counts against the claim.
++ CU-01/D07h/presumption=agree
+- CU-01/Common/1=none OR CU-01/D07h/presumption=disagree
+
+SOC.01.194 | 360 | Wanting government out of marriage settles nothing.
++ CU-03/Common/1=2|4
+- CU-03/Common/1=1
+
+CULT.01.321 | 360 | The same.
++ CU-03/Common/1=1
+- CU-03/Common/1=2|4
+
+CULT.04.494 | 360 | The same.
++ CU-03/Common/1=1
+- CU-03/Common/1=2|4
+
+SOC.02.234 | 365 | Leaving the choice to parents respects a parent who stays home.
++ SO-05/Common/1=sex_roles OR CU-04/Clarify/1=home
+- SO-05/Common/1=shared AND SO-05/D07b/sex-decides-role=disagree AND CU-04/Clarify/1=shared
+
+SOC.02.230 | 367 | Someone who rejects tax breaks can still favor marriage.
++ CU-04/D07e/marriage=married OR CU-04/Common/1=support
+- CU-04/D07e/marriage=same
+
+SOC.02.228 | 371 | The shared ideal has to be a moral one.
++ CU-06/Common/1=encourage|binding AND CU-06/Clarify/1=moral
+- CU-06/Common/1=private
+
+CULT.04.497 | 372 | The claim names a national culture.
++ BE-14/D07b/culture=encourage|protect AND CU-06/Clarify/1=moral|religious|national
+- BE-14/D07b/culture=none OR CU-06/Common/1=private
+
+REST.2 | 402 | "The owner decides" is also a voluntary role.
++ O5.c/Common/1=voluntary|decides
+- O5.c/Common/1=unavailable
+
+SOC.01.review.SO-12 | 453, 455 | Named answers replace the agree scale.
++ SO-12/Common/2=agree AND SO-12/Common/1=wrong OR SO-12/Common/2=agree AND SO-12/Common/1=choice AND SO-12/D07i/custom=agree
+- SO-12/Common/1=good OR SO-12/Common/2=disagree
+
+FED.1 | 460 | Named answers replace the agree scale.
++ G1.a/D07b/state-decisions=state|state_mostly
+- G1.a/D07b/state-decisions=national
+
+ECON.08.846 | 460 | The same.
++ G1.a/D07b/state-decisions=national AND G1.c/Common/1=higher
+- G1.a/D07b/state-decisions=state AND G1.c/Common/1=lowest_capable
+
+FED.3 | 462, 463 | The guarantee question asks the claim directly.
++ G1.b.powers/Common/1=disagree OR G1.b.powers/07/reserved=agree
+- G1.b.powers/Common/1=agree
+
+FED.2 | 464 | Named answers replace the agree scale.
++ G1.b.voice/Common/1=equal|weighted
+- G1.b.voice/Common/1=none
+
+SUB.1 | 465 | Same opposing answers as Distributism. "Other" settles nothing.
++ G1.c/Common/1=lowest_capable
+- G1.c/Common/1=higher|local
+
+SUB.2 | 466 | Relabeled. The answers are the same.
+= claim Help the lower level before taking over.
+
+CD.7 | 467 | Letting the state step in over sewage is this claim.
++ G1.c/Common/1=lowest_capable OR G1.c/Clarify/1=assist|take_over OR G1.c/D07b/spillover=agree
+- G1.c/Common/1=local OR G1.c/Clarify/1=local
+
+ECON.16.1176 | 474 | An ordinary law on competition settles nothing.
++ G3.a/Explore/1=entrenched
+- G3.a/Explore/1=no_rule
+
+SOC.04.390 | 483 | Officials deciding after advice is not independence.
++ G4b.a/Common/1=independent
+- G4b.a/Common/1=approval|advice
+
+RD.3 | 485, 488 | A few binding votes leave ordinary lawmaking with legislators. "Both must approve" counts neither way.
++ G5.a/Common/1=advisory|representatives|some_binding OR G5.a/D07i/regular=advisory|no_vote
+- G5.a/Common/1=binding
+
+DD.1 | 485, 488 | Needs votes that decide, not only support for using them often.
++ G5.a/Common/1=binding|concurrent
+- G5.a/Common/1=representatives|advisory OR G5.a/D07i/regular=advisory|no_vote
+
+DD.2 | 485, 488 | The same.
++ G5.a/Common/1=binding|concurrent
+- G5.a/Common/1=representatives|advisory
+
+POP.2 | 494 | Rivals who each truly represent part of the people means no single will.
++ G6.b/D07b/one-will=agree
+- G6.b/D07b/one-will=disagree OR G6.b/Common/1=agree
+
+PA.1 | 527 | Saying government can earn the right also rejects the claim.
++ S1.a/Common/1=denied
+- S1.a/Common/1=conditional|affirmed
+
+ECON.13.1073 | 530 | A person can sign up to be governed. No real state ever got that agreement.
++ S1.a/Common/1=denied AND S1.a/Common/1/Consent=personal|never
+- S1.a/Common/1=conditional|affirmed
+
+PA.2 | 534, 536 | Whether there is a government is now its own question.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+PA.12 | 534, 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+MIN.2 | 534, 536 | Supported by police, courts and defense only.
++ S1.c/Common/1=minimal
+- S1.c/D08/state=no
+
+MIN.10 | 536 | Whether there is a government is now its own question.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+ECON.02.576 | 534, 536, 551 | Limited means less than today. "A wide range of services" does not support it.
++ S1.a/Common/1=conditional|affirmed AND S1.c/Common/1=less|minimal AND S1.f/Common/1=protection_only|exceptions
+- S1.a/Common/1=denied OR S1.c/D08/state=no OR S1.f/Common/1=no_functions
+
+ECON.16.1175 | 534, 536 | The same.
++ S1.c/Common/1=less|minimal
+- S1.c/D08/state=no
+
+ECON.04.675 | 536 | Whether there is a government is now its own question.
++ S1.c/D08/state=yes AND S5a.a/Common/1=open AND S5a.c/Common/1=transfer
+- S1.c/D08/state=no
+
+ECON.05.717 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.06.752 | 536 | The same.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+ECON.06.753 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.07.792 | 536 | The same.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+ECON.07.793 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.08.840 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.10.938 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.11.980 | 536 | The same.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+ECON.11.981 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+ECON.12.1024 | 536 | The same.
++ S1.c/D08/state=no
+- S1.c/D08/state=yes
+
+ECON.13.1074 | 536 | The same.
++ S1.c/D08/state=yes
+- S1.c/D08/state=no
+
+PAT.3 | 537, 600 | Refusing to override a patient's choice counts against the claim.
++ S4.a/Common/1=sufficient
+- S4.a/Common/1=relevant|rejected OR S1.d.body/Common/1=disagree
+
+CIV.1 | 568, 570 | Stopping a speaker only for danger protects speech. Limiting criticism does not.
++ S2.a/Common/1=protect|safety_only OR S2.a/Clarify/1=agree
+- S2.a/Common/1=content OR S2.a/Clarify/1=disagree OR S2.a/D07e/regeneration=agree
+
+CL.8 | 568, 570 | The same.
++ S2.a/Common/1=protect|safety_only OR S2.a/Clarify/1=agree
+- S2.a/Common/1=content OR S2.a/Clarify/1=disagree OR S2.a/D07e/regeneration=agree
+
+RL.14 | 568, 570 | The same.
++ S2.a/Common/1=protect|safety_only OR S2.a/Clarify/1=agree
+- S2.a/Common/1=content OR S2.a/Clarify/1=disagree OR S2.a/D07e/regeneration=agree
+
+SL.18 | 568, 570 | The same.
++ S2.a/Common/1=protect|safety_only OR S2.a/Clarify/1=agree
+- S2.a/Common/1=content OR S2.a/Clarify/1=disagree OR S2.a/D07e/regeneration=agree
+
+AUTH.9 | 568 | The first two answers protect speech.
++ S2.a/Common/1=content OR S2.a/Clarify/1=disagree
+- S2.a/Common/1=protect|safety_only OR S2.a/Clarify/1=agree
+
+ECON.08.844 | 568 | The same.
++ S2.a/Common/1=content
+- S2.a/Common/1=protect|safety_only
+
+MOR.1 | 604 | "It counts" supports the claim. A limit keeps that answer at qualified.
++ S4.b/Common/1=sufficient|relevant
+- S4.b/Common/1=rejected
+
+MOR.2 | 604 | The same.
++ S4.b/Common/1=sufficient|relevant
+- S4.b/Common/1=rejected
+
+RL.9 | 604, 605 | Named answers replace the agree scale.
++ S4.b/Common/1=rejected OR S4.b/Common/1/Detail=disagree
+- S4.b/Common/1=sufficient OR S4.b/Common/1/Detail=agree
+
+EA.1 | 608 | An open ballot supports this only beside rules that tilt the contest.
++ S5a.a/Common/1=nominal OR S5a.a/Common/1=open AND S5a.b/Common/1=hard_to_beat|closed
+- S5a.a/Common/1=monopoly
+
+EA.2 | 610, 611 | A veto after an open and fair vote is not a rigged contest.
++ S5a.b/Common/1=hard_to_beat|closed OR S5a.a/Common/1=nominal
+- S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
+
+RD.1 | 138, 610, 614 | Rules that make the party in power very hard to beat count against real choice.
++ S5a.a/Common/1=open AND S5a.b/Common/1=fair
+- S5a.a/Common/1=nominal|monopoly OR S5a.b/Common/1=hard_to_beat|closed OR S5a.d/D07b/one-party=agree OR EC-24/Clarify/1=workers_state
+
+RD.2 | 138 | A government that faces no competing party blocks the winners.
++ S5a.c/Common/1=transfer
+- S5a.c/Common/1=veto|block OR EC-24/Clarify/1=workers_state
+
+CD.3 | 610 | Rules that make the party in power very hard to beat count against the claim.
++ S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
+- S5a.a/Common/1=nominal|monopoly OR S5a.b/Common/1=hard_to_beat|closed OR S5a.c/Common/1=veto|block
+
+OP.2 | 610 | Both middle answers still let other parties run.
++ S5a.a/Common/1=monopoly OR S5a.b/Common/1=closed OR S5a.c/Common/1=block
+- S5a.a/Common/1=open AND S5a.b/Common/1=fair|edge|hard_to_beat AND S5a.c/Common/1=transfer
+
+ECON.05.719 | 610 | The old "tilted" becomes "very hard to beat".
++ S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
+- S5a.a/Common/1=nominal|monopoly OR S5a.b/Common/1=hard_to_beat|closed OR S5a.c/Common/1=veto|block
+
+OUT.03.326 | 610 | The same.
++ S5a.a/Common/1=open AND S5a.b/Common/1=fair AND S5a.c/Common/1=transfer
+- S5a.a/Common/1=nominal|monopoly OR S5a.b/Common/1=hard_to_beat|closed OR S5a.c/Common/1=veto|block
+
+ABS.4 | 621 | A leader who must obey the law has an enforceable limit.
++ S5b.b/Common/1=hereditary|selected AND S5b.c/Common/1=final AND S5b.c/D07k/monarch-review=disagree
+- S5b.c/Common/1=ceremonial|bounded|none OR S5b.c/D07k/monarch-review=agree OR S5b.a/D07b/ruler-limits=agree
+
+PER.1 | 628 | A prime minister who chooses a cabinet alone is normal democracy.
+= role Typical
+
+ECON.14.1107 | 638 | Rejecting lawful change shows this only beside a wish to replace the system.
++ S6.a/Common/1=disagree AND PH-04/Common/1=replace OR S6.a/Common/1=disagree AND PH-04/Common/2=replace OR S6.a/Common/1=disagree AND PH-05/Common/1=replace OR S6.a/Common/1=disagree AND PH-05/Common/2=replace OR S6.a/Clarify/1=agree
+- EC-24/D07b/main-route=elected
+
+SOV.1 | 665 | Nearly everyone would turn down an expansion, so that answer proves nothing.
++ W1.a/D07k/vital-veto=agree
+- W1.a/D07k/vital-veto=disagree
+
+DEF.1 | 695 | Force only at home, or never, rules out the promise.
++ W2a.b/Common/1=commit
+- W2a.b/Common/1=no_commitment|rejected OR W2b.c/P87/purposes=never|us_only
+
+DEF.2 | 670 | Reads the duty itself.
++ W2a.b/D07/ally-duty=agree
+- W2a.b/D07/ally-duty=disagree
+
+HUM.1 | 695 | Never using force abroad rules this out. Limits cover the two middle answers.
++ W2b.a/Common/1=agree OR W2b.c/Common/2=agree
+- W2b.a/Common/1=disagree OR W2b.c/P87/purposes=never
+
+CULT.08.662 | 693 | One local case is evidence, not a requirement.
++ CU-09/D07b/subsidiarity=agree OR BE-01/P87/sustain=agree
+- CU-09/D07b/subsidiarity=disagree
+
+LL.1 | military-draft | The stand-in, used when the work question is not answered.
++ S1.d.body/Common/1=disagree
+- S1.d.body/Common/1=agree OR NEW/military-draft=agree
+
+PH.1 | 532 | Named answers replace the agree scale. "Yes, but not in every case" still says law binds.
++ S1.b/Common/1=no
+- S1.b/Common/1=always|limits
+
+PH.6 | 532 | The same.
++ S1.b/Common/1=always
+- S1.b/Common/1=no
+
+CULT.06.579 | 293 | The checklist is gone. The ancestry question and the three people carry this.
++ BE-13/Common/1=irrelevant
+- NEW/american-claim=ancestry_person

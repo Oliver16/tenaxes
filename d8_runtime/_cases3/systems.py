@@ -4,14 +4,14 @@ from .engine import slot as slot
 def repair(p,a,t):
     if t['grade'] not in ('hidden','shared') or p not in ('ECON.08','ECON.16','SOC.03'):
         return t
-    def v(n): return a.get(slot(n))
+    def v(n): return a.old.get(slot(n))
     def yes(*ns): return all(v(n) in ('a','sa') for n in ns)
     def no(n): return v(n) in ('d','sd')
     def includes(n,k): return isinstance(v(n),list) and k in v(n)
     def qualify(note,groups):
         t.update(grade='qualified',policy=note,publishable=False)
         for title,ns in groups.items():
-            t.setdefault('applications',{})[title]=[slot(n) for n in ns if slot(n) in a]
+            t.setdefault('applications',{})[title]=[slot(n) for n in ns if slot(n) in a.old]
     if p=='ECON.08':
         # A movement's role during transition is distinct from its later legal status.
         transition=(yes(140) and v(9)=='public' and includes(59,'plan') and v(141)=='workers_state'
@@ -53,7 +53,7 @@ def repair(p,a,t):
             from .engine import r,old
             for key,(ns,passed) in conditions.items():
                 for n in ns:
-                    if n in (310,314) or slot(n) not in a: continue
+                    if n in (310,314) or slot(n) not in a.old: continue
                     t['fields'].setdefault(r.items[n]['field'],old.blank())['evidence'].append(
                         dict(slot=slot(n),condition=key,met=passed))
     return t

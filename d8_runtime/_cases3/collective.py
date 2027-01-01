@@ -7,7 +7,7 @@ def repair(p,a,t):
     if any(t.get(k) for k in ('direct','paired','weak','missing','conflicts')):
         return t
     def v(i):
-        return a.get(slot(i))
+        return a.old.get(slot(i))
     def tick(i,code):
         return isinstance(v(i),list) and code in v(i)
     if v(3) not in ('sa','a') or v(23) in ('oppose','investors','state') or tick(63,'3') or v(66)=='all' or v(33) in ('a','sa'):return t
@@ -31,7 +31,7 @@ def repair(p,a,t):
     else:
         if not (tick(6,'working') and tick(6,'worker_coop') and v(7) in ('working','worker_coop')
                 and v(30)=='mutual' and v(33) in ('d','sd') and v(34) in ('workers','working')
-                and v(48)=='use' and v(62)=='market' and v(67) in ('work','market')):
+                and v(48)=='use' and v(62)=='market' and v(67) in ('work','market','market_labor')):
             return t
         if v(2) in ('d','sd') or tick(32,'3') or v(56) in ('d','sd'):
             return t

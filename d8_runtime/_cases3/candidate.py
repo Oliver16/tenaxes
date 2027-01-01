@@ -58,21 +58,23 @@ def direction(v):
   if 'content' in v:return 0
   if 'protect' in v:return 1
   return None
- if v in ('a','sa','protect','binding'):return 1
+ if v in ('a','sa','protect','safety_only','binding'):return 1
  if v in ('d','sd','content','unchecked'):return 0
 
 def evidence(x,a):
  def hit(k,vs):
   v=a.get(k)
-  return bool(vs.intersection(v)) if isinstance(v,list) else v in vs
+  return bool(vs.intersection(v)) or len(v)==1 and v[0]+'!' in vs if isinstance(v,list) else v in vs
  yes,no=({k for c in side if all(hit(k,v) for k,v in c) for k,_ in c} for side in x['expr'])
  if not yes and not no:return None,set()
  s=yes|no
  v=.5 if yes and no else float(bool(yes))
  if x['id'] in ('CIV.1','CL.8','RL.14','SL.18','AUTH.9'):
   d=values(a,[200,350,544,545])
-  v=mean(d)
-  if x['id']=='AUTH.9':v=1-v
+  if x['id']!='AUTH.9' and a.get('S2.a/D07e/regeneration') in ('a','sa'):d.append(0)
+  if d:
+   v=mean(d)
+   if x['id']=='AUTH.9':v=1-v
   s.update(B[j]['slot'] for j in [544,545] if values(a,[j]))
  elif x['id'] in ('CON.2','REP.7','ECON.02.577','CULT.02.372','AUTH.8'):
   d=values(a,[223,224,534,535,542,543])

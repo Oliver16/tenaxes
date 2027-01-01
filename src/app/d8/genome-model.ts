@@ -139,7 +139,7 @@ function tensions(answers: Answers, bank: typeof questions, edition?: string) {
     const key = r.kind + '|' + [r.l, r.r].sort().join('|'), lb = shownAt(set, r.lb), rb = shownAt(set, r.rb)
     if (seen.has(key) || lb === undefined || rb === undefined) continue
     seen.add(key)
-    const note = r.kind !== 'paired cases' ? r.note : isModular(edition)
+    const note = r.kind !== 'paired cases' || set.first ? r.note : isModular(edition)
       ? 'You drew a line between these two cases. Which detail mattered to you?'
       : bank !== questions ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note
     out.push({ id: r.id, kind: r.kind, note, left: side(r.l, lb), right: side(r.r, rb) })
@@ -208,6 +208,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
     rv: { [me01]: tensions(answers, bank, edition) },
     prof: Object.fromEntries(Object.entries(set.profiles).map(([id, bands]) => [id, [...new Set(bands.map(b => regionOf[b]).filter(Boolean))]])),
     kind: set.kinds,
+    ...(set.first ? { tens: { first: set.first, order: set.order } } : {}),
   }
   const C = {
     names: catalog.names, rules: catalog.rules, grouping: catalog.grouping,

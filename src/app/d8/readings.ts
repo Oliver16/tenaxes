@@ -3,6 +3,7 @@
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import readingsJson from './genome-readings.json'
+import readings3 from './readings-cases-3.json'
 
 type Case = { slot: string; map: Record<string, number | null> }
 export type Reading = {
@@ -21,6 +22,8 @@ type Spec = {
   prompts: { id: string; kind: string; l: string; lc: string[]; lb: string; r: string; rc: string[]; rb: string; note: string }[]
   profiles: Record<string, string[]>
   kinds: Record<string, string>
+  /** How many answer pairs to show before "Show the rest", and the order of their kinds. */
+  first?: number; order?: string[]
 }
 export type Readings = Spec & {
   /** The visible reading IDs, in genome order, and the place of each. */
@@ -52,6 +55,7 @@ const first = readingsJson as unknown as Spec
 const sets: Record<Edition['readings'], Readings> = {
   original: readings(first),
   'cases-2': readings(first, { 'EC-02/D08b/title': ['working', 'private'] }),
+  'cases-3': readings(readings3 as unknown as Spec),
 }
 
 export const readingsFor = (edition?: string): Readings => sets[editionOf(edition).readings]

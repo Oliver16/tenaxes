@@ -85,14 +85,14 @@ def compare(p,a,b):
 def export(x):
  rule={k:x[k] for k in ('family','claim','role','quality','tentative')}
  for key,side in zip(('support','oppose'),x['expr']):
-  rule[key]=[[[k,sorted(v)] for k,v in g] for g in side]
+  rule[key]=[[[k,sorted(c.rstrip('!') for c in v)] for k,v in g] for g in side]
  rule['cases']=contextual.get(x['id'],[])
  return rule
 
 def sides(x,a):
  def hit(k,vs):
   v=a.get(k)
-  return bool(vs.intersection(v)) if isinstance(v,list) else v in vs
+  return bool(vs.intersection(v)) or len(v)==1 and v[0]+'!' in vs if isinstance(v,list) else v in vs
  return [{k for g in side if all(hit(k,vs) for k,vs in g) for k,_ in g} for side in x['expr']]
 
 def strength(k,v):

@@ -3,7 +3,7 @@ from ._model import TABLES
 by = TABLES['policy.by']
 
 def index(a):
- return {by[k][0]:(''.join(sorted(by[k][1][x] for x in v)) if isinstance(v,list) else by[k][1].get(v,'')) for k,v in a.items()}
+ return {by[k][0]:(''.join(sorted(by[k][1].get(x,'') for x in v)) if isinstance(v,list) else by[k][1].get(v,'')) for k,v in a.items()}
 
 def status(z):
  if not z['show']:return 'shared' if z.get('shared') else 'hidden'

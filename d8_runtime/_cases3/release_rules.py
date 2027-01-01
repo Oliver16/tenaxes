@@ -6,6 +6,7 @@ from . import candidate as model
 from . import stable_score as st
 from ._model import TABLES
 P = TABLES['candidate.P']
+final = TABLES['cases3.final']
 base = TABLES['rc3.base']
 candidate = TABLES['release_rules.candidate']
 new_rules = TABLES['release_rules.new_rules']
@@ -19,26 +20,28 @@ def blocked(i):
 
 def evaluate(p,a,*,legacy=False,adjust=None):
  if p=='OUT.09':
-  domains={k:a[k] for k in ('PH-04/Common/1','PH-04/Common/2','PH-05/Common/1','PH-05/Common/2','PH-07/Common/1') if a.get(k)=='replace'}
+  domains={k:a.old[k] for k in ('PH-04/Common/1','PH-04/Common/2','PH-05/Common/1','PH-05/Common/2','PH-07/Common/1') if a.old.get(k)=='replace'}
   return dict(show=bool(domains),label='specific finding' if domains else 'no finding',signals=list(domains))
  if p=='AUTH.RAC':return dict(show=False,label='pending evidence')
  keys=effective(p,a)
  keys.update(updates)
  ids=[i for i in P[p] if not blocked(i)]
  ids.extend(i for i,(profile,_,_,_) in new_rules.items() if profile==p and not legacy and i!='NEW:SOC.01:persisting-injustice')
- if p=='AUTH.DD' and a.get('G5.a/Common/1')=='some_binding' and a.get('G5.a/D07i/regular') not in ('sa','a','d','sd'):
+ if p=='AUTH.DD' and a.old.get('G5.a/Common/1')=='some_binding' and a.old.get('G5.a/D07i/regular') not in ('sa','a','d','sd'):
   keys['DD.1']=change('DD.1','G5.a/Common/1=some_binding','','partial')
- if p=='ECON.03' and a.get('EC-19/D07h/industry-agreements') in ('a','sa','sd','d'):
+ if p=='ECON.03' and a.old.get('EC-19/D07h/industry-agreements') in ('a','sa','sd','d'):
   yes='EC-19/Common/1=retaliation AND EC-19/Common/1=bargain AND EC-19/D07h/industry-agreements=agree'
   no='EC-19/Common/1=none OR EC-19/D07h/industry-agreements=disagree'
   keys['ECON.03.620']=dict(base['ECON.03.620'],positive=yes,negative=no,expr=[compile_side(yes,candidate),compile_side(no,candidate)])
  if adjust is not None:adjust(p,a,keys,ids)
+ for i,edit in final.items():
+  if i in keys:keys[i]=dict(keys[i],**edit)
  if not any(keys[i]['role']=='Core' for i in ids):return dict(show=False,label='pending evidence')
  z=st.score(p,a,order=ids,newkeys=keys)
  missing=[i for i in required.get(p,[]) if not (legacy and i in new_rules) and (i not in ids or model.evidence(keys[i],a)[0]!=1)]
  if p=='CULT.08' and not any(keys[i]['role']=='Typical' and model.evidence(keys[i],a)[0]==1 for i in ids):missing.append('independent support')
  if p=='SOC.03':missing.append('unmeasured defining beliefs')
- if p=='SOC.01':z['context_only']=a.get('SO-12/D07i/custom')
+ if p=='SOC.01':z['context_only']=a.old.get('SO-12/D07i/custom')
  if missing:
   z['missing'].extend(missing)
   if z['show']:z.update(show=False,label='partial')

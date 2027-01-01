@@ -21,7 +21,7 @@ def compile_side(text,lookup=lookup):
    for word,ids in [('agree',{'sa','a'}),('disagree',{'d','sd'})]:
     if word in codes and lookup[k]['mode']=='agreement':
      codes.remove(word);codes.update(ids)
-   assert codes<=set(lookup[k]['ids']),(k,codes)
+   assert {c.rstrip('!') for c in codes}<=set(lookup[k]['ids']),(k,codes)
    clause.append((k,codes))
   out.append(clause)
  return out
@@ -29,7 +29,7 @@ def compile_side(text,lookup=lookup):
 def effective(p,a):
  keys=base.copy()
  for i,(k,x) in direct.items():
-  if x['profile']==p and a.get(k) in ('sa','a','sd','d'):keys[i]=x
+  if x['profile']==p and a.old.get(k) in ('sa','a','sd','d'):keys[i]=x
  # Birthplace alone is narrower than all unchosen ties.
  if p=='CULT.08':
   keys['CULT.08.660']=change('CULT.08.660',ties+'=disagree',ties+'=agree')
@@ -37,6 +37,6 @@ def effective(p,a):
  if p=='ECON.17' and keys['ECON.17.1198'] is base['ECON.17.1198']:
   if model.evidence(base['ECON.17.1198'],a)[0]==1:
    keys['ECON.17.1198']=dict(base['ECON.17.1198'],quality='partial')
- if p=='OUT.01' and a.get('EN-06/Common/1')=='joint':
+ if p=='OUT.01' and a.old.get('EN-06/Common/1')=='joint':
   keys['OUT.01.209']=change('OUT.01.209','EN-06/Common/1=joint','','partial')
  return keys

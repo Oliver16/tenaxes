@@ -3,19 +3,19 @@ from .rc2b import score_b as score_b
 
 def score_c(p,a):
  z=score_b(p,a)
- def yes(k):return a.get(k) in ('a','sa')
- def no(k):return a.get(k) in ('d','sd')
+ def yes(k):return a.old.get(k) in ('a','sa')
+ def no(k):return a.old.get(k) in ('d','sd')
  def limited(note):
   return dict(z,show=True,label='qualified',reasons=z['reasons']+[note])
  if z.get('direct') or z.get('paired') or z.get('weak') or z.get('research_only'):return z
  if p=='ECON.17' and z.get('core')==1 and z['coverage']>=.5 and z['wider']>=.65 and z['extra']>=2 and not z['missing']:
-  if a.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.get('EC-11/D07b/main-guarantor')=='public' and yes('EC-12/Clarify/1') and a.get('S5a.a/Common/1')=='open':
+  if a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.old.get('EC-11/D07b/main-guarantor')=='public' and yes('EC-12/Clarify/1') and a.old.get('S5a.a/Common/1')=='open':
    return limited('Market provision, public guarantee, opportunity priority and work conditions. Mixed delivery or intervention preferences need separate confirmation.')
  if z['show']:return z
  if p=='AUTH.RC' and yes('C3a.c/Common/1') and z.get('core')==1 and z['wider']>=.65 and z['extra']>=3 and not z['missing']:
   return limited('Direct support for passing on religious morals with several supporting positions. Limited coverage of the wider tradition.')
  if p=='SOC.02' and yes('CU-04/D07k/public-reasons') and no('C3a.a/Repair/OfficialGrounds') and yes('CU-04/D07e/marriage') and z['core']==1 and z['wider']>=.65 and z['extra']>=2 and not z['missing']:
   return limited('Explicit secular grounds for marriage policy. Broader public morality or religious participation remains uncertain.')
- if p=='AUTH.LL' and z.get('missing')==['LL.1'] and 'S1.d.body/Common/1' not in a and yes('S1.d.body/D07b/principle') and yes('S1.d.labor/D07j/control') and yes('EC-06/D07b/equal-resource-claim') and yes('EC-06/D07e/exclusive') and not yes('S1.d.labor/Common/1'):
+ if p=='AUTH.LL' and z.get('missing')==['LL.1'] and 'S1.d.body/Common/1' not in a.old and yes('S1.d.body/D07b/principle') and yes('S1.d.labor/D07j/control') and yes('EC-06/D07b/equal-resource-claim') and yes('EC-06/D07e/exclusive') and not yes('S1.d.labor/Common/1'):
   return dict(limited('Bodily and labor authority supported directly. No evidence from the transfusion case.'),missing=[],unobserved_case='S1.d.body/Common/1')
  return z

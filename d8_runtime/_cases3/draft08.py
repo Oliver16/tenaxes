@@ -5,11 +5,11 @@ slots = TABLES['draft08.slots']
 
 def score(p,a,prior=None):
  z=candidate(p,a) if prior is None else prior
- get=a.get
+ get=a.old.get
  def v(k):return get(slots[k])
  def yes(*ks):return all(get(k) in ('sa','a') for k in ks)
  def no(k):return get(k) in ('sd','d')
- def tick(k,val):return isinstance(get(k),list) and val in a[k]
+ def tick(k,val):return isinstance(get(k),list) and val in a.old[k]
  def adjust(note,show,rule):
   return dict(z,show=show,label='qualified' if show else 'scoped overlap',d8_rule=rule,
    reasons=[*z.get('reasons',[]),note])
@@ -43,17 +43,17 @@ def score(p,a,prior=None):
  if z['show']:
   if p=='ECON.03':
    if v('majority') in ('half','minority') or 'ban' in (v('public'),v('coop')):return hold('Rejects a private majority or excludes one ownership form from the current mix.')
-   if not (v('majority')=='majority' and v('public')==v('coop')=='regular') and any(slots[k] in a for k in ('majority','public','coop')):
+   if not (v('majority')=='majority' and v('public')==v('coop')=='regular') and any(slots[k] in a.old for k in ('majority','public','coop')):
     return limit('The full ownership mix is unconfirmed. Legal permission and a preference for regular use differ.')
   if p=='ECON.11' and v('title') in ('investors','oppose'):return hold('Private investor title or opposition to worker management conflicts with collective ownership.')
-  if p=='ECON.11' and slots['title'] in a and v('title')!='community':return limit('Worker control is distinct from legal ownership by the wider community.')
-  if p=='ECON.17' and any(slots[k] in a for k in ('health','school')):
+  if p=='ECON.11' and slots['title'] in a.old and v('title')!='community':return limit('Worker control is distinct from legal ownership by the wider community.')
+  if p=='ECON.17' and any(slots[k] in a.old for k in ('health','school')):
    if all(v(k) in ('oppose','neither') for k in ('health','school')):return hold('Rejects public funding or outside provision across both services.')
    if v('health')!='both' or v('school')!='both':return limit('Publicly funded delivery through both kinds of outside providers is not confirmed across services.')
   if p=='AUTH.LL' and v('value') in ('loss','user'):return limit('Equal resource claims are constrained by the proposed distribution of rental value.')
   if p=='AUTH.ABS' and v('royal') in ('court','legislature','shared','other'):return hold('Another authority can prevent the monarch from having final power.')
   if p=='AUTH.INT' and v('delegated')=='refuse':return hold('Rejects binding decisions even within a delegated domain.')
-  if p=='AUTH.INT' and slots['delegated'] in a and v('delegated')!='bind':return limit('The trade answer extends only conditionally to delegated decisions.')
+  if p=='AUTH.INT' and slots['delegated'] in a.old and v('delegated')!='bind':return limit('The trade answer extends only conditionally to delegated decisions.')
   if p=='ECON.07' and v('state')=='yes':return hold('A continuing coercive state conflicts with the stateless endpoint.')
   if p=='CULT.08' and (no(slots['identity']) or no('BE-01/D07h/unchosen')):return hold('Unchosen duty or inherited identity is explicitly disputed.')
   if p=='OUT.06' and no(slots['inherit']):return hold('Explicitly rejects the intergenerational inheritance duty.')

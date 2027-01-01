@@ -5,6 +5,7 @@ from . import candidate as model
 from ._model import TABLES
 bank_j = TABLES['review_j.bank_j']
 base = TABLES['rc3.base']
+dedicated = TABLES['cases3.dedicated']
 
 def revise(p,a,keys,ids):
  def bind(i,yes,no,**changes):
@@ -23,8 +24,8 @@ def revise(p,a,keys,ids):
   i='NEW:SOC.01:persisting-injustice'
   bind(i,'SO-12/D07j/action=agree','SO-12/D07j/action=disagree',claim='Support collective action against unfair customary barriers.',quality='partial')
   ids.append(i)
- if p=='AUTH.LL' and a.get('S1.d.labor/D07j/control') in ('a','sa','d','sd'):
-  bind('LL.1','S1.d.body/Common/1=disagree AND S1.d.labor/D07j/control=agree','S1.d.body/Common/1=agree OR S1.d.labor/D07j/control=disagree',quality='full')
+ if p=='AUTH.LL' and a.old.get('S1.d.labor/D07j/control') in ('a','sa','d','sd'):
+  bind('LL.1',*dedicated['LL.1'],quality='full')
 
 def score_j(p,a):
  z=evaluate(p,a,adjust=revise)
@@ -32,15 +33,15 @@ def score_j(p,a):
   z.setdefault('reasons',[]).append(reason)
   if tension:z.setdefault('flags',[]).append(reason)
   if z['show']:z.update(show=False,label='mixed' if tension else 'partial')
- yes=lambda k:a.get(k) in ('a','sa')
+ yes=lambda k:a.old.get(k) in ('a','sa')
  if p=='ECON.03' and model.evidence(base['ECON.03.610'],a)[0]!=1:
   withhold('No affirmative goal of reducing either income or wealth gaps')
  if p=='AUTH.CL' and yes('S4.b/Common/1/Detail') and yes('C3a.a/Repair/OfficialGrounds'):
   withhold('Two independent grounds for overriding the freedom presumption',True)
- if p=='AUTH.LL' and yes('S1.d.labor/Common/1') and a.get('S1.f/Common/1')=='unrestricted':
+ if p=='AUTH.LL' and yes('S1.d.labor/Common/1') and a.old.get('S1.f/Common/1')=='unrestricted':
   if yes('S1.d.labor/D07j/control'):
    z['flags'].append('Emergency exception to the right to refuse work')
    if z['show']:z['label']='qualified'
   else:withhold('Broad compulsion and compulsory service require direct self-ownership evidence',True)
- if p=='AUTH.SUB' and a.get('G1.c/Clarify/1')!='assist':withhold('Missing independent capacity and assistance evidence')
+ if p=='AUTH.SUB' and a.old.get('G1.c/Clarify/1')!='assist':withhold('Missing independent capacity and assistance evidence')
  return z

@@ -66,6 +66,7 @@ function layout(edition: string | undefined, steps: Record<string, string>) {
 const layouts: Record<Edition['readings'], ReturnType<typeof layout>> = {
   original: layout(undefined, displaySteps),
   'cases-2': layout('cases-2', displaySteps),
+  'cases-3': layout('cases-3', {}),
 }
 const layoutFor = (edition?: string) => layouts[editionOf(edition).readings]
 

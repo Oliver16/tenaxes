@@ -3,34 +3,32 @@ from .rc3 import score3 as score3
 
 def score_final(p,a):
  z=score3(p,a)
- def yes(k):return a.get(k) in ('a','sa')
- def no(k):return a.get(k) in ('sd','d')
+ def yes(k):return a.old.get(k) in ('a','sa')
+ def no(k):return a.old.get(k) in ('sd','d')
  def change(reason,show=True):
   return dict(z,show=show,label='qualified' if show else 'scoped overlap',reasons=[*z['reasons'],reason])
  if z.get('direct') or z.get('paired') or z.get('research_only'):return z
- if p=='AUTH.POP' and not z['show'] and not z.get('weak') and z.get('missing')==['POP.3'] and 'G6.c/D07e/will' not in a:
-  if (a.get('G6.c/Common/1')=='binding' and no('G6.b/Common/1') and yes('G6.b/D07b/one-will')
+ if p=='AUTH.POP' and not z['show'] and not z.get('weak') and z.get('missing')==['POP.3'] and 'G6.c/D07e/will' not in a.old:
+  if (a.old.get('G6.c/Common/1')=='binding' and no('G6.b/Common/1') and yes('G6.b/D07b/one-will')
       and all(yes('G6.a/Common/'+i) for i in '123')):
    return dict(z,show=True,label='shared outlook',missing=[],unobserved_case='G6.c/D07e/will',reasons=['Moral opposition, one popular will and unlimited majority authority are explicit. Whether that will should prevail over organized interests is unobserved. Outlook only.'])
  if not z['show']:return z
- if p=='AUTH.RES' and a.get('W2b.c/Common/1') in ('no_presumption','for'):
+ if p=='AUTH.RES' and a.old.get('W2b.c/Common/1') in ('no_presumption','for'):
   return change('Calls for exceptional justification yet does not put the burden of making the case on proponents of force.')
- if p=='AUTH.MIN' and a.get('S1.f/Common/1')=='exceptions' and yes('S1.f/Common/4') and 'roads' in (a.get('S1.f/Common/1/Conditions') or []):
+ if p=='AUTH.MIN' and a.old.get('S1.f/Common/1')=='exceptions' and yes('S1.f/Common/4') and 'roads' in (a.old.get('S1.f/Common/1/Conditions') or []):
   return change('Limits the public role in general but allows tax-funded public roads as an explicit exception.')
  if p=='OUT.03':
-  if no('EN-09/D07/production-limit') and a.get('EN-09/Common/1')=='growth':
+  if no('EN-09/D07/production-limit') and a.old.get('EN-09/Common/1')=='growth':
    return change('Supports greater production and rejects ecological output limits despite social ownership.',False)
-  if not yes('EN-09/D07/production-limit') or a.get('EN-06/Common/1') not in ('joint','central'):
+  if not yes('EN-09/D07/production-limit') or a.old.get('EN-06/Common/1') not in ('joint','central'):
    return change('Ecological limits and ecology as an organizing aim are not both confirmed.')
  if p=='ECON.04':
-  main=a.get('EC-24/D07b/main-route')
-  if main=='direct' and a.get('EC-11/D07b/main-guarantor') in ('mutual','private') and a.get('S1.f/Common/1')=='no_functions':
+  main=a.old.get('EC-24/D07b/main-route')
+  if main=='direct' and a.old.get('EC-11/D07b/main-guarantor') in ('mutual','private') and a.old.get('S1.f/Common/1')=='no_functions':
    return change('Prefers workplace takeover without government action and a nonstate guarantor of services. Electoral change is unconfirmed.',False)
-  if main not in ('elected','shared') or a.get('EC-11/D07b/main-guarantor')!='public' or a.get('S6.a/Repair/preferred-route')=='other':
+  if main not in ('elected','shared','unions','alternatives') or a.old.get('EC-11/D07b/main-guarantor')!='public' or a.old.get('S6.a/Repair/preferred-route')=='other':
    return change('Social ownership and open elections supported, but electoral reform or a public guarantee of services is not the clear priority.')
- if p=='ECON.01' and a.get('EC-22/Common/1')=='open':
-  return change('Allows wages without prescribing dependence on them.')
- if p=='OUT.08' and a.get('PH-03/Common/2')=='rapid':
+ if p=='OUT.08' and a.old.get('PH-03/Common/2')=='rapid':
   return change('Supports small, correctable steps but favors rapid implementation once decided.')
  if p=='ECON.09' and no('EC-15/D07b/size-breakup'):
   return change('Supports dispersed ownership but opposes breaking up firms on size alone.')

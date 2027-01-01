@@ -25,13 +25,13 @@ export type Edition = {
   /** Pairs and grids: survey-path.ts */
   cards: 'cases-2' | 'cases-3' | null
   /** Bands, positions and review prompts of the results page: readings.ts, genome-map.ts, profile-context.ts */
-  readings: 'original' | 'cases-2'
+  readings: 'original' | 'cases-2' | 'cases-3'
   /** Published profile rules: catalogs.ts */
-  catalog: '08.9'
+  catalog: '08.9' | 'cases-3'
   /** Private sentences and the extra prompts that go with them: application-readings.ts, application-prompts.ts */
-  notes: 'cases-2' | null
+  notes: 'cases-2' | 'cases-3' | null
   /** Rules that look across profiles: profile-matching.ts */
-  matching: 'none'
+  matching: 'none' | 'cases-3'
   /** Earlier editions whose results can be updated straight to this one. What each is asked again: updates.ts */
   updatesFrom: readonly string[]
 }
@@ -56,12 +56,10 @@ const cases2: Edition = {
 // `newest` change together. Until then, NEXT_PUBLIC_D8_PREVIEW_EDITION=cases-3 opens it on a development server. A
 // production build ignores the variable.
 const preview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'
-// SEAM cases-3 scorer: `readings`, `catalog`, `notes` and `matching` are still those of cases-2, so this edition has no
-// results page of its own yet, and the scorer refuses it (d8_runtime/__init__.py). Name its own parts here, add their
-// table entries, and remove this note when claude/cases-3-scorer is joined.
 const cases3: Edition = {
   ...cases2, released: preview, selfContained: true, label: 'Scenario edition 3', carriedAs: 'third scenario',
   bank: 'cases-3', layout: 'cases-3', wording: 'cases-3', cards: 'cases-3',
+  readings: 'cases-3', catalog: 'cases-3', notes: 'cases-3', matching: 'cases-3',
   updatesFrom: ['original', 'cases-1', 'cases-2'],
 }
 

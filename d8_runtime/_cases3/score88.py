@@ -4,7 +4,7 @@ from ._model import TABLES
 accepted = TABLES['score88.accepted']
 
 def proposals(a):
- def v(n):return a.get(slot(n))
+ def v(n):return a.old.get(slot(n))
  def y(n):return v(n) in ('sa','a')
  def d(n):return v(n) in ('sd','d')
  def has(n,x):return isinstance(v(n),list) and x in v(n)

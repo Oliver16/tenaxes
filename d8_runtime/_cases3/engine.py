@@ -4,6 +4,9 @@ from . import run83 as r
 from ._model import TABLES
 pilot = TABLES['engine.pilot']
 profiles = TABLES['engine.profiles']
+OWN_GOVERNMENT = TABLES['cases3.numbers']['NEW/duty-own-government']
+WHEN_WRONG = TABLES['cases3.numbers']['S1.b/Clarify/1']
+CANCELED = TABLES['cases3.numbers']['NEW/break-canceled-elections']
 q = TABLES['engine.q']
 
 def evaluate(p,a,b):
@@ -11,8 +14,8 @@ def evaluate(p,a,b):
  return repair(p,a,t,rules)
 
 def repair(p,a,t,rules):
- if p not in profiles and (p not in pilot or slot(pilot[p]) not in a):return t,rules
- def ans(n):return a.get(slot(n))
+ if p not in profiles and (p not in pilot or slot(pilot[p]) not in a.old):return t,rules
+ def ans(n):return a.old.get(slot(n))
  def yes(n):return ans(n) in ('a','sa')
  def no(n):return ans(n) in ('d','sd')
  def field(n):
@@ -54,7 +57,7 @@ def repair(p,a,t,rules):
   if not (yes(548) and (private or public)):limit('Freedom from arbitrary power lacks independent confirmation in practice.')
   elif no(552) or no(643) or ans(640)=='none':limit('Private and public safeguards differ.','qualified')
  elif p=='AUTH.CIV':
-  show('Press and association',577,578,581,582);show('Detention',584,586,587);show('Search',588,591)
+  show('Press and association',577,581,582);show('Detention',584,586,587);show('Search',588,591)
   detention=all(yes(n) for n in (584,586,587))
   search=all(ans(n) in ('preventive','prohibited','suspicion') for n in (588,591))
   if not (detention or search):limit('Speech protection lacks independent support from detention review or search safeguards.')
@@ -64,6 +67,7 @@ def repair(p,a,t,rules):
   if ans(648)=='break':
    replace('Revolutionary change',[(648,1 if ends else None)]+[(n,1) for n in ends],'A preferred constitutional break requires a present replacement goal.')
    if not ends:limit('A preferred break alone does not establish a current replacement goal.')
+   elif no(645) and no(CANCELED):limit('You would not go outside the constitution even against a government that canceled elections.')
   show('Present replacement',221,223);show('Long-run replacement',222,224);show('Preferred route',648)
  elif p=='AUTH.TEC':
   domains=[n for n in range(480,485) if ans(n)=='experts']
@@ -88,19 +92,21 @@ def repair(p,a,t,rules):
   show('Delegation',673);show('Adjudication',674);show('Trade and pollution',668,669)
   if not support:limit('Domain-specific support alone does not establish binding delegation.')
   elif ans(673)!='bind' or court!=1 or no(668) or no(669):limit('Delegation is limited by domain, reserved interests or dispute procedure.','qualified')
- elif p=='CULT.08':
-  show('Public support for community institutions',699);show('Formative ties and duties',242,241)
-  if not (yes(699) and yes(242) and yes(241)):limit('Formative ties, duties and public support are not all established.')
  elif p=='AUTH.PH':
-  v={'none':1,'yes':-1}.get(ans(700))
-  replace('No general political obligation',[(700,v)],'General duty is separate from the mere passage of a law.')
-  show('Enactment alone',535);show('General obligation',700)
-  if v!=1:limit('Denial of a general duty is unconfirmed.')
-  elif no(535):t['grade']='full'
-  elif yes(535):limit('The enactment answer conflicts with the general answer.')
+  # Law as such creates no duty, and no government has the right to be obeyed: either none can, or none today does.
+  law={'no':1,'always':-1,'limits':-1}.get(ans(535))
+  right={'none':1,'yes':-1}.get(ans(OWN_GOVERNMENT))
+  any_today={'none':1,'yes':-1}.get(ans(700)) if ans(OWN_GOVERNMENT)=='not_mine' else None
+  v=right if right is not None else any_today
+  replace('No duty to obey the law as such, and no government with a right to be obeyed',
+   [(535,law),(OWN_GOVERNMENT,right),(700,any_today)],'Whether a harmless breach is wrong is supporting evidence only.')
+  show('Law as such',535);show('Your own government',OWN_GOVERNMENT,700);show('When breaking a law is wrong',WHEN_WRONG)
+  if law==1 and v==1:t['grade']='full'
+  elif -1 in (law,v):limit('You hold that law or some government has a claim to obedience.')
+  else:limit('The answers do not yet show both halves of this view.')
  elif p=='AUTH.RES':
   show('Acceptable purposes',701);show('Justification',697)
-  if not yes(697) or ans(701) not in ('never','defense','rare'):limit('A high burden of proof alone does not imply narrow purposes for force.')
+  if not yes(697) or ans(701)=='broad':limit('A high burden of proof alone does not imply narrow purposes for force.')
  if t['grade'] in ('full','qualified') and t['Core'] is None and p in ('AUTH.TEC','AUTH.INT','AUTH.SOV','AUTH.PH'):
   limit('Evidence is insufficient for a broad reading.')
  return t,rules

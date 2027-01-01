@@ -4,20 +4,20 @@ from .rc2c import score_c as score_c
 
 def score_d(p,a):
  z=score_c(p,a)
- yes=lambda k:a.get(k) in ('a','sa')
+ yes=lambda k:a.old.get(k) in ('a','sa')
  def limited(note):
   return dict(z,show=True,label='qualified',reasons=z['reasons']+[note])
  if p=='AUTH.RC' and z['show'] and z['label']=='qualified':
-  inherited=yes('CU-01/D07h/presumption') or a.get('CU-01/Common/1') in ('strong','weighed')
-  religious='religious' in (a.get('CU-06/Clarify/1') or []) or yes('C3a.c/D07e/christian')
-  if not (inherited and religious and a.get('CU-06/Common/1') in ('binding','encourage')):
+  inherited=yes('CU-01/D07h/presumption') or a.old.get('CU-01/Common/1') in ('strong','weighed')
+  religious='religious' in (a.old.get('CU-06/Clarify/1') or []) or yes('C3a.c/D07e/christian')
+  if not (inherited and religious and a.old.get('CU-06/Common/1') in ('binding','encourage')):
    return score_b(p,a)
  if z['show'] or z.get('direct') or z.get('paired') or z.get('weak'):return z
- if p=='AUTH.POP' and 'G6.a/Common/1' not in a and z.get('missing')==['POP.1'] and all(yes(k) for k in ('G6.a/Common/2','G6.a/Common/3','G6.b/D07b/one-will','G6.c/D07e/will')):
+ if p=='AUTH.POP' and 'G6.a/Common/1' not in a.old and z.get('missing')==['POP.1'] and all(yes(k) for k in ('G6.a/Common/2','G6.a/Common/3','G6.b/D07b/one-will','G6.c/D07e/will')):
   return dict(z,label='shared outlook',show=True,missing=[],unobserved_case='G6.a/Common/1',reasons=['Explicit moral contrast between ordinary people and elites, shared will and popular direction. Framing the conflict itself as moral is unobserved. Outlook only.'])
- if p=='ECON.17' and not z['missing'] and z['core']==1 and z['coverage']>=.5 and z['extra']>=2 and z['wider']>=.65 and a.get('S5a.a/Common/1')=='open' and yes('EC-12/Clarify/1'):
-  alternatives={'EC-08/Repair/main-endpoint-mechanism':('market',yes('EC-08/Common/1')),'EC-10/D07g/priority':(None,a.get('EC-10/D07b/main-aim')=='chances' and yes('EC-10/Common/3')),'EC-11/D07b/main-guarantor':('public','public' in (a.get('EC-11/Common/1') or []) and 'public' in (a.get('EC-11/Clarify/1') or []))}
-  absent=[k for k in alternatives if k not in a]
-  if len(absent)==1 and alternatives[absent[0]][1] and all((a[k]==v if v else yes(k)) for k,(v,_) in alternatives.items() if k in a):
+ if p=='ECON.17' and not z['missing'] and z['core']==1 and z['coverage']>=.5 and z['extra']>=2 and z['wider']>=.65 and a.old.get('S5a.a/Common/1')=='open' and yes('EC-12/Clarify/1'):
+  alternatives={'EC-08/Repair/main-endpoint-mechanism':('market',yes('EC-08/Common/1')),'EC-10/D07g/priority':(None,a.old.get('EC-10/D07b/main-aim')=='chances' and yes('EC-10/Common/3')),'EC-11/D07b/main-guarantor':('public','public' in (a.old.get('EC-11/Common/1') or []) and 'public' in (a.old.get('EC-11/Clarify/1') or []))}
+  absent=[k for k in alternatives if k not in a.old]
+  if len(absent)==1 and alternatives[absent[0]][1] and all((a.old[k]==v if v else yes(k)) for k,(v,_) in alternatives.items() if k in a.old):
    return limited('One primary answer is absent. Related evidence supports a narrower reading only. Unobserved item '+absent[0])
  return z

@@ -9,28 +9,28 @@ targets4 = TABLES['rc4.targets4']
 def rc4(p,a,z=None):
  if z is None:z=score_final(p,a)
  if p not in targets4 or z.get('direct') or z.get('paired') or z.get('weak'):return z
- def yes(k):return a.get(k) in ('a','sa')
- def no(k):return a.get(k) in ('sd','d')
- def has(k,v):return isinstance(a.get(k),list) and v in a[k]
+ def yes(k):return a.old.get(k) in ('a','sa')
+ def no(k):return a.old.get(k) in ('sd','d')
+ def has(k,v):return isinstance(a.old.get(k),list) and v in a.old[k]
  def qualify(note,absent=(),allowed=()):
-  if any(k in a for k in absent) or set(z.get('missing',[]))-set(allowed):return z
+  if any(k in a.old for k in absent) or set(z.get('missing',[]))-set(allowed):return z
   return dict(z,show=True,label='qualified',reasons=[*z['reasons'],note],missing=[],unobserved=list(absent),unconfirmed_claims=z.get('missing',[]))
  if p=='SOC.03':
   if z['show']:return z
   slots=['BE-17/Common/1','BE-18/Common/1','BE-18/Common/2','S3.e/Common/1','SO-08/D07b/general','G6.a/Common/1','G6.a/Common/2','G6.a/Common/3','G6.b/D07b/one-will','G6.c/Common/1']
-  absent=[k for k in slots if k not in a]
+  absent=[k for k in slots if k not in a.old]
   if len(absent)!=1:return z
   k=absent[0]
   def ok(i):
-   if i==4:return a.get(slots[i])=='harsher'
-   if i==9:return a.get(slots[i]) in ('binding','limited')
+   if i==4:return a.old.get(slots[i])=='harsher'
+   if i==9:return a.old.get(slots[i]) in ('binding','limited')
    return yes(slots[i])
   if not all(ok(i) for i,v in enumerate(slots) if v!=k):return z
   n=slots.index(k)
-  severe=a.get('S3.e/Common/2')=='favor' and a.get('S3.e/Repair/sanction-range')=='six_months'
+  severe=a.old.get('S3.e/Common/2')=='favor' and a.old.get('S3.e/Repair/sanction-range')=='six_months'
   if n in (1,2) and yes('BE-18/Repair/LargeMigration'):
    note='Explicit exclusive residence and one threat belief, corroborated only in a large-migration scenario. No inference on the other threat.'
-  elif n in (3,4) and severe and a.get('SO-08/Common/1')=='harsher':
+  elif n in (3,4) and severe and a.old.get('SO-08/Common/1')=='harsher':
    note='Severe sanctions for peaceful disobedience and burglary corroborate a punitive preference. The missing general principle remains open.'
   elif n==9 and yes('G6.c/D07e/will'):
    note='Direct support for carrying out the common will. Specific constitutional limits on majorities are unknown.'
@@ -39,51 +39,51 @@ def rc4(p,a,z=None):
   else:return z
   return dict(qualify(note,absent,z['missing']),components=z['components'],research_only=True)
  if z['show']:
-  if p=='ECON.03' and a.get('EC-01/Common/6') in ('working','investor'):
+  if p=='ECON.03' and a.old.get('EC-01/Common/6') in ('working','investor'):
    return qualify('A private firm type leads today. Permission for other forms establishes neither sector shares nor a preference for a mixed economy.')
-  if p=='ECON.11' and (a.get('EC-02/D07b/main-control')=='unions' or a.get('EC-04/D07b/main-recipient')=='none'):
+  if p=='ECON.11' and (a.old.get('EC-02/D07b/main-control')=='unions' or a.old.get('EC-04/D07b/main-recipient')=='none'):
    return qualify('Union control or no separate profit. Community title and worker operation at the same enterprise are unverified.')
   if p=='ECON.17' and not (has('EC-11/Common/3','2') and has('EC-11/Common/3','3')):
    return qualify('Multiple providers in health care do not establish a general service delivery preference.')
   return z
- if p=='AUTH.ABS' and a.get('S5b.b/Common/1') in ('hereditary','selected') and a.get('S5b.c/Common/1')=='final' and no('S5b.a/D07b/ruler-limits') and all(a.get('S5b.a/Common/'+i)=='unchecked' for i in '12'):
+ if p=='AUTH.ABS' and a.old.get('S5b.b/Common/1') in ('hereditary','selected') and a.old.get('S5b.c/Common/1')=='final' and no('S5b.a/D07b/ruler-limits') and all(a.old.get('S5b.a/Common/'+i)=='unchecked' for i in '12'):
   return qualify('Final royal discretion with unchecked executive power in two presidential cases. Royal judicial review remains unknown.',[court],['ABS.4'])
  if p=='OUT.02':
   living='EN-03/Clarify/1';species='EN-03/Repair/species-standing';ecosystem='EN-03/Common/2';growth='EN-09/Common/2'
   if not (yes(living) and yes('EN-04/D07/vital-needs') and no('EN-03/Repair/humans-only')):return z
-  if a.get(growth)=='reject':
+  if a.old.get(growth)=='reject':
    for known,other in [(species,ecosystem),(ecosystem,species)]:
-    if yes(known) and other not in a:return qualify('Intrinsic standing at individual and collective levels. The other ecological level is unobserved.',[other])
-  if yes(species) and yes(ecosystem) and yes('EN-09/D07/production-limit') and a.get('EN-09/Common/1')=='reduce' and a.get('EN-09/Clarify/1') in ('both','endpoint'):
+    if yes(known) and other not in a.old:return qualify('Intrinsic standing at individual and collective levels. The other ecological level is unobserved.',[other])
+  if yes(species) and yes(ecosystem) and yes('EN-09/D07/production-limit') and a.old.get('EN-09/Common/1')=='reduce' and a.old.get('EN-09/Clarify/1') in ('both','endpoint'):
    return qualify('Favors ecological limits and a lasting output reduction. Intrinsic value of growth is unobserved.',[growth])
- if p=='AUTH.CD' and yes('C3a.c/D07e/christian') and a.get('S5a.a/Common/1')=='open' and a.get('S5a.b/Common/1')=='fair' and a.get('S5a.c/Common/1')=='transfer' and z['wider']>=.65:
+ if p=='AUTH.CD' and yes('C3a.c/D07e/christian') and a.old.get('S5a.a/Common/1')=='open' and a.old.get('S5a.b/Common/1')=='fair' and a.old.get('S5a.c/Common/1')=='transfer' and z['wider']>=.65:
   pos=lambda i:model.evidence(base['CD.'+i],a)[0]==1
   if sum([pos('4'),pos('6') or pos('7'),pos('8')])>=2:
    return qualify('Christian political guidance and competitive democracy with two supporting domains. Limited wider coverage.')
  if p=='AUTH.LL' and no('S1.d.body/Common/1') and yes('S1.d.body/D07b/principle') and yes('S1.d.labor/D07j/control') and (has('EC-06/Common/2','equal') or has('EC-06/Common/2','compensate')):
   for k,other in [('EC-06/D07b/equal-resource-claim','EC-06/D07e/exclusive'),('EC-06/D07e/exclusive','EC-06/D07b/equal-resource-claim')]:
-   if yes(k) and other not in a:
+   if yes(k) and other not in a.old:
     return qualify('One explicit equal resource principle plus an applied land condition. Compensation alone cannot establish a universal dividend.',[other],['LL.2'])
  if p=='CULT.01':
   keys=['CU-01/Common/1','PH-07/Common/1']
-  if yes('BE-01/D07h/unchosen') and yes('CU-01/D07h/presumption') and a.get('CU-02/Common/1') in ('binding','defeasible') and a.get('PH-03/Common/2')=='gradual':
-   cases=[a.get(x) for x in ('PH-07/Common/2','PH-07/Repair/family','PH-07/Repair/local-community')]
-   if a.get(keys[0]) in ('strong','weighed') and cases.count('reform')>=2 and 'replace' not in cases:
+  if yes('BE-01/D07h/unchosen') and yes('CU-01/D07h/presumption') and a.old.get('CU-02/Common/1') in ('binding','defeasible') and a.old.get('PH-03/Common/2')=='gradual':
+   cases=[a.old.get(x) for x in ('PH-07/Common/2','PH-07/Repair/family','PH-07/Repair/local-community')]
+   if a.old.get(keys[0]) in ('strong','weighed') and cases.count('reform')>=2 and 'replace' not in cases:
     return qualify('Repeated reform preferences, with general continuity unobserved.',[keys[1]])
-   if yes('CU-01/Clarify/1') and a.get(keys[1])=='reform':
+   if yes('CU-01/Clarify/1') and a.old.get(keys[1])=='reform':
     return qualify('Respect for custom without assuming historical reliability.',[keys[0]])
- if p=='CULT.03' and yes('PH-07/D07k/continuity') and yes('CU-10/Common/1') and a.get('PH-07/Common/1')=='reform':
-  if a.get('CU-10/D07b/main-ground')=='unity' and yes('CU-10/Clarify/1'):
+ if p=='CULT.03' and yes('PH-07/D07k/continuity') and yes('CU-10/Common/1') and a.old.get('PH-07/Common/1')=='reform':
+  if a.old.get('CU-10/D07b/main-ground')=='unity' and yes('CU-10/Clarify/1'):
    return qualify('Unity is the main stated basis for aid. Its role in reducing income gaps is unobserved.',['PH-07/D07/unity-reason'],['NEW:CULT.03:social-unity'])
-  if yes('PH-07/D07/unity-reason') and a.get('CU-09/Repair/Government')=='first' and has('EC-11/Common/1','public'):
+  if yes('PH-07/D07/unity-reason') and a.old.get('CU-09/Repair/Government')=='first' and has('EC-11/Common/1','public'):
    return qualify('Primary government responsibility for aid without an answer about concurrent private charity.',['CU-10/Clarify/1'])
- if p=='CULT.04' and a.get('BE-05/Common/1')=='central' and yes('BE-06/D07k/own-nation') and a.get('BE-03/Common/1')=='strong' and a.get('BE-14/D07b/culture')=='protect' and a.get('CU-02/Common/1') in ('binding','defeasible') and yes('W1.a/D07k/vital-veto') and yes('W1.a/D07/veto-principle'):
+ if p=='CULT.04' and a.old.get('BE-05/Common/1')=='central' and yes('BE-06/D07k/own-nation') and a.old.get('BE-03/Common/1')=='strong' and a.old.get('BE-14/D07b/culture')=='protect' and a.old.get('CU-02/Common/1') in ('binding','defeasible') and yes('W1.a/D07k/vital-veto') and yes('W1.a/D07/veto-principle'):
   if yes('BE-14/D07g/inheritance'):
    return qualify('Explicit veto principles. Trade decision is unobserved.',['W1.a/Common/1'])
-  if no('W1.a/Common/1') and a.get('BE-14/Common/1')=='protect':
+  if no('W1.a/Common/1') and a.old.get('BE-14/Common/1')=='protect':
    return qualify('Active protection of culture without a direct answer about inheritance.',['BE-14/D07g/inheritance'])
- if p=='ECON.17' and has('EC-12/Common/1','work') and a.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.get('S5a.a/Common/1')=='open' and a.get('EC-11/D07b/main-guarantor') in ('public','shared') and z['core']==1 and z['wider']>=.65 and z['extra']>=2:
-  if 'EC-12/Clarify/1' not in a:return qualify('Selects job search as a condition, but the cash-assistance case is unobserved.',['EC-12/Clarify/1'])
+ if p=='ECON.17' and has('EC-12/Common/1','work') and a.old.get('EC-08/Repair/main-endpoint-mechanism')=='market' and yes('EC-10/D07g/priority') and a.old.get('S5a.a/Common/1')=='open' and a.old.get('EC-11/D07b/main-guarantor') in ('public','shared') and z['core']==1 and z['wider']>=.65 and z['extra']>=2:
+  if 'EC-12/Clarify/1' not in a.old:return qualify('Selects job search as a condition, but the cash-assistance case is unobserved.',['EC-12/Clarify/1'])
   if yes('EC-12/Clarify/1') and has('EC-11/Common/3','2') and has('EC-11/Common/3','3'):
    return qualify('Mixed school providers without an observed medical delivery preference.',['EC-11/Common/2'])
  return z

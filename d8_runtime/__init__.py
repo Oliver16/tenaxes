@@ -75,13 +75,9 @@ def _cases_3_schema():
             for slot, q in bank.items()}
 
 
-def _no_answers(answers):
+def _as_given(answers):
+    # Every cases-3 rule reads these answers themselves.
     return answers
-
-
-def _no_scorer():
-    # An older scorer would read new answers by their old meaning. Saving fails instead, and the draft is kept.
-    raise NotImplementedError('cases-3 has no scorer yet')
 
 
 class _Edition(NamedTuple):
@@ -93,13 +89,11 @@ class _Edition(NamedTuple):
 
 _FIXED = _Edition(False, lambda: _SCHEMA, lambda answers: answers, _frozen_scorer)
 # Matches src/lib/d8/editions.ts. The original edition has no marker.
-# SEAM cases-3 scorer: cases-3 answers are checked, but not scored, until claude/cases-3-scorer is joined.
-# Replace _no_answers and _no_scorer in its row with that branch's own.
 _EDITIONS = {
     None: _FIXED,
     'cases-1': _FIXED,
     'cases-2': _Edition(True, _cases_2_schema, _cases_2_answers, _frozen_scorer),
-    'cases-3': _Edition(True, _cases_3_schema, _no_answers, _no_scorer),
+    'cases-3': _Edition(True, _cases_3_schema, _as_given, _cases_3_scorer),
 }
 EDITIONS = frozenset(edition for edition in _EDITIONS if edition)
 

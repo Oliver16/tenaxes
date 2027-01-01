@@ -16,19 +16,17 @@ def adjust(p,a,t):
  return t
 
 def common(p,a,t):
- def v(n):return a.get(slot(n))
+ def v(n):return a.old.get(slot(n))
  def y(n):return v(n) in ('a','sa')
  def d(n):return v(n) in ('d','sd')
  def election():return v(614)=='open' and v(616)=='fair' and v(617)=='transfer'
  def change(note,*ns,grade='qualified'):
   t.update(grade=grade,policy=note,review=True,publishable=False,display='position')
-  t.setdefault('applications',{})[note]=[slot(n) for n in ns if slot(n) in a]
+  t.setdefault('applications',{})[note]=[slot(n) for n in ns if slot(n) in a.old]
  if t['grade'] in ('full','qualified','scoped'):
   return
  if p=='AUTH.INT' and (v(673)=='bind' or v(674)=='tribunal'):
   change('Binding delegation or international adjudication is accepted in at least one area. Check the limits on other obligations.',668,669,672,673,674)
- elif p=='AUTH.PH' and v(700)=='consent' and d(535) and v(530)=='denied' and v(533)=='personal':
-  change('You deny authority over nonconsenting people and recognize obligations based on personal agreement.',530,533,535,700)
  elif p=='AUTH.PAT' and v(606)=='relevant' and y(608) and y(609):
   change('You permit intervention for permanent injury and death even though you say welfare alone is generally insufficient.',606,607,608,609,grade='scoped')
  elif p=='AUTH.AUTH' and v(617) in ('veto','block') and v(616)=='fair' and isinstance(v(619),list) and set(v(619)) & {'party','leader','military','councils','other'}:
@@ -39,7 +37,7 @@ def common(p,a,t):
   change('You favor phased implementation and reversible trials while leaving the size of each reform open.',214,215,218)
  elif p=='ECON.03' and election() and v(8)=='private_mix' and v(141)=='elected' and isinstance(v(128),list) and {'organize','bargain'}<=set(v(128)) and v(14)=='majority' and v(15)==v(16)=='regular' and v(62)=='market' and y(68) and v(81)=='public' and v(89)=='extensive' and d(133) and v(648)=='reform':
   change('Your current mixed economy, gap reduction, public services and constitutional reform align. You oppose industry-wide pay bargaining.',8,14,15,16,62,68,81,89,128,133,141,614,616,617,648)
- elif p=='AUTH.CIV' and v(575)=='n' and v(577)=='independent' and d(581) and v(582)=='free' and isinstance(v(578),list) and set(v(578)) & {'safety','access','protected'} and 'viewpoint' not in v(578) and all(y(n) for n in (584,586,587)) and all(v(n) in ('suspicion','prohibited') for n in (588,591)):
-  change('Independent media, viewpoint protection, association, detention review and search limits align. Offensive political expression remains unresolved.',575,577,578,581,582,584,586,587,588,591)
+ elif p=='AUTH.CIV' and v(575)=='n' and v(577)=='independent' and d(581) and v(582)=='free' and all(y(n) for n in (584,586,587)) and all(v(n) in ('suspicion','prohibited') for n in (588,591)):
+  change('Independent media, viewpoint protection, association, detention review and search limits align. Offensive political expression remains unresolved.',575,577,581,582,584,586,587,588,591)
  elif p=='AUTH.CON' and v(534)=='n' and v(623) in ('binding','partial') and v(624)=='binding' and y(627) and y(629):
   change('Binding court orders and enforceable checks align. Loss of moral authority after violations remains unresolved. Review any exceptions to legislative limits.',534,623,624,627,629)

@@ -121,7 +121,7 @@ export const applicationPrompts: Prompt[] = [
   },
 ]
 
-const promptSets: Record<NonNullable<Edition['notes']>, Prompt[]> = { 'cases-2': applicationPrompts }
+const promptSets: Record<NonNullable<Edition['notes']>, Prompt[]> = { 'cases-2': applicationPrompts, 'cases-3': [] }
 
 /** Review prompts that go with an edition's private notes. */
 export function promptsForEdition(edition?: string): Prompt[] {

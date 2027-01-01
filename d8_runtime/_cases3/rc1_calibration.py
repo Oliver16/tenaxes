@@ -13,11 +13,11 @@ def calibrated(p,a,z=None):
   why.append('Passes the display floor but lacks 85% defining or 65% supporting fit')
  if p in signatures and z['coverage']<=.5:
   why.append('At most half of weighted defining evidence is resolved')
- if p=='AUTH.REP' and a.get('S5b.f/Common/1')!='accessible':
+ if p=='AUTH.REP' and a.old.get('S5b.f/Common/1')!='accessible':
   why.append('Accessible challenge procedure not established independently of general agreement')
- if p=='AUTH.CIV' and all(a.get(k) in ('preventive','unrestricted') for k in ('S3.b/Common/1','S3.b/Clarify/1')):
+ if p=='AUTH.CIV' and all(a.old.get(k) in ('preventive','unrestricted') for k in ('S3.b/Common/1','S3.b/Clarify/1')):
   why.append('Permits both home and private message searches without individual suspicion')
- if p=='CULT.03' and a.get('BE-01/D07h/unchosen') not in ('a','sa') and a.get('CU-10/D07b/main-ground') not in ('position','unity'):
+ if p=='CULT.03' and a.old.get('BE-01/D07h/unchosen') not in ('a','sa') and a.old.get('CU-10/D07b/main-ground') not in ('position','unity'):
   why.append('Neither unchosen obligations nor a unity or privilege rationale for aid is established')
  if why or z['flags'] or z.get('weak'):z.update(label='qualified',reasons=why)
  return z

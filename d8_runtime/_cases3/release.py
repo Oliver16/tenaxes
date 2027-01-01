@@ -17,7 +17,7 @@ def components(p,a,z):
  return None
 
 def index(a):
- return {by[k][0]:(''.join(sorted(by[k][1][x] for x in v)) if isinstance(v,list) else by[k][1].get(v,'')) for k,v in a.items()}
+ return {by[k][0]:(''.join(sorted(by[k][1].get(x,'') for x in v)) if isinstance(v,list) else by[k][1].get(v,'')) for k,v in a.items()}
 
 def score(p,a,b=None,z=None,explain=True):
  if b is None:b=index(a)
@@ -82,6 +82,7 @@ def score(p,a,b=None,z=None,explain=True):
   return shared('Electoral support does not establish representative control of policy.',478,488)
  if p=='AUTH.DD' and isof(488,'2'):
   if no(491):return shared('Some binding votes are favored, but regular public lawmaking is rejected.',488,491)
+  if yes(491):return limited('Some questions are settled by binding votes, and a public vote can undo a law.',488,491,permit=['DD.1'])
   if not yes(491):
    if tick(492,'1') or tick(492,'2'):
     return limited('Binding votes on specified occasions are supported. Regular use remains open.',488,492,permit=['DD.1'])
@@ -131,7 +132,7 @@ def score(p,a,b=None,z=None,explain=True):
    return qualify('Prefers working owners for most profits. Passive investment income is a separate question.',34,35)
   if p=='ECON.01' and not isof(7,'123'):
    return shared('Markets or private ownership are supported without a private sector majority preference.',7,62)
-  if p=='ECON.04' and (isof(539,'2') or isof(537,'3') or isof(141,'235') or isof(81,'23')) and not tick(139,'1') and not isof(141,'1'):
+  if p=='ECON.04' and (isof(539,'2') or isof(537,'3') or isof(141,'25') or isof(81,'23')) and not tick(139,'1') and not isof(141,'1'):
    return shared('Social ownership is supported. A democratic legislative route remains unconfirmed.',7,139,537,539)
   if p=='ECON.16' and (not isof(7,'123') or (isof(93,'345') and no(36))):
    return shared('Competition rules are supported without the private order, liability and framework limits required together.',7,36,90,93,96)
