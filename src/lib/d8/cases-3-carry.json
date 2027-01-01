@@ -1630,7 +1630,7 @@
    "result": "some",
    "codes": {
     "state": "state",
-    "party": "party",
+    "party": null,
     "autonomous": null,
     "skip": null,
     "unsure": null
@@ -2772,11 +2772,11 @@
    }
   },
   "PH-07/Common/1": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "skip": null,
     "unsure": null
    }
@@ -2793,11 +2793,11 @@
    }
   },
   "PH-07/Repair/family": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "other": null,
     "skip": null,
     "unsure": null
@@ -4837,7 +4837,7 @@
   "O5.c/Clarify/1": {
    "result": "some",
    "codes": {
-    "voluntary": "voluntary",
+    "voluntary": null,
     "required": "required",
     "unavailable": null,
     "skip": null,
@@ -6844,7 +6844,7 @@
   "S2.a/Common/1": {
    "result": "some",
    "codes": {
-    "content": "content",
+    "content": null,
     "threat": null,
     "conduct": null,
     "protect": "protect",
@@ -9909,7 +9909,7 @@
    "result": "some",
    "codes": {
     "state": "state",
-    "party": "party",
+    "party": null,
     "autonomous": null,
     "skip": null,
     "unsure": null
@@ -11051,11 +11051,11 @@
    }
   },
   "PH-07/Common/1": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "skip": null,
     "unsure": null
    }
@@ -11072,11 +11072,11 @@
    }
   },
   "PH-07/Repair/family": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "other": null,
     "skip": null,
     "unsure": null
@@ -13116,7 +13116,7 @@
   "O5.c/Clarify/1": {
    "result": "some",
    "codes": {
-    "voluntary": "voluntary",
+    "voluntary": null,
     "required": "required",
     "unavailable": null,
     "skip": null,
@@ -15123,7 +15123,7 @@
   "S2.a/Common/1": {
    "result": "some",
    "codes": {
-    "content": "content",
+    "content": null,
     "threat": null,
     "conduct": null,
     "protect": "protect",
@@ -18168,7 +18168,7 @@
    "result": "some",
    "codes": {
     "state": "state",
-    "party": "party",
+    "party": null,
     "autonomous": null,
     "skip": null,
     "unsure": null
@@ -19298,11 +19298,11 @@
    }
   },
   "PH-07/Common/1": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "skip": null,
     "unsure": null
    }
@@ -19319,11 +19319,11 @@
    }
   },
   "PH-07/Repair/family": {
-   "result": "some",
+   "result": "ask",
    "codes": {
-    "unchanged": "unchanged",
-    "reform": "reform",
-    "replace": "replace",
+    "unchanged": null,
+    "reform": null,
+    "replace": null,
     "other": null,
     "skip": null,
     "unsure": null
@@ -21364,7 +21364,7 @@
    "result": "some",
    "codes": {
     "unavailable": null,
-    "voluntary": "voluntary",
+    "voluntary": null,
     "required": "required",
     "skip": null,
     "unsure": null
@@ -23334,7 +23334,7 @@
   "S2.a/Common/1": {
    "result": "some",
    "codes": {
-    "content": "content",
+    "content": null,
     "threat": null,
     "conduct": null,
     "protect": "protect",

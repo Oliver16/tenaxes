@@ -619,11 +619,8 @@
   }
  },
  "carry": {
-  "568": {
-   "codes": {"protect": "protect", "content": "content"},
-   "words": "protect → protect; content → content; threat → not mapped; ask again; conduct → not mapped; ask again",
-   "single": true
-  },
+  "568": {"codes": {"protect": "protect"},
+   "words": "protect → protect. The card also maps content, but the new answer adds danger and \"extreme enough\", which the old tick did not say. Asked again.", "single": true},
   "457": {
    "codes": {"regional": "regional"},
    "words": "regional → regional. delegated, central and shared → ask again. other → ask again."
@@ -723,15 +720,7 @@
    "codes": {"build": "build", "recover": "recover", "restore": "restore"},
    "words": "Kept: build, recover, restore. New: new."
   },
-  "225": {
-   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
-   "words": "Kept: unchanged, reform, replace. New: mixed."
-  },
   "226": {
-   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
-   "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
-  },
-  "227": {
    "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
    "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
   },
@@ -768,7 +757,8 @@
    "codes": {"public": "public", "prices": "prices", "other": "other", "none": "none"},
    "words": "public, prices, other, none→same; split, entry→retired"
   },
-  "128": {"codes": {"state": "state", "party": "party"}, "words": "state, party→same; autonomous→ask again"},
+  "128": {"codes": {"state": "state"},
+   "words": "state → same. The card also maps party, but the new label says \"ruling\" party. Asked again."},
   "142": {
    "codes": {"classless": "classless", "change": "change", "other": "other"},
    "words": "classless, change, other→same; retain→ask again"
@@ -830,10 +820,8 @@
    "codes": {"unavailable": "unavailable"},
    "words": "voluntary → ask again; required → removed; unavailable → unavailable"
   },
-  "404": {
-   "codes": {"voluntary": "voluntary", "required": "required"},
-   "words": "voluntary → voluntary; required → required; unavailable → ask again"
-  },
+  "404": {"codes": {"required": "required"},
+   "words": "required → required. The card also maps voluntary, but taking part in deciding became giving views; card 402 asks again for the same change. Asked again."},
   "436": {
    "codes": {"milder": "milder", "same": "same", "harsher": "harsher"},
    "words": "milder → milder; same → same; harsher → harsher; other → removed; ask again"

@@ -7,43 +7,43 @@
  "totals": {
   "original": {
    "questions": {
-    "ask": 309,
+    "ask": 311,
     "carry": 305,
     "retired": 40,
-    "some": 47
+    "some": 45
    },
    "new_questions": 64,
    "answers": {
-    "asked again": 1548,
-    "carries": 1598,
+    "asked again": 1557,
+    "carries": 1589,
     "retired": 199
    }
   },
   "cases-1": {
    "questions": {
-    "ask": 311,
+    "ask": 313,
     "carry": 299,
     "retired": 40,
-    "some": 51
+    "some": 49
    },
    "new_questions": 64,
    "answers": {
-    "asked again": 1533,
-    "carries": 1613,
+    "asked again": 1542,
+    "carries": 1604,
     "retired": 199
    }
   },
   "cases-2": {
    "questions": {
-    "ask": 232,
+    "ask": 234,
     "carry": 380,
     "retired": 34,
-    "some": 59
+    "some": 57
    },
    "new_questions": 54,
    "answers": {
-    "asked again": 1199,
-    "carries": 2000,
+    "asked again": 1208,
+    "carries": 1991,
     "retired": 169
    }
   }
