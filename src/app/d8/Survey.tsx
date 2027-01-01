@@ -3,9 +3,11 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
-import { choicesFor, questions, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
+import { choicesFor, route, validateAnswers, type Answer, type Answers, type Route } from '@/lib/d8/bank'
 import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
+import { surveyQuestions as questions } from '@/lib/d8/survey-questions'
+import revisions from '@/lib/d8/survey-copy.json'
 
 const VERSION = '08.9'
 const AGREEMENT = ['sd', 'd', 'n', 'a', 'sa']
@@ -156,7 +158,7 @@ const sectionOf = (slot: string) => (SECTION[slot] ??= whereIs(slot)?.chromosome
 const SECTIONS = [...GENOME_MAP.map(c => c.name), 'Other questions']
 
 /** Every answer so far, by section. A section's rows are drawn only once it is opened or a search asks for them. */
-const ReviewList = memo(function ReviewList({ r, onOpen }: { r: Route; onOpen: (slot: string) => void }) {
+const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised }: { revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void }) {
   const [find, setFind] = useState('')
   const [only, setOnly] = useState(false)
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -165,15 +167,18 @@ const ReviewList = memo(function ReviewList({ r, onOpen }: { r: Route; onOpen: (
     return { slot, label, pass: passed(r.used[slot]), text: (plain(questions[slot].stem) + ' ' + plain(questions[slot].lead ?? '') + ' ' + label).toLowerCase() }
   }), [r])
   const words = find.trim().toLowerCase()
-  const filtering = only || words !== ''
-  const shown = rows.filter(x => (!only || x.pass) && x.text.includes(words))
+  const filtering = revised || only || words !== ''
+  const shown = rows.filter(x => (!revised || own(revisions, x.slot)) && (!only || x.pass) && x.text.includes(words))
   const passes = rows.filter(x => x.pass).length
   const list = (items: typeof rows) => (
     <ol>
       {items.map(x => (
         <li key={x.slot}>
           <button type="button" onClick={() => onOpen(x.slot)}>
-            <span><Rich text={questions[x.slot].stem} /></span>
+            <span>
+              {x.slot.startsWith('CU-09/Repair/') && questions[x.slot].lead && <>{questions[x.slot].lead} </>}
+              <Rich text={questions[x.slot].stem} />
+            </span>
             <small>{x.label}</small>
           </button>
         </li>
@@ -185,6 +190,7 @@ const ReviewList = memo(function ReviewList({ r, onOpen }: { r: Route; onOpen: (
       <div className="d8s-find">
         <label><span className="d8s-sr">Search your answers</span>
           <input type="search" value={find} onChange={e => setFind(e.target.value)} placeholder="Search your answers" autoComplete="off" /></label>
+        <button type="button" className="d8s-quiet" aria-pressed={revised} onClick={toggleRevised}>Rewritten questions ({rows.filter(x => own(revisions, x.slot)).length})</button>
         <button type="button" className="d8s-quiet" aria-pressed={only} onClick={() => setOnly(v => !v)}>Not sure or skipped ({passes})</button>
       </div>
       <p className="d8s-note" role="status">{filtering ? (shown.length ? plural(shown.length, 'answer') + ' found' : 'No answers match.') : 'Open a section, then choose an answer to change it.'}</p>
@@ -245,6 +251,13 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
   const [submitting, setSubmitting] = useState(false)
   const [failure, setFailure] = useState<null | 'server' | 'offline' | 'unsaved'>(null)
   const [reviewing, setReviewing] = useState(false)
+  const [revised, setRevised] = useState(false)
+  useEffect(() => {
+    if (window.location.hash === '#revised') {
+      setRevised(true)
+      setReviewing(true)
+    }
+  }, [])
   const [showMap, setShowMap] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [paces, setPaces] = useState<number[]>([])
@@ -613,10 +626,10 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
 
   const openAnswer = useCallback((slot: string) => {
     if (pendingTimer.current) return
-    setReviewing(false); go(slot)
+    setReviewing(revised); go(slot)
     // The list closes in the same update and the page gets shorter, so put the question in view once that has happened.
     requestAnimationFrame(() => requestAnimationFrame(place))
-  }, [go, place])
+  }, [go, place, revised])
 
   useEffect(() => {
     if (typeof BroadcastChannel === 'undefined') return
@@ -762,6 +775,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
                 <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}><Rich text={q.stem} /></h2></legend>
                 {q.help && <Help text={q.help} fold={choices.length > 8} />}
                 {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
+                {!q.multi && !isScale && !stacked && <p className="d8s-note">Choose one answer.</p>}
                 {stacked && !q.help && <p className="d8s-note">Choose one step. Each “Also” step adds to the ones above it, starting from “{plain(q.options[steps[firstAlso - 1]] ?? '')}”.</p>}
                 <div className={'d8s-options' + (isScale ? ' d8s-scale' : '') + (rungs ? ' d8s-ladder' : '')}>
                   {choices.map((code, i) => {
@@ -815,7 +829,7 @@ function SurveySession({owner,initializing,showFirstQuestion}:{owner:string;init
 
         {done > 0 && <details className="d8s-review" open={reviewing}>
           <summary onClick={e => { e.preventDefault(); if (!submitting) setReviewing(v => !v) }}>Review your answers ({done})</summary>
-          {reviewing && <ReviewList r={r} onOpen={openAnswer} />}
+          {reviewing && <ReviewList r={r} onOpen={openAnswer} revised={revised} toggleRevised={() => setRevised(v => !v)} />}
         </details>}
       </div>
     </main>

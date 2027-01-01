@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
 import { buildGenome, isSharedPositions, personFromPositions } from './genome-model'
 import { mount } from './genome-view'
@@ -58,6 +59,7 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
     return (
       <main className="d8g">
         <ShareGenome id={sessionId} setFriends={setFriends}/>
+        <EditCopy id={sessionId} owner={user?.id ?? 'guest'} />
         <div ref={host} />
         <p className="d8g-foot">
           Results version {state.result.version}

@@ -1,0 +1,171 @@
+{
+  "EC-01/Common/1/Preference": {
+    "stem": "Which kinds of business ownership would you welcome in your ideal economy?"
+  },
+  "EC-01/Common/1/Detail": {
+    "stem": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see **most often**?"
+  },
+  "EC-01/Common/6": {
+    "stem": "For the **United States today**, what ownership mix would you want to see across businesses over the next few years?"
+  },
+  "EC-01/Explore/1": {
+    "stem": "If the economy needs to change, which form or mix of business ownership should be **most common during the transition**?"
+  },
+  "EC-02/Common/1": {
+    "stem": "Before a large company can make a major decision, whose sign-off should it normally need?"
+  },
+  "EC-02/Common/1/closure": {
+    "stem": "A company is deciding whether to shut down a factory. Whose approval should it need to do so?"
+  },
+  "EC-02/Common/1/leadership": {
+    "stem": "A large company is choosing its next chief executive. Whose approval should the appointment need?"
+  },
+  "EC-02/D07b/main-control": {
+    "stem": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold **final authority** over major decisions?"
+  },
+  "EC-04/Common/1": {
+    "stem": "A company has paid its bills and wages. Which groups have a rightful claim to a share of the profit?"
+  },
+  "EC-04/D07b/main-recipient": {
+    "stem": "A company is deciding how to divide its profits. In your ideal economy, which **payout rule** should it adopt?",
+    "options": {
+      "owners": "Give most of the profit to owners, including outside investors",
+      "working": "Reserve most for owners who work at the company",
+      "workers": "Give most to the workforce, whether or not they own shares",
+      "public": "Direct most to the public through government or equal payments to citizens",
+      "shared": "Divide the profit so no one group gets most of it",
+      "none": "Leave no separate profit to distribute",
+      "other": "Give most to another group"
+    }
+  },
+  "EC-06/D07b/main-title": {
+    "stem": "Picture a map of your ideal economy, colored by how people hold land. Which arrangement should cover **most of the map**?"
+  },
+  "EC-07/D07b/main-reason": {
+    "stem": "In a debate over whether people should be allowed to own productive property privately, which argument in favor would you put first, if any?"
+  },
+  "EC-09/Repair/need-endpoint-scope": {
+    "stem": "In your ideal economy, two people have different needs. How much of what each receives should depend on those needs?"
+  },
+  "EC-09/D07b/main-basis": {
+    "stem": "In your ideal economy, everyone’s basic needs have been met. What should **mainly** determine how much more each person receives?"
+  },
+  "EC-11/Common/1": {
+    "stem": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care?"
+  },
+  "EC-11/D07b/main-guarantor": {
+    "stem": "Imagine drawing up a plan to guarantee access to essential services in your ideal society. Who should have **primary responsibility** for making it work?"
+  },
+  "EC-11/D08b/health": {
+    "stem": "The government is paying for routine medical care. Under the rules you’d want, which outside providers should generally be eligible to treat patients at public expense?"
+  },
+  "EC-11/D08b/school": {
+    "stem": "A primary school will be funded with public money. In your preferred system, what kinds of outside organizations should generally be allowed to run it?"
+  },
+  "EC-12/Common/1": {
+    "stem": "Someone loses their job and applies for regular cash assistance. What should they have to do or show to **qualify**?"
+  },
+  "EC-12/Clarify/1": {
+    "stem": "An unemployed person who can work is already receiving cash assistance. To **keep receiving it**, they should have to look for a job."
+  },
+  "EC-16/Common/2/Duty": {
+    "stem": "The federal government should be **required** to collect an annual tax on the share of a person’s net wealth over $10 million."
+  },
+  "EC-16/Clarify/1/Duty": {
+    "stem": "Government should be **required** to tax the rental value of land alone, excluding buildings and improvements."
+  },
+  "EC-16/Common/2/Preference": {
+    "stem": "I **favor** an annual tax on net wealth that applies only to the amount above $10 million per person."
+  },
+  "EC-16/Clarify/1/Preference": {
+    "stem": "I **favor** a tax on the rent a piece of land could earn with no buildings or improvements."
+  },
+  "EC-24/Common/1": {
+    "stem": "Which approaches would you support for bringing about the economic changes you want?"
+  },
+  "EC-24/D07b/main-route": {
+    "stem": "Imagine drawing up a plan for the economic changes you want. Which strategy, if any, should **lead the effort**?",
+    "options": {
+      "elected": "Work through elected representatives to pass laws",
+      "workers_state": "Establish a temporary government that rules on behalf of workers",
+      "unions": "Mobilize workers and unions through strikes or other action",
+      "alternatives": "Build alternatives such as cooperatives",
+      "direct": "Take direct control of land or workplaces for shared use without government action",
+      "shared": "Use a mix of methods without putting one in the lead",
+      "other": "Lead with another strategy",
+      "none": "No economic change is needed"
+    }
+  },
+  "EN-01/Common/1/Conditions": {
+    "stem": "What would affect how much your household would pay to protect the threatened habitat permanently?"
+  },
+  "EN-01/Explore/1/Conditions": {
+    "stem": "What would affect your household’s budget for cutting national emissions in half over ten years?"
+  },
+  "EN-05/D07/main-reason": {
+    "stem": "If you were explaining why people should care for the natural world, what reason would you put **first**, if any?"
+  },
+  "BE-13/Clarify/1": {
+    "stem": "When deciding who belongs to the American nation, which factors carry the **most weight**? Include every factor tied for first place."
+  },
+  "C4a.c/Common/1/Conditions": {
+    "stem": "What extra requirements should a mayoral candidate face for belonging to a minority religion?"
+  },
+  "C4a.c/Clarify/1/Conditions": {
+    "stem": "A candidate for mayor has no religion. Which extra conditions should apply on that basis?"
+  },
+  "CU-09/Repair/Family": {
+    "stem": "What role should the person’s **relatives** play?"
+  },
+  "CU-09/Repair/Charity": {
+    "stem": "Where should **charities or voluntary groups** fit in?"
+  },
+  "CU-09/Repair/Government": {
+    "stem": "How much responsibility should **government services** take?"
+  },
+  "CU-09/Repair/Savings": {
+    "stem": "What responsibility does the person have to **use their own savings**?"
+  },
+  "CU-09/Repair/Insurance": {
+    "stem": "If the person bought coverage, what role falls to **the insurer**?"
+  },
+  "O5.d/Common/1": {
+    "stem": "A judge has already considered what punishment is deserved and how to repair the harm. Which remaining goals deserve **top priority**? Select all that tie for first."
+  },
+  "O5.d/Repair/prevention": {
+    "stem": "Preventing future crime is itself a valid purpose of sentencing."
+  },
+  "O5.d/Repair/accountability": {
+    "stem": "A court should treat holding offenders accountable as a goal in its own right when imposing a sentence."
+  },
+  "O5.d/Repair/denunciation": {
+    "stem": "Publicly condemning the crime should be an independent aim of the sentence."
+  },
+  "S1.f/Common/2/Duty": {
+    "stem": "The government should be under a **duty** to require residents to pay for police protection from physical attack."
+  },
+  "S1.f/Common/3/Duty": {
+    "stem": "Government should be **obligated** to run courts that settle private disputes with binding decisions, even if one side refuses to participate."
+  },
+  "S1.f/Common/4/Duty": {
+    "stem": "Collecting taxes from residents to build and maintain public roads should be a **government duty**."
+  },
+  "S1.f/Clarify/2/Duty": {
+    "stem": "Enforcing a voluntary contract through the courts should be a **government duty** even when its breach involves no fraud."
+  },
+  "S1.f/Explore/1/Duty": {
+    "stem": "Setting a minimum standard for math instruction in private schools should be a government **duty**."
+  },
+  "S1.f/Explore/2/Duty": {
+    "stem": "The government should have a **duty** to require public pension contributions even from workers with private retirement savings."
+  },
+  "S2.a/Clarify/1": {
+    "stem": "Most people find a speaker’s political views deeply offensive. It should still be legal for the speaker to express them."
+  },
+  "S2.c/D07b/viewpoint": {
+    "stem": "A protest is peaceful. Officials should be allowed to shut it down **solely because of its political message**."
+  },
+  "W2a.b/Common/1": {
+    "stem": "An ally asks for a treaty promise of help if it comes under attack. Should the United States make that commitment in advance?"
+  }
+}
