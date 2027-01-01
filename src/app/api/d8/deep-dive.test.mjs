@@ -72,22 +72,38 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     assert.equal(request.store, false)
     assert.ok(!request.input.includes(sessionId))
     const packet = JSON.parse(request.input)
-    const primary = packet.sources.find((x) => x.kind === 'answer')
-    const other = packet.sources.find((x) => x.kind === 'answer' && x.topic !== primary?.topic)
+    const primary = packet.sources?.find((x) => x.kind === 'answer')
+    const other = packet.sources?.find((x) => x.kind === 'answer' && x.topic !== primary?.topic)
     let answer
-    if (packet.finding) {
+    if (Array.isArray(packet)) {
+      assert.equal(request.text.format.name, 'plain_questions')
+      answer = {
+        questions: packet
+          .map((q) => ({
+            id: q.id,
+            why: 'A situation for ' + q.id + '.',
+            text: 'What should happen in ' + q.id + '?',
+          }))
+          .reverse(),
+      }
+    } else if (packet.finding) {
       assert.deepEqual(Object.keys(packet).sort(), ['finding', 'question', 'reply', 'sources'])
       assert.equal(packet.finding.id, packet.question.findingId)
       assert.ok(packet.sources.every((s) => packet.question.refs.includes(s.id)))
-      answer = { title: 'Revised', reading: packet.reply, ...(bad ? { id: 'unrelated' } : {}) }
+      answer = {
+        title: 'Revised',
+        reading:
+          packet.finding.section === 'philosophy' ? [packet.reply, 'Test case', 'Limit'] : packet.reply,
+        ...(bad ? { id: 'unrelated' } : {}),
+      }
     } else {
       const make = (i) => ({
         title: 'Finding ' + i,
-        reading: 'Original ' + i,
+        reading: i === 1 ? ['Thesis', 'Test case', 'Limit'] : 'Original ' + i,
         support: [primary.id, other.id],
         counter: [],
         question:
-          i === 2 || i === 3
+          i === 1 || i === 3
             ? { text: 'Which condition matters for case ' + i + '?', why: 'Test scope' }
             : null,
       })
@@ -124,6 +140,8 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   let r = await call('POST', first)
   assert.equal(r.status, 200, await r.text())
   assert.equal(state.history[0].questions.length, 2)
+  assert.equal(state.history[0].questions[0].text, 'What should happen in q1?')
+  assert.equal(state.history[0].questions[0].findingId, 'philosophy-1')
   assert.equal((await call('POST', first)).status, 409)
   const second = {
     ...first,
@@ -139,9 +157,12 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.deepEqual(state.history[0].replies, {})
   assert.deepEqual(state.history[1].replies, second.replies)
   assert.equal((await call('POST', { ...second, revision: 2 })).status, 200)
-  assert.equal(calls, 5)
+  assert.equal(calls, 6)
   const [original, updated] = state.history
   assert.equal(original.findings.length, 6)
+  assert.equal(original.findings[0].reading, 'Thesis\n\nTest case\n\nLimit')
+  assert.equal(updated.findings[0].reading, 'Context one\n\nTest case\n\nLimit')
+  assert.equal(updated.findings[2].reading, 'Context two')
   assert.equal(new Set(original.findings.map((f) => f.id)).size, 6)
   assert.deepEqual(updated.questions, original.questions)
   assert.deepEqual(
@@ -158,11 +179,11 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     (await call('POST', { ...second, revision: 2, replies: { q1: 'Edited', q2: 'Context two' } })).status,
     200,
   )
-  assert.equal(calls, 6)
+  assert.equal(calls, 7)
   assert.deepEqual(state.history[2].changedIds, [original.questions[0].findingId])
   assert.deepEqual(state.history[2].findings[2], updated.findings[2])
   assert.equal((await call('POST', { ...first, generation: second.generation, revision: 3 })).status, 200)
-  assert.equal(calls, 6)
+  assert.equal(calls, 7)
   assert.deepEqual(state.history[3].findings, original.findings)
   assert.deepEqual(state.history[3].sources, original.sources)
   assert.equal((await call('POST', { ...second, revision: 4, replies: { q1: 'Revised' } })).status, 200)

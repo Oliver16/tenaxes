@@ -6,7 +6,9 @@ Build the private results experience for **Deep Dive** on a new UI branch from t
 
 Add an action on the owner's genome page linking to `/d8/results/[sessionId]/deep-dive`. Include a clear return to the same genome. Reuse the existing `.d8g` results layout, type scale, warm paper, violet labels, restrained white cards, monochrome pill controls and real header. Scope new CSS. Keep generated genome files untouched. No separate dashboard aesthetic, chatbot, typing animation or new match score. Never mount this action on samples, invitations, friend comparisons or public results.
 
-## Six sections in deep-dive-2
+## Six sections in deep-dive-3
+
+Use [deep-dive-v3-sample.json](deep-dive-v3-sample.json) for the current first reading. The philosophy finding now holds three paragraphs separated by double newlines in the same plain-text `reading` field. Split on blank lines and render each paragraph as escaped text. Use a comfortable reading width of about 65 characters with space between paragraphs. Show the whole opening argument without clipping it at the old length. Keep shorter historical versions readable. Do not hard-code a finding count or question count. Let a question wrap naturally, with the short setup above it.
 
 Use the response's ordered `sections` array of `{id,title}`. For the first five entries group the active version's findings by `section` in server order. The sixth uses its questions. Preserve every finding. There is no three-card limit. Keep the first synthesis visible, use a compact section index with counts, and make individual details and evidence easy to expand. Keep navigation usable at phone widths. An empty section means the evidence did not support a finding. Say so briefly and never fill it with invented content.
 
@@ -25,7 +27,7 @@ Every question has a stable `findingId`. Show “Updates [finding title]” besi
 
 1. Fetch on entry, never generate on entry. Initially show **Deep Dive**, a concise explanation and an unchecked consent box. Suggested copy — “Generate a private interpretation of my results. Send selected questions and answers, profile evidence, coverage summaries and any replies to OpenAI. These may reveal political opinions.” Link to privacy. Explain that Polyaxis retains all versions until deletion. Use **Generate my Deep Dive**. Leave the genome fully usable if unavailable.
 2. Show **AI-generated interpretation** and the newest reading first. Lead with the synthesis and make every other finding reachable. Keep the source trail collapsed under **Why this reading?** Resolve support and counter IDs against that version's sources. Show supporting and qualifying evidence separately. Never use a percentage, imply a diagnosis or expose internal identifiers.
-3. **Add context** contains zero to four optional questions. Show each question, why it matters and a labelled 600-character field with a counter. Start with the latest replies. Let readers answer any subset together, change them or clear them. No required responses. “Leave out names and identifying details. Your replies only change Deep Dive.” Confirm the OpenAI disclosure before each submit. **Update my reading** sends one request with all currently nonblank replies. Never autosubmit. Preserve unsent text in component state on errors. No local storage, URLs, analytics events or logs containing replies.
+3. **Add context** contains zero to four optional questions. Show the setup (the `why` field) first, immediately followed by the question in larger type and a labelled 600-character field with a counter. Start with the latest replies. Let readers answer any subset together, change them or clear them. No required responses. “Leave out names and identifying details. Your replies only change Deep Dive.” Confirm the OpenAI disclosure before each submit. **Update my reading** sends one request with all currently nonblank replies. Never autosubmit. Preserve unsent text in component state on errors. No local storage, URLs, analytics events or logs containing replies.
 4. Display previous versions read-only. Clearly distinguish original survey evidence from clarification replies. Clearing a reply omits it from the next interpretation. Older versions still retain it. Allow comparison with the first reading. On version 8 disable generation while keeping history and deletion accessible.
 5. Confirm **Delete Deep Dive** with “Delete every reading and reply? Your survey, genome and matches will stay the same.” Clear local state after success. Do not call the result deletion endpoint. Cancel pending display updates on sign-out, navigation or deletion. Refetch after a timeout before offering retry.
 
@@ -41,9 +43,9 @@ Initial POST
 {"consent":true,"revision":0,"generation":null,"replies":{}}
 ```
 
-### Real sample responses
+### Earlier deep-dive-2 responses for revision tests
 
-Use [deep-dive-sample.json](deep-dive-sample.json) as a development fixture only. This is the actual result of the OpenAI run on the fictional sample, including the simulated replies. For the initial state set revision to 1 and slice history to the first item. For the updated state use the full file. Never import this file as a fallback in the production UI.
+Use [deep-dive-sample.json](deep-dive-sample.json) as an earlier two-version fixture for development only. Do not submit its revision IDs to the current endpoint. This is the actual result of the OpenAI run on the fictional sample, including the simulated replies. For the initial state set revision to 1 and slice history to the first item. For the updated state use the full file. Never import this file as a fallback in the production UI.
 
 The sample contains 24 findings and four questions. Example second POST using the fixture generation identifier:
 

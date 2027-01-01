@@ -2,7 +2,16 @@ import { randomUUID } from 'node:crypto'
 import { enabled, reply, failure } from '@/lib/d8/server'
 import { fetchResult } from '@/lib/d8/storage'
 import { supabaseAdmin as db } from '@/lib/supabase-admin'
-import { accept, prepare, generate, requestSchema, rubric, sections, type Dive } from '@/lib/d8/deep-dive'
+import {
+  editQuestions,
+  accept,
+  prepare,
+  generate,
+  requestSchema,
+  rubric,
+  sections,
+  type Dive,
+} from '@/lib/d8/deep-dive'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -97,6 +106,7 @@ async function handle(req: Request, { params: { sessionId: id } }: Context, meth
     let report: Dive
     try {
       report = accept(await generate(packet, provider), packet, previous, replies, provider)
+      if (packet.mode === 'initial') report = await editQuestions(report).catch(() => report)
     } catch {
       return failure('generation_failed', 502)
     }
