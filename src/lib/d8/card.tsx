@@ -1,17 +1,16 @@
 import React from 'react'
 import { ImageResponse } from 'next/og'
-import { groups, type Genome } from './genome'
+import { groupsOf, type Genome } from './genome'
 import { shareFormats,type ShareFormat } from '@/lib/sharing/model'
 import { imageHeaders } from '@/lib/sharing/card'
 import Logo from '@/components/Logo'
 
-import readings from '@/app/d8/genome-readings.json'
+import { readingsForVersion } from '@/app/d8/genome-model'
 const palette=['#3f3c55','#a9a5c0','#6b6788','#cdc9df','#55516f','#8d89a8','#2b2940','#bdb9d2','#77739a','#e0ddec']
-function color(id:string,v:string|number|null){
+function color(codes:string[]|undefined,v:string|number|null){
   if(v===null)return '#323953'
   if(typeof v==='string'){
-    const b=(readings.bands as Record<string,{codes?:string[]}>)[id]
-    return palette[(b.codes??[]).indexOf(v)%palette.length]||palette[0]
+    return palette[(codes??[]).indexOf(v)%palette.length]||palette[0]
   }
   const stops=[[0,163,155],[26,143,224],[89,57,223],[214,51,154]]
   const t=(v+100)*3/200,i=Math.min(2,Math.floor(t)),w=.16+.84*Math.pow(Math.abs(v)/100,.85)
@@ -20,6 +19,7 @@ function color(id:string,v:string|number|null){
 export function GenomeCard({g,format}:{g:Genome;format:ShareFormat}){
   const tall=format==='story'
   const {width,height}=shareFormats[format]
+  const groups=groupsOf(g.version), {bands}=readingsForVersion(g.version)
   const n=Math.max(...groups.map(c=>c.ids.length))
   const h=tall?900:290
   const step=(width-160)/groups.length
@@ -35,7 +35,7 @@ export function GenomeCard({g,format}:{g:Genome;format:ShareFormat}){
           const parts=typeof v==='string'?v.split('|'):[v]
           const length=step*.8/parts.length
           return parts.map((p,k)=><rect key={id+'-'+k} x={(i+.1)*step+k*length} y={start+j*gap}
-            rx={gap*.15} width={length} height={gap*.8} fill={color(id,p)}/>)
+            rx={gap*.15} width={length} height={gap*.8} fill={color(bands[id].codes,p)}/>)
         })}</g>
       })}
     </svg>

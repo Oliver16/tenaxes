@@ -20,6 +20,10 @@ export type Edition = {
   wording: 'original' | 'cases-1' | 'cases-2'
   /** Pairs and grids: survey-path.ts */
   cards: 'cases-2' | null
+  /** Bands, positions and review prompts of the results page: readings.ts, genome-map.ts, profile-context.ts */
+  readings: 'original' | 'cases-2'
+  /** Published profile rules: catalogs.ts */
+  catalog: '08.9'
   /** Private sentences and the extra prompts that go with them: application-readings.ts, application-prompts.ts */
   notes: 'cases-2' | null
   /** Earlier editions whose results can be updated straight to this one: patch.ts */
@@ -28,13 +32,14 @@ export type Edition = {
 
 const original: Edition = {
   modular: false, label: 'Original edition', carriedAs: 'original',
-  bank: 'original', layout: null, wording: 'original', cards: null, notes: null,
+  bank: 'original', layout: null, wording: 'original', cards: null, readings: 'original', catalog: '08.9', notes: null,
   updatesFrom: [],
 }
 const cases1: Edition = { ...original, label: 'Scenario edition 1', carriedAs: 'first scenario', wording: 'cases-1' }
 const cases2: Edition = {
   modular: true, label: 'Module edition', carriedAs: 'module',
-  bank: 'cases-2', layout: 'cases-2', wording: 'cases-2', cards: 'cases-2', notes: 'cases-2',
+  bank: 'cases-2', layout: 'cases-2', wording: 'cases-2', cards: 'cases-2',
+  readings: 'cases-2', catalog: '08.9', notes: 'cases-2',
   updatesFrom: ['original', 'cases-1'],
 }
 

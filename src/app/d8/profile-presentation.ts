@@ -1,4 +1,4 @@
-import catalog from '@/lib/d8/catalog.json'
+import { catalogFor } from '@/lib/d8/catalogs'
 import type { Answers } from '@/lib/d8/bank'
 import { isModular } from '@/lib/d8/edition'
 type Match = {
@@ -9,11 +9,12 @@ type Match = {
 
 // Keep the frozen score and the underlying evidence intact, including for previously saved results.
 export function presentProfiles(answers:Answers,scores:Record<string,unknown>,edition?:string){
+  const catalog=catalogFor(edition)
   return Object.fromEntries(Object.entries(scores).map(([id,raw])=>{
     const row=raw as Match
     if(row?.kind!=='profile'||!row.split||row.grade==='hidden')return [id,raw]
     // Several rules can describe the same belief. Count its family once, as the scorer does.
-    const rules=(catalog.rules as Record<string,Record<string,{family?:string}>>)[id]??{}
+    const rules=catalog.rules[id]??{}
     const families=(claims:string[])=>new Set(claims.map(key=>rules[key]?.family??key))
     const support=families(row.split.support), oppose=families(row.split.oppose)
     const classify=(grade:'hidden'|'scoped',policy:string)=>[id,{...row,grade,policy,display:'position',publishable:false,baseline:grade}]

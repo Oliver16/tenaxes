@@ -93,7 +93,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
     const orderedChoices = grid ? [
       ...Object.keys(grid.options).filter(c => choices.includes(c)),
       ...choices.filter(c => !Object.prototype.hasOwnProperty.call(grid.options, c)),
-    ] : surveyChoices(slot, choices)
+    ] : surveyChoices(slot, choices, edition)
     return { slot, q, choices: orderedChoices, label: def?.label ?? q.stem,
       help: def?.help ?? q.help ?? undefined, labels: grid?.rowOptions ? undefined : grid?.options, value: used[slot] }
   })
