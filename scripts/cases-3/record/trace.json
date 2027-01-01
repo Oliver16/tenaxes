@@ -1,0 +1,3007 @@
+{
+ "packet": {
+  "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
+  "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf",
+  "owner-authorized-fixes.json": "9eb154cd03cbc4e9a5d3094d6180ea4903c4e0e401a3c013668e3728bbacc9ef"
+ },
+ "totals": {
+  "original": {
+   "questions": {
+    "ask": 311,
+    "carry": 305,
+    "retired": 40,
+    "some": 45
+   },
+   "new_questions": 64,
+   "answers": {
+    "asked again": 1557,
+    "carries": 1589,
+    "retired": 199
+   }
+  },
+  "cases-1": {
+   "questions": {
+    "ask": 313,
+    "carry": 299,
+    "retired": 40,
+    "some": 49
+   },
+   "new_questions": 64,
+   "answers": {
+    "asked again": 1542,
+    "carries": 1604,
+    "retired": 199
+   }
+  },
+  "cases-2": {
+   "questions": {
+    "ask": 234,
+    "carry": 380,
+    "retired": 34,
+    "some": 57
+   },
+   "new_questions": 54,
+   "answers": {
+    "asked again": 1208,
+    "carries": 1991,
+    "retired": 169
+   }
+  }
+ },
+ "cards": {
+  "EC-01/Common/1": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "fe93bfebe106248a"
+  },
+  "EC-01/Common/2": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "b148f61c5c6f4b68"
+  },
+  "EC-01/Common/3": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "4d8639c070a95bb3"
+  },
+  "NEW/owners-customers": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "be26653285adfad0"
+  },
+  "EC-01/Common/4": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "575b3543130d31d4"
+  },
+  "EC-01/Common/5": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "5c2ccb5713ce5e71"
+  },
+  "NEW/owners-common": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "df6fa8502a26553f"
+  },
+  "EC-01/Common/1/Detail": {
+   "card": "7",
+   "rev": "ae95c171",
+   "text": "aa323f4e050a0b04"
+  },
+  "EC-01/Common/6": {
+   "card": "8",
+   "rev": "eab7ead8",
+   "text": "a79d639b428fdba7"
+  },
+  "EC-01/Explore/1": {
+   "card": "9",
+   "rev": "e2dc64f4",
+   "text": "86fc51383cddb82a"
+  },
+  "NEW/public-run": {
+   "card": "10",
+   "rev": "5677ce87",
+   "text": "45779e98655476dc"
+  },
+  "NEW/mixed-next": {
+   "card": "11",
+   "rev": "28a64738",
+   "text": "840b36ce4e5bc36a"
+  },
+  "NEW/farm-land": {
+   "card": "12",
+   "rev": "fe44b416",
+   "text": "abd5c13be8431b89"
+  },
+  "EC-01/D08b/majority": {
+   "card": "13",
+   "rev": "3442cc5d",
+   "text": "497b71468367f822"
+  },
+  "EC-01/D08b/public": {
+   "card": "14",
+   "rev": "ebf77480",
+   "text": "f5a151098f8d8e99"
+  },
+  "EC-01/D08b/coop": {
+   "card": "15",
+   "rev": "e4e52324",
+   "text": "ad920d8c85394435"
+  },
+  "EC-02/Common/1": {
+   "card": "16",
+   "rev": "4d150f65",
+   "text": "aea3d7cc5e2b3744"
+  },
+  "EC-02/Cases/1": {
+   "card": "17",
+   "rev": "0e39bdc3",
+   "text": "34be35751b527540"
+  },
+  "EC-02/Cases/2": {
+   "card": "18",
+   "rev": "f9654e12",
+   "text": "e9a1288f87549da5"
+  },
+  "EC-02/Common/1/closure": {
+   "card": "19",
+   "rev": "83a50a29",
+   "text": "c036b69c598862b5"
+  },
+  "EC-02/Common/1/leadership": {
+   "card": "20",
+   "rev": "71dfcbca",
+   "text": "36dd1b833a984408"
+  },
+  "EC-02/D07b/main-control": {
+   "card": "21",
+   "rev": "d9d95ea9",
+   "text": "18cfdf6c6a5fe0a6"
+  },
+  "EC-02/D08b/title": {
+   "card": "22",
+   "rev": "d50fc1d6",
+   "text": "d167f3320870d31d"
+  },
+  "EC-03/Common/1": {
+   "card": "23",
+   "rev": "876784bd",
+   "text": "692b0f8cd9945492"
+  },
+  "EC-03/Common/2": {
+   "card": "24",
+   "rev": "711a5b52",
+   "text": "029574a4f8642ee9"
+  },
+  "EC-03/Common/3": {
+   "card": "25",
+   "rev": "fec89d61",
+   "text": "581348d475c309bf"
+  },
+  "EC-03/Common/4": {
+   "card": "26",
+   "rev": "ff2a73ba",
+   "text": "70cf4856c0b01232"
+  },
+  "EC-03/Common/1/Conditions": {
+   "card": "27",
+   "rev": "4a662635",
+   "text": "c1908d721d4a7984"
+  },
+  "EC-03/D07e/communes": {
+   "card": "30",
+   "rev": "920aadd7",
+   "text": "f81196fcf684532c"
+  },
+  "EC-04/Common/1": {
+   "card": "31",
+   "rev": "bde2791a",
+   "text": "c261f2f0839f7ee8"
+  },
+  "EC-04/Clarify/1": {
+   "card": "32",
+   "rev": "24a02e69",
+   "text": "50305f92da1df907"
+  },
+  "EC-04/D07b/main-recipient": {
+   "card": "33",
+   "rev": "df3fab91",
+   "text": "b6d697af29ce0457"
+  },
+  "EC-05/Common/1": {
+   "card": "37",
+   "rev": "a366d190",
+   "text": "b723d699c0ac2eb3"
+  },
+  "EC-05/Clarify/1": {
+   "card": "38",
+   "rev": "8b034ba2",
+   "text": "eedcf51dcf20cb3b"
+  },
+  "EC-05/Repair/market-power-limit": {
+   "card": "39",
+   "rev": "f182c1cb",
+   "text": "bfe6038bb2444d48"
+  },
+  "EC-05/Repair/lawful-concentration": {
+   "card": "40",
+   "rev": "8c2cc73b",
+   "text": "40fb4b65ab7bb987"
+  },
+  "EC-06/Common/1": {
+   "card": "42",
+   "rev": "7b75f9e0",
+   "text": "443af439fca4653e"
+  },
+  "EC-06/07/rent": {
+   "card": "43",
+   "rev": "7b6f9e91",
+   "text": "eb8743132b803f92"
+  },
+  "EC-06/07/conditional-title": {
+   "card": "44",
+   "rev": "6da73c99",
+   "text": "13d4f2b7a1fcce18"
+  },
+  "EC-06/Common/2": {
+   "card": "45",
+   "rev": "ae20a1b3",
+   "text": "00cce00784ba7336"
+  },
+  "EC-06/D07b/main-title": {
+   "card": "47",
+   "rev": "877ac368",
+   "text": "9b01398df28f486e"
+  },
+  "EC-06/D07b/equal-resource-claim": {
+   "card": "48",
+   "rev": "81a791af",
+   "text": "0cbf240a677eaa12"
+  },
+  "EC-06/D07e/exclusive": {
+   "card": "49",
+   "rev": "6ccbb6ca",
+   "text": "92206a05cb22d1c9"
+  },
+  "EC-06/D08b/value": {
+   "card": "50",
+   "rev": "531cf166",
+   "text": "09f0781db6725afd"
+  },
+  "EC-07/Common/1": {
+   "card": "51",
+   "rev": "a3aa0f7d",
+   "text": "241165b353ea6b30"
+  },
+  "EC-07/D07b/main-reason": {
+   "card": "53",
+   "rev": "c62d1417",
+   "text": "b999626c8dd610c5"
+  },
+  "EC-07/D07h/needed-for-freedom": {
+   "card": "54",
+   "rev": "0f2bb1bf",
+   "text": "cf96c3e91a1a9553"
+  },
+  "EC-08/Common/1": {
+   "card": "55",
+   "rev": "4866206b",
+   "text": "f71ff4b485b89948"
+  },
+  "EC-08/Common/2": {
+   "card": "56",
+   "rev": "e6a75ce0",
+   "text": "2e80c955cfdd5f49"
+  },
+  "EC-08/Common/3": {
+   "card": "57",
+   "rev": "d37ea764",
+   "text": "2576f21cedd850d3"
+  },
+  "EC-08/Clarify/1": {
+   "card": "58",
+   "rev": "62364ede",
+   "text": "26c0ffaf0e1d836f"
+  },
+  "EC-08/Repair/main-endpoint-mechanism": {
+   "card": "61",
+   "rev": "097459f4",
+   "text": "3516b09c787fa5df"
+  },
+  "EC-09/Common/1": {
+   "card": "62",
+   "rev": "5dfbf176",
+   "text": "3dbc2ef6d3a1fbaa"
+  },
+  "EC-09/Clarify/1": {
+   "card": "63",
+   "rev": "d6257f42",
+   "text": "adb939a4097fce8b"
+  },
+  "EC-09/Clarify/2": {
+   "card": "64",
+   "rev": "f8a14d6f",
+   "text": "c9ea23d751397888"
+  },
+  "EC-09/Repair/need-endpoint-scope": {
+   "card": "65",
+   "rev": "fad83557",
+   "text": "92131ac24b900815"
+  },
+  "EC-09/D07b/main-basis": {
+   "card": "66",
+   "rev": "84229d1f",
+   "text": "c1033a406dd90620"
+  },
+  "EC-10/Common/1": {
+   "card": "67",
+   "rev": "5e6cb087",
+   "text": "4569fd9e3b50ad72"
+  },
+  "EC-10/Common/3": {
+   "card": "69",
+   "rev": "2a1c7918",
+   "text": "3fe12b043050843d"
+  },
+  "EC-10/Clarify/1": {
+   "card": "70",
+   "rev": "5345bbf0",
+   "text": "e02cc0a4d1d7c040"
+  },
+  "EC-10/Common/1/Detail": {
+   "card": "71",
+   "rev": "1f6ab17a",
+   "text": "497d45d069eac95b"
+  },
+  "EC-10/Clarify/1/Detail": {
+   "card": "72",
+   "rev": "77ab890c",
+   "text": "583020c8b74dc7da"
+  },
+  "EC-10/D07e/strike": {
+   "card": "74",
+   "rev": "f0d7ef0f",
+   "text": "ef188b6a32d45b2c"
+  },
+  "EC-10/D07g/priority": {
+   "card": "75",
+   "rev": "142498f9",
+   "text": "fe79782017c5826d"
+  },
+  "NEW/guaranteed-services": {
+   "card": "76",
+   "rev": "5cfa6b51",
+   "text": "52f8be8fec925778"
+  },
+  "EC-11/Clarify/1": {
+   "card": "79",
+   "rev": "2de3780a",
+   "text": "b8912f9902cd4861"
+  },
+  "EC-11/D07b/main-guarantor": {
+   "card": "80",
+   "rev": "cf66620f",
+   "text": "b255f061b24b19ee"
+  },
+  "EC-11/D07c/private-courts": {
+   "card": "81",
+   "rev": "694329f0",
+   "text": "6c7033395fda20b9"
+  },
+  "EC-11/D07c/private-police": {
+   "card": "82",
+   "rev": "422bd2f6",
+   "text": "53953b68647fc228"
+  },
+  "EC-11/D08b/health": {
+   "card": "83",
+   "rev": "ca9fbcc4",
+   "text": "e44f3e472ed3f921"
+  },
+  "EC-11/D08b/school": {
+   "card": "84",
+   "rev": "ef087528",
+   "text": "654fa0d34543fd48"
+  },
+  "EC-12/Common/1": {
+   "card": "85",
+   "rev": "bdf686c1",
+   "text": "e7a3a1575e723323"
+  },
+  "NEW/fed-jobs-first": {
+   "card": "Q582971",
+   "rev": "dd517988",
+   "text": "8662bde55ff0eea5"
+  },
+  "EC-13/Common/1": {
+   "card": "88",
+   "rev": "97f2a236",
+   "text": "317b146f2195e737"
+  },
+  "EC-13/D07g/proprietors": {
+   "card": "91",
+   "rev": "6c08e0e6",
+   "text": "20da5231d653a117"
+  },
+  "EC-14/Common/1": {
+   "card": "92",
+   "rev": "5ad4bda5",
+   "text": "4f9d7c5691da049e"
+  },
+  "EC-15/Common/1": {
+   "card": "94",
+   "rev": "a7345186",
+   "text": "09aaa5f5b65ccbdc"
+  },
+  "EC-15/Common/1/Preference": {
+   "card": "95",
+   "rev": "0cc620ff",
+   "text": "5625410d43b47a79"
+  },
+  "EC-15/Common/1/Conditions": {
+   "card": "96",
+   "rev": "a04bd2b9",
+   "text": "6564d2187a20e71f"
+  },
+  "EC-15/Common/2": {
+   "card": "97",
+   "rev": "0b9785a9",
+   "text": "791dd41b6dc3f06f"
+  },
+  "EC-15/Common/2/Preference": {
+   "card": "98",
+   "rev": "df2dfa87",
+   "text": "de3f3c8861736739"
+  },
+  "EC-15/Common/2/Conditions": {
+   "card": "99",
+   "rev": "31bf0769",
+   "text": "0539347087cf5da9"
+  },
+  "EC-15/Common/3": {
+   "card": "100",
+   "rev": "04efdde0",
+   "text": "054d4b7314c6ff77"
+  },
+  "EC-15/Common/3/Preference": {
+   "card": "101",
+   "rev": "a0d06e8a",
+   "text": "53a09b99bbac7172"
+  },
+  "EC-15/Common/3/Conditions": {
+   "card": "102",
+   "rev": "f56b1def",
+   "text": "54d2f086a081940e"
+  },
+  "EC-15/Clarify/1": {
+   "card": "103",
+   "rev": "c4aab764",
+   "text": "582da81f90fab7a7"
+  },
+  "EC-15/Clarify/2": {
+   "card": "104",
+   "rev": "4d304852",
+   "text": "6ba4a619a8e3f430"
+  },
+  "EC-15/Clarify/3": {
+   "card": "105",
+   "rev": "289b0809",
+   "text": "ea55f72b1943ba60"
+  },
+  "EC-15/Clarify/4": {
+   "card": "106",
+   "rev": "6e5dbae2",
+   "text": "2fbb37c46393e97d"
+  },
+  "NEW/tax-base": {
+   "card": "Qe5170e",
+   "rev": "49e55312",
+   "text": "d1ed84d355fa0ac4"
+  },
+  "EC-16/Clarify/1": {
+   "card": "110",
+   "rev": "217aecc3",
+   "text": "8aaf67d101889203"
+  },
+  "EC-16/Common/1/Other": {
+   "card": "111",
+   "rev": "b91b2dd7",
+   "text": "344d899aa4442052"
+  },
+  "EC-16/Clarify/1/Preference": {
+   "card": "114",
+   "rev": "a796d085",
+   "text": "043003d48f418cbf"
+  },
+  "EC-16/Repair/estate-tax": {
+   "card": "115",
+   "rev": "de8023e7",
+   "text": "1123d5dd9c2d5a9c"
+  },
+  "EC-16/Repair/consumption-tax": {
+   "card": "116",
+   "rev": "7fa9819b",
+   "text": "3a04c0a2f23d4658"
+  },
+  "NEW/surplus": {
+   "card": "117",
+   "rev": "e87fe552",
+   "text": "5dfd6d08330349e5"
+  },
+  "EC-16/D07g/transition": {
+   "card": "119",
+   "rev": "b48a713a",
+   "text": "e90cdfc64e2a8491"
+  },
+  "EC-16/D07g/endpoint": {
+   "card": "120",
+   "rev": "91c8c0f1",
+   "text": "c89bea12e250913b"
+  },
+  "EC-17.F/Common/1": {
+   "card": "121",
+   "rev": "d2725e45",
+   "text": "6d306ad116226458"
+  },
+  "EC-17.M/Common/1": {
+   "card": "123",
+   "rev": "7ed96180",
+   "text": "3cf7461975870a01"
+  },
+  "EC-18/Common/1": {
+   "card": "124",
+   "rev": "feca61c0",
+   "text": "cd32845b876ee8c0"
+  },
+  "EC-19/Common/1": {
+   "card": "126",
+   "rev": "331d9642",
+   "text": "590393e8f960f9b4"
+  },
+  "EC-19/Common/2": {
+   "card": "127",
+   "rev": "375eb26f",
+   "text": "ca998ba62b30501d"
+  },
+  "EC-19/Clarify/1": {
+   "card": "128",
+   "rev": "68841654",
+   "text": "c9bb142a47a92bee"
+  },
+  "NEW/inspection-fee": {
+   "card": "129",
+   "rev": "ac6a1a10",
+   "text": "50cdc819a9dfa0f9"
+  },
+  "NEW/cashier-pay": {
+   "card": "130",
+   "rev": "f1d8291c",
+   "text": "8a6439c9b336ec56"
+  },
+  "EC-21/Common/1": {
+   "card": "133",
+   "rev": "6c4f2cf6",
+   "text": "53889ca6e4b71c90"
+  },
+  "EC-22/Common/1": {
+   "card": "134",
+   "rev": "5bc258ec",
+   "text": "ab61728ad17e325c"
+  },
+  "EC-23/Common/1": {
+   "card": "135",
+   "rev": "dbccd24d",
+   "text": "c95f5a52574faa92"
+  },
+  "EC-24/Common/1": {
+   "card": "137",
+   "rev": "1cc77596",
+   "text": "2798ce6f74cd4ca4"
+  },
+  "EC-24/Clarify/1": {
+   "card": "138",
+   "rev": "1022cbb7",
+   "text": "25270ea89d44ec9c"
+  },
+  "EC-24/D07b/main-route": {
+   "card": "139",
+   "rev": "afa96f6c",
+   "text": "5d7a996732da9495"
+  },
+  "EC-26/Common/1": {
+   "card": "142",
+   "rev": "8f142820",
+   "text": "31afbfeb8c50a171"
+  },
+  "EN-01/Common/1": {
+   "card": "143",
+   "rev": "859553c6",
+   "text": "e7f167a9b08cea8d"
+  },
+  "EN-01/Clarify/1": {
+   "card": "146",
+   "rev": "118ccedf",
+   "text": "9b809175d006d94a"
+  },
+  "EN-01/Explore/1": {
+   "card": "147",
+   "rev": "94579503",
+   "text": "4192218b6eea3e5f"
+  },
+  "EN-01/Common/1/Conditions": {
+   "card": "148",
+   "rev": "dbe731c4",
+   "text": "8b6aaa89ee29b66b"
+  },
+  "EN-01/Explore/1/Conditions": {
+   "card": "149",
+   "rev": "da76e6d6",
+   "text": "e5290482ffbbfc39"
+  },
+  "EN-01/D07/general-cost": {
+   "card": "150",
+   "rev": "c0a14090",
+   "text": "85fd65fcc12555fa"
+  },
+  "EN-02/Common/2": {
+   "card": "152",
+   "rev": "e2c2a2d9",
+   "text": "a4066758cf6c5b26"
+  },
+  "EN-02/Common/2/Preference": {
+   "card": "153",
+   "rev": "29ebd0b0",
+   "text": "d67c697e9884cbf4"
+  },
+  "NEW/permit-pollution": {
+   "card": "155",
+   "rev": "0e8af640",
+   "text": "97a4f16280e62216"
+  },
+  "EN-02/Common/3/Preference": {
+   "card": "156",
+   "rev": "24d7b1ae",
+   "text": "f03fd41ea76eeae8"
+  },
+  "EN-02/Explore/1": {
+   "card": "158",
+   "rev": "a46d4887",
+   "text": "291e9cc8c5878f34"
+  },
+  "EN-02/D07/main-instrument": {
+   "card": "160",
+   "rev": "0ad9a3b2",
+   "text": "a00d576fb85f0bc7"
+  },
+  "EN-02/D07/tradable-permits": {
+   "card": "161",
+   "rev": "a8a06068",
+   "text": "05828d2c11857886"
+  },
+  "EN-03/Repair/species-standing": {
+   "card": "165",
+   "rev": "0a888f9e",
+   "text": "70592fa477f8cc6a"
+  },
+  "EN-04/Clarify/1": {
+   "card": "167",
+   "rev": "1dbaf917",
+   "text": "b79f2c8416a30d7a"
+  },
+  "EN-04/D07/vital-needs": {
+   "card": "169",
+   "rev": "f1e2ff62",
+   "text": "8292f669c2cb57a8"
+  },
+  "EN-05/D07/main-reason": {
+   "card": "171",
+   "rev": "119c2c0d",
+   "text": "0faa118c6eae8f50"
+  },
+  "EN-05/D07g/places": {
+   "card": "172",
+   "rev": "586a5144",
+   "text": "9ff9a9188f7e3879"
+  },
+  "EN-05/D08/inherit": {
+   "card": "173",
+   "rev": "76acb96b",
+   "text": "e829a455464f0948"
+  },
+  "EN-06/Common/1": {
+   "card": "174",
+   "rev": "f701171a",
+   "text": "94402724d37940cb"
+  },
+  "EN-07.D/Explore/1": {
+   "card": "175",
+   "rev": "f24dbcdd",
+   "text": "5acff1b6066767a4"
+  },
+  "EN-07.N/Common/1": {
+   "card": "176",
+   "rev": "979368a8",
+   "text": "31753e8ebbfebb17"
+  },
+  "EN-07.N/Common/2": {
+   "card": "177",
+   "rev": "b47977f8",
+   "text": "29e05a6d19f03a7c"
+  },
+  "EN-07.N/Explore/1": {
+   "card": "178",
+   "rev": "7d348ca8",
+   "text": "77114128c7c0dd4e"
+  },
+  "EN-07.N/Explore/2": {
+   "card": "179",
+   "rev": "a476f4a5",
+   "text": "55addd39e5b96af1"
+  },
+  "EN-07.N/Explore/3": {
+   "card": "180",
+   "rev": "bd79a58e",
+   "text": "d63cac284f3ab359"
+  },
+  "EN-08/Common/1": {
+   "card": "181",
+   "rev": "c4a65001",
+   "text": "22544650471aaa0f"
+  },
+  "EN-08/Clarify/1": {
+   "card": "182",
+   "rev": "9e73611d",
+   "text": "1edba12983048a48"
+  },
+  "EN-08/D07/main-approach": {
+   "card": "183",
+   "rev": "fc23ca90",
+   "text": "26c07c7fc6155f16"
+  },
+  "EN-09/Common/1": {
+   "card": "184",
+   "rev": "2636d8cf",
+   "text": "076835a65e54a314"
+  },
+  "EN-09/Common/2": {
+   "card": "185",
+   "rev": "859bbe14",
+   "text": "a2929b2aa405a9c1"
+  },
+  "EN-09/Clarify/1": {
+   "card": "186",
+   "rev": "62783e30",
+   "text": "1674372f3195e5d9"
+  },
+  "EN-09/D07/production-limit": {
+   "card": "187",
+   "rev": "6c2a43ed",
+   "text": "471ea94bfe7a4d02"
+  },
+  "EN-09/D08/prosperity": {
+   "card": "189",
+   "rev": "05e6786a",
+   "text": "168cab68f1b5da16"
+  },
+  "EN-11/Common/1": {
+   "card": "191",
+   "rev": "2bc0717a",
+   "text": "d69786b0d9241456"
+  },
+  "EN-11/Cases/1": {
+   "card": "192",
+   "rev": "4154ce01",
+   "text": "f5b2604efe76228b"
+  },
+  "EN-11/Cases/2": {
+   "card": "193",
+   "rev": "829dd714",
+   "text": "49f2cb55b207325b"
+  },
+  "EN-12/Common/1": {
+   "card": "195",
+   "rev": "697a877c",
+   "text": "a936b8a9569c28b2"
+  },
+  "EN-12/Common/2": {
+   "card": "196",
+   "rev": "dbe892a2",
+   "text": "717c66a5bdf10a51"
+  },
+  "EN-12/Repair/hiring-ai-research": {
+   "card": "199",
+   "rev": "a2a9361f",
+   "text": "a4e261cc1547ea65"
+  },
+  "EN-12/Repair/hiring-ai-trials": {
+   "card": "200",
+   "rev": "4a5a25a7",
+   "text": "2d192cb557a2493b"
+  },
+  "EN-12/Repair/sunlight-reflection-research": {
+   "card": "201",
+   "rev": "7dfa0789",
+   "text": "f01a35b1293b2c3d"
+  },
+  "EN-12/Repair/sunlight-reflection-trials": {
+   "card": "202",
+   "rev": "c121ed68",
+   "text": "cc7e274050708fd8"
+  },
+  "EN-12/D07/hiring-ai-routine": {
+   "card": "203",
+   "rev": "59a34f6d",
+   "text": "4538d8749c1a4d78"
+  },
+  "EN-12/D07/sunlight-reflection-use": {
+   "card": "204",
+   "rev": "080666e9",
+   "text": "c88dc90f318865d0"
+  },
+  "EN-12/D07j/phaseout": {
+   "card": "205",
+   "rev": "b4968ada",
+   "text": "30738e3b62b8e61b"
+  },
+  "PH-01/Common/1": {
+   "card": "206",
+   "rev": "f39e4bcc",
+   "text": "e684dc7fc2d5299b"
+  },
+  "PH-01/Clarify/1": {
+   "card": "207",
+   "rev": "1efbce78",
+   "text": "f4b7a67a28f61ce6"
+  },
+  "PH-02/Common/1": {
+   "card": "208",
+   "rev": "ee9ddd6e",
+   "text": "0515ff5886ca49a8"
+  },
+  "PH-02/Clarify/1": {
+   "card": "209",
+   "rev": "77b86d6c",
+   "text": "84733bf0598344b1"
+  },
+  "PH-02/D07/values-conflict": {
+   "card": "210",
+   "rev": "d76c25a1",
+   "text": "ff215ec6c9301867"
+  },
+  "PH-03/Common/1": {
+   "card": "211",
+   "rev": "9bfd8525",
+   "text": "2437c77da03c62bd"
+  },
+  "PH-03/Common/2": {
+   "card": "212",
+   "rev": "9dba9348",
+   "text": "798db86ee0b25a1b"
+  },
+  "PH-03/Cases/1": {
+   "card": "213",
+   "rev": "baa8b03f",
+   "text": "f2aee17bb028d6c0"
+  },
+  "PH-03/Cases/2": {
+   "card": "214",
+   "rev": "c338f3d4",
+   "text": "6c218a88d759151f"
+  },
+  "PH-03/Clarify/1": {
+   "card": "215",
+   "rev": "9b1a3642",
+   "text": "aca01916592bda37"
+  },
+  "PH-03/D07/replacement-path": {
+   "card": "216",
+   "rev": "73d5d1ff",
+   "text": "5ab8ab4f75a3fb00"
+  },
+  "PH-03/D07g/continuity": {
+   "card": "217",
+   "rev": "028e343b",
+   "text": "5f644e66b3b4713f"
+  },
+  "PH-04/Common/1": {
+   "card": "218",
+   "rev": "cc31ad6a",
+   "text": "a3e293463d594823"
+  },
+  "PH-04/Common/2": {
+   "card": "219",
+   "rev": "3e137099",
+   "text": "a602f90e3db128c4"
+  },
+  "PH-05/Common/1": {
+   "card": "220",
+   "rev": "621dfce6",
+   "text": "610f6a181e1f846c"
+  },
+  "PH-05/Common/2": {
+   "card": "221",
+   "rev": "a8bd5c52",
+   "text": "120c0f28e89949d6"
+  },
+  "PH-06/Common/1": {
+   "card": "223",
+   "rev": "2ab9d876",
+   "text": "5b5294acabc45645"
+  },
+  "PH-06/Clarify/1": {
+   "card": "224",
+   "rev": "0f583111",
+   "text": "ecfba78dde5b7980"
+  },
+  "PH-07/Common/1": {
+   "card": "225",
+   "rev": "2c70f4b7",
+   "text": "dc59b6612f233760"
+  },
+  "PH-07/Common/2": {
+   "card": "226",
+   "rev": "4b8364d0",
+   "text": "df092731c48c8128"
+  },
+  "PH-07/Repair/family": {
+   "card": "227",
+   "rev": "da884596",
+   "text": "9c34341ab9ddda13"
+  },
+  "PH-07/Repair/religion": {
+   "card": "228",
+   "rev": "a083c35b",
+   "text": "f0681609cb6f7cc7"
+  },
+  "PH-07/Repair/local-community": {
+   "card": "229",
+   "rev": "95218748",
+   "text": "3375723b99a2aa10"
+  },
+  "PH-07/D07k/continuity": {
+   "card": "231",
+   "rev": "f3dcf485",
+   "text": "ef0fcc6803433191"
+  },
+  "PH-08/Common/1": {
+   "card": "232",
+   "rev": "aa301369",
+   "text": "cc49dd9661d990d7"
+  },
+  "PH-08/Common/2": {
+   "card": "233",
+   "rev": "4bbe45fb",
+   "text": "d1f68c8cdcb454ba"
+  },
+  "BE-01/Common/1": {
+   "card": "234",
+   "rev": "61cef5a4",
+   "text": "dce1d23f31f26ec6"
+  },
+  "BE-01/Common/1/Conditions": {
+   "card": "235",
+   "rev": "6630c9af",
+   "text": "7690cef35895b7e8"
+  },
+  "BE-01/Common/2": {
+   "card": "236",
+   "rev": "0f408211",
+   "text": "d68e0c5a23904103"
+  },
+  "NEW/ethnic-neighbor": {
+   "card": "237",
+   "rev": "5ebc0a80",
+   "text": "90b0caca5d7dbf10"
+  },
+  "BE-01/D07h/unchosen": {
+   "card": "238",
+   "rev": "cac24cb8",
+   "text": "cb093883db6d3374"
+  },
+  "BE-02/Common/1": {
+   "card": "240",
+   "rev": "c4b473c7",
+   "text": "9280701fe802801f"
+  },
+  "BE-03/Common/1": {
+   "card": "242",
+   "rev": "d194c0c6",
+   "text": "8d2eab3d408b1a8c"
+  },
+  "BE-03/Cases/1": {
+   "card": "243",
+   "rev": "ffdd7abf",
+   "text": "dea9712510f12466"
+  },
+  "BE-03/Cases/2": {
+   "card": "244",
+   "rev": "80c569c4",
+   "text": "98f8345d578f7898"
+  },
+  "BE-03/Clarify/1": {
+   "card": "245",
+   "rev": "9442cf7a",
+   "text": "b7499a411347b9b8"
+  },
+  "BE-04/Common/2": {
+   "card": "247",
+   "rev": "9abf6e60",
+   "text": "5d7af929244329d3"
+  },
+  "BE-06/Explore/1/Conditions": {
+   "card": "255",
+   "rev": "df21c9c2",
+   "text": "aa9b9d3705cfbf44"
+  },
+  "BE-06/D07b/every-nation": {
+   "card": "256",
+   "rev": "05d2ef55",
+   "text": "5b37a7b8895da377"
+  },
+  "BE-06/D07k/own-nation": {
+   "card": "257",
+   "rev": "abc8a365",
+   "text": "2319901718e0aa04"
+  },
+  "BE-08/Common/1": {
+   "card": "261",
+   "rev": "85e8e048",
+   "text": "ec502d9680224f70"
+  },
+  "BE-09/Common/1": {
+   "card": "262",
+   "rev": "2d0aba49",
+   "text": "ec92c59a9891fd8b"
+  },
+  "BE-09/Common/1/Preference": {
+   "card": "263",
+   "rev": "20b6a4a6",
+   "text": "7b935f0b341bf103"
+  },
+  "BE-09/Common/1/Conditions": {
+   "card": "264",
+   "rev": "05be9d41",
+   "text": "61d0649c7d929af6"
+  },
+  "BE-09/Common/2": {
+   "card": "265",
+   "rev": "9266bb51",
+   "text": "c8d0ab1c8135a1ac"
+  },
+  "BE-09/Common/2/Preference": {
+   "card": "266",
+   "rev": "ec9af7be",
+   "text": "a3edbbd4529f7e83"
+  },
+  "BE-09/Common/2/Conditions": {
+   "card": "267",
+   "rev": "cdf91505",
+   "text": "9775a57c20611073"
+  },
+  "BE-09/Clarify/1": {
+   "card": "268",
+   "rev": "b28d5874",
+   "text": "05aa246f7fef6afb"
+  },
+  "BE-09/Clarify/2": {
+   "card": "269",
+   "rev": "54da5ca9",
+   "text": "f37ad11644d9ae64"
+  },
+  "BE-10/Common/1": {
+   "card": "271",
+   "rev": "3868e40c",
+   "text": "9de36892ca0b6645"
+  },
+  "BE-10/Repair/Policy-elsewhere": {
+   "card": "273",
+   "rev": "4f592187",
+   "text": "5b9f5cb67cd08578"
+  },
+  "BE-10/Repair/Policy-settlement": {
+   "card": "274",
+   "rev": "2f770f72",
+   "text": "1166932be5941c27"
+  },
+  "BE-10/Repair/Policy-temporary": {
+   "card": "275",
+   "rev": "43080c4c",
+   "text": "c6785cb99e70340d"
+  },
+  "BE-10/Repair/Policy-quota": {
+   "card": "276",
+   "rev": "7c3cf2f5",
+   "text": "c1c5cdd32c25fe3e"
+  },
+  "BE-11/Common/1": {
+   "card": "277",
+   "rev": "5c15369f",
+   "text": "f0ef110a1a9b5805"
+  },
+  "BE-11/Common/2": {
+   "card": "278",
+   "rev": "665a7c55",
+   "text": "05d246fb60df11a0"
+  },
+  "BE-11/Clarify/1": {
+   "card": "279",
+   "rev": "9c0e2477",
+   "text": "0e41cd95bb56aa9d"
+  },
+  "BE-11/Clarify/1/Detail": {
+   "card": "280",
+   "rev": "3ab0cbca",
+   "text": "adb301371658eb95"
+  },
+  "BE-11/Common/1/Conditions": {
+   "card": "281",
+   "rev": "c5efae9f",
+   "text": "37f2f79a9814f457"
+  },
+  "BE-11/D07b/without-status": {
+   "card": "284",
+   "rev": "edb2beae",
+   "text": "16932a271425f761"
+  },
+  "BE-12/Common/1": {
+   "card": "285",
+   "rev": "82362cce",
+   "text": "03d6b591fd88bbac"
+  },
+  "BE-12/Clarify/1": {
+   "card": "286",
+   "rev": "d969794c",
+   "text": "865b8592c1f9e883"
+  },
+  "BE-12/D07g/return": {
+   "card": "288",
+   "rev": "1463f2c1",
+   "text": "dff42a921a7bfe73"
+  },
+  "BE-13/Common/1": {
+   "card": "289",
+   "rev": "fc223d36",
+   "text": "54a9e062b3e9b99b"
+  },
+  "BE-13/Common/2": {
+   "card": "290",
+   "rev": "2180e378",
+   "text": "a5c6529bced31893"
+  },
+  "BE-13/Common/4": {
+   "card": "292",
+   "rev": "44ccfb28",
+   "text": "15e11a24d39767ee"
+  },
+  "NEW/american-claim": {
+   "card": "293",
+   "rev": "88fd3b9d",
+   "text": "d6ecd068f1a7287b"
+  },
+  "BE-13/Repair/Relevance-6": {
+   "card": "295",
+   "rev": "133bd1e5",
+   "text": "5cff727aa3e99228"
+  },
+  "BE-14/Common/1": {
+   "card": "296",
+   "rev": "08bf9547",
+   "text": "63e6b98609da7a57"
+  },
+  "BE-14/Clarify/1": {
+   "card": "297",
+   "rev": "6ff07726",
+   "text": "9c6c918601f42bdc"
+  },
+  "BE-14/D07b/culture": {
+   "card": "299",
+   "rev": "8919eb0f",
+   "text": "795c6a423e447cd9"
+  },
+  "BE-14/D07g/inheritance": {
+   "card": "300",
+   "rev": "4129715e",
+   "text": "d71850ce159a8176"
+  },
+  "BE-15/Common/1": {
+   "card": "301",
+   "rev": "c8915da6",
+   "text": "eba80060f24eff00"
+  },
+  "BE-15/Clarify/1": {
+   "card": "302",
+   "rev": "f1b844d9",
+   "text": "f8eaee646d956e23"
+  },
+  "BE-15/Explore/1": {
+   "card": "303",
+   "rev": "ba37f979",
+   "text": "eabe824dc6f2ad2d"
+  },
+  "BE-15/D07e/rights": {
+   "card": "304",
+   "rev": "a9469637",
+   "text": "c5df09531c2c0655"
+  },
+  "BE-17/D08b/residence": {
+   "card": "308",
+   "rev": "c3deae97",
+   "text": "b101fda63a5940b8"
+  },
+  "BE-17/D08b/membership": {
+   "card": "309",
+   "rev": "7730dea4",
+   "text": "e53e02fa38b0664a"
+  },
+  "BE-18/Common/1": {
+   "card": "310",
+   "rev": "edd9e925",
+   "text": "ecf9fe650b722401"
+  },
+  "BE-18/Common/2": {
+   "card": "311",
+   "rev": "282ee352",
+   "text": "a722dc735533aed4"
+  },
+  "BE-18/D08/threat": {
+   "card": "313",
+   "rev": "5ac47f7d",
+   "text": "7dfd9c2c0abb1608"
+  },
+  "C3a.a/Common/2": {
+   "card": "315",
+   "rev": "42118874",
+   "text": "b535de17083c0e8f"
+  },
+  "C3a.a/Explore/1": {
+   "card": "317",
+   "rev": "0a07d8c3",
+   "text": "592789531b6d1033"
+  },
+  "C3a.b/Common/1": {
+   "card": "319",
+   "rev": "c5cdd629",
+   "text": "5d785cfae4cca01a"
+  },
+  "C3a.c/Common/1": {
+   "card": "321",
+   "rev": "7e3f605f",
+   "text": "5ddb4b3f1f624218"
+  },
+  "C3a.c/D07e/christian": {
+   "card": "323",
+   "rev": "48bccfa0",
+   "text": "f357d32b08d62e06"
+  },
+  "C3a.d/Common/1": {
+   "card": "324",
+   "rev": "5530b664",
+   "text": "0e9f809127b2c7fc"
+  },
+  "C3b.a/Common/2": {
+   "card": "327",
+   "rev": "649017dc",
+   "text": "f1d039210588d8fa"
+  },
+  "C3b.a/Clarify/1": {
+   "card": "328",
+   "rev": "03360790",
+   "text": "55c3de09d0887464"
+  },
+  "C3b.a/Common/1/Conditions": {
+   "card": "329",
+   "rev": "f8db5ac2",
+   "text": "15e83486eec0ad64"
+  },
+  "C3b.b/Common/1": {
+   "card": "330",
+   "rev": "d73e97bf",
+   "text": "9c88a49cb1e4bb1e"
+  },
+  "C3b.b/Common/2": {
+   "card": "331",
+   "rev": "26ab47a8",
+   "text": "78e07410c422f9aa"
+  },
+  "C4a.c/Common/1": {
+   "card": "335",
+   "rev": "83b42624",
+   "text": "bbdaaba1107c9a8b"
+  },
+  "C4a.c/Clarify/1": {
+   "card": "336",
+   "rev": "a5eadb95",
+   "text": "f96bff32a5cff11a"
+  },
+  "C4a.c/Clarify/1/Conditions": {
+   "card": "338",
+   "rev": "f9935786",
+   "text": "c225ae4d3f004fdd"
+  },
+  "C4b.a/Common/1": {
+   "card": "339",
+   "rev": "fcab802d",
+   "text": "965d8a79fc496d2c"
+  },
+  "C4b.a/Cases/1": {
+   "card": "340",
+   "rev": "dbdb0801",
+   "text": "8130cb541b151fa3"
+  },
+  "C4b.a/Cases/2": {
+   "card": "341",
+   "rev": "1848dab1",
+   "text": "54ebcf583363bbeb"
+  },
+  "C4b.a/Common/1/Conditions": {
+   "card": "342",
+   "rev": "2dd2d97e",
+   "text": "ac8f5ac0f6c3019a"
+  },
+  "C8.a/Common/1": {
+   "card": "343",
+   "rev": "91ca4316",
+   "text": "eff8d7726b79771c"
+  },
+  "C8.a/Explore/1": {
+   "card": "344",
+   "rev": "9d87193c",
+   "text": "5893e75f5923643d"
+  },
+  "C8.a/Common/1/Conditions": {
+   "card": "345",
+   "rev": "bedc7bd4",
+   "text": "ebbfe549e57f77ea"
+  },
+  "C8.a/Explore/1/Conditions": {
+   "card": "346",
+   "rev": "613cde89",
+   "text": "97dbac2178e6974f"
+  },
+  "C8.b/Clarify/1": {
+   "card": "349",
+   "rev": "fcaeb92a",
+   "text": "b303431d461ce658"
+  },
+  "C8.b/D07b/rebirth": {
+   "card": "350",
+   "rev": "617fc8a0",
+   "text": "e53eb00fed0468bd"
+  },
+  "C8.c/Common/1": {
+   "card": "351",
+   "rev": "2e7c796e",
+   "text": "e42a90f28381072e"
+  },
+  "C8.c/Explore/1": {
+   "card": "352",
+   "rev": "9d3dece7",
+   "text": "bf251020a75ce0c7"
+  },
+  "CU-01/Common/1": {
+   "card": "353",
+   "rev": "617aa688",
+   "text": "34c276b67a2773ee"
+  },
+  "CU-01/Clarify/1": {
+   "card": "354",
+   "rev": "99705836",
+   "text": "958ae9986b26fbb1"
+  },
+  "CU-01/Explore/1": {
+   "card": "355",
+   "rev": "abfa5c95",
+   "text": "4313ac66b357700e"
+  },
+  "CU-01/D07b/main-reason": {
+   "card": "356",
+   "rev": "65f35698",
+   "text": "fc798a394f3190b4"
+  },
+  "CU-01/D07h/presumption": {
+   "card": "357",
+   "rev": "87015d70",
+   "text": "1c8fb48c69a5439b"
+  },
+  "CU-02/Common/1": {
+   "card": "358",
+   "rev": "919568ad",
+   "text": "50292340ae1f1e3b"
+  },
+  "CU-03/Common/1": {
+   "card": "360",
+   "rev": "ed6f0949",
+   "text": "ab381da2b4acd9fa"
+  },
+  "CU-03/Common/1/Care": {
+   "card": "361",
+   "rev": "d0bc63d2",
+   "text": "884abe3c209c827c"
+  },
+  "CU-03/Common/1/Status": {
+   "card": "362",
+   "rev": "fa40adc3",
+   "text": "6c400ad91a31d976"
+  },
+  "CU-04/Clarify/1": {
+   "card": "365",
+   "rev": "e4c6c572",
+   "text": "12380f64e4959c79"
+  },
+  "CU-04/D07b/varied-families": {
+   "card": "366",
+   "rev": "374518cf",
+   "text": "fd11eab0549c5a07"
+  },
+  "CU-04/D07e/marriage": {
+   "card": "367",
+   "rev": "b68cc56e",
+   "text": "3a518f83b26b9898"
+  },
+  "NEW/strike-abroad": {
+   "card": "368",
+   "rev": "d6b6110d",
+   "text": "117338cfdacf8d53"
+  },
+  "CU-04/D07k/public-reasons": {
+   "card": "369",
+   "rev": "9500154b",
+   "text": "738b129bd97cf5b6"
+  },
+  "CU-05/Common/1": {
+   "card": "370",
+   "rev": "7b0ba643",
+   "text": "d0a532c30824fe6f"
+  },
+  "CU-06/Clarify/2": {
+   "card": "373",
+   "rev": "076bcbea",
+   "text": "0c44c51de94c5b1c"
+  },
+  "CU-06/Repair/Example": {
+   "card": "375",
+   "rev": "995d73f3",
+   "text": "65c6265ce475a98e"
+  },
+  "CU-06/Repair/Funding": {
+   "card": "376",
+   "rev": "e2656b6b",
+   "text": "d8e90571478e2ff3"
+  },
+  "CU-06/Repair/Schooling": {
+   "card": "377",
+   "rev": "7141569f",
+   "text": "d109e1fd2e10aa7d"
+  },
+  "CU-08/Common/1": {
+   "card": "380",
+   "rev": "70b78760",
+   "text": "8ef09abfdfe2eaa4"
+  },
+  "CU-08/Clarify/1": {
+   "card": "381",
+   "rev": "5cc08112",
+   "text": "42f579b4e89743ac"
+  },
+  "CU-08/Common/1/Conditions": {
+   "card": "382",
+   "rev": "65a14d05",
+   "text": "169fc122ed979e7c"
+  },
+  "CU-08/Repair/Origin": {
+   "card": "383",
+   "rev": "2b1d8a75",
+   "text": "f8570e92e584756a"
+  },
+  "CU-09/Repair/Family": {
+   "card": "384",
+   "rev": "0d5d85a2",
+   "text": "cf44befbb723879f"
+  },
+  "CU-09/Repair/Charity": {
+   "card": "385",
+   "rev": "8f6bd12d",
+   "text": "a9d80d7bd890b72c"
+  },
+  "CU-09/Repair/Government": {
+   "card": "386",
+   "rev": "8a68df5a",
+   "text": "c83f9242b31400d6"
+  },
+  "CU-09/Repair/Savings": {
+   "card": "387",
+   "rev": "7d9c5342",
+   "text": "7dde3e92050f9704"
+  },
+  "NEW/employer-help": {
+   "card": "388",
+   "rev": "bbc47d90",
+   "text": "a53562f05f3e6eeb"
+  },
+  "CU-09/D07b/subsidiarity": {
+   "card": "389",
+   "rev": "bafeacc9",
+   "text": "3de459226ebb59fd"
+  },
+  "CU-10/Common/1": {
+   "card": "390",
+   "rev": "69f280a8",
+   "text": "bada893c588b1871"
+  },
+  "CU-10/D07b/main-ground": {
+   "card": "393",
+   "rev": "68355ffc",
+   "text": "9ca096d8d573c460"
+  },
+  "CU-11/Common/1": {
+   "card": "394",
+   "rev": "d9ad443b",
+   "text": "d91043d01f332813"
+  },
+  "O5.a/Common/2": {
+   "card": "396",
+   "rev": "e00e3149",
+   "text": "6a0bf8078912ec3a"
+  },
+  "O5.a/Cases/1": {
+   "card": "398",
+   "rev": "984f7b2f",
+   "text": "8bad0140d7116e25"
+  },
+  "O5.a/Cases/2": {
+   "card": "399",
+   "rev": "76b2c77c",
+   "text": "5fff3a64767b2dd6"
+  },
+  "O5.a/Clarify/1": {
+   "card": "400",
+   "rev": "097e6bb3",
+   "text": "c9f5b548464ad1a8"
+  },
+  "O5.b/Common/1": {
+   "card": "401",
+   "rev": "25ea1a1c",
+   "text": "02026d9cf9dbe175"
+  },
+  "O5.c/Common/1": {
+   "card": "402",
+   "rev": "0bb63e08",
+   "text": "2ae1f5e9bee4a147"
+  },
+  "O5.c/Clarify/1": {
+   "card": "404",
+   "rev": "60a41ec8",
+   "text": "b5eeb53e612e7ad8"
+  },
+  "O5.d/Explore/1": {
+   "card": "406",
+   "rev": "91c95845",
+   "text": "04fcecd6abf9dcea"
+  },
+  "O5.d/Repair/prevention": {
+   "card": "407",
+   "rev": "552902b8",
+   "text": "37e5ecff081aacec"
+  },
+  "O5.d/Repair/accountability": {
+   "card": "408",
+   "rev": "7ad5f9f2",
+   "text": "d58d2042781b33b3"
+  },
+  "O5.d/Repair/denunciation": {
+   "card": "409",
+   "rev": "d21c7b11",
+   "text": "1cc179277b6a2ea4"
+  },
+  "SO-01/Common/1": {
+   "card": "411",
+   "rev": "0b019674",
+   "text": "d1bb54968e4b76a0"
+  },
+  "SO-01/Clarify/1": {
+   "card": "412",
+   "rev": "5fbb91ea",
+   "text": "1233a42da4baba75"
+  },
+  "SO-01/Common/1/Conditions": {
+   "card": "413",
+   "rev": "00a6c397",
+   "text": "718eadc2f40d3d1a"
+  },
+  "SO-01/Common/1/AfterCutoff": {
+   "card": "414",
+   "rev": "56b35b5b",
+   "text": "80f7691989be0093"
+  },
+  "SO-02/Common/1": {
+   "card": "415",
+   "rev": "831d98ef",
+   "text": "9f9887da6a83ac00"
+  },
+  "SO-02/Repair/FinalAct": {
+   "card": "416",
+   "rev": "814af652",
+   "text": "8b77ba0078ffebbe"
+  },
+  "SO-03/Common/1": {
+   "card": "418",
+   "rev": "b5376b8a",
+   "text": "d44f28ba6966c9fa"
+  },
+  "SO-03/Clarify/1": {
+   "card": "419",
+   "rev": "a7016e05",
+   "text": "3f4178798e8febc4"
+  },
+  "SO-04/Common/2": {
+   "card": "421",
+   "rev": "8926a065",
+   "text": "f8f7fccf67a89c14"
+  },
+  "SO-04/Common/3": {
+   "card": "422",
+   "rev": "17bcd2bd",
+   "text": "0392828ed63d4998"
+  },
+  "SO-04/Explore/1": {
+   "card": "424",
+   "rev": "6495cb7f",
+   "text": "1b7d628f4b2089a5"
+  },
+  "SO-04/Cases/1": {
+   "card": "425",
+   "rev": "ac8e9cca",
+   "text": "6e55a29b1f610860"
+  },
+  "SO-04/Cases/2": {
+   "card": "426",
+   "rev": "24b033ca",
+   "text": "3f9082aa200a8246"
+  },
+  "SO-04/Common/3/Preference": {
+   "card": "428",
+   "rev": "d7d7409d",
+   "text": "53f39f06caed3ae7"
+  },
+  "SO-05/Common/1": {
+   "card": "429",
+   "rev": "4704a27f",
+   "text": "3b6f2cbb0f9cb218"
+  },
+  "SO-05/Clarify/1": {
+   "card": "430",
+   "rev": "39a5516a",
+   "text": "ce596083e8e509a6"
+  },
+  "SO-05/D07b/sex-decides-role": {
+   "card": "431",
+   "rev": "f4531f55",
+   "text": "295c4b407587ae3f"
+  },
+  "SO-06/Common/1": {
+   "card": "432",
+   "rev": "e0f0d7cd",
+   "text": "fdf3f4e3116ca3e1"
+  },
+  "SO-06/Common/1/Conditions": {
+   "card": "433",
+   "rev": "7e82e087",
+   "text": "39029d6e15f13498"
+  },
+  "SO-07/Common/1": {
+   "card": "434",
+   "rev": "d3c9bd56",
+   "text": "78ae3d549581c80e"
+  },
+  "SO-07/Explore/1": {
+   "card": "435",
+   "rev": "9752b704",
+   "text": "45d915002a026630"
+  },
+  "SO-08/Common/1": {
+   "card": "436",
+   "rev": "a4963524",
+   "text": "562657c761cc80af"
+  },
+  "NEW/terror-review": {
+   "card": "437",
+   "rev": "e49fbeca",
+   "text": "cd2aa5e3f25efd3c"
+  },
+  "NEW/repaired-burglary": {
+   "card": "439",
+   "rev": "02d79ffc",
+   "text": "405ba63f17c8677a"
+  },
+  "SO-08/D08/authority": {
+   "card": "440",
+   "rev": "67509bce",
+   "text": "569db3fed4a5e243"
+  },
+  "SO-08.capital/Common/1": {
+   "card": "441",
+   "rev": "2dc91cb1",
+   "text": "0face673e9b11a34"
+  },
+  "SO-08.capital/Common/1/Detail": {
+   "card": "442",
+   "rev": "231f3797",
+   "text": "39033bac0238c197"
+  },
+  "SO-09/Common/1": {
+   "card": "443",
+   "rev": "7d97ca88",
+   "text": "b32917c4e3b4533c"
+  },
+  "SO-09/Clarify/1": {
+   "card": "444",
+   "rev": "0e5806b1",
+   "text": "1bcbc93c70d9e824"
+  },
+  "SO-09/Common/1/Conditions": {
+   "card": "445",
+   "rev": "7059f0e3",
+   "text": "461389f0d7668b53"
+  },
+  "SO-09/Clarify/1/Conditions": {
+   "card": "446",
+   "rev": "7290d057",
+   "text": "31733ee5811ad2d7"
+  },
+  "SO-09/Repair/HomeLicense": {
+   "card": "447",
+   "rev": "18db0988",
+   "text": "ba7a75e9ade62af3"
+  },
+  "SO-09/Repair/CarryLicense": {
+   "card": "448",
+   "rev": "58e9d9a0",
+   "text": "ef3fd1f93983f0e1"
+  },
+  "SO-10/Explore/1": {
+   "card": "451",
+   "rev": "ab355e20",
+   "text": "9b23fb0717d42c1f"
+  },
+  "SO-11/Explore/1": {
+   "card": "452",
+   "rev": "c438ee12",
+   "text": "628395ede6e457e7"
+  },
+  "SO-12/Common/1": {
+   "card": "453",
+   "rev": "5a862c98",
+   "text": "aa48b64dac41042d"
+  },
+  "SO-12/Common/2": {
+   "card": "454",
+   "rev": "b5824a83",
+   "text": "b0be1f49288c7f64"
+  },
+  "SO-12/D07i/custom": {
+   "card": "455",
+   "rev": "61d40f54",
+   "text": "15b6126a509c3d1e"
+  },
+  "SO-12/D07j/action": {
+   "card": "456",
+   "rev": "5b2acd60",
+   "text": "a29ee95b1a1d2783"
+  },
+  "G1.a/Common/1": {
+   "card": "457",
+   "rev": "9fc8caf3",
+   "text": "32dd8120ec90c4f9"
+  },
+  "G1.a/Explore/1": {
+   "card": "458",
+   "rev": "e9797ad4",
+   "text": "6c012387126323bc"
+  },
+  "G1.a/Repair/education-delivery": {
+   "card": "459",
+   "rev": "b07a9b9c",
+   "text": "cee3ded631a7eb76"
+  },
+  "G1.a/D07b/state-decisions": {
+   "card": "460",
+   "rev": "e607e37e",
+   "text": "0e36d156d6be1b6f"
+  },
+  "G1.a/D07b/more-local": {
+   "card": "461",
+   "rev": "2399765b",
+   "text": "67467c9b36328632"
+  },
+  "G1.b.powers/Common/1": {
+   "card": "462",
+   "rev": "0e89f132",
+   "text": "36ab76956073520e"
+  },
+  "G1.b.powers/07/reserved": {
+   "card": "463",
+   "rev": "3e03f08f",
+   "text": "a2c6b94d372efab1"
+  },
+  "G1.b.voice/Common/1": {
+   "card": "464",
+   "rev": "1350dfac",
+   "text": "1013c17d24899138"
+  },
+  "G1.c/Common/1": {
+   "card": "465",
+   "rev": "ce69aeea",
+   "text": "296af6d8f892fe5c"
+  },
+  "G1.c/D07b/spillover": {
+   "card": "467",
+   "rev": "2af1365a",
+   "text": "a7865f3bb611b46c"
+  },
+  "G1.c/D07e/hierarchy": {
+   "card": "468",
+   "rev": "d3d3b434",
+   "text": "f379d8bf413a76f6"
+  },
+  "G2.a/Common/1": {
+   "card": "469",
+   "rev": "48075807",
+   "text": "2d9c5340fa69140c"
+  },
+  "G2.b/Common/1": {
+   "card": "470",
+   "rev": "6f8281ad",
+   "text": "90b5bdd3c6888465"
+  },
+  "G2.b/Explore/1": {
+   "card": "471",
+   "rev": "01515911",
+   "text": "9c602d2b3edf0df2"
+  },
+  "G3.a/Common/1": {
+   "card": "472",
+   "rev": "9ac3f926",
+   "text": "0f9911373dc59042"
+  },
+  "G3.a/Explore/1": {
+   "card": "474",
+   "rev": "4612f419",
+   "text": "8c78323784b894b0"
+  },
+  "G4a.a/Common/1": {
+   "card": "475",
+   "rev": "cc2bb443",
+   "text": "fd032db3e94c96b7"
+  },
+  "G4a.a/Clarify/1": {
+   "card": "476",
+   "rev": "21fa702f",
+   "text": "635007c65214f854"
+  },
+  "G4a.a/Common/1/budget": {
+   "card": "477",
+   "rev": "e698847a",
+   "text": "10e03fd8d42112c5"
+  },
+  "G4a.a/Common/1/health": {
+   "card": "478",
+   "rev": "1e490816",
+   "text": "0b360b231f2b886c"
+  },
+  "G4a.a/Common/1/education": {
+   "card": "479",
+   "rev": "3748b46f",
+   "text": "98d203f0ba2f7d12"
+  },
+  "G4a.a/Common/1/defense": {
+   "card": "480",
+   "rev": "3829ab58",
+   "text": "5fd75ba4e9e7945b"
+  },
+  "G4a.a/Common/1/climate": {
+   "card": "481",
+   "rev": "7c9b0694",
+   "text": "00329d7d1092be31"
+  },
+  "G4a.a/D07e/authority": {
+   "card": "482",
+   "rev": "cd836108",
+   "text": "fbf414267f72f15f"
+  },
+  "G4b.a/Common/1": {
+   "card": "483",
+   "rev": "d0362126",
+   "text": "9abb2e203ff026c6"
+  },
+  "G5.a/D07b/more-direct": {
+   "card": "486",
+   "rev": "bed9be41",
+   "text": "d2312c31ba128a3a"
+  },
+  "G5.a/D07e/assembly": {
+   "card": "487",
+   "rev": "cd77d296",
+   "text": "10ab7c53fc6c42c1"
+  },
+  "G5.a/D07i/regular": {
+   "card": "488",
+   "rev": "52e78139",
+   "text": "71e78a404307b14d"
+  },
+  "G5.b/Common/1": {
+   "card": "489",
+   "rev": "cece9ae3",
+   "text": "b7d1607dba5cefb1"
+  },
+  "G5.c/Common/1": {
+   "card": "490",
+   "rev": "18fc421c",
+   "text": "0a2dfbadd097ed6b"
+  },
+  "G6.a/Common/1": {
+   "card": "491",
+   "rev": "e4990c3e",
+   "text": "7eea921f4ed14533"
+  },
+  "G6.a/Common/2": {
+   "card": "492",
+   "rev": "e0d2a1fc",
+   "text": "99067605a91e7cb3"
+  },
+  "G6.a/Common/3": {
+   "card": "493",
+   "rev": "bbe0563b",
+   "text": "6b261e05187df875"
+  },
+  "G6.b/Common/1": {
+   "card": "494",
+   "rev": "fb15fdc9",
+   "text": "09cb7137cf512c8b"
+  },
+  "G6.c/Common/1": {
+   "card": "497",
+   "rev": "2482462c",
+   "text": "5a130329b7ce5256"
+  },
+  "G6.c/Clarify/1": {
+   "card": "498",
+   "rev": "0311ddda",
+   "text": "2db457c460d4fe71"
+  },
+  "G6.c/D07e/will": {
+   "card": "499",
+   "rev": "fe8567d1",
+   "text": "c9445daf00feae44"
+  },
+  "N1": {
+   "card": "501",
+   "rev": "d31b38ca",
+   "text": "5fdbd1e99825b235"
+  },
+  "N5": {
+   "card": "505",
+   "rev": "d163c8a5",
+   "text": "d1e2aa8235cb1ebe"
+  },
+  "N6": {
+   "card": "506",
+   "rev": "7248ac96",
+   "text": "26ffe6ed662c2e45"
+  },
+  "P5a": {
+   "card": "517",
+   "rev": "c3a697f1",
+   "text": "da95a1425f08d33b"
+  },
+  "P5b": {
+   "card": "518",
+   "rev": "46793d56",
+   "text": "cdb2abf20b47d703"
+  },
+  "S1.a/Common/1": {
+   "card": "527",
+   "rev": "a4c4c0df",
+   "text": "c8289d9660ef922c"
+  },
+  "S1.a/Clarify/1": {
+   "card": "529",
+   "rev": "f3f4edaa",
+   "text": "6d495ced344ab358"
+  },
+  "S1.a/Common/1/Consent": {
+   "card": "530",
+   "rev": "f4d2649f",
+   "text": "e759792b830f2efb"
+  },
+  "S1.a/D07k/limits": {
+   "card": "531",
+   "rev": "a5860cc8",
+   "text": "3a8c8f66cd2f4f95"
+  },
+  "S1.b/Common/1": {
+   "card": "532",
+   "rev": "8a4c917d",
+   "text": "3aaa6ac1098cf2f0"
+  },
+  "S1.b/Clarify/1": {
+   "card": "533",
+   "rev": "a471f881",
+   "text": "529cc4fd27c32c81"
+  },
+  "S1.c/Common/1": {
+   "card": "534",
+   "rev": "56d029fe",
+   "text": "167261d49cf5d4c2"
+  },
+  "S1.c/Clarify/1": {
+   "card": "535",
+   "rev": "3b6e625a",
+   "text": "d42ad49d9b3254ca"
+  },
+  "S1.c/D08/state": {
+   "card": "536",
+   "rev": "245f7d11",
+   "text": "b8ad4bbefd3f780a"
+  },
+  "S1.d.body/Common/1": {
+   "card": "537",
+   "rev": "310c2d79",
+   "text": "eec2a2e23c50e4ed"
+  },
+  "S1.d.body/Common/1/Detail": {
+   "card": "538",
+   "rev": "0153903a",
+   "text": "7d6b3d6f1ba1d492"
+  },
+  "S1.d.labor/Common/1": {
+   "card": "540",
+   "rev": "b5ea7b8b",
+   "text": "1c8174ca57ac1186"
+  },
+  "NEW/military-draft": {
+   "card": "Q9fe65e",
+   "rev": "407e9190",
+   "text": "dc6593807dd7e246"
+  },
+  "S1.e/Common/1": {
+   "card": "543",
+   "rev": "920acdcd",
+   "text": "ed51b8fa2e5899e5"
+  },
+  "S1.e/Common/2": {
+   "card": "544",
+   "rev": "87a4dc97",
+   "text": "9922fd7a9842be52"
+  },
+  "S1.e/Common/3": {
+   "card": "545",
+   "rev": "92db58e0",
+   "text": "4e32d0fe7bab78b9"
+  },
+  "S1.e/Common/1/Priority": {
+   "card": "547",
+   "rev": "b2912ed2",
+   "text": "704e55b16a63721f"
+  },
+  "S1.e/D07b/freedom-default": {
+   "card": "548",
+   "rev": "1c01e250",
+   "text": "53f05582f75c618a"
+  },
+  "S1.e/D07g/private-dependence": {
+   "card": "549",
+   "rev": "5beb64ae",
+   "text": "489f6e864bad9ed7"
+  },
+  "S1.e/D07i/public-duty": {
+   "card": "550",
+   "rev": "138e3c77",
+   "text": "ce4a5814f470a857"
+  },
+  "S1.f/Common/1": {
+   "card": "551",
+   "rev": "c97b4c2e",
+   "text": "48a07ef6e27d92cc"
+  },
+  "S1.f/Common/2": {
+   "card": "552",
+   "rev": "fd82da71",
+   "text": "e082c3656d4406fe"
+  },
+  "S1.f/Common/3": {
+   "card": "553",
+   "rev": "358df4bf",
+   "text": "554770d809d0f925"
+  },
+  "S1.f/Common/4": {
+   "card": "554",
+   "rev": "7d7243e2",
+   "text": "349f38c95544d3e2"
+  },
+  "S1.f/Clarify/2": {
+   "card": "555",
+   "rev": "132c4595",
+   "text": "34aea6050f90e35b"
+  },
+  "S1.f/Explore/1": {
+   "card": "556",
+   "rev": "2ba76d61",
+   "text": "63c43c36b81f22ab"
+  },
+  "S1.f/Explore/2": {
+   "card": "557",
+   "rev": "cc82d9cb",
+   "text": "202c3db0d4646030"
+  },
+  "S1.f/Cases/1": {
+   "card": "558",
+   "rev": "106b1c6d",
+   "text": "369bbd35270c2231"
+  },
+  "S1.f/Cases/2": {
+   "card": "559",
+   "rev": "a48e4d0d",
+   "text": "1526cee20562ee15"
+  },
+  "S1.f/Clarify/1": {
+   "card": "560",
+   "rev": "025d92ff",
+   "text": "cf1a26420a333c60"
+  },
+  "NEW/clinic-tax": {
+   "card": "Q71acd6",
+   "rev": "d951fff1",
+   "text": "5004321ebace2798"
+  },
+  "NEW/until-then": {
+   "card": "Qb1c89d",
+   "rev": "22187d27",
+   "text": "5fd313580bdf46b5"
+  },
+  "S1.f/Common/1/Conditions": {
+   "card": "564",
+   "rev": "03c5757f",
+   "text": "4427012fd382226c"
+  },
+  "S1.f/Repair/environment-tax": {
+   "card": "565",
+   "rev": "8b583ed5",
+   "text": "0348be50d9f756c5"
+  },
+  "S1.f/Repair/environment-provision": {
+   "card": "566",
+   "rev": "a45fecae",
+   "text": "7bd1bbe2382c9c0d"
+  },
+  "S1.f/Repair/environment-regulation": {
+   "card": "567",
+   "rev": "af54716c",
+   "text": "cddd5aff0d6ce75c"
+  },
+  "S2.a/Common/1": {
+   "card": "568",
+   "rev": "53742165",
+   "text": "f92b1c5c306d5e68"
+  },
+  "S2.a/D07e/regeneration": {
+   "card": "570",
+   "rev": "a52b2643",
+   "text": "92772e3961be24e6"
+  },
+  "S2.b/Common/1": {
+   "card": "571",
+   "rev": "ff7368b2",
+   "text": "fc1b1a9f7561cc30"
+  },
+  "NEW/fee-rally": {
+   "card": "572",
+   "rev": "d20d40b8",
+   "text": "82f7e49e506b5b23"
+  },
+  "S2.c/D07b/viewpoint": {
+   "card": "575",
+   "rev": "5f0ed207",
+   "text": "a0beefe80e74b5fa"
+  },
+  "S2.d/Common/1": {
+   "card": "576",
+   "rev": "1024cffa",
+   "text": "747b0c81b5957da7"
+  },
+  "S2.d/Explore/1": {
+   "card": "577",
+   "rev": "c5957a6b",
+   "text": "d024e428d13565b9"
+  },
+  "S3.a/Common/1/Detail": {
+   "card": "579",
+   "rev": "a5652ed5",
+   "text": "fef652784b7db82e"
+  },
+  "S3.a/Common/2": {
+   "card": "580",
+   "rev": "7ee2e698",
+   "text": "f2b69659e4e9884a"
+  },
+  "S3.a/Common/3": {
+   "card": "581",
+   "rev": "26eff5bd",
+   "text": "7372614317977aba"
+  },
+  "S3.b/Common/1": {
+   "card": "582",
+   "rev": "395d280d",
+   "text": "7066d66920006786"
+  },
+  "S3.b/Cases/1": {
+   "card": "583",
+   "rev": "266b263f",
+   "text": "6f33486e0439b52d"
+  },
+  "S3.b/Cases/2": {
+   "card": "584",
+   "rev": "bb4c09fe",
+   "text": "b880ec9a184f3778"
+  },
+  "S3.b/Clarify/1": {
+   "card": "585",
+   "rev": "a6d1b533",
+   "text": "75e85f9f8d89e5f1"
+  },
+  "S3.c/Common/1": {
+   "card": "586",
+   "rev": "14eaa7c3",
+   "text": "1d1241a30f8258a0"
+  },
+  "S3.c/Common/2": {
+   "card": "587",
+   "rev": "b9310fb8",
+   "text": "2a9b48d8839ca000"
+  },
+  "S3.c/Common/1/Conditions": {
+   "card": "588",
+   "rev": "59361d96",
+   "text": "7c562750693495ce"
+  },
+  "S3.d/Common/1": {
+   "card": "589",
+   "rev": "41c8b138",
+   "text": "b32926d0705062b6"
+  },
+  "S3.d/Explore/1": {
+   "card": "590",
+   "rev": "ab8fc51e",
+   "text": "a37200b8bf38e4c0"
+  },
+  "S3.d/Repair/defense": {
+   "card": "591",
+   "rev": "a6403f36",
+   "text": "52a3ec779d6d55b3"
+  },
+  "S3.d/Repair/fraud": {
+   "card": "592",
+   "rev": "af901491",
+   "text": "1c91f1f84c19a940"
+  },
+  "S3.d/Repair/welfare": {
+   "card": "593",
+   "rev": "28607979",
+   "text": "83483130612418d4"
+  },
+  "S3.d/Repair/moral": {
+   "card": "594",
+   "rev": "8ba69ec8",
+   "text": "20299d3155d2f1b0"
+  },
+  "S3.d/Repair/public": {
+   "card": "595",
+   "rev": "459bbbf1",
+   "text": "c63d262c1aed0b48"
+  },
+  "S3.d/D07b/only-defense": {
+   "card": "596",
+   "rev": "39ba2a2c",
+   "text": "20dab5f79953a603"
+  },
+  "S3.e/Common/1": {
+   "card": "597",
+   "rev": "f8233969",
+   "text": "0787c94547d8f1b7"
+  },
+  "NEW/home-search": {
+   "card": "598",
+   "rev": "3a303d73",
+   "text": "5be32757f90bbe1e"
+  },
+  "S3.e/Repair/sanction-range": {
+   "card": "599",
+   "rev": "5fff811c",
+   "text": "0396dff9241227e0"
+  },
+  "S4.a/Common/1": {
+   "card": "600",
+   "rev": "8f276b37",
+   "text": "30f68c54fdc92a95"
+  },
+  "S4.a/Cases/1": {
+   "card": "601",
+   "rev": "e2a1183a",
+   "text": "4b8c20b90227a681"
+  },
+  "S4.a/Cases/2": {
+   "card": "602",
+   "rev": "4aa21044",
+   "text": "8246c80836526ce2"
+  },
+  "S4.a/Clarify/1": {
+   "card": "603",
+   "rev": "b08513a4",
+   "text": "e57d64470f94e142"
+  },
+  "S4.b/Common/1": {
+   "card": "604",
+   "rev": "20e6f241",
+   "text": "16fccba2337cfbef"
+  },
+  "S4.b/Common/1/Detail": {
+   "card": "605",
+   "rev": "9be99440",
+   "text": "b00b9cc5741f5c7a"
+  },
+  "S4.c/Common/1/Conditions": {
+   "card": "607",
+   "rev": "54b893a0",
+   "text": "65463ccaca540a3e"
+  },
+  "S5a.a/Common/1": {
+   "card": "608",
+   "rev": "1d3c38eb",
+   "text": "4d2f438ee0281024"
+  },
+  "S5a.a/D08b/rivals": {
+   "card": "609",
+   "rev": "4515bf56",
+   "text": "100644a33fe57d4b"
+  },
+  "S5a.b/Common/1": {
+   "card": "610",
+   "rev": "a90930f5",
+   "text": "56d191820388de20"
+  },
+  "S5a.d/D07b/one-party": {
+   "card": "614",
+   "rev": "88fd9237",
+   "text": "1238eee735c165ce"
+  },
+  "S5a.e/Common/1": {
+   "card": "615",
+   "rev": "cb4344fe",
+   "text": "4793c3951c4b9bbf"
+  },
+  "S5a.e/Explore/1": {
+   "card": "616",
+   "rev": "e5919b17",
+   "text": "2fd5e06f14c7f619"
+  },
+  "S5b.a/Common/1": {
+   "card": "617",
+   "rev": "12e4c392",
+   "text": "182e71564ef68411"
+  },
+  "S5b.a/Common/2": {
+   "card": "618",
+   "rev": "6381307e",
+   "text": "55b37b0e186e20a8"
+  },
+  "S5b.a/Common/1/Conditions": {
+   "card": "619",
+   "rev": "71ff5c8e",
+   "text": "c4fdc8256a56c425"
+  },
+  "S5b.a/Common/2/Conditions": {
+   "card": "620",
+   "rev": "ad72edf3",
+   "text": "31d3c3c9b450006d"
+  },
+  "S5b.a/D07b/ruler-limits": {
+   "card": "621",
+   "rev": "0a0554c1",
+   "text": "5b92d1c78f091e3d"
+  },
+  "S5b.a/D07g/movement": {
+   "card": "622",
+   "rev": "9876853a",
+   "text": "b59af3a50c7cd4dd"
+  },
+  "S5b.a/D07g/party": {
+   "card": "623",
+   "rev": "07077e3a",
+   "text": "e4448feb8118df03"
+  },
+  "S5b.b/Common/1": {
+   "card": "624",
+   "rev": "73139a48",
+   "text": "aafc28fc54958ee8"
+  },
+  "S5b.c/Common/1": {
+   "card": "625",
+   "rev": "63144bee",
+   "text": "94e7e56dd60f09de"
+  },
+  "S5b.d.appointments/Common/1": {
+   "card": "628",
+   "rev": "b3d3e260",
+   "text": "84f010459f7ff95d"
+  },
+  "S5b.d.policy/Common/1": {
+   "card": "629",
+   "rev": "6f1d9433",
+   "text": "6201520f71b3c583"
+  },
+  "NEW/unused-power": {
+   "card": "633",
+   "rev": "f3bfae99",
+   "text": "1176424655dc5956"
+  },
+  "S5b.f/Common/1": {
+   "card": "634",
+   "rev": "5465b52d",
+   "text": "ac5060aad8c382b3"
+  },
+  "S5b.f/Common/2": {
+   "card": "635",
+   "rev": "c690fe28",
+   "text": "dac7387904da2911"
+  },
+  "NEW/paid-leave": {
+   "card": "Q46b154",
+   "rev": "5061df39",
+   "text": "b4ed3fb87b839417"
+  },
+  "S5b.f/D07k/challenge": {
+   "card": "637",
+   "rev": "30d3697a",
+   "text": "9e63a6bfdbea0f6e"
+  },
+  "S6.a/Common/1": {
+   "card": "638",
+   "rev": "4086a824",
+   "text": "c196110777cb2936"
+  },
+  "S6.a/Common/2": {
+   "card": "639",
+   "rev": "f8fdb928",
+   "text": "2d6261f44f26e14d"
+  },
+  "S6.a/Common/3": {
+   "card": "640",
+   "rev": "3c24f667",
+   "text": "97567db10eca8d05"
+  },
+  "S6.a/Clarify/1": {
+   "card": "641",
+   "rev": "07c97bc5",
+   "text": "ae0ffd059289a11a"
+  },
+  "S6.a/Repair/preferred-route": {
+   "card": "642",
+   "rev": "e50b1ab6",
+   "text": "e5c74a498921e54e"
+  },
+  "S6.b/Common/1": {
+   "card": "643",
+   "rev": "71a6bcda",
+   "text": "2117c668b9237e79"
+  },
+  "S6.b/Common/2": {
+   "card": "644",
+   "rev": "8cdd5c8d",
+   "text": "7cba2e9677959408"
+  },
+  "T10": {
+   "card": "649",
+   "rev": "e60f052c",
+   "text": "3f2fec8905c7362e"
+  },
+  "T4": {
+   "card": "656",
+   "rev": "dbecbdcb",
+   "text": "2151d86022f11c98"
+  },
+  "T5": {
+   "card": "657",
+   "rev": "f38473b7",
+   "text": "eacba74c629b2b82"
+  },
+  "T8": {
+   "card": "660",
+   "rev": "46dba6ef",
+   "text": "ad9325508cdcaeb9"
+  },
+  "W1.a/Common/1": {
+   "card": "662",
+   "rev": "bd93e6aa",
+   "text": "376e2311c575d8d2"
+  },
+  "W1.a/Explore/1": {
+   "card": "663",
+   "rev": "088c78ce",
+   "text": "403c992687285a2f"
+  },
+  "W1.a/D07/veto-principle": {
+   "card": "664",
+   "rev": "340cfcc3",
+   "text": "fdf5028fb2fd0918"
+  },
+  "W1.a/D07j/consent": {
+   "card": "665",
+   "rev": "ffc5ff47",
+   "text": "968457ab39ba90d5"
+  },
+  "W1.a/D07k/vital-veto": {
+   "card": "666",
+   "rev": "1c7abe8b",
+   "text": "48383a4429726d7d"
+  },
+  "W2a.a/Common/1": {
+   "card": "669",
+   "rev": "2f63755d",
+   "text": "237a41cb2c4aff68"
+  },
+  "W2a.c/Repair/recommended-response": {
+   "card": "676",
+   "rev": "b541d1e9",
+   "text": "79d6adb31161bf7e"
+  },
+  "W2b.a/Common/2": {
+   "card": "680",
+   "rev": "efbd6aa8",
+   "text": "c58a0c4d580b1773"
+  },
+  "W2b.a/Cases/1": {
+   "card": "681",
+   "rev": "5971b817",
+   "text": "80cde5159852132b"
+  },
+  "W2b.a/Cases/2": {
+   "card": "682",
+   "rev": "c201b42f",
+   "text": "94f6a94c99900f94"
+  },
+  "W2b.a/Explore/1": {
+   "card": "683",
+   "rev": "13080899",
+   "text": "a2c438c715a57f35"
+  },
+  "W2b.b/Clarify/1": {
+   "card": "685",
+   "rev": "f031dc4f",
+   "text": "b89e6b5aa78f07be"
+  },
+  "W2b.b/Repair/after-refusal-with-partners": {
+   "card": "686",
+   "rev": "47379cc4",
+   "text": "e7d047702694eb20"
+  },
+  "W2b.c/Common/2": {
+   "card": "688",
+   "rev": "ff7a8f41",
+   "text": "c3f33fdf7a40a649"
+  },
+  "W2b.c/Common/2/Detail": {
+   "card": "689",
+   "rev": "d7236d21",
+   "text": "0cfbebb5f034f27a"
+  },
+  "W2b.c/D07/nonmilitary-first": {
+   "card": "690",
+   "rev": "a8a2898a",
+   "text": "e31502deebd4bc8d"
+  },
+  "NEW/sovereignty-shield": {
+   "card": "692",
+   "rev": "e0dfb8f8",
+   "text": "105b4cb8beb558dc"
+  },
+  "BE-01/P87/sustain": {
+   "card": "693",
+   "rev": "2c3b5729",
+   "text": "e3c8be397fe58bc3"
+  },
+  "S1.b/P87/duty": {
+   "card": "694",
+   "rev": "61201871",
+   "text": "e1144ab547e4262a"
+  },
+  "W2b.c/P87/purposes": {
+   "card": "695",
+   "rev": "0725e272",
+   "text": "ed891ae014e4ee05"
+  },
+  "NEW/repair-neighborhood": {
+   "card": "696",
+   "rev": "1d13bf1b",
+   "text": "299026f15ad46f60"
+  },
+  "NEW/flood-town": {
+   "card": "697",
+   "rev": "fbef360d",
+   "text": "19064a1dea7e2aa0"
+  },
+  "NEW/last-store": {
+   "card": "699",
+   "rev": "8837ce03",
+   "text": "c99fe652341d29ad"
+  },
+  "NEW/face-cameras": {
+   "card": "700",
+   "rev": "ef575963",
+   "text": "1e757ed19e00cad5"
+  },
+  "NEW/loan-program": {
+   "card": "701",
+   "rev": "6125f336",
+   "text": "25374f75715c22d0"
+  },
+  "NEW/top-tax": {
+   "card": "702",
+   "rev": "498ed3c3",
+   "text": "cf29ca41da693cf3"
+  },
+  "NEW/ally-starts-war": {
+   "card": "703",
+   "rev": "d94bf13a",
+   "text": "1c3557f261d9cd1c"
+  },
+  "NEW/duty-own-government": {
+   "card": "704",
+   "rev": "e32506e3",
+   "text": "098caf9ae60ff83b"
+  },
+  "NEW/duty-abusive-government": {
+   "card": "705",
+   "rev": "1c18a59a",
+   "text": "3e3966c692f2dc6d"
+  },
+  "NEW/fee-handgun": {
+   "card": "N1",
+   "rev": "94b2c814",
+   "text": "9e2a4dab5915abe5"
+  },
+  "NEW/tenant-lawyer": {
+   "card": "N2",
+   "rev": "306c97b6",
+   "text": "6561bdf15adc09fc"
+  },
+  "NEW/break-canceled-elections": {
+   "card": "Q668484",
+   "rev": "97931c63",
+   "text": "096081baf92c200b"
+  },
+  "NEW/sit-in-opposed-cause": {
+   "card": "Q0393a5",
+   "rev": "a78c8b4b",
+   "text": "13147237e3443483"
+  },
+  "NEW/religious-council": {
+   "card": "W-council",
+   "rev": "be1e514b",
+   "text": "59e4711ea515b5bc"
+  },
+  "NEW/districts-pair/a": {
+   "card": "W-rigged",
+   "rev": "58d526e3",
+   "text": "7795d63b9a2e1f6b"
+  },
+  "NEW/districts-pair/b": {
+   "card": "W-rigged",
+   "rev": "58d526e3",
+   "text": "6a27320fc214ed8c"
+  },
+  "NEW/results-or-elections": {
+   "card": "Qb6bc5e",
+   "rev": "cfa2cf1c",
+   "text": "19834f1209e08480"
+  },
+  "NEW/leave-the-plan": {
+   "card": "Q21ad60",
+   "rev": "46a38518",
+   "text": "1a88a03872e9aa4a"
+  },
+  "NEW/coal-and-gas": {
+   "card": "W-coal",
+   "rev": "21c41699",
+   "text": "4b1100867ae43bec"
+  },
+  "NEW/school-voucher": {
+   "card": "Q091fa5",
+   "rev": "01e81e7a",
+   "text": "8b72529aa54bf65e"
+  },
+  "NEW/holiday-display-pair/a": {
+   "card": "Q8715f9",
+   "rev": "7c03aa0b",
+   "text": "ecdce4f1af944a30"
+  },
+  "NEW/holiday-display-pair/b": {
+   "card": "Q8715f9",
+   "rev": "7c03aa0b",
+   "text": "80cc421a65e1ec15"
+  },
+  "NEW/shipping-lane": {
+   "card": "Q2e9650",
+   "rev": "fc936796",
+   "text": "ba2e5dfb189dad1f"
+  },
+  "NEW/lending-at-cost": {
+   "card": "W-lending",
+   "rev": "698bce07",
+   "text": "7fa4342a96ff2c6e"
+  },
+  "NEW/who-pays-cleanup": {
+   "card": "Q4b45bd",
+   "rev": "c792583d",
+   "text": "e9ce5dd85d35370c"
+  },
+  "NEW/court-ruling-pair/a": {
+   "card": "W-court",
+   "rev": "25e12d38",
+   "text": "b0ae982aa9be2450"
+  },
+  "NEW/court-ruling-pair/b": {
+   "card": "W-court",
+   "rev": "25e12d38",
+   "text": "76507cba25311166"
+  },
+  "NEW/unpopular-groups-pair/a": {
+   "card": "Qff77d8",
+   "rev": "03f68410",
+   "text": "ee9e646e7cd0378f"
+  },
+  "NEW/unpopular-groups-pair/b": {
+   "card": "Qff77d8",
+   "rev": "03f68410",
+   "text": "270286791978f83e"
+  },
+  "NEW/flat-company": {
+   "card": "W-flat",
+   "rev": "796ed560",
+   "text": "e75e1b2704b55a5a"
+  },
+  "NEW/equal-start": {
+   "card": "Q6dddf4",
+   "rev": "b05bdfb2",
+   "text": "9a0a0e4ff9031be1"
+  },
+  "NEW/recent-crossing": {
+   "card": "W-crossing",
+   "rev": "3fbda3b1",
+   "text": "5a05ee4edc3088db"
+  },
+  "NEW/union-dues": {
+   "card": "Qbe66eb",
+   "rev": "6609405a",
+   "text": "ccae103dbb966387"
+  },
+  "NEW/governor-women": {
+   "card": "Qe098a6",
+   "rev": "7c557bf0",
+   "text": "db08bda584f02ce1"
+  },
+  "NEW/nuclear-subsidy": {
+   "card": "Q16c4ed",
+   "rev": "90731299",
+   "text": "b574da0855feeeb6"
+  },
+  "NEW/workers-on-board": {
+   "card": "W-boards",
+   "rev": "4b850dd6",
+   "text": "9d5acacd3302b17c"
+  },
+  "NEW/who-draws-districts": {
+   "card": "W-districts",
+   "rev": "26aca4e1",
+   "text": "d2184f99fbeb68e3"
+  },
+  "NEW/ar15": {
+   "card": "W-ar15",
+   "rev": "d77436ec",
+   "text": "79d3d38ffdd34cd4"
+  }
+ },
+ "renamed": {
+  "EC-01/D07c/today-working": "NEW/public-run",
+  "EC-01/D07c/today-coop": "NEW/mixed-next",
+  "EC-01/D07c/today-public": "NEW/farm-land",
+  "EC-11/Common/1": "NEW/guaranteed-services",
+  "EC-12/Common/1/Conditions": "NEW/fed-jobs-first",
+  "EC-16/Common/1": "NEW/tax-base",
+  "EC-16/Repair/low-total-burden": "NEW/surplus",
+  "EC-19/Common/2/Pay": "NEW/inspection-fee",
+  "EC-19/Common/2/Hours": "NEW/cashier-pay",
+  "EN-02/Common/3": "NEW/permit-pollution",
+  "BE-01/D07g/ethnicity": "NEW/ethnic-neighbor",
+  "BE-13/Clarify/1": "NEW/american-claim",
+  "CU-04/D07g/birth": "NEW/strike-abroad",
+  "CU-09/Repair/Insurance": "NEW/employer-help",
+  "SO-08/Explore/1": "NEW/terror-review",
+  "SO-08/D07b/other-severity": "NEW/repaired-burglary",
+  "S1.d.labor/Common/1/Detail": "NEW/military-draft",
+  "S1.f/Common/4/Duty": "NEW/clinic-tax",
+  "S1.f/Explore/2/Duty": "NEW/until-then",
+  "S2.c/Common/1": "NEW/fee-rally",
+  "S3.e/Common/2": "NEW/home-search",
+  "S5b.e/Clarify/1": "NEW/unused-power",
+  "S5b.f/Common/1/Conditions": "NEW/paid-leave",
+  "W2b.c/D07g/negotiation": "NEW/sovereignty-shield"
+ },
+ "retired": {
+  "EC-01/Common/1/Preference": "W-owners",
+  "EC-16/Clarify/1/Duty": "Q14bed1",
+  "EC-18/Common/1/Conditions": "Qe212a8",
+  "EC-23/Common/1/Conditions": "Q1df0c0",
+  "EN-01/Cases/1": "Q3af410",
+  "EN-01/Cases/2": "Q3af410",
+  "EN-02/Common/2/Conditions": "Qf59353",
+  "EN-02/Common/3/Conditions": "155",
+  "PH-05/Clarify/1": "Q6bc274",
+  "O5.d/Common/1": "Q331823",
+  "S1.f/Explore/1/Duty": "Qd17ee0"
+ },
+ "new": [
+  "NEW/ar15",
+  "NEW/break-canceled-elections",
+  "NEW/coal-and-gas",
+  "NEW/court-ruling-pair/a",
+  "NEW/court-ruling-pair/b",
+  "NEW/districts-pair/a",
+  "NEW/districts-pair/b",
+  "NEW/equal-start",
+  "NEW/fee-handgun",
+  "NEW/flat-company",
+  "NEW/governor-women",
+  "NEW/holiday-display-pair/a",
+  "NEW/holiday-display-pair/b",
+  "NEW/leave-the-plan",
+  "NEW/lending-at-cost",
+  "NEW/nuclear-subsidy",
+  "NEW/owners-common",
+  "NEW/owners-customers",
+  "NEW/recent-crossing",
+  "NEW/religious-council",
+  "NEW/results-or-elections",
+  "NEW/school-voucher",
+  "NEW/shipping-lane",
+  "NEW/sit-in-opposed-cause",
+  "NEW/tenant-lawyer",
+  "NEW/union-dues",
+  "NEW/unpopular-groups-pair/a",
+  "NEW/unpopular-groups-pair/b",
+  "NEW/who-draws-districts",
+  "NEW/who-pays-cleanup",
+  "NEW/workers-on-board"
+ ],
+ "second_cases_fixed": [
+  "123/first",
+  "572/first",
+  "643/first",
+  "Q0393a5/first",
+  "Q582971/first",
+  "Q668484/first",
+  "Q8715f9/first",
+  "Q8715f9/second",
+  "Qff77d8/first",
+  "Qff77d8/second",
+  "W-court/first",
+  "W-court/second",
+  "W-rigged/first",
+  "W-rigged/second"
+ ],
+ "unchanged_conditions_on_changed_questions": [
+  {
+   "slot": "EC-03/Common/2/Conditions",
+   "reads": "EC-03/Common/2",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "tolerated"
+   ]
+  },
+  {
+   "slot": "EN-12/Common/1/Conditions",
+   "reads": "EN-12/Common/1",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "ban",
+    "against",
+    "neutral"
+   ]
+  },
+  {
+   "slot": "EN-12/Common/2/Conditions",
+   "reads": "EN-12/Common/2",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "ban",
+    "against",
+    "neutral"
+   ]
+  },
+  {
+   "slot": "BE-10/Common/1/Conditions",
+   "reads": "BE-10/Common/1",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "manageable"
+   ]
+  },
+  {
+   "slot": "C3a.b/Clarify/1",
+   "reads": "C3a.b/Common/1",
+   "opens_on": [
+    "ceremonial"
+   ],
+   "new_answers_that_do_not": [
+    "official"
+   ]
+  },
+  {
+   "slot": "C4b.a/Common/1/Conditions",
+   "reads": "C4b.a/Common/1",
+   "opens_on": [
+    "depends"
+   ],
+   "new_answers_that_do_not": [
+    "other"
+   ]
+  },
+  {
+   "slot": "SO-09/Common/1/Conditions",
+   "reads": "SO-09/Common/1",
+   "opens_on": [
+    "exceptions"
+   ],
+   "new_answers_that_do_not": [
+    "check_only"
+   ]
+  },
+  {
+   "slot": "SO-09/Repair/HomeLicense",
+   "reads": "SO-09/Common/1",
+   "opens_on": [
+    "licensed"
+   ],
+   "new_answers_that_do_not": [
+    "check_only"
+   ]
+  },
+  {
+   "slot": "G6.c/Clarify/1",
+   "reads": "G6.c/Common/1",
+   "opens_on": [
+    "limited"
+   ],
+   "new_answers_that_do_not": [
+    "judgment"
+   ]
+  },
+  {
+   "slot": "S5a.a/D08b/rivals",
+   "reads": "S5a.a/Common/1",
+   "opens_on": [
+    "other"
+   ],
+   "new_answers_that_do_not": [
+    "restricted"
+   ]
+  }
+ ]
+}
