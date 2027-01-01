@@ -21,7 +21,7 @@ MINUTES = 90  # What the site tells people to allow for cases-2.
 class Update:
     def __init__(self):
         self.survey = Survey.built()
-        self.table = json.loads(OUT['carry'].read_text(encoding='utf-8'))
+        self.table = json.loads(OUT['carry_full'].read_text(encoding='utf-8'))
 
     def split(self, answers, source):
         """Old answers sorted into kept (by new question), asked again and retired."""

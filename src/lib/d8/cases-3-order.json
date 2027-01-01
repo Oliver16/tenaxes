@@ -529,7 +529,7 @@
   {
    "id": "pol-tech",
    "chapter": "Environmental policy",
-   "lead": "Four technologies to judge",
+   "lead": "Technologies to judge",
    "weight": "plain",
    "part": 3,
    "roots": [
@@ -1275,7 +1275,7 @@
   {
    "id": "mig-long",
    "chapter": "Migration and residence",
-   "lead": "Immigrants who have lived here for years",
+   "lead": "Immigrants already in the country",
    "weight": "plain",
    "part": 6,
    "roots": [

@@ -88,7 +88,7 @@ class Cases3Bank(unittest.TestCase):
         half = lambda c: c.cards['pairs'].pop()
         code = lambda c: c.removed['S1.b/Common/1']['removed'].remove('sa')
         closed = lambda c: c.questions['NEW/until-then'].update(when=[[{'id': 'S1.c/D08/state', 'values': ['gone']}]])
-        carried = lambda c: c.carry['cases-2']['EC-11/D08b/health']['codes'].update(stateless='oppose')
+        carried = lambda c: c.carry_full['cases-2']['EC-11/D08b/health']['codes'].update(stateless='oppose')
         for name, change in dict(label=label, half=half, code=code, closed=closed, carried=carried).items():
             with self.subTest(name):
                 self.assertTrue(damaged(change))
@@ -97,9 +97,9 @@ class Cases3Bank(unittest.TestCase):
         update = Update()
         kept, again, retired = update.split({
             'EC-11/D08b/health': 'stateless', 'EC-11/D08b/school': 'neither', 'EC-06/Common/1': ['1', '2'],
-            'S2.a/Common/1': ['content'], 'EC-16/Common/1': '2', 'EC-13/Common/1': 'extensive',
+            'S2.a/Common/1': ['protect'], 'EC-16/Common/1': '2', 'EC-13/Common/1': 'extensive',
             'PH-04/Common/1': 'skip', 'S2.c/Common/1': ['safety']}, 'cases-2')
-        self.assertEqual(kept, {'EC-11/D08b/school': 'neither', 'S2.a/Common/1': 'content', 'NEW/tax-base': 'flat'})
+        self.assertEqual(kept, {'EC-11/D08b/school': 'neither', 'S2.a/Common/1': 'protect', 'NEW/tax-base': 'flat'})
         self.assertEqual(again, {'EC-11/D08b/health', 'EC-06/Common/1', 'EC-13/Common/1', 'PH-04/Common/1'})
         self.assertEqual(retired, {'S2.c/Common/1'})
 

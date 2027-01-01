@@ -81,6 +81,10 @@ class Check:
                 text = card['pair'] if slot.endswith('/b') else card['proposed']
                 self.exact(card, slot, text, row_of.get(slot), pair_of.get(slot))
         self.facts['approved cards'] = counts
+        self.need(self.facts.get('second cases fixed') == len(self.packet['fixes']['when_second']), 'a second-case fix is missing')
+        leads = [m['lead'] for m in self.order['modules']]
+        for heading in self.packet['fixes']['headings']:
+            self.need(leads.count(heading['new']) == 1 and heading['old'] not in leads, f"heading {heading['new']}")
 
     def exact(self, card, slot, text, row, pair):
         q, where = self.questions[slot], f"{card['id']} {slot}"
@@ -100,7 +104,12 @@ class Check:
                 self.need([(c, grid['options'][c]) for c in grid['options']] == shown, f'{where}: grid answers')
         if text['when_second'] or pair and 'prompts' in pair[0]:
             self.need(pair is not None, f'{where}: has no partner')
-            second = text['when_second'] or {'setup': text['setup'], 'prompt': text['prompt']}
+            second = dict(text['when_second'] or {'setup': None, 'prompt': text['prompt']})
+            half = 'second' if slot.endswith('/b') else 'first'
+            for fix in self.packet['fixes']['when_second']:
+                if fix['card'] == card['id'] and fix.get('half', 'first').startswith(half):
+                    second['setup'] = fix['setup']
+                    self.facts['second cases fixed'] = self.facts.get('second cases fixed', 0) + 1
             if pair:
                 self.need((pair[0]['switches'][1 - pair[1]], pair[0]['prompts'][1 - pair[1]]) ==
                           (second['setup'], second['prompt']), f'{where}: second case')
@@ -328,7 +337,12 @@ class Check:
         return {slot: {k: sorted(v) for k, v in kinds.items()} for slot, kinds in sorted(report.items())}
 
     def old_answers(self):
-        for source, table in self.carry.items():
+        for source, short in self.carry.items():
+            full = self.carry_full[source]
+            self.need(set(short['ask']) == {s for s, e in full.items() if e['result'] == 'ask'} and
+                      {s: e['codes'] for s, e in short['some'].items()} == {s: e['codes'] for s, e in full.items() if e['result'] == 'some'},
+                      f'{source}: the two tables of old answers differ')
+        for source, table in self.carry_full.items():
             bank = self.live.questions if source == 'cases-2' else self.live.base
             self.need(set(table) == set(bank), f'{source}: some old questions are missing')
             for slot, entry in table.items():

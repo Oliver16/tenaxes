@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+FILES = ('approved-manifest.json', 'site/items.json', 'owner-authorized-fixes.json')
 KEEP = ('id', 'part', 'row', 'slot', 'key', 'cls', 'carry', 'codes', 'rev', 'kind', 'proposed', 'pair')
 # Part 5 holds scoring decisions between profiles. It has no survey text.
 PARTS = (1, 2, 3, 4, 6)
@@ -18,7 +19,7 @@ PARTS = (1, 2, 3, 4, 6)
 
 def read(folder):
     source = Path(folder)
-    raw = {name: (source / name).read_bytes() for name in ('approved-manifest.json', 'site/items.json')}
+    raw = {name: (source / name).read_bytes() for name in FILES}
     manifest = json.loads(raw['approved-manifest.json'])
     items = json.loads(raw['site/items.json'])
     cards = [{k: i[k] for k in KEEP if k in i} for i in items if i['part'] in PARTS]
@@ -26,10 +27,17 @@ def read(folder):
     if missing:
         raise SystemExit('The manifest names cards the packet does not hold: ' + ', '.join(sorted(missing)))
     decisions = [{k: c[k] for k in ('id', 'part', 'slot', 'status', 'rev')} for c in manifest['cards']]
+    # Small wording fixes the owner authorized after the cards: module headings, and the line that opens a second case.
+    fixes = json.loads(raw['owner-authorized-fixes.json'])
+    fixed = {
+        'headings': [{k: h[k] for k in ('old', 'new')} for h in fixes['headings']],
+        'when_second': [{k: w[k] for k in ('card', 'slot', 'half', 'setup') if k in w} for w in fixes['when_second']],
+    }
     return {
         'source': {name: hashlib.sha256(data).hexdigest() for name, data in raw.items()},
         'generated': manifest['generated'],
         'decisions': decisions,
+        'fixes': fixed,
         'cards': cards,
     }
 

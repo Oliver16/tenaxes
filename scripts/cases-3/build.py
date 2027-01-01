@@ -89,7 +89,10 @@ class Build:
         self.winner = choose(packet, manual)
         self.problems, self.pending, self.bank = [], [], {}
         self.trace, self.text, self.renamed, self.cut = {}, {}, {}, {}
-        self.seconds_from_standalone, self.auto_gates = [], []
+        self.auto_gates = []
+        # A fix names its card and, for a card that holds both cases, which half.
+        self.fixes = {(f['card'], f.get('half', 'first').split()[0]): f['setup'] for f in packet['fixes']['when_second']}
+        self.fixed = set()
         self.questions()
         if self.pending and not allow_pending:
             raise Stop(['Not released: these cards are still undecided.'] +
@@ -276,12 +279,15 @@ class Build:
     # Pairs and grids ------------------------------------------------------------------------------------------------
 
     def second(self, slot):
-        """What the case says when it comes second. Without approved second-case text it is shown in full."""
-        text = self.text[slot]
-        if text.get('when_second'):
-            return text['when_second']['setup'], text['when_second']['prompt']
-        self.seconds_from_standalone.append(slot)
-        return text['setup'], text['prompt']
+        """What the case says when it comes second: the owner's later fix, or else the card's own second-case text."""
+        text, key = self.text[slot], (self.trace[slot]['card'], 'second' if slot.endswith('/b') else 'first')
+        approved = text.get('when_second') or {}
+        if key in self.fixes:
+            self.fixed.add(key)
+            return self.fixes[key], approved.get('prompt') or text['prompt']
+        if not approved:
+            self.fail(f'{key[0]}: {slot} has no wording for when it comes second')
+        return approved.get('setup'), approved.get('prompt')
 
     def cards(self):
         pairs = []
@@ -309,6 +315,8 @@ class Build:
         for slot in self.added:
             if slot + '/a' in self.bank:
                 pairs.append(self.word({'id': slot[4:], 'rule': None, 'slots': [slot + '/a', slot + '/b']}))
+        for key in sorted(set(self.fixes) - self.fixed):
+            self.fail(f'The fix for {key[0]} ({key[1]} case) was not used')
         paired = {s for p in pairs for s in p['slots']}
         for slot, text in self.text.items():
             if text.get('when_second') and slot not in paired:
@@ -398,6 +406,7 @@ class Build:
             s for p in self.pending for s in (p['slot'], p['slot'] + '/a', p['slot'] + '/b')}
         # Rows that only exist once the card for the whole grid is approved.
         known |= {s for split in self.manual['split'].values() for s in split['slots']}
+        headings = {h['old']: h['new'] for h in self.packet['fixes']['headings']}
         modules, home = [], {}
         for module in self.live.modules:
             slots = stated.get(module['id'])
@@ -418,7 +427,10 @@ class Build:
             after = module['after'] + [a for a in self.manual['after'].get(module['id'], {}).get('add', [])
                                        if a not in module['after']]
             lead = self.manual['headings'].get(module['id'], module)['lead']
+            lead = headings.pop(lead, lead)
             modules.append({**module, 'lead': lead, 'roots': slots, 'after': after})
+        for old in headings:
+            self.fail(f'No module is headed {old!r}')
         for slot in self.roots:
             if slot not in home and slot not in SHARED:
                 self.fail(f'{slot} is shown on its own but is in no module')
@@ -501,6 +513,19 @@ class Build:
                 table[slot] = entry
             self.sources[source] = table
 
+    def short_carry(self):
+        """The table the app loads. Any answer it does not mention carries as it is, if the new bank still accepts it:
+        `ask` lists questions that are asked again whole, and `some` has an entry for each old answer."""
+        out = {}
+        for source, table in self.sources.items():
+            some = {s: {k: v for k, v in e.items() if k != 'result'} for s, e in table.items() if e['result'] == 'some'}
+            out[source] = {'ask': [s for s, e in table.items() if e['result'] == 'ask'], 'some': some}
+            for slot, entry in table.items():
+                same = all(code == to for code, to in entry['codes'].items())
+                if entry['result'] == 'carry' and (not same or 'to' in entry) or entry['result'] == 'retired' and slot in self.bank:
+                    self.fail(f'{source} {slot}: the short table cannot say what happens to it')
+        return out
+
     def totals(self):
         """Counts by question and by answer. Skips and "not sure" are left out of the answer counts."""
         out = {}
@@ -547,11 +572,12 @@ class Build:
                      'children': self.children, 'roots': self.roots},
             'order': {'modules': self.modules, 'orders': self.orders},
             'cards': {'pairs': self.pairs, 'grids': self.grids},
-            'carry': self.sources,
+            'carry': self.short_carry(),
+            'carry_full': self.sources,
             'trace': {'packet': self.packet['source'], 'totals': self.totals(), 'cards': self.trace,
                       'renamed': self.renamed, 'retired': self.cut, 'new': sorted(
                           s for s in self.bank if s not in self.live.questions and s not in self.renamed.values()),
-                      'second_case_shown_in_full': sorted(self.seconds_from_standalone),
+                      'second_cases_fixed': sorted('/'.join(key) for key in self.fixed),
                       'unchanged_conditions_on_changed_questions': self.auto_gates},
             'removed': self.gone,
         }
