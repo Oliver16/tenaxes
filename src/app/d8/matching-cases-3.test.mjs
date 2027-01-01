@@ -520,6 +520,7 @@ test('every contradictory pair has an answer behind it: one that shows a definin
 })
 
 test('the two school cases are read as a pair: speed only where students are behind does not limit gradualism', () => {
-  const grade = (calm, behind) => reconcile({ 'PH-03/Common/1': 'small', 'PH-03/Cases/1': calm, 'PH-03/Cases/2': behind }, only('OUT.08'), { ...cases3Tables, deciding: {} })['OUT.08'].grade
-  assert.deepEqual([grade('d', 'd'), grade('d', 'a'), grade('a', 'a'), grade('a', 'd')], ['full', 'full', 'qualified', 'qualified'])
+  // The bare row rests on few answers, so the reason is compared and not the grade.
+  const held = (calm, behind) => reconcile({ 'PH-03/Common/1': 'small', 'PH-03/Cases/1': calm, 'PH-03/Cases/2': behind }, only('OUT.08'), { ...cases3Tables, deciding: {} })['OUT.08'].conflict?.kind
+  assert.deepEqual([held('d', 'd'), held('d', 'a'), held('a', 'a'), held('a', 'd')], ['few', 'few', 'limit', 'confirm'])
 })
