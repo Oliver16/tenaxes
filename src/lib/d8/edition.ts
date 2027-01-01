@@ -1,3 +1,4 @@
+import type { Closed } from './closed'
 import { editions, newest, type Edition, type EditionKey } from './editions'
 
 export { newest }
@@ -32,7 +33,7 @@ export function hasUpdate(edition?: string, to: EditionKey = newest): boolean {
 }
 
 export type Interactions = Record<string, 'same-answer' | 'edit-first' | 'same-for-all'>
-export type Presentation = { orderIndex?: number; interactions?: Interactions; carried?: Carry }
+export type Presentation = { orderIndex?: number; interactions?: Interactions; carried?: Carry; closed?: Closed }
 export function validOrder(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 128
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-auth'
 import { supabaseAdmin as db } from '@/lib/supabase-admin'
+import { newest } from '@/lib/d8/editions'
 import { STORAGE_VERSION } from '@/lib/d8/storage'
 import {
   aggregate,
@@ -110,7 +111,7 @@ export async function GET(request: Request) {
       return auth.response
     }
     const p = new URL(request.url).searchParams
-    const edition = p.get('edition') ?? editions[0],
+    const edition = p.get('edition') ?? newest,
       days = p.get('days') ?? '0'
     if (!editions.includes(edition) || !['0', '7', '30', '90'].includes(days))
       return NextResponse.json({ error: 'Unsupported filter' }, { status: 400, headers })

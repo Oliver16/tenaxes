@@ -2,9 +2,10 @@ import 'server-only'
 import { route, validateAnswers } from '@/lib/d8/bank'
 import { validPresentation } from '@/lib/d8/edition'
 import { catalogFor } from '@/lib/d8/catalogs'
+import { adminEditions } from './d8-editions'
 import { createReport, topicFor } from './d8-report'
 
-export const editions = ['cases-2', 'cases-1', 'original']
+export const editions: string[] = adminEditions.map(({ id }) => id)
 export const day = 86400000
 export const date = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 export type Session = {

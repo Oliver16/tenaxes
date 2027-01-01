@@ -26,6 +26,7 @@ const recovery = await load('../../app/d8/survey-recovery.ts')
 const model = await load('../../app/d8/genome-model.ts')
 const notes = await load('../../app/d8/application-readings.ts')
 const genome = await load('./genome.ts')
+const { parseClosed, settle } = await load('./closed.ts')
 const readings = await load('../../app/d8/readings.ts')
 const catalogs = await load('./catalogs.ts')
 const map = await load('../../app/d8/genome-map.ts')
@@ -70,6 +71,23 @@ test('results and drafts saved in an older edition still open once a later one i
     const path = bank.route(draft.answers, draft.edition, draft.orderIndex)
     assert.deepEqual([path.remaining, !!path.modules], [[], marker === 'cases-2'])
   }
+})
+
+test('a follow-up an edit closes is kept in the draft of its own edition, current or not', async () => {
+  const gate = 'S1.b/Common/1', followUp = 'S1.b/Clarify/1'
+  for (const marker of ['cases-2', 'cases-3']) {
+    const before = { [gate]: 'a', [followUp]: 'sa' }
+    const shut = settle({ before, next: { ...before, [gate]: 'd' }, closed: {}, edition: marker, orderIndex: 7 })
+    assert.deepEqual([shut.answers, shut.closed], [{ [gate]: 'd' }, { [followUp]: { value: 'sa', gates: { [gate]: 'a' } } }])
+    assert.deepEqual(parseClosed(shut.closed, marker, shut.answers), shut.closed)
+    rows.d8_progress = { version: '08.9', revision: 3, updated_at: 'then',
+      answers: { ...shut.answers, __wording: marker, __order: 7, __closed: shut.closed } }
+    const draft = recovery.parseDraft(await storage.fetchProgress())
+    assert.deepEqual([draft.edition, draft.answers, draft.closed], [marker, shut.answers, shut.closed])
+    const back = settle({ before: draft.answers, next: { [gate]: 'a' }, closed: draft.closed, edition: marker, orderIndex: 7 })
+    assert.deepEqual([back.answers, back.closed], [before, {}])
+  }
+  for (const marker of [undefined, 'cases-1', 'cases-9']) assert.deepEqual(parseClosed({ [followUp]: { value: 'sa', gates: {} } }, marker, {}), {})
 })
 
 test('an older result looks the same once a later edition is current', () => {

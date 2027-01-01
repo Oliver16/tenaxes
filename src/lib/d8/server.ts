@@ -2,6 +2,7 @@ import 'server-only'
 import { route, validateAnswers, type Answers } from './bank'
 import { isOpen, validPresentation, type Interactions } from './edition'
 import { catalogFor } from './catalogs'
+import { parseClosed } from './closed'
 
 export const VERSION = '08.9'
 export function enabled() {
@@ -35,7 +36,9 @@ export async function parseWrite(req: Request, complete: boolean) {
   const interactions = body.interactions && Object.fromEntries(
     Object.entries(body.interactions).filter(([key]) => Object.prototype.hasOwnProperty.call(answers,key))
   ) as Interactions | undefined
-  return {answers, interactions, orderIndex:body.orderIndex as number | undefined, revision:body.revision as number, edition:body.edition as string | undefined}
+  // Closed follow-ups travel beside a draft only. A submission never carries them to the scorer or the result.
+  const closed = complete || body.closed === undefined ? undefined : parseClosed(body.closed,body.edition,answers)
+  return {answers, closed, interactions, orderIndex:body.orderIndex as number | undefined, revision:body.revision as number, edition:body.edition as string | undefined}
 }
 
 export async function scoreRouted(answers: Answers, edition?: string, orderIndex?: number): Promise<Record<string,unknown>> {

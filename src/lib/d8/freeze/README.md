@@ -1,6 +1,6 @@
 # Freeze tests
 
-These tests hold everything a person can already have saved or shared to its current behaviour: a result or draft in the original edition (08.9), `cases-1` or `cases-2`. They were recorded from `main` at 2c623f4, before the editions were given a registry.
+These tests hold everything a person can already have saved or shared to its current behaviour: a result or draft in the original edition (08.9), `cases-1` or `cases-2`. They were recorded from `main` at 597960e, before the editions were given a registry.
 
 | File | What it pins |
 |---|---|

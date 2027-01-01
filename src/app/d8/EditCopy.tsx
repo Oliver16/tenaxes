@@ -5,6 +5,7 @@ import { pendingAnswers } from '@/lib/d8/pending'
 import { hasUpdate } from '@/lib/d8/edition'
 import { prepareUpdate } from '@/lib/d8/patch'
 import { type Answers } from '@/lib/d8/bank'
+import { updateTime } from './update-time'
 
 function previewUpdate(previous: Answers, sourceEdition?: string, sourceOrder?: number) {
   try {
@@ -47,7 +48,7 @@ export default function EditCopy({ id, owner, sourceEdition, sourceOrder, previo
   return <>
     {plan && <details className="d8g-act" open>
       <summary>Update your survey</summary>
-      <p>This update takes you directly to the latest edition. You’ll keep {Object.keys(plan.used).length} answers. There are {plan.remaining.length} questions open now. Your choices may open more follow-ups. We’ll reuse eligible saved follow-ups when their branch opens. You can pause and return to your draft. Your old result and its links will stay unchanged.</p>
+      <p>This update takes you directly to the latest edition. Your earlier answers carry over wherever the question still means the same thing. You’ll answer only the questions that are new or have changed, which should take {updateTime(plan)}. Your choices may open follow-ups, and we’ll reuse your saved answers to those where we can. You can pause and return to your draft. Your old result and its links will stay unchanged.</p>
       <button className="d8g-btn my-3" type="button" disabled={busy} onClick={() => copy(true)}>{busy ? 'Preparing…' : 'Take the update'}</button>
     </details>}
     {!plan && updatable && <p role="alert">We couldn’t verify the saved question path. Your original is intact. Contact help@polyaxis.org before starting over.</p>}
