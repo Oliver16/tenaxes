@@ -41,8 +41,6 @@ An old answer carries only if the person would be saying the same thing to the s
 | A question that no rule reads | `unscored.json`, with a reason | |
 | What a check lets through | `check-exceptions.json`, with a reason | |
 | How a full match is decided | `settings.json` | |
-| An issue stance: its name, text, beliefs, answers or pair | The proposal files, then `convert_stances.py FOLDER`. See below | `stances.json` |
-| The sentence for a pair that involves a stance | `stance-pairs.json` | |
 
 To give one profile its own version of a shared belief, replace `shared` in that profile with `claim`, `support` and `oppose`. The build stops
 if two profiles hold exactly the same answers in two places, so a second copy cannot creep back. Two beliefs with the same support and a
@@ -79,6 +77,8 @@ python3 scripts/cases-3/convert_stances.py FOLDER   # FOLDER holds stances-1.jso
 python3 scripts/cases-3/build_scorer.py             # everything below, with every check
 python3 scripts/cases-3/stances.py                  # each pair, and answers that fully match both if there are any
 ```
+
+To change a stance, edit the proposal files and convert again. `stance-pairs.json` holds the sentence for each pair that involves a stance, and is edited by hand.
 
 | Written for you | Read by |
 | --- | --- |
