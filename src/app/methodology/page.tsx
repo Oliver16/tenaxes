@@ -15,7 +15,7 @@ export const metadata = page('/methodology', 'How our political test works: scor
 
 export const dynamic = 'force-dynamic'
 
-const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, Record<string, { role: string }>> }
+const catalog = catalogJson as unknown as { names: Record<string, string>; rules: Record<string, Record<string, { role: string; kind?: string }>> }
 const readings = readingsJson as unknown as {
   bands: Record<string, { k: 'o' | 'c' }>; kinds: Record<string, string>; cases: unknown[]; prompts: { kind: string }[]; first: number
   chromosomes: { name: string; regions: { bands: string[] }[] }[]
@@ -23,6 +23,7 @@ const readings = readingsJson as unknown as {
 const visible = readings.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
 const ordered = visible.filter(id => readings.bands[id].k === 'o').length
 const claims = Object.values(catalog.rules).flatMap(r => Object.values(r))
+const usual = claims.filter(c => c.kind === 'application').length
 const roles = (role: string) => claims.filter(c => c.role === role).length
 const prompts = (kind: string) => readings.prompts.filter(p => p.kind === kind).length
 const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
@@ -34,7 +35,7 @@ const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(read
 
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
-  ['claims', 'Testing one claim'], ['weights', 'Weights and double counting'], ['fit', 'Fit and coverage'], ['conflicts', 'Conflicts'],
+  ['claims', 'Testing one claim'], ['weights', 'Counting and weighing'], ['fit', 'What a tradition also needs'], ['conflicts', 'Defining beliefs, one by one'],
   ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
   ['comparison', 'Comparing two people'], ['tensions', 'Tensions'], ['updates', 'Updating a survey'], ['privacy', 'Privacy and earlier results'], ['limits', 'Checks and limits'],
 ]
@@ -79,7 +80,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
   return (
     <main className="paper meth">
       <header>
-        <p className="paper-kicker">Scoring model 08.9 · Module edition</p>
+        <p className="paper-kicker">Scoring rules for this edition (cases-3)</p>
         <h1>Methodology</h1>
         <p className="lead">Polyaxis does two separate things with your answers. It draws each belief as its own band, and it tests your answers against the defining beliefs of 82 political profiles. This page sets out the rules and the arithmetic for both.</p>
       </header>
@@ -88,10 +89,10 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
         <article>
 
           <Part id="overview">
-            <div className="flow" role="img" aria-label="Your answers feed two separate paths. One sets the bands, which are used for the genome and for comparing people. The other tests claims, which give a fit and a coverage for each profile, and then a grade.">
+            <div className="flow" role="img" aria-label="Your answers feed two separate paths. One sets the bands, which are used for the genome and for comparing people. The other tests claims, counts the defining beliefs you support, and then gives each profile a grade.">
               <b>Your answers</b>
               <div><span>Position on each band</span><span>Belief genome</span><span>Comparison with another person</span></div>
-              <div><span>Claims supported or opposed</span><span>Fit and coverage</span><span>Grade for each profile</span></div>
+              <div><span>Claims supported or opposed</span><span>Defining beliefs counted</span><span>Grade for each profile</span></div>
             </div>
             <p>The two paths never mix. A profile’s grade comes from your answers directly, so the color of a band and the number of bands you share with someone have no effect on it. There is no overall left–right score and no average across beliefs.</p>
           </Part>
@@ -132,46 +133,47 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             <Eq>{String.raw`S_i=\bigvee_{g}\ \bigwedge_{(q,V)\in g}\big[A_q\cap V\neq\varnothing\big]`}</Eq>
             <p>In words: at least one alternative <M>g</M> is met in full, where “met” means your answer to each question <M>q</M> in it is among the accepted answers <M>V</M>. The opposing condition <M>O_i</M> has the same form. Together they give the claim a value:</p>
             <Eq>{String.raw`v_i=\begin{cases}1 & S_i \text{ holds and } O_i \text{ does not}\\ \tfrac12 & \text{both hold}\\ 0 & O_i \text{ holds and } S_i \text{ does not}\\ \text{open} & \text{neither holds}\end{cases}`}</Eq>
-            <p>An open claim is left out of the fit. It is never read as opposition. Ten claims about limits on government and personal freedom rest on groups of related cases; for those, <M>v_i</M> is the average direction across the cases you answered.</p>
+            <p>An open claim is never read as opposition. No claim is an average of several answers. Where a belief depends on two or more cases together, such as holding leaders you like and leaders you dislike to the same limits, one alternative names all of those answers.</p>
           </Part>
 
           <Part id="weights">
-            <p>A claim’s weight <M>g_i</M> is 1 when the questions test it fully and ½ when they test only part of it. A claim the survey cannot test yet has weight 0.</p>
-            <p>Three rules stop one opinion from being counted many times. First, claims that restate one belief form a family <M>F</M>, and a family has no more say than its strongest member. Second, a claim’s weight is split evenly over the questions <M>Q_i</M> that decided it. Third, no question can carry more than one unit of weight in a tier:</p>
-            <Eq>{String.raw`\tilde m_{iq}=\frac{g_i}{|Q_i|}\cdot\frac{\max_{j\in F}g_j}{\sum_{j\in F}g_j}`}{String.raw`m_{iq}=\frac{\tilde m_{iq}}{\max\!\big(1,\ \sum_{j}\tilde m_{jq}\big)}`}</Eq>
-            <p>Core claims are weighed first. Any question already used by a core claim is removed from <M>Q_i</M> before the typical claims are weighed, so an answer that helped establish the definition cannot also count as independent support.</p>
+            <p><b>Defining beliefs are counted, not weighed.</b> The {roles('Core')} irreducible beliefs, which the published list calls Core, are each supported, opposed, answered both ways or open. Each counts as one, however many questions bear on it. Claims that state one belief in two ways are also counted once. There is no average, so strong support for one cannot make up for opposing another.</p>
+            <p><b>Only common beliefs are weighed.</b> These are the views that often go with a tradition but do not define it. Each has a weight <M>g_i</M>: 1 when the questions test it fully and ½ when they test only part of it. The weights matter only for political traditions, in the test described in the next section.</p>
+            <p>{usual} of the Typical claims are usual cases, which most holders accept. They are not weighed either. They are checked one by one, as described under “Defining beliefs, one by one.”</p>
           </Part>
 
           <Part id="fit">
-            <p>Fit is the weighted share of the evidence that supports the profile. It is worked out twice, once for core claims (<M>C</M>) and once for typical claims (<M>T</M>):</p>
-            <Eq>{String.raw`\text{fit}=\frac{\sum_{i,q} m_{iq}\,v_i}{\sum_{i,q} m_{iq}}`}</Eq>
-            <p>Coverage asks a different question: how much of the profile did your answers settle at all? With <M>n</M> distinct claims in the tier,</p>
-            <Eq>{String.raw`\kappa=\frac{1}{n}\sum_{i\,:\,v_i\neq\text{open}} g_i`}</Eq>
-            <p>Both are needed. Perfect fit on one claim out of ten is weak evidence, and the coverage cutoff is what catches it. A claim that is tested only in part adds at most ½, so coverage of some profiles can never reach 100%.</p>
+            <p>A political tradition must also have enough of its common beliefs. Other profiles skip this test. There are three conditions, and all must be met.</p>
+            <p><b>Enough of them supported.</b> Add the weights of the common beliefs you support and divide by the number <M>n</M> of common beliefs on the list. The result must be at least 25%:</p>
+            <Eq>{String.raw`\kappa=\frac{1}{n}\sum_{i\,:\,v_i=1} g_i`}</Eq>
+            <p><b>Mostly in favor.</b> Of the common beliefs you settled, at least 60% of the weight must be in favor. A question that already spoke for or against a defining belief or a usual case is left out here, so one answer is not used twice. Each belief’s weight is split evenly over the questions <M>Q_i</M> left to it, and no question carries more than one unit:</p>
+            <Eq>{String.raw`m_{iq}=\frac{g_i/|Q_i|}{\max\!\big(1,\ \sum_{j} g_j/|Q_j|\big)}`}{String.raw`\text{fit}=\frac{\sum_{i,q} m_{iq}\,v_i}{\sum_{i,q} m_{iq}}`}</Eq>
+            <p>The sum under <M>m</M> runs over the beliefs that use question <M>q</M>. A belief you answered both ways counts as half in favor. An open one is left out.</p>
+            <p><b>More than the definition.</b> The common beliefs you support must rest on at least two questions beyond those left out above.</p>
           </Part>
 
           <Part id="conflicts">
-            <p>A high average cannot buy back a broken definition. So the scorer looks at the defining beliefs first, one by one:</p>
+            <p>The scorer looks at each defining belief and each usual case by itself:</p>
             <ul>
-              <li><b>Irreducible beliefs.</b> Nobody who rejects one could hold the view. If you reject one, or answer both ways on it, the profile is not a match.</li>
-              <li><b>Usual cases.</b> Most holders accept them, but some do not. If you reject one, or answer both ways on it, a full match becomes a qualified one.</li>
-              <li><b>Contradictory beliefs.</b> The view rejects these. If you hold one, the match is qualified at most.</li>
+              <li><b>Irreducible beliefs.</b> Nobody who rejects one could hold the view. If you reject one, or answer both ways on it, the profile is not a match. If you leave some open, you must support more than you leave open, and the match is qualified at most.</li>
+              <li><b>Usual cases.</b> Most holders accept them, but some do not. If you support every irreducible belief but reject a usual case, or answer both ways on it, the match is qualified. If an irreducible belief is open as well, there is no match.</li>
+              <li><b>Contradictory beliefs.</b> The view rejects these. Holding one has the same effect as rejecting a usual case: qualified if every irreducible belief is supported, and no match if one is open.</li>
             </ul>
           </Part>
 
           <Part id="grades">
-            <p>Every profile has to meet its definition. Broad traditions also have to show their usual company, so their typical claims carry cutoffs. The other profiles are narrower and have none.</p>
+            <p>Every profile has to meet its definition. Broad traditions also have to pass the test on common beliefs. The other profiles are narrower and do not.</p>
             <div className="scroll">
               <table>
                 <caption>What a match needs</caption>
                 <thead><tr><th scope="col">Step</th><th scope="col">Political traditions</th><th scope="col">Other profiles</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Any match</th><td data-label="Traditions">No irreducible belief rejected, and more of them supported than left open. Typical coverage 25% and typical fit 60%, with support from at least two questions beyond the definition.</td><td data-label="Other profiles">No irreducible belief rejected, and more of them supported than left open.</td></tr>
-                  <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Every irreducible belief supported, no usual case rejected, and at least three separate answers behind the match.</td><td data-label="Other profiles">The same.</td></tr>
+                  <tr><th scope="row">Any match</th><td data-label="Traditions">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held. Also 25% of the common beliefs supported, 60% of the settled ones in favor, and support from at least two further questions.</td><td data-label="Other profiles">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held.</td></tr>
+                  <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Every irreducible belief supported, no usual case rejected, no contradictory belief held, and at least three separate answers behind the match. The step across profiles, below, must not lower it.</td><td data-label="Other profiles">The same.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><b>What counts toward the 25%.</b> Only typical beliefs you support. In earlier editions a typical belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
+            <p><b>What counts toward the 25%.</b> Only common beliefs you support. In earlier editions a common belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
             <p>Each profile gets one of these:</p>
             <dl>
               <dt>Full match</dt><dd>Your answers support every defining belief, the match rests on at least three separate answers, and nothing limits it.</dd>
@@ -182,7 +184,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             <dt>In conflict</dt><dd>Your answers fit this profile and another that contradicts it. Neither is counted as a match.</dd>
               <dt>Not enough answers</dt><dd>Too few of its defining beliefs are settled to compare.</dd>
             </dl>
-            <p>Below a match there is one question: do you support more of the profile’s defining beliefs than you oppose? If so, you share beliefs with it. If not, it is not a match. Rejecting ancestry as a basis for belonging also rules out ethnic nationalism.</p>
+            <p>Below a match there is one question: do you support more of the profile’s irreducible beliefs than you oppose? If so, you share beliefs with it. If not, it is not a match. Rejecting ancestry as a basis for belonging also rules out ethnic nationalism.</p>
             <p>A grade is not a probability, and Polyaxis does not rank profiles by fit.</p>
           </Part>
 
@@ -211,7 +213,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="example">
-            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record. It is from an earlier edition, which tested fewer typical beliefs. The arithmetic is the same.</p>
+            <p>This is minarchism, scored for the fictional person on the <Link href="/sample">sample profile</Link>. The tables come from that person’s saved record. It is from an earlier edition, which worked differently: it gave core claims a weighted fit and coverage too, and counted opposed typical claims toward coverage. This edition counts the defining beliefs instead. The 60% test on typical claims is still used.</p>
             <Claims title="Core claims" lines={core.lines} />
             <Eq>{String.raw`C=\frac{${core.support}}{${core.mass}}=${Math.round(core.fit * 100)}\%`}{String.raw`\kappa_C=\frac{${core.mass}}{${core.count}}=${Math.round(core.coverage * 100)}\%`}</Eq>
             <Claims title="Typical claims" lines={typical.lines} />
@@ -224,9 +226,9 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="balance">
-            <p>The fit treats “agree” and “strongly agree” alike: either one supports the claim. The scorer also keeps a signed balance that does separate them. Each piece of evidence gets a value <M>{'e_{iq}'}</M> of ±100, or ±50 for plain agreement or disagreement, positive when it supports the profile:</p>
-            <Eq>{String.raw`B=\frac{\sum_{i,q} m_{iq}\,e_{iq}}{\sum_{i,q} m_{iq}}\in[-100,\,100]`}</Eq>
-            <p>In the example, the core balance is {num(example.balance.core)} and the typical balance is {num(example.balance.typical)}. The size of the balance describes the evidence. It does not set a grade.</p>
+            <p>A grade treats “agree” and “strongly agree” alike: either one supports the claim. The scorer also keeps a signed balance that does separate them. Each piece of evidence gets a value <M>{'e_{iq}'}</M> of ±100, or ±50 for plain agreement or disagreement, positive when it supports the profile. It is weighted by the claim’s weight, split over the questions that decided it:</p>
+            <Eq>{String.raw`B=\frac{\sum_{i,q} (g_i/|Q_i|)\,e_{iq}}{\sum_{i,q} g_i/|Q_i|}\in[-100,\,100]`}</Eq>
+            <p>In the example, under the earlier edition’s weights, the core balance is {num(example.balance.core)} and the typical balance is {num(example.balance.typical)}. The size of the balance describes the evidence. It does not set a grade.</p>
           </Part>
 
           <Part id="comparison">
@@ -250,7 +252,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="limits">
-            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. For this page, we rebuilt the equations and general cutoffs above from scratch and compared them with the scorer used for the earlier edition (version 08.9) on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
+            <p><b>What has been checked.</b> For the earlier implementation of this model, all 29,028 profile records from 354 simulated response sets matched the reference scorer. We also rebuilt the equations and cutoffs of that earlier edition (version 08.9) from scratch and compared them with its scorer on 150 random sets of answers. All 12,000 profile calculations agreed on fit, coverage and the initial decision. That comparison has not been repeated for this edition’s rules. These checks show that the software follows the rules. They say nothing about whether the rules are right.</p>
             <p><b>What has not.</b></p>
             <ul>
               <li><b>Accuracy for real people is unknown.</b> There is no study yet of whether people recognize themselves in their grades, or get the same result twice.</li>
