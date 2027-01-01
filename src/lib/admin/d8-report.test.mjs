@@ -116,3 +116,23 @@ test('two contradictory matches are counted as in conflict, only in an edition t
     assert.ok(!('conflict' in found.raw) && !('conflict' in row('cases-2', id).displayed))
   }
 })
+
+test('issue stances and findings are counted apart from the profiles, and only where a result was scored for them', () => {
+  for (const edition of [undefined, 'cases-1', 'cases-2']) {
+    const old = createReport(edition).finish()
+    assert.deepEqual([old.stances, old.findings], [[], []])
+  }
+  const report = createReport('cases-3'), before = report.finish()
+  const names = before.stances.concat(before.findings).map(row => row.id)
+  assert.ok(before.stances.length && before.findings.length && new Set(names).size === names.length)
+  assert.ok(!before.profiles.some(p => before.stances.some(s => s.id === p.id)))
+  for (const key of ['AUTH.RAC', 'AUTH.EA', 'FINDING.NUKESFEWER']) assert.ok(id(before.findings, key), key)
+  const stance = { kind: 'profile', grade: 'full', evidence: [] }, finding = (grade, observed) => ({ kind: 'finding', grade, observed })
+  report.add({}, {}, [], 0) // Saved before there were any.
+  report.add({}, { 'STANCE.PACIFISM': stance, 'FINDING.NUKESFEWER': finding('scoped', 1) }, [], 0)
+  report.add({}, { 'STANCE.PACIFISM': { ...stance, grade: 'hidden' }, 'FINDING.NUKESFEWER': finding('hidden', 0) }, [], 0)
+  const after = report.finish(), pacifism = id(after.stances, 'STANCE.PACIFISM')
+  assert.deepEqual([pacifism.scored, pacifism.raw.full, pacifism.raw.hidden, pacifism.raw.missing], [2, 1, 1, 0])
+  assert.deepEqual(id(after.findings, 'FINDING.NUKESFEWER'), { id: 'FINDING.NUKESFEWER', name: 'Nuclear disarmament', scored: 2, shown: 1, unanswered: 1 })
+  assert.equal(after.profiles.length, before.profiles.length)
+})

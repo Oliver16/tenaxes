@@ -31,6 +31,10 @@ export type ProfileReport = {
   id: string; name: string; raw: GradeCounts; displayed: GradeCounts; changed: number
   transitions: Record<Grade, GradeCounts>; flags: Record<string, number>
 }
+/** An issue stance is graded like a profile. A finding only shows or does not. Both count only results that were scored for them, so one
+ * saved before there were any is left out. */
+export type StanceReport = ProfileReport & { scored: number }
+export type FindingReport = { id: string; name: string; scored: number; shown: number; unanswered: number }
 export type ConflictReport = {
   left: string; right: string; kind: string; n: number; count: number; note: string; flags: Record<string, number>
 }
@@ -38,7 +42,7 @@ export type AgreementReport = { left: string; right: string; n: number; agreemen
 export type DiscriminationReport = { id: string; n: number; spread: number | null; association: number | null; peers: number }
 export type RedundancyReport = { left: string; right: string; n: number; association: number | null }
 export type Report = {
-  total: number; questions: QuestionReport[]; topics: TopicReport[]; bands: BandReport[]; profiles: ProfileReport[]; conflicts: ConflictReport[]
+  total: number; questions: QuestionReport[]; topics: TopicReport[]; bands: BandReport[]; profiles: ProfileReport[]; stances: StanceReport[]; findings: FindingReport[]; conflicts: ConflictReport[]
   measurement: { minimumSample: number; agreement: AgreementReport[]; discrimination: DiscriminationReport[]; redundancy: RedundancyReport[] }
 }
 
@@ -191,11 +195,17 @@ export function createReport(edition: string | undefined) {
     id, { id, name: readings.groups[id]?.name ?? 'Other topics', respondents: 0, ...counts() } satisfies TopicReport,
   ]))
   const bandRows = readings.ids.map(id => bandReport(id, bank, edition))
-  const profileRows: ProfileReport[] = Object.entries(catalogFor(edition).names).map(([id, name]) => ({
+  const catalog = catalogFor(edition), kinds = { ...readings.kinds, ...catalog.stances?.kinds }
+  const gradeRow = ([id, name]: [string, string]): ProfileReport => ({
     id, name, raw: gradeCounts(), displayed: displayedCounts(edition), changed: 0,
     transitions: Object.fromEntries(grades.map(grade => [grade, displayedCounts(edition)])) as Record<Grade, GradeCounts>,
     flags: { review: 0, conflicts: 0, direct: 0, weak: 0, paired: 0, missing: 0, boundary: 0, publishable: 0 },
-  }))
+  })
+  const profileRows = Object.entries(catalog.names).map(gradeRow)
+  const stated = Object.entries(catalog.stances?.names ?? {}), isFinding = ([id]: [string, string]) => kinds[id] === 'Specific finding'
+  const stanceRows: StanceReport[] = stated.filter(row => !isFinding(row)).map(row => ({ ...gradeRow(row), scored: 0 }))
+  const findingRows: FindingReport[] = (catalog.stances ? [...Object.entries(catalog.names), ...stated] : []).filter(isFinding)
+    .map(([id, name]) => ({ id, name, scored: 0, shown: 0, unanswered: 0 }))
   const conflicts = conflictPairs(bank, edition)
   const byTopic = Map.groupBy(Object.values(bank).filter(q => !q.multi), q => questionRows.get(q.slot)!.topic)
   const tables = new Map<string, Contingency>()
@@ -287,7 +297,16 @@ export function createReport(edition: string | undefined) {
     }
 
     const displayed = presentProfiles(answers, scores, edition)
-    for (const row of profileRows) {
+    for (const row of findingRows) {
+      const raw = scores[row.id] as { observed?: unknown } | undefined
+      if (!raw) continue
+      row.scored++
+      if (gradeOf((displayed[row.id] as { grade?: unknown } | undefined)?.grade) === 'scoped') row.shown++
+      else if (raw.observed === 0) row.unanswered++
+    }
+    const held = stanceRows.filter(row => Object.hasOwn(scores, row.id))
+    for (const row of held) row.scored++
+    for (const row of [...profileRows, ...held]) {
       const raw = scores[row.id] as Record<string, unknown> | undefined
       const from = gradeOf(raw?.grade)
       const shown = (displayed[row.id] as { grade?: unknown } | undefined)?.grade
@@ -344,7 +363,7 @@ export function createReport(edition: string | undefined) {
     }
     const report = {
       total, questions: [...questionRows.values()], topics: [...topicRows.values()], bands: bandRows,
-      profiles: profileRows, conflicts: conflicts.map(({ row }) => row),
+      profiles: profileRows, stances: stanceRows, findings: findingRows, conflicts: conflicts.map(({ row }) => row),
       measurement: {
         minimumSample, agreement: matched.map(pair => agreement(pair, bank)), redundancy: relations,
         discrimination: [...diagnostics].map(([id, { n, byOption }]) => ({

@@ -29,7 +29,9 @@ ADMIN_PART = 15
 EDITION, FORMAT = 'cases-3', 'polyaxis-drafts/1'
 PACKET, MANUAL, PROFILES, BELIEFS, UNSCORED = (HERE / x for x in ('packet/packet.json', 'manual.json', 'profiles.json', 'beliefs.json', 'unscored.json'))
 BUILT = ['d8_runtime/cases-3-bank.json', 'd8_runtime/_cases3/tables.json', 'src/lib/d8/cases-3-order.json', 'src/lib/d8/cases-3-carry.json',
-         'src/lib/d8/cases-3-catalog.json', 'src/app/d8/cases-3-cards.json', 'src/app/d8/reconcile-cases-3.json']
+         'src/lib/d8/cases-3-catalog.json', 'src/app/d8/cases-3-cards.json', 'src/app/d8/reconcile-cases-3.json',
+         # build_scorer.py writes the issue stances too, and they follow the questions and the profiles they contradict.
+         'd8_runtime/_cases3/stances.json', 'src/lib/d8/cases-3-stances.json', 'src/lib/d8/cases-3-stance-sources.json']
 TEXT = ('claim', 'support', 'oppose')
 read = lambda path: json.loads((ROOT / path).read_text(encoding='utf-8'))
 
@@ -295,6 +297,7 @@ def apply(export):
         for group in (g for g in unscored.values() if isinstance(g, dict)):
             said += [f'{s}: a rule reads it now, so it leaves unscored.json' for s in group['slots'] if s in used]
             group['slots'] = [s for s in group['slots'] if s not in used]
+        unscored = {k: g for k, g in unscored.items() if not isinstance(g, dict) or g['slots']}
         for path, value in ((PROFILES, profiles), (BELIEFS, shared), (UNSCORED, unscored)):
             path.write_text(dump(value), encoding='utf-8')
     codes = any([a['code'] for a in d['base']['answers']] != [a['code'] for a in d['value']['answers']] for d in asked)

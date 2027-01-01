@@ -53,7 +53,7 @@ export function QuestionDraft({ question: q, draft, close, saved }: { question: 
           <div className={m.answerRow} key={i}>
             <textarea rows={1} aria-label={'Answer ' + (i + 1)} required value={a.label} onChange={e => setAnswer(i, e.target.value.replaceAll('\n', ' '))} />
             <button type="button" className={m.small} disabled={value.answers.length < 3} aria-label={'Remove answer ' + (i + 1)} onClick={() => set({ ...value, answers: value.answers.filter((_, n) => n !== i) })}>Remove</button>
-            <small>{a.code} · {known.includes(a.code) ? readers(a.code) + ' profiles read it' : 'new, and no rule reads it yet'}</small>
+            <small>{a.code} · {known.includes(a.code) ? (readers(a.code) === 1 ? '1 profile or stance reads it' : readers(a.code) + ' profiles and stances read it') : 'new, and no rule reads it yet'}</small>
           </div>
         ))}
         <div className={m.row}><button type="button" className={m.small} onClick={add}>+ Add answer</button></div>

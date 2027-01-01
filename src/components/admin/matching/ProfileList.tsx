@@ -8,7 +8,8 @@ import styles from '../d8-dashboard.module.css'
 import m from './matching.module.css'
 import { Frame, Loading, Problem, profilePath, useAdminData } from './shared'
 
-type Grades = { total: number; profiles: { id: string; displayed: Record<string, number> }[] }
+type Row = { id: string; displayed: Record<string, number> }
+type Grades = { total: number; profiles: Row[]; stances: Row[] }
 const checkNames = { pass: 'Pass', excepted: 'Pass, 1 exception', fail: 'Fail', none: 'No checks' }
 const gradeNames: Record<string, string> = { full: 'Full', qualified: 'Qualified', scoped: 'Scoped', shared: 'Shared', hidden: 'Not a match', missing: 'Too few answers', conflict: 'In conflict' }
 
@@ -28,13 +29,15 @@ export function ProfileList() {
   if (!ready) return null
   const rows = data?.profiles.filter(p => (!kind || p.kind === kind) && (p.name + ' ' + p.id).toLowerCase().includes(query.trim().toLowerCase())) ?? []
   const columns = grades?.total ? Object.keys(grades.profiles[0]?.displayed ?? {}) : []
+  const graded = new Map([...(grades?.profiles ?? []), ...(grades?.stances ?? [])].map(g => [g.id, g.displayed]))
+  const many = (group: Data['profiles'][number]['group'], one: string, more: string) => { const n = data?.profiles.filter(p => p.group === group).length ?? 0; return n + ' ' + (n === 1 ? one : more) }
   const from = editions[newest].label
   return (
     <Frame active="Profiles">
       {error && <Problem text={error} retry={reload} />}
       {!data && !error && <Loading />}
       {data && (
-        <Card title={'Profiles · ' + rows.length} note="The beliefs and matching rules of scenario edition 3. Open a profile to see what each answer does to it.">
+        <Card title={'Profiles · ' + rows.length} note={'Scenario edition 3 has ' + many('profile', 'profile', 'profiles') + ', ' + many('stance', 'issue stance', 'issue stances') + ' and ' + many('finding', 'specific finding', 'specific findings') + '. Open one to see what each answer does to it.'}>
           <div className={styles.controls}>
             <label className={styles.search}>Search profiles<input type="search" value={query} placeholder="Profile name or ID" onChange={e => setQuery(e.target.value)} /></label>
             <label>Kind<select value={kind} onChange={e => setKind(e.target.value)}>
@@ -43,20 +46,21 @@ export function ProfileList() {
             </select></label>
           </div>
           {rows.length ? (
-            <Table label="Profiles" headers={['Profile', 'Kind', 'Defining beliefs', 'Cannot be rejected', 'Questions', 'Checks', ...columns.map(c => gradeNames[c] ?? c)]}>
+            <Table label="Profiles" headers={['Profile', 'Kind', 'What shows it', 'Questions', 'Checks', ...columns.map(c => gradeNames[c] ?? c)]}>
               {rows.map(p => (
                 <tr key={p.id}>
                   <td><Link className={styles.link} href={profilePath(p.id)}>{p.name}</Link><br /><small>{p.id}</small></td>
-                  <td>{p.kind}</td><td>{p.defining}</td><td>{p.irreducible}</td><td>{p.questions}</td>
+                  <td>{p.kind}</td><td>{p.group === 'finding' ? <>{p.triggers} {p.triggers === 1 ? 'answer' : 'answers'}<br /><small>{p.defining ? p.defining + ' beliefs' : 'No beliefs needed'}</small></>
+                    : <>{p.defining} defining beliefs<br /><small>{p.irreducible} cannot be rejected</small></>}</td><td>{p.questions}</td>
                   <td><span className={styles.chip + ' ' + (p.checks === 'fail' ? m.fail : p.checks === 'pass' ? m.pass : p.checks === 'excepted' ? m.warn : '')}>{checkNames[p.checks]}</span></td>
-                  {columns.map(c => <td key={c}>{count(grades!.profiles.find(g => g.id === p.id)?.displayed[c] ?? 0)}</td>)}
+                  {columns.map(c => <td key={c}>{graded.has(p.id) ? count(graded.get(p.id)![c] ?? 0) : '—'}</td>)}
                 </tr>
               ))}
             </Table>
           ) : <Empty>No profiles match these filters.</Empty>}
           <p className={styles.note} role="status">
             {grades === undefined ? 'Loading how often each grade is given…' : grades === null ? 'How often each grade is given is unavailable right now.'
-              : grades.total ? 'Grades are counts from ' + count(grades.total) + ' analyzed results in the ' + from.toLowerCase() + ', under the rules of that edition.'
+              : grades.total ? 'Grades are counts from ' + count(grades.total) + ' analyzed results in the ' + from.toLowerCase() + ', under the rules of that edition. A dash means that edition does not have it.'
               : 'There are no analyzed results in the ' + from.toLowerCase() + ' yet, so no grade counts are shown.'}
           </p>
         </Card>

@@ -344,7 +344,7 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
     <>
       <Card title="Profile grades" note="Distribution of each profile’s grade before and after display rules. Changed counts compare both grades for the same result.">
         <div className={styles.controls}>
-          <label className={styles.search}>Search profiles<input type="search" value={query} placeholder="Profile name or ID" onChange={event => { setQuery(event.target.value); setPage(0) }} /></label>
+          <label className={styles.search}>Search profiles{d.stances.length > 0 && ', stances and findings'}<input type="search" value={query} placeholder="Name or ID" onChange={event => { setQuery(event.target.value); setPage(0) }} /></label>
           <label>Grade<select value={gradeView} onChange={event => setGradeView(event.target.value === 'raw' ? 'raw' : 'displayed')}>
             <option value="displayed">Displayed grade</option><option value="raw">Raw grade</option>
           </select></label>
@@ -370,6 +370,21 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
           <PageFooter page={page} total={profiles.length} onPage={setPage} />
         </> : <Empty>No profiles match this search.</Empty>}
       </Card>
+      {d.stances.length > 0 && <Card title="Issue stances" note="Graded like profiles and counted apart from them. Scored counts only results that were scored for stances.">
+        <Table label="Issue stances" headers={['Issue stance', 'Scored', ...grades.map(gradeName), 'Changed']}>
+          {d.stances.filter(s => matches(query, s.id, s.name)).map(s => <tr key={s.id}>
+            <td>{s.name}<br /><small>{s.id}</small></td><td>{count(s.scored)}</td>
+            {grades.map(grade => <td key={grade}>{count(s[gradeView][grade] ?? 0)}</td>)}<td>{count(s.changed)}</td>
+          </tr>)}
+        </Table>
+      </Card>}
+      {d.findings.length > 0 && <Card title="Specific findings" note="A finding has no grade. It shows when a result has one of its answers.">
+        <Table label="Specific findings" headers={['Finding', 'Scored', 'Shown', 'Not shown', 'Not answered']}>
+          {d.findings.filter(f => matches(query, f.id, f.name)).map(f => <tr key={f.id}>
+            <td>{f.name}<br /><small>{f.id}</small></td><td>{count(f.scored)}</td><td>{ratio(f.shown, f.scored)}</td><td>{count(f.scored - f.shown - f.unanswered)}</td><td>{count(f.unanswered)}</td>
+          </tr>)}
+        </Table>
+      </Card>}
       <Card title="Conflict and scope checks" note="Trigger rates use results with substantive evidence on both sides. Each check has its own denominator.">
         {d.conflicts.length ? <Table label="Conflict and scope checks" headers={['Check', 'Kind', 'Triggered', 'Flags']}>
           {d.conflicts.map((c, i) => <tr key={c.left + c.right + c.kind + i}>

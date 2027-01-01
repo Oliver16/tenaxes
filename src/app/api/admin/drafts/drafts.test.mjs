@@ -151,9 +151,14 @@ test('belief drafts are checked against the survey, and name everyone they chang
   }
   const { draft } = await (await post({ ...base, value: { ...value, claim: 'A monarch should lead.' } })).json()
   assert.ok(value.shared && draft.alsoChanges.length, 'a shared belief')
+  const stance = map.profileView('STANCE.PACIFISM'), b = stance.beliefs[0]
+  assert.deepEqual([stance.editable, stance.readOnly], [false, true])
+  const refused = await post({ ...base, profile: stance.id, item: b.id, seen: b.value, value: { ...b.value, claim: 'Something else.' } })
+  assert.equal(refused.status, 422)
+  assert.match((await refused.json()).error, /read-only/)
   // Every belief and question can be opened and saved unchanged without looking like an edit.
   const { checkDraft } = await load('../../../../lib/admin/drafts.ts')
-  for (const p of map.profileList().profiles) for (const b of map.profileView(p.id).beliefs)
+  for (const p of map.profileList().profiles.filter(p => !map.readOnly(p.id))) for (const b of map.profileView(p.id).beliefs)
     assert.throws(() => checkDraft({ kind: 'belief', profile: p.id, item: b.id, value: b.value }), /changes nothing/, b.id)
 })
 
