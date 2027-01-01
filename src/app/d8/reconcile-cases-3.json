@@ -5302,6 +5302,18 @@
    {
     "all": [
      {
+      "slot": "W1.a/D07k/vital-veto",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would let the US veto a majority vote, even after agreeing to follow such votes."
+   },
+   {
+    "all": [
+     {
       "slot": "C4a.b/Common/1",
       "codes": [
        "sd",

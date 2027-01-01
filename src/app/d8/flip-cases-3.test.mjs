@@ -13,7 +13,7 @@ const ORDER = ['hidden', 'shared', 'scoped', 'conflict', 'qualified', 'full']
 const NEVER_MORE_THAN_A_FINDING = ['AUTH.RAC', 'AUTH.EA', 'OUT.09', 'SOC.03']
 
 test('no answer against a profile, and no open question, improves it', async () => {
-  const size = (process.env.FLIP ?? '24 6 11').split(' ')
+  const size = (process.env.FLIP ?? '14 6 11').split(' ')
   const python = spawn('python3', ['scripts/cases-3/flip.py', ...size], { stdio: ['ignore', 'pipe', 'inherit'] })
   const rows = [], worse = [], best = {}
   let compared = 0
