@@ -26,6 +26,10 @@ const recovery = await load('../../app/d8/survey-recovery.ts')
 const model = await load('../../app/d8/genome-model.ts')
 const notes = await load('../../app/d8/application-readings.ts')
 const genome = await load('./genome.ts')
+const readings = await load('../../app/d8/readings.ts')
+const catalogs = await load('./catalogs.ts')
+const map = await load('../../app/d8/genome-map.ts')
+const topics = await load('../../app/d8/profile-context.ts')
 
 const sets = answerSets(), golden = read('views.json')
 const named = name => sets.find(s => s.name === name).answers
@@ -76,6 +80,25 @@ test('an older result looks the same once a later edition is current', () => {
     assert.equal(print(genome.snapshot(answers, marker)), golden.answers[name][2])
     assert.equal(print(notes.applicationReadings(answers, marker)), golden.answers[name][3])
   }
+})
+
+test('the parts a result is read through come from its own edition', () => {
+  for (const marker of [undefined, 'cases-1', 'cases-2']) {
+    const set = readings.readingsFor(marker), bank = Object.keys(wording.questionsForEdition(marker))
+    assert.equal(set.ids.length, 412)
+    assert.equal(new Set(set.ids).size, 412)
+    assert.equal(Object.keys(catalogs.catalogFor(marker).names).length, 82)
+    assert.deepEqual(map.genomeMap(marker).flatMap(c => c.regions.flatMap(r => r.bands.map(b => b.id))), set.ids)
+    assert.deepEqual(model.readingsForVersion(model.comparisonVersion(marker)), set)
+    assert.ok(Object.values(topics.topicsForEdition(marker)).every(t => t.slots.every(s => typeof s === 'string') && t.profiles.length))
+    assert.ok(set.ids.every(id => bank.includes(set.bands[id].slot)))
+  }
+  // Two choices exist only in the later factory question, and only there on its band.
+  const title = readings.readingsFor().bands['EC-02~3']
+  assert.deepEqual(readings.readingsFor('cases-2').codes(title), [...readings.readingsFor('cases-1').codes(title), 'working', 'private'])
+  assert.throws(() => model.readingsForVersion('08.9-visible-1/cases-9'), /Unknown edition/)
+  for (const call of [readings.readingsFor, catalogs.catalogFor, map.genomeMap, topics.topicsForEdition, wording.questionsForEdition, notes.applicationReadings.bind(null, {})])
+    assert.throws(() => call('cases-9'), /Unknown survey edition/)
 })
 
 test('only results with a way forward are offered the update', () => {

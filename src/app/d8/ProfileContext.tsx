@@ -2,17 +2,17 @@
 import { useMemo, useState } from 'react'
 import { questions, type Answers } from '@/lib/d8/bank'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
-import catalog from '@/lib/d8/catalog.json'
+import { catalogFor } from '@/lib/d8/catalogs'
 import { applicationReadings } from './application-readings'
 import { topicsForEdition } from './profile-context'
 
-const names:Record<string,string> = catalog.names
-const ids = Object.keys(names).sort((a,b) => names[a].localeCompare(names[b]))
 type Evidence = { slot?:string; value?:number|null; met?:boolean }
 type Score = { evidence?:Evidence[]; fields?:Record<string,{evidence?:Evidence[]}>; applications?:Record<string,string[]> }
 
 export default function ProfileContext({result}:{result:{edition?:string; answers:Answers; scores:Record<string,unknown>}}) {
   const [id,select] = useState('')
+  const { names } = catalogFor(result.edition)
+  const ids = useMemo(() => Object.keys(names).sort((a,b) => names[a].localeCompare(names[b])), [names])
   const bank = result.edition ? questionsForEdition(result.edition) : questions
   const topics = topicsForEdition(result.edition)
   const readings = useMemo(() => new Map(

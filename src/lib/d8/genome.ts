@@ -1,17 +1,19 @@
-import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
+import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,readingsForVersion,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
 import {isEdition} from './edition'
-import readings from '@/app/d8/genome-readings.json'
 export const tokenPattern=/^[a-f0-9]{64}$/
 export const ids=VISIBLE_IDS
-export const groups=readings.chromosomes.map(c=>({name:c.name,ids:c.regions.flatMap(r=>r.bands)}))
+/** The bands of a shared link by chromosome, as its own edition arranged them. */
+export const groupsOf=(version:string)=>readingsForVersion(version).chromosomes.map(c=>({name:c.name,ids:c.regions.flatMap(r=>r.bands)}))
+export const groups=groupsOf(COMPARISON_VERSION)
 export type Genome=SharedPositions
 export const snapshot=visiblePositions
 export function validGenome(x:unknown):x is Genome {
   if(!isSharedPositions(x)||Object.keys(x).length!==2)return false
-  return ids.every(id=>{
+  const set=readingsForVersion(x.version)
+  return set.ids.every(id=>{
     const v=x.positions[id]
     if(v===null)return true
-    const b=(readings.bands as Record<string,{map?:Record<string,number|null>,multi?:number}>)[id]
+    const b=set.bands[id]
     if(typeof v==='number')return Object.values(b.map??{}).includes(v)
     const codes=v.split('|')
     return (b.multi||codes.length===1)&&[...new Set(codes)].sort().join('|')===v

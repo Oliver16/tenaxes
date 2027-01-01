@@ -1,7 +1,7 @@
 import 'server-only'
 import { route, validateAnswers, type Answers } from './bank'
 import { validPresentation, type Interactions } from './edition'
-import catalog from './catalog.json'
+import { catalogFor } from './catalogs'
 
 export const VERSION = '08.9'
 export function enabled() {
@@ -67,7 +67,7 @@ export async function scoreRouted(answers: Answers, edition?: string, orderIndex
   if (!result.ok) throw new Error('Scorer unavailable')
   const data = await result.json()
   if (data?.version !== VERSION || !data.scores || Object.keys(data.scores).length !== 82 ||
-      Object.keys(catalog.names).some(p => !['full','qualified','scoped','shared','hidden'].includes(data.scores[p]?.grade)))
+      Object.keys(catalogFor(edition).names).some(p => !['full','qualified','scoped','shared','hidden'].includes(data.scores[p]?.grade)))
     throw new Error('Unexpected score response')
   return data.scores
 }

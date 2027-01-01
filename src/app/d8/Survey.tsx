@@ -6,7 +6,7 @@ import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import { choicesFor, route, type Answer, type Answers, type Route } from '@/lib/d8/bank'
-import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
+import { GENOME_MAP, genomeMap, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 import { editsForEdition, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
 import { newest, drawOrder, isModular } from '@/lib/d8/edition'
@@ -489,10 +489,10 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const screenKey = screen?.key
   cursorNow.current = current
   const q = current && screen?.kind === 'single' ? questions[current] : null
-  const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition)) : []), [r, current, edition, q])
+  const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition), edition) : []), [r, current, edition, q])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
   const rungs = useMemo(() => (q && current && !q.multi && !isScale && !(modern && current === 'S1.b/P87/duty')
-    ? ladder(current, choices) : null), [q, current, choices, isScale, modern])
+    ? ladder(current, choices, edition) : null), [q, current, choices, isScale, modern, edition])
 
   // A multi-select starts from what was already chosen for this question.
   useEffect(() => {
@@ -772,11 +772,11 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   // Which bands have been answered so far, for the progress map. One band is decided by its own question.
   const map = useMemo(() => {
     const used = r ? r.used : {}
-    return GENOME_MAP.map(c => ({
+    return genomeMap(edition).map(c => ({
       id: c.id, name: c.name,
       bands: c.regions.flatMap(reg => reg.bands.map(b => ({ id: b.id, state: !own(used, b.slot) ? '' : passed(used[b.slot]) ? 'pass' : 'read' }))),
     }))
-  }, [r])
+  }, [r, edition])
 
   const openAnswer = useCallback((slot: string) => {
     if (pendingTimer.current) return
@@ -887,7 +887,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
 
   const done = Object.keys(r.used).length
   const passes = Object.values(r.used).filter(passed).length
-  const homeBand = current ? whereIs(current)?.band : undefined
+  const homeBand = current ? whereIs(current, edition)?.band : undefined
   const bands = map.flatMap(c => c.bands)
   const readBands = bands.filter(b => b.state === 'read').length
   const flashing = pending !== null && pending === current
