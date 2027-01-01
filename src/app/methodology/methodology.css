@@ -1,0 +1,94 @@
+/* Methodology page. Type and colour follow the landing and results pages. */
+.meth{--ink:#17171c;--soft:#59556c;--line:#d9d5e4;--violet:#573be4;padding:clamp(40px,6vw,88px) max(20px,calc(50% - 560px)) 96px;font-size:17px;line-height:1.6;color:var(--ink)}
+.meth .lead{max-width:36em;margin-top:22px;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.meth .cols{display:grid;grid-template-columns:210px minmax(0,720px);gap:clamp(36px,6vw,90px);margin-top:clamp(40px,5vw,72px)}
+.meth nav{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;font-size:14px;line-height:1.35}
+.meth nav ol{counter-reset:n;display:grid}
+.meth nav li{counter-increment:n}
+.meth nav a{display:flex;gap:10px;padding:5px 0;color:var(--soft)}
+.meth nav a::before{content:counter(n);width:1.3em;text-align:right;color:#77728c;font-variant-numeric:tabular-nums}
+.meth nav a:hover{color:var(--violet)}
+.meth article :is(p,ul,dl){max-width:39em;text-wrap:pretty}
+.meth article a{color:var(--violet);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.meth :is(a,summary,.scroll,.eq):focus-visible{outline:3px solid #8675df;outline-offset:3px;border-radius:4px}
+.meth section{scroll-margin-top:20px;border-top:1px solid #b9b4cc;padding-top:22px;margin-top:56px}
+.meth section:first-child{margin-top:0}
+.meth h2{display:flex;gap:.5em;font-size:clamp(27px,2.7vw,36px);line-height:1.1}
+.meth h2 span{color:var(--violet);font-variant-numeric:tabular-nums}
+.meth section>*+*{margin-top:16px}
+.meth b{font-weight:600}
+.meth section>ul:not(.stats){list-style:disc;padding-left:1.2em}
+.meth section>ul:not(.stats) li+li{margin-top:9px}
+.meth .eq{overflow-x:auto;overflow-y:hidden;padding:18px 4px;margin-block:20px;background:#fff;border:1px solid var(--line)}
+.meth .eq{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:18px 30px}
+.meth .eq>div{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:2px}
+.meth .eq .katex-display{margin:0}
+.meth .eq .katex{font-size:1.16em}
+.meth .katex{font-size:1.06em}
+
+.meth .flow{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;align-items:center;font-size:15px;line-height:1.25}
+.meth .flow>b{grid-row:1/3;padding:16px 18px;background:var(--ink);color:#fff}
+.meth .flow>div{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.meth .flow span{position:relative;display:flex;align-items:center;min-height:64px;padding:10px 14px;background:#fff;border:1px solid #8f8aa6}
+.meth .flow span::before{content:"";position:absolute;right:100%;top:50%;width:26px;border-top:1.5px solid #8f8aa6;margin-right:1px}
+.meth .flow>div:last-child span{background:#e9e4fb;border-color:#9d8ee6}
+
+.meth .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-block:24px;font-size:15px;line-height:1.35;color:var(--soft)}
+.meth .stats b{display:block;font-size:46px;font-weight:500;letter-spacing:-.06em;line-height:1;color:var(--ink)}
+.meth .stats span{display:block;margin:7px 0 2px;font-weight:600;color:var(--ink)}
+.meth details{border-block:1px solid var(--line);padding-block:12px}
+.meth summary{cursor:pointer;font-weight:600;color:var(--violet)}
+.meth details p{margin-top:12px;font-size:15.5px}
+
+.meth .scroll{overflow-x:auto}
+.meth table{width:100%;min-width:560px;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.4}
+.meth caption{text-align:left;font-weight:600;padding-bottom:8px}
+.meth :is(td,th){padding:11px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.meth thead th{font-weight:600;color:var(--soft);font-size:14px}
+.meth tbody th{width:31%;font:600 15px/1.4 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);background:none}
+.meth td p{font-size:14px;color:var(--soft)}
+.meth td p+p{margin-top:7px}
+.meth td p b{color:var(--ink)}
+.meth .yes{color:#00756d;font-weight:600}
+.meth .no{color:#b3223b;font-weight:600}
+.meth .open{color:var(--soft)}
+.meth dl{display:grid;grid-template-columns:11.5em 1fr;gap:9px 18px}
+.meth dt{font-weight:600}
+
+.meth .gauges{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-block:24px}
+.meth .bar{position:relative;height:18px;margin-top:9px;background:#dedaea}
+.meth .bar i{display:block;height:100%;background:var(--violet)}
+.meth .bar u{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
+.meth .gauge ul{margin-top:13px;font-size:14px;line-height:1.5;color:#b3223b}
+.meth .gauge .met{color:var(--soft)}
+.meth .ends{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-weight:600}
+
+@media(max-width:900px){
+  .meth .cols{grid-template-columns:minmax(0,1fr)}
+  .meth nav{position:static;max-height:none;border-block:1px solid #b9b4cc;padding-block:12px}
+  .meth nav ol{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:20px}
+  .meth nav a{padding-block:8px}
+}
+@media(max-width:600px){
+  .meth{font-size:16.5px}
+  .meth .eq .katex{font-size:1em}
+  .meth .flow{grid-template-columns:1fr 1fr;gap:14px}
+  .meth .flow>b{grid-row:auto;grid-column:1/-1;text-align:center}
+  .meth .flow>div{grid-template-columns:1fr;gap:14px}
+  .meth .flow span{justify-content:center;text-align:center;min-height:58px;padding-inline:8px}
+  .meth .flow span::before{right:50%;top:auto;bottom:100%;width:0;height:14px;border-top:0;border-left:1.5px solid #8f8aa6;margin:0 0 1px}
+  /* tables become stacked rows, so nothing hides off the side */
+  .meth table{min-width:0;display:block}
+  .meth :is(caption,tbody,tr){display:block}
+  .meth caption{background:#f6f5f2}
+  .meth thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .meth tbody tr{padding:14px;border-top:1px solid var(--line)}
+  .meth tbody :is(td,th){display:block;width:auto;padding:0;border:0}
+  .meth tbody td{margin-top:7px}
+  .meth td[data-label]::before{content:attr(data-label) ": ";font-weight:600}
+  .meth .stats{gap:14px;font-size:14px}
+  .meth .stats b{font-size:36px}
+  .meth dl{grid-template-columns:1fr;gap:2px}
+  .meth dd{margin-bottom:10px}
+  .meth .gauges{grid-template-columns:1fr;gap:26px}
+}
