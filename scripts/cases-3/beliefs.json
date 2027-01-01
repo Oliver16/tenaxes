@@ -341,10 +341,14 @@
  "keep-institutions": {
   "claim": "Families, schools, churches and local communities should be kept, not replaced.",
   "support": [
-   "PH-07/Common/1 = reform|unchanged"
+   "PH-07/Common/1 = reform|unchanged",
+   "PH-07/Common/2 = unchanged|reform AND PH-07/Repair/family = unchanged|reform AND PH-07/Repair/religion = unchanged|reform AND PH-07/Repair/local-community = unchanged|reform"
   ],
   "oppose": [
-   "PH-07/Common/1 = replace"
+   "PH-07/Common/1 = replace",
+   "PH-07/Repair/family = replace",
+   "PH-07/Repair/religion = replace",
+   "PH-07/Repair/local-community = replace"
   ]
  },
  "historic-marriage-in-law": {
@@ -1544,6 +1548,17 @@
   ],
   "oppose": [
    "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = disagree"
+  ]
+ },
+ "more-owed-to-fellow-citizens": {
+  "claim": "We owe fellow citizens more than we owe people elsewhere.",
+  "support": [
+   "BE-03/Common/1 = bounded|strong",
+   "BE-03/Cases/1 = citizen"
+  ],
+  "oppose": [
+   "BE-03/Common/1 = none",
+   "BE-03/Cases/1 = abroad|lottery"
   ]
  }
 }

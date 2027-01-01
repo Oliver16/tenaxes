@@ -138,7 +138,7 @@ export default function Methodology({ label }: { label: string }) {
 
           <Part id="fit">
             <p>A political tradition must also have enough of its common beliefs. Other profiles skip this test. There are three conditions, and all must be met.</p>
-            <p><b>Enough of them supported.</b> Add the weights of the common beliefs you support and divide by the number <M>n</M> of common beliefs on the list. The result must be at least 25%:</p>
+            <p><b>Enough of them supported.</b> Add the weights of the common beliefs you support and divide by the number <M>n</M> of common beliefs the survey asked you about. It asked you about one if it showed you every question for at least one way to support it, even if you skipped them. The result must be at least 25%:</p>
             <Eq>{String.raw`\kappa=\frac{1}{n}\sum_{i\,:\,v_i=1} g_i`}</Eq>
             <p><b>Mostly in favor.</b> Of the common beliefs you settled, at least 60% of the weight must be in favor. A question that already spoke for or against a defining belief or a usual case is left out here, so one answer is not used twice. Each belief’s weight is split evenly over the questions <M>Q_i</M> left to it, and no question carries more than one unit:</p>
             <Eq>{String.raw`m_{iq}=\frac{g_i/|Q_i|}{\max\!\big(1,\ \sum_{j} g_j/|Q_j|\big)}`}{String.raw`\text{fit}=\frac{\sum_{i,q} m_{iq}\,v_i}{\sum_{i,q} m_{iq}}`}</Eq>
@@ -162,12 +162,12 @@ export default function Methodology({ label }: { label: string }) {
                 <caption>What a match needs</caption>
                 <thead><tr><th scope="col">Step</th><th scope="col">Political traditions</th><th scope="col">Other profiles</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Any match</th><td data-label="Traditions">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held. Also 25% of the common beliefs supported, 60% of the settled ones in favor, and support from at least two further questions.</td><td data-label="Other profiles">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held.</td></tr>
+                  <tr><th scope="row">Any match</th><td data-label="Traditions">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held. Also 25% of the common beliefs you were asked about supported, 60% of the settled ones in favor, and support from at least two further questions.</td><td data-label="Other profiles">No irreducible belief rejected or answered both ways, and more of them supported than left open. If any is open, no usual case rejected and no contradictory belief held.</td></tr>
                   <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Every irreducible belief supported, no usual case rejected, no contradictory belief held, and at least three separate answers behind the match. The step across profiles, below, must not lower it.</td><td data-label="Other profiles">The same.</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><b>What counts toward the 25%.</b> Only common beliefs you support. In earlier editions a common belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
+            <p><b>What counts toward the 25%.</b> Only common beliefs you support, out of those you were asked about. Questions the survey never showed you do not count against a match. In earlier editions a common belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
             <p>Each profile gets one of these:</p>
             <dl>
               <dt>Full match</dt><dd>Your answers support every defining belief, the match rests on at least three separate answers, and nothing limits it.</dd>

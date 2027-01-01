@@ -1710,14 +1710,16 @@
     "claim": "The nation should come before every other loyalty.",
     "role": "defining",
     "kind": "irreducible",
-    "why": "Judged from the approved description. No separate passage was looked up.",
+    "why": "Judged from the approved description. No separate passage was looked up. Ranking family or a religious duty level with the country is not counted against it, because several historical fascist movements fused nation and church.",
     "strength": "partial",
     "provisional": true,
     "support": [
      "C8.a/D07b/nation-first = agree"
     ],
     "oppose": [
-     "C8.a/D07b/nation-first = disagree"
+     "C8.a/D07b/nation-first = disagree",
+     "C8.a/Common/1 = family",
+     "C8.a/Explore/1 = religion"
     ]
    },
    "FAS.14": {
@@ -1983,7 +1985,8 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "W2b.a/Common/1 = agree"
+     "W2b.a/Common/1 = agree",
+     "W2b.a/Cases/2 = agree"
     ],
     "oppose": [
      "W2b.a/Common/1 = disagree",
@@ -2892,7 +2895,8 @@
     "why": "Judged from the approved description. No separate passage was looked up.",
     "strength": "full",
     "support": [
-     "S4.a/Common/1 = sufficient"
+     "S4.a/Common/1 = sufficient",
+     "S4.a/Cases/1 = agree"
     ],
     "oppose": [
      "S4.a/Common/1 = rejected|relevant"
@@ -3190,7 +3194,9 @@
   "name": "Racism, explicit claims",
   "finding": [
    "C4a.a/Common/1 = agree",
-   "C4a.b/Common/1 = disagree"
+   "C4a.b/Common/1 = disagree",
+   "BE-16/D07b/principle = race",
+   "C4a.b/Explore/1 = disagree AND BE-16/Common/1 = disagree"
   ],
   "review": [
    "RAC-1"
@@ -4045,10 +4051,12 @@
     "why": "The penalty must be proportionate",
     "strength": "full",
     "support": [
-     "O5.a/Common/3 = agree"
+     "O5.a/Common/3 = agree",
+     "O5.a/Clarify/1 = disagree"
     ],
     "oppose": [
-     "O5.a/Common/3 = disagree"
+     "O5.a/Common/3 = disagree",
+     "O5.a/Clarify/1 = agree"
     ],
     "added": "promoted",
     "source": "sourced",
@@ -5854,15 +5862,7 @@
     "oppose": []
    },
    "CULT.03.444": {
-    "claim": "We owe fellow citizens more than we owe people elsewhere.",
-    "support": [
-     "BE-03/Common/1 = bounded|strong",
-     "BE-03/Cases/1 = citizen"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = none",
-     "BE-03/Cases/1 = abroad|lottery"
-    ],
+    "shared": "more-owed-to-fellow-citizens",
     "role": "common",
     "strength": "full"
    },
@@ -6231,13 +6231,7 @@
     "strength": "full"
    },
    "CULT.05.535": {
-    "claim": "We owe fellow citizens more than we owe people elsewhere.",
-    "support": [
-     "BE-03/Common/1 = bounded|strong"
-    ],
-    "oppose": [
-     "BE-03/Common/1 = none"
-    ],
+    "shared": "more-owed-to-fellow-citizens",
     "role": "defining",
     "kind": "application",
     "why": "A holder may base the nation on shared values without ranking who gets help.",
@@ -12895,7 +12889,9 @@
     "support": [
      "PH-04/Common/2 = replace AND PH-05/Common/2 = replace",
      "PH-07/Common/1 = replace",
-     "PH-06/Common/1 = new|restore"
+     "PH-06/Common/1 = new|restore",
+     "PH-07/Repair/family = replace",
+     "PH-07/Repair/local-community = replace"
     ],
     "oppose": [
      "PH-06/Common/1 = build|recover AND PH-07/Common/1 = reform|unchanged AND PH-04/Common/2 = as_is|deep|keep",

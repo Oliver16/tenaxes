@@ -316,6 +316,22 @@ class Behavior(unittest.TestCase):
         self.assertIn(grades({**nation, 'W1.a/Explore/1': 'd'})['CULT.04'], ('full', 'qualified'))
         self.assertEqual(grades({**nation, 'W1.a/Explore/1': 'a'})['CULT.04'], 'shared')
 
+    def test_the_entries_first_held_back(self):
+        """Ranking family or faith above the country goes against fascism. Ranking them level does not. Two more answers show the racism finding."""
+        read = lambda p, rule, answers: [e['value'] for e in cases3.score(answers)[p]['evidence'] if e['claim'] == rule]
+        for slot, above in (('C8.a/Common/1', 'family'), ('C8.a/Explore/1', 'religion')):
+            self.assertEqual(read('AUTH.FAS', 'FAS.1', {slot: above}), [-100.0], slot)
+            self.assertEqual(read('AUTH.FAS', 'FAS.1', {slot: 'equal'}), [], slot)
+        keep = {'PH-07/Common/2': 'replace', 'PH-07/Repair/family': 'reform', 'PH-07/Repair/religion': 'reform', 'PH-07/Repair/local-community': 'unchanged'}
+        self.assertEqual(read('CULT.01', 'CULT.01.316', keep), [])   # replacing public schools alone
+        self.assertEqual({v > 0 for v in read('CULT.01', 'CULT.01.316', {**keep, 'PH-07/Common/2': 'reform'})}, {True})
+        self.assertEqual({v > 0 for v in read('CULT.01', 'CULT.01.316', {**keep, 'PH-07/Repair/family': 'replace'})}, {False})
+        # The police question counts only beside denying that everyone has equal worth, so it never shows the finding alone (RAC-1).
+        unequal = {'BE-16/Common/1': 'd'}
+        for answers, grade in (({'BE-16/D07b/principle': ['race']}, 'scoped'), ({'BE-16/D07b/principle': ['sex']}, 'hidden'), ({'C4a.b/Explore/1': 'd'}, 'hidden'),
+                               ({**unequal, 'C4a.b/Common/1': 'a', 'C4a.b/Explore/1': 'd'}, 'scoped'), ({**unequal, 'C4a.b/Common/1': 'a', 'C4a.b/Explore/1': 'a'}, 'hidden')):
+            self.assertEqual(grades(answers)['AUTH.RAC'], grade, answers)
+
     def test_some_practices_are_not_an_earlier_order(self):
         # The approved description's own example is the French royalists, who wanted an earlier system of government back.
         # So going back to the basic way of life OR the basic system of government is the view. "Some practices" in both is not.

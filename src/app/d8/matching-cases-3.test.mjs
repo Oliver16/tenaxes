@@ -427,6 +427,15 @@ const shown = surveys => {
   return surveys.map((a, i) => presentProfiles(a, scores[i], 'cases-3'))
 }
 
+test('refusing one side or both sides ends a Civil libertarianism match, and taking no side does not', () => {
+  const full = ready('AUTH.CIV')
+  for (const [a, b] of [['P7a', 'P7b'], ['NEW/unpopular-groups-pair/a', 'NEW/unpopular-groups-pair/b']]) {
+    const grade = (x, y) => matchCases3({ ...full, [a]: x, [b]: y }, only('AUTH.CIV'))['AUTH.CIV'].grade
+    assert.deepEqual([grade('a', 'sd'), grade('d', 'a'), grade('d', 'sd')], ['shared', 'shared', 'shared'], a)
+    assert.equal(grade('a', 'sa'), 'full', a); assert.notEqual(grade('n', 'n'), 'shared', a)
+  }
+})
+
 test('the faults the two reviews proved stay fixed, from the answers to the page', () => {
   const grades = (id, base, ...more) => shown([base, ...more.map(x => ({ ...base, ...x }))]).map(r => r[id].grade)
   // Only an explicit claim shows the finding. The question on police protection is not one.
