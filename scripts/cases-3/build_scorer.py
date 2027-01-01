@@ -3,7 +3,6 @@
     python3 scripts/cases-3/build_scorer.py            write both
     python3 scripts/cases-3/build_scorer.py --check    fail if they are not what this script writes
     python3 scripts/cases-3/build_scorer.py --empty FOLDER    a copy with no change at all, for the identity test
-    python3 scripts/cases-3/build_scorer.py --owners-grid FOLDER    the same rules on the pending ownership grid
 
 Nothing under d8_runtime/_frozen is changed, and nothing under d8_runtime/_cases3 is edited by hand. Sources:
 d8_runtime/_frozen, d8_runtime/cases-3-codes.json (or cases-3-bank.json once it exists), and beside this file rules.txt,
@@ -21,12 +20,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNTIME = ROOT / 'd8_runtime'
 CATALOG = ROOT / 'src/lib/d8/cases-3-catalog.json'
-OWNERS = {f'EC-01/Common/{n}' for n in range(1, 6)}
-GRID = {'agree': ['allow_not', 'allow', 'glad'], 'disagree': ['ban']}
+sys.path.insert(0, str(HERE))
+from scorer_slots import ALLOWED, BANNED, GLAD, OWNERS  # noqa: E402
+GRID = {'agree': ALLOWED, 'disagree': BANNED}
+WELCOME = 'EC-01/Common/1/Preference'  # the retired checklist. In rules.txt it means "glad to see" on that owner's row
 # Rules that have a stand-in, or that code adjusts for one profile: rules.txt changes their tables, not the last step.
 CONDITIONAL = {'CULT.03.432', 'CULT.08.659', 'CULT.04.481', 'OUT.06.428', 'REP.3', 'ECON.17.1198', 'LL.1', 'ECON.03.620', 'DD.1', 'OUT.01.209'}
 # Shown under these headings of the results page. A question in no rule stays without one.
-FIELDS = {'NEW/break-canceled-elections': 'S6.a', 'NEW/sit-in-opposed-cause': 'S6.b', 'NEW/fed-jobs-first': 'EC-17.M', 'NEW/until-then': 'S1.c',
+FIELDS = {'NEW/owners-customers': 'EC-01', 'NEW/owners-common': 'EC-01', 'NEW/break-canceled-elections': 'S6.a', 'NEW/sit-in-opposed-cause': 'S6.b', 'NEW/fed-jobs-first': 'EC-17.M', 'NEW/until-then': 'S1.c',
           'NEW/religious-council': 'C3b.b', 'NEW/districts-pair/a': 'S5a.b', 'NEW/districts-pair/b': 'S5a.b', 'NEW/who-draws-districts': 'S5a.b',
           'NEW/leave-the-plan': 'EC-08', 'NEW/holiday-display-pair/a': 'C3a.b', 'NEW/holiday-display-pair/b': 'C3a.b', 'NEW/court-ruling-pair/a': 'G7.a',
           'NEW/court-ruling-pair/b': 'G7.a', 'NEW/unpopular-groups-pair/a': 'S2.d', 'NEW/unpopular-groups-pair/b': 'S2.d', 'NEW/flat-company': 'CU-08',
@@ -70,18 +71,10 @@ def encode(value):
     return value
 
 
-def questions(grid=False):
+def questions():
     """slot -> mode, ids, exclusive."""
     found = json.loads((RUNTIME / 'cases-3-codes.json').read_text(encoding='utf-8'))
-    out = found['questions']
-    if grid:
-        for slot, ids in found['pending']['replace'].items():
-            out[slot] = {'mode': 'single', 'ids': ids, 'exclusive': []}
-        for slot in ('NEW/owners-customers', 'NEW/owners-common'):
-            out[slot] = {'mode': 'single', 'ids': ids, 'exclusive': []}
-        for slot in found['pending']['retire']:
-            del out[slot]
-    return out, found['retired']
+    return found['questions'], found['retired']
 
 
 # ---- rules.txt
@@ -114,51 +107,63 @@ def read_rules(path=HERE / 'rules.txt'):
     return rules
 
 
-def compile_side(text, asked, grid=False):
+def grid_rows(alternative):
+    """One alternative as (slot, codes) pairs, on the ownership grid. A list of welcomed owners becomes one alternative per row."""
+    out = [[]]
+    for slot, codes in alternative:
+        codes = set(codes)
+        if slot == WELCOME:
+            need(codes <= set(OWNERS), f'the ownership grid has no row for {codes}')
+            out = [terms + [(OWNERS[c], set(GLAD))] for terms in out for c in sorted(codes)]
+            continue
+        if slot in OWNERS.values():
+            agreed = codes & {'agree', 'a', 'sa'}, codes & {'disagree', 'd', 'sd'}
+            need(not codes & {'n'}, f'{slot}: the grid has no neutral answer')
+            codes = codes - set().union(*agreed) | (set(ALLOWED) if agreed[0] else set()) | (set(BANNED) if agreed[1] else set())
+        out = [terms + [(slot, codes)] for terms in out]
+    return out
+
+
+def parse(text):
+    return [[(term.split('=')[0], term.split('=')[1].split('|')) for term in alternative.split(' AND ')] for alternative in text.split(' OR ')] if text else []
+
+
+def grid_text(text):
+    """The same side as readable text, when it names an owner."""
+    if not text or not any(slot + '=' in text for slot in (*OWNERS.values(), WELCOME)):
+        return text
+    return ' OR '.join(' AND '.join(f"{slot}={'|'.join(sorted(codes) if slot in OWNERS.values() else codes)}" for slot, codes in row)
+                       for alternative in parse(text) for row in rows_kept(alternative))
+
+
+def rows_kept(alternative):
+    """`grid_rows`, with the code order of every other question left as written."""
+    written = dict(alternative)
+    return [[(slot, codes if slot in OWNERS.values() else written[slot]) for slot, codes in row] for row in grid_rows(alternative)]
+
+
+def compile_side(text, asked):
     sides = []
-    for alternative in text.split(' OR ') if text else []:
+    for alternative in [row for alternative in parse(text) for row in grid_rows(alternative)]:
         terms = []
-        for term in alternative.split(' AND '):
-            slot, codes = term.split('=')
-            if grid and slot == 'EC-01/Common/1/Preference':
-                owner = {'investor': 'EC-01/Common/1', 'working': 'EC-01/Common/2', 'worker_coop': 'EC-01/Common/3', 'public': 'EC-01/Common/4',
-                         'community': 'EC-01/Common/5', 'consumer_coop': 'NEW/owners-customers', 'common': 'NEW/owners-common'}
-                codes = codes.split('|')
-                need(set(codes) <= set(owner), f'the ownership grid has no row for {term}')
-                need(len(codes) == 1, f'write {term} as separate alternatives')
-                slot, codes = owner[codes[0]], 'glad'
+        for slot, codes in alternative:
             need(slot in asked, f'a rule reads {slot}, which cases-3 does not ask')
             question, out = asked[slot], []
-            for code in codes.split('|'):
+            for code in codes:
                 if code in ('agree', 'disagree') and question['mode'] == 'agreement':
                     out += ['a', 'sa'] if code == 'agree' else ['d', 'sd']
-                elif grid and slot in OWNERS and code in GRID:
-                    out += GRID[code]
                 else:
                     out.append(code)
             for code in out:
                 need(code.rstrip('!') in question['ids'], f'a rule reads {slot} = {code}, which is not one of its answers')
-                need(not code.endswith('!') or question['mode'] == 'multi', f'{term}: "!" needs a checklist')
+                need(not code.endswith('!') or question['mode'] == 'multi', f'{slot}: "!" needs a checklist')
             terms.append((slot, set(out)))
         sides.append(terms)
     return sides
 
 
-def separate_boxes(text):
-    """`list=a|b` as two alternatives, for the grid that turns each box into a row."""
-    out = []
-    for alternative in text.split(' OR ') if text else []:
-        rows = ['']
-        for term in alternative.split(' AND '):
-            slot, codes = term.split('=')
-            each = [f'{slot}={c}' for c in codes.split('|')] if slot == 'EC-01/Common/1/Preference' else [term]
-            rows = [(row + ' AND ' if row else '') + t for row in rows for t in each]
-        out += rows
-    return ' OR '.join(out)
-
-
-def change_model(model, grid=False):
-    asked, retired = questions(grid)
+def change_model(model):
+    asked, retired = questions()
     rules = read_rules()
     numbers = {q['slot']: int(n) for n, q in model['engine.q'].items()}
 
@@ -201,8 +206,8 @@ def change_model(model, grid=False):
     for (rule, direct), change in rules.items():
         sides = {}
         if 'positive' in change:
-            texts = [separate_boxes(change[s]) if grid else change[s] for s in ('positive', 'negative')]
-            sides = dict(positive=texts[0], negative=texts[1], expr=[compile_side(t, asked, grid) for t in texts])
+            texts = [change[s] for s in ('positive', 'negative')]
+            sides = dict(positive=grid_text(texts[0]), negative=grid_text(texts[1]), expr=[compile_side(t, asked) for t in texts])
         extra = {field: change[field] for field in ('claim', 'role') if field in change}
         if 'new' in change:
             new = change['new']
@@ -228,6 +233,14 @@ def change_model(model, grid=False):
             final[rule] = {**sides, **extra}
     model['cases3.final'], model['cases3.dedicated'] = final, dedicated
 
+    # Rules that nobody rewrote still read the old agree scale and checklist of owners. W-owners: every one reads the grid.
+    for row in [row for table in tables for row in table.values()] + [row for _, row in model['repair07.direct'].values()]:
+        for side in ('positive', 'negative'):
+            if isinstance(row.get(side), str):
+                row[side] = grid_text(row[side])
+        if 'expr' in row:
+            row['expr'] = [[out for alternative in side for out in grid_rows(alternative)] for side in row['expr']]
+
     # 3. The defining beliefs that "shared beliefs only" can name.
     for profile, rows in model['release.evidence'].items():
         kept = []
@@ -235,7 +248,7 @@ def change_model(model, grid=False):
             now = model['release_rules.updates'].get(rule) or model['rc3.base'].get(rule)
             if final.get(rule, {}).get('role', 'Core') != 'Core' or rule == 'FAS.3':  # 350: rebirth alone is not fascism
                 continue
-            kept.append((rule, *(final[rule]['expr'] if 'expr' in final.get(rule, {}) else (now['expr'] if (rule, False) in rules else (yes, no)))))
+            kept.append((rule, *(final[rule]['expr'] if 'expr' in final.get(rule, {}) else (now['expr'] if (rule, False) in rules else tuple([out for alternative in side for out in grid_rows(alternative)] for side in (yes, no))))))
         model['release.evidence'][profile] = kept
     return model
 
@@ -257,7 +270,6 @@ def every_rule_is_answerable(package, asked):
 
 
 def patch(name, text):
-    sys.path.insert(0, str(HERE))
     from checks import ANY, OLD_VIEW, PATCHES
     if name in OLD_VIEW:
         text = re.sub(r'\ba\.get\(', 'a.old.get(', text)
@@ -274,7 +286,7 @@ def patch(name, text):
     return text
 
 
-def build(out, empty=False, grid=False):
+def build(out, empty=False):
     source = RUNTIME / '_frozen'
     if out.exists():
         shutil.rmtree(out)
@@ -283,7 +295,7 @@ def build(out, empty=False, grid=False):
     if empty:
         (out / 'model.json').write_text(raw, encoding='utf-8')
     else:
-        model = change_model(json.loads(raw, object_hook=decode), grid)
+        model = change_model(json.loads(raw, object_hook=decode))
         (out / 'model.json').write_text(json.dumps(encode(model), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         older = (HERE / 'older.py').read_text(encoding='utf-8')
         (out / 'older.py').write_text('# Copied by scripts/cases-3/build_scorer.py. Edit the original there.\n' + older, encoding='utf-8')
@@ -335,8 +347,6 @@ if __name__ == '__main__':
     options = sys.argv[1:]
     if options[:1] == ['--empty']:
         build(Path(options[1]), empty=True)
-    elif options[:1] == ['--owners-grid']:
-        build(Path(options[1]), grid=True)
     else:
         check = options == ['--check']
         need(check or not options, 'unknown option')

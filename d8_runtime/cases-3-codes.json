@@ -33,7 +33,9 @@
   "PH-05/Clarify/1": null,
   "O5.d/Common/1": null,
   "EN-01/Cases/1": null,
-  "EN-01/Cases/2": null
+  "EN-01/Cases/2": null,
+  "EC-01/Common/1/Preference": null,
+  "EN-02/Common/3/Conditions": null
  },
  "changed": {
   "S2.a/Common/1": {
@@ -972,59 +974,35 @@
    "added": [
     "diplomacy"
    ]
+  },
+  "NEW/recent-crossing": {
+   "card": "W-crossing",
+   "removed": [],
+   "added": [
+    "other"
+   ]
+  },
+  "NEW/ar15": {
+   "card": "W-ar15",
+   "removed": [],
+   "added": [
+    "other"
+   ]
+  },
+  "NEW/districts-pair/a": {
+   "card": "W-rigged",
+   "removed": [],
+   "added": [
+    "no_party"
+   ]
+  },
+  "NEW/districts-pair/b": {
+   "card": "W-rigged",
+   "removed": [],
+   "added": [
+    "no_party"
+   ]
   }
- },
- "pending": {
-  "note": "Codes part 6 would add or replace. Not in `questions` until the card is approved.",
-  "add": {
-   "NEW/districts-pair/a": [
-    "no_party"
-   ],
-   "NEW/districts-pair/b": [
-    "no_party"
-   ],
-   "NEW/recent-crossing": [
-    "other"
-   ],
-   "NEW/ar15": [
-    "other"
-   ]
-  },
-  "replace": {
-   "EC-01/Common/1": [
-    "ban",
-    "allow_not",
-    "allow",
-    "glad"
-   ],
-   "EC-01/Common/2": [
-    "ban",
-    "allow_not",
-    "allow",
-    "glad"
-   ],
-   "EC-01/Common/3": [
-    "ban",
-    "allow_not",
-    "allow",
-    "glad"
-   ],
-   "EC-01/Common/4": [
-    "ban",
-    "allow_not",
-    "allow",
-    "glad"
-   ],
-   "EC-01/Common/5": [
-    "ban",
-    "allow_not",
-    "allow",
-    "glad"
-   ]
-  },
-  "retire": [
-   "EC-01/Common/1/Preference"
-  ]
  },
  "questions": {
   "BE-01/Common/1": {
@@ -2702,13 +2680,12 @@
    "exclusive": []
   },
   "EC-01/Common/1": {
-   "mode": "agreement",
+   "mode": "single",
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "exclusive": []
   },
@@ -2730,64 +2707,43 @@
    ],
    "exclusive": []
   },
-  "EC-01/Common/1/Preference": {
-   "mode": "multi",
-   "ids": [
-    "investor",
-    "working",
-    "worker_coop",
-    "consumer_coop",
-    "public",
-    "community",
-    "common",
-    "other",
-    "none"
-   ],
-   "exclusive": [
-    "none"
-   ]
-  },
   "EC-01/Common/2": {
-   "mode": "agreement",
+   "mode": "single",
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "exclusive": []
   },
   "EC-01/Common/3": {
-   "mode": "agreement",
+   "mode": "single",
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "exclusive": []
   },
   "EC-01/Common/4": {
-   "mode": "agreement",
+   "mode": "single",
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "exclusive": []
   },
   "EC-01/Common/5": {
-   "mode": "agreement",
+   "mode": "single",
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "exclusive": []
   },
@@ -4340,16 +4296,6 @@
    ],
    "exclusive": []
   },
-  "EN-02/Common/3/Conditions": {
-   "mode": "multi",
-   "ids": [
-    "damage",
-    "link",
-    "alternative",
-    "another"
-   ],
-   "exclusive": []
-  },
   "EN-02/Common/3/Preference": {
    "mode": "agreement",
    "ids": [
@@ -5467,7 +5413,8 @@
    "ids": [
     "no",
     "licensed",
-    "same"
+    "same",
+    "other"
    ],
    "exclusive": []
   },
@@ -5544,7 +5491,8 @@
     "d",
     "n",
     "a",
-    "sa"
+    "sa",
+    "no_party"
    ],
    "exclusive": []
   },
@@ -5555,7 +5503,8 @@
     "d",
     "n",
     "a",
-    "sa"
+    "sa",
+    "no_party"
    ],
    "exclusive": []
   },
@@ -5842,6 +5791,26 @@
    ],
    "exclusive": []
   },
+  "NEW/owners-common": {
+   "mode": "single",
+   "ids": [
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
+   ],
+   "exclusive": []
+  },
+  "NEW/owners-customers": {
+   "mode": "single",
+   "ids": [
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
+   ],
+   "exclusive": []
+  },
   "NEW/paid-leave": {
    "mode": "single",
    "ids": [
@@ -5886,7 +5855,8 @@
     "leave",
     "discretion",
     "stay",
-    "route"
+    "route",
+    "other"
    ],
    "exclusive": []
   },

@@ -9,6 +9,8 @@ AGREE, DISAGREE, NEITHER = 'a', 'd', 'n'
 
 # slot -> {new answer: older answer}. An answer that is not listed stands for itself.
 SAME_SLOT = {
+    # W-owners: checks ask only whether the law allows this owner.
+    **{f'EC-01/Common/{n}': {'ban': DISAGREE, 'allow_not': AGREE, 'allow': AGREE, 'glad': AGREE} for n in range(1, 6)},
     'S5a.a/Common/1': {'restricted': 'open'},  # 608: never opposition. Matching limits it to qualified.
     'S5a.b/Common/1': {'hard_to_beat': 'tilted'},  # 610: "a small edge" is known to no check
     'EC-22/Common/1': {'none_needed': None},
