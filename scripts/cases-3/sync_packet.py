@@ -17,6 +17,17 @@ KEEP = ('id', 'part', 'row', 'slot', 'key', 'cls', 'carry', 'codes', 'rev', 'kin
 PARTS = (1, 2, 3, 4, 6, 13)
 
 
+def keep_admin_edits(incoming):
+    """Stop if the review folder does not have a wording that was approved on the admin pages and applied here."""
+    here = json.loads((HERE / 'packet/packet.json').read_text(encoding='utf-8'))
+    mine, theirs = ({c['id']: c for c in packet['cards']} for packet in (here, incoming))
+    text = lambda card: card and [card['proposed'], card.get('pair')]
+    lost = sorted({e['slot'] for e in here.get('admin_edits', []) if text(theirs.get(e['card'])) != text(mine[e['card']])})
+    if lost:
+        raise SystemExit('The review folder would undo wording applied by apply_drafts.py. Bring it up to date first: ' + ', '.join(lost))
+    return here.get('admin_edits', [])
+
+
 def read(folder):
     source = Path(folder)
     raw = {name: (source / name).read_bytes() for name in FILES}
@@ -40,12 +51,14 @@ def read(folder):
         'headings': [{k: h[k] for k in ('old', 'new')} for h in fixes['headings']],
         'when_second': [{k: w[k] for k in ('card', 'slot', 'half', 'setup') if k in w} for w in fixes['when_second']],
     }
+    edits = keep_admin_edits({'cards': cards})
     return {
         'source': {name: hashlib.sha256(data).hexdigest() for name, data in raw.items()},
         'generated': manifest['generated'],
         'decisions': decisions,
         'fixes': fixed,
         'cards': cards,
+        **({'admin_edits': edits} if edits else {}),
     }
 
 
