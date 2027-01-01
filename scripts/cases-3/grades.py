@@ -52,8 +52,8 @@ if __name__ == '__main__':
         old = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
         new, moved, other, count = graded(old['sheets'], ROOT), [], [], 0
         for name, before in old['results'].items():
-            if set(before) != set(new[name]):
-                sys.exit('The profiles are not the same ones')
+            if set(before) - set(new[name]):
+                sys.exit('Some of the profiles are gone')   # new ones, such as issue stances, have no earlier grade to compare
             for p, was in before.items():
                 count += 1
                 now = new[name][p]

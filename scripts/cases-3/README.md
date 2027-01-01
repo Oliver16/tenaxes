@@ -41,6 +41,8 @@ An old answer carries only if the person would be saying the same thing to the s
 | A question that no rule reads | `unscored.json`, with a reason | |
 | What a check lets through | `check-exceptions.json`, with a reason | |
 | How a full match is decided | `settings.json` | |
+| An issue stance: its name, text, beliefs, answers or pair | The proposal files, then `convert_stances.py FOLDER`. See below | `stances.json` |
+| The sentence for a pair that involves a stance | `stance-pairs.json` | |
 
 To give one profile its own version of a shared belief, replace `shared` in that profile with `claim`, `support` and `oppose`. The build stops
 if two profiles hold exactly the same answers in two places, so a second copy cannot creep back. Two beliefs with the same support and a
@@ -67,3 +69,24 @@ without writing, and pytest runs that. They stop the build when:
 7. the catalog loses an “anything but this answer” condition (`A != x`). The catalog lists those answers in `unless`, line by line.
 
 `apply_sentences.py FILE --check` shows what a list of approved sentences would change, and without `--check` writes them where they belong.
+
+# The issue stances
+
+Stances on single issues, in files of their own, so the 82 profiles never read them. `stances.py` holds their rules and checks, and `build_scorer.py` runs it.
+
+```
+python3 scripts/cases-3/convert_stances.py FOLDER   # FOLDER holds stances-1.json and stances-2.json. Writes stances.json
+python3 scripts/cases-3/build_scorer.py             # everything below, with every check
+python3 scripts/cases-3/stances.py                  # each pair, and answers that fully match both if there are any
+```
+
+| Written for you | Read by |
+| --- | --- |
+| `d8_runtime/_cases3/stances.json` | the scorer |
+| `src/lib/d8/cases-3-stances.json` | the results page and the methodology page |
+| `src/lib/d8/cases-3-stance-sources.json` | nothing yet, like the sources of the profiles |
+
+- A stance is graded like a profile that is not a tradition. Its common beliefs never move its grade. A finding has one sentence and no grade.
+- A contradiction is listed only if no answers can fully match both. The build tries every way to support both, and stops if `stance-pairs.json` and the result differ. It also stops if two stances shown as opposites could both match.
+- Only a stance is lowered by a contradiction, never a profile. A pair with a `pair_label` is shown with that label and never “In conflict.”
+- `unscored.json` is about the profiles, so a question that only a stance reads stays in it.
