@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { permanentRedirect } from 'next/navigation'
-import type { Metadata } from 'next'
+import { page } from '@/lib/seo'
 import 'katex/dist/katex.min.css'
 import catalogJson from '@/lib/d8/cases-3-catalog.json'
 import readingsJson from '../d8/readings-cases-3.json'
@@ -10,10 +10,8 @@ import { Eq, M } from './math'
 import { example, type Line } from './example'
 import './methodology.css'
 
-export const metadata: Metadata = {
-  title: 'Methodology — Polyaxis',
-  description: 'The scoring and matching methods behind Polyaxis, with the equations, cutoffs, a worked example and known limits.',
-}
+export const metadata = page('/methodology', 'How our political test works: scoring and matching | Polyaxis',
+  'How Polyaxis turns your answers into 412 positions and matches them with 82 ideologies and traditions: the equations, cutoffs, a worked example and known limits.')
 
 export const dynamic = 'force-dynamic'
 

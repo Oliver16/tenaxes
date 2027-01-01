@@ -1,5 +1,6 @@
+import { page } from '@/lib/seo'
 import InfoPage from '@/components/InfoPage'
-export const metadata = {title:'Terms of use | Polyaxis'}
+export const metadata = page('/terms', 'Terms of use | Polyaxis', 'The terms for using Polyaxis, the political test that maps your beliefs.')
 export default function Terms(){
   return <InfoPage title="Terms of use">
     <p>Use Polyaxis to explore your own political views and compare them with people who choose to share theirs. By using the service you agree to these terms.</p>

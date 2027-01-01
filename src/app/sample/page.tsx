@@ -1,11 +1,8 @@
+import { page } from '@/lib/seo'
 import Link from 'next/link'
 import SampleGenome from './SampleGenome'
 import './sample.css'
-export const metadata = {
-  title:'Sample political profile | Polyaxis',
-  description:'Explore a fictional respondent’s 412 political positions and compare them with 82 profiles.',
-  alternates:{canonical:'/sample'},
-}
+export const metadata = page('/sample', 'Sample political test results | Polyaxis', 'Explore a full set of example results: 412 political positions, the answers that conflict, and how they compare with 82 ideologies and traditions.')
 export default function Sample(){
   return <main className="d8g">
     <div className="wrap d8g-head">

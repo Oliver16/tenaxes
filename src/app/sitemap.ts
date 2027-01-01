@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { PUBLIC_PAGES, SITE } from '@/lib/seo'
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/sample', '/methodology', '/privacy', '/terms', '/contact'].map(path => ({url:'https://polyaxis.org'+path}))
+  return PUBLIC_PAGES.map(path => ({ url: SITE + path }))
 }
