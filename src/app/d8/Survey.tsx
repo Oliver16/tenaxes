@@ -5,11 +5,13 @@ import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
-import { choicesFor, route, type Answer, type Answers, type Route } from '@/lib/d8/bank'
-import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
+import { choicesFor, route, ticked, type Answer, type Answers, type Route } from '@/lib/d8/bank'
+import { GENOME_MAP, genomeMap, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
-import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
-import { newest, drawOrder } from '@/lib/d8/edition'
+import { editsForEdition, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
+import { loadOpenEditions } from '@/lib/d8/cases-3'
+import { plain } from '@/lib/d8/labels'
+import { newest, drawOrder, editionOf, isModular } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Given, Rich } from './GroupedSurveyCard'
 import { splitHelp } from './card-help'
@@ -20,7 +22,6 @@ import {
   sessionEndedText, trueInteractions, writeBackup, writeDeviceCopy,
   type BackupRef, type Blocked, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
 } from './survey-recovery'
-import originalEdits from '@/lib/d8/survey-copy.json'
 
 const AGREEMENT = ['sd', 'd', 'n', 'a', 'sa']
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
@@ -37,7 +38,6 @@ const PACE = 'polyaxis-d8-pace'
 const HISTORY_FINISHED = 'polyaxisD8Finished'
 const blank = (): Draft => ({ edition: newest, orderIndex: drawOrder(), answers: {}, revision: 0 })
 
-const plain = (text: string) => text.split('**').join('')
 const passed = (v: Answer | undefined) => v === 'unsure' || v === 'skip'
 
 /** Number keys reach the first nine answers; the few longer lists go on with letters. */
@@ -94,7 +94,7 @@ function answerLabel(questions: typeof surveyQuestions, slot: string, v: Answer)
   if (v === 'unsure') return 'Not sure'
   if (v === 'skip') return 'Skipped'
   const q = questions[slot]
-  return (Array.isArray(v) ? v : [v]).map(c => q.options[c] ?? c).join(' · ')
+  return (Array.isArray(v) ? v : [v]).map(c => plain(q.options[c] ?? c)).join(' · ')
 }
 
 const SECTION: Record<string, string> = {}
@@ -104,7 +104,7 @@ const SECTIONS = [...GENOME_MAP.map(c => c.name), 'Other questions']
 /** Every answer so far, by section. A section's rows are drawn only once it is opened or a search asks for them. */
 const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised, questions, edition }:
   { questions: typeof surveyQuestions; revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void; edition?: string }) {
-  const revisions = edition === newest ? case2Edits : edition === 'cases-1' ? caseEdits : originalEdits
+  const revisions = editsForEdition(edition)
   const modules = useMemo(() => new Map(r.modules?.flatMap(module => module.slots.map(slot => [slot, module.id] as const))), [r])
   const sections = r.modules?.map(module => [module.id, module.lead] as const) ?? SECTIONS.map(name => [name, name] as const)
   const [find, setFind] = useState('')
@@ -199,7 +199,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
-  const modern = edition === newest
+  const modern = isModular(edition), { selfContained } = editionOf(edition)
   const questions = questionsForEdition(edition)
   const paceKey = PACE + ':' + owner
   const [completed,setCompleted] = useState('')
@@ -282,8 +282,8 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     stored.current = server
     latest.current = clean ? server.answers : merged.answers
     closed.current = server.closed ?? {}
-    if (!clean && server.edition === newest) {
-      const settled = settle({ before: server.answers, next: merged.answers, closed: { ...server.closed, ...shut }, edition: newest, orderIndex: server.orderIndex })
+    if (!clean && isModular(server.edition)) {
+      const settled = settle({ before: server.answers, next: merged.answers, closed: { ...server.closed, ...shut }, edition: server.edition, orderIndex: server.orderIndex })
       latest.current = settled.answers
       closed.current = settled.closed
     }
@@ -327,8 +327,8 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
         setSave('saving')
         const body = JSON.stringify({
           ...stored.current, carried: undefined, answers: sending, version: VERSION,
-          closed: stored.current.edition === newest ? sentClosed : undefined,
-          interactions: stored.current.edition === newest ? sentMarks : undefined,
+          closed: isModular(stored.current.edition) ? sentClosed : undefined,
+          interactions: isModular(stored.current.edition) ? sentMarks : undefined,
         })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
         const res = await timed('/api/d8/progress', {
@@ -394,11 +394,11 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
 
   const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
     const draft = stored.current
-    const routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    const routed = isModular(draft.edition) ? tryRoute(next, draft.edition, draft.orderIndex) : null
     if (routed) {
       const settled = settle({
         before: latest.current, next: reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next),
-        closed: closed.current, edition: newest, orderIndex: draft.orderIndex,
+        closed: closed.current, edition: draft.edition, orderIndex: draft.orderIndex,
       })
       next = settled.answers
       closed.current = settled.closed
@@ -422,9 +422,12 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     let live = true
     setPhase('loading')
     setDeviceCopy(optedIn(owner))
-    const local = readDeviceCopy(owner)
-    setLocalDraft(local)
-    readDraft(owner).then(server => {
+    let local: Draft | null = null
+    loadOpenEditions().then(() => {
+      if (!live) return null
+      setLocalDraft(local = readDeviceCopy(owner))
+      return readDraft(owner)
+    }).then(server => {
       if (!live) return
       if (!server) { setPhase('missing'); return }
       const { draft, found, missing } = readBackups(owner, server)
@@ -501,10 +504,10 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   cursorNow.current = current
   const q = current && screen?.kind === 'single' ? questions[current] : null
   const aid = splitHelp(q?.help, edition, 'slots', current ?? '')
-  const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition)) : []), [r, current, edition, q])
+  const choices = useMemo(() => (r && current && q ? surveyChoices(current, choicesFor(current, r.used, edition), edition) : []), [r, current, edition, q])
   const isScale = !!q && !q.multi && choices.length === 5 && AGREEMENT.every(c => choices.includes(c))
   const rungs = useMemo(() => (q && current && !q.multi && !isScale && !(modern && current === 'S1.b/P87/duty')
-    ? ladder(current, choices) : null), [q, current, choices, isScale, modern])
+    ? ladder(current, choices, edition) : null), [q, current, choices, isScale, modern, edition])
 
   // What the path looked like on arrival, so an edit on this screen can say what it opened or closed.
   const [arrival, setArrival] = useState<{ key?: string; route: Route | null }>({ route: null })
@@ -637,9 +640,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const toggle = useCallback((code: string) => {
     if (!q) return
     setPicked(p => {
-      if (p.includes(code)) return p.filter(c => c !== code)
-      if (q.exclusive.includes(code)) return [code]
-      return [...p.filter(c => !q.exclusive.includes(c)), code]
+      return ticked(q, p, code)
     })
   }, [q])
 
@@ -659,7 +660,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
         body: JSON.stringify({
           ...stored.current, carried: undefined, closed: undefined, version: VERSION, answers: latest.current,
-          interactions: stored.current.edition === newest ? marks.current : undefined,
+          interactions: isModular(stored.current.edition) ? marks.current : undefined,
         }),
       }, SUBMIT_TIMEOUT)
       const refused = res.ok || res.status === 422 ? null : refusal(res.status, await errorText(res))
@@ -802,11 +803,11 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   // Which bands have been answered so far, for the progress map. One band is decided by its own question.
   const map = useMemo(() => {
     const used = r ? r.used : {}
-    return GENOME_MAP.map(c => ({
+    return genomeMap(edition).map(c => ({
       id: c.id, name: c.name,
       bands: c.regions.flatMap(reg => reg.bands.map(b => ({ id: b.id, state: !own(used, b.slot) ? '' : passed(used[b.slot]) ? 'pass' : 'read' }))),
     }))
-  }, [r])
+  }, [r, edition])
 
   const openAnswer = useCallback((slot: string) => {
     if (pendingTimer.current) return
@@ -932,17 +933,17 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   }
 
   const done = Object.keys(r.used).length
-  const homeBand = current ? whereIs(current)?.band : undefined
+  const homeBand = current ? whereIs(current, edition)?.band : undefined
   const flashing = pending !== null && pending === current
   const existing = current ? answers[current] : undefined
   // A ladder whose steps say "Also…" is cumulative: choosing a step takes in the steps before it, back to the base step.
   const steps = rungs ? choices.filter(c => rungs.has(c)) : []
-  const firstAlso = q ? steps.findIndex(c => /^also\b/i.test(q.options[c] ?? '')) : -1
+  const firstAlso = q && !selfContained ? steps.findIndex(c => /^also\b/i.test(q.options[c] ?? '')) : -1
   const stacked = firstAlso > 0
   const chosenAt = typeof existing === 'string' ? steps.indexOf(existing) : -1
   const included = new Set(stacked && chosenAt >= firstAlso ? steps.slice(firstAlso - 1, chosenAt) : [])
   const groupDone = !!screen && screen.slots.every(slot => own(r.used, slot))
-  const topic = current === 'G1.a/Explore/1' ? 'Public transit'
+  const topic = selfContained ? undefined : current === 'G1.a/Explore/1' ? 'Public transit'
     : current === 'G1.a/Common/1' || current === 'G1.a/Repair/education-delivery' ? 'Public schools'
     : undefined
   const firstPartScreen = !!screen?.module && screens[screenIndex - 1]?.module?.part !== screen.module.part
@@ -1065,7 +1066,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
               <p>{firstModuleScreen ? screen.module?.lead : screen.module?.chapter}</p>
               {tick}
             </div>
-            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} used={r.used}
+            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} edition={edition} used={r.used}
               disabled={!!blocked || submitting} onAnswer={(values, interaction) => {
                 if (blocked || submitting || performance.now() < openAt.current) return
                 setCursor(current)

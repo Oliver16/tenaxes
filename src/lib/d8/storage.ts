@@ -4,7 +4,7 @@ import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase-server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { privateResultId } from '../results/access-policy'
-import { newest, validPresentation, type Presentation, type Carry, type Interactions } from './edition'
+import { isModular, validPresentation, type Presentation, type Carry, type Interactions } from './edition'
 import type { Answers } from './bank'
 import type { Closed } from './closed'
 
@@ -15,7 +15,7 @@ function pack(answers: Answers, edition?: string, presentation: Presentation = {
   const { orderIndex, interactions } = presentation
   if (!validPresentation(edition, orderIndex, interactions)) throw Error('Unsupported survey presentation')
   if (!edition) return answers
-  if (edition !== newest) return { ...answers, __wording: edition }
+  if (!isModular(edition)) return { ...answers, __wording: edition }
   const closed = presentation.closed && Object.keys(presentation.closed).length ? presentation.closed : undefined
   return { ...answers, __wording: edition, __order: orderIndex, __actions: interactions, __carried: presentation.carried, __closed: closed }
 }
@@ -206,7 +206,7 @@ export async function saveProgress(answers: Answers, expectedRevision: number, e
   if (expectedRevision) query = edition
     ? query.eq('answers->>__wording', edition)
     : query.is('answers->>__wording', null)
-  if (expectedRevision && edition === newest)
+  if (expectedRevision && isModular(edition))
     query = query.eq('answers->>__order', String(presentation?.orderIndex))
   const { data, error } = await query.select(progressFields)
   if (error?.code === '23505') return null

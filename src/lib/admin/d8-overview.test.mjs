@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
-import { aggregate, summarizeSessions } from './d8-overview.ts'
+import { adminEditions } from './d8-editions.ts'
+import { aggregate, editions, summarizeSessions } from './d8-overview.ts'
 
 const now = Date.parse('2027-01-15T15:00Z')
 const current = '2027-01-15'
@@ -51,4 +52,11 @@ test('reject mixed editions and incomplete records without exposing individual a
   assert.deepEqual(counts.trend, [{ date: current, results: 1 }])
   assert.equal(counts.draftStages[0].count, 1)
   assert.ok(!('answers' in report))
+})
+
+test('the dashboard offers every registered edition, newest first', () => {
+  assert.deepEqual(adminEditions, [
+    { id: 'cases-2', label: 'Module edition' }, { id: 'cases-1', label: 'Earlier case edition' }, { id: 'original', label: 'Original edition' },
+  ])
+  assert.deepEqual(editions, ['cases-2', 'cases-1', 'original'])
 })

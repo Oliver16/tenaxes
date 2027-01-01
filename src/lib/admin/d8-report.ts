@@ -1,19 +1,21 @@
 import 'server-only'
-import { visiblePositions, VISIBLE_IDS } from '@/app/d8/genome-model'
-import readings from '@/app/d8/genome-readings.json'
-import { applicationPrompts } from '@/app/d8/application-prompts'
-import { applicationTopics } from '@/app/d8/application-readings'
-import cards from '@/app/d8/survey-cards.json'
+import { visiblePositions } from '@/app/d8/genome-model'
+import { readingsFor } from '@/app/d8/readings'
+import { promptsForEdition } from '@/app/d8/application-prompts'
+import { noteTopicsFor } from '@/app/d8/application-readings'
+import { pairsFor } from '@/app/d8/survey-path'
 import { presentProfiles } from '@/app/d8/profile-presentation'
 import { route, type Answer, type Answers, type Question } from '@/lib/d8/bank'
-import catalog from '@/lib/d8/catalog.json'
+import { editionOf } from '@/lib/d8/edition'
+import { catalogFor } from '@/lib/d8/catalogs'
 import taxonomy from '@/lib/d8/taxonomy.json'
-import { newest } from '@/lib/d8/edition'
+import { withPlainLabels } from '@/lib/d8/labels'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 
 const grades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
 type Grade = typeof grades[number]
-type GradeCounts = Record<Grade, number>
+/** `conflict` is only ever a displayed grade, and only in an edition that compares profiles with each other. */
+type GradeCounts = Record<Grade, number> & { conflict?: number }
 type Counts = { eligible: number; exposed: number; answered: number; skip: number; unsure: number; carried: number }
 export type QuestionReport = Counts & {
   id: string; stem: string; lead: string | null; topic: string; multi: boolean
@@ -29,6 +31,10 @@ export type ProfileReport = {
   id: string; name: string; raw: GradeCounts; displayed: GradeCounts; changed: number
   transitions: Record<Grade, GradeCounts>; flags: Record<string, number>
 }
+/** An issue stance is graded like a profile. A finding only shows or does not. Both count only results that were scored for them, so one
+ * saved before there were any is left out. */
+export type StanceReport = ProfileReport & { scored: number }
+export type FindingReport = { id: string; name: string; scored: number; shown: number; unanswered: number }
 export type ConflictReport = {
   left: string; right: string; kind: string; n: number; count: number; note: string; flags: Record<string, number>
 }
@@ -36,37 +42,38 @@ export type AgreementReport = { left: string; right: string; n: number; agreemen
 export type DiscriminationReport = { id: string; n: number; spread: number | null; association: number | null; peers: number }
 export type RedundancyReport = { left: string; right: string; n: number; association: number | null }
 export type Report = {
-  total: number; questions: QuestionReport[]; topics: TopicReport[]; bands: BandReport[]; profiles: ProfileReport[]; conflicts: ConflictReport[]
+  total: number; questions: QuestionReport[]; topics: TopicReport[]; bands: BandReport[]; profiles: ProfileReport[]; stances: StanceReport[]; findings: FindingReport[]; conflicts: ConflictReport[]
   measurement: { minimumSample: number; agreement: AgreementReport[]; discrimination: DiscriminationReport[]; redundancy: RedundancyReport[] }
 }
 
 const minimumSample = 30
 const counts = (): Counts => ({ eligible: 0, exposed: 0, answered: 0, skip: 0, unsure: 0, carried: 0 })
-const gradeCounts = () => Object.fromEntries(grades.map(grade => [grade, 0])) as GradeCounts
+const gradeCounts = (): GradeCounts => ({ full: 0, qualified: 0, scoped: 0, shared: 0, hidden: 0, missing: 0 })
+const displayedCounts = (edition?: string): GradeCounts => {
+  const { full, qualified, ...rest } = gradeCounts()
+  return { full, qualified, ...(editionOf(edition).matching === 'none' ? {} : { conflict: 0 }), ...rest }
+}
 const gradeOf = (value: unknown): Grade => grades.find(grade => value === grade) ?? 'missing'
 const substantive = (answer: Answer | undefined): answer is Answer => answer !== undefined && answer !== 'skip' && answer !== 'unsure'
 const choices = (answer: Answer): string[] => Array.isArray(answer) ? answer : [answer]
 
-type Reading = { t: string; g: string; slot: string; k: 'o' | 'c'; lo?: string; hi?: string
-  map?: Record<string, number | null>; codes?: string[]; ex?: string[]; multi?: number; host?: string }
-const byBand = readings.bands as Record<string, Reading>
-const topics = readings.groups as Record<string, { name: string }>
-const slotBand = readings.slots as unknown as Record<string, [string | null, string]>
-const topicForSlot = { ...taxonomy.home, ...applicationTopics } as Record<string, string>
-export function topicFor(slot: string) {
-  const band = slotBand[slot]?.[0]
-  return (band && byBand[band]?.g) || topicForSlot[slot] || 'other'
+const home: Record<string, string> = taxonomy.home
+export function topicFor(slot: string, edition?: string) {
+  const { slots, bands } = readingsFor(edition)
+  const band = slots[slot]?.[0]
+  return (band && bands[band]?.g) || noteTopicsFor(edition)[slot] || home[slot] || 'other'
 }
 
-function questionReport(q: Question): QuestionReport {
+function questionReport(q: Question, edition?: string): QuestionReport {
   return {
-    id: q.slot, stem: q.stem, lead: q.lead, topic: topicFor(q.slot), multi: q.multi, ...counts(),
+    id: q.slot, stem: q.stem, lead: q.lead, topic: topicFor(q.slot, edition), multi: q.multi, ...counts(),
     options: q.ids.map(id => ({ id, label: q.options[id], count: 0 })),
   }
 }
 
 function bandReport(id: string, bank: Record<string, Question>, edition?: string): BandReport {
-  const { t: name, g: topic, slot, k, lo, hi, map, codes, ex, multi } = byBand[id]
+  const readings = readingsFor(edition)
+  const { t: name, g: topic, slot, k, lo, hi, map, ex, multi } = readings.bands[id]
   const q = bank[slot]
   let positions: BandReport['positions'] = []
   if (q && k === 'o') {
@@ -82,7 +89,7 @@ function bandReport(id: string, bank: Record<string, Question>, edition?: string
       value, label: (value === -100 ? lo : value === 100 ? hi : undefined) ?? labels.join(' / '), count: 0,
     }))
   } else if (q) {
-    const valid = edition === newest && slot === 'EC-02/D08b/title' ? [...(codes ?? []), 'working', 'private'] : codes ?? []
+    const valid = readings.codes(readings.bands[id])
     positions = q.ids.filter(code => valid.includes(code) && !ex?.includes(code)).map(code => ({
       value: code, label: q.options[code], count: 0,
     }))
@@ -95,6 +102,7 @@ function bandReport(id: string, bank: Record<string, Question>, edition?: string
 
 type Conflict = { row: ConflictReport; rules: { left: string[]; right: string[] }[] }
 function conflictPairs(bank: Record<string, Question>, edition?: string) {
+  const readings = readingsFor(edition)
   const pairs = new Map<string, Conflict>()
   function include(kind: string, left: string, right: string, l: string[], r: string[], note: string) {
     if (!Object.hasOwn(bank, left) || !Object.hasOwn(bank, right)) return
@@ -111,8 +119,7 @@ function conflictPairs(bank: Record<string, Question>, edition?: string) {
   for (const c of readings.cases) {
     for (const [l, r] of c.flags) include('principle and case', c.p, c.c, [l], [r], c.note)
   }
-  const prompts = edition === newest ? [...readings.prompts, ...applicationPrompts] : readings.prompts
-  for (const prompt of prompts) include(prompt.kind, prompt.l, prompt.r, prompt.lc, prompt.rc, prompt.note)
+  for (const prompt of [...readings.prompts, ...promptsForEdition(edition)]) include(prompt.kind, prompt.l, prompt.r, prompt.lc, prompt.rc, prompt.note)
   return [...pairs.values()]
 }
 
@@ -181,17 +188,24 @@ function spread(n: number, byOption: readonly number[], multi: boolean) {
 }
 
 export function createReport(edition: string | undefined) {
-  const bank = questionsForEdition(edition)
-  const questionRows = new Map(Object.values(bank).map(q => [q.slot, questionReport(q)]))
+  const readings = readingsFor(edition)
+  const bank = withPlainLabels(questionsForEdition(edition))
+  const questionRows = new Map(Object.values(bank).map(q => [q.slot, questionReport(q, edition)]))
   const topicRows = new Map([...new Set([...questionRows.values()].map(q => q.topic))].map(id => [
-    id, { id, name: topics[id]?.name ?? 'Other topics', respondents: 0, ...counts() } satisfies TopicReport,
+    id, { id, name: readings.groups[id]?.name ?? 'Other topics', respondents: 0, ...counts() } satisfies TopicReport,
   ]))
-  const bandRows = VISIBLE_IDS.map(id => bandReport(id, bank, edition))
-  const profileRows: ProfileReport[] = Object.entries(catalog.names).map(([id, name]) => ({
-    id, name, raw: gradeCounts(), displayed: gradeCounts(), changed: 0,
-    transitions: Object.fromEntries(grades.map(grade => [grade, gradeCounts()])) as Record<Grade, GradeCounts>,
+  const bandRows = readings.ids.map(id => bandReport(id, bank, edition))
+  const catalog = catalogFor(edition), kinds = { ...readings.kinds, ...catalog.stances?.kinds }
+  const gradeRow = ([id, name]: [string, string]): ProfileReport => ({
+    id, name, raw: gradeCounts(), displayed: displayedCounts(edition), changed: 0,
+    transitions: Object.fromEntries(grades.map(grade => [grade, displayedCounts(edition)])) as Record<Grade, GradeCounts>,
     flags: { review: 0, conflicts: 0, direct: 0, weak: 0, paired: 0, missing: 0, boundary: 0, publishable: 0 },
-  }))
+  })
+  const profileRows = Object.entries(catalog.names).map(gradeRow)
+  const stated = Object.entries(catalog.stances?.names ?? {}), isFinding = ([id]: [string, string]) => kinds[id] === 'Specific finding'
+  const stanceRows: StanceReport[] = stated.filter(row => !isFinding(row)).map(row => ({ ...gradeRow(row), scored: 0 }))
+  const findingRows: FindingReport[] = (catalog.stances ? [...Object.entries(catalog.names), ...stated] : []).filter(isFinding)
+    .map(([id, name]) => ({ id, name, scored: 0, shown: 0, unanswered: 0 }))
   const conflicts = conflictPairs(bank, edition)
   const byTopic = Map.groupBy(Object.values(bank).filter(q => !q.multi), q => questionRows.get(q.slot)!.topic)
   const tables = new Map<string, Contingency>()
@@ -205,7 +219,7 @@ export function createReport(edition: string | undefined) {
     group.flatMap((q, i) => group.slice(i + 1).map(peer => tableFor(q.slot, peer.slot))))
   const candidatePairs = conflicts.filter(({ row }) => row.kind === 'paired cases')
     .map(({ row }) => [row.left, row.right])
-  if (edition === newest) candidatePairs.push(...cards.pairs.map(pair => pair.slots))
+  candidatePairs.push(...pairsFor(edition).map(pair => pair.slots))
   const matched = [...new Set(candidatePairs.filter(([left, right]) => {
     const q = bank[left], peer = bank[right]
     return q && peer && !q.multi && !peer.multi && q.ids.length === peer.ids.length &&
@@ -283,13 +297,23 @@ export function createReport(edition: string | undefined) {
     }
 
     const displayed = presentProfiles(answers, scores, edition)
-    for (const row of profileRows) {
+    for (const row of findingRows) {
+      const raw = scores[row.id] as { observed?: unknown } | undefined
+      if (!raw) continue
+      row.scored++
+      if (gradeOf((displayed[row.id] as { grade?: unknown } | undefined)?.grade) === 'scoped') row.shown++
+      else if (raw.observed === 0) row.unanswered++
+    }
+    const held = stanceRows.filter(row => Object.hasOwn(scores, row.id))
+    for (const row of held) row.scored++
+    for (const row of [...profileRows, ...held]) {
       const raw = scores[row.id] as Record<string, unknown> | undefined
       const from = gradeOf(raw?.grade)
-      const to = gradeOf((displayed[row.id] as { grade?: unknown } | undefined)?.grade)
+      const shown = (displayed[row.id] as { grade?: unknown } | undefined)?.grade
+      const to = shown === 'conflict' && row.displayed.conflict !== undefined ? shown : gradeOf(shown)
       row.raw[from]++
-      row.displayed[to]++
-      row.transitions[from][to]++
+      row.displayed[to]! += 1
+      row.transitions[from][to]! += 1
       if (from !== to) row.changed++
       if (!raw) continue
       for (const flag of ['review', 'conflicts', 'direct', 'weak', 'paired', 'missing', 'publishable']) {
@@ -339,7 +363,7 @@ export function createReport(edition: string | undefined) {
     }
     const report = {
       total, questions: [...questionRows.values()], topics: [...topicRows.values()], bands: bandRows,
-      profiles: profileRows, conflicts: conflicts.map(({ row }) => row),
+      profiles: profileRows, stances: stanceRows, findings: findingRows, conflicts: conflicts.map(({ row }) => row),
       measurement: {
         minimumSample, agreement: matched.map(pair => agreement(pair, bank)), redundancy: relations,
         discrimination: [...diagnostics].map(([id, { n, byOption }]) => ({

@@ -2,12 +2,13 @@ import http.client
 from http.server import HTTPServer
 import json
 from pathlib import Path
+import re
 import threading
 import unittest
 from unittest.mock import patch
 
 from api.d8_score import handler
-from . import VERSION, score, validate
+from . import EDITIONS, VERSION, is_modular, score, validate
 
 
 class SavedScoreTests(unittest.TestCase):
@@ -109,6 +110,31 @@ class SavedScoreTests(unittest.TestCase):
         self.assertEqual(score(answers | {'P7a': 'sa', 'P7b': 'd'})['AUTH.CIV']['grade'], 'hidden')
 
 
+class EditionListTests(unittest.TestCase):
+    def test_the_site_and_the_scorer_know_the_same_editions(self):
+        source = (Path(__file__).parents[1] / 'src/lib/d8/editions.ts').read_text(encoding='utf-8')
+        listed = re.search(r'export const editions = \{(.*?)\}', source, re.S).group(1)
+        names = {entry.split(':')[0].strip().strip("'") for entry in listed.split(',') if entry.strip()}
+        self.assertEqual(names, EDITIONS | {'original'})
+        self.assertEqual({name for name in EDITIONS if is_modular(name)}, {'cases-2', 'cases-3'})
+        self.assertFalse(is_modular(None))
+        for unknown in ('original', 'cases-9', ['cases-2']):
+            with self.assertRaises(ValueError):
+                is_modular(unknown)
+
+
+class Cases3RegistryTests(unittest.TestCase):
+    def test_cases_3_answers_are_checked_and_scored_by_their_own_rules(self):
+        good = {'NEW/tax-base': 'flat', 'EC-06/Common/1': ['1', '3'], 'EC-01/Common/1': 'ban'}
+        validate(good, 'cases-3')
+        for bad in ({'EC-16/Common/1': '2'}, {'EC-06/Common/1': ['1', '2']}, {'EC-01/Common/1': 'a'}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate(bad, 'cases-3')
+        from .cases3 import score as alone
+        self.assertEqual(score(good, 'cases-3'), alone(good))
+        self.assertEqual(len(score(good, 'cases-3')), 83 + 68)   # the profiles, the issue stances and the personal beliefs
+
+
 class ScorerHttpTests(unittest.TestCase):
     def test_edition_and_order_are_validated_at_the_http_boundary(self):
         secret = 'internal-test-secret-with-at-least-thirty-two-characters'
@@ -142,7 +168,7 @@ class ScorerHttpTests(unittest.TestCase):
                 self.assertEqual(post(new)[0], 400)
                 self.assertEqual(post({**old, 'orderIndex': 0})[0], 400)
                 self.assertEqual(post({**new, 'edition': 'cases-1'})[0], 400)
-                self.assertEqual(post({**new, 'edition': 'cases-3'})[0], 409)
+                self.assertEqual(post({**new, 'edition': 'cases-9'})[0], 409)
                 self.assertEqual(post({**new, 'version': '0'})[0], 409)
                 self.assertEqual(post(old, token='wrong')[0], 403)
         finally:

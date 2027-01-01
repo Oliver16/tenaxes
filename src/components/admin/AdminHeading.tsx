@@ -4,6 +4,8 @@ const pages = [
   ['Analytics', '/admin', 'Survey analytics'],
   ['Users', '/admin/users', 'User management'],
   ['Questions', '/admin/questions', 'Question management'],
+  ['Profiles', '/admin/profiles', 'Profiles'],
+  ['Drafts', '/admin/drafts', 'Drafts'],
 ] as const
 export function AdminHeading({ active }: { active: (typeof pages)[number][0] }) {
   return (

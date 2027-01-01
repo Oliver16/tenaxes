@@ -1,24 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { pendingAnswers } from '@/lib/d8/pending'
-import { newest } from '@/lib/d8/edition'
+import { isLoaded, loadEdition } from '@/lib/d8/cases-3'
+import { hasUpdate, newest } from '@/lib/d8/edition'
 import { prepareUpdate } from '@/lib/d8/patch'
 import { type Answers } from '@/lib/d8/bank'
 import { updateTime } from './update-time'
 
-function previewUpdate(previous: Answers, sourceEdition?:string) {
+function previewUpdate(previous: Answers, sourceEdition?: string, sourceOrder?: number) {
   try {
-    return prepareUpdate(previous, sourceEdition, 0)
+    return prepareUpdate(previous, sourceEdition, 0, sourceOrder)
   } catch {
     return null
   }
 }
 
-export default function EditCopy({ id, owner, sourceEdition, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string }) {
+export default function EditCopy({ id, owner, sourceEdition, sourceOrder, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string; sourceOrder?: number }) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
-  const plan = sourceEdition !== newest ? previewUpdate(previous, sourceEdition) : null
+  const updatable = hasUpdate(sourceEdition)
+  const [ready, setReady] = useState(() => isLoaded(newest))
+  useEffect(() => {
+    if (updatable && !ready) loadEdition(newest).then(() => setReady(true), () => setProblem('We couldn’t load the latest survey. Reload this page to see your update.'))
+  }, [updatable, ready])
+  const plan = updatable && ready ? previewUpdate(previous, sourceEdition, sourceOrder) : null
   async function copy(update = false) {
     if (busy) return
     setBusy(true)
@@ -50,7 +56,7 @@ export default function EditCopy({ id, owner, sourceEdition, previous }: { previ
       <p>This update takes you directly to the latest edition. Your earlier answers carry over wherever the question still means the same thing. You’ll answer only the questions that are new or have changed, which should take {updateTime(plan)}. Your choices may open follow-ups, and we’ll reuse your saved answers to those where we can. You can pause and return to your draft. Your old result and its links will stay unchanged.</p>
       <button className="d8g-btn my-3" type="button" disabled={busy} onClick={() => copy(true)}>{busy ? 'Preparing…' : 'Take the update'}</button>
     </details>}
-    {!plan && sourceEdition !== newest && <p role="alert">We couldn’t verify the saved question path. Your original is intact. Contact help@polyaxis.org before starting over.</p>}
+    {!plan && updatable && ready && <p role="alert">We couldn’t verify the saved question path. Your original is intact. Contact help@polyaxis.org before starting over.</p>}
     <details className="d8g-act">
     <summary>Edit a copy</summary>
     <p>Start a new {owner === 'guest' ? 'guest' : 'account'} draft with your previous answers and the same question edition. You can review the rewritten questions first. Changing an answer can open or close follow-ups. Submitting creates a separate result. Your original and its links stay unchanged.</p>

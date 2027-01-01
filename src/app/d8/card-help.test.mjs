@@ -38,3 +38,17 @@ test('no displayed help line that says to assume something is left unmarked', ()
     .filter(q => /\bassum(e|ing)\b/i.test(q.help ?? '') && !inGrid.has(q.slot) && !marked.slots[q.slot])
   assert.deepEqual(unmarked.map(q => q.slot), [])
 })
+
+test('each marked fact of cases-3 opens or ends its help line word for word, and nothing is lost', async () => {
+  const load = async path => { const m = await import(path); return m.splitHelp || m.assumptions ? m : m.default }
+  const { assumptions, bank, cards } = await load('../../lib/d8/cases-3-survey.ts')
+  const row = Object.fromEntries(cards.grids.flatMap(g => g.rows.map(r => [r.slot, r])))
+  assert.ok(Object.keys(assumptions.slots).length)
+  for (const [slot, fact] of Object.entries(assumptions.slots)) {
+    const help = row[slot] ? row[slot].help : bank.questions[slot].help, parts = splitHelp(help, 'cases-3', 'slots', slot)
+    assert.equal(parts.given, fact, slot)
+    assert.ok([fact + ' ' + parts.help, parts.help + ' ' + fact].some(text => text.trim() === help), slot)
+  }
+  const unmarked = Object.values(bank.questions).filter(q => /\bAssume\b/.test(q.help ?? '') && !assumptions.slots[q.slot])
+  assert.deepEqual(unmarked.map(q => q.slot), [])
+})

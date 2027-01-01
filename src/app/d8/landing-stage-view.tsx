@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
+import { BANDS, SUBJECTS } from '@/lib/d8/bands'
 import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
 import { contact, draw, FEW, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
 import { CAPTIONS, Formats } from './landing-formats'
@@ -231,7 +232,7 @@ export default function LandingStage() {
         <div ref={scene(0)} className="scene hero">
           <div className="h-text">
             <h1>Your worldview has a fingerprint.</h1>
-            <p>Polyaxis is an in-depth political test that reads 412 separate beliefs and draws every one of them. The result is your belief genome.</p>
+            <p>Polyaxis is an in-depth political test that reads {BANDS} separate beliefs and draws every one of them. The result is your belief genome.</p>
             <div className="acts">
               <Link className="cta" href="/d8/survey" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Start the survey</Link>
               <Link className="more" href="/methodology" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Read the methodology</Link>
@@ -267,7 +268,7 @@ export default function LandingStage() {
 
         <div ref={scene(2)} className="scene versus new">
           <div className="v-text">
-            <h2>Polyaxis gives you 412.</h2>
+            <h2>Polyaxis gives you {BANDS}.</h2>
             <p>One band for each belief, and no belief is averaged with another. This is a belief genome.</p>
           </div>
           <div ref={slot(1)} className="slot" />
@@ -276,7 +277,7 @@ export default function LandingStage() {
 
         <div ref={scene(3)} className="scene map">
           <div className="m-text">
-            <h2>Your worldview has 18 chromosomes.</h2>
+            <h2>Your worldview has {SUBJECTS} chromosomes.</h2>
             <div>
               <p>Each chromosome is a subject, divided into regions. Each band is one belief, recorded as a trait. The order is the same for everyone, so you can hold your genome up against anyone else&rsquo;s.</p>
               <ul className="key">

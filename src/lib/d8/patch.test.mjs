@@ -1,11 +1,16 @@
-import { test } from 'node:test'
+import { mock, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-import { askAgain, latestEdition, prepareUpdate, slotsToAskAgain } from './patch.ts'
-import { route, order, retiredCases2Slots } from './bank.ts'
-import { case2Questions, caseQuestions, surveyQuestions } from './survey-questions.ts'
-import { topics } from '../../app/d8/profile-context.ts'
-import { readPerson } from '../../app/d8/genome-model.ts'
+
+// The move to cases-2, whichever edition is current. cases-3-join.test.mjs has the move to cases-3.
+const load = async path => { const m = await import(path); return m.default && Object.keys(m).filter(k => k !== 'module.exports').length === 1 ? m.default : m }
+const { editions } = await load('./editions.ts')
+mock.module(new URL('./editions.ts', import.meta.url), { namedExports: { editions, newest: 'cases-2' } })
+const { askAgain, latestEdition, prepareUpdate, slotsToAskAgain } = await load('./patch.ts')
+const { route, order, retiredCases2Slots } = await load('./bank.ts')
+const { case2Questions, caseQuestions, surveyQuestions } = await load('./survey-questions.ts')
+const { topics } = await load('../../app/d8/profile-context.ts')
+const { readPerson } = await load('../../app/d8/genome-model.ts')
 
 const require = createRequire(import.meta.url)
 const { answers } = require('../../app/sample/example.json')

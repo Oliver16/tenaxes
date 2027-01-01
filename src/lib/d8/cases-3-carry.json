@@ -1,0 +1,2077 @@
+{
+ "original": {
+  "ask": [
+   "EC-01/Common/1",
+   "EC-01/Common/2",
+   "EC-01/Common/3",
+   "EC-01/Common/4",
+   "EC-01/Common/5",
+   "EC-01/Common/1/Detail",
+   "EC-01/Common/6",
+   "EC-01/Explore/1",
+   "EC-02/Cases/1",
+   "EC-02/Cases/2",
+   "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
+   "EC-02/D08b/title",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
+   "EC-03/Common/1/Conditions",
+   "EC-03/Common/2/Conditions",
+   "EC-03/D07e/communes",
+   "EC-04/Common/1",
+   "EC-04/Clarify/1",
+   "EC-04/D07b/main-recipient",
+   "EC-05/Common/1",
+   "EC-05/Repair/market-power-limit",
+   "EC-05/Repair/lawful-concentration",
+   "EC-06/07/rent",
+   "EC-06/D07e/exclusive",
+   "EC-06/D08b/value",
+   "EC-07/D07b/main-reason",
+   "EC-08/Common/1",
+   "EC-08/Common/2",
+   "EC-08/Common/3",
+   "EC-09/Clarify/1",
+   "EC-09/Clarify/2",
+   "EC-09/Repair/need-endpoint-scope",
+   "EC-09/D07b/main-basis",
+   "EC-10/Common/3",
+   "EC-10/Common/1/Detail",
+   "EC-10/D07e/strike",
+   "EC-10/D07g/priority",
+   "EC-11/Clarify/1",
+   "EC-11/D07b/main-guarantor",
+   "EC-13/Clarify/1",
+   "EC-13/Clarify/1/Conditions",
+   "EC-13/D07g/proprietors",
+   "EC-15/Common/1",
+   "EC-15/Common/1/Preference",
+   "EC-15/Common/3",
+   "EC-15/Common/3/Preference",
+   "EC-15/Clarify/1",
+   "EC-15/Clarify/2",
+   "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
+   "EC-18/Common/1",
+   "EC-19/Common/2",
+   "EC-19/Clarify/1",
+   "EC-21/Common/1",
+   "EC-24/Common/1",
+   "EC-24/Clarify/1",
+   "EC-24/D07b/main-route",
+   "EN-01/Common/1",
+   "EN-01/Clarify/1",
+   "EN-01/Explore/1",
+   "EN-01/Common/1/Conditions",
+   "EN-01/Explore/1/Conditions",
+   "EN-01/D07/general-cost",
+   "EN-02/Common/2",
+   "EN-02/Common/2/Preference",
+   "EN-02/Common/3/Preference",
+   "EN-02/Explore/1",
+   "EN-03/Common/1",
+   "EN-03/Common/2",
+   "EN-03/Repair/species-standing",
+   "EN-04/D07/vital-needs",
+   "EN-05/D07g/places",
+   "EN-07.D/Explore/1",
+   "EN-07.N/Common/1",
+   "EN-07.N/Explore/1",
+   "EN-08/Common/1",
+   "EN-08/Clarify/1",
+   "EN-09/Common/2",
+   "EN-09/D07/production-limit",
+   "EN-09/D08/habitat",
+   "EN-09/D08/prosperity",
+   "EN-11/Cases/1",
+   "EN-11/Cases/2",
+   "EN-11/Explore/1",
+   "EN-12/Common/2/Conditions",
+   "EN-12/Repair/sunlight-reflection-research",
+   "EN-12/Repair/sunlight-reflection-trials",
+   "EN-12/D07/sunlight-reflection-use",
+   "EN-12/D07j/phaseout",
+   "PH-01/Clarify/1",
+   "PH-02/Clarify/1",
+   "PH-03/Common/1",
+   "PH-03/Common/2",
+   "PH-03/Cases/1",
+   "PH-03/Cases/2",
+   "PH-03/Clarify/1",
+   "PH-03/D07g/continuity",
+   "PH-05/Common/1",
+   "PH-05/Common/2",
+   "PH-06/Common/1",
+   "PH-06/Clarify/1",
+   "PH-07/Common/1",
+   "PH-07/Repair/family",
+   "PH-07/D07k/continuity",
+   "PH-08/Common/2",
+   "BE-01/Common/1",
+   "BE-01/Common/2",
+   "BE-01/D07h/unchosen",
+   "BE-01/D08/identity",
+   "BE-03/Common/1",
+   "BE-03/Cases/1",
+   "BE-03/Cases/2",
+   "BE-03/Clarify/1",
+   "BE-04/Common/2",
+   "BE-04/Clarify/1",
+   "BE-06/Explore/1",
+   "BE-06/Common/1/Conditions",
+   "BE-06/Explore/1/Conditions",
+   "BE-06/D07b/every-nation",
+   "BE-06/D07k/own-nation",
+   "BE-08/Common/1",
+   "BE-09/Common/2/Preference",
+   "BE-09/Common/2/Conditions",
+   "BE-09/Clarify/1",
+   "BE-09/Clarify/2",
+   "BE-10/Common/1",
+   "BE-11/Common/1",
+   "BE-11/Common/2",
+   "BE-11/Clarify/1",
+   "BE-11/Clarify/1/Detail",
+   "BE-11/Common/1/Conditions",
+   "BE-11/Repair/PermanentResidence",
+   "BE-11/D07b/without-status",
+   "BE-12/Common/1",
+   "BE-12/D07g/return",
+   "BE-13/Common/1",
+   "BE-13/Common/2",
+   "BE-13/Common/4",
+   "BE-14/Clarify/1",
+   "BE-14/Explore/1",
+   "BE-14/D07b/culture",
+   "BE-14/D07g/inheritance",
+   "BE-15/D07e/rights",
+   "BE-17/D08b/membership",
+   "BE-18/D08/threat",
+   "C3a.a/Explore/1",
+   "C3a.c/Common/1",
+   "C3a.c/D07e/christian",
+   "C3b.a/Common/2",
+   "C3b.a/Clarify/1",
+   "C4a.c/Common/1/Conditions",
+   "C4a.c/Clarify/1/Conditions",
+   "C4b.a/Common/1",
+   "C4b.a/Cases/1",
+   "C4b.a/Cases/2",
+   "C4b.a/Common/1/Conditions",
+   "C8.a/Common/1",
+   "C8.a/Explore/1",
+   "C8.a/Common/1/Conditions",
+   "C8.a/Explore/1/Conditions",
+   "C8.b/Clarify/1",
+   "C8.b/D07b/rebirth",
+   "C8.c/Explore/1",
+   "CU-01/Common/1",
+   "CU-01/Clarify/1",
+   "CU-01/Explore/1",
+   "CU-01/D07h/presumption",
+   "CU-02/Common/1",
+   "CU-03/Common/1/Status",
+   "CU-04/Clarify/1",
+   "CU-04/D07b/varied-families",
+   "CU-04/D07e/marriage",
+   "CU-04/D07k/public-reasons",
+   "CU-05/Common/1",
+   "CU-06/Repair/Example",
+   "CU-08/Common/1",
+   "CU-08/Repair/Origin",
+   "CU-09/Repair/Family",
+   "CU-09/Repair/Charity",
+   "CU-09/Repair/Government",
+   "CU-09/Repair/Savings",
+   "CU-09/D07b/subsidiarity",
+   "CU-10/Common/1",
+   "CU-10/Repair/PrivateDuty",
+   "CU-11/Common/1",
+   "O5.a/Cases/1",
+   "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
+   "O5.d/Repair/accountability",
+   "SO-03/Clarify/1",
+   "SO-04/Common/3",
+   "SO-04/Explore/1",
+   "SO-04/Common/1/Preference",
+   "SO-04/Common/3/Preference",
+   "SO-05/Clarify/1",
+   "SO-05/D07b/sex-decides-role",
+   "SO-07/Common/1",
+   "SO-07/Explore/1",
+   "SO-08/D08/authority",
+   "SO-08.capital/Common/1/Detail",
+   "SO-09/Clarify/1",
+   "SO-10/Explore/1",
+   "SO-11/Explore/1",
+   "SO-12/Common/1",
+   "SO-12/Common/2",
+   "SO-12/D07i/custom",
+   "SO-12/D07j/action",
+   "G1.a/Common/1",
+   "G1.a/Explore/1",
+   "G1.a/D07b/state-decisions",
+   "G1.b.powers/Common/1",
+   "G1.b.voice/Common/1",
+   "G1.c/Common/1",
+   "G1.c/D07b/spillover",
+   "G1.c/D07e/hierarchy",
+   "G2.a/Common/1",
+   "G2.b/Common/1",
+   "G2.b/Explore/1",
+   "G3.a/Common/1",
+   "G3.a/Explore/1",
+   "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
+   "G4b.a/D07g/management",
+   "G5.a/D07b/more-direct",
+   "G5.a/D07e/assembly",
+   "G5.a/D07i/regular",
+   "G5.c/Common/1",
+   "G6.a/Common/1",
+   "G6.a/Common/3",
+   "G6.c/D07e/will",
+   "N1",
+   "P5a",
+   "P5b",
+   "P9a",
+   "P9b",
+   "S1.a/Common/1",
+   "S1.a/Common/1/Consent",
+   "S1.a/D07k/limits",
+   "S1.b/Common/1",
+   "S1.b/Clarify/1",
+   "S1.c/Common/1",
+   "S1.c/D08/state",
+   "S1.d.body/Common/1",
+   "S1.d.body/Common/1/Detail",
+   "S1.d.labor/Common/1",
+   "S1.e/Common/2",
+   "S1.e/Common/3",
+   "S1.e/D07b/freedom-default",
+   "S1.e/D07g/private-dependence",
+   "S1.e/D07i/public-duty",
+   "S1.f/Common/1",
+   "S1.f/Cases/1",
+   "S1.f/Cases/2",
+   "S2.a/D07e/regeneration",
+   "S2.c/D07b/viewpoint",
+   "S3.a/Common/1/Detail",
+   "S3.a/Common/2",
+   "S3.b/Cases/1",
+   "S3.b/Cases/2",
+   "S3.c/Common/2",
+   "S3.d/Common/1",
+   "S3.d/Repair/public",
+   "S3.d/D07b/only-defense",
+   "S3.e/Common/1",
+   "S3.e/Repair/sanction-range",
+   "S4.a/Common/1",
+   "S4.a/Cases/1",
+   "S4.a/Cases/2",
+   "S4.b/Common/1",
+   "S4.b/Common/1/Detail",
+   "S5a.c/Clarify/1",
+   "S5a.d/D07b/one-party",
+   "S5a.e/Common/1",
+   "S5a.e/Explore/1",
+   "S5b.a/Common/1/Conditions",
+   "S5b.a/Common/2/Conditions",
+   "S5b.a/D07g/movement",
+   "S5b.a/D07g/party",
+   "S5b.c/Common/1",
+   "S5b.c/D07k/monarch-review",
+   "S5b.d.appointments/Common/1",
+   "S5b.d.policy/Common/1",
+   "S5b.f/Common/2",
+   "S5b.f/D07k/challenge",
+   "S6.a/Common/1",
+   "S6.a/Common/2",
+   "S6.a/Common/3",
+   "S6.a/Clarify/1",
+   "S6.a/Repair/preferred-route",
+   "S6.b/Common/1",
+   "S6.b/Common/2",
+   "S6.b/Explore/1",
+   "S6.b/Repair/lawful",
+   "T4",
+   "T7",
+   "T8",
+   "W1.a/Common/1",
+   "W1.a/Explore/1",
+   "W1.a/D07/veto-principle",
+   "W1.a/D07j/consent",
+   "W1.a/D07k/vital-veto",
+   "W1.a/D08/delegated",
+   "W1.b/Common/1",
+   "W2a.a/Common/1",
+   "W2a.b/Common/1",
+   "W2a.b/D07/ally-duty",
+   "W2a.c/Clarify/1",
+   "W2a.c/Repair/recommended-response",
+   "W2b.a/Common/2",
+   "W2b.a/Cases/1",
+   "W2b.a/Cases/2",
+   "W2b.a/Explore/1",
+   "W2b.b/Clarify/1",
+   "W2b.c/Common/2",
+   "W2b.c/Common/2/Detail",
+   "W2b.c/D07/nonmilitary-first",
+   "BE-01/P87/sustain",
+   "S1.b/P87/duty",
+   "W2b.c/P87/purposes"
+  ],
+  "some": {
+   "EC-02/Common/1": {
+    "codes": {
+     "investors": "investors",
+     "workers": "workers",
+     "public": "public",
+     "working": "working",
+     "community": "community",
+     "management": "management",
+     "other": "other",
+     "varies": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-11/D08b/health": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-11/D08b/school": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-13/Common/1": {
+    "codes": {
+     "none": "none",
+     "fraud_only": "fraud_only",
+     "harm": "harm",
+     "extensive": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-16/Common/1": {
+    "codes": {
+     "1": null,
+     "2": "flat",
+     "3": "fall",
+     "4": "other",
+     "5": "none",
+     "skip": null,
+     "unsure": null
+    },
+    "to": "NEW/tax-base"
+   },
+   "EC-22/Common/1": {
+    "codes": {
+     "normal": "normal",
+     "alternative": "alternative",
+     "end": null,
+     "open": "open",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-26/Common/1": {
+    "codes": {
+     "classless": "classless",
+     "change": "change",
+     "retain": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/1": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/2": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Repair/hiring-ai-research": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Repair/hiring-ai-trials": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/D07/hiring-ai-routine": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-04/Common/1": {
+    "codes": {
+     "keep": null,
+     "deep": "deep",
+     "replace": "replace",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-04/Common/2": {
+    "codes": {
+     "keep": null,
+     "deep": "deep",
+     "replace": "replace",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Common/2": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Repair/religion": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Repair/local-community": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-14/Common/1": {
+    "codes": {
+     "none": "none",
+     "encourage": "encourage",
+     "protect": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Common/1": {
+    "codes": {
+     "assimilation": null,
+     "integration": null,
+     "accommodation": "accommodation",
+     "separation": "separation",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Clarify/1": {
+    "codes": {
+     "assimilation": null,
+     "integration": null,
+     "accommodation": "accommodation",
+     "separation": "separation",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Explore/1": {
+    "codes": {
+     "encourage": "encourage",
+     "school": "school",
+     "citizenship": "citizenship",
+     "ban": null,
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "C3a.b/Common/1": {
+    "codes": {
+     "none": "none",
+     "ceremonial": null,
+     "privilege": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-01/D07b/main-reason": {
+    "codes": {
+     "knowledge": "knowledge",
+     "freedom": "freedom",
+     "loyalty": "loyalty",
+     "unity": "unity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-10/D07b/main-ground": {
+    "codes": {
+     "position": "position",
+     "unity": "unity",
+     "justice": "justice",
+     "citizenship": "citizenship",
+     "teaching": null,
+     "charity": "charity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-02/Repair/FinalAct": {
+    "codes": {
+     "patient": "patient",
+     "clinician": "clinician",
+     "both": "both",
+     "neither": null,
+     "other": "other",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "SO-08/Common/1": {
+    "codes": {
+     "milder": "milder",
+     "same": "same",
+     "harsher": "harsher",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-09/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "exceptions": "exceptions",
+     "licensed": "licensed",
+     "permitted": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "G1.a/Repair/education-delivery": {
+    "codes": {
+     "regional": "regional",
+     "local": "local",
+     "central": "central",
+     "divided": null,
+     "other": "other",
+     "both": "both",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G6.c/Common/1": {
+    "codes": {
+     "binding": "binding",
+     "limited": null,
+     "compromise": null,
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S2.a/Common/1": {
+    "codes": {
+     "content": null,
+     "threat": null,
+     "conduct": null,
+     "protect": "protect",
+     "skip": null,
+     "unsure": null
+    },
+    "single": true
+   },
+   "S3.b/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S3.b/Clarify/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/Common/1": {
+    "codes": {
+     "open": null,
+     "nominal": "nominal",
+     "monopoly": "monopoly",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/D08b/rivals": {
+    "codes": {
+     "yes": "yes",
+     "nominal": "nominal",
+     "no": "no",
+     "nonparty": "nonparty",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.b/Common/1": {
+    "codes": {
+     "fair": "fair",
+     "tilted": null,
+     "closed": "closed",
+     "skip": null,
+     "unsure": null
+    }
+   }
+  }
+ },
+ "cases-1": {
+  "ask": [
+   "EC-01/Common/1",
+   "EC-01/Common/2",
+   "EC-01/Common/3",
+   "EC-01/Common/4",
+   "EC-01/Common/5",
+   "EC-01/Common/1/Detail",
+   "EC-01/Common/6",
+   "EC-01/Explore/1",
+   "EC-01/D08b/public",
+   "EC-01/D08b/coop",
+   "EC-02/Cases/1",
+   "EC-02/Cases/2",
+   "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
+   "EC-02/D08b/title",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
+   "EC-03/Common/3",
+   "EC-03/D07e/communes",
+   "EC-04/Common/1",
+   "EC-04/Clarify/1",
+   "EC-04/D07b/main-recipient",
+   "EC-05/Common/1",
+   "EC-05/Repair/lawful-concentration",
+   "EC-06/07/rent",
+   "EC-06/D07e/exclusive",
+   "EC-06/D08b/value",
+   "EC-07/D07b/main-reason",
+   "EC-08/Common/1",
+   "EC-08/Common/2",
+   "EC-08/Common/3",
+   "EC-09/Clarify/1",
+   "EC-09/Clarify/2",
+   "EC-09/Repair/need-endpoint-scope",
+   "EC-09/D07b/main-basis",
+   "EC-10/Common/3",
+   "EC-10/Common/1/Detail",
+   "EC-10/Clarify/1/Detail",
+   "EC-10/D07e/strike",
+   "EC-10/D07g/priority",
+   "EC-11/Common/3",
+   "EC-11/D07b/main-guarantor",
+   "EC-13/D07g/proprietors",
+   "EC-15/Common/2",
+   "EC-15/Common/2/Preference",
+   "EC-15/Common/3",
+   "EC-15/Common/3/Preference",
+   "EC-15/Clarify/1",
+   "EC-15/Clarify/2",
+   "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
+   "EC-16/Common/2/Preference",
+   "EC-16/Clarify/1/Preference",
+   "EC-16/D07g/transition",
+   "EC-16/D07g/endpoint",
+   "EC-18/Common/1",
+   "EC-19/Common/2",
+   "EC-19/Clarify/1",
+   "EC-20/Common/1",
+   "EC-21/Common/1",
+   "EC-24/Common/1",
+   "EC-24/Clarify/1",
+   "EC-24/D07b/main-route",
+   "EN-01/Common/1",
+   "EN-01/Clarify/1",
+   "EN-01/Explore/1",
+   "EN-01/Common/1/Conditions",
+   "EN-02/Common/2",
+   "EN-02/Common/2/Preference",
+   "EN-02/Common/3/Preference",
+   "EN-02/Explore/1",
+   "EN-03/Common/2",
+   "EN-03/Repair/species-standing",
+   "EN-04/D07/vital-needs",
+   "EN-07.D/Explore/1",
+   "EN-07.N/Common/1",
+   "EN-07.N/Common/2",
+   "EN-07.N/Explore/1",
+   "EN-07.N/Explore/2",
+   "EN-07.N/Explore/3",
+   "EN-08/Common/1",
+   "EN-08/Clarify/1",
+   "EN-09/Common/2",
+   "EN-09/D07/production-limit",
+   "EN-09/D08/prosperity",
+   "EN-11/Cases/1",
+   "EN-11/Cases/2",
+   "EN-12/Repair/hiring-ai-research",
+   "EN-12/Repair/hiring-ai-trials",
+   "EN-12/Repair/sunlight-reflection-research",
+   "EN-12/Repair/sunlight-reflection-trials",
+   "EN-12/D07/hiring-ai-routine",
+   "EN-12/D07/sunlight-reflection-use",
+   "PH-02/Common/1",
+   "PH-02/Clarify/1",
+   "PH-02/D07/values-conflict",
+   "PH-03/Common/1",
+   "PH-03/Common/2",
+   "PH-03/Cases/1",
+   "PH-03/Cases/2",
+   "PH-03/Clarify/1",
+   "PH-03/D07g/continuity",
+   "PH-04/Common/2",
+   "PH-05/Common/1",
+   "PH-05/Common/2",
+   "PH-07/Common/1",
+   "PH-07/Common/2",
+   "PH-07/Repair/family",
+   "PH-07/Repair/religion",
+   "PH-07/D07k/continuity",
+   "PH-08/Common/2",
+   "BE-01/Common/1",
+   "BE-01/Common/2",
+   "BE-01/D07h/unchosen",
+   "BE-02/Repair/EqualNeed",
+   "BE-03/Common/1",
+   "BE-03/Cases/1",
+   "BE-03/Cases/2",
+   "BE-03/Clarify/1",
+   "BE-04/Common/2",
+   "BE-04/Clarify/1",
+   "BE-06/D07k/own-nation",
+   "BE-08/Common/1",
+   "BE-09/Common/1/Preference",
+   "BE-09/Common/2/Preference",
+   "BE-09/Clarify/1",
+   "BE-09/Clarify/2",
+   "BE-10/Common/1",
+   "BE-10/Repair/Policy-elsewhere",
+   "BE-10/Repair/Policy-settlement",
+   "BE-10/Repair/Policy-temporary",
+   "BE-10/Repair/Policy-quota",
+   "BE-11/Clarify/1",
+   "BE-11/Clarify/1/Detail",
+   "BE-12/Common/1",
+   "BE-12/D07g/return",
+   "BE-13/Common/1",
+   "BE-13/Common/2",
+   "BE-13/Common/3",
+   "BE-13/Common/4",
+   "BE-13/Repair/Relevance-5",
+   "BE-13/Repair/Relevance-6",
+   "BE-14/Clarify/1",
+   "BE-14/D07b/culture",
+   "BE-14/D07g/inheritance",
+   "BE-15/Clarify/1",
+   "BE-15/D07e/rights",
+   "BE-17/D08b/membership",
+   "BE-18/Common/1",
+   "BE-18/Common/2",
+   "C3a.a/Explore/1",
+   "C3a.c/Common/1",
+   "C3a.c/D07e/christian",
+   "C3b.a/Common/2",
+   "C3b.b/Common/1",
+   "C3b.b/Common/2",
+   "C4a.c/Common/1",
+   "C4a.c/Clarify/1",
+   "C4b.a/Common/1",
+   "C4b.a/Cases/1",
+   "C4b.a/Cases/2",
+   "C4b.a/Common/1/Conditions",
+   "C8.a/Common/1/Conditions",
+   "C8.a/Explore/1/Conditions",
+   "C8.b/D07b/rebirth",
+   "CU-01/Common/1",
+   "CU-01/Clarify/1",
+   "CU-01/Explore/1",
+   "CU-01/D07h/presumption",
+   "CU-02/Common/1",
+   "CU-03/Common/1/Status",
+   "CU-04/Clarify/1",
+   "CU-04/D07e/marriage",
+   "CU-05/Common/1",
+   "CU-06/Repair/Example",
+   "CU-06/Repair/Funding",
+   "CU-06/Repair/Schooling",
+   "CU-08/Common/1",
+   "CU-08/Repair/Origin",
+   "CU-09/Repair/Family",
+   "CU-09/Repair/Charity",
+   "CU-09/Repair/Government",
+   "CU-09/Repair/Savings",
+   "CU-09/D07b/subsidiarity",
+   "CU-10/Common/1",
+   "CU-11/Common/1",
+   "O5.a/Cases/1",
+   "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
+   "O5.d/Explore/1",
+   "O5.d/Repair/prevention",
+   "O5.d/Repair/accountability",
+   "O5.d/Repair/denunciation",
+   "SO-03/Clarify/1",
+   "SO-04/Common/3",
+   "SO-04/Explore/1",
+   "SO-04/Cases/1",
+   "SO-04/Cases/2",
+   "SO-04/Common/3/Preference",
+   "SO-05/Clarify/1",
+   "SO-05/D07b/sex-decides-role",
+   "SO-07/Common/1",
+   "SO-07/Explore/1",
+   "SO-08/D08/authority",
+   "SO-08.capital/Common/1/Detail",
+   "SO-09/Clarify/1",
+   "SO-11/Explore/1",
+   "SO-12/Common/1",
+   "SO-12/Common/2",
+   "SO-12/D07i/custom",
+   "SO-12/D07j/action",
+   "G1.a/Common/1",
+   "G1.a/Explore/1",
+   "G1.a/D07b/state-decisions",
+   "G1.b.powers/Common/1",
+   "G1.b.voice/Common/1",
+   "G1.c/Common/1",
+   "G1.c/D07b/spillover",
+   "G1.c/D07e/hierarchy",
+   "G2.a/Common/1",
+   "G3.a/Common/1",
+   "G3.a/Explore/1",
+   "G4a.a/Common/1/budget",
+   "G4a.a/Common/1/health",
+   "G4a.a/Common/1/education",
+   "G4a.a/Common/1/defense",
+   "G4a.a/Common/1/climate",
+   "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
+   "G5.a/D07e/assembly",
+   "G5.a/D07i/regular",
+   "G5.c/Common/1",
+   "G6.a/Common/1",
+   "G6.a/Common/3",
+   "G6.c/D07e/will",
+   "N1",
+   "P10a",
+   "P10b",
+   "P1a",
+   "P1b",
+   "P2b",
+   "P3a",
+   "P3b",
+   "P4a",
+   "P4b",
+   "P5a",
+   "P5b",
+   "P6a",
+   "P6b",
+   "P7a",
+   "P7b",
+   "P8a",
+   "P8b",
+   "P9b",
+   "S1.a/Common/1",
+   "S1.a/Common/1/Consent",
+   "S1.b/Common/1",
+   "S1.b/Clarify/1",
+   "S1.c/Common/1",
+   "S1.c/D08/state",
+   "S1.d.labor/Common/1",
+   "S1.e/Common/2",
+   "S1.e/Common/3",
+   "S1.e/D07b/freedom-default",
+   "S1.e/D07g/private-dependence",
+   "S1.e/D07i/public-duty",
+   "S1.f/Common/1",
+   "S1.f/Cases/1",
+   "S1.f/Cases/2",
+   "S1.f/Repair/environment-tax",
+   "S1.f/Repair/environment-provision",
+   "S1.f/Repair/environment-regulation",
+   "S2.a/D07e/regeneration",
+   "S2.c/Repair/access-response",
+   "S2.c/Repair/traffic-response",
+   "S3.a/Common/1/Detail",
+   "S3.b/Cases/1",
+   "S3.b/Cases/2",
+   "S3.c/Common/2",
+   "S3.d/Common/1",
+   "S3.d/Repair/fraud",
+   "S3.d/Repair/welfare",
+   "S3.d/Repair/moral",
+   "S3.d/Repair/public",
+   "S3.d/D07b/only-defense",
+   "S3.e/Common/1",
+   "S3.e/Repair/sanction-range",
+   "S4.a/Common/1",
+   "S4.a/Cases/1",
+   "S4.a/Cases/2",
+   "S4.b/Common/1",
+   "S4.b/Common/1/Detail",
+   "S5a.d/D07b/one-party",
+   "S5a.e/Common/1",
+   "S5a.e/Explore/1",
+   "S5b.a/Common/1",
+   "S5b.a/Common/2",
+   "S5b.a/D07g/party",
+   "S5b.c/Common/1",
+   "S5b.d.appointments/Common/1",
+   "S5b.d.policy/Common/1",
+   "S5b.e/Cases/1",
+   "S5b.e/Cases/2",
+   "S6.a/Common/1",
+   "S6.a/Common/2",
+   "S6.a/Common/3",
+   "S6.a/Clarify/1",
+   "S6.a/Repair/preferred-route",
+   "S6.b/Common/1",
+   "S6.b/Common/2",
+   "T4",
+   "T8",
+   "W1.a/Common/1",
+   "W1.a/Explore/1",
+   "W1.a/D07/veto-principle",
+   "W1.a/D07j/consent",
+   "W1.a/D07k/vital-veto",
+   "W2a.a/Common/1",
+   "W2a.c/Cases/1",
+   "W2a.c/Cases/2",
+   "W2b.a/Common/2",
+   "W2b.a/Cases/1",
+   "W2b.a/Cases/2",
+   "W2b.a/Explore/1",
+   "W2b.c/Common/2",
+   "W2b.c/Common/2/Detail",
+   "W2b.c/D07/nonmilitary-first",
+   "BE-01/P87/sustain",
+   "S1.b/P87/duty",
+   "W2b.c/P87/purposes"
+  ],
+  "some": {
+   "EC-02/Common/1": {
+    "codes": {
+     "investors": "investors",
+     "workers": "workers",
+     "public": "public",
+     "working": "working",
+     "community": "community",
+     "management": "management",
+     "other": "other",
+     "varies": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-11/D08b/health": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-11/D08b/school": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-13/Common/1": {
+    "codes": {
+     "none": "none",
+     "fraud_only": "fraud_only",
+     "harm": "harm",
+     "extensive": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-16/Common/1": {
+    "codes": {
+     "1": null,
+     "2": "flat",
+     "3": "fall",
+     "4": "other",
+     "5": "none",
+     "skip": null,
+     "unsure": null
+    },
+    "to": "NEW/tax-base"
+   },
+   "EC-22/Common/1": {
+    "codes": {
+     "normal": "normal",
+     "alternative": "alternative",
+     "end": null,
+     "open": "open",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-26/Common/1": {
+    "codes": {
+     "classless": "classless",
+     "change": "change",
+     "retain": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/1": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/2": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-04/Common/1": {
+    "codes": {
+     "keep": null,
+     "deep": "deep",
+     "replace": "replace",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-06/Common/1": {
+    "codes": {
+     "build": null,
+     "recover": "recover",
+     "restore": "restore",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-06/Clarify/1": {
+    "codes": {
+     "build": null,
+     "recover": "recover",
+     "restore": "restore",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Repair/local-community": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-11/Common/1": {
+    "codes": {
+     "equal": "equal",
+     "conditional": "conditional",
+     "excluded": null,
+     "different": "different",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-14/Common/1": {
+    "codes": {
+     "none": "none",
+     "encourage": "encourage",
+     "protect": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Common/1": {
+    "codes": {
+     "assimilation": null,
+     "integration": null,
+     "accommodation": "accommodation",
+     "separation": "separation",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Explore/1": {
+    "codes": {
+     "encourage": "encourage",
+     "school": "school",
+     "citizenship": "citizenship",
+     "ban": null,
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "C3a.b/Common/1": {
+    "codes": {
+     "none": "none",
+     "ceremonial": null,
+     "privilege": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-01/D07b/main-reason": {
+    "codes": {
+     "knowledge": "knowledge",
+     "freedom": "freedom",
+     "loyalty": "loyalty",
+     "unity": "unity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-10/D07b/main-ground": {
+    "codes": {
+     "position": "position",
+     "unity": "unity",
+     "justice": "justice",
+     "citizenship": "citizenship",
+     "teaching": null,
+     "charity": "charity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-02/Repair/FinalAct": {
+    "codes": {
+     "patient": "patient",
+     "clinician": "clinician",
+     "both": "both",
+     "neither": null,
+     "other": "other",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "SO-08/Common/1": {
+    "codes": {
+     "milder": "milder",
+     "same": "same",
+     "harsher": "harsher",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-09/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "exceptions": "exceptions",
+     "licensed": "licensed",
+     "permitted": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "G1.a/Repair/education-delivery": {
+    "codes": {
+     "regional": "regional",
+     "local": "local",
+     "central": "central",
+     "divided": null,
+     "other": "other",
+     "both": "both",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G2.b/Common/1": {
+    "codes": {
+     "political": "political",
+     "judicial": "judicial",
+     "both": "both",
+     "neither": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G2.b/Explore/1": {
+    "codes": {
+     "political": "political",
+     "judicial": "judicial",
+     "both": "both",
+     "neither": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G6.c/Common/1": {
+    "codes": {
+     "binding": "binding",
+     "limited": null,
+     "compromise": null,
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S2.a/Common/1": {
+    "codes": {
+     "content": null,
+     "threat": null,
+     "conduct": null,
+     "protect": "protect",
+     "skip": null,
+     "unsure": null
+    },
+    "single": true
+   },
+   "S3.b/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S3.b/Clarify/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/Common/1": {
+    "codes": {
+     "open": null,
+     "nominal": "nominal",
+     "monopoly": "monopoly",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/D08b/rivals": {
+    "codes": {
+     "yes": "yes",
+     "nominal": "nominal",
+     "no": "no",
+     "nonparty": "nonparty",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.b/Common/1": {
+    "codes": {
+     "fair": "fair",
+     "tilted": null,
+     "closed": "closed",
+     "skip": null,
+     "unsure": null
+    }
+   }
+  }
+ },
+ "cases-2": {
+  "ask": [
+   "EC-01/Common/1",
+   "EC-01/Common/2",
+   "EC-01/Common/3",
+   "EC-01/Common/4",
+   "EC-01/Common/5",
+   "EC-01/Common/1/Detail",
+   "EC-01/Common/6",
+   "EC-01/Explore/1",
+   "EC-02/Cases/1",
+   "EC-02/Cases/2",
+   "EC-02/Common/1/closure",
+   "EC-02/Common/1/leadership",
+   "EC-03/Common/1",
+   "EC-03/Common/2",
+   "EC-03/D07e/communes",
+   "EC-04/Common/1",
+   "EC-04/Clarify/1",
+   "EC-04/D07b/main-recipient",
+   "EC-05/Common/1",
+   "EC-05/Repair/lawful-concentration",
+   "EC-06/07/rent",
+   "EC-06/D07e/exclusive",
+   "EC-06/D08b/value",
+   "EC-07/D07b/main-reason",
+   "EC-08/Common/1",
+   "EC-08/Common/2",
+   "EC-08/Common/3",
+   "EC-09/Clarify/1",
+   "EC-09/Clarify/2",
+   "EC-09/Repair/need-endpoint-scope",
+   "EC-09/D07b/main-basis",
+   "EC-10/Common/3",
+   "EC-10/Common/1/Detail",
+   "EC-10/D07e/strike",
+   "EC-10/D07g/priority",
+   "EC-11/D07b/main-guarantor",
+   "EC-13/D07g/proprietors",
+   "EC-15/Common/3",
+   "EC-15/Common/3/Preference",
+   "EC-15/Clarify/1",
+   "EC-15/Clarify/2",
+   "EC-15/Clarify/3",
+   "EC-15/Clarify/4",
+   "EC-18/Common/1",
+   "EC-19/Common/2",
+   "EC-19/Clarify/1",
+   "EC-21/Common/1",
+   "EC-24/Common/1",
+   "EC-24/Clarify/1",
+   "EC-24/D07b/main-route",
+   "EN-01/Common/1",
+   "EN-01/Clarify/1",
+   "EN-01/Explore/1",
+   "EN-01/Common/1/Conditions",
+   "EN-02/Common/2",
+   "EN-02/Common/2/Preference",
+   "EN-02/Common/3/Preference",
+   "EN-02/Explore/1",
+   "EN-04/D07/vital-needs",
+   "EN-07.D/Explore/1",
+   "EN-07.N/Common/1",
+   "EN-08/Common/1",
+   "EN-08/Clarify/1",
+   "EN-09/Common/2",
+   "EN-09/D07/production-limit",
+   "EN-09/D08/prosperity",
+   "EN-11/Cases/1",
+   "EN-11/Cases/2",
+   "EN-12/Repair/sunlight-reflection-research",
+   "EN-12/Repair/sunlight-reflection-trials",
+   "EN-12/D07/sunlight-reflection-use",
+   "PH-02/Clarify/1",
+   "PH-03/Common/1",
+   "PH-03/Common/2",
+   "PH-03/Cases/1",
+   "PH-03/Cases/2",
+   "PH-03/Clarify/1",
+   "PH-03/D07g/continuity",
+   "PH-05/Common/1",
+   "PH-05/Common/2",
+   "PH-07/Common/1",
+   "PH-07/Repair/family",
+   "PH-07/D07k/continuity",
+   "PH-08/Common/2",
+   "BE-01/Common/1",
+   "BE-01/Common/2",
+   "BE-01/D07h/unchosen",
+   "BE-03/Common/1",
+   "BE-03/Cases/1",
+   "BE-03/Cases/2",
+   "BE-03/Clarify/1",
+   "BE-04/Common/2",
+   "BE-06/D07k/own-nation",
+   "BE-08/Common/1",
+   "BE-09/Clarify/1",
+   "BE-09/Clarify/2",
+   "BE-10/Common/1",
+   "BE-11/Clarify/1",
+   "BE-11/Clarify/1/Detail",
+   "BE-12/Common/1",
+   "BE-12/D07g/return",
+   "BE-13/Common/1",
+   "BE-13/Common/2",
+   "BE-13/Common/4",
+   "BE-14/Clarify/1",
+   "BE-14/D07b/culture",
+   "BE-14/D07g/inheritance",
+   "BE-15/D07e/rights",
+   "BE-17/D08b/membership",
+   "C3a.a/Explore/1",
+   "C3a.c/Common/1",
+   "C3a.c/D07e/christian",
+   "C3b.a/Common/2",
+   "C4b.a/Common/1",
+   "C4b.a/Cases/1",
+   "C4b.a/Cases/2",
+   "C4b.a/Common/1/Conditions",
+   "C8.a/Common/1/Conditions",
+   "C8.a/Explore/1/Conditions",
+   "C8.b/D07b/rebirth",
+   "CU-01/Common/1",
+   "CU-01/Clarify/1",
+   "CU-01/Explore/1",
+   "CU-01/D07h/presumption",
+   "CU-02/Common/1",
+   "CU-03/Common/1/Status",
+   "CU-04/Clarify/1",
+   "CU-04/D07e/marriage",
+   "CU-05/Common/1",
+   "CU-06/Repair/Example",
+   "CU-08/Common/1",
+   "CU-08/Repair/Origin",
+   "CU-09/Repair/Family",
+   "CU-09/Repair/Charity",
+   "CU-09/Repair/Government",
+   "CU-09/Repair/Savings",
+   "CU-09/D07b/subsidiarity",
+   "CU-10/Common/1",
+   "CU-11/Common/1",
+   "O5.a/Cases/1",
+   "O5.a/Cases/2",
+   "O5.c/Common/1",
+   "O5.c/Clarify/1",
+   "O5.d/Repair/accountability",
+   "SO-03/Clarify/1",
+   "SO-04/Common/3",
+   "SO-04/Explore/1",
+   "SO-04/Common/3/Preference",
+   "SO-05/Clarify/1",
+   "SO-05/D07b/sex-decides-role",
+   "SO-07/Common/1",
+   "SO-07/Explore/1",
+   "SO-08/D08/authority",
+   "SO-08.capital/Common/1/Detail",
+   "SO-09/Clarify/1",
+   "SO-11/Explore/1",
+   "SO-12/Common/1",
+   "SO-12/Common/2",
+   "SO-12/D07i/custom",
+   "SO-12/D07j/action",
+   "G1.a/Common/1",
+   "G1.a/Explore/1",
+   "G1.a/D07b/state-decisions",
+   "G1.b.powers/Common/1",
+   "G1.b.voice/Common/1",
+   "G1.c/Common/1",
+   "G1.c/D07b/spillover",
+   "G1.c/D07e/hierarchy",
+   "G2.a/Common/1",
+   "G3.a/Common/1",
+   "G3.a/Explore/1",
+   "G4a.a/D07e/authority",
+   "G4b.a/Common/1",
+   "G5.a/D07e/assembly",
+   "G5.a/D07i/regular",
+   "G5.c/Common/1",
+   "G6.a/Common/1",
+   "G6.a/Common/3",
+   "G6.c/D07e/will",
+   "N1",
+   "P5a",
+   "P5b",
+   "S1.a/Common/1",
+   "S1.a/Common/1/Consent",
+   "S1.b/Common/1",
+   "S1.b/Clarify/1",
+   "S1.c/Common/1",
+   "S1.c/D08/state",
+   "S1.d.labor/Common/1",
+   "S1.e/Common/2",
+   "S1.e/Common/3",
+   "S1.e/D07b/freedom-default",
+   "S1.e/D07g/private-dependence",
+   "S1.e/D07i/public-duty",
+   "S1.f/Common/1",
+   "S1.f/Cases/1",
+   "S1.f/Cases/2",
+   "S2.a/D07e/regeneration",
+   "S3.a/Common/1/Detail",
+   "S3.b/Cases/1",
+   "S3.b/Cases/2",
+   "S3.c/Common/2",
+   "S3.d/Common/1",
+   "S3.d/Repair/public",
+   "S3.d/D07b/only-defense",
+   "S3.e/Common/1",
+   "S3.e/Repair/sanction-range",
+   "S4.a/Common/1",
+   "S4.a/Cases/1",
+   "S4.a/Cases/2",
+   "S4.b/Common/1",
+   "S4.b/Common/1/Detail",
+   "S5a.d/D07b/one-party",
+   "S5a.e/Common/1",
+   "S5a.e/Explore/1",
+   "S5b.a/D07g/party",
+   "S5b.c/Common/1",
+   "S5b.d.appointments/Common/1",
+   "S5b.d.policy/Common/1",
+   "S6.a/Common/1",
+   "S6.a/Common/2",
+   "S6.a/Common/3",
+   "S6.a/Clarify/1",
+   "S6.a/Repair/preferred-route",
+   "S6.b/Common/1",
+   "S6.b/Common/2",
+   "T4",
+   "T8",
+   "W1.a/Common/1",
+   "W1.a/Explore/1",
+   "W1.a/D07/veto-principle",
+   "W1.a/D07j/consent",
+   "W1.a/D07k/vital-veto",
+   "W2a.a/Common/1",
+   "W2b.a/Common/2",
+   "W2b.a/Cases/1",
+   "W2b.a/Cases/2",
+   "W2b.a/Explore/1",
+   "W2b.c/Common/2",
+   "W2b.c/Common/2/Detail",
+   "W2b.c/D07/nonmilitary-first",
+   "BE-01/P87/sustain",
+   "S1.b/P87/duty",
+   "W2b.c/P87/purposes",
+   "NEW/repair-neighborhood",
+   "NEW/flood-town",
+   "NEW/last-store",
+   "NEW/loan-program",
+   "NEW/top-tax",
+   "NEW/ally-starts-war",
+   "NEW/duty-own-government",
+   "NEW/duty-abusive-government"
+  ],
+  "some": {
+   "EC-02/Common/1": {
+    "codes": {
+     "investors": "investors",
+     "workers": "workers",
+     "public": "public",
+     "working": "working",
+     "community": "community",
+     "management": "management",
+     "other": "other",
+     "varies": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-11/D08b/health": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-11/D08b/school": {
+    "codes": {
+     "both": "both",
+     "firm": "firm",
+     "nonprofit": "nonprofit",
+     "neither": "neither",
+     "varies": "varies",
+     "oppose": "oppose",
+     "stateless": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "EC-13/Common/1": {
+    "codes": {
+     "none": "none",
+     "fraud_only": "fraud_only",
+     "harm": "harm",
+     "extensive": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-16/Common/1": {
+    "codes": {
+     "1": null,
+     "2": "flat",
+     "3": "fall",
+     "4": "other",
+     "5": "none",
+     "skip": null,
+     "unsure": null
+    },
+    "to": "NEW/tax-base"
+   },
+   "EC-22/Common/1": {
+    "codes": {
+     "normal": "normal",
+     "alternative": "alternative",
+     "end": null,
+     "open": "open",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EC-26/Common/1": {
+    "codes": {
+     "classless": "classless",
+     "change": "change",
+     "retain": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/1": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Common/2": {
+    "codes": {
+     "oppose": null,
+     "permit": null,
+     "support": "support",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Repair/hiring-ai-research": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/Repair/hiring-ai-trials": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "EN-12/D07/hiring-ai-routine": {
+    "codes": {
+     "opposed": "opposed",
+     "permitted": null,
+     "preferred": "preferred",
+     "required": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-04/Common/1": {
+    "codes": {
+     "keep": null,
+     "deep": "deep",
+     "replace": "replace",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-04/Common/2": {
+    "codes": {
+     "keep": null,
+     "deep": "deep",
+     "replace": "replace",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-06/Common/1": {
+    "codes": {
+     "build": null,
+     "recover": "recover",
+     "restore": "restore",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-06/Clarify/1": {
+    "codes": {
+     "build": null,
+     "recover": "recover",
+     "restore": "restore",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Common/2": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Repair/religion": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "PH-07/Repair/local-community": {
+    "codes": {
+     "unchanged": "unchanged",
+     "reform": "reform",
+     "replace": "replace",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-11/Common/1": {
+    "codes": {
+     "different": "different",
+     "equal": "equal",
+     "conditional": "conditional",
+     "excluded": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-14/Common/1": {
+    "codes": {
+     "none": "none",
+     "encourage": "encourage",
+     "protect": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Common/1": {
+    "codes": {
+     "assimilation": null,
+     "integration": null,
+     "accommodation": "accommodation",
+     "separation": "separation",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Clarify/1": {
+    "codes": {
+     "assimilation": null,
+     "integration": null,
+     "accommodation": "accommodation",
+     "separation": "separation",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "BE-15/Explore/1": {
+    "codes": {
+     "encourage": "encourage",
+     "school": "school",
+     "citizenship": "citizenship",
+     "ban": null,
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "C3a.b/Common/1": {
+    "codes": {
+     "none": "none",
+     "ceremonial": null,
+     "privilege": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-01/D07b/main-reason": {
+    "codes": {
+     "knowledge": "knowledge",
+     "freedom": "freedom",
+     "loyalty": "loyalty",
+     "unity": "unity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "CU-10/D07b/main-ground": {
+    "codes": {
+     "position": "position",
+     "unity": "unity",
+     "justice": "justice",
+     "citizenship": "citizenship",
+     "teaching": null,
+     "charity": "charity",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-02/Repair/FinalAct": {
+    "codes": {
+     "patient": "patient",
+     "clinician": "clinician",
+     "both": "both",
+     "neither": null,
+     "other": "other",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "SO-08/Common/1": {
+    "codes": {
+     "milder": "milder",
+     "same": "same",
+     "harsher": "harsher",
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "SO-09/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "exceptions": "exceptions",
+     "licensed": "licensed",
+     "permitted": null,
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "G1.a/Repair/education-delivery": {
+    "codes": {
+     "regional": "regional",
+     "local": "local",
+     "central": "central",
+     "divided": null,
+     "other": "other",
+     "both": "both",
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G2.b/Common/1": {
+    "codes": {
+     "political": "political",
+     "judicial": "judicial",
+     "both": "both",
+     "neither": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G2.b/Explore/1": {
+    "codes": {
+     "political": "political",
+     "judicial": "judicial",
+     "both": "both",
+     "neither": null,
+     "skip": "skip",
+     "unsure": "unsure"
+    }
+   },
+   "G6.c/Common/1": {
+    "codes": {
+     "binding": "binding",
+     "limited": null,
+     "compromise": null,
+     "other": null,
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S2.a/Common/1": {
+    "codes": {
+     "content": null,
+     "threat": null,
+     "conduct": null,
+     "protect": "protect",
+     "skip": null,
+     "unsure": null
+    },
+    "single": true
+   },
+   "S3.b/Common/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S3.b/Clarify/1": {
+    "codes": {
+     "prohibited": "prohibited",
+     "suspicion": null,
+     "preventive": null,
+     "unrestricted": "unrestricted",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/Common/1": {
+    "codes": {
+     "open": null,
+     "nominal": "nominal",
+     "monopoly": "monopoly",
+     "other": "other",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.a/D08b/rivals": {
+    "codes": {
+     "yes": "yes",
+     "nominal": "nominal",
+     "no": "no",
+     "nonparty": "nonparty",
+     "none": "none",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "S5a.b/Common/1": {
+    "codes": {
+     "fair": "fair",
+     "tilted": null,
+     "closed": "closed",
+     "skip": null,
+     "unsure": null
+    }
+   },
+   "NEW/face-cameras": {
+    "codes": {
+     "yes": "yes",
+     "erase": "erase",
+     "targeted": null,
+     "no": "no",
+     "skip": null,
+     "unsure": null
+    }
+   }
+  }
+ }
+}

@@ -3,7 +3,9 @@ import additions from '../../../d8_runtime/cases-2-additions.json'
 import extensionsJson from '../../../d8_runtime/cases-2-option-extensions.json'
 import retirements from '../../../d8_runtime/cases-2-retired.json'
 import moduleData from './cases-2-order.json'
-import { newest, validOrder } from './edition'
+import { isLoaded, once, survey } from './cases-3'
+import { editionOf, isEdition, validOrder } from './edition'
+import type { Edition } from './editions'
 
 export type Answer = string | string[]
 export type Answers = Record<string, Answer>
@@ -16,8 +18,10 @@ export type Question = {
   ids: string[]
   options: Record<string, string>
   exclusive: string[]
+  /** Pairs of answers that switch each other off. */
+  apart?: string[][]
 }
-type RoutedQuestion = Question & {
+export type RoutedQuestion = Question & {
   when?: { id: string; values: string[] }[][]
   states?: Record<string, string | null>
   endorsedFrom?: Record<string, string>
@@ -30,6 +34,8 @@ export type SurveyModule = {
   slots: string[]
 }
 export type Route = {
+  /** Set on a modular route. Its cards come from the same edition. */
+  edition?: string
   used: Answers
   remaining: string[]
   active: string[]
@@ -69,7 +75,6 @@ const cases2BySlot: Record<string, RoutedQuestion> = {
 }
 export const cases2Bank: Record<string, Question> = cases2BySlot
 
-const moduleById = new Map(moduleData.modules.map(m => [m.id, m]))
 const additionsAtEnd: Record<string, string[]> = {
   'com-repair': ['NEW/repair-neighborhood'],
   'env-need': ['NEW/flood-town'],
@@ -97,6 +102,44 @@ for (const [parent, slots] of Object.entries(children)) {
   for (const slot of slots) parents.set(slot, [...(parents.get(slot) ?? []), parent])
 }
 
+type Bank = {
+  questions: Record<string, RoutedQuestion>
+  /** Questions that no other question opens. */
+  roots: ReadonlySet<string>
+  children: Record<string, string[]>
+  parents: Map<string, string[]>
+}
+const cases3 = once((): Bank => {
+  const { questions, roots, children } = survey().bank
+  return { questions, roots: new Set(roots), children, parents: openedBy(children) }
+})
+const banks: Record<Edition['bank'], Bank> = {
+  original: { questions: bySlot, roots: new Set([...roots, ...pilots]), children, parents },
+  'cases-2': { questions: cases2BySlot, roots: cases2Roots, children, parents },
+  get 'cases-3'() { return cases3() },
+}
+function openedBy(children: Record<string, string[]>) {
+  const found = new Map<string, string[]>()
+  for (const [parent, slots] of Object.entries(children)) {
+    for (const slot of slots) found.set(slot, [...(found.get(slot) ?? []), parent])
+  }
+  return found
+}
+type Layout = {
+  modules: Map<string, { chapter: string; lead: string; roots: string[] }>
+  orders: string[][]
+  additionsAtEnd: Record<string, string[]>
+  inlineSlots: Record<string, string[]>
+}
+const layout3 = once((): Layout => {
+  const { modules, orders } = survey().order
+  return { modules: new Map(modules.map(m => [m.id, m])), orders, additionsAtEnd: {}, inlineSlots: {} }
+})
+const layouts: Record<NonNullable<Edition['layout']>, Layout> = {
+  'cases-2': { modules: new Map(moduleData.modules.map(m => [m.id, m])), orders: moduleData.orders, additionsAtEnd, inlineSlots },
+  get 'cases-3'() { return layout3() },
+}
+
 function valid(q: Question, v: unknown): v is Answer {
   if (v === 'skip' || v === 'unsure') return true
   if (!q.multi) return typeof v === 'string' && own(q.options, v)
@@ -107,20 +150,28 @@ function valid(q: Question, v: unknown): v is Answer {
     if (v.length > 1 && q.exclusive.includes(id)) return false
     codes.add(id)
   }
-  return true
+  return !q.apart?.some(pair => pair.every(id => codes.has(id)))
+}
+
+/** A checklist after one box is pressed. Empty when the last box is cleared. */
+export function ticked(q: Question, before: string[], code: string): string[] {
+  if (before.includes(code)) return before.filter(c => c !== code)
+  if (q.exclusive.includes(code)) return [code]
+  const off = [...q.exclusive, ...(q.apart ?? []).filter(pair => pair.includes(code)).flat()]
+  return [...before.filter(c => !off.includes(c)), code]
 }
 
 export function validateAnswers(value: unknown, edition?: string): value is Answers {
-  if (edition !== undefined && edition !== 'cases-1' && edition !== newest) return false
+  if (!isEdition(edition) || !isLoaded(edition)) return false
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const proto = Object.getPrototypeOf(value)
   if (proto !== Object.prototype && proto !== null) return false
-  const bank = edition === newest ? cases2BySlot : bySlot
+  const bank = banks[editionOf(edition).bank].questions
   return Object.entries(value).every(([key,v]) => own(bank,key) && valid(bank[key],v))
 }
 
 export function choicesFor(slot: string, used: Answers, edition?: string): string[] {
-  const bank = edition === newest ? cases2BySlot : bySlot
+  const bank = banks[editionOf(edition).bank].questions
   if (!own(bank, slot)) throw new TypeError('Unknown question')
   const {ids, endorsedFrom, exclusive} = bank[slot]
   if (!endorsedFrom) return ids.slice()
@@ -139,9 +190,12 @@ function signals(q: RoutedQuestion, v: Answer): string[] {
 // Recompute from the roots so edits close stale branches on both client and server.
 export function route(answers: Answers, edition?: string, orderIndex?: number): Route {
   if (!validateAnswers(answers, edition)) throw new TypeError('Invalid Draft 08 answers')
-  const modern = edition === newest
-  if (modern && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
-  const bank = modern ? cases2BySlot : bySlot
+  const record = editionOf(edition)
+  const layout = record.layout && layouts[record.layout]
+  // The rules written into this function belong to the released editions. A self-contained bank states its own.
+  const ruled = !record.selfContained
+  if (layout && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
+  const { questions: bank, children, parents, roots: starts } = banks[record.bank]
   const active: string[] = [], remaining: string[] = []
   const used: Answers = {}
   const evidence: Record<string,string[]> = {}
@@ -149,18 +203,21 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   const modules: SurveyModule[] = []
   let currentModule: SurveyModule | undefined
   function matches(id: string, values: string[]) {
+    // Open unless this answer was given. A question not yet answered, or never shown, does not close it.
+    if (values[0] === '$unless') return !evidence[id]?.some(v => values.includes(v))
+    if (!own(used, id)) return false
     if (values.includes('$notAffirmed')) return !evidence[id].includes('affirmed')
     return evidence[id].some(v => values.includes('*') || values.includes(v))
   }
   function visit(slot: string, extra = false) {
     if (seen.has(slot)) return
-    if (modern && !own(bank, slot)) {
-      for (const next of inlineSlots[slot] ?? []) visit(next)
+    if (layout && !own(bank, slot)) {
+      for (const next of layout.inlineSlots[slot] ?? []) visit(next)
       return
     }
     const q = bank[slot]
     if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(k => own(used,k))) return
-    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => own(used,id) && matches(id,values)))) return
+    if (!extra && q.when && !q.when.some(group => group.every(({id,values}) => matches(id,values)))) return
     seen.add(slot)
     active.push(slot)
     currentModule?.slots.push(slot)
@@ -173,14 +230,14 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
       evidence[slot] = signals(q,v)
       for (const child of children[slot] ?? []) visit(child)
     }
-    if (!modern) return
-    if (slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
+    if (!layout) return
+    if (ruled && slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
       for (const domain of domains) visit(domain,true)
     }
-    for (const next of inlineSlots[slot] ?? []) visit(next)
+    for (const next of layout.inlineSlots[slot] ?? []) visit(next)
   }
 
-  if (!modern) {
+  if (!layout) {
     for (const root of roots) visit(root)
     // genome87/packet.py supplements the base traversal after all regular branches.
     if (agrees(used[authority]) && used[publicGoals] !== 'experts') {
@@ -190,16 +247,17 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
     return {used, remaining, active, limited:false}
   }
 
-  const variant = moduleData.orders[orderIndex!]
+  const variant = layout.orders[orderIndex!]
+  const partSize = Math.ceil(variant.length / 7)
   const transitionModule = variant[Math.max(variant.indexOf('chg-econ'), variant.indexOf('own-mix'))]
   for (const [index, id] of variant.entries()) {
-    const mod = moduleById.get(id)!
-    currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / 16), slots: [] }
+    const mod = layout.modules.get(id)!
+    currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / partSize), slots: [] }
     for (const slot of mod.roots) {
-      if (!transitionSlotSet.has(slot)) visit(slot)
+      if (!ruled || !transitionSlotSet.has(slot)) visit(slot)
     }
-    for (const slot of additionsAtEnd[id] ?? []) visit(slot)
-    if (id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
+    for (const slot of layout.additionsAtEnd[id] ?? []) visit(slot)
+    if (ruled && id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
       for (const slot of transitionSlots) visit(slot)
     }
     if (currentModule.slots.length) modules.push(currentModule)
@@ -210,16 +268,16 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   const reachable = new Map<string, boolean>()
   const mightMatch = (id: string, predicate: () => boolean) => own(used,id) ? predicate() : couldReach(id)
   function hasPossiblePath(slot: string) {
-    if (transitionSlotSet.has(slot)) {
+    if (ruled && transitionSlotSet.has(slot)) {
       return transitionGoalSlots.some(id => mightMatch(id, () => used[id] === 'replace')) &&
         mightMatch(ownership, () => collectiveOwnership.has(used[ownership]))
     }
-    if (domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
+    if (ruled && domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
       mightMatch(authority, () => agrees(used[authority]))) return true
-    if (!cases2Roots.has(slot) && !parents.get(slot)?.some(couldReach)) return false
+    if (!starts.has(slot) && !parents.get(slot)?.some(couldReach)) return false
     const q = bank[slot]
     if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(couldReach)) return false
-    return !q.when || q.when.some(group => group.every(({id,values}) => mightMatch(id, () => matches(id,values))))
+    return !q.when || q.when.some(group => group.every(({id,values}) => (values[0] === '$unless' && !own(used,id)) || mightMatch(id, () => matches(id,values))))
   }
   function couldReach(slot: string): boolean {
     if (seen.has(slot)) return true
@@ -234,5 +292,5 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   for (const [slot, value] of Object.entries(answers)) {
     if (!seen.has(slot) && couldReach(slot)) draftAnswers[slot] = value
   }
-  return {used, remaining, active, limited:false, modules, draftAnswers}
+  return {used, remaining, active, limited:false, modules, draftAnswers, edition}
 }

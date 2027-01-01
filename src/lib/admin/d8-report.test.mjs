@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createRequire } from 'node:module'
 import { createReport } from './d8-report.ts'
+
+const reconcile = createRequire(import.meta.url)('../../app/d8/reconcile-cases-3.json')
 
 const id = (rows, key) => rows.find(row => row.id === key)
 const pair = (rows, left, right) => rows.find(row => row.left === left && row.right === right)
@@ -97,4 +100,39 @@ test('withholds kappa and association when responses have no variation', () => {
   })
   assert.equal(id(snapshot.measurement.discrimination, 'P1a').spread, 0)
   assert.equal(pair(snapshot.measurement.redundancy, 'P1a', 'P1b').association, null)
+})
+
+test('two contradictory matches are counted as in conflict, only in an edition that looks for them', () => {
+  const [a, b] = reconcile.incompatible.find(([x, y]) => [x, y].every(id => !reconcile.confirm[id] && !reconcile.deciding[id] && !['CULT.06', 'AUTH.PAT', 'ECON.03'].includes(id)))
+  const full = { kind: 'profile', grade: 'full', evidence: [] }
+  const row = (edition, id) => {
+    const report = createReport(edition)
+    report.add({}, { [a]: full, [b]: full }, [], 0)
+    return report.finish().profiles.find(p => p.id === id)
+  }
+  for (const id of [a, b]) {
+    const found = row('cases-3', id)
+    assert.deepEqual([found.raw.full, found.displayed.conflict, found.transitions.full.conflict], [1, 1, 1], id)
+    assert.ok(!('conflict' in found.raw) && !('conflict' in row('cases-2', id).displayed))
+  }
+})
+
+test('issue stances and findings are counted apart from the profiles, and only where a result was scored for them', () => {
+  for (const edition of [undefined, 'cases-1', 'cases-2']) {
+    const old = createReport(edition).finish()
+    assert.deepEqual([old.stances, old.findings], [[], []])
+  }
+  const report = createReport('cases-3'), before = report.finish()
+  const names = before.stances.concat(before.findings).map(row => row.id)
+  assert.ok(before.stances.length && before.findings.length && new Set(names).size === names.length)
+  assert.ok(!before.profiles.some(p => before.stances.some(s => s.id === p.id)))
+  for (const key of ['AUTH.RAC', 'AUTH.EA', 'FINDING.NUKESFEWER']) assert.ok(id(before.findings, key), key)
+  const stance = { kind: 'profile', grade: 'full', evidence: [] }, finding = (grade, observed) => ({ kind: 'finding', grade, observed })
+  report.add({}, {}, [], 0) // Saved before there were any.
+  report.add({}, { 'STANCE.PACIFISM': stance, 'FINDING.NUKESFEWER': finding('scoped', 1) }, [], 0)
+  report.add({}, { 'STANCE.PACIFISM': { ...stance, grade: 'hidden' }, 'FINDING.NUKESFEWER': finding('hidden', 0) }, [], 0)
+  const after = report.finish(), pacifism = id(after.stances, 'STANCE.PACIFISM')
+  assert.deepEqual([pacifism.scored, pacifism.raw.full, pacifism.raw.hidden, pacifism.raw.missing], [2, 1, 1, 0])
+  assert.deepEqual(id(after.findings, 'FINDING.NUKESFEWER'), { id: 'FINDING.NUKESFEWER', name: 'Nuclear disarmament', scored: 2, shown: 1, unanswered: 1 })
+  assert.equal(after.profiles.length, before.profiles.length)
 })

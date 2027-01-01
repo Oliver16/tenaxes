@@ -1,5 +1,5 @@
 import { choicesFor, route, validateAnswers, type Answer, type Answers, type Route } from './bank'
-import { newest } from './edition'
+import { isModular } from './edition'
 
 /**
  * Answers to follow-ups that an edit closed. They are kept beside a draft's answers, never among them, so they are not
@@ -16,7 +16,7 @@ export function same(a: Answer | undefined, b: Answer | undefined): boolean {
 
 /** Keep well-formed entries only. An answer that is live cannot also be closed. */
 export function parseClosed(raw: unknown, edition: string | undefined, answers: Answers): Closed {
-  if (edition !== newest || !raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
+  if (!isModular(edition) || !raw || typeof raw !== 'object' || Array.isArray(raw)) return {}
   return Object.fromEntries(Object.entries(raw as Closed).flatMap(([slot, entry]) =>
     !own(answers, slot) && entry && typeof entry === 'object' &&
     validateAnswers({ [slot]: entry.value }, edition) && validateAnswers(entry.gates, edition)
@@ -29,7 +29,7 @@ export function withClosed(answers: Answers, closed: Closed = {}): Answers {
 
 /** Route an edit. Set aside what it closes, and bring back what it reopens. */
 export function settle({ before, next, closed: prior, edition, orderIndex }: {
-  before: Answers; next: Answers; closed: Closed; edition: string; orderIndex?: number
+  before: Answers; next: Answers; closed: Closed; edition?: string; orderIndex?: number
 }): { answers: Answers; closed: Closed; routed: Route } {
   const closed: Closed = { ...prior }
   let answers = next

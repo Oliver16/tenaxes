@@ -2,6 +2,7 @@ import {cache} from 'react'
 import type {Metadata} from 'next'
 import {notFound} from 'next/navigation'
 import {readInvite} from '@/lib/d8/invites'
+import {groupsOf} from '@/lib/d8/genome'
 import {Accept} from '../../ShareGenome'
 
 const get=cache(readInvite)
@@ -19,11 +20,12 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
     twitter:{card:'summary_large_image',title,description,images:[image]}}
 }
 export default async function Page({params}:Props){
-  if(!await get(params.token))notFound()
+  const genome=await get(params.token)
+  if(!genome)notFound()
   return <main className="mx-auto max-w-3xl p-6">
     <h1 className="text-3xl font-semibold my-6">Compare your political genomes</h1>
     <p>Your friend shared their political positions. Only you can see your comparison. Your answers stay private.</p>
-    <div className="my-5 overflow-hidden rounded-xl" style={{aspectRatio:'1200/630',background:'url(/d8/g/'+params.token+'/image/wide) center / cover'}} role="img" aria-label="Your friend's genome across 18 subjects"/>
+    <div className="my-5 overflow-hidden rounded-xl" style={{aspectRatio:'1200/630',background:'url(/d8/g/'+params.token+'/image/wide) center / cover'}} role="img" aria-label={"Your friend's genome across "+groupsOf(genome.version).length+' subjects'}/>
     <Accept token={params.token}/>
   </main>
 }

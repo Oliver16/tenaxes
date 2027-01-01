@@ -2,10 +2,13 @@
 
 import Link from 'next/link'
 import { AdminHeading } from './AdminHeading'
+import { Card, count, Empty, PageFooter, pageSize, Table } from './DashboardParts'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import type { Overview } from '@/lib/admin/d8-overview'
+import { adminEditions } from '@/lib/admin/d8-editions'
+import { newest } from '@/lib/d8/editions'
 import type { Report } from '@/lib/admin/d8-report'
 import styles from './d8-dashboard.module.css'
 
@@ -20,21 +23,13 @@ const tabs = [
   ['quality', 'Data quality'],
 ] as const
 
-const editions = {
-  'cases-2': 'Module edition',
-  'cases-1': 'Earlier case edition',
-  original: 'Original edition',
-} as const
-
 type Tab = typeof tabs[number][0]
-type Edition = keyof typeof editions
 type Payload = { overview: Overview; report: Report }
 type Question = Report['questions'][number]
 type Topic = Report['topics'][number]
 type Jump = (tab: Tab, target?: { topic?: string; question?: string; metric?: string }) => void
 type Tone = 'teal' | 'violet' | 'amber' | 'muted'
 
-const count = (n: number) => n.toLocaleString('en-US')
 const rate = (n: number, d: number) => d > 0 ? n / d : 0
 const percent = (n: number, d: number) => d > 0 ? (100 * n / d).toFixed(1) + '%' : '—'
 const ratio = (n: number, d: number) => d > 0 ? percent(n, d) + ' (' + count(n) + '/' + count(d) + ')' : '—'
@@ -49,20 +44,6 @@ const utcFullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', time
 const dateText = (day: string, full = false) =>
   (full ? utcFullDate : utcDate).format(new Date(day))
 
-function Card({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
-  return (
-    <section className={styles.card}>
-      <h2>{title}</h2>
-      {note && <p className={styles.note}>{note}</p>}
-      {children}
-    </section>
-  )
-}
-
-function Empty({ children }: { children: ReactNode }) {
-  return <p className={styles.empty}>{children}</p>
-}
-
 function Stat({ label, value, hint, onClick }: {
   label: string; value: string | number; hint: string; onClick?: () => void
 }) {
@@ -76,17 +57,6 @@ function Stat({ label, value, hint, onClick }: {
   return onClick
     ? <button className={styles.stat} type="button" onClick={onClick}>{content}</button>
     : <div className={styles.stat}>{content}</div>
-}
-
-function Table({ headers, label, children }: { headers: string[]; label: string; children: ReactNode }) {
-  return (
-    <div className={styles.table} tabIndex={0} role="region" aria-label={label}>
-      <table aria-label={label}>
-        <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  )
 }
 
 function Bars({ items, max, tone }: {
@@ -185,7 +155,7 @@ function OverviewPane({ overview: o, report: d, jump }: Payload & { jump: Jump }
       <Card title="Edition coverage" note="Matching result and current draft records in this date range, before validation and sampling.">
         <Table label="Edition coverage" headers={['Edition', 'Result records', 'Draft records']}>
           {o.editions.map(e => <tr className={e.edition === o.edition ? styles.selected : undefined} key={e.edition}>
-            <td>{editions[e.edition as Edition] ?? e.edition}</td><td>{count(e.results)}</td><td>{count(e.drafts)}</td>
+            <td>{adminEditions.find(({ id }) => id === e.edition)?.label ?? e.edition}</td><td>{count(e.results)}</td><td>{count(e.drafts)}</td>
           </tr>)}
         </Table>
       </Card>
@@ -265,19 +235,6 @@ function QuestionDetail({ q, topic, close, openBand }: {
         : <Empty>No answer options are defined for this item.</Empty>}
       {openBand && <button className={styles.detailLink} type="button" onClick={openBand}>View the associated band →</button>}
     </section>
-  )
-}
-
-const pageSize = 30
-function PageFooter({ page, size = pageSize, total, onPage }: { page: number; size?: number; total: number; onPage: (page: number) => void }) {
-  return (
-    <div className={styles.tableFooter}>
-      <span>{count(Math.min(page * size + 1, total))}–{count(Math.min((page + 1) * size, total))} of {count(total)}</span>
-      {total > size && <div className={styles.pages}>
-        <button className={styles.secondary} type="button" disabled={page === 0} onClick={() => onPage(page - 1)}>Previous</button>
-        <button className={styles.secondary} type="button" disabled={(page + 1) * size >= total} onClick={() => onPage(page + 1)}>Next</button>
-      </div>}
-    </div>
   )
 }
 
@@ -363,7 +320,8 @@ function BandsPane({ report: d, initialQuery, jump }: { report: Report; initialQ
   )
 }
 
-const grades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
+const rawGrades = ['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'] as const
+const gradeName = (grade: string) => grade === 'conflict' ? 'In conflict' : grade[0].toUpperCase() + grade.slice(1)
 
 function Flags({ flags }: { flags: Record<string, number> }) {
   const list = Object.entries(flags).filter(([, n]) => n > 0)
@@ -379,12 +337,14 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
   const profiles = d.profiles.filter(p => matches(query, p.id, p.name))
   const [selected, setSelected] = useState('')
   const detail = d.profiles.find(p => p.id === selected)
+  // The report names the grades its edition can show.
+  const grades = Object.keys(d.profiles[0]?.displayed ?? {}) as (keyof Report['profiles'][number]['displayed'])[]
   const source = (id: string) => <button className={styles.link} type="button" onClick={() => jump('questions', { question: id })} title={d.questions.find(q => q.id === id)?.stem}>{id}</button>
   return (
     <>
       <Card title="Profile grades" note="Distribution of each profile’s grade before and after display rules. Changed counts compare both grades for the same result.">
         <div className={styles.controls}>
-          <label className={styles.search}>Search profiles<input type="search" value={query} placeholder="Profile name or ID" onChange={event => { setQuery(event.target.value); setPage(0) }} /></label>
+          <label className={styles.search}>Search profiles{d.stances.length > 0 && ', stances and findings'}<input type="search" value={query} placeholder="Name or ID" onChange={event => { setQuery(event.target.value); setPage(0) }} /></label>
           <label>Grade<select value={gradeView} onChange={event => setGradeView(event.target.value === 'raw' ? 'raw' : 'displayed')}>
             <option value="displayed">Displayed grade</option><option value="raw">Raw grade</option>
           </select></label>
@@ -395,21 +355,36 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
             <button className={styles.secondary} type="button" onClick={() => setSelected('')}>Close</button>
           </div>
           <p className={styles.note}>Rows are raw grades. Columns are displayed grades.</p>
-          <Table label="Raw to displayed grade transitions" headers={['Raw grade', ...grades]}>
-            {grades.map(grade => <tr key={grade}><td>{grade}</td>{grades.map(to => <td key={to}>{count(detail.transitions[grade][to])}</td>)}</tr>)}
+          <Table label="Raw to displayed grade transitions" headers={['Raw grade', ...grades.map(grade => grade === 'conflict' ? 'in conflict' : grade)]}>
+            {rawGrades.map(grade => <tr key={grade}><td>{grade}</td>{grades.map(to => <td key={to}>{count(detail.transitions[grade][to] ?? 0)}</td>)}</tr>)}
           </Table>
         </section>}
         {profiles.length ? <>
-          <Table label="Profile grades" headers={['Profile', ...grades.map(grade => grade[0].toUpperCase() + grade.slice(1)), 'Changed', 'Flags']}>
+          <Table label="Profile grades" headers={['Profile', ...grades.map(gradeName), 'Changed', 'Flags']}>
             {profiles.slice(page * pageSize, (page + 1) * pageSize).map(p => <tr key={p.id}>
               <td><button type="button" className={styles.link} onClick={() => setSelected(p.id === selected ? '' : p.id)} aria-expanded={p.id === selected}>{p.name}</button><br /><small>{p.id}</small></td>
-              {grades.map(grade => <td key={grade}>{count(p[gradeView][grade])}</td>)}
+              {grades.map(grade => <td key={grade}>{count(p[gradeView][grade] ?? 0)}</td>)}
               <td>{count(p.changed)}</td><td className={styles.wrapCell}><Flags flags={p.flags} /></td>
             </tr>)}
           </Table>
           <PageFooter page={page} total={profiles.length} onPage={setPage} />
         </> : <Empty>No profiles match this search.</Empty>}
       </Card>
+      {d.stances.length > 0 && <Card title="Issue stances and personal beliefs" note="Graded like profiles and counted apart from them. Scored counts only results that were scored for them.">
+        <Table label="Issue stances and personal beliefs" headers={['Stance or belief', 'Scored', ...grades.map(gradeName), 'Changed']}>
+          {d.stances.filter(s => matches(query, s.id, s.name)).map(s => <tr key={s.id}>
+            <td>{s.name}<br /><small>{s.id}</small></td><td>{count(s.scored)}</td>
+            {grades.map(grade => <td key={grade}>{count(s[gradeView][grade] ?? 0)}</td>)}<td>{count(s.changed)}</td>
+          </tr>)}
+        </Table>
+      </Card>}
+      {d.findings.length > 0 && <Card title="Specific findings" note="A finding has no grade. It shows when a result has one of its answers.">
+        <Table label="Specific findings" headers={['Finding', 'Scored', 'Shown', 'Not shown', 'Not answered']}>
+          {d.findings.filter(f => matches(query, f.id, f.name)).map(f => <tr key={f.id}>
+            <td>{f.name}<br /><small>{f.id}</small></td><td>{count(f.scored)}</td><td>{ratio(f.shown, f.scored)}</td><td>{count(f.scored - f.shown - f.unanswered)}</td><td>{count(f.unanswered)}</td>
+          </tr>)}
+        </Table>
+      </Card>}
       <Card title="Conflict and scope checks" note="Trigger rates use results with substantive evidence on both sides. Each check has its own denominator.">
         {d.conflicts.length ? <Table label="Conflict and scope checks" headers={['Check', 'Kind', 'Triggered', 'Flags']}>
           {d.conflicts.map((c, i) => <tr key={c.left + c.right + c.kind + i}>
@@ -546,7 +521,7 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
   const [view, setView] = useState<Tab>(initialTab)
   const [target, setTarget] = useState<{ topic?: string; question?: string; metric?: string }>({})
   const [days, setDays] = useState('0')
-  const [edition, setEdition] = useState<Edition>('cases-2')
+  const [edition, setEdition] = useState<string>(newest)
   const [refresh, setRefresh] = useState(0)
   const [state, setState] = useState<{ key: string; data?: Payload; error?: string }>()
   const requestKey = [edition, days, refresh, user?.id].join('/')
@@ -600,8 +575,8 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
             onClick={() => jump(id)}>{label}</button>)}
         </nav>
         <div className={styles.toolbar}>
-          <label>Edition<select value={edition} onChange={event => { setEdition(event.target.value as Edition); setTarget({}) }}>
-            {Object.entries(editions).map(([id, label]) => <option value={id} key={id}>{label}</option>)}
+          <label>Edition<select value={edition} onChange={event => { setEdition(event.target.value); setTarget({}) }}>
+            {adminEditions.map(({ id, label }) => <option value={id} key={id}>{label}</option>)}
           </select></label>
           <label>Date range<select value={days} onChange={event => setDays(event.target.value)}>
             <option value="0">All time</option><option value="7">Last 7 days</option>

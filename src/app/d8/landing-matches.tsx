@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { DATA } from './landing-data'
+import { ComparedWith } from './landing-profiles'
 import { useReveal } from './landing-reveal'
 
 const VIEWS = [
@@ -29,7 +30,7 @@ const CELLS = {
 const useLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export function Matches() {
-  const [view, setView] = useState(1)
+  const [view, setView] = useState(1), compared = useContext(ComparedWith)
   const wall = useRef<HTMLUListElement>(null), state = useReveal(wall, .2), before = useRef(view)
   const held = (m: number, v: number) => (v === 3 ? m === 3 : (m & v) > 0)
   const count = DATA.names.filter(x => held(x[1], view)).length, s = DATA.shared
@@ -59,7 +60,7 @@ export function Matches() {
       <div className="in">
         <div className="m-head">
           <h2 id="m-h">You will probably fit more than one label.</h2>
-          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
+          <p>Your answers are compared with {compared && compared.profiles + ' '}political traditions, tendencies and positions, each on its own defining beliefs. {compared?.stances && 'Your results also cover positions on single issues, such as guns, immigration and trade. '}Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.{compared && compared.profiles !== DATA.names.length && ` The two examples below were compared with ${DATA.names.length} of the ${compared.profiles}.`}</p>
         </div>
         <div className="m-bar">
           <div className="seg" role="group" aria-label="Whose matches to show">

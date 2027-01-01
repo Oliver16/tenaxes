@@ -1,18 +1,23 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { questions, type Answers } from '@/lib/d8/bank'
+import { plain } from '@/lib/d8/labels'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
-import catalog from '@/lib/d8/catalog.json'
+import { catalogFor } from '@/lib/d8/catalogs'
 import { applicationReadings } from './application-readings'
 import { topicsForEdition } from './profile-context'
 
-const names:Record<string,string> = catalog.names
-const ids = Object.keys(names).sort((a,b) => names[a].localeCompare(names[b]))
 type Evidence = { slot?:string; value?:number|null; met?:boolean }
 type Score = { evidence?:Evidence[]; fields?:Record<string,{evidence?:Evidence[]}>; applications?:Record<string,string[]> }
 
 export default function ProfileContext({result}:{result:{edition?:string; answers:Answers; scores:Record<string,unknown>}}) {
   const [id,select] = useState('')
+  const { names, stances } = catalogFor(result.edition)
+  const ids = useMemo(() => Object.keys(names).sort((a,b) => names[a].localeCompare(names[b])), [names])
+  // Only what this result was scored for, as on the matches view. One saved before there were stances lists none.
+  const groups = useMemo(() => !stances ? [] : [['Personal belief','Personal beliefs'],['Issue stance','Issue stances'],['Specific finding','Specific findings']].map(([kind,label]) => ({ label,
+    ids: Object.keys(stances.names).filter(key => stances.kinds[key]===kind && key in result.scores).sort((a,b) => stances.names[a].localeCompare(stances.names[b])),
+  })).filter(group => group.ids.length), [stances, result.scores])
   const bank = result.edition ? questionsForEdition(result.edition) : questions
   const topics = topicsForEdition(result.edition)
   const readings = useMemo(() => new Map(
@@ -30,6 +35,7 @@ export default function ProfileContext({result}:{result:{edition?:string; answer
       <select className="block w-full max-w-full rounded-lg border bg-white p-3 text-black" value={id} onChange={e=>select(e.target.value)}>
         <option value="">Choose a profile</option>
         {ids.map(key=><option key={key} value={key}>{names[key]}</option>)}
+        {stances && groups.map(group=><optgroup key={group.label} label={group.label}>{group.ids.map(key=><option key={key} value={key}>{stances.names[key]}</option>)}</optgroup>)}
       </select>
     </label>
     {selected.map(t=>{
@@ -39,7 +45,7 @@ export default function ProfileContext({result}:{result:{edition?:string; answer
         <summary>{t.name} ({rows.length})</summary>
         {rows.map(slot=>{
           const answer=result.answers[slot], q=bank[slot]
-          const label=(Array.isArray(answer)?answer:[answer]).map(v=>v==='skip'?'Skipped':v==='unsure'?'Not sure':q.options[v]).join(' · ')
+          const label=(Array.isArray(answer)?answer:[answer]).map(v=>v==='skip'?'Skipped':v==='unsure'?'Not sure':plain(q.options[v])).join(' · ')
           const reading = readings.get(slot)
           return <div className="pb-4" key={slot}>
             <small>{evidence.has(slot)?'Cited by the scorer':applications.has(slot)?'Used in a profile finding':'Related context'}</small>

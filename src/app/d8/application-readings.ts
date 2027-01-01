@@ -1,4 +1,7 @@
 import type { Answer, Answers } from '@/lib/d8/bank'
+import { editionOf } from '@/lib/d8/edition'
+import { once, results } from '@/lib/d8/cases-3'
+import type { Edition } from '@/lib/d8/editions'
 
 type Interpret = (answer: Answer) => string | undefined
 type Rule = { title: string; interpret: Interpret; topic?: string }
@@ -424,17 +427,27 @@ const rules: Rules = {
   }, 'S1.b'),
 }
 
+const rules3 = once((): Rules => ({ ...Object.fromEntries(Object.entries(rules).filter(([slot]) => !results().cut.has(slot))), ...results().notes }))
+const noteSets: Record<NonNullable<Edition['notes']>, Rules> = { 'cases-2': rules, get 'cases-3'() { return rules3() } }
+
 export type ApplicationReading = { slot: string; topic: string; title: string; text: string }
 
 export function applicationReadings(answers: Answers, edition?: string): ApplicationReading[] {
-  if (edition !== 'cases-2') return []
-  return Object.entries(rules).flatMap(([slot, rule]) => {
+  const notes = editionOf(edition).notes
+  if (!notes) return []
+  return Object.entries(noteSets[notes]).flatMap(([slot, rule]) => {
     const answer = answers[slot]
     const text = answer === undefined ? undefined : rule.interpret(answer)
     return text ? [{slot, topic: rule.topic ?? slot.split('/')[0], title: rule.title, text}] : []
   })
 }
 
-export const applicationTopics: Record<string, string> = Object.fromEntries(
-  Object.entries(rules).map(([slot, rule]) => [slot, rule.topic ?? slot.split('/')[0]]),
+/** The topic each note belongs to. */
+const topicsOf = (set: Rules): Record<string, string> => Object.fromEntries(
+  Object.entries(set).map(([slot, rule]) => [slot, rule.topic ?? slot.split('/')[0]]),
 )
+export const applicationTopics = topicsOf(rules)
+const topics3 = once(() => topicsOf(rules3()))
+const topicSets: Record<NonNullable<Edition['notes']>, Record<string, string>> = { 'cases-2': applicationTopics, get 'cases-3'() { return topics3() } }
+/** An edition without notes has always been reported under the topics of the first set, so it keeps them. */
+export const noteTopicsFor = (edition?: string) => topicSets[editionOf(edition).notes ?? 'cases-2']
