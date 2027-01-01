@@ -3,11 +3,12 @@
     python3 scripts/cases-3/build_scorer.py            write d8_runtime/_cases3/tables.json and src/lib/d8/cases-3-catalog.json
     python3 scripts/cases-3/build_scorer.py --check    fail if they are not what this script writes
 
-Sources: profiles.json (every belief and the answers that support or oppose it), headings.json (where the page shows a question
+Sources: profiles.json (every belief of every profile, with its role), beliefs.json (the sentence and the answers of each belief that
+two or more profiles hold; a profile points at one with "shared"), headings.json (where the page shows a question
 whose id does not say so), settings.json (how a full match is decided), and the bank. The step that looks across profiles has its
 own table, src/app/d8/reconcile-cases-3.json. The build stops on an answer that the survey does not have.
 
-How a line in profiles.json reads:
+How a line in profiles.json or beliefs.json reads:
     "A = x|y AND B = agree"   both answers are needed. Each line is one way on its own.
     "A != x"                  anything but x, and no answer as well
     "A = x!"                  on a checklist: that box and no other
@@ -32,6 +33,27 @@ def need(condition, message):
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def written():
+    """profiles.json with every shared belief filled in from beliefs.json. Everything that reads profiles.json reads it through this."""
+    source, shared, used, seen = load(HERE / 'profiles.json'), load(HERE / 'beliefs.json'), set(), {}
+    for name, p in source.items():
+        for rule, b in p.get('beliefs', {}).items():
+            if 'shared' in b:
+                need(b['shared'] in shared, f'{rule} points at “{b["shared"]}”, which beliefs.json does not have')
+                need(not {'claim', 'support', 'oppose'} & set(b), f'{rule} is shared, so its sentence and answers belong in beliefs.json')
+                used.add(b['shared'])
+                p['beliefs'][rule] = {**shared[b['shared']], **b}
+            else:
+                need({'claim', 'support', 'oppose'} <= set(b), f'{rule} needs a sentence and answers, or “shared”')
+    need(used == set(shared), f'beliefs.json has beliefs that no profile holds: {sorted(set(shared) - used)}')
+    for name, p in source.items():
+        for rule, b in p.get('beliefs', {}).items():
+            key = b.get('shared'), name
+            same = seen.setdefault((tuple(b['support']), tuple(b['oppose'])), key)
+            need(same[0] == key[0] and (key[0] or same[1] == name), f'{rule} has exactly the answers of a belief of {same[1]}. Put it in beliefs.json once, and point both at it')
+    return source
 
 
 def parse(line, bank, where):
@@ -101,7 +123,7 @@ def catalog(source, tables):
 
 
 def outputs():
-    source, bank = load(HERE / 'profiles.json'), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
+    source, bank = written(), load(ROOT / 'd8_runtime/cases-3-bank.json')['questions']
     need(list(source) == list(load(ROOT / 'src/lib/d8/catalog.json')['rules']) or set(source) == set(load(ROOT / 'src/lib/d8/catalog.json')['rules']), 'profiles.json does not hold the same profiles as the released catalog')
     tables = compiled(source, bank, load(HERE / 'headings.json'), load(HERE / 'settings.json')['defining'])
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'

@@ -59,7 +59,7 @@ def fingerprint(scores):
 
 
 HOLDERS = json.loads((ROOT / 'scripts/cases-3/holders.json').read_text(encoding='utf-8'))   # a sincere holder of each view
-PROFILES = json.loads((ROOT / 'scripts/cases-3/profiles.json').read_text(encoding='utf-8'))
+PROFILES = build_script().written()   # with the shared beliefs filled in
 
 
 def grades(answers):

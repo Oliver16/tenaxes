@@ -10,12 +10,14 @@ import re
 import sys
 from pathlib import Path
 
+from build_scorer import written
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = HERE / 'profile-rules.json'
 read = lambda p: json.loads((ROOT / p).read_text(encoding='utf-8'))
 BANK = read('d8_runtime/cases-3-bank.json')['questions']
-SOURCE, SCORER = read('scripts/cases-3/profiles.json'), read('d8_runtime/_cases3/tables.json')['profiles']
+SOURCE, SCORER = written(), read('d8_runtime/_cases3/tables.json')['profiles']
 TABLES = read('src/app/d8/reconcile-cases-3.json')
 KINDS = read('src/app/d8/readings-cases-3.json')['kinds']
 NOTES = read('scripts/cases-3/profile-notes.json')
