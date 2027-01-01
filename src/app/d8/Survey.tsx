@@ -8,8 +8,8 @@ import { useRouter } from 'next/navigation'
 import { choicesFor, route, type Answer, type Answers, type Route } from '@/lib/d8/bank'
 import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
-import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
-import { newest, drawOrder } from '@/lib/d8/edition'
+import { editsForEdition, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
+import { newest, drawOrder, isModular } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
 import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
@@ -18,7 +18,6 @@ import {
   trueInteractions, writeBackup, writeDeviceCopy,
   type BackupRef, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
 } from './survey-recovery'
-import originalEdits from '@/lib/d8/survey-copy.json'
 
 const AGREEMENT = ['sd', 'd', 'n', 'a', 'sa']
 const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
@@ -105,7 +104,7 @@ const SECTIONS = [...GENOME_MAP.map(c => c.name), 'Other questions']
 /** Every answer so far, by section. A section's rows are drawn only once it is opened or a search asks for them. */
 const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised, questions, edition }:
   { questions: typeof surveyQuestions; revised: boolean; toggleRevised: () => void; r: Route; onOpen: (slot: string) => void; edition?: string }) {
-  const revisions = edition === newest ? case2Edits : edition === 'cases-1' ? caseEdits : originalEdits
+  const revisions = editsForEdition(edition)
   const modules = useMemo(() => new Map(r.modules?.flatMap(module => module.slots.map(slot => [slot, module.id] as const))), [r])
   const sections = r.modules?.map(module => [module.id, module.lead] as const) ?? SECTIONS.map(name => [name, name] as const)
   const [find, setFind] = useState('')
@@ -119,7 +118,7 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
   const filtering = revised || only || words !== ''
   const shown = rows.filter(x => (!revised || own(revisions, x.slot)) && (!only || x.pass) && x.text.includes(words))
   const passes = rows.filter(x => x.pass).length
-  const modern = edition === newest
+  const modern = isModular(edition)
   const list = (items: typeof rows) => (
     <ol>
       {items.map(x => (
@@ -205,7 +204,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
-  const modern = edition === newest
+  const modern = isModular(edition)
   const questions = questionsForEdition(edition)
   const paceKey = PACE + ':' + owner
   const [completed,setCompleted] = useState('')
@@ -324,7 +323,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
         setSave('saving')
         const body = JSON.stringify({
           ...stored.current, carried: undefined, answers: sending, version: VERSION,
-          interactions: stored.current.edition === newest ? sentMarks : undefined,
+          interactions: isModular(stored.current.edition) ? sentMarks : undefined,
         })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
         const res = await timed('/api/d8/progress', {
@@ -391,7 +390,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
 
   const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
     const draft = stored.current
-    let routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    let routed = isModular(draft.edition) ? tryRoute(next, draft.edition, draft.orderIndex) : null
     if (routed) {
       const asked = reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next)
       if (asked !== next) { next = asked; routed = tryRoute(next, draft.edition, draft.orderIndex) }
@@ -630,7 +629,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
         body: JSON.stringify({
           ...stored.current, carried: undefined, version: VERSION, answers: latest.current,
-          interactions: stored.current.edition === newest ? marks.current : undefined,
+          interactions: isModular(stored.current.edition) ? marks.current : undefined,
         }),
       }, SUBMIT_TIMEOUT)
       if (res.status === 404) { halted.current = 'gone'; setBlocked('gone'); return }
@@ -1025,7 +1024,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
               <p>{firstModuleScreen ? screen.module?.lead : screen.module?.chapter}</p>
               {tick}
             </div>
-            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} used={r.used}
+            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} edition={edition} used={r.used}
               disabled={!!blocked || submitting} onAnswer={(values, interaction) => {
                 if (blocked || submitting || performance.now() < openAt.current) return
                 setCursor(current)

@@ -5,9 +5,11 @@ import { withEvaluatedRules } from './evaluated-claims'
 // pairs and overlay routing all come from genome-readings.json, which tools/make_readings.py trims from
 // docs/d8-renderer.json. One visible band is one question-level reading; nothing is averaged across readings.
 import { questions, type Answer, type Answers } from '@/lib/d8/bank'
-import { case2Questions } from '@/lib/d8/survey-questions'
+import { editionKey, isModular } from '@/lib/d8/edition'
+import { editions, type EditionKey } from '@/lib/d8/editions'
+import { questionsForEdition } from '@/lib/d8/survey-questions'
 import catalogJson from '@/lib/d8/catalog.json'
-import { applicationPrompts } from './application-prompts'
+import { promptsForEdition } from './application-prompts'
 import { applicationReadings, type ApplicationReading } from './application-readings'
 import readingsJson from './genome-readings.json'
 
@@ -62,7 +64,7 @@ VISIBLE_IDS.forEach((id, i) => {
   const reading = spec.bands[id]
   if ((contextBands[reading.g] ?? id) === id && !topicBands.has(reading.g)) topicBands.set(reading.g, i)
 })
-const resultBank = (edition?: string) => edition === 'cases-2' ? case2Questions : questions
+const resultBank = (edition?: string) => isModular(edition) ? questionsForEdition(edition) : questions
 
 function label(slot: string, v: Answer, bank = questions): string {
   if (v === 'unsure') return 'Unsure'
@@ -122,7 +124,7 @@ export function readPerson(answers: Answers, name: string, bank?: typeof questio
     return [slot, a === undefined ? '' : label(slot, a, bank), status(slot, a), tag, decides, pos, isCase, heading]
   }
   VISIBLE_IDS.forEach((id, i) => {
-    const b = spec.bands[id], p = position(b, answers, edition === 'cases-2')
+    const b = spec.bands[id], p = position(b, answers, isModular(edition))
     const caseVals: number[] = [], rows: Evidence[] = [row(b.slot, null, 1, p.v, 0)]
     for (const c of b.cases ?? []) {
       const a = has(answers, c.slot) ? answers[c.slot] : undefined
@@ -164,13 +166,13 @@ function tensions(answers: Answers, bank: typeof questions, edition?: string) {
     if (bi === undefined || typeof p !== 'string' || typeof k !== 'string') continue
     if (c.flags.some(([x, y]) => x === p && y === k)) out.push({ id: c.p + '|' + c.c, kind: 'principle and case', note: c.note, left: side(c.p, bi), right: side(c.c, bi) })
   }
-  const prompts = edition === 'cases-2' ? [...spec.prompts, ...applicationPrompts] : spec.prompts
+  const prompts = [...spec.prompts, ...promptsForEdition(edition)]
   for (const r of prompts) {
     if (!hit(answers[r.l], r.lc) || !hit(answers[r.r], r.rc)) continue
     const key = r.kind + '|' + [r.l, r.r].sort().join('|'), lb = shownAt(r.lb), rb = shownAt(r.rb)
     if (seen.has(key) || lb === undefined || rb === undefined) continue
     seen.add(key)
-    const note = r.kind !== 'paired cases' ? r.note : edition === 'cases-2'
+    const note = r.kind !== 'paired cases' ? r.note : isModular(edition)
       ? 'You drew a line between these two cases. Which detail mattered to you?'
       : bank !== questions ? 'These situations differ in more than one way. Which circumstances mattered to you?' : r.note
     out.push({ id: r.id, kind: r.kind, note, left: side(r.l, lb), right: side(r.r, rb) })
@@ -225,7 +227,7 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
       id, t: b.t, lo: b.lo ?? '', hi: b.hi ?? '', fam: spec.groups[b.g]?.name ?? '', scaled: b.k === 'o', review: false,
       kind: '', form: b.k === 'o' ? 'two-ended' : 'named', rel: [] as string[],
       strong: b.strong ?? null, stops: b.stops ?? null,
-      pos: b.k === 'c' ? { type: b.multi ? 'set' : 'named', labels: positionCodes(b, edition === 'cases-2').map(c => (q && has(q.options, c) ? q.options[c] : c)) } : null,
+      pos: b.k === 'c' ? { type: b.multi ? 'set' : 'named', labels: positionCodes(b, isModular(edition)).map(c => (q && has(q.options, c) ? q.options[c] : c)) } : null,
     }
   })
   const regionOf: Record<string, string> = {}
@@ -249,10 +251,17 @@ export function buildGenome(answers: Answers, scores: Record<string, unknown>, b
 
 // A bare historical comparison version is readable but has no proven edition.
 export function comparisonVersion(edition?: string) {
-  if (edition !== undefined && edition !== 'cases-1' && edition !== 'cases-2') throw Error('Unknown edition')
-  return COMPARISON_VERSION + '/' + (edition ?? 'original')
+  const key = editionKey(edition)
+  if (!key) throw Error('Unknown edition')
+  return COMPARISON_VERSION + '/' + key
 }
-const acceptedVersions = new Set([COMPARISON_VERSION, comparisonVersion(), comparisonVersion('cases-1'), comparisonVersion('cases-2')])
+/** Every version a stored link may carry, with the edition it proves. */
+const acceptedVersions = new Map<string, EditionKey | undefined>([[COMPARISON_VERSION, undefined],
+  ...(Object.keys(editions) as EditionKey[]).map(key => [COMPARISON_VERSION + '/' + key, key] as const)])
+const modularVersion = (version: string) => {
+  const key = acceptedVersions.get(version)
+  return !!key && editions[key].modular
+}
 /** A shared snapshot in the visible-positions format. */
 export type SharedPositions = { version: string; positions: Record<string, Comparable> }
 export function isSharedPositions(x: unknown): x is SharedPositions {
@@ -264,7 +273,7 @@ export function isSharedPositions(x: unknown): x is SharedPositions {
     const v = g.positions[id], b = spec.bands[id]
     if (v === null) return true
     if (b.k === 'o') return typeof v === 'number' && Number.isInteger(v) && Math.abs(v) <= 100
-    return typeof v === 'string' && v.length > 0 && v.split('|').every(c => positionCodes(b, g.version === comparisonVersion('cases-2')).includes(c) && !(b.ex ?? []).includes(c))
+    return typeof v === 'string' && v.length > 0 && v.split('|').every(c => positionCodes(b, modularVersion(g.version)).includes(c) && !(b.ex ?? []).includes(c))
   })
 }
 /** Lays a shared snapshot beside the respondent. It carries positions only, so a blank band has no stated reason. */
@@ -273,7 +282,7 @@ export function personFromPositions(g: SharedPositions, name: string): Person {
   VISIBLE_IDS.forEach((id, i) => {
     const v = g.positions[id], b = spec.bands[id]
     if (typeof v === 'number') w.push([v, v, null, 'value'])
-    else if (typeof v === 'string') { w.push([null, null, null, 'position']); ps[i] = v.split('|').map(c => positionCodes(b, g.version === comparisonVersion('cases-2')).indexOf(c)).sort((x, y) => x - y) }
+    else if (typeof v === 'string') { w.push([null, null, null, 'position']); ps[i] = v.split('|').map(c => positionCodes(b, modularVersion(g.version)).indexOf(c)).sort((x, y) => x - y) }
     else { w.push([null, null, null, 'noshare']); if (b.k === 'c') ps[i] = [] }
     cv.push(v ?? null)
   })

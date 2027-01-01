@@ -3,7 +3,8 @@ import additions from '../../../d8_runtime/cases-2-additions.json'
 import extensionsJson from '../../../d8_runtime/cases-2-option-extensions.json'
 import retirements from '../../../d8_runtime/cases-2-retired.json'
 import moduleData from './cases-2-order.json'
-import { newest, validOrder } from './edition'
+import { editionOf, isEdition, validOrder } from './edition'
+import type { Edition } from './editions'
 
 export type Answer = string | string[]
 export type Answers = Record<string, Answer>
@@ -69,7 +70,6 @@ const cases2BySlot: Record<string, RoutedQuestion> = {
 }
 export const cases2Bank: Record<string, Question> = cases2BySlot
 
-const moduleById = new Map(moduleData.modules.map(m => [m.id, m]))
 const additionsAtEnd: Record<string, string[]> = {
   'com-repair': ['NEW/repair-neighborhood'],
   'env-need': ['NEW/flood-town'],
@@ -97,6 +97,27 @@ for (const [parent, slots] of Object.entries(children)) {
   for (const slot of slots) parents.set(slot, [...(parents.get(slot) ?? []), parent])
 }
 
+type Bank = {
+  questions: Record<string, RoutedQuestion>
+  /** Questions that no other question opens. */
+  roots: ReadonlySet<string>
+  children: Record<string, string[]>
+  parents: Map<string, string[]>
+}
+const banks: Record<Edition['bank'], Bank> = {
+  original: { questions: bySlot, roots: new Set([...roots, ...pilots]), children, parents },
+  'cases-2': { questions: cases2BySlot, roots: cases2Roots, children, parents },
+}
+type Layout = {
+  modules: Map<string, { chapter: string; lead: string; roots: string[] }>
+  orders: string[][]
+  additionsAtEnd: Record<string, string[]>
+  inlineSlots: Record<string, string[]>
+}
+const layouts: Record<NonNullable<Edition['layout']>, Layout> = {
+  'cases-2': { modules: new Map(moduleData.modules.map(m => [m.id, m])), orders: moduleData.orders, additionsAtEnd, inlineSlots },
+}
+
 function valid(q: Question, v: unknown): v is Answer {
   if (v === 'skip' || v === 'unsure') return true
   if (!q.multi) return typeof v === 'string' && own(q.options, v)
@@ -111,16 +132,16 @@ function valid(q: Question, v: unknown): v is Answer {
 }
 
 export function validateAnswers(value: unknown, edition?: string): value is Answers {
-  if (edition !== undefined && edition !== 'cases-1' && edition !== newest) return false
+  if (!isEdition(edition)) return false
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const proto = Object.getPrototypeOf(value)
   if (proto !== Object.prototype && proto !== null) return false
-  const bank = edition === newest ? cases2BySlot : bySlot
+  const bank = banks[editionOf(edition).bank].questions
   return Object.entries(value).every(([key,v]) => own(bank,key) && valid(bank[key],v))
 }
 
 export function choicesFor(slot: string, used: Answers, edition?: string): string[] {
-  const bank = edition === newest ? cases2BySlot : bySlot
+  const bank = banks[editionOf(edition).bank].questions
   if (!own(bank, slot)) throw new TypeError('Unknown question')
   const {ids, endorsedFrom, exclusive} = bank[slot]
   if (!endorsedFrom) return ids.slice()
@@ -139,9 +160,10 @@ function signals(q: RoutedQuestion, v: Answer): string[] {
 // Recompute from the roots so edits close stale branches on both client and server.
 export function route(answers: Answers, edition?: string, orderIndex?: number): Route {
   if (!validateAnswers(answers, edition)) throw new TypeError('Invalid Draft 08 answers')
-  const modern = edition === newest
-  if (modern && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
-  const bank = modern ? cases2BySlot : bySlot
+  const record = editionOf(edition)
+  const layout = record.layout && layouts[record.layout]
+  if (layout && !validOrder(orderIndex)) throw new TypeError('Invalid survey order')
+  const { questions: bank, children, parents, roots: starts } = banks[record.bank]
   const active: string[] = [], remaining: string[] = []
   const used: Answers = {}
   const evidence: Record<string,string[]> = {}
@@ -154,8 +176,8 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   }
   function visit(slot: string, extra = false) {
     if (seen.has(slot)) return
-    if (modern && !own(bank, slot)) {
-      for (const next of inlineSlots[slot] ?? []) visit(next)
+    if (layout && !own(bank, slot)) {
+      for (const next of layout.inlineSlots[slot] ?? []) visit(next)
       return
     }
     const q = bank[slot]
@@ -173,14 +195,14 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
       evidence[slot] = signals(q,v)
       for (const child of children[slot] ?? []) visit(child)
     }
-    if (!modern) return
+    if (!layout) return
     if (slot === authority && agrees(used[authority]) && own(used,publicGoals) && used[publicGoals] !== 'experts') {
       for (const domain of domains) visit(domain,true)
     }
-    for (const next of inlineSlots[slot] ?? []) visit(next)
+    for (const next of layout.inlineSlots[slot] ?? []) visit(next)
   }
 
-  if (!modern) {
+  if (!layout) {
     for (const root of roots) visit(root)
     // genome87/packet.py supplements the base traversal after all regular branches.
     if (agrees(used[authority]) && used[publicGoals] !== 'experts') {
@@ -190,15 +212,15 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
     return {used, remaining, active, limited:false}
   }
 
-  const variant = moduleData.orders[orderIndex!]
+  const variant = layout.orders[orderIndex!]
   const transitionModule = variant[Math.max(variant.indexOf('chg-econ'), variant.indexOf('own-mix'))]
   for (const [index, id] of variant.entries()) {
-    const mod = moduleById.get(id)!
+    const mod = layout.modules.get(id)!
     currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / 16), slots: [] }
     for (const slot of mod.roots) {
       if (!transitionSlotSet.has(slot)) visit(slot)
     }
-    for (const slot of additionsAtEnd[id] ?? []) visit(slot)
+    for (const slot of layout.additionsAtEnd[id] ?? []) visit(slot)
     if (id === transitionModule && transitionGoalSlots.some(slot => used[slot] === 'replace') && collectiveOwnership.has(used[ownership])) {
       for (const slot of transitionSlots) visit(slot)
     }
@@ -216,7 +238,7 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
     }
     if (domains.includes(slot) && mightMatch(publicGoals, () => used[publicGoals] !== 'experts') &&
       mightMatch(authority, () => agrees(used[authority]))) return true
-    if (!cases2Roots.has(slot) && !parents.get(slot)?.some(couldReach)) return false
+    if (!starts.has(slot) && !parents.get(slot)?.some(couldReach)) return false
     const q = bank[slot]
     if (q.endorsedFrom && !Object.values(q.endorsedFrom).every(couldReach)) return false
     return !q.when || q.when.some(group => group.every(({id,values}) => mightMatch(id, () => matches(id,values))))

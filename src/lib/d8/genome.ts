@@ -1,4 +1,5 @@
 import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
+import {isEdition} from './edition'
 import readings from '@/app/d8/genome-readings.json'
 export const tokenPattern=/^[a-f0-9]{64}$/
 export const ids=VISIBLE_IDS
@@ -24,7 +25,7 @@ export function unpack(value:unknown, source?:unknown):Genome|null{
   // edition marker of the linked result, never its private answers.
   if(version===COMPARISON_VERSION && source && typeof source==='object' && 'edition' in source) {
     const e=source.edition
-    if(e===null || e==='cases-1' || e==='cases-2') version=comparisonVersion(e ?? undefined)
+    if(e===null || (typeof e==='string' && isEdition(e))) version=comparisonVersion(e ?? undefined)
   }
   const g={version,positions:stored.bands}
   return validGenome(g)?g:null

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { pendingAnswers } from '@/lib/d8/pending'
-import { newest } from '@/lib/d8/edition'
+import { hasUpdate } from '@/lib/d8/edition'
 import { prepareUpdate } from '@/lib/d8/patch'
 import { type Answers } from '@/lib/d8/bank'
 
@@ -17,7 +17,8 @@ function previewUpdate(previous: Answers, sourceEdition?:string) {
 export default function EditCopy({ id, owner, sourceEdition, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string }) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
-  const plan = sourceEdition !== newest ? previewUpdate(previous, sourceEdition) : null
+  const updatable = hasUpdate(sourceEdition)
+  const plan = updatable ? previewUpdate(previous, sourceEdition) : null
   async function copy(update = false) {
     if (busy) return
     setBusy(true)
@@ -49,7 +50,7 @@ export default function EditCopy({ id, owner, sourceEdition, previous }: { previ
       <p>This update takes you directly to the latest edition. You’ll keep {Object.keys(plan.used).length} answers. There are {plan.remaining.length} questions open now. Your choices may open more follow-ups. We’ll reuse eligible saved follow-ups when their branch opens. You can pause and return to your draft. Your old result and its links will stay unchanged.</p>
       <button className="d8g-btn my-3" type="button" disabled={busy} onClick={() => copy(true)}>{busy ? 'Preparing…' : 'Take the update'}</button>
     </details>}
-    {!plan && sourceEdition !== newest && <p role="alert">We couldn’t verify the saved question path. Your original is intact. Contact help@polyaxis.org before starting over.</p>}
+    {!plan && updatable && <p role="alert">We couldn’t verify the saved question path. Your original is intact. Contact help@polyaxis.org before starting over.</p>}
     <details className="d8g-act">
     <summary>Edit a copy</summary>
     <p>Start a new {owner === 'guest' ? 'guest' : 'account'} draft with your previous answers and the same question edition. You can review the rewritten questions first. Changing an answer can open or close follow-ups. Submitting creates a separate result. Your original and its links stay unchanged.</p>

@@ -1,3 +1,6 @@
+import { editionOf } from '@/lib/d8/edition'
+import type { Edition } from '@/lib/d8/editions'
+
 type Prompt = {
   id: string
   kind: 'trade-off' | 'scope check'
@@ -117,3 +120,11 @@ export const applicationPrompts: Prompt[] = [
     note:'You authorize military aid to an attacked ally and withhold it when the ally initiates the war.',
   },
 ]
+
+const promptSets: Record<NonNullable<Edition['notes']>, Prompt[]> = { 'cases-2': applicationPrompts }
+
+/** Review prompts that go with an edition's private notes. */
+export function promptsForEdition(edition?: string): Prompt[] {
+  const notes = editionOf(edition).notes
+  return notes ? promptSets[notes] : []
+}

@@ -1,7 +1,8 @@
 import scenarios from './scenarios.json'
 import additions from '../../../d8_runtime/cases-2-additions.json'
 import { cases2Bank, questions, type Question } from './bank'
-import { newest } from './edition'
+import { editionOf } from './edition'
+import type { Edition } from './editions'
 import cases2Copy from './cases-2-copy.json'
 import revised from './survey-copy.json'
 
@@ -24,7 +25,15 @@ export const case2Questions: Record<string, Question> = Object.fromEntries(Objec
 ]))
 export const case2Edits = { ...revised, ...cases2Copy, ...additions }
 
-export function questionsForEdition(edition?: string): Record<string, Question> {
-  if (edition === newest) return case2Questions
-  return edition === 'cases-1' ? caseQuestions : surveyQuestions
+type Wording = {
+  questions: Record<string, Question>
+  /** Slots rewritten since the original bank, for the "Rewritten questions" filter. */
+  edits: Record<string, unknown>
 }
+const wordings: Record<Edition['wording'], Wording> = {
+  original: { questions: surveyQuestions, edits: revised },
+  'cases-1': { questions: caseQuestions, edits: caseEdits },
+  'cases-2': { questions: case2Questions, edits: case2Edits },
+}
+export const questionsForEdition = (edition?: string) => wordings[editionOf(edition).wording].questions
+export const editsForEdition = (edition?: string) => wordings[editionOf(edition).wording].edits

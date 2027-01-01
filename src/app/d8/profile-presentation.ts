@@ -1,5 +1,6 @@
 import catalog from '@/lib/d8/catalog.json'
 import type { Answers } from '@/lib/d8/bank'
+import { isModular } from '@/lib/d8/edition'
 type Match = {
   kind?:string; grade?:string; policy?:string
   split?:{support:string[];oppose:string[]}
@@ -22,7 +23,7 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>,ed
     // The scorer's narrow injury finding applies precisely when the general belief is opposed.
     const injuryCases = ['S4.a/Common/1','S4.a/Cases/2','S4.a/Clarify/1']
     const applied = row.policy ? row.applications?.[row.policy] : undefined
-    if(edition==='cases-2' && id==='AUTH.PAT' && row.grade==='scoped' &&
+    if(isModular(edition) && id==='AUTH.PAT' && row.grade==='scoped' &&
       applied && injuryCases.every(slot=>applied.includes(slot))){
       return [id,raw]
     }

@@ -71,10 +71,11 @@ function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
   </>
 }
 
-export default function GroupedSurveyCard({ screen, heading, questions, used, disabled, onAnswer }: {
+export default function GroupedSurveyCard({ screen, heading, questions, edition, used, disabled, onAnswer }: {
   screen: Exclude<Screen, { kind: 'single' }>
   heading: RefObject<HTMLHeadingElement>
   questions: Record<string, Question>
+  edition?: string
   used: Answers
   disabled: boolean
   onAnswer: (answers: Answers, interaction?: Interaction) => void
@@ -88,7 +89,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
   const rows: Row[] = screen.slots.map(slot => {
     const q = questions[slot]
     const def = grid?.rows.find(r => r.slot === slot)
-    const choices = choicesFor(slot, used, 'cases-2')
+    const choices = choicesFor(slot, used, edition)
     const orderedChoices = grid ? [
       ...Object.keys(grid.options).filter(c => choices.includes(c)),
       ...choices.filter(c => !Object.prototype.hasOwnProperty.call(grid.options, c)),

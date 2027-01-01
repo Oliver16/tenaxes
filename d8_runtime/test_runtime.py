@@ -2,12 +2,13 @@ import http.client
 from http.server import HTTPServer
 import json
 from pathlib import Path
+import re
 import threading
 import unittest
 from unittest.mock import patch
 
 from api.d8_score import handler
-from . import VERSION, score, validate
+from . import EDITIONS, VERSION, is_modular, score, validate
 
 
 class SavedScoreTests(unittest.TestCase):
@@ -107,6 +108,19 @@ class SavedScoreTests(unittest.TestCase):
         answers = json.loads(sample.read_text(encoding='utf-8'))['answers']
         self.assertEqual(score(answers)['AUTH.CIV']['grade'], 'full')
         self.assertEqual(score(answers | {'P7a': 'sa', 'P7b': 'd'})['AUTH.CIV']['grade'], 'hidden')
+
+
+class EditionListTests(unittest.TestCase):
+    def test_the_site_and_the_scorer_know_the_same_editions(self):
+        source = (Path(__file__).parents[1] / 'src/lib/d8/editions.ts').read_text(encoding='utf-8')
+        listed = re.search(r'export const editions = \{(.*?)\}', source, re.S).group(1)
+        names = {entry.split(':')[0].strip().strip("'") for entry in listed.split(',') if entry.strip()}
+        self.assertEqual(names, EDITIONS | {'original'})
+        self.assertEqual({name for name in EDITIONS if is_modular(name)}, {'cases-2'})
+        self.assertFalse(is_modular(None))
+        for unknown in ('original', 'cases-3', ['cases-2']):
+            with self.assertRaises(ValueError):
+                is_modular(unknown)
 
 
 class ScorerHttpTests(unittest.TestCase):

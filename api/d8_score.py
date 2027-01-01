@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import hmac
 import json
 import os
-from d8_runtime import EDITIONS, VERSION, score
+from d8_runtime import EDITIONS, VERSION, is_modular, score
 
 class handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -32,7 +32,7 @@ class handler(BaseHTTPRequestHandler):
             edition = obj.get('edition')
             if 'edition' in obj and (not isinstance(edition, str) or edition not in EDITIONS):
                 return self.reply(409,{})
-            if edition == 'cases-2':
+            if is_modular(edition):
                 order_index = obj.get('orderIndex')
                 if type(order_index) is not int or not 0 <= order_index < 128:
                     return self.reply(400,{})

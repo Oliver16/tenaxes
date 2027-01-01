@@ -1,5 +1,7 @@
 import readings from './genome-readings.json'
 import { order } from '@/lib/d8/bank'
+import { editionOf } from '@/lib/d8/edition'
+import type { Edition } from '@/lib/d8/editions'
 import { applicationTopics } from './application-readings'
 
 // These topics are useful for interpreting a profile but do not by themselves award a match.
@@ -60,6 +62,9 @@ for (const [slot, topic] of Object.entries(applicationTopics)) {
   if (!slots.includes(slot)) slots.push(slot)
 }
 
+const withNotes: Record<NonNullable<Edition['notes']>, Record<string, Topic>> = { 'cases-2': edition2Topics }
+
 export function topicsForEdition(edition?: string) {
-  return edition === 'cases-2' ? edition2Topics : topics
+  const notes = editionOf(edition).notes
+  return notes ? withNotes[notes] : topics
 }
