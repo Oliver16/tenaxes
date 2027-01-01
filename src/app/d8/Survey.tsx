@@ -10,7 +10,7 @@ import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
 import { newest, drawOrder } from '@/lib/d8/edition'
-import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPrefix } from '@/lib/d8/browser-storage'
+import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
 import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
 import {
@@ -174,17 +174,31 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
   )
 }
 
+function signedOutText(owner: string, chosen: boolean) {
+  if (chosen) return 'You signed out. Sign in again to resume your account survey.'
+  const place = unsentPlace(owner)
+  return 'Your session ended. Sign in again to resume your account survey.' + (place
+    ? ' Your latest answers have not been sent yet. ' + (place === 'browser' ? 'They are kept in this browser for up to 30 days and will be sent when you sign in.' : 'Keep this page open until you do, or they will be lost.')
+    : '')
+}
+
 export default function Survey() {
   const { user, loading } = useAuth()
   const owner = user?.id ?? 'guest'
   const previous = useRef(owner)
-  const signedOut = owner === 'guest' && previous.current !== 'guest'
+  const chosen = useRef(true)
+  const signedOut = owner === 'guest' && previous.current !== 'guest' ? signedOutText(previous.current, chosen.current) : ''
   useEffect(() => { previous.current = owner }, [owner])
+  useEffect(() => {
+    const left = (e: Event) => { chosen.current = (e as CustomEvent).detail.chosen }
+    window.addEventListener('d8-owner-signed-out', left)
+    return () => window.removeEventListener('d8-owner-signed-out', left)
+  }, [])
   const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} />
   return user ? <D8Account key={owner}>{survey}</D8Account> : survey
 }
 
-function SurveySession({ owner, initializing, signedOut }: { owner: string; initializing: boolean; signedOut: boolean }) {
+function SurveySession({ owner, initializing, signedOut }: { owner: string; initializing: boolean; signedOut: string }) {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
@@ -209,7 +223,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const [trouble, setTrouble] = useState<Trouble>(null)
   const [blocked, setBlocked] = useState<Blocked>(null)
   const [backedUp, setBackedUp] = useState(true)
-  const [spoken, setSpoken] = useState(signedOut ? 'Signed out. Sign in again to resume your account survey.' : '')
+  const [spoken, setSpoken] = useState(signedOut)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [followUp, setFollowUp] = useState<string | null>(null)
   const [showClashes, setShowClashes] = useState(false)
@@ -813,7 +827,8 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     }
     const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
     const left = (e: Event) => {
-      if ((e as CustomEvent).detail === owner) suppressed.current = true
+      const detail = (e as CustomEvent).detail
+      if (detail.owner === owner && detail.chosen) suppressed.current = true
     }
     window.addEventListener('d8-before-sign-out', check)
     window.addEventListener('d8-owner-signed-out', left)
@@ -897,7 +912,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
         <h1>Sequencing your worldview</h1>
         <p className="d8s-sr" role="status">{spoken}</p>
 
-        {signedOutNotice && <p className="d8s-note" role="status">You signed out. Sign in again to resume your account survey.</p>}
+        {signedOutNotice && <p className="d8s-note" role="status">{signedOutNotice}</p>}
         {updating && <p className="d8s-note" role="status">Your survey update includes unchanged answers from your earlier result. The updated survey opens at the first question you still need to answer.</p>}
         {fresh ? (
           <section className="d8s-intro" aria-label="Before you start">

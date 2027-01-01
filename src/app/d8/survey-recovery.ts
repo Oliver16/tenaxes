@@ -1,5 +1,5 @@
 import { validateAnswers, type Answer, type Answers } from '@/lib/d8/bank'
-import { deviceKey, devicePreference, unsentPrefix } from '@/lib/d8/browser-storage'
+import { deviceKey, devicePreference, dropUnsent, readUnsent, writeUnsent } from '@/lib/d8/browser-storage'
 import { otherCase, same } from './survey-path'
 
 export const VERSION = '08.9'
@@ -104,18 +104,16 @@ export function sameLayout(a: Draft, b: Draft) {
 
 export function readBackups(owner: string, server: Draft) {
   const found: BrowserBackup[] = []
-  const prefix = unsentPrefix(owner)
   let layout = server
   let missing = false
   try {
-    const items = Object.keys(window.localStorage).filter(k => k.startsWith(prefix)).flatMap(key => {
-      const raw = window.localStorage.getItem(key) ?? ''
+    const items = readUnsent(owner).flatMap(({ key, raw }) => {
       let backup: Backup | null
       try { backup = JSON.parse(raw) as Backup } catch { backup = null }
       if (!backup || backup.v !== VERSION || !Array.isArray(backup.mine) || !Array.isArray(backup.check) ||
           !Number.isSafeInteger(backup.rev) || backup.rev < 0 || !(Date.now() - backup.at < BACKUP_AGE) ||
           !validLayout(backup.edition, backup.orderIndex)) {
-        window.localStorage.removeItem(key)
+        dropUnsent(key)
         return []
       }
       return [{ key, raw, backup }]
@@ -146,20 +144,17 @@ export function writeBackup(key: string, stored: Draft, latest: Answers, interac
   try {
     const mine = changes(stored.answers, latest)
     const marks = interactionChanges(stored.interactions, interactions)
-    if (!mine.length && !Object.keys(marks).length) { window.localStorage.removeItem(key); return true }
+    if (!mine.length && !Object.keys(marks).length) { dropUnsent(key); return true }
     const check = Object.entries(stored.answers).slice(-10)
     const b: Backup = {
       v: VERSION, edition: stored.edition, orderIndex: stored.orderIndex, rev: stored.revision,
       at: Date.now(), mine, check, interactions: marks,
     }
-    window.localStorage.setItem(key, JSON.stringify(b))
-    return true
+    return writeUnsent(key, JSON.stringify(b))
   } catch { return false }
 }
 
-export function dropBackup(key: string, raw?: string) {
-  try { if (raw === undefined || window.localStorage.getItem(key) === raw) window.localStorage.removeItem(key) } catch { /* unavailable */ }
-}
+export const dropBackup = dropUnsent
 
 export function optedIn(owner: string): boolean {
   try { return window.localStorage.getItem(devicePreference(owner)) === '1' } catch { return false }

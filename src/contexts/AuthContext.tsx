@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { User, Session, AuthError } from '@supabase/supabase-js'
 import { supabase, Profile, Role } from '@/lib/supabase'
 import { getUserRoles } from '@/lib/roles'
-import { clearLocalSurvey } from '@/lib/d8/browser-storage'
+import { SIGN_OUT_WINDOW, endLocalSession, forgetSignOut, noteSignOut } from '@/lib/d8/browser-storage'
 
 interface AuthContextType {
   user: User | null
@@ -49,8 +49,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT' && lastUser.current) {
-        window.dispatchEvent(new CustomEvent('d8-owner-signed-out', { detail: lastUser.current }))
-        clearLocalSurvey(lastUser.current, true)
+        const owner = lastUser.current
+        const chosen = endLocalSession(owner)
+        window.dispatchEvent(new CustomEvent('d8-owner-signed-out', { detail: { owner, chosen } }))
       }
       lastUser.current = session?.user.id ?? null
       setLoading(true)
@@ -119,7 +120,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const detail: { ready?: Promise<boolean> } = {}
     window.dispatchEvent(new CustomEvent('d8-before-sign-out', { detail }))
     if (detail.ready && !await detail.ready) return
-    await supabase.auth.signOut()
+    const owner = lastUser.current
+    if (owner) noteSignOut(owner)
+    const { error } = await supabase.auth.signOut()
+    // Leave time for other open tabs to hear about it.
+    if (owner) setTimeout(() => forgetSignOut(owner), error ? 0 : SIGN_OUT_WINDOW)
   }
 
   const hasRoleCheck = (roleId: string) => {
