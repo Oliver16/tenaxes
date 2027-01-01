@@ -49,6 +49,14 @@ const { shareFormats } = await load('../../sharing/model.ts')
 const admin = await load('../../admin/d8-report.ts')
 const update = await load('../../../app/api/d8/results/[sessionId]/update/route.ts')
 
+/** The picture's band drawing: the svg with one group for each chromosome. */
+const svgs = node => Array.isArray(node) ? node.flatMap(svgs) : !node || typeof node !== 'object' ? [] : node.type === 'svg' ? [node] : svgs(node.children)
+const drawing = picture => {
+  const [bands, ...rest] = svgs(picture).filter(svg => svg.children.flat().filter(n => n?.type === 'g').length === genome.groups.length)
+  assert.ok(bands && !rest.length)
+  return bands
+}
+
 const sets = answerSets()
 const editions = [undefined, 'cases-1', 'cases-2']
 const routed = (answers, edition, order) => {
@@ -158,7 +166,8 @@ test('links, cards and side-by-side comparisons are the same for each pair of ed
       version: f.snapshot.version, snapshot: print(f.snapshot), friend: print(friend),
       opens: print(sources.map(s => [genome.unpack(stored, s), genome.unpack(legacy, s)])),
       versions: sources.map(s => [genome.unpack(stored, s)?.version ?? null, genome.unpack(legacy, s)?.version ?? null]),
-      cards: print(Object.keys(shareFormats).map(format => card.GenomeCard({ g: f.snapshot, format }))),
+      // The drawing only. The name, logo and text around it may change.
+      cards: print(Object.keys(shareFormats).map(format => drawing(card.GenomeCard({ g: f.snapshot, format })))),
     }
   }
   pin('shares', rows)

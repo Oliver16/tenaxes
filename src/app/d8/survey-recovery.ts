@@ -1,7 +1,8 @@
 import { validateAnswers, type Answer, type Answers } from '@/lib/d8/bank'
 import { validPresentation } from '@/lib/d8/edition'
 import { deviceKey, devicePreference, dropUnsent, readUnsent, writeUnsent } from '@/lib/d8/browser-storage'
-import { otherCase, same } from './survey-path'
+import { parseClosed, same, type Closed } from '@/lib/d8/closed'
+import { otherCase } from './survey-path'
 
 export const VERSION = '08.9'
 export type Interaction = 'same-answer' | 'edit-first' | 'same-for-all'
@@ -14,6 +15,7 @@ export type Draft = {
   orderIndex?: number
   answers: Answers
   interactions?: Interactions
+  closed?: Closed
   revision: number
 }
 /** Without `to`, the answer was taken back so the question can be asked again. */
@@ -28,8 +30,9 @@ type Backup = {
   mine: Change[]
   check: [string, Answer][]
   interactions?: InteractionChanges
+  closed?: Closed
 }
-type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: InteractionChanges }
+type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: InteractionChanges; closed: Closed }
 
 const BACKUP_AGE = 30 * 24 * 3600 * 1000
 
@@ -83,15 +86,34 @@ function readInteractions(raw: unknown, answers: Answers): Interactions {
 
 export function parseDraft(value: unknown): Draft {
   if (!value || typeof value !== 'object') throw new Error('Invalid draft')
-  const { answers: raw, edition, orderIndex, revision, interactions, carried } = value as Draft
+  const { answers: raw, edition, orderIndex, revision, interactions, carried, closed } = value as Draft
   if (!Number.isSafeInteger(revision) || revision < 0 || !validLayout(edition, orderIndex)) throw new Error('Invalid draft metadata')
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Invalid draft answers')
   // Keep individual valid answers if an older draft contains an obsolete slot.
   const answers = (validateAnswers(raw, edition) ? raw : Object.fromEntries(
     Object.entries(raw).filter(([k, v]) => validateAnswers({ [k]: v }, edition)),
   )) as Answers
-  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers),
+  return { answers, edition, orderIndex, revision, interactions: readInteractions(interactions, answers), closed: parseClosed(closed, edition, answers),
     ...(Array.isArray(carried?.slots) ? { carried: { slots: carried.slots } } : {}) }
+}
+
+/** Saving has stopped until the person acts: the survey changed version, the draft is gone, or the session ended. */
+export type Blocked = null | 'version' | 'gone' | 'session'
+export type Refusal = Exclude<Blocked, null> | 'conflict' | 'error'
+
+/** Why the server refused a save. 412 means the request no longer comes from the account this page belongs to. */
+export function refusal(status: number, message = ''): Refusal {
+  if (status === 404) return 'gone'
+  if (status === 412) return 'session'
+  if (status === 409) return /refresh/i.test(message) ? 'version' : 'conflict'
+  return 'error'
+}
+
+/** What to tell someone whose session ended on this page. */
+export function sessionEndedText(unsent: 'browser' | 'page' | null) {
+  return 'Your session ended. Sign in again to resume your account survey.' + (unsent
+    ? ' Your latest answers have not been sent yet. ' + (unsent === 'browser' ? 'They are kept in this browser for up to 30 days and will be sent when you sign in.' : 'Keep this page open until you do, or they will be lost.')
+    : '')
 }
 
 export function sameLayout(a: Draft, b: Draft) {
@@ -130,13 +152,13 @@ export function readBackups(owner: string, server: Draft) {
         ...Object.fromEntries(Object.entries(b.interactions ?? {}).filter(([, mark]) => mark === null)),
         ...readInteractions(b.interactions, answers),
       }
-      found.push({ key, raw, at: b.at, mine, interactions })
+      found.push({ key, raw, at: b.at, mine, interactions, closed: parseClosed(b.closed, b.edition, {}) })
     }
   } catch { /* storage unavailable */ }
   return { draft: layout, found, missing }
 }
 
-export function writeBackup(key: string, stored: Draft, latest: Answers, interactions: Interactions): boolean {
+export function writeBackup(key: string, stored: Draft, latest: Answers, interactions: Interactions, closed: Closed = {}): boolean {
   try {
     const mine = changes(stored.answers, latest)
     const marks = interactionChanges(stored.interactions, interactions)
@@ -144,7 +166,7 @@ export function writeBackup(key: string, stored: Draft, latest: Answers, interac
     const check = Object.entries(stored.answers).slice(-10)
     const b: Backup = {
       v: VERSION, edition: stored.edition, orderIndex: stored.orderIndex, rev: stored.revision,
-      at: Date.now(), mine, check, interactions: marks,
+      at: Date.now(), mine, check, interactions: marks, closed,
     }
     return writeUnsent(key, JSON.stringify(b))
   } catch { return false }

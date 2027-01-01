@@ -1,4 +1,5 @@
-import type { Answer, Answers, Route } from '@/lib/d8/bank'
+import type { Answers, Route } from '@/lib/d8/bank'
+import { same } from '@/lib/d8/closed'
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import data from './survey-cards.json'
@@ -106,11 +107,6 @@ export function surveyScreens(route: Route, orderIndex?: number): Screen[] {
     }
     return screens
   })
-}
-
-export function same(a: Answer | undefined, b: Answer | undefined): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(x => b.includes(x))
-  return a === b
 }
 
 /** The second case was answered in the light of the first. Once the first changes, take the second back and ask it again. */
