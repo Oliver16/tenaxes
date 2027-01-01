@@ -1,0 +1,439 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-9",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "8dc058ae-90b5-4052-898b-830cb9763b3f",
+      "revision": 1,
+      "createdAt": "2027-01-01T07:40:24.401Z",
+      "rubric": "deep-dive-9",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "The limits of saying no",
+          "support": [
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-26/Common/1",
+            "answer:EC-05/Common/1",
+            "answer:CU-07.N/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:S1.e/Common/3",
+            "answer:BE-15/Clarify/1",
+            "answer:O5.d/Explore/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1"
+          ],
+          "counter": [
+            "answer:PH-01/Common/1",
+            "answer:EC-11/Common/1",
+            "answer:S1.d.labor/D07j/control",
+            "answer:S5a.a/Common/1"
+          ],
+          "reading": "A good society, as you imagine it, asks people to help others without promising that every need will be met by a public guarantee. That leaves room for both moral obligation and personal freedom, but it also leaves a hard question: who can a person in trouble count on when help is costly, uncertain or unpopular?\n\nYour duty to help reaches beyond national borders when starvation can be prevented at little cost. Fellow citizens can have some priority, but not over another person’s basic needs. This gives belonging moral weight without making it a complete account of what anyone is owed. At the same time, you reject the idea that any moral rule applies everywhere. Your commitments to particular people’s needs are therefore stronger evidence of your outlook than a claim that you want one rule imposed on everyone.\n\nPublic policy has a different job from personal generosity. You want reducing income differences to be an explicit goal, but reject a collective guarantee of essential services when the usual providers fall short. A person who needs medical care might benefit from a more equal distribution of income without being able to demand that anyone secure access to care. Your choices distinguish making resources less unequal from promising a remedy to each person who lacks something.\n\nOwnership raises a related puzzle about what freedom lets a worker decide. In your ideal economy, outside investors most often own businesses, while government bodies answerable to elected representatives hold final authority over major decisions in large companies. You also want a society in which no one works for an owner. The distinction may be between owning a business and directing the people who work in it, but the answers leave open how that business would operate. Encouraging many households to own productive assets could spread some of the benefits of ownership without settling who can say no at work.\n\nThe public authority given that role is not supposed to be infallible. You expect people in power to make bad decisions and place little hope in upbringing or institutions overcoming common failings. Your preferred protection is to be slow to discard what already works. That offers officials a reason for restraint, but it gives someone on the receiving end less assurance when the established arrangement itself is the problem.\n\nThis matters because you see unchecked dependence as a loss of freedom, even when the person with power does not interfere. Yet you reject a general right to refuse work ordered by government for the public benefit. A person’s freedom can therefore matter even when it does not include a right to say no to every demand. The unresolved boundary is what would protect that person from being subject to the very kind of unchecked power you regard as diminishing freedom.\n\nBelonging is more than receiving protection. You want minority communities established for generations to join shared institutions, with those institutions making room for their customs. You also treat helping offenders rejoin the community as a goal of sentencing in its own right. In both cases, life together has value beyond leaving people alone: institutions have a role in making participation possible. But participation does not necessarily mean an equal chance to direct the government; you allow only the governing party to compete to run the country.\n\nYour view of authority gives dissent a difficult place. Government must meet specific requirements to earn a moral right to demand obedience from people who never agreed to its rule, while a properly passed law is, by itself, enough to create a moral duty to obey. You nevertheless hold that peaceful political lawbreaking can be justified. Together, these choices suggest a society that protects people through shared duties and institutions, but at the price of leaving some decisions to authorities they cannot simply refuse. The most important boundary remains how a person can challenge those authorities when the promise of belonging and protection runs against their own judgment."
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Rules need a way to be challenged",
+          "support": [
+            "answer:S3.c/Common/1",
+            "answer:S3.a/Common/2"
+          ],
+          "counter": [
+            "answer:S5b.f/Common/1"
+          ],
+          "reading": "You want officials never to depart from their published decision rules, and you want someone independent to review whether a person is being held legally. Both choices make protection depend on more than an official’s goodwill. But a person denied a business permit may complain without being able to demand a review. A rule against departure does not, by itself, give everyone a way to correct a decision."
+        },
+        {
+          "id": "tensions-3",
+          "section": "tensions",
+          "title": "A limit on punishment",
+          "support": [
+            "answer:O5.a/Common/3"
+          ],
+          "counter": [
+            "answer:O5.a/Clarify/1"
+          ],
+          "reading": "You reject punishment more severe than a crime deserves, even to prevent further crime. Yet you would allow a judge to give a first-time shoplifter five years in a case where that is assumed to exceed what the offense deserves and publicity would sharply reduce shoplifting. The case tests whether the general limit holds when the benefit of crossing it is specified."
+        },
+        {
+          "id": "tensions-4",
+          "section": "tensions",
+          "title": "When an emergency continues",
+          "support": [
+            "answer:S5b.e/Common/1"
+          ],
+          "counter": [
+            "answer:S5b.e/Cases/2"
+          ],
+          "reading": "You allow a president to extend thirty-day emergency powers alone, but would let no one extend a governor’s evacuation power after flooding when homes are no longer in immediate danger. The two cases differ in office, power and remaining danger. They do not establish which difference sets the limit, but they show that an emergency’s continuation need not justify every extension."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "A court’s final word",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a"
+          ],
+          "counter": [
+            "answer:P6b"
+          ],
+          "reading": "You say a president must follow a highest court’s final ruling against an order. In the specific cases, you require the president to follow a ruling against gun-sale restrictions but not one against abortion restrictions. The subject of the order appears to matter to the outcome, although the answers do not establish why or what should happen in other cases."
+        },
+        {
+          "id": "convention-6",
+          "section": "convention",
+          "title": "Protecting what is wild",
+          "support": [
+            "answer:EN-08/D07/main-approach",
+            "answer:EN-02/Common/1",
+            "answer:EN-03/Common/1"
+          ],
+          "counter": [
+            "answer:EN-05/D08/inherit"
+          ],
+          "reading": "You favor setting wild places aside from use and enforceable limits on factory pollution, while rejecting a duty to protect natural landscapes as an inheritance for future generations. Protection need not depend on that particular reason for preserving a landscape. Your recognition that animal suffering matters even apart from human wellbeing gives the case for care another possible ground, without establishing it as the reason for every protection."
+        },
+        {
+          "id": "relationships-7",
+          "section": "relationships",
+          "title": "Agreements and a national veto",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D08/delegated"
+          ],
+          "counter": [
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "reading": "The definitions of institutional internationalism and national sovereignty both receive qualified fits, but the qualifications matter. You generally consider the United States bound by a treaty decision within an agreed majority-voting arrangement. You also want a national veto for decisions affecting vital national interests, even where majority voting was agreed. The same commitment to an agreement therefore sits beside a demand to reserve a power against some decisions."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Can investors own businesses without directing the people who work there?",
+          "why": "You want outside investors to own most businesses. You also want no one to work for an owner.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:BE-04/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-26/Common/1",
+            "answer:EC-05/Common/1",
+            "answer:CU-07.N/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:S1.e/Common/3",
+            "answer:BE-15/Clarify/1",
+            "answer:O5.d/Explore/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1",
+            "answer:PH-01/Common/1",
+            "answer:EC-11/Common/1",
+            "answer:S1.d.labor/D07j/control",
+            "answer:S5a.a/Common/1"
+          ]
+        },
+        {
+          "text": "Does preventing crime ever justify that extra prison time?",
+          "why": "You reject sentences longer than a crime deserves. Yet you’d allow one for a shoplifter if it sharply reduced shoplifting.",
+          "id": "q2",
+          "findingId": "tensions-3",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What matters to you about allowing the president’s extension but not the governor’s?",
+          "why": "You’d let a president extend emergency powers alone. You’d let no one extend a governor’s evacuation power once homes were no longer in immediate danger.",
+          "id": "q3",
+          "findingId": "tensions-4",
+          "refs": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ]
+        },
+        {
+          "text": "What matters to you about keeping a veto in those cases?",
+          "why": "You generally see the United States as bound by agreed treaty votes. You also want a veto when a decision affects vital national interests.",
+          "id": "q4",
+          "findingId": "relationships-7",
+          "refs": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D08/delegated",
+            "answer:W1.a/D07k/vital-veto"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:S5b.e/Common/1",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "The president is given emergency powers for thirty days. Who should be able to extend them? The president may extend them alone"
+        },
+        {
+          "id": "answer:S5b.e/Cases/2",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "Thirty days after severe flooding, transportation is still disrupted, but homes are no longer in immediate danger. Who should be able to extend the governor’s emergency power to order evacuations? No one should be able to extend it"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:BE-15/Clarify/1",
+          "kind": "answer",
+          "topic": "BE-15",
+          "text": "Which approach to minority communities established in the United States for generations comes closest to your view? These communities should join shared institutions, and those institutions should make room for their customs"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S1.d.labor/D07j/control",
+          "kind": "answer",
+          "topic": "S1.d.labor",
+          "text": "Adults generally have the right to refuse work the government orders them to do, even when the work would benefit the public. Disagree"
+        },
+        {
+          "id": "answer:S1.a/Common/1",
+          "kind": "answer",
+          "topic": "S1.a",
+          "text": "Can a government have a moral right to demand obedience from people who never personally agreed to its rule? Only if it earns that right by meeting specific requirements"
+        },
+        {
+          "id": "answer:S1.e/Common/3",
+          "kind": "answer",
+          "topic": "S1.e",
+          "text": "A person who depends on someone else’s unchecked goodwill is less free, even if that person never interferes. Agree"
+        },
+        {
+          "id": "answer:EC-11/Common/1",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care? No collective guarantee"
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "answer:EC-05/Common/1",
+          "kind": "answer",
+          "topic": "EC-05",
+          "text": "Public policy should encourage many households to own assets used to produce goods or services, such as farmland, equipment or shares in businesses. Strongly agree"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-26/Common/1",
+          "kind": "answer",
+          "topic": "EC-26",
+          "text": "Some people own businesses and others work for them. In the society you'd like to see, what happens to that divide? Selected — No one works for an owner any more, though some differences remain"
+        },
+        {
+          "id": "answer:S5b.f/Common/1",
+          "kind": "answer",
+          "topic": "S5b.f",
+          "text": "A government agency denies an application for a business permit. What chance should the applicant have to challenge the decision? Selected — May complain but cannot demand review"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Being slow to throw out what already works"
+        },
+        {
+          "id": "answer:S1.b/Common/1",
+          "kind": "answer",
+          "topic": "S1.b",
+          "text": "The fact that a law was properly passed is enough, by itself, to give me a moral duty to obey it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:S3.c/Common/1",
+          "kind": "answer",
+          "topic": "S3.c",
+          "text": "When should public officials be allowed to depart from the published rules governing their decisions? Selected — Never"
+        },
+        {
+          "id": "answer:S3.a/Common/2",
+          "kind": "answer",
+          "topic": "S3.a",
+          "text": "The person who reviews whether someone is being held legally should be independent of the agency that ordered it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:O5.d/Explore/1",
+          "kind": "answer",
+          "topic": "O5.d",
+          "text": "Helping offenders rejoin the community should be a goal of sentencing in its own right. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EN-03/Common/1",
+          "kind": "answer",
+          "topic": "EN-03",
+          "text": "The suffering of animals matters morally even when it has no effect on human wellbeing. Selected — Agree"
+        },
+        {
+          "id": "answer:EN-05/D08/inherit",
+          "kind": "answer",
+          "topic": "EN-05",
+          "text": "We owe future generations a duty to protect natural landscapes as part of the inheritance passed down to us. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-08/D07/main-approach",
+          "kind": "answer",
+          "topic": "EN-08",
+          "text": "In general, what should be the main approach to land and wild places? Selected — Set wild places aside from use"
+        },
+        {
+          "id": "answer:EN-02/Common/1",
+          "kind": "answer",
+          "topic": "EN-02",
+          "text": "I favor enforceable limits on the amount of pollution factories can release. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:PH-01/Common/1",
+          "kind": "answer",
+          "topic": "PH-01",
+          "text": "Which moral rules, if any, apply to everyone regardless of where they live? Selected — No moral rule applies to everyone"
+        },
+        {
+          "id": "answer:CU-07.D/Explore/1",
+          "kind": "answer",
+          "topic": "CU-07.D",
+          "text": "With better upbringing and institutions, how far could people overcome common failings, such as selfishness and poor judgment? Selected — Very little"
+        },
+        {
+          "id": "answer:S6.b/Common/1",
+          "kind": "answer",
+          "topic": "S6.b",
+          "text": "Deliberately breaking a law in a peaceful political protest can be morally justified. Selected — Strongly agree"
+        }
+      ]
+    }
+  ],
+  "generation": "8dc058ae-90b5-4052-898b-830cb9763b3f",
+  "upgradeAvailable": false
+}

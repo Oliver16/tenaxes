@@ -272,34 +272,24 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   assert.equal(accept(raw, thin, undefined, {}, 'fixture').findings.length, 1)
 })
 
-test('the live v7 fictional sample cites every available essay theme', async () => {
-  const { evidence } = await import('../../../lib/d8/deep-dive.ts')
-  const { essayEvidence } = evidence(result)
-  const fixture = JSON.parse(
-    readFileSync(new URL('../../../../docs/analytics/deep-dive-v7-sample.json', import.meta.url)),
-  )
-  const essay = fixture.history[0].findings.find((f) => f.section === 'philosophy')
-  const refs = new Set([...essay.support, ...essay.counter])
-  assert.equal(essayEvidence.length, 7)
-  for (const { theme, ids } of essayEvidence)
-    assert.ok(
-      ids.some((id) => refs.has(id)),
-      theme,
-    )
-})
-test('the live v8 fictional sample cites every available essay theme', async () => {
-  const { evidence } = await import('../../../lib/d8/deep-dive.ts')
-  const { essayEvidence } = evidence(result)
-  const fixture = JSON.parse(
-    readFileSync(new URL('../../../../docs/analytics/deep-dive-v8-sample.json', import.meta.url)),
-  )
-  assert.equal(fixture.rubric, 'deep-dive-8')
-  const essay = fixture.history[0].findings.find((f) => f.section === 'philosophy')
-  const refs = new Set([...essay.support, ...essay.counter])
-  assert.equal(essayEvidence.length, 7)
-  for (const { theme, ids } of essayEvidence)
-    assert.ok(
-      ids.some((id) => refs.has(id)),
-      theme,
-    )
-})
+for (const version of [7, 8, 9]) {
+  test(`the live v${version} fictional sample cites every available essay theme`, async () => {
+    const { evidence } = await import('../../../lib/d8/deep-dive.ts')
+    const { essayEvidence } = evidence(result)
+    const path = new URL(`../../../../docs/analytics/deep-dive-v${version}-sample.json`, import.meta.url)
+    const fixture = JSON.parse(readFileSync(path))
+    assert.equal(fixture.rubric, `deep-dive-${version}`)
+    const essay = fixture.history[0].findings.find((f) => f.section === 'philosophy')
+    const refs = new Set([...essay.support, ...essay.counter])
+    assert.equal(essayEvidence.length, 7)
+    for (const { theme, ids } of essayEvidence)
+      assert.ok(
+        ids.some((id) => refs.has(id)),
+        theme,
+      )
+    if (version === 9) {
+      const words = essay.title.trim().split(/\s+/).length
+      assert.ok(words >= 3 && words <= 7)
+    }
+  })
+}
