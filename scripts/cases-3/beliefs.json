@@ -137,7 +137,7 @@
   ]
  },
  "open-trade": {
-  "claim": "Open trade",
+  "claim": "Trade with other countries should be open.",
   "support": [
    "EC-18/Common/1 = open|strategic!"
   ],
@@ -189,7 +189,7 @@
   ]
  },
  "market-prices-also-against-broad-plan": {
-  "claim": "Markets",
+  "claim": "Market prices should be the main way to decide what gets made.",
   "support": [
    "EC-08/Repair/main-endpoint-mechanism = market"
   ],
@@ -511,7 +511,7 @@
   ]
  },
  "gradual-pace": {
-  "claim": "Gradual",
+  "claim": "Major laws are better phased in.",
   "support": [
    "PH-03/Common/2 = gradual"
   ],

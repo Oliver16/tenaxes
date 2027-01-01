@@ -2425,7 +2425,7 @@
     "questions_that_can_count": 19,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Most businesses should be privately owned, and outside investors may own them; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Open trade; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Most businesses should be privately owned, and outside investors may own them; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Trade with other countries should be open; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
    "defining": [
     {
      "id": "CL.1",
@@ -2714,7 +2714,7 @@
     },
     {
      "id": "ECON.02.571",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -7547,7 +7547,7 @@
     },
     {
      "id": "ECON.18.1235",
-     "belief": "Markets",
+     "belief": "Market prices should be the main way to decide what gets made.",
      "strength": "full",
      "supported_by": [
       [
@@ -13876,7 +13876,7 @@
     },
     {
      "id": "ECON.19.1271",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -18572,7 +18572,7 @@
     },
     {
      "id": "CULT.02.390",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -25490,7 +25490,7 @@
     },
     {
      "id": "ECON.03.629",
-     "belief": "Gradual",
+     "belief": "Major laws are better phased in.",
      "strength": "full",
      "supported_by": [
       [
@@ -28828,7 +28828,7 @@
     },
     {
      "id": "ECON.06.746",
-     "belief": "Markets",
+     "belief": "Market prices should be the main way to decide what gets made.",
      "strength": "full, provisional",
      "supported_by": [
       [
@@ -34729,7 +34729,7 @@
     },
     {
      "id": "ECON.12.1019",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -34851,7 +34851,7 @@
     },
     {
      "id": "ECON.12.1028",
-     "belief": "Gradual",
+     "belief": "Major laws are better phased in.",
      "strength": "full",
      "supported_by": [
       [
@@ -35398,7 +35398,7 @@
     "questions_that_can_count": 23,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Land can become fully private through first use or claim; Markets; Private businesses and voluntary groups should provide every service; Government should not be allowed to make people pay taxes; No government has a right to rule. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law should allow any kind of business ownership that people choose freely; Profit belongs to the owners, including those who do not work there; Government should not try to change who ends up with how much; Government should not regulate business at all; Government should have no role in the country’s industries; Force is wrong except against force or fraud. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 14 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Land can become fully private through first use or claim; Market prices should be the main way to decide what gets made; Private businesses and voluntary groups should provide every service; Government should not be allowed to make people pay taxes; No government has a right to rule. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law should allow any kind of business ownership that people choose freely; Profit belongs to the owners, including those who do not work there; Government should not try to change who ends up with how much; Government should not regulate business at all; Government should have no role in the country’s industries; Force is wrong except against force or fraud. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 14 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.13.1051",
@@ -35593,7 +35593,7 @@
     },
     {
      "id": "ECON.13.1060",
-     "belief": "Markets",
+     "belief": "Market prices should be the main way to decide what gets made.",
      "strength": "full",
      "supported_by": [
       [
@@ -36182,7 +36182,7 @@
     },
     {
      "id": "ECON.13.1069",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -37713,7 +37713,7 @@
     },
     {
      "id": "ECON.15.1135",
-     "belief": "Markets",
+     "belief": "Market prices should be the main way to decide what gets made.",
      "strength": "full",
      "supported_by": [
       [
@@ -37812,7 +37812,7 @@
     },
     {
      "id": "ECON.15.1141",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -39206,7 +39206,7 @@
     },
     {
      "id": "ECON.17.1206",
-     "belief": "Open trade",
+     "belief": "Trade with other countries should be open.",
      "strength": "partial",
      "supported_by": [
       [
@@ -44376,7 +44376,7 @@
     "questions_that_can_count": 4,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Big changes should come in small steps that can be tested and corrected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: When results are uncertain, choose the step that can be undone; Gradual. None of its 2 limits may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Big changes should come in small steps that can be tested and corrected. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: When results are uncertain, choose the step that can be undone; Major laws are better phased in. None of its 2 limits may apply.",
    "defining": [
     {
      "id": "OUT.08.502",
@@ -44436,7 +44436,7 @@
     },
     {
      "id": "OUT.08.pace",
-     "belief": "Gradual",
+     "belief": "Major laws are better phased in.",
      "strength": "full",
      "supported_by": [
       [
