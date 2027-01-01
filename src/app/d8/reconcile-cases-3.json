@@ -50,6 +50,35 @@
     "source": "a king or queen to have the final say in government",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.c/D08/royal",
+      "codes": [
+       "court",
+       "legislature",
+       "other",
+       "shared"
+      ]
+     }
+    ],
+    "note": "You would not give the monarch the last word when a royal order conflicts with the constitution.",
+    "round": "r5",
+    "review": "ABS-4"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "AUTH.AUTH": [
@@ -83,6 +112,19 @@
     "source": "a strong, continuous government serves the public better",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "AUTH.CD": [
@@ -182,6 +224,32 @@
     "source": "public help when those cannot cope",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-10/D07b/main-ground",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "AUTH.CIV": [
@@ -315,7 +383,8 @@
       ]
      }
     ],
-    "note": "You would support a law that gives one party all the top offices."
+    "note": "You would support a law that gives one party all the top offices.",
+    "review": "ELEC-1"
    },
    {
     "all": [
@@ -410,6 +479,84 @@
     "source": "a limited government that protects people and property",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S4.b/Common/1/Detail",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "C3a.a/Repair/OfficialGrounds",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say immorality alone is reason enough to outlaw something, and a religious teaching alone is reason enough for a law.",
+    "round": "r5",
+    "review": "CL-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/Common/1",
+      "codes": [
+       "nominal",
+       "monopoly"
+      ]
+     }
+    ],
+    "note": "You would allow no challengers, or only the ones the party in power approves.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/D08b/rivals",
+      "codes": [
+       "nominal",
+       "no",
+       "none"
+      ]
+     }
+    ],
+    "note": "In the system you have in mind, other parties could not win power through a national election.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.b/Common/1",
+      "codes": [
+       "hard_to_beat",
+       "closed"
+      ]
+     }
+    ],
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.c/Common/1",
+      "codes": [
+       "veto",
+       "block"
+      ]
+     }
+    ],
+    "note": "You would let someone stop the winners of a fair election from taking office.",
+    "round": "r5",
+    "review": "ELEC-1"
    }
   ],
   "AUTH.CM": [
@@ -438,6 +585,19 @@
     "source": "a king or queen as head of state, with powers set and limited by law",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.c/D08/royal",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there should be no binding constitution.",
+    "round": "r5",
+    "review": "N4"
    }
   ],
   "AUTH.CON": [
@@ -533,6 +693,19 @@
      }
     ],
     "note": "You would not let a court overturn a monarch’s order, even one that breaks the country’s basic law."
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.c/D08/royal",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there should be no binding constitution.",
+    "round": "r5",
+    "review": "N4"
    }
   ],
   "AUTH.DD": [
@@ -628,6 +801,21 @@
     ],
     "note": "You would let the government stay in power after it loses an election.",
     "round": "r3"
+   }
+  ],
+  "AUTH.DEF": [
+   {
+    "all": [
+     {
+      "slot": "W2a.a/Common/1",
+      "codes": [
+       "neither"
+      ]
+     }
+    ],
+    "note": "You support none of the listed ways to discourage an attack, promises to allies included.",
+    "round": "r5",
+    "review": "N11"
    }
   ],
   "AUTH.EA": [
@@ -795,6 +983,32 @@
     "round": "r3"
    }
   ],
+  "AUTH.FED": [
+   {
+    "all": [
+     {
+      "slot": "S5b.c/Common/1",
+      "codes": [
+       "final"
+      ]
+     }
+    ],
+    "note": "You would give the head of state a final word that no court or legislature can overrule.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "round": "r3"
+   }
+  ],
   "AUTH.HUM": [
    {
     "all": [
@@ -904,6 +1118,33 @@
     "source": "Someone who claims land or other resources may therefore owe payment to everyone else",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.d.body/D07b/principle",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You do not think adults should have the final say over their own bodies.",
+    "round": "r5",
+    "review": "LL-4"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D08b/value",
+      "codes": [
+       "user"
+      ]
+     }
+    ],
+    "note": "You say the company should not have to pay for the right to use the land.",
+    "round": "r5",
+    "review": "LL-7"
    }
   ],
   "AUTH.MIN": [
@@ -1023,6 +1264,77 @@
     "source": "Police, courts and national defense are its proper work",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/2",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You would not let government make residents pay for police protection.",
+    "round": "r5",
+    "review": "MIN-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/3",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You would not let government run courts whose decisions bind both sides.",
+    "round": "r5",
+    "review": "MIN-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Clarify/2",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You would not let government enforce contracts in court.",
+    "round": "r5",
+    "review": "MIN-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Explore/2",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would let government make workers pay into a public pension.",
+    "round": "r5",
+    "review": "MIN-3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1/Conditions",
+      "codes": [
+       "school",
+       "health",
+       "pension"
+      ]
+     }
+    ],
+    "note": "You would let government tax people for schools, health care or retirement income.",
+    "round": "r5",
+    "review": "MIN-3"
    }
   ],
   "AUTH.MOR": [
@@ -1271,6 +1583,22 @@
     ],
     "note": "The society you ultimately want has no government.",
     "source": "government may sometimes stop adults from harming themselves",
+    "for": "pair",
+    "round": "r3"
+   }
+  ],
+  "AUTH.PER": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "one leader makes the major decisions and picks the top officials",
     "for": "pair",
     "round": "r3"
    }
@@ -1568,6 +1896,21 @@
     "note": "You say the US may use force abroad for a wide range of goals, such as protecting trade or spreading democracy."
    }
   ],
+  "AUTH.REST": [
+   {
+    "all": [
+     {
+      "slot": "O5.c/Clarify/1",
+      "codes": [
+       "unavailable"
+      ]
+     }
+    ],
+    "note": "You would give the vandal no say in the amends.",
+    "round": "r5",
+    "review": "REST-1"
+   }
+  ],
   "AUTH.RL": [
    {
     "all": [
@@ -1703,6 +2046,26 @@
      }
     ],
     "note": "You say immorality is reason enough by itself to ban something."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D07b/equal-resource-claim",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "EC-06/D07e/exclusive",
+      "codes": [
+       "equal_share"
+      ]
+     }
+    ],
+    "note": "You say everyone has an equal right to the value of natural resources, and that a company owes everyone equal payments for sole use of a spring.",
+    "round": "r5",
+    "review": "RL-2"
    }
   ],
   "AUTH.SEC": [
@@ -1750,6 +2113,34 @@
      }
     ],
     "note": "You would like a council of religious scholars that can block new laws."
+   },
+   {
+    "all": [
+     {
+      "slot": "C4a.c/Common/1",
+      "codes": [
+       "differentiated",
+       "denied"
+      ]
+     }
+    ],
+    "note": "You would bar a candidate from a minority religion, or ask more of them.",
+    "round": "r5",
+    "review": "SEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "C4a.c/Clarify/1",
+      "codes": [
+       "differentiated",
+       "denied"
+      ]
+     }
+    ],
+    "note": "You would bar a candidate who has no religion, or ask more of them.",
+    "round": "r5",
+    "review": "SEC-1"
    }
   ],
   "AUTH.SL": [
@@ -1818,7 +2209,8 @@
       ]
      }
     ],
-    "note": "You would allow no challengers, or only the ones the party in power approves."
+    "note": "You would allow no challengers, or only the ones the party in power approves.",
+    "review": "ELEC-1"
    },
    {
     "all": [
@@ -1830,7 +2222,8 @@
       ]
      }
     ],
-    "note": "You would support a law that gives one party all the top offices."
+    "note": "You would support a law that gives one party all the top offices.",
+    "review": "ELEC-1"
    },
    {
     "all": [
@@ -1892,6 +2285,75 @@
     "source": "want government to secure conditions such as education, health care",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/D08b/rivals",
+      "codes": [
+       "nominal",
+       "no",
+       "none"
+      ]
+     }
+    ],
+    "note": "In the system you have in mind, other parties could not win power through a national election.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.b/Common/1",
+      "codes": [
+       "hard_to_beat",
+       "closed"
+      ]
+     }
+    ],
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.c/Common/1",
+      "codes": [
+       "veto",
+       "block"
+      ]
+     }
+    ],
+    "note": "You would let someone stop the winners of a fair election from taking office.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-10/D07b/main-ground",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "AUTH.SOV": [
@@ -2153,6 +2615,60 @@
     "source": "individual liberty, constitutional government and a market economy",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.a/D07b/ruler-limits",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You do not think another body should be able to make the top leader obey the law.",
+    "round": "r5",
+    "review": "CON-7"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5b.a/D07g/movement",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would let a movement that won power stop independent bodies from checking its leaders.",
+    "round": "r5",
+    "review": "CON-7"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-01/Common/1",
+      "codes": [
+       "none"
+      ]
+     },
+     {
+      "slot": "CU-01/D07b/main-reason",
+      "codes": [
+       "none"
+      ]
+     },
+     {
+      "slot": "CU-01/D07h/presumption",
+      "codes": [
+       "sd",
+       "d"
+      ]
+     }
+    ],
+    "note": "You say long-lived customs tell us nothing, that being old is no reason to keep institutions, and that the parade’s history is not a strong reason to keep it.",
+    "round": "r5",
+    "review": "LC-1"
    }
   ],
   "CULT.03": [
@@ -2242,6 +2758,35 @@
     ],
     "note": "You would limit government to protection and a few basics, such as roads.",
     "source": "support public services and social reform",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-10/D07b/main-ground",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
+   }
+  ],
+  "CULT.04": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "independent nations that protect their own culture, borders and traditions",
     "for": "pair",
     "round": "r3"
    }
@@ -2592,7 +3137,8 @@
     "note": "You say people should not earn income just from owning something.",
     "source": "Owners keep the profits",
     "for": "pair",
-    "round": "r3"
+    "round": "r3",
+    "review": "CAP-3"
    }
   ],
   "ECON.03": [
@@ -2764,6 +3310,45 @@
     "source": "firm business rules",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-01/D08b/majority",
+      "codes": [
+       "minority"
+      ]
+     }
+    ],
+    "note": "You want less than half of businesses to be privately owned.",
+    "round": "r5",
+    "review": "SD-6"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-10/D07b/main-ground",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "ECON.04": [
@@ -2915,6 +3500,32 @@
     "source": "social ownership to replace investor ownership",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "CU-10/D07b/main-ground",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "ECON.05": [
@@ -3360,6 +3971,19 @@
     "source": "a workers’ state that owns and plans the economy",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ],
   "ECON.09": [
@@ -3620,6 +4244,22 @@
     "source": "Each person’s reward would depend on the work they do",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-02/D08b/title",
+      "codes": [
+       "private",
+       "working",
+       "investors",
+       "oppose"
+      ]
+     }
+    ],
+    "note": "You want private owners to hold the factory’s equipment, or do not think workers should run factories.",
+    "round": "r5",
+    "review": "CA-3"
    }
   ],
   "ECON.12": [
@@ -3956,6 +4596,79 @@
     "round": "r3"
    }
   ],
+  "ECON.15": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "collect most of its rental value as a tax",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-16/Common/1/Other",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to make people pay taxes.",
+    "source": "collect most of its rental value as a tax",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/farm-land",
+      "codes": [
+       "full"
+      ]
+     }
+    ],
+    "note": "You say land belongs outright to whoever first worked it.",
+    "source": "the value of land belongs to the whole community",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/Common/2",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say a person can simply claim land that no one owns.",
+    "source": "the value of land belongs to the whole community",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-01/Common/1",
+      "codes": [
+       "ban"
+      ]
+     }
+    ],
+    "note": "You would ban businesses owned by outside investors.",
+    "source": "leave land in private hands and lower or end taxes on work and buildings",
+    "for": "pair",
+    "round": "r3"
+   }
+  ],
   "ECON.16": [
    {
     "all": [
@@ -4156,6 +4869,92 @@
     "source": "an active government that helps everyone take part",
     "for": "pair",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "no_functions"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
+   }
+  ],
+  "OUT.01": [
+   {
+    "all": [
+     {
+      "slot": "S5a.a/Common/1",
+      "codes": [
+       "nominal",
+       "monopoly"
+      ]
+     }
+    ],
+    "note": "You would allow no challengers, or only the ones the party in power approves.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.a/D08b/rivals",
+      "codes": [
+       "nominal",
+       "no",
+       "none"
+      ]
+     }
+    ],
+    "note": "In the system you have in mind, other parties could not win power through a national election.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.b/Common/1",
+      "codes": [
+       "hard_to_beat",
+       "closed"
+      ]
+     }
+    ],
+    "note": "You would let the election rules keep the ruling party in power, or make it very hard to beat.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.c/Common/1",
+      "codes": [
+       "veto",
+       "block"
+      ]
+     }
+    ],
+    "note": "You would let someone stop the winners of a fair election from taking office.",
+    "round": "r5",
+    "review": "ELEC-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "S5a.d/D07b/one-party",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would support a law that gives one party all the top offices.",
+    "round": "r5",
+    "review": "ELEC-1"
    }
   ],
   "OUT.02": [
@@ -4180,6 +4979,19 @@
      }
     ],
     "note": "You want wealthy countries to produce more."
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-09/D08/habitat",
+      "codes": [
+       "yes"
+      ]
+     }
+    ],
+    "note": "You would let a company build the resort even though it would destroy a species’ only home.",
+    "round": "r5",
+    "review": "DEEP-3"
    }
   ],
   "OUT.03": [
@@ -4249,6 +5061,22 @@
      }
     ],
     "note": "You want wealthy countries to produce less."
+   }
+  ],
+  "OUT.07": [
+   {
+    "all": [
+     {
+      "slot": "EC-01/Common/1",
+      "codes": [
+       "ban"
+      ]
+     }
+    ],
+    "note": "You would ban businesses owned by outside investors.",
+    "source": "clear property rights, trade and lawsuits over damage",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "SOC.02": [
@@ -4508,153 +5336,59 @@
     ],
     "note": "You did not agree that voting rights should be equal whatever a person’s race.",
     "round": "r3"
-   }
-  ],
-  "AUTH.FED": [
-   {
-    "all": [
-     {
-      "slot": "S5b.c/Common/1",
-      "codes": [
-       "final"
-      ]
-     }
-    ],
-    "note": "You would give the head of state a final word that no court or legislature can overrule.",
-    "round": "r3"
    },
    {
     "all": [
      {
-      "slot": "S1.c/D08/state",
+      "slot": "SO-03/Clarify/1",
       "codes": [
-       "no"
+       "family"
       ]
      }
     ],
-    "note": "The society you ultimately want has no government.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.PER": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government.",
-    "source": "one leader makes the major decisions and picks the top officials",
-    "for": "pair",
-    "round": "r3"
-   }
-  ],
-  "CULT.04": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government.",
-    "source": "independent nations that protect their own culture, borders and traditions",
-    "for": "pair",
-    "round": "r3"
-   }
-  ],
-  "ECON.15": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government.",
-    "source": "collect most of its rental value as a tax",
-    "for": "pair",
-    "round": "r3"
+    "note": "You would let the law treat women and men differently in divorce and child custody.",
+    "round": "r5",
+    "review": "FEM-5"
    },
    {
     "all": [
      {
-      "slot": "EC-16/Common/1/Other",
+      "slot": "C4a.a/Common/1",
       "codes": [
-       "d",
-       "sd"
+       "a",
+       "sa"
       ]
      }
     ],
-    "note": "You say government should not be allowed to make people pay taxes.",
-    "source": "collect most of its rental value as a tax",
-    "for": "pair",
-    "round": "r3"
+    "note": "You say members of some racial groups are worth more as human beings than others.",
+    "round": "r5",
+    "review": "FEM-5"
    },
    {
     "all": [
      {
-      "slot": "NEW/farm-land",
-      "codes": [
-       "full"
-      ]
-     }
-    ],
-    "note": "You say land belongs outright to whoever first worked it.",
-    "source": "the value of land belongs to the whole community",
-    "for": "pair",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EC-06/Common/2",
+      "slot": "CU-10/D07b/main-ground",
       "codes": [
        "none"
       ]
      }
     ],
-    "note": "You say a person can simply claim land that no one owns.",
-    "source": "the value of land belongs to the whole community",
-    "for": "pair",
-    "round": "r3"
+    "note": "You say there is no good reason for a society to help its poorest members.",
+    "round": "r5",
+    "review": "N3"
    },
    {
     "all": [
      {
-      "slot": "EC-01/Common/1",
+      "slot": "S1.f/Common/1",
       "codes": [
-       "ban"
+       "no_functions"
       ]
      }
     ],
-    "note": "You would ban businesses owned by outside investors.",
-    "source": "leave land in private hands and lower or end taxes on work and buildings",
-    "for": "pair",
-    "round": "r3"
-   }
-  ],
-  "OUT.07": [
-   {
-    "all": [
-     {
-      "slot": "EC-01/Common/1",
-      "codes": [
-       "ban"
-      ]
-     }
-    ],
-    "note": "You would ban businesses owned by outside investors.",
-    "source": "clear property rights, trade and lawsuits over damage",
-    "for": "pair",
-    "round": "r3"
+    "note": "You say government should not be allowed to force people to do things or to pay for things.",
+    "round": "r5",
+    "review": "N21"
    }
   ]
  },
@@ -4976,6 +5710,52 @@
      }
     ],
     "note": "You say going outside the constitution to replace a fairly elected government could be justified."
+   },
+   {
+    "all": [
+     {
+      "slot": "G3.a/Common/1",
+      "codes": [
+       "5"
+      ]
+     }
+    ],
+    "note": "You would let an ordinary law change the Constitution.",
+    "round": "r5",
+    "review": "N15"
+   }
+  ],
+  "AUTH.DD": [
+   {
+    "all": [
+     {
+      "slot": "G5.a/Common/1",
+      "codes": [
+       "concurrent"
+      ]
+     },
+     {
+      "slot": "G5.a/D07i/regular",
+      "codes": [
+       "revisable"
+      ]
+     }
+    ],
+    "note": "Voters and legislators must both approve, and you would let Congress pass a new version of a law that voters rejected.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "G5.a/Common/1",
+      "codes": [
+       "some_binding"
+      ]
+     }
+    ],
+    "note": "You want legislators to decide most laws and voters to decide some.",
+    "round": "r5",
+    "review": "DD-5"
    }
   ],
   "AUTH.EA": [
@@ -5108,6 +5888,49 @@
     "note": "You say a country’s right to run itself rules out invading, even to stop mass killing."
    }
   ],
+  "AUTH.INT": [
+   {
+    "all": [
+     {
+      "slot": "W1.a/D08/delegated",
+      "codes": [
+       "vital"
+      ]
+     }
+    ],
+    "note": "You would accept a treaty decision except when a vital national interest is at stake.",
+    "round": "r5",
+    "review": "INT-2"
+   }
+  ],
+  "AUTH.LL": [
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "unrestricted"
+      ]
+     }
+    ],
+    "note": "You would let government do anything that does enough good.",
+    "round": "r5",
+    "review": "LL-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D08b/value",
+      "codes": [
+       "loss"
+      ]
+     }
+    ],
+    "note": "You would pay only the people who lose use of the land.",
+    "round": "r5",
+    "review": "LL-7"
+   }
+  ],
   "AUTH.MIN": [
    {
     "all": [
@@ -5176,19 +5999,19 @@
      }
     ],
     "note": "You would have government own and run some services or industries, such as water, hospitals or banks."
-   }
-  ],
-  "AUTH.MOR": [
+   },
    {
     "all": [
      {
-      "slot": "S4.b/Common/1",
+      "slot": "S1.f/Common/1",
       "codes": [
-       "relevant"
+       "exceptions"
       ]
      }
     ],
-    "note": "You say immorality can count as a reason for a ban, but is not enough by itself."
+    "note": "You would let government do more than protect people, with a few basics such as roads.",
+    "round": "r5",
+    "review": "MIN-1"
    }
   ],
   "AUTH.OP": [
@@ -5260,6 +6083,21 @@
      }
     ],
     "note": "You would let the government draft adults in a major war."
+   }
+  ],
+  "AUTH.RC": [
+   {
+    "all": [
+     {
+      "slot": "CU-06/Common/1",
+      "codes": [
+       "private"
+      ]
+     }
+    ],
+    "note": "You would leave the choice of how to live to individuals.",
+    "round": "r5",
+    "review": "RC-3"
    }
   ],
   "AUTH.RD": [
@@ -5379,6 +6217,20 @@
      }
     ],
     "note": "You would have the US strike the bases of a group that attacks cargo ships."
+   },
+   {
+    "all": [
+     {
+      "slot": "W2b.c/Common/1",
+      "codes": [
+       "no_presumption",
+       "for"
+      ]
+     }
+    ],
+    "note": "You do not say that those who want to use force should have to make the case.",
+    "round": "r5",
+    "review": "RES-1"
    }
   ],
   "AUTH.REST": [
@@ -5453,6 +6305,47 @@
      }
     ],
     "note": "You would have government make sure a struggling family still has things like routine medical care, child care or a home."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D07b/equal-resource-claim",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say everyone has an equal right to the value of natural resources.",
+    "round": "r5",
+    "review": "RL-3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D07e/exclusive",
+      "codes": [
+       "equal_share"
+      ]
+     }
+    ],
+    "note": "You say a company with sole use of a spring owes everyone equal payments.",
+    "round": "r5",
+    "review": "RL-3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/D08b/value",
+      "codes": [
+       "world",
+       "country"
+      ]
+     }
+    ],
+    "note": "You would share the value of a mine equally with everyone in the country or the world.",
+    "round": "r5",
+    "review": "RL-3"
    }
   ],
   "AUTH.SL": [
@@ -5556,6 +6449,51 @@
      }
     ],
     "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
+   }
+  ],
+  "AUTH.SOV": [
+   {
+    "all": [
+     {
+      "slot": "W1.a/Common/1",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say the US should follow a trade rule it voted against.",
+    "round": "r5",
+    "review": "SOV-4"
+   },
+   {
+    "all": [
+     {
+      "slot": "W1.a/D08/delegated",
+      "codes": [
+       "vital"
+      ]
+     }
+    ],
+    "note": "You would accept a treaty decision except when a vital national interest is at stake.",
+    "round": "r5",
+    "review": "SOV-6"
+   }
+  ],
+  "AUTH.TEC": [
+   {
+    "all": [
+     {
+      "slot": "G4a.a/Common/1",
+      "codes": [
+       "shared",
+       "subject"
+      ]
+     }
+    ],
+    "note": "You would not give specialists the final say on goals in general, only in some fields.",
+    "round": "r5",
+    "review": "TEC-1"
    }
   ],
   "AUTH.THEO": [
@@ -5687,6 +6625,19 @@
      }
     ],
     "note": "In the long run you would replace the economic system."
+   },
+   {
+    "all": [
+     {
+      "slot": "C8.b/Common/1",
+      "codes": [
+       "replace"
+      ]
+     }
+    ],
+    "note": "You most want to replace the country’s basic institutions.",
+    "round": "r5",
+    "review": "ON-2"
    }
   ],
   "CULT.04": [
@@ -5735,6 +6686,20 @@
      }
     ],
     "note": "You say American workers should side with strikers in Mexico over their own American employer."
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-05/D07b/main-loyalty",
+      "codes": [
+       "humanity",
+       "ethnic"
+      ]
+     }
+    ],
+    "note": "All people everywhere, or your ethnic group, have a stronger claim on your loyalty than your country.",
+    "round": "r5",
+    "review": "NC-5"
    }
   ],
   "CULT.05": [
@@ -5927,6 +6892,21 @@
     "note": "You did not agree that voting rights should be equal whatever a person’s race."
    }
   ],
+  "ECON.01": [
+   {
+    "all": [
+     {
+      "slot": "EC-04/D07b/main-recipient",
+      "codes": [
+       "shared"
+      ]
+     }
+    ],
+    "note": "You would split the profit so that no one group gets most of it.",
+    "round": "r5",
+    "review": "CAP-4"
+   }
+  ],
   "ECON.03": [
    {
     "all": [
@@ -6017,6 +6997,19 @@
      }
     ],
     "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-01/D08b/majority",
+      "codes": [
+       "half"
+      ]
+     }
+    ],
+    "note": "You want only about half of businesses to be privately owned.",
+    "round": "r5",
+    "review": "SD-6"
    }
   ],
   "ECON.04": [
@@ -6109,6 +7102,21 @@
      }
     ],
     "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-11/D07b/main-guarantor",
+      "codes": [
+       "mutual",
+       "private",
+       "shared"
+      ]
+     }
+    ],
+    "note": "You do not want government to be mainly responsible for medical care and schools.",
+    "round": "r5",
+    "review": "DS-2"
    }
   ],
   "ECON.06": [
@@ -6253,6 +7261,32 @@
      }
     ],
     "note": "You would let the government draft adults in a major war."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-02/D07b/main-control",
+      "codes": [
+       "unions"
+      ]
+     }
+    ],
+    "note": "You would give the final say to a union for the whole industry.",
+    "round": "r5",
+    "review": "CA-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/D07b/main-recipient",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say no one should get the profit, because businesses should not be run for profit.",
+    "round": "r5",
+    "review": "CA-1"
    }
   ],
   "ECON.12": [
@@ -6529,6 +7563,34 @@
      }
     ],
     "note": "You would not require a chemical plant to cut its river pollution, because of the cost."
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-05/D07/main-reason",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say people have no duty to take care of nature.",
+    "round": "r5",
+    "review": "N2"
+   }
+  ],
+  "OUT.02": [
+   {
+    "all": [
+     {
+      "slot": "EN-05/D07/main-reason",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say people have no duty to take care of nature.",
+    "round": "r5",
+    "review": "N2"
    }
   ],
   "OUT.03": [
@@ -6553,6 +7615,19 @@
      }
     ],
     "note": "You would not require a chemical plant to cut its river pollution, because of the cost."
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-05/D07/main-reason",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say people have no duty to take care of nature.",
+    "round": "r5",
+    "review": "N2"
    }
   ],
   "OUT.04": [
@@ -6578,6 +7653,48 @@
      }
     ],
     "note": "You say economic growth should not be a goal at all."
+   }
+  ],
+  "OUT.05": [
+   {
+    "all": [
+     {
+      "slot": "EN-05/D07/main-reason",
+      "codes": [
+       "nature"
+      ]
+     }
+    ],
+    "note": "Your main reason to care for nature is that we owe it to nature itself.",
+    "round": "r5",
+    "review": "CONS-2"
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-05/D07/main-reason",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say people have no duty to take care of nature.",
+    "round": "r5",
+    "review": "N2"
+   }
+  ],
+  "OUT.06": [
+   {
+    "all": [
+     {
+      "slot": "EN-06/Common/1",
+      "codes": [
+       "minor"
+      ]
+     }
+    ],
+    "note": "You say that protecting nature matters little or not at all in your politics.",
+    "round": "r3"
    }
   ],
   "OUT.08": [
@@ -6638,6 +7755,35 @@
      }
     ],
     "note": "You would let government stop adults from taking risks, just to protect them."
+   },
+   {
+    "all": [
+     {
+      "slot": "SO-11/Explore/1",
+      "codes": [
+       "reject"
+      ]
+     }
+    ],
+    "note": "You do not think men have more power overall.",
+    "round": "r5",
+    "review": "N14"
+   }
+  ],
+  "SOC.02": [
+   {
+    "all": [
+     {
+      "slot": "C3a.c/D07e/christian",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You would like more officials to ask what Christian teaching says.",
+    "round": "r5",
+    "review": "SC-4"
    }
   ],
   "SOC.03": [
@@ -6755,84 +7901,27 @@
     ],
     "note": "You would let a movement put off an election it would lose, or keep a share of power whatever the result."
    }
-  ],
-  "OUT.06": [
-   {
-    "all": [
-     {
-      "slot": "EN-06/Common/1",
-      "codes": [
-       "minor"
-      ]
-     }
-    ],
-    "note": "You say that protecting nature matters little or not at all in your politics.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.DD": [
-   {
-    "all": [
-     {
-      "slot": "G5.a/Common/1",
-      "codes": [
-       "concurrent"
-      ]
-     },
-     {
-      "slot": "G5.a/D07i/regular",
-      "codes": [
-       "revisable"
-      ]
-     }
-    ],
-    "note": "Voters and legislators must both approve, and you would let Congress pass a new version of a law that voters rejected.",
-    "round": "r3"
-   }
   ]
  },
  "confirm": {
-  "AUTH.MOR": [
+  "AUTH.CD": [
    {
     "all": [
      {
-      "slot": "S4.b/Common/1/Detail",
+      "slot": "CU-10/D07b/main-ground",
       "codes": [
-       "a",
-       "sa"
+       "position",
+       "unity",
+       "justice",
+       "citizenship",
+       "faith",
+       "dignity"
       ]
      }
     ],
-    "note": "A full match needs you to say that immorality alone is reason enough in the second case too, the ban on pornography."
-   }
-  ],
-  "AUTH.RES": [
-   {
-    "all": [
-     {
-      "slot": "W2a.b/Common/1",
-      "codes": [
-       "no_commitment",
-       "rejected"
-      ]
-     }
-    ],
-    "note": "A full match needs you to avoid promising in advance to fight for an ally.",
+    "note": "A full match needs you to treat help for the poorest as something owed, not only as a kindness.",
     "round": "r3",
     "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "W2b.a/Cases/1",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to reject using force to stop the militia, even at a low cost in American lives.",
-    "round": "r3"
    }
   ],
   "AUTH.CIV": [
@@ -6878,21 +7967,6 @@
     "strict": true
    }
   ],
-  "AUTH.SEC": [
-   {
-    "all": [
-     {
-      "slot": "C3a.b/Common/1",
-      "codes": [
-       "none"
-      ]
-     }
-    ],
-    "note": "A full match needs you to give religion no official role at all.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
   "AUTH.CON": [
    {
     "all": [
@@ -6933,63 +8007,47 @@
     "strict": true
    }
   ],
-  "OUT.08": [
+  "AUTH.DD": [
    {
     "all": [
      {
-      "slot": "PH-03/Cases/1",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to spread the changes out when nothing makes them urgent.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "AUTH.SUB": [
-   {
-    "all": [
-     {
-      "slot": "G1.a/Common/1",
-      "codes": [
-       "local",
-       "regional"
-      ]
-     }
-    ],
-    "note": "A full match needs you to leave high school requirements to districts or states.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "OUT.06": [
-   {
-    "all": [
-     {
-      "slot": "EN-05/D07/main-reason",
-      "codes": [
-       "inheritance"
-      ]
-     }
-    ],
-    "note": "A full match needs inheritance to be your main reason to care for nature.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EN-05/D08/inherit",
+      "slot": "G5.a/D07b/more-direct",
       "codes": [
        "a",
        "sa"
       ]
      }
     ],
-    "note": "A full match needs you to say we have a duty to protect the places we inherited.",
+    "note": "A full match needs you to want voters to decide more questions directly than they do now.",
+    "round": "r3",
+    "strict": true
+   }
+  ],
+  "AUTH.DEF": [
+   {
+    "all": [
+     {
+      "slot": "W2a.a/Common/1",
+      "codes": [
+       "extended"
+      ]
+     }
+    ],
+    "note": "A full match needs you to count promises to defend allies as a way to prevent attacks.",
     "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "W2a.c/Common/1",
+      "codes": [
+       "combat"
+      ]
+     }
+    ],
+    "note": "A full match needs you to be ready to send troops when an ally is attacked.",
+    "round": "r3",
+    "strict": true
    }
   ],
   "AUTH.FED": [
@@ -7061,118 +8119,6 @@
     "strict": true
    }
   ],
-  "CULT.09": [
-   {
-    "all": [
-     {
-      "slot": "BE-04/Clarify/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say we still owe help to people abroad who already have the necessities.",
-    "round": "r3",
-    "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "BE-03/Common/1",
-      "codes": [
-       "none"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that citizenship makes no difference to who should be helped first.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "SOC.01": [
-   {
-    "all": [
-     {
-      "slot": "SO-12/D07j/action",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to want people to work together to change a custom that keeps women out.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.DEF": [
-   {
-    "all": [
-     {
-      "slot": "W2a.a/Common/1",
-      "codes": [
-       "extended"
-      ]
-     }
-    ],
-    "note": "A full match needs you to count promises to defend allies as a way to prevent attacks.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W2a.c/Common/1",
-      "codes": [
-       "combat"
-      ]
-     }
-    ],
-    "note": "A full match needs you to be ready to send troops when an ally is attacked.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "SOC.04": [
-   {
-    "all": [
-     {
-      "slot": "EC-13/Common/1",
-      "codes": [
-       "extensive"
-      ]
-     }
-    ],
-    "note": "A full match needs you to support rules on how businesses treat workers and customers.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/governor-women",
-      "codes": [
-       "pattern"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let women challenge a lopsided pattern of promotions in court.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.RET": [
-   {
-    "all": [
-     {
-      "slot": "O5.a/Cases/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to punish the bookkeeper even though she repaid everything years ago.",
-    "round": "r3"
-   }
-  ],
   "AUTH.INT": [
    {
     "all": [
@@ -7186,84 +8132,6 @@
     ],
     "note": "A full match needs you to give up the veto even when a vital interest is at stake.",
     "round": "r3"
-   }
-  ],
-  "OUT.05": [
-   {
-    "all": [
-     {
-      "slot": "EN-08/Clarify/1",
-      "codes": [
-       "managed"
-      ]
-     }
-    ],
-    "note": "A full match needs you to keep owners of wild land from ruining it over time.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "AUTH.CD": [
-   {
-    "all": [
-     {
-      "slot": "CU-10/D07b/main-ground",
-      "codes": [
-       "position",
-       "unity",
-       "justice",
-       "citizenship",
-       "faith",
-       "dignity"
-      ]
-     }
-    ],
-    "note": "A full match needs you to treat help for the poorest as something owed, not only as a kindness.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "ECON.16": [
-   {
-    "all": [
-     {
-      "slot": "EC-13/Clarify/1",
-      "codes": [
-       "general"
-      ]
-     }
-    ],
-    "note": "A full match needs you to want the same rules for all businesses.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EC-15/Common/1/Preference",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to favor blocking the merger of the two seed companies.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.REST": [
-   {
-    "all": [
-     {
-      "slot": "NEW/repaired-burglary",
-      "codes": [
-       "repair_enough",
-       "reduced"
-      ]
-     }
-    ],
-    "note": "A full match needs you to close the burglary case, or ease the sentence, once the harm is repaired.",
-    "round": "r3",
-    "strict": true
    }
   ],
   "AUTH.LL": [
@@ -7292,32 +8160,183 @@
     "round": "r3"
    }
   ],
-  "ECON.17": [
+  "AUTH.MOR": [
    {
     "all": [
      {
-      "slot": "EC-10/D07g/priority",
-      "codes": [
-       "chances"
-      ]
-     }
-    ],
-    "note": "A full match needs you to put better chances ahead of smaller gaps.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.DD": [
-   {
-    "all": [
-     {
-      "slot": "G5.a/D07b/more-direct",
+      "slot": "S4.b/Common/1/Detail",
       "codes": [
        "a",
        "sa"
       ]
      }
     ],
-    "note": "A full match needs you to want voters to decide more questions directly than they do now.",
+    "note": "A full match needs you to say that immorality alone is reason enough in the second case too, the ban on pornography."
+   }
+  ],
+  "AUTH.RC": [
+   {
+    "all": [
+     {
+      "slot": "C3a.c/D07e/christian",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to want more officials to ask what Christian teaching says before they vote.",
+    "round": "r3",
+    "strict": true
+   }
+  ],
+  "AUTH.RES": [
+   {
+    "all": [
+     {
+      "slot": "W2a.b/Common/1",
+      "codes": [
+       "no_commitment",
+       "rejected"
+      ]
+     }
+    ],
+    "note": "A full match needs you to avoid promising in advance to fight for an ally.",
+    "round": "r3",
+    "strict": true
+   },
+   {
+    "all": [
+     {
+      "slot": "W2b.a/Cases/1",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "A full match needs you to reject using force to stop the militia, even at a low cost in American lives.",
+    "round": "r3"
+   }
+  ],
+  "AUTH.REST": [
+   {
+    "all": [
+     {
+      "slot": "NEW/repaired-burglary",
+      "codes": [
+       "repair_enough",
+       "reduced"
+      ]
+     }
+    ],
+    "note": "A full match needs you to close the burglary case, or ease the sentence, once the harm is repaired.",
+    "round": "r3",
+    "strict": true
+   }
+  ],
+  "AUTH.RET": [
+   {
+    "all": [
+     {
+      "slot": "O5.a/Cases/2",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to punish the bookkeeper even though she repaid everything years ago.",
+    "round": "r3"
+   }
+  ],
+  "AUTH.RL": [
+   {
+    "all": [
+     {
+      "slot": "NEW/guaranteed-services",
+      "codes": [
+       "no_guarantee"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say that government should not use tax money to guarantee any of the listed services.",
+    "round": "r3"
+   }
+  ],
+  "AUTH.SEC": [
+   {
+    "all": [
+     {
+      "slot": "C3a.b/Common/1",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "A full match needs you to give religion no official role at all.",
+    "round": "r3",
+    "strict": true
+   }
+  ],
+  "AUTH.SL": [
+   {
+    "all": [
+     {
+      "slot": "EC-10/D07b/main-aim",
+      "codes": [
+       "chances",
+       "floor"
+      ]
+     }
+    ],
+    "note": "A full match needs you to put fair chances or a basic minimum ahead of narrowing the gap between rich and poor.",
+    "round": "r3",
+    "strict": true
+   }
+  ],
+  "AUTH.SUB": [
+   {
+    "all": [
+     {
+      "slot": "G1.a/Common/1",
+      "codes": [
+       "local",
+       "regional"
+      ]
+     }
+    ],
+    "note": "A full match needs you to leave high school requirements to districts or states.",
+    "round": "r3",
+    "strict": true
+   },
+   {
+    "all": [
+     {
+      "slot": "G1.c/D07b/spillover",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to let the state step in when a town’s problem reaches other people’s drinking water.",
+    "round": "r5",
+    "review": "SUB-4",
+    "strict": true
+   }
+  ],
+  "CULT.01": [
+   {
+    "all": [
+     {
+      "slot": "CU-01/Common/1",
+      "codes": [
+       "strong"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say that a custom’s long survival tells you a great deal.",
     "round": "r3",
     "strict": true
    }
@@ -7350,48 +8369,33 @@
     "round": "r3"
    }
   ],
-  "ECON.01": [
+  "CULT.03": [
    {
     "all": [
      {
-      "slot": "EC-01/Common/1",
+      "slot": "EC-20/Common/1",
       "codes": [
-       "allow",
-       "glad"
+       "shared",
+       "balanced"
       ]
      }
     ],
-    "note": "A full match needs you to have no objection to businesses owned by investors.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.SL": [
-   {
-    "all": [
-     {
-      "slot": "EC-10/D07b/main-aim",
-      "codes": [
-       "chances",
-       "floor"
-      ]
-     }
-    ],
-    "note": "A full match needs you to put fair chances or a basic minimum ahead of narrowing the gap between rich and poor.",
+    "note": "A full match needs you to say that the interests of owners and employees can be brought together.",
     "round": "r3",
     "strict": true
    }
   ],
-  "CULT.01": [
+  "CULT.04": [
    {
     "all": [
      {
-      "slot": "CU-01/Common/1",
+      "slot": "BE-07/Common/1",
       "codes": [
-       "strong"
+       "c"
       ]
      }
     ],
-    "note": "A full match needs you to say that a custom’s long survival tells you a great deal.",
+    "note": "A full match needs you to want fewer people admitted to settle here.",
     "round": "r3",
     "strict": true
    }
@@ -7424,49 +8428,105 @@
     "strict": true
    }
   ],
-  "AUTH.RC": [
+  "CULT.09": [
    {
     "all": [
      {
-      "slot": "C3a.c/D07e/christian",
+      "slot": "BE-04/Clarify/1",
       "codes": [
        "a",
        "sa"
       ]
      }
     ],
-    "note": "A full match needs you to want more officials to ask what Christian teaching says before they vote.",
+    "note": "A full match needs you to say we still owe help to people abroad who already have the necessities.",
+    "round": "r3",
+    "strict": true
+   },
+   {
+    "all": [
+     {
+      "slot": "BE-03/Common/1",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say that citizenship makes no difference to who should be helped first.",
     "round": "r3",
     "strict": true
    }
   ],
-  "AUTH.RL": [
+  "ECON.01": [
    {
     "all": [
      {
-      "slot": "NEW/guaranteed-services",
+      "slot": "EC-01/Common/1",
       "codes": [
-       "no_guarantee"
+       "allow",
+       "glad"
       ]
      }
     ],
-    "note": "A full match needs you to say that government should not use tax money to guarantee any of the listed services.",
+    "note": "A full match needs you to have no objection to businesses owned by investors.",
     "round": "r3"
    }
   ],
-  "CULT.04": [
+  "ECON.14": [
    {
     "all": [
      {
-      "slot": "BE-07/Common/1",
+      "slot": "EC-24/D07b/main-route",
       "codes": [
-       "c"
+       "unions",
+       "direct"
       ]
      }
     ],
-    "note": "A full match needs you to want fewer people admitted to settle here.",
+    "note": "A full match needs you to rely on unions or direct action, not on elections, to change the economy.",
     "round": "r3",
     "strict": true
+   }
+  ],
+  "ECON.16": [
+   {
+    "all": [
+     {
+      "slot": "EC-13/Clarify/1",
+      "codes": [
+       "general"
+      ]
+     }
+    ],
+    "note": "A full match needs you to want the same rules for all businesses.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-15/Common/1/Preference",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to favor blocking the merger of the two seed companies.",
+    "round": "r3"
+   }
+  ],
+  "ECON.17": [
+   {
+    "all": [
+     {
+      "slot": "EC-10/D07g/priority",
+      "codes": [
+       "chances"
+      ]
+     }
+    ],
+    "note": "A full match needs you to put better chances ahead of smaller gaps.",
+    "round": "r3"
    }
   ],
   "OUT.01": [
@@ -7485,36 +8545,103 @@
     "strict": true
    }
   ],
-  "CULT.03": [
+  "OUT.05": [
    {
     "all": [
      {
-      "slot": "EC-20/Common/1",
+      "slot": "EN-08/Clarify/1",
       "codes": [
-       "shared",
-       "balanced"
+       "managed"
       ]
      }
     ],
-    "note": "A full match needs you to say that the interests of owners and employees can be brought together.",
+    "note": "A full match needs you to keep owners of wild land from ruining it over time.",
     "round": "r3",
     "strict": true
    }
   ],
-  "ECON.14": [
+  "OUT.06": [
    {
     "all": [
      {
-      "slot": "EC-24/D07b/main-route",
+      "slot": "EN-05/D07/main-reason",
       "codes": [
-       "unions",
-       "direct"
+       "inheritance"
       ]
      }
     ],
-    "note": "A full match needs you to rely on unions or direct action, not on elections, to change the economy.",
+    "note": "A full match needs inheritance to be your main reason to care for nature.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EN-05/D08/inherit",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to say we have a duty to protect the places we inherited.",
+    "round": "r3"
+   }
+  ],
+  "OUT.08": [
+   {
+    "all": [
+     {
+      "slot": "PH-03/Cases/1",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "A full match needs you to spread the changes out when nothing makes them urgent.",
     "round": "r3",
     "strict": true
+   }
+  ],
+  "SOC.01": [
+   {
+    "all": [
+     {
+      "slot": "SO-12/D07j/action",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "A full match needs you to want people to work together to change a custom that keeps women out.",
+    "round": "r3"
+   }
+  ],
+  "SOC.04": [
+   {
+    "all": [
+     {
+      "slot": "EC-13/Common/1",
+      "codes": [
+       "extensive"
+      ]
+     }
+    ],
+    "note": "A full match needs you to support rules on how businesses treat workers and customers.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/governor-women",
+      "codes": [
+       "pattern"
+      ]
+     }
+    ],
+    "note": "A full match needs you to let women challenge a lopsided pattern of promotions in court.",
+    "round": "r3"
    }
   ]
  },

@@ -121,9 +121,10 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
     }
     const against = counted ? at(id)?.against ?? [] : []
     if (against.length) {
-      const names = against.map(claim => `“${(tables.rules?.[id]?.[claim]?.claim ?? '').replace(/\.$/, '')}”`)
+      const contrary = against.filter(claim => tables.rules?.[id]?.[claim]?.role === 'Contradictory'), usual = against.filter(claim => !contrary.includes(claim))
+      const names = usual.map(claim => `“${(tables.rules?.[id]?.[claim]?.claim ?? '').replace(/\.$/, '')}”`)
       mark(id, { kind: 'against', slots: [...new Set((at(id)?.evidence ?? []).filter(e => e.claim && against.includes(e.claim) && (e.value ?? 0) < 0).map(e => e.slot!))] },
-        `You disagree with ${against.length > 1 ? 'beliefs' : 'a belief'} that most holders share: ${list(names)}. So this match is qualified.`, 'qualified')
+        [usual.length && `You disagree, at least in one answer, with ${usual.length > 1 ? 'beliefs' : 'a belief'} that most holders share: ${list(names)}.`, contrary.length && 'You hold a belief that this view rejects.', 'So this match is qualified.'].filter(Boolean).join(' '), 'qualified')
       continue
     }
     // Questions still open wait until the pairs are compared, so leaving one open never takes a profile out of a conflict.
@@ -192,8 +193,10 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   // 4. Questions still open.
   for (const [id, { conflict, text }] of Object.entries(waiting)) if (at(id)?.grade === 'full') mark(id, conflict, text, 'qualified')
   for (const [a, b, note] of tables.mixes) {
+    // Two full matches are a mix of both. A full match beside a qualified one keeps its grade, and only the other names the mix.
     if (!shown(at(a)?.grade) || !shown(at(b)?.grade)) continue
-    for (const [x, y] of [[a, b], [b, a]]) mark(x, { kind: 'mix', slots: support(x), with: [{ kind: 'mix', id: y, name: plain(tables.names[y]), why: note, question: '' }] },
+    const whole = [a, b].filter(id => at(id)!.grade === 'full')
+    for (const [x, y] of [[a, b], [b, a]]) if (whole.length !== 1 || whole[0] !== x) mark(x, { kind: 'mix', slots: support(x), with: [{ kind: 'mix', id: y, name: plain(tables.names[y]), why: note, question: '' }] },
       `Your answers mix this view with ${plain(tables.names[y])}. ${note}`, 'qualified')
   }
   // 5. A finding is never a match. It says that these answers fit an arrangement, not that the person holds a view.
