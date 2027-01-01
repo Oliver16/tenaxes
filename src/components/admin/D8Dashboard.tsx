@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { AdminHeading } from './AdminHeading'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -591,16 +592,9 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
   }[view]
 
   return (
-    <main className={styles.root}>
+    <main className={'paper ' + styles.root}>
       <div className={styles.wrap}>
-        <header className={styles.hero}>
-          <div><h1>D8 analytics</h1><p>Survey activity, response evidence and sharing</p></div>
-          <div className={styles.heroLinks}>
-            <Link href="/admin/users">Users</Link>
-            <Link href="/admin/questions">Question management</Link>
-            <Link href="/admin/reports">Archived reports ↗</Link>
-          </div>
-        </header>
+        <AdminHeading active="Analytics" />
         <nav className={styles.navigation} aria-label="D8 analytics views">
           {tabs.map(([id, label]) => <button type="button" key={id} aria-current={view === id ? 'page' : undefined}
             onClick={() => jump(id)}>{label}</button>)}
@@ -616,7 +610,7 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
           <button type="button" className={styles.secondary} onClick={() => setRefresh(i => i + 1)} disabled={pending}>Refresh</button>
           {data && <p className={styles.stamp}>Updated {new Date(data.overview.generated).toLocaleString()}</p>}
         </div>
-        {pending && <div className={styles.loading}><p className={styles.note} role="status">Loading D8 analytics…</p></div>}
+        {pending && <div className={styles.loading}><p className={styles.note} role="status">Loading analytics…</p></div>}
         {error && <div className={styles.notice + ' ' + styles.error} role="alert"><strong>Analytics unavailable</strong><span>{error}</span><button className={styles.secondary} type="button" onClick={() => setRefresh(i => i + 1)}>Retry</button></div>}
         {data && <>
           {data.report.total < data.report.measurement.minimumSample && (
@@ -628,6 +622,7 @@ export default function D8Dashboard({ initialTab = 'overview' }: { initialTab?: 
           {data.overview.limited && <p className={styles.notice}>This selection exceeded a sample cap. Result and draft diagnostics use the most recent records sampled.</p>}
           {tabContent}
         </>}
+        <Link className={styles.link} href="/admin/reports">Archived survey reports ↗</Link>
       </div>
     </main>
   )
