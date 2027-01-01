@@ -24,6 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_scorer  # noqa: E402
 from common import HERE, ROOT, dump, revision  # noqa: E402
 
+# Cards for questions that had none. Not a part of the review, so no approval there can be mistaken for one of these.
+ADMIN_PART = 15
 EDITION, FORMAT = 'cases-3', 'polyaxis-drafts/1'
 PACKET, MANUAL, PROFILES, BELIEFS, UNSCORED = (HERE / x for x in ('packet/packet.json', 'manual.json', 'profiles.json', 'beliefs.json', 'unscored.json'))
 BUILT = ['d8_runtime/cases-3-bank.json', 'd8_runtime/_cases3/tables.json', 'src/lib/d8/cases-3-order.json', 'src/lib/d8/cases-3-carry.json',
@@ -71,6 +73,7 @@ class Cards:
         self.bank, self.shown = read('d8_runtime/cases-3-bank.json')['questions'], read('src/app/d8/cases-3-cards.json')
         self.trace = read('scripts/cases-3/record/trace.json')['cards']
         self.by_slot = {c['slot']: c for c in packet['cards'] if not c['proposed']}
+        self.touched = {}
 
     def card(self, slot):
         """The card behind a question, and which half. A question that has kept its older wording gets a card with the text it has now."""
@@ -96,48 +99,79 @@ class Cards:
         if card:
             card['proposed'] = text
         else:
-            card = {'id': 'admin ' + slot, 'part': 14, 'row': None, 'slot': slot, 'cls': 'Edited in admin', 'carry': 'yes', 'codes': '', 'rev': '', 'proposed': text, 'pair': None}
+            card = {'id': 'admin ' + slot, 'part': ADMIN_PART, 'row': None, 'slot': slot, 'cls': 'Edited in admin', 'carry': 'yes', 'codes': '', 'rev': '', 'proposed': text, 'pair': None}
             self.cards[card['id']] = card
             self.packet['cards'].append(card)
-            self.packet['decisions'].append({'id': card['id'], 'part': 14, 'slot': slot, 'status': 'build', 'rev': ''})
+            self.packet['decisions'].append({'id': card['id'], 'part': ADMIN_PART, 'slot': slot, 'status': 'build', 'rev': ''})
         self.trace[slot] = {'card': card['id']}
         self.stamp(card)
 
+    def fingerprint(self, card):
+        """As the bank reads it: some cards were decided together with the condition that opens their question. A draft never changes that."""
+        return revision(card, self.bank.get(card['slot'], {}).get('when'))
+
+    def touch(self, card):
+        """A draft will change this card. It may only build on the text that was decided, never make up for one that was not."""
+        if card['id'] not in self.touched:
+            if self.fingerprint(card) != card['rev']:
+                raise Refused(f"{card['id']}: its text or condition is not the revision that was decided. Settle that first")
+            self.touched[card['id']] = card
+
     def stamp(self, card):
-        card['rev'] = revision(card)
+        """The approved text becomes the decided revision. Only ever for a card that a draft changed."""
+        card['rev'] = self.fingerprint(card)
         for d in self.packet['decisions']:
             if d['id'] == card['id']:
                 d['rev'] = card['rev']
 
+    def holders(self, slot, key):
+        """The cards that hold one part of a question's text. Where a later card corrects several questions (`revises` in manual.json),
+        it holds the parts it names, for all of them. The earlier card holds the rest, and the later one repeats it for its own question."""
+        card, half = self.card(slot)
+        entry = self.manual['revises'].get(card['id'])
+        if not entry:
+            return [(card, half)]
+        if key in entry['takes']:
+            return [(card, half)]
+        return [(self.cards[entry['rows'][slot]], 'proposed')] + ([(card, half)] if slot == card['slot'] and key in ('setup', 'prompt', 'context', 'answers') else [])
+
+    def together(self, slot, key):
+        """The other questions that a change of this part would change too, on a card that corrects several."""
+        entry = self.manual['revises'].get(self.card(slot)[0]['id'])
+        return set(entry['rows']) - {slot} if entry and (key == 'carry' or key in entry['takes']) else set()
+
     def places(self, draft):
         """Each changed part of a draft: a name for the place, where it is, and the new text."""
-        slot, old, new = draft['item'], draft['base'], draft['value']
-        card, half = self.card(slot)
-        text, out = card[half], []
-        put = lambda holder, key, value, name: out.append(((card['id'], half, name), holder, key, value))
-        for field, key in (('setup', 'setup'), ('prompt', 'prompt'), ('help', 'context')):
+        slot, old, new, out = draft['item'], draft['base'], draft['value'], []
+
+        def put(card, half, holder, key, value, name):
+            self.touch(card)
+            out.append(((card['id'], half, name), holder, key, value))
+        for field, key in (('setup', 'setup'), ('prompt', 'prompt'), ('help', 'context'), ('answers', 'answers')):
             if old[field] != new[field]:
-                put(text, key, new[field], field)
-        if old['answers'] != new['answers']:
-            had = {a['code']: a for a in text['answers']}
-            put(text, 'answers', [{**had.get(a['code'], {}), **a} for a in new['answers']], 'answers')
+                for card, half in self.holders(slot, key):
+                    had = {a['code']: a for a in card[half]['answers']}
+                    put(card, half, card[half], key, [{**had.get(a['code'], {}), **a} for a in new[field]] if key == 'answers' else new[field], field)
         if old['grid'] != new['grid']:
             if old['grid']['row'] != new['grid']['row']:
-                put(text['grid'], 'row', new['grid']['row'], 'row')
+                (card, half), = self.holders(slot, 'grid')
+                put(card, half, card[half]['grid'], 'row', new['grid']['row'], 'row')
             if old['grid']['heading'] != new['grid']['heading']:
-                grid = next(g for g in self.shown['grids'] if any(r['slot'] == slot for r in g['rows']))
-                for row in grid['rows']:
-                    c, h = self.card(row['slot'])
-                    out.append(((c['id'], h, 'heading'), c[h]['grid'], 'stem', new['grid']['heading']))
+                for row in next(g for g in self.shown['grids'] if any(r['slot'] == slot for r in g['rows']))['rows']:
+                    (card, half), = self.holders(row['slot'], 'grid')
+                    put(card, half, card[half]['grid'], 'stem', new['grid']['heading'], 'heading')
         if old['second'] != new['second']:
+            (card, half), = self.holders(slot, 'when_second')
+            text = card[half]
             if not text['when_second']:
+                self.touch(card)
                 text['when_second'] = dict(old['second'])
             side = 'second' if slot.endswith('/b') else 'first'
             fix = next((f for f in self.packet['fixes']['when_second'] if f['card'] == card['id'] and f.get('half', 'first').split()[0] == side), None)
             if old['second']['setup'] != new['second']['setup']:
-                put(fix or text['when_second'], 'setup', new['second']['setup'], 'second setup')
+                put(card, half, fix or text['when_second'], 'setup', new['second']['setup'], 'second setup')
             if old['second']['prompt'] != new['second']['prompt']:
-                put(text['when_second'], 'prompt', new['second']['prompt'], 'second prompt')
+                put(card, half, text['when_second'], 'prompt', new['second']['prompt'], 'second prompt')
         return out
 
     def ask_again(self, slot):
@@ -218,9 +252,21 @@ def apply(export):
     if problems:
         raise Refused('\n'.join(problems))
 
-    cards, places, said, manual_changed = Cards(packet, manual), {}, [], False
+    cards, places, edited, said, manual_changed = Cards(packet, manual), {}, {}, [], False
+    by_item = {d['item']: d for d in drafts if d['kind'] == 'question'}
+    for d in by_item.values():
+        # A card that corrects several questions cannot change for one of them without changing the rest, so each needs its own draft.
+        shared_parts = [(f, k) for f, k in (('setup', 'setup'), ('prompt', 'prompt'), ('help', 'context'), ('answers', 'answers')) if d['value'][f] != d['base'][f]]
+        for other in sorted({s for _, k in shared_parts for s in cards.together(d['item'], k)} | (cards.together(d['item'], 'carry') if d.get('old_answers') == 'ask_again' else set())):
+            twin = by_item.get(other)
+            same = twin and all(twin['value'][f] == d['value'][f] for f, k in shared_parts if other in cards.together(d['item'], k)) and twin.get('old_answers') == d.get('old_answers')
+            if not same:
+                problems.append(f"{d['item']}: one decided card holds this for {other} too. Approve the same change there, in the same file")
+    if problems:
+        raise Refused('\n'.join(problems))
     for d in drafts:
         found = cards.places(d) if d['kind'] == 'question' else belief_places(d, profiles, shared)
+        edited[d['id']] = {name[0] for name, *_ in found}
         for name, holder, key, value in found:
             if name in places and places[name][2] != value:
                 problems.append(f"{d['item']}: another draft in this file sets its {name[-1]} to something else")
@@ -236,11 +282,11 @@ def apply(export):
     for holder, key, value in places.values():
         holder[key] = value
     asked = [d for d in drafts if d['kind'] == 'question']
-    for card in cards.cards.values():
-        cards.stamp(card) if card['proposed'] and revision(card) != card['rev'] else None
+    for card in cards.touched.values():
+        cards.stamp(card)
     if asked:
         # sync_packet.py will not replace a packet that holds these, so a refresh from the review folder cannot lose them.
-        packet['admin_edits'] = packet.get('admin_edits', []) + [{'draft': d['id'], 'slot': d['item'], 'card': cards.card(d['item'])[0]['id']} for d in asked]
+        packet['admin_edits'] = packet.get('admin_edits', []) + [{'draft': d['id'], 'slot': d['item'], 'card': c} for d in asked for c in sorted(edited[d['id']])]
         PACKET.write_text(dump(packet), encoding='utf-8')
     if manual_changed:
         MANUAL.write_text(dump(manual), encoding='utf-8')

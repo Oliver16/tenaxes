@@ -111,6 +111,32 @@ class Drafts(unittest.TestCase):
         self.assertIn('S5a.a/Common/1', lost.stderr)
         self.assertEqual(lost.returncode, 1)
 
+    def test_an_edit_to_a_decided_card_becomes_its_new_revision(self):
+        packet = tool.read('scripts/cases-3/packet/packet.json')
+        rev = lambda p: {d['id']: d['rev'] for d in p['decisions']}
+        # QD-13 was decided together with its condition. QD-04 corrects the answers of two questions whose other text is on older cards.
+        gated, first, other = 'EC-24/D07b/main-route', 'S5b.d.policy/Common/1', 'S5b.d.appointments/Common/1'
+        self.assertTrue(BANK[gated].get('when'))
+        answers = copy.deepcopy(BANK[first]['ids'])
+        labels = [{'code': c, 'label': BANK[first]['options'][c] + ('.' if c == answers[0] else '')} for c in answers]
+        self.refused([draft(first, answers=labels)], other)
+        done = self.run_tool([draft(gated, help='One more sentence of help.'), draft(first, answers=labels, help='Help for one.'), draft(other, answers=labels)])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        now, bank = self.read('scripts/cases-3/packet/packet.json'), self.read('d8_runtime/cases-3-bank.json')['questions']
+        self.assertEqual({k for k, v in rev(now).items() if rev(packet)[k] != v}, {'QD-13', 'QD-04', '629'})
+        self.assertEqual(bank[gated]['when'], BANK[gated]['when'])
+        self.assertEqual([bank[s]['help'] for s in (gated, first, other)], ['One more sentence of help.', 'Help for one.', BANK[other]['help']])
+        self.assertEqual({s for s in BANK if bank[s] != BANK[s]}, {gated, first, other})
+
+    def test_it_never_settles_a_card_that_nobody_decided(self):
+        path = self.root / 'scripts/cases-3/packet/packet.json'
+        packet = json.loads(path.read_text(encoding='utf-8'))
+        next(c for c in packet['cards'] if c['id'] == 'QD-13')['proposed']['context'] = 'Changed by nobody.'
+        path.write_text(tool.dump(packet), encoding='utf-8')
+        self.before = self.files()
+        self.refused([draft('EC-24/D07b/main-route', prompt='A new question?')], 'not the revision that was decided')
+        self.refused([draft('S5a.a/Common/1', prompt='Who may run?')], 'not the revision that was decided')
+
     def test_a_belief_changes_for_every_profile_that_shares_it_or_for_one(self):
         holders = [(p, b) for p, x in PROFILES.items() for b, v in x['beliefs'].items() if v.get('shared') == 'monarch']
         (p, b), (q, c) = holders[:2]
