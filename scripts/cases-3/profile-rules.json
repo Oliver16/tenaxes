@@ -2053,15 +2053,6 @@
          "Strongly disagree"
         ]
        }
-      ],
-      [
-       {
-        "question": "Police arrest a man suspected of planning a terrorist attack and keep him in jail. A judge should have to review the case within 48 hours.",
-        "answers": [
-         "Disagree",
-         "Strongly disagree"
-        ]
-       }
       ]
      ],
      "source": "Checked against: Encyclopedia.com (Gale), Civil Liberties.",
@@ -2767,12 +2758,30 @@
          "Strongly agree"
         ]
        }
+      ],
+      [
+       {
+        "question": "Police arrest a man suspected of planning a terrorist attack and keep him in jail. A judge should have to review the case within 48 hours.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
       ]
      ],
      "opposed_by": [
       [
        {
         "question": "Police arrest a man suspected of stealing a car and keep him in jail. A judge should have to review the case within 48 hours.",
+        "answers": [
+         "Disagree",
+         "Strongly disagree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Police arrest a man suspected of planning a terrorist attack and keep him in jail. A judge should have to review the case within 48 hours.",
         "answers": [
          "Disagree",
          "Strongly disagree"

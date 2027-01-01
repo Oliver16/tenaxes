@@ -481,8 +481,7 @@
     ],
     "oppose": [
      "S3.a/Common/1 = disagree",
-     "S3.a/Common/2 = disagree",
-     "NEW/terror-review = disagree"
+     "S3.a/Common/2 = disagree"
     ],
     "added": "promoted",
     "source": "sourced",
@@ -652,10 +651,12 @@
     "why": "\"fair treatment by police and courts\" Kept apart from CIV.5, because someone can want a judge’s review and a different deadline.",
     "strength": "full",
     "support": [
-     "S3.a/Common/1/Detail = agree"
+     "S3.a/Common/1/Detail = agree",
+     "NEW/terror-review = agree"
     ],
     "oppose": [
-     "S3.a/Common/1/Detail = disagree"
+     "S3.a/Common/1/Detail = disagree",
+     "NEW/terror-review = disagree"
     ]
    },
    "CIV.neighborhood": {
