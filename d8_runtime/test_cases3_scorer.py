@@ -249,8 +249,12 @@ class Behavior(unittest.TestCase):
         self.assertEqual(grades({**nation, 'W1.a/Explore/1': 'a'})['CULT.04'], 'shared')
 
     def test_some_practices_are_not_an_earlier_order(self):
-        for way, grade in (('restore', 'full'), ('recover', 'hidden'), ('build', 'hidden')):
-            self.assertEqual(grades({**HOLDERS['OUT.11'], 'PH-06/Common/1': way})['OUT.11'], grade, way)
+        # The approved description's own example is the French royalists, who wanted an earlier system of government back.
+        # So going back to the basic way of life OR the basic system of government is the view. "Some practices" in both is not.
+        for life, government, matches in (('restore', 'restore', True), ('restore', 'recover', True), ('recover', 'restore', True),
+                                          ('recover', 'recover', False), ('build', 'build', False), ('build', 'recover', False)):
+            grade = grades({**HOLDERS['OUT.11'], 'PH-06/Common/1': life, 'PH-06/Clarify/1': government})['OUT.11']
+            self.assertEqual(grade in ('full', 'qualified'), matches, (life, government, grade))
 
     def test_an_answer_counts_only_for_the_belief_it_states(self):
         held = lambda p, rule, answers: [e['value'] for e in cases3.score(answers)[p]['evidence'] if e['claim'] == rule]

@@ -11806,10 +11806,12 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "PH-06/Common/1 = restore"
+     "PH-06/Common/1 = restore",
+     "PH-06/Clarify/1 = restore"
     ],
     "oppose": [
-     "PH-06/Common/1 = build|new"
+     "PH-06/Common/1 = build|new AND PH-06/Clarify/1 = build|new|recover",
+     "PH-06/Common/1 = build|new|recover AND PH-06/Clarify/1 = build|new"
     ]
    },
    "OUT.11.586": {

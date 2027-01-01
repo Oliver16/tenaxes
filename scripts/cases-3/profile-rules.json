@@ -45260,6 +45260,14 @@
          "Go back to the basic way of life of an earlier time"
         ]
        }
+      ],
+      [
+       {
+        "question": "Which way should the US system of government go?",
+        "answers": [
+         "Go back to the basic system of an earlier time"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -45269,6 +45277,31 @@
         "answers": [
          "Keep and improve what we have now",
          "Move on to new ways of living"
+        ]
+       },
+       {
+        "question": "Which way should the US system of government go?",
+        "answers": [
+         "Keep and improve the system we have now",
+         "Move on to a new system",
+         "Bring back some practices from an earlier time"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "Think about the way families and communities live today and the moral standards they share. Which way should society go?",
+        "answers": [
+         "Keep and improve what we have now",
+         "Move on to new ways of living",
+         "Bring back some practices from an earlier time"
+        ]
+       },
+       {
+        "question": "Which way should the US system of government go?",
+        "answers": [
+         "Keep and improve the system we have now",
+         "Move on to a new system"
         ]
        }
       ]
@@ -45460,9 +45493,9 @@
     "count": 3,
     "example": [
      {
-      "question": "Think about the way families and communities live today and the moral standards they share. Which way should society go?",
+      "question": "Which way should the US system of government go?",
       "answers": [
-       "Go back to the basic way of life of an earlier time"
+       "Go back to the basic system of an earlier time"
       ]
      },
      {
