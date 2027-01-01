@@ -34319,8 +34319,25 @@
        {
         "question": "When should abortion be legal in the United States?",
         "answers": [
-         "For any reason up to a certain point in pregnancy, with limits after that",
          "For any reason, at any point in pregnancy"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "When should abortion be legal in the United States?",
+        "answers": [
+         "For any reason up to a certain point in pregnancy, with limits after that"
+        ]
+       },
+       {
+        "question": "Doctors count pregnancy from the first day of the last period, about two weeks before conception. Counting that way, up to what point should abortion be legal for any reason?",
+        "answers": [
+         "7 to 12 weeks",
+         "13 to 18 weeks",
+         "19 to 24 weeks",
+         "Later than 24 weeks, but before birth",
+         "When a doctor judges the fetus could survive outside the womb"
         ]
        }
       ]
@@ -50189,8 +50206,25 @@
        {
         "question": "When should abortion be legal in the United States?",
         "answers": [
-         "For any reason up to a certain point in pregnancy, with limits after that",
          "For any reason, at any point in pregnancy"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "When should abortion be legal in the United States?",
+        "answers": [
+         "For any reason up to a certain point in pregnancy, with limits after that"
+        ]
+       },
+       {
+        "question": "Doctors count pregnancy from the first day of the last period, about two weeks before conception. Counting that way, up to what point should abortion be legal for any reason?",
+        "answers": [
+         "7 to 12 weeks",
+         "13 to 18 weeks",
+         "19 to 24 weeks",
+         "Later than 24 weeks, but before birth",
+         "When a doctor judges the fetus could survive outside the womb"
         ]
        }
       ]
@@ -58015,8 +58049,25 @@
        {
         "question": "When should abortion be legal in the United States?",
         "answers": [
-         "For any reason up to a certain point in pregnancy, with limits after that",
          "For any reason, at any point in pregnancy"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "When should abortion be legal in the United States?",
+        "answers": [
+         "For any reason up to a certain point in pregnancy, with limits after that"
+        ]
+       },
+       {
+        "question": "Doctors count pregnancy from the first day of the last period, about two weeks before conception. Counting that way, up to what point should abortion be legal for any reason?",
+        "answers": [
+         "7 to 12 weeks",
+         "13 to 18 weeks",
+         "19 to 24 weeks",
+         "Later than 24 weeks, but before birth",
+         "When a doctor judges the fetus could survive outside the womb"
         ]
        }
       ]

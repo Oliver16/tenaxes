@@ -539,7 +539,8 @@
  "abortion-on-request": {
   "claim": "Abortion should be legal for any reason, at least up to a certain point in pregnancy.",
   "support": [
-   "SO-01/Common/1 = stage|throughout"
+   "SO-01/Common/1 = throughout",
+   "SO-01/Common/1 = stage AND SO-01/Clarify/1 = twelve|eighteen|twentyfour|later|viability"
   ],
   "oppose": [
    "SO-01/Common/1 = grounds|life|never"
