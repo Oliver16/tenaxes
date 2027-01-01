@@ -1,5 +1,6 @@
 import React from 'react'
 import { ImageResponse } from 'next/og'
+import Logo from '../../components/Logo'
 import { shareFormats, waveform, type ShareFormat, type ShareSnapshot } from './model'
 
 export const imageHeaders = {
@@ -22,13 +23,7 @@ export function ShareCard({ snapshot, format }: { snapshot: ShareSnapshot; forma
       color: '#f7f5ff', background: 'linear-gradient(145deg, #1e1b3b, #101126 68%, #24204b)',
       fontFamily: 'sans-serif', justifyContent: 'space-between' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontWeight: 700, fontSize: story ? 38 : 29 }}>
-          <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
-            <path stroke="#39e5db" strokeWidth="6" strokeLinecap="round" d="M4 17v7M12 11v11M20 7v18"/>
-            <path stroke="#8896ff" strokeWidth="6" strokeLinecap="round" d="M28 16v15M36 22v11"/>
-          </svg>
-          Polyaxis
-        </div>
+        {Logo({ height: story ? 52 : 36, on: 'dark' })}
         <div style={{ display: 'flex', fontSize: story ? 26 : 18, color: '#c4c1df', letterSpacing: 2 }}>
           {points.length} DIMENSIONS
         </div>
