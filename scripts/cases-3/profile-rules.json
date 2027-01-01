@@ -1743,8 +1743,7 @@
        {
         "question": "At a political rally in a public park, when should officials be allowed to stop a speaker?",
         "answers": [
-         "Never, for any reason",
-         "Only for danger or disruption, such as a believable threat or blocking an exit"
+         "Never, for any reason"
         ]
        }
       ],
@@ -13119,10 +13118,10 @@
     "defining_beliefs": 6,
     "irreducible": 4,
     "usual_cases": 2,
-    "questions_that_can_count": 12,
+    "questions_that_can_count": 13,
     "separate_answers_in_the_smallest_full_match": 14
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Land can be fully private property; Market prices should be the main way to decide what gets made; Force is wrong except against force or fraud; People have the final say over their own bodies. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Profit belongs to the owners, including those who do not work there; Government should regulate business lightly, if at all. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 13 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Land can be fully private property; Market prices should be the main way to decide what gets made; Force is wrong except against force or fraud; People have the final say over their own bodies. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Profit belongs to the owners, including those who do not work there; Government should regulate business lightly, if at all. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 14 rule-outs may apply.",
    "defining": [
     {
      "id": "ECON.19.1257",
@@ -13372,6 +13371,14 @@
          "Strongly agree"
         ]
        }
+      ],
+      [
+       {
+        "question": "What should government be allowed to use its laws and taxes for?",
+        "answers": [
+         "Protecting people from force and fraud, and settling disputes"
+        ]
+       }
       ]
      ],
      "opposed_by": [
@@ -13413,6 +13420,15 @@
         "answers": [
          "Disagree",
          "Strongly disagree"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "What should government be allowed to use its laws and taxes for?",
+        "answers": [
+         "Those, plus a wide range of services, such as schools, health care and pensions",
+         "Anything that does enough good to be worth it"
         ]
        }
       ]
@@ -14544,6 +14560,18 @@
      "review_ids": [
       "RL-2"
      ]
+    },
+    {
+     "answers": [
+      {
+       "question": "A country is writing the rules for its national elections. Who should be able to run candidates against the party in power?",
+       "answers": [
+        "Only challengers that the party in power approves",
+        "No one. The party in power should be the only one to run"
+       ]
+      }
+     ],
+     "shown": "You would allow no challengers, or only the ones the party in power approves."
     }
    ],
    "special": [],
@@ -20421,6 +20449,22 @@
          "Strongly disagree"
         ]
        }
+      ],
+      [
+       {
+        "question": "The United States has joined a trade organization and agreed to follow its majority votes. The members pass a new rule on how imported goods are inspected, and the US votes no. The US should have to follow the rule anyway.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       },
+       {
+        "question": "The United States has joined an environmental organization and agreed to follow its majority votes. The members pass a new limit on pollution in rivers that cross borders, and the US votes no. The US should have to follow the limit anyway.",
+        "answers": [
+         "Agree",
+         "Strongly agree"
+        ]
+       }
       ]
      ],
      "source": "No passage recorded for this belief.",
@@ -23485,7 +23529,7 @@
     "questions_that_can_count": 6,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: We have real duties to people everywhere; Every person has the same moral worth. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe refugees a safe home, even at a real cost to us. None of its 2 limits or 2 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: We have real duties to people everywhere; Every person has the same moral worth. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: We owe refugees a safe home, even at a real cost to us. None of its 2 limits or 3 rule-outs may apply.",
    "defining": [
     {
      "id": "CULT.09.698",
@@ -23592,6 +23636,14 @@
         "answers": [
          "Yes, but only if the cost to us is small",
          "No. We may choose to help, but we do not owe it"
+        ]
+       }
+      ],
+      [
+       {
+        "question": "When should the United States be able to turn away someone who wants to settle here?",
+        "answers": [
+         "For any reason it chooses"
         ]
        }
       ]
@@ -23786,6 +23838,18 @@
       }
      ],
      "shown": "You agreed that members of some racial groups are worth more as human beings than others."
+    },
+    {
+     "answers": [
+      {
+       "question": "Loyalty to the nation should come before every other loyalty.",
+       "answers": [
+        "Agree",
+        "Strongly agree"
+       ]
+      }
+     ],
+     "shown": "You say loyalty to the nation should come before every other loyalty."
     }
    ],
    "special": [],
@@ -32746,6 +32810,12 @@
         "answers": [
          "No. Not even then"
         ]
+       },
+       {
+        "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+        "answers": [
+         "No. People would run things together without one"
+        ]
        }
       ]
      ],
@@ -33289,6 +33359,12 @@
       ]
      },
      {
+      "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+      "answers": [
+       "No. People would run things together without one"
+      ]
+     },
+     {
       "question": "Several towns draw their water from the same river, and one town's use affects the rest. In the society you would ultimately want, how should they manage it?",
       "answers": [
        "Through a river council that any town can join or leave"
@@ -33304,12 +33380,6 @@
       "question": "In the economy you ultimately want, who should produce most goods?",
       "answers": [
        "Small, local producers"
-      ]
-     },
-     {
-      "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
-      "answers": [
-       "No. People would run things together without one"
       ]
      }
     ]
@@ -36019,6 +36089,12 @@
          "No. Not even then",
          "Yes. His own agreement would give it that right over him"
         ]
+       },
+       {
+        "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+        "answers": [
+         "No. People would run things together without one"
+        ]
        }
       ]
      ],
@@ -36822,6 +36898,12 @@
       ]
      },
      {
+      "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
+      "answers": [
+       "No. People would run things together without one"
+      ]
+     },
+     {
       "question": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing?",
       "answers": [
        "Private investors and banks acting independently"
@@ -36855,12 +36937,6 @@
       "question": "When should the United States tax or limit imports of factory goods?",
       "answers": [
        "When the goods are vital to national defense"
-      ]
-     },
-     {
-      "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
-      "answers": [
-       "No. People would run things together without one"
       ]
      }
     ]
@@ -39790,7 +39866,7 @@
     "questions_that_can_count": 10,
     "separate_answers_in_the_smallest_full_match": 15
    },
-   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Protecting the environment is a main goal of politics; Government should narrow the gap between rich and poor; Voters should decide more policy questions themselves. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 9 limits or 5 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Protecting the environment is a main goal of politics; Government should narrow the gap between rich and poor; Voters should decide more policy questions themselves. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 9 limits or 7 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.01.209",
@@ -40933,6 +41009,28 @@
      "review_ids": [
       "ELEC-1"
      ]
+    },
+    {
+     "answers": [
+      {
+       "question": "Which of these would you support as ways to bring about the economic changes you want? Select all that apply.",
+       "answers": [
+        "Having a workers’ government take power and run the country until the change is complete, without facing competing parties in elections"
+       ]
+      }
+     ],
+     "shown": "You would have a workers’ government hold power without facing other parties in elections."
+    },
+    {
+     "answers": [
+      {
+       "question": "Replacing a country’s economic system could take many years, and voters might turn against the change before it is finished. Who should run the country during those years?",
+       "answers": [
+        "A workers’ government that stays in power until the change is complete, without facing competing parties"
+       ]
+      }
+     ],
+     "shown": "You would have a workers’ government hold power without facing other parties in elections."
     }
    ],
    "special": [],
@@ -41670,7 +41768,7 @@
     "questions_that_can_count": 9,
     "separate_answers_in_the_smallest_full_match": 18
    },
-   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses; In the long run, a different economic system should replace today’s; The economy should meet needs within nature’s limits, not produce more for its own sake; Protecting the environment is a main goal of politics. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 4 rule-outs may apply.",
+   "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses; In the long run, a different economic system should replace today’s; The economy should meet needs within nature’s limits, not produce more for its own sake; Protecting the environment is a main goal of politics. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious cost to my own household. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 5 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.03.303",
@@ -42458,6 +42556,17 @@
       }
      ],
      "shown": "You say government should not be allowed to make people pay taxes."
+    },
+    {
+     "answers": [
+      {
+       "question": "What should be the main way to protect the environment?",
+       "answers": [
+        "Property rights, with lawsuits over damage"
+       ]
+      }
+     ],
+     "shown": "You say property rights and lawsuits should be the main way to protect the environment."
     }
    ],
    "special": [],
@@ -43955,7 +44064,7 @@
     "questions_that_can_count": 5,
     "separate_answers_in_the_smallest_full_match": 3
    },
-   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Property rights and lawsuits over damage should be the main way to protect nature. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Market prices should be the main way to decide what gets made; Companies should be able to buy and sell permits to pollute within a limit. None of its 1 rule-out may apply.",
+   "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Property rights and lawsuits over damage should be the main way to protect nature. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Market prices should be the main way to decide what gets made; Companies should be able to buy and sell permits to pollute within a limit. None of its 3 rule-outs may apply.",
    "defining": [
     {
      "id": "OUT.07.466",
@@ -44327,6 +44436,28 @@
       }
      ],
      "shown": "You would ban businesses owned by outside investors."
+    },
+    {
+     "answers": [
+      {
+       "question": "Which of these would you support as ways to bring about the economic changes you want? Select all that apply.",
+       "answers": [
+        "Workers or residents taking over workplaces or land themselves, without the permission of the owners or the government"
+       ]
+      }
+     ],
+     "shown": "You would back workers or residents taking over workplaces or land without the owners’ permission."
+    },
+    {
+     "answers": [
+      {
+       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
+       "answers": [
+        "No one. Everything is held in common, with no separate owners"
+       ]
+      }
+     ],
+     "shown": "You would have most of the economy held in common, with no separate owners."
     }
    ],
    "special": [],

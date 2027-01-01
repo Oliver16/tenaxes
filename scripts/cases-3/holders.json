@@ -33,7 +33,7 @@
   ]
  },
  "AUTH.CIV": {
-  "S2.a/Common/1": "safety_only",
+  "S2.a/Common/1": "protect",
   "NEW/unpopular-groups-pair/a": "sa",
   "NEW/unpopular-groups-pair/b": "sa",
   "S3.a/Common/1": "sa",
@@ -829,6 +829,7 @@
   "EC-09/Repair/need-endpoint-scope": "primary",
   "S1.a/Common/1": "denied",
   "S1.a/Common/1/Consent": "never",
+  "S1.c/D08/state": "no",
   "CU-11/Common/1": "voluntary",
   "EC-02/D07b/main-control": "employees",
   "EC-04/Common/1": [
@@ -854,8 +855,7 @@
   "PH-04/Common/2": "replace",
   "EC-03/D07e/communes": "sa",
   "EC-25/Common/1": "small",
-  "G5.a/D07e/assembly": "sa",
-  "S1.c/D08/state": "no"
+  "G5.a/D07e/assembly": "sa"
  },
  "ECON.11": {
   "EC-01/Common/1/Detail": "community",
@@ -926,6 +926,7 @@
   "EC-16/Common/1/Other": "sd",
   "S1.a/Common/1": "denied",
   "S1.a/Common/1/Consent": "personal",
+  "S1.c/D08/state": "no",
   "EC-01/Common/1": "glad",
   "EC-01/Common/2": "glad",
   "EC-01/Common/3": "glad",
@@ -952,8 +953,7 @@
    "organize"
   ],
   "EC-21/Common/1": "fair",
-  "EC-22/Common/1": "normal",
-  "S1.c/D08/state": "no"
+  "EC-22/Common/1": "normal"
  },
  "ECON.14": {
   "EC-01/Common/1": "ban",

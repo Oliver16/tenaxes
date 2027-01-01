@@ -239,6 +239,15 @@ class Behavior(unittest.TestCase):
                         got = grades(answers)['AUTH.PH'] in ('full', 'qualified')
                         self.assertEqual(got, expected, answers)
 
+    def test_an_everyday_answer_does_not_stand_for_a_defining_belief(self):
+        """Stopping a speaker only for danger says nothing about unpopular views. Accepting two votes against the US denies self-rule."""
+        civil = {**HOLDERS['AUTH.CIV'], 'S2.a/Common/1': 'safety_only'}
+        self.assertEqual(grades({**civil, 'S2.a/Clarify/1': 'a'})['AUTH.CIV'], 'full')
+        self.assertEqual(grades({**civil, 'S2.a/Clarify/1': 'n'})['AUTH.CIV'], 'hidden')
+        nation = {**HOLDERS['CULT.04'], 'W1.a/Common/1': 'a'}
+        self.assertIn(grades({**nation, 'W1.a/Explore/1': 'd'})['CULT.04'], ('full', 'qualified'))
+        self.assertEqual(grades({**nation, 'W1.a/Explore/1': 'a'})['CULT.04'], 'shared')
+
     def test_restricted_ballot_access_is_never_opposition(self):
         slot = 'S5a.a/Common/1'
         for name in list(GOLDEN['sets'])[:12]:

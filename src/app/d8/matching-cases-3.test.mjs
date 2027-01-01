@@ -511,3 +511,10 @@ test('the reviewed "None" answers and empty boxes, each from a holder who change
   const pages = shown(cases.flatMap(([id, slot, value]) => [holders[id], { ...holders[id], [slot]: value }]))
   cases.forEach(([id, slot], i) => assert.deepEqual([pages[2 * i][id].grade, ['shared', 'hidden'].includes(pages[2 * i + 1][id].grade)], ['full', true], `${id} ${slot} ${pages[2 * i + 1][id].grade}`))
 })
+
+test('every contradictory pair has an answer behind it: one that shows a defining belief of one view and counts against the other', () => {
+  const held = id => Object.values(catalog.rules[id]).filter(r => r.kind).flatMap(r => r.support)
+  const denied = id => [...Object.values(catalog.rules[id]).flatMap(r => r.kind ? r.oppose : r.role === 'Contradictory' ? r.support : []), ...(T.blocks[id] ?? []).map(b => b.all.map(x => [x.slot, x.codes]))].filter(line => line.length)
+  const against = (a, b) => held(a).some(line => denied(b).some(no => no.every(([slot, codes]) => line.some(([s, given]) => s === slot && given.some(c => codes.includes(c))))))
+  assert.deepEqual(T.incompatible.filter(([a, b]) => !against(a, b) && !against(b, a)).map(([a, b]) => `${a} ${b}`), [])
+})

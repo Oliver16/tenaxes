@@ -1825,10 +1825,10 @@
    "EC-09/Repair/need-endpoint-scope": "primary",
    "S1.a/Common/1": "denied",
    "S1.a/Common/1/Consent": "never",
+   "S1.c/D08/state": "no",
    "CU-11/Common/1": "voluntary",
    "EC-03/D07e/communes": "sa",
-   "EC-25/Common/1": "small",
-   "S1.c/D08/state": "no"
+   "EC-25/Common/1": "small"
   },
   "ECON.11": {
    "EC-01/Common/1/Detail": "community",
@@ -1878,6 +1878,7 @@
    "EC-16/Common/1/Other": "sd",
    "S1.a/Common/1": "denied",
    "S1.a/Common/1/Consent": "personal",
+   "S1.c/D08/state": "no",
    "EC-03/D07b/main-finance": "private",
    "EC-05/Repair/lawful-concentration": "sa",
    "EC-05/Repair/market-power-limit": "sd",
@@ -1885,8 +1886,7 @@
    "EC-09/D07b/main-basis": "market",
    "EC-18/Common/1": [
     "strategic"
-   ],
-   "S1.c/D08/state": "no"
+   ]
   },
   "ECON.14": {
    "EC-01/Common/1": "ban",
