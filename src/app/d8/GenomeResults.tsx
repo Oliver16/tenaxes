@@ -114,7 +114,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
             <div className="d8g-account">{account}</div>
             {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {editions[state.result.carried.from].carriedAs} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
             <ProfileContext result={state.result} />
-            <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} id={sessionId} owner={user?.id ?? 'guest'} />
+            <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} sourceOrder={state.result.orderIndex} id={sessionId} owner={user?.id ?? 'guest'} />
           </section>
         </div>
         <div ref={host} className="d8g-view" />
