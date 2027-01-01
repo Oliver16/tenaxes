@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { AdminHeading } from '@/components/admin/AdminHeading'
 import { CurrentQuestions } from '@/components/admin/CurrentQuestions'
+import { QuestionLibrary } from '@/components/admin/matching/QuestionLibrary'
 import styles from '@/components/admin/dashboard.module.css'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
@@ -28,7 +29,7 @@ type StatusFilter = 'all' | 'active' | 'inactive'
 
 export default function QuestionsAdminPage() {
   const { user, isAdmin, loading: authLoading } = useAuth()
-  const [browse, setBrowse] = useState(true)
+  const [view, setView] = useState<'rules' | 'live' | 'legacy'>('rules')
   const router = useRouter()
   const axes = useMemo(() => getAllAxes(), [])
   const axisNames = useMemo(() => Object.fromEntries(axes.map((axis) => [axis.id, axis.name])), [axes])
@@ -72,8 +73,8 @@ export default function QuestionsAdminPage() {
   )
 
   useEffect(() => {
-    if (!browse && user && isAdmin) void loadQuestions()
-  }, [user, isAdmin, loadQuestions, browse])
+    if (view === 'legacy' && user && isAdmin) void loadQuestions()
+  }, [user, isAdmin, loadQuestions, view])
 
   const flash = (text: string) => {
     setMessage(text)
@@ -181,15 +182,24 @@ export default function QuestionsAdminPage() {
         <AdminHeading active="Questions" />
         <div className={styles.header}>
           <nav>
-            <button aria-current={browse ? 'page' : undefined} onClick={() => setBrowse(true)}>
-              Live question bank
-            </button>
-            <button aria-current={!browse ? 'page' : undefined} onClick={() => setBrowse(false)}>
-              Legacy banks
-            </button>
+            {(
+              [
+                ['rules', 'Questions and scoring'],
+                ['live', 'Live question bank'],
+                ['legacy', 'Legacy banks'],
+              ] as const
+            ).map(([id, name]) => (
+              <button key={id} aria-current={view === id ? 'page' : undefined} onClick={() => setView(id)}>
+                {name}
+              </button>
+            ))}
           </nav>
         </div>
-        {browse ? (
+        {view === 'rules' ? (
+          <Suspense>
+            <QuestionLibrary />
+          </Suspense>
+        ) : view === 'live' ? (
           <CurrentQuestions />
         ) : (
           <>
