@@ -200,7 +200,9 @@ class Build:
         rows = text['grid']['row'].split('\n')
         if len(rows) != len(split['slots']):
             self.fail(f"{card['id']}: {len(rows)} rows for {len(split['slots'])} slots")
-        for slot, row in zip(split['slots'], rows):
+        for slot, row, begins in zip(split['slots'], rows, split['rows_begin']):
+            if not row.startswith(begins):
+                self.fail(f"{card['id']}: the row for {slot} is {row!r}, not {begins!r}")
             # The standalone form follows the packet's other grid rows: the heading, then the row.
             self.add(slot, card, {**text, 'prompt': text['prompt'] + ' ' + row,
                                   'grid': {'stem': text['prompt'], 'row': row}})

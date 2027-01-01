@@ -21,15 +21,6 @@ PACKET = json.loads((TOOLS / 'packet/packet.json').read_text(encoding='utf-8'))
 MANUAL = json.loads((TOOLS / 'manual.json').read_text(encoding='utf-8'))
 
 
-def approved():
-    """The packet as it would be once every open card is settled by its part 6 version."""
-    packet = copy.deepcopy(PACKET)
-    known = {d['id'] for d in packet['decisions']}
-    packet['decisions'] += [{'id': c['id'], 'part': 6, 'slot': c['slot'], 'status': 'build', 'rev': c['rev']}
-                            for c in packet['cards'] if c['part'] == 6 and c['id'] not in known]
-    return packet
-
-
 class Cases3Bank(unittest.TestCase):
     def check(self, packet, pending):
         built = build.Build(copy.deepcopy(packet), copy.deepcopy(MANUAL), pending)
@@ -57,15 +48,22 @@ class Cases3Bank(unittest.TestCase):
         self.assertEqual(stop.exception.code, 2)
         self.assertIn('EC-18/Common/1', str(stop.exception))
 
-    def test_part_6_flows_through_once_it_is_approved(self):
-        built, check = self.check(approved(), False)
+    def test_part_6_replaces_earlier_cards(self):
+        built, check = self.check(PACKET, False)
         self.assertEqual(check.problems, [])
         files = built.files()
         self.assertTrue(files['bank']['release'])
-        owners = next(g for g in files['cards']['grids'] if g['id'] == 'owners-ideal')
-        self.assertEqual(len(owners['rows']), 7)
         self.assertNotIn('EC-01/Common/1/Preference', files['bank']['questions'])
         self.assertIn('no_party', files['bank']['questions']['NEW/districts-pair/b']['ids'])
+
+    def test_each_kind_of_owner_keeps_its_question(self):
+        grid = next(g for g in json.loads(OUT['cards'].read_text(encoding='utf-8'))['grids'] if g['id'] == 'owners-ideal')
+        subject = {'EC-01/Common/1': "don't work there", 'EC-01/Common/2': 'run them', 'EC-01/Common/3': 'workers',
+                   'EC-01/Common/4': 'government', 'EC-01/Common/5': 'community trust',
+                   'NEW/owners-customers': 'customers', 'NEW/owners-common': 'in common'}
+        self.assertEqual({r['slot'] for r in grid['rows']}, set(subject))
+        for row in grid['rows']:
+            self.assertIn(subject[row['slot']], row['label'])
 
     def test_changed_text_is_never_built(self):
         packet = copy.deepcopy(PACKET)

@@ -68,7 +68,7 @@ class Check:
             if not slots:
                 old = card['slot']
                 new = self.trace['renamed'].get(old)
-                other = self.trace['cards'].get(new or old, {}).get('card') or self.trace['retired'].get(old)
+                other = (self.trace['cards'].get(new or old) or self.trace['cards'].get(old + '/a', {})).get('card') or self.trace['retired'].get(old)
                 self.need(other and (by_id[other]['part'] > card['part'] or old in self.manual['cut']),
                           f"{card['id']}: approved, but not in the bank")
                 counts['cut' if old in self.manual['cut'] else 'overridden'] += 1

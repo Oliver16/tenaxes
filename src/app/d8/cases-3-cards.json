@@ -710,15 +710,15 @@
      "label": "All the workers together"
     },
     {
-     "slot": "EC-01/Common/4",
+     "slot": "NEW/owners-customers",
      "label": "The customers together, like a grocery store owned by its shoppers"
     },
     {
-     "slot": "EC-01/Common/5",
+     "slot": "EC-01/Common/4",
      "label": "The government"
     },
     {
-     "slot": "NEW/owners-customers",
+     "slot": "EC-01/Common/5",
      "label": "A community trust that owns them for local residents"
     },
     {

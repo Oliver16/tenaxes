@@ -63,8 +63,8 @@
    },
    "exclusive": []
   },
-  "EC-01/Common/4": {
-   "slot": "EC-01/Common/4",
+  "NEW/owners-customers": {
+   "slot": "NEW/owners-customers",
    "lead": null,
    "stem": "In my ideal economy, what should the law say about businesses owned by each of these? The customers together, like a grocery store owned by its shoppers",
    "help": "If you like the economy as it is now, answer for that.",
@@ -83,8 +83,8 @@
    },
    "exclusive": []
   },
-  "EC-01/Common/5": {
-   "slot": "EC-01/Common/5",
+  "EC-01/Common/4": {
+   "slot": "EC-01/Common/4",
    "lead": null,
    "stem": "In my ideal economy, what should the law say about businesses owned by each of these? The government",
    "help": "If you like the economy as it is now, answer for that.",
@@ -103,8 +103,8 @@
    },
    "exclusive": []
   },
-  "NEW/owners-customers": {
-   "slot": "NEW/owners-customers",
+  "EC-01/Common/5": {
+   "slot": "EC-01/Common/5",
    "lead": null,
    "stem": "In my ideal economy, what should the law say about businesses owned by each of these? A community trust that owns them for local residents",
    "help": "If you like the economy as it is now, answer for that.",
@@ -18046,9 +18046,9 @@
   "EC-01/Common/1",
   "EC-01/Common/2",
   "EC-01/Common/3",
+  "NEW/owners-customers",
   "EC-01/Common/4",
   "EC-01/Common/5",
-  "NEW/owners-customers",
   "NEW/owners-common",
   "EC-01/Common/1/Detail",
   "EC-01/Common/6",

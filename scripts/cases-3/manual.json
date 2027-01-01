@@ -25,12 +25,16 @@
  "split": {
   "W-owners": {
    "slots": [
-    "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "EC-01/Common/4", "EC-01/Common/5", "NEW/owners-customers",
+    "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "NEW/owners-customers", "EC-01/Common/4", "EC-01/Common/5",
     "NEW/owners-common"
+   ],
+   "rows_begin": [
+    "Owners who don't work there", "The people who run them", "All the workers", "The customers", "The government",
+    "A community trust", "No one"
    ],
    "retire": ["EC-01/Common/1/Preference"],
    "grid": "owners-ideal",
-   "words": "This replaces the cards for rows 1 to 6"
+   "words": "This replaces the cards for rows 1 to 6. Two rows are added: customer-owned, and held in common."
   }
  },
  "cut": {"EN-02/Common/3/Conditions": {"card": "155", "words": "Question 157 loses its trigger; retire it."}},
@@ -529,7 +533,7 @@
    "S1.f/Repair/environment-tax", "S1.f/Repair/environment-provision", "S1.f/Repair/environment-regulation"
   ],
   "own-who": [
-   "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "EC-01/Common/4", "EC-01/Common/5", "NEW/owners-customers",
+   "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "NEW/owners-customers", "EC-01/Common/4", "EC-01/Common/5",
    "NEW/owners-common", "NEW/public-run", "EC-01/D08b/public", "EC-01/D08b/coop"
   ],
   "own-land": [
