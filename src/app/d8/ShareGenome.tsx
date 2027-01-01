@@ -48,8 +48,8 @@ async function request<T=List>(method:string,body?:unknown):Promise<T>{
  }
  return r.json()
 }
-type Props={id:string,edition?:string,panelId:string,open:boolean,onInvite:()=>void,setFriends?:Dispatch<SetStateAction<SavedFriend[]>>,setFriend?:Dispatch<SetStateAction<Genome|null>>}
-export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFriends}:Props){
+type Props={id:string,edition?:string,panelId:string,open:boolean,onInvite:()=>void,setFriends:Dispatch<SetStateAction<SavedFriend[]>>,onCompare:(id:string)=>void}
+export function ShareGenome({id,edition,panelId,open,onInvite,onCompare,setFriends}:Props){
  const {user,loading}=useAuth()
  const [friends,list]=useState<SavedFriend[]>([])
  const [signedIn,account]=useState<boolean|null>(null)
@@ -100,29 +100,29 @@ export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFrien
        }
      }
      if(!state.friends.every(f=>validGenome(f.snapshot)))throw Error()
-     account(state.signedIn);list(state.friends);setFriends?.(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
+     account(state.signedIn);list(state.friends);setFriends(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
      try{setBrowserFriends(state.signedIn?local():[])}catch{setBrowserFriends([])}
-     setFriend?.(state.friends[0]?.snapshot??null)
      if(state.dropped.length)report(current=>[...current,...state.dropped.filter(f=>!current.some(c=>c.id===f.id))])
    }catch{
      if(scope!==refreshScope.current)return
-     list([]);setFriends?.([]);setFriend?.(null)
+     list([]);setFriends([]);
      status('Unable to refresh saved friends. Reload to try again.')
    }
   })
   return scope.pending
- },[setFriends,setFriend])
+ },[setFriends])
  useEffect(()=>{
    if(loading)return
-   setFriends?.([]);setFriend?.(null);list([]);setBrowserFriends([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
+   setFriends([]);list([]);setBrowserFriends([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
    const ctrl=new AbortController()
    try{localStorage.setItem(lastResult,id)}catch{}
    syncPending()
+   void refresh()
    fetch(base,{cache:'no-store',signal:ctrl.signal}).then(async r=>{
      if(!r.ok)return
      const data=await r.json()
      if(ctrl.signal.aborted)return
-     setEnabled(true);setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true);void refresh()
+     setEnabled(true);setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true)
    }).catch(()=>{})
    const resume=()=>{if(!document.hidden){syncPending();void refresh()}}
    const sync=(event:StorageEvent)=>{
@@ -132,7 +132,7 @@ export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFrien
    window.addEventListener('pageshow',resume);window.addEventListener('storage',sync)
    document.addEventListener('visibilitychange',resume)
    return ()=>{ctrl.abort();clearTimeout(pendingTimer.current);refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
- },[id,base,refresh,syncPending,user?.id,loading,setFriend,setFriends])
+ },[id,base,refresh,syncPending,user?.id,loading,setFriends])
  async function update(remove?:string){
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
@@ -156,7 +156,7 @@ export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFrien
        codeInput('');labelInput('')
        try{clearPendingInvite(localStorage,token);syncPending()}catch{}
      }
-     status(remove?'Friend removed.':'Friend saved. Select their name in the comparison menu.')
+     status(remove?'Friend removed.':'Friend saved.')
      await refresh()
    }catch(error){
      if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:remove?'Could not remove friend.':'Could not save this friend. Check the link and try again.')
@@ -226,10 +226,12 @@ export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFrien
         {expires&&!url&&!recoverable&&<p className="note mt-2">This link cannot be recovered. Replacing it gives you a new link and disables the old one.</p>}
         {expires&&<p className="note mt-2">Expires {new Date(expires).toLocaleDateString()}</p>}
         {url&&<input className="w-full p-2 border rounded mt-2" aria-label="Comparison link" readOnly value={url} onFocus={e=>e.target.select()}/>}
+      </>}
+      {signedIn!==null&&<>
         <h2>Saved friends</h2>
         <p className="note">{signedIn?'Saved privately to your account and available when you sign in on another device.':'Saved in this browser only. Anyone using this browser can access these links.'}</p>
         {!!browserFriends.length&&<details className="my-3">
-          <summary>Friends saved in this browser</summary>
+          <summary>Friends saved in this browser · move to account to compare</summary>
           <p className="note my-2">Move friends you recognize to your account. Friends you leave here are available in this browser when signed out.</p>
           {browserFriends.map(friend=><div key={friend.id} className="flex items-center justify-between gap-2 py-1">
             <span>{friend.label}</span>
@@ -245,8 +247,8 @@ export function ShareGenome({id,edition,panelId,open,onInvite,setFriend,setFrien
           <input aria-label="Invite link or code" className="min-w-0 flex-1 border rounded p-2" autoComplete="off" placeholder="Paste link or code" value={code} onChange={e=>codeInput(e.target.value)} required/>
           <button className={button} disabled={busy||signedIn===null}>Add friend</button>
         </form>
-        {friends.map(f=><div key={f.id} className="flex items-center gap-2 py-1"><span className="mr-auto">{f.label}{f.snapshot.version!==comparisonVersion(edition) && ' · Different or unknown edition'}</span>
-          {!setFriends&&f.snapshot.version===comparisonVersion(edition)&&<button className={button} onClick={()=>setFriend?.(f.snapshot)}>Compare</button>}
+        {friends.map(f=><div key={f.id} className="flex flex-wrap items-center gap-2 py-1"><span className="mr-auto break-all">{f.label}{f.snapshot.version!==comparisonVersion(edition) && ' · Different or unknown edition'}</span>
+          {f.snapshot.version===comparisonVersion(edition)&&<button type="button" className={button} disabled={busy} onClick={()=>onCompare(f.id)}>Compare</button>}
           <button className={button} disabled={busy} onClick={()=>update(f.id)}>Remove</button></div>)}
       </>}
       <p role="status" className="note mt-2">{message}</p>

@@ -7,7 +7,8 @@ import { validPresentation, newest, type Carry } from '@/lib/d8/edition'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
-import { comparisonVersion, buildGenome, isSharedPositions, personFromPositions } from './genome-model'
+import { friendChoices, connectFriendSelector } from './friend-selector'
+import { buildGenome, personFromPositions } from './genome-model'
 import { mount } from './genome-view'
 import { ShareGenome, type SavedFriend } from './ShareGenome'
 import { useAuth } from '@/contexts/AuthContext'
@@ -32,6 +33,11 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const host = useRef<HTMLDivElement>(null)
+  const selector = useRef<ReturnType<typeof connectFriendSelector> | null>(null)
+  const compareFriend = (id: string) => {
+    setPanel(null)
+    selector.current?.compare(id)
+  }
   const [friends,setFriends] = useState<SavedFriend[]>([])
   const {user,loading}=useAuth()
   const [panel, setPanel] = useState<'share' | 'manage' | null>(null)
@@ -73,8 +79,16 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   useEffect(() => {
     if (!result || !host.current) return
     const { D, C } = buildGenome(result.answers, result.scores, result.edition ? questionsForEdition(result.edition) : undefined, result.edition)
-    for(const f of friends) if(isSharedPositions(f.snapshot) && f.snapshot.version === comparisonVersion(result.edition)) D.people.push(personFromPositions(f.snapshot,f.label))
-    return mount(host.current, D, C)
+    const choices = friendChoices(friends, result.edition)
+    for (const f of choices.available) D.people.push(personFromPositions(f.snapshot, f.label))
+    const unmount = mount(host.current, D, C)
+    const connection = connectFriendSelector(host.current, choices)
+    selector.current = connection
+    return () => {
+      selector.current = null
+      connection.disconnect()
+      unmount()
+    }
   }, [result, friends])
 
   if (state.kind === 'ready') {
@@ -94,7 +108,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
           {state.result.edition !== newest && panel !== 'manage' &&
             <button className="d8g-btn" type="button" onClick={() => setPanel('manage')}>Review my survey update</button>}
           {/* Both panels stay mounted while closed: sharing keeps saved friends in sync with the view below. */}
-          <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} setFriends={setFriends}/>
+          <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
           <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
             <div className="d8g-account">{account}</div>
             {state.result.carried && <p className="note">{state.result.carried.slots.length} responses carried forward from the {state.result.carried.from === 'original' ? 'original' : 'first scenario'} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
