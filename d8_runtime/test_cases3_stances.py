@@ -121,6 +121,8 @@ class Rules(unittest.TestCase):
         pairs = ['NEW/court-ruling-pair/a', 'NEW/court-ruling-pair/b', 'NEW/districts-pair/a', 'NEW/districts-pair/b']
         row = lambda *codes: cases3.score(dict(zip(pairs, codes)))['FINDING.SAMERULES']
         self.assertEqual([row(*c)['grade'] for c in (('a', 'sa', 'd', 'd'), ('a', 'd', 'a', 'a'), ('a', 'a', 'd'))], ['scoped', 'hidden', 'hidden'])
+        # Favoring neither party on both maps treats the parties alike. On one map only, it says nothing about the other.
+        self.assertEqual([row(*c)['grade'] for c in (('a', 'a', 'no_party', 'no_party'), ('d', 'sd', 'no_party', 'no_party'), ('a', 'd', 'no_party', 'no_party'), ('a', 'a', 'no_party', 'a'))], ['scoped', 'scoped', 'hidden', 'hidden'])
         met = [(e['slot'], e['met']) for f in row('a', 'a', 'd', 'd')['fields'].values() for e in f['evidence']]
         self.assertEqual(sorted(met), [(s, True) for s in sorted(pairs)])
         for p, s in STANCES.items():

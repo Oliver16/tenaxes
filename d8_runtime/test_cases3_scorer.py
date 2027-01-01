@@ -231,7 +231,7 @@ class Sources(unittest.TestCase):
         # Every answer with such a label is either silent or listed here because it says something definite.
         loose = re.compile(r'something else$|someone else$|another |other$|it (should )?depends|neutral$|neither agree|i have no|no general rule|i don.t favor', re.I)
         definite = {(s, c) for s, q in BANK.items() for c in q['ids'] if loose.match(q['options'][c])} - silent
-        self.assertEqual(definite, {('S5a.c/Common/1', 'veto'), ('S5a.d/Common/1', 'other'), ('S5b.c/D08/royal', 'other'), ('G3.a/Common/1', '4'), ('C8.a/Explore/1', 'inapplicable')})
+        self.assertEqual(definite, {('S5a.c/Common/1', 'veto'), ('S5a.d/Common/1', 'other'), ('S5b.c/D08/royal', 'other'), ('G3.a/Common/1', '4'), ('C8.a/Explore/1', 'inapplicable'), ('NEW/districts-pair/a', 'no_party'), ('NEW/districts-pair/b', 'no_party')})
 
     def test_an_answer_without_a_position_scores_as_a_skip(self):
         from ._cases3.answers import quiet

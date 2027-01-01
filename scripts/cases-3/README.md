@@ -44,7 +44,7 @@ An old answer carries only if the person would be saying the same thing to the s
 | What a tradition’s quarter of common beliefs is counted over, and whether other profiles are held to the 60 percent | `common_quarter_of` and `common_for_all` in `settings.json` | |
 
 Every irreducible belief is needed for a full match, and one left open still allows a qualified one. `"never_open": true` on an irreducible belief
-rules that out too: without support for it the profile is no match at all. Only the racial belief of National Socialism has it. A profile that the
+rules that out too: without support for it the profile is no match at all. Only the racial belief of National Socialism and the shared moral order of Social conservatism have it. A profile that the
 released editions do not have goes into `ADDED` in `build_scorer.py`.
 
 To give one profile its own version of a shared belief, replace `shared` in that profile with `claim`, `support` and `oppose`. The build stops

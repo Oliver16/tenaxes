@@ -42,8 +42,6 @@ MORE_NO_POSITION = {
     'EN-12/Repair/sunlight-reflection-research': ['permitted'],
     'EN-12/Repair/sunlight-reflection-trials': ['permitted'],
     'NEW/bribe-abroad': ['harm'],
-    'NEW/districts-pair/a': ['no_party'],
-    'NEW/districts-pair/b': ['no_party'],
     'NEW/kennedy': ['else'],
     'NEW/permit-pollution': ['something_else'],
     'PH-01/Clarify/1': ['other_account'],
