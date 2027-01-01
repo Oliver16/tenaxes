@@ -72,7 +72,7 @@ export function layout(box: Box, columns: boolean, wide: number) {
   const most = Math.max(...SIZE), pitch = (columns ? box.w : box.h) / C
   const unit = ((columns ? box.h - head : box.w - lead) - 3 * gap) / most
   // side by side, the two genomes need room for the slit between them and the marks on either side
-  const thick = columns ? mix(Math.min(34, pitch * .38), Math.min(44, pitch - 24), wide) : Math.min(mix(16, 18, wide), pitch * mix(.38, .62, wide))
+  const thick = columns ? mix(Math.min(34, Math.max(pitch * .38, Math.min(22, pitch - 20))), Math.min(44, pitch - 24), wide) : Math.min(mix(16, 18, wide), pitch * mix(.38, .62, wide))
   const first = columns ? box.x + (pitch - thick) / 2 : box.y + (pitch - thick) * .7
   const band = (n: number): Box => {
     const c = CHR[n], a = INDEX[n] * unit + GAPS[n] * gap
