@@ -1,4 +1,4 @@
-import type { Route } from '@/lib/d8/bank'
+import type { Answer, Answers, Route } from '@/lib/d8/bank'
 import data from './survey-cards.json'
 
 export type Pair = {
@@ -28,6 +28,8 @@ const pairs: Pair[] = data.pairs
 const grids: Grid[] = data.grids
 const gridFrom = new Map(grids.flatMap(grid => grid.rows.map(({ slot }) => [slot, grid] as const)))
 const pairedSlots = new Set(pairs.flatMap(pair => pair.slots))
+/** The other case of each matched pair. */
+export const otherCase = new Map(pairs.flatMap(({ slots: [a, b] }) => [[a, b], [b, a]] as const))
 const pairFrom = new Map(pairs.flatMap(pair =>
   [...pair.slots, ...(pair.rule && !gridFrom.has(pair.rule) && !pairedSlots.has(pair.rule) ? [pair.rule] : [])]
     .map(slot => [slot, pair] as const),
@@ -73,6 +75,22 @@ export function surveyScreens(route: Route, orderIndex?: number): Screen[] {
     }
     return screens
   })
+}
+
+export function same(a: Answer | undefined, b: Answer | undefined): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(x => b.includes(x))
+  return a === b
+}
+
+/** The second case was answered in the light of the first. Once the first changes, take the second back and ask it again. */
+export function reaskSecond(screens: Screen[], before: Answers, next: Answers): Answers {
+  const stale = screens.flatMap(screen => {
+    if (screen.kind !== 'pair') return []
+    const [first, second] = screen.slots.slice(-2)
+    return before[first] !== undefined && before[second] !== undefined &&
+      !same(before[first], next[first]) && same(before[second], next[second]) ? [second] : []
+  })
+  return stale.length ? Object.fromEntries(Object.entries(next).filter(([slot]) => !stale.includes(slot))) : next
 }
 
 /** Find the next unfinished screen, wrapping around for new follow-ups opened by an edit. */

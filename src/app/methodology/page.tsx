@@ -99,7 +99,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           </Part>
 
           <Part id="questions">
-            <p>Plan for 90 minutes or more. This is a reading estimate; completion times for this edition have yet to be measured. New surveys begin with 556 decisions from a bank of 705, and several decisions may share a screen. Earlier answers can open follow-ups. If you revise an answer, follow-ups that no longer apply are removed before scoring.</p>
+            <p>Allow about 90 minutes. This is a reading estimate; completion times for this edition have yet to be measured. You can return to a saved draft from your history in the same browser or account. Several decisions may share a screen, and earlier answers can open follow-ups. If you revise an answer, follow-ups that no longer apply are removed before scoring.</p>
             <p>The questions come in 112 short modules, mixed in one of 128 orders. Your draft keeps the order it was given, including which case comes first in each pair, and a question always comes after the ones it depends on.</p>
             <p>In paired cases you see two situations together and can keep or change your first answer. That records a distinction you chose to draw after seeing the contrast. In a grid, each row is a separate answer. Connected choices such as less, equal and more are alternatives on one range, and only steps marked “Also” include the earlier ones.</p>
             <p>A skipped, unsure or unasked question is missing evidence. It never counts for or against a belief.</p>

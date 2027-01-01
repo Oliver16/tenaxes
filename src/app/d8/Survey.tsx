@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
@@ -10,12 +10,13 @@ import { GENOME_MAP, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
 import { newest, drawOrder } from '@/lib/d8/edition'
-import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPrefix } from '@/lib/d8/browser-storage'
+import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
-import { nextOpenScreen, previousVisit, resumeTrail, surveyScreens } from './survey-path'
+import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
 import {
-  VERSION, changes, dropBackup, optedIn, parseDraft, readBackups, readDeviceCopy, same, sameLayout, writeBackup, writeDeviceCopy,
-  type BackupRef, type Change, type Draft, type Interaction, type Interactions,
+  VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, sameLayout,
+  trueInteractions, writeBackup, writeDeviceCopy,
+  type BackupRef, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
 } from './survey-recovery'
 import originalEdits from '@/lib/d8/survey-copy.json'
 
@@ -48,6 +49,7 @@ function merge(server: Answers, mine: Change[]): { answers: Answers; clashes: Cl
   const answers = { ...server }, clashes: Clash[] = []
   for (const { slot, to, from } of mine) {
     const theirs = server[slot]
+    if (to === undefined) { if (same(theirs, from)) delete answers[slot]; continue }
     if (same(theirs, to)) continue
     if (theirs !== undefined && !same(theirs, from)) clashes.push({ slot, kept: theirs, dropped: to })
     else answers[slot] = to
@@ -172,17 +174,34 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
   )
 }
 
+function signedOutText(owner: string, chosen: boolean) {
+  if (chosen) return 'You signed out. Sign in again to resume your account survey.'
+  const place = unsentPlace(owner)
+  return 'Your session ended. Sign in again to resume your account survey.' + (place
+    ? ' Your latest answers have not been sent yet. ' + (place === 'browser' ? 'They are kept in this browser for up to 30 days and will be sent when you sign in.' : 'Keep this page open until you do, or they will be lost.')
+    : '')
+}
+
 export default function Survey() {
   const { user, loading } = useAuth()
   const owner = user?.id ?? 'guest'
   const previous = useRef(owner)
-  const signedOut = owner === 'guest' && previous.current !== 'guest'
+  const chosen = useRef(true)
+  const signedOut = owner === 'guest' && previous.current !== 'guest' ? signedOutText(previous.current, chosen.current) : ''
   useEffect(() => { previous.current = owner }, [owner])
-  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} />
-  return user ? <D8Account key={owner}>{survey}</D8Account> : survey
+  useEffect(() => {
+    const left = (e: Event) => { chosen.current = (e as CustomEvent).detail.chosen }
+    window.addEventListener('d8-owner-signed-out', left)
+    return () => window.removeEventListener('d8-owner-signed-out', left)
+  }, [])
+  const findSaved = useRef(false)
+  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} findSaved={findSaved} />
+  return user ? <D8Account key={owner} findSaved={findSaved.current}>{survey}</D8Account> : survey
 }
 
-function SurveySession({ owner, initializing, signedOut }: { owner: string; initializing: boolean; signedOut: boolean }) {
+function SurveySession({ owner, initializing, signedOut, findSaved }: {
+  owner: string; initializing: boolean; signedOut: string; findSaved: MutableRefObject<boolean>
+}) {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
   const { edition, orderIndex } = layout
@@ -207,7 +226,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const [trouble, setTrouble] = useState<Trouble>(null)
   const [blocked, setBlocked] = useState<Blocked>(null)
   const [backedUp, setBackedUp] = useState(true)
-  const [spoken, setSpoken] = useState(signedOut ? 'Signed out. Sign in again to resume your account survey.' : '')
+  const [spoken, setSpoken] = useState(signedOut)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [followUp, setFollowUp] = useState<string | null>(null)
   const [showClashes, setShowClashes] = useState(false)
@@ -244,7 +263,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const adopted = useRef<BackupRef[]>([])
   const cursorNow = useRef<string | null>(null)
   const dirty = useCallback(() => stored.current.answers !== latest.current ||
-    Object.entries(marks.current).some(([slot, mark]) => stored.current.interactions?.[slot] !== mark), [])
+    Object.keys(interactionChanges(stored.current.interactions, marks.current)).length > 0, [])
   const setDraftLayout = useCallback(({ edition, orderIndex }: Draft) => {
     setLayout({ edition, orderIndex })
   }, [])
@@ -261,12 +280,15 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   }, [owner, prefix])
 
   /** Take the server's draft and put unsent changes back on top of it. */
-  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: Interactions = {}): Clash[] => {
+  const absorb = useCallback((server: Draft, mine: Change[], fresh: boolean, interactions: InteractionChanges = {}): Clash[] => {
     const merged = merge(server.answers, mine)
     const clean = !changes(server.answers, merged.answers).length
     stored.current = server
     latest.current = clean ? server.answers : merged.answers
-    marks.current = { ...server.interactions, ...interactions }
+    const contested = new Set(merged.clashes.map(c => c.slot))
+    marks.current = trueInteractions(latest.current, {
+      ...server.interactions, ...Object.fromEntries(Object.entries(interactions).filter(([slot]) => !contested.has(slot))),
+    })
     setDraftLayout(server)
     setAnswers(latest.current)
     if (fresh) {
@@ -319,8 +341,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             halted.current = 'version'; break
           }
           const mine = changes(stored.current.answers, latest.current)
-          const changed = Object.fromEntries(Object.entries(marks.current).filter(([slot, mark]) =>
-            stored.current.interactions?.[slot] !== mark))
+          const changed = interactionChanges(stored.current.interactions, marks.current)
           clashes.push(...absorb(server, mine, false, changed))
           merged = true
           backup()
@@ -370,10 +391,13 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
 
   const update = useCallback((next: Answers, interaction?: Interaction, affected: string[] = []) => {
     const draft = stored.current
-    const routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    let routed = draft.edition === newest ? tryRoute(next, draft.edition, draft.orderIndex) : null
+    if (routed) {
+      const asked = reaskSecond(surveyScreens(routed, draft.orderIndex), latest.current, next)
+      if (asked !== next) { next = asked; routed = tryRoute(next, draft.edition, draft.orderIndex) }
+    }
     latest.current = routed?.draftAnswers ?? next
-    if (interaction) marks.current = { ...marks.current, ...Object.fromEntries(affected.map(slot => [slot, interaction])) }
-    if (routed) marks.current = Object.fromEntries(Object.entries(marks.current).filter(([slot]) => own(latest.current, slot)))
+    marks.current = trueInteractions(latest.current, markEdit(marks.current, affected, interaction))
     setAnswers(latest.current)
     setSave('pending')
     backup()
@@ -401,7 +425,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
       if (!server.revision && (hadSurveyDraft(owner) || missing || (local && local.revision > 0))) { setPhase('missing'); return }
       if (server.revision) rememberSurveyDraft(owner)
       let mine: Change[] = []
-      let interactions: Interactions = {}
+      let interactions: InteractionChanges = {}
       for (const b of found) {
         mine = [...mine.filter(c => !b.mine.some(d => d.slot === c.slot)), ...b.mine]
         interactions = { ...interactions, ...b.interactions }
@@ -694,7 +718,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
       const server = await readDraft(owner)
       if (!server || server.revision < stored.current.revision || !sameLayout(server, stored.current)) return
       const mine = changes(stored.current.answers, latest.current)
-      const clashes = absorb(server, mine, false, marks.current)
+      const clashes = absorb(server, mine, false, interactionChanges(stored.current.interactions, marks.current))
       if (clashes.length) setNotice(clashNotice(clashes))
       halted.current = null
       setBlocked(null)
@@ -786,6 +810,10 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   useEffect(() => {
     if (owner !== 'guest') return
     const prepare = async () => {
+      // Nothing on the "can't find your answers" screen is waiting to be saved. Entries kept in this browser stay there.
+      findSaved.current = phase === 'missing'
+      if (phase === 'missing') return ''
+      if (blocked === 'gone') return 'This page still holds your answers. Close this window and choose Keep these answers or Start a new survey, then sign in.'
       if (phase !== 'ready' || submitting || blocked) return 'Wait for your survey to finish saving before signing in.'
       const answer = current ? answers[current] : undefined
       if (q?.multi && !same(picked, Array.isArray(answer) ? answer : []))
@@ -796,7 +824,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
     window.addEventListener('d8-before-auth', check)
     return () => window.removeEventListener('d8-before-auth', check)
-  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty])
+  }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty, findSaved])
 
   useEffect(() => {
     if (owner === 'guest') return
@@ -806,7 +834,8 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     }
     const check = (e: Event) => { (e as CustomEvent).detail.ready = prepare() }
     const left = (e: Event) => {
-      if ((e as CustomEvent).detail === owner) suppressed.current = true
+      const detail = (e as CustomEvent).detail
+      if (detail.owner === owner && detail.chosen) suppressed.current = true
     }
     window.addEventListener('d8-before-sign-out', check)
     window.addEventListener('d8-owner-signed-out', left)
@@ -848,6 +877,10 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             {missing && <button type="button" className="d8s-quiet" onClick={() => resolveGone(false)}>Start a new survey</button>}
             {deviceCopy && <button type="button" className="d8s-link" onClick={toggleDeviceCopy}>Delete the copy on this device</button>}
           </div>
+          {missing && owner === 'guest' && <>
+            <p className="d8s-note">If you saved your survey to an account, sign in to open it.</p>
+            <SaveGuest signInOnly />
+          </>}
           <p className="d8s-note" role="status">{deviceMessage}</p>
         </div></div></main>
     )
@@ -890,7 +923,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
         <h1>Sequencing your worldview</h1>
         <p className="d8s-sr" role="status">{spoken}</p>
 
-        {signedOutNotice && <p className="d8s-note" role="status">You signed out. Sign in again to resume your account survey.</p>}
+        {signedOutNotice && <p className="d8s-note" role="status">{signedOutNotice}</p>}
         {updating && <p className="d8s-note" role="status">Your survey update includes unchanged answers from your earlier result. The updated survey opens at the first question you still need to answer.</p>}
         {fresh ? (
           <section className="d8s-intro" aria-label="Before you start">
@@ -973,7 +1006,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
                   <span>Kept: {answerLabel(questions, c.slot, c.kept)}</span>
                   <span>Not used: {answerLabel(questions, c.slot, c.dropped)}</span>
                   <button type="button" className="d8s-link" disabled={submitting} onClick={() => {
-                    update({ ...latest.current, [c.slot]: c.dropped })
+                    update({ ...latest.current, [c.slot]: c.dropped }, undefined, [c.slot])
                     setNotice(n => { const rest = n?.clashes?.filter(x => x.slot !== c.slot) ?? []; return rest.length && n ? { ...n, clashes: rest } : null })
                   }}>Use this one instead</button>
                 </li>

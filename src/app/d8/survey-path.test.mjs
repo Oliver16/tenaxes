@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { cases2Bank, route } from '../../lib/d8/bank.ts'
-import { nextOpenScreen, previousVisit, resumeTrail, surveyScreens } from './survey-path.ts'
-import { parseDraft, readBackups, writeBackup } from './survey-recovery.ts'
+import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, surveyScreens } from './survey-path.ts'
+import { changes, interactionChanges, markEdit, parseDraft, readBackups, trueInteractions, writeBackup } from './survey-recovery.ts'
 
 const { pairs, grids } = JSON.parse(readFileSync(new URL('./survey-cards.json', import.meta.url), 'utf8'))
 const filled = {
@@ -51,7 +51,7 @@ test('legacy presentation remains one screen per active question in packet order
   }
 })
 
-test('unsent first-write recovery retains the assigned order and its card selections', () => {
+function withStorage(run) {
   const localStorage = {}
   for (const [method, value] of Object.entries({
     setItem(key, raw) { localStorage[key] = raw },
@@ -59,20 +59,56 @@ test('unsent first-write recovery retains the assigned order and its card select
     removeItem(key) { delete localStorage[key] },
   })) Object.defineProperty(localStorage, method, { value })
   globalThis.window = { localStorage }
-  try {
-    const draft = parseDraft({ edition: 'cases-2', orderIndex: 7, revision: 0, answers: {} })
-    const slot = 'EC-01/Common/1'
-    assert.ok(writeBackup('polyaxis-d8-unsent:guest:test', draft, { [slot]: 'a' }, { [slot]: 'same-for-all' }))
-    const recovered = readBackups('guest', { ...draft, orderIndex: 34 })
-    assert.equal(recovered.draft.orderIndex, 7)
-    assert.deepEqual(recovered.found[0].mine, [{ slot, to: 'a' }])
-    assert.deepEqual(recovered.found[0].interactions, { [slot]: 'same-for-all' })
-    assert.deepEqual(readBackups('another-owner', draft).found, [])
-    assert.throws(() => parseDraft({ ...draft, orderIndex: undefined }), /metadata/)
-  } finally {
-    delete globalThis.window
+  try { run() } finally { delete globalThis.window }
+}
+
+test('unsent first-write recovery retains the assigned order and its card selections', () => withStorage(() => {
+  const draft = parseDraft({ edition: 'cases-2', orderIndex: 7, revision: 0, answers: {} })
+  const slot = 'EC-01/Common/1'
+  assert.ok(writeBackup('polyaxis-d8-unsent:guest:test', draft, { [slot]: 'a' }, { [slot]: 'same-for-all' }))
+  const recovered = readBackups('guest', { ...draft, orderIndex: 34 })
+  assert.equal(recovered.draft.orderIndex, 7)
+  assert.deepEqual(recovered.found[0].mine, [{ slot, to: 'a' }])
+  assert.deepEqual(recovered.found[0].interactions, { [slot]: 'same-for-all' })
+  assert.deepEqual(readBackups('another-owner', draft).found, [])
+  assert.throws(() => parseDraft({ ...draft, orderIndex: undefined }), /metadata/)
+}))
+
+test('changing the first case takes back the second in every pair and both directions', () => {
+  for (const order of [0, 1, 63, 127]) {
+    const screens = surveyScreens(route(filled, 'cases-2', order), order)
+    for (const screen of screens.filter(s => s.kind === 'pair')) {
+      const [first, second] = screen.slots.slice(-2)
+      const before = { [first]: 'x', [second]: 'x', other: 'a' }
+      assert.deepEqual(reaskSecond(screens, before, { ...before, [first]: 'unsure' }), { [first]: 'unsure', other: 'a' })
+      for (const next of [{ ...before, [second]: 'y' }, { ...before, [first]: 'y', [second]: 'y' }, { ...before, other: 'b' }])
+        assert.equal(reaskSecond(screens, before, next), next)
+      // A carried second case stays when the first is answered for the first time.
+      const carried = { [second]: 'x', [first]: 'a' }
+      assert.equal(reaskSecond(screens, { [second]: 'x' }, carried), carried)
+    }
   }
 })
+
+test('marks are kept only while they describe how the answer was given', () => {
+  const all = { r1: 'same-for-all', r2: 'same-for-all', P9a: 'same-answer', P9b: 'edit-first' }
+  assert.deepEqual(markEdit(all, ['r1', 'P9b']), { r2: 'same-for-all', P9a: 'same-answer', P9b: 'edit-first' })
+  assert.deepEqual(markEdit({}, ['P9a'], 'same-answer'), { P9a: 'same-answer' })
+  assert.deepEqual(trueInteractions({ P9a: 'a', P9b: 'd', r1: 'a' }, { ...all, r1: null }), { P9b: 'edit-first' })
+  assert.deepEqual(trueInteractions({ P9a: 'a', P9b: 'a' }, { P9a: 'same-answer' }), { P9a: 'same-answer' })
+  assert.deepEqual(interactionChanges({ r1: 'same-for-all', r2: 'same-for-all' }, { r2: 'same-for-all', P9b: 'edit-first' }),
+    { r1: null, P9b: 'edit-first' })
+})
+
+test('unsent recovery keeps a second case taken back and its mark cleared', () => withStorage(() => {
+  const answers = { P9a: 'a', P9b: 'a' }
+  const stored = parseDraft({ edition: 'cases-2', orderIndex: 3, revision: 4, answers, interactions: { P9a: 'same-answer' } })
+  assert.deepEqual(changes(answers, { P9b: 'd' }), [{ slot: 'P9b', to: 'd', from: 'a' }, { slot: 'P9a', from: 'a' }])
+  assert.ok(writeBackup('polyaxis-d8-unsent:guest:test', stored, { P9b: 'd' }, { P9b: 'edit-first' }))
+  const [found] = readBackups('guest', stored).found
+  assert.deepEqual(found.mine, [{ slot: 'P9b', to: 'd', from: 'a' }, { slot: 'P9a', from: 'a' }])
+  assert.deepEqual(found.interactions, { P9a: null, P9b: 'edit-first' })
+}))
 
 test('Back retraces visited cards across gaps and skips closed branches and the current card', () => {
   const screens = [

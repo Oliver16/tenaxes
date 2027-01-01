@@ -5,7 +5,7 @@ import { pendingAnswers } from '@/lib/d8/pending'
 import SaveGuest from './SaveGuest'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 
 type Draft = { revision: number, date: string }
@@ -18,11 +18,13 @@ type History = {
   accountDraft: Draft | null
 }
 
-export default function D8Account({ children, sessionId, compact = false, initialNotice = '' }: {
+export default function D8Account({ children, sessionId, compact = false, initialNotice = '', findSaved = false }: {
   children?: React.ReactNode
   sessionId?: string
   compact?: boolean
   initialNotice?: string
+  /** The person signed in to look for lost answers. Without a draft to open, show their saved results instead of a new survey. */
+  findSaved?: boolean
 }) {
   const { user, loading, signOut } = useAuth()
   const [data, setData] = useState<History | null>(null)
@@ -34,6 +36,7 @@ export default function D8Account({ children, sessionId, compact = false, initia
   const [reload, refresh] = useState(0)
   const router = useRouter()
   const userId = user?.id ?? null
+  const looking = useRef(findSaved)
 
   useEffect(() => {
     if (loading) return
@@ -42,6 +45,10 @@ export default function D8Account({ children, sessionId, compact = false, initia
       if (!response.ok) throw new Error('History unavailable')
       const result: History = await response.json()
       if (!controller.signal.aborted) {
+        if (looking.current && result.signedIn) {
+          looking.current = false
+          if (!result.accountDraft && !result.guestDraft) { router.replace('/d8/history'); return }
+        }
         setUnsentGuest(pendingAnswers('guest',result.guestDraft?.revision ?? 0))
         setLoadedFor(userId)
         setData(result)
@@ -53,7 +60,7 @@ export default function D8Account({ children, sessionId, compact = false, initia
       }
     })
     return () => controller.abort()
-  }, [reload, sessionId, userId, loading])
+  }, [reload, sessionId, userId, loading, router])
 
   async function change(action: 'delete' | 'attach', target: Target) {
     if (busy) return

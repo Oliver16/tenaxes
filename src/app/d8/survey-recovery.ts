@@ -1,9 +1,12 @@
 import { validateAnswers, type Answer, type Answers } from '@/lib/d8/bank'
-import { deviceKey, devicePreference, unsentPrefix } from '@/lib/d8/browser-storage'
+import { deviceKey, devicePreference, dropUnsent, readUnsent, writeUnsent } from '@/lib/d8/browser-storage'
+import { otherCase, same } from './survey-path'
 
 export const VERSION = '08.9'
 export type Interaction = 'same-answer' | 'edit-first' | 'same-for-all'
 export type Interactions = Record<string, Interaction>
+/** Marks set here since the last save. Null means the mark was cleared. */
+export type InteractionChanges = Record<string, Interaction | null>
 export type Draft = {
   carried?: { slots: string[] }
   edition?: string
@@ -12,7 +15,8 @@ export type Draft = {
   interactions?: Interactions
   revision: number
 }
-export type Change = { slot: string; to: Answer; from?: Answer }
+/** Without `to`, the answer was taken back so the question can be asked again. */
+export type Change = { slot: string; to?: Answer; from?: Answer }
 export type BackupRef = { key: string; raw: string }
 type Backup = {
   edition?: string
@@ -22,9 +26,9 @@ type Backup = {
   at: number
   mine: Change[]
   check: [string, Answer][]
-  interactions?: Interactions
+  interactions?: InteractionChanges
 }
-type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: Interactions }
+type BrowserBackup = BackupRef & { at: number; mine: Change[]; interactions: InteractionChanges }
 
 const BACKUP_AGE = 30 * 24 * 3600 * 1000
 
@@ -37,15 +41,38 @@ function validLayout(edition: unknown, orderIndex: unknown) {
   return (edition === undefined || edition === 'cases-1') && orderIndex === undefined
 }
 
-export function same(a: Answer | undefined, b: Answer | undefined): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(x => b.includes(x))
-  return a === b
-}
-
 /** Answers changed here since the last server confirmation. */
 export function changes(from: Answers, to: Answers): Change[] {
   if (from === to) return []
-  return Object.keys(to).filter(k => !same(from[k], to[k])).map(k => ({ slot: k, to: to[k], from: from[k] }))
+  return [
+    ...Object.keys(to).filter(k => !same(from[k], to[k])).map(k => ({ slot: k, to: to[k], from: from[k] })),
+    // Routing drops closed follow-ups by itself. Only a paired case can be taken back while its question stays open.
+    ...Object.keys(from).filter(k => to[k] === undefined && otherCase.has(k)).map(k => ({ slot: k, from: from[k] })),
+  ]
+}
+
+export function interactionChanges(from: Interactions = {}, to: Interactions): InteractionChanges {
+  return Object.fromEntries([...new Set([...Object.keys(from), ...Object.keys(to)])]
+    .filter(slot => from[slot] !== to[slot]).map(slot => [slot, to[slot] ?? null]))
+}
+
+/** Keep only marks that still describe an answer: none without one, and no "same answer" where the two cases differ. */
+export function trueInteractions(answers: Answers, marks: InteractionChanges): Interactions {
+  return Object.fromEntries(Object.entries(marks).filter((entry): entry is [string, Interaction] => {
+    const [slot, mark] = entry
+    return mark !== null && answers[slot] !== undefined &&
+      (mark !== 'same-answer' || same(answers[slot], answers[otherCase.get(slot) ?? slot]))
+  }))
+}
+
+/** Marks after an edit. Answering by hand clears how the earlier answer was filled in. */
+export function markEdit(marks: Interactions, slots: string[], interaction?: Interaction): Interactions {
+  const next = { ...marks }
+  for (const slot of slots) {
+    if (interaction) next[slot] = interaction
+    else if (next[slot] !== 'edit-first') delete next[slot]
+  }
+  return next
 }
 
 function validInteraction(value: unknown): value is Interaction {
@@ -77,18 +104,16 @@ export function sameLayout(a: Draft, b: Draft) {
 
 export function readBackups(owner: string, server: Draft) {
   const found: BrowserBackup[] = []
-  const prefix = unsentPrefix(owner)
   let layout = server
   let missing = false
   try {
-    const items = Object.keys(window.localStorage).filter(k => k.startsWith(prefix)).flatMap(key => {
-      const raw = window.localStorage.getItem(key) ?? ''
+    const items = readUnsent(owner).flatMap(({ key, raw }) => {
       let backup: Backup | null
       try { backup = JSON.parse(raw) as Backup } catch { backup = null }
       if (!backup || backup.v !== VERSION || !Array.isArray(backup.mine) || !Array.isArray(backup.check) ||
           !Number.isSafeInteger(backup.rev) || backup.rev < 0 || !(Date.now() - backup.at < BACKUP_AGE) ||
           !validLayout(backup.edition, backup.orderIndex)) {
-        window.localStorage.removeItem(key)
+        dropUnsent(key)
         return []
       }
       return [{ key, raw, backup }]
@@ -101,10 +126,14 @@ export function readBackups(owner: string, server: Draft) {
       // A first-save conflict can assign a different order to the same edition.
       if (b.edition !== layout.edition || (b.rev > 0 && b.orderIndex !== layout.orderIndex)) continue
       if (b.rev > server.revision || fits < b.check.length * 0.6) continue
-      const mine = b.mine.filter(c => c && typeof c.slot === 'string' && validateAnswers({ [c.slot]: c.to }, b.edition))
-      const interactions = readInteractions(b.interactions, {
-        ...server.answers, ...Object.fromEntries(mine.map(({ slot, to }) => [slot, to])),
-      })
+      const mine = b.mine.filter(c => c && typeof c.slot === 'string' &&
+        (c.to === undefined ? otherCase.has(c.slot) : validateAnswers({ [c.slot]: c.to }, b.edition)))
+      const answers = { ...server.answers }
+      for (const { slot, to } of mine) if (to !== undefined) answers[slot] = to
+      const interactions: InteractionChanges = {
+        ...Object.fromEntries(Object.entries(b.interactions ?? {}).filter(([, mark]) => mark === null)),
+        ...readInteractions(b.interactions, answers),
+      }
       found.push({ key, raw, at: b.at, mine, interactions })
     }
   } catch { /* storage unavailable */ }
@@ -114,21 +143,18 @@ export function readBackups(owner: string, server: Draft) {
 export function writeBackup(key: string, stored: Draft, latest: Answers, interactions: Interactions): boolean {
   try {
     const mine = changes(stored.answers, latest)
-    const marks = Object.fromEntries(Object.entries(interactions).filter(([slot, mark]) => stored.interactions?.[slot] !== mark))
-    if (!mine.length && !Object.keys(marks).length) { window.localStorage.removeItem(key); return true }
+    const marks = interactionChanges(stored.interactions, interactions)
+    if (!mine.length && !Object.keys(marks).length) { dropUnsent(key); return true }
     const check = Object.entries(stored.answers).slice(-10)
     const b: Backup = {
       v: VERSION, edition: stored.edition, orderIndex: stored.orderIndex, rev: stored.revision,
       at: Date.now(), mine, check, interactions: marks,
     }
-    window.localStorage.setItem(key, JSON.stringify(b))
-    return true
+    return writeUnsent(key, JSON.stringify(b))
   } catch { return false }
 }
 
-export function dropBackup(key: string, raw?: string) {
-  try { if (raw === undefined || window.localStorage.getItem(key) === raw) window.localStorage.removeItem(key) } catch { /* unavailable */ }
-}
+export const dropBackup = dropUnsent
 
 export function optedIn(owner: string): boolean {
   try { return window.localStorage.getItem(devicePreference(owner)) === '1' } catch { return false }
