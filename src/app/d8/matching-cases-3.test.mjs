@@ -65,8 +65,8 @@ test('every table names only questions and answers the bank has', () => {
     }
   }
   for (const groups of Object.values(T.deciding)) for (const g of groups) for (const { slot, codes } of g) assert.ok(codes.length && codes.every(c => Q[slot].ids.includes(c)), slot)
-  assert.equal(T.incompatible.length, 346)
-  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 346)
+  assert.equal(T.incompatible.length, 303)
+  assert.equal(new Set(T.incompatible.map(p => [p[0], p[1]].sort().join())).size, 303)
   for (const [a, b, why, slots] of T.incompatible) {
     assert.ok(catalog.names[a] && catalog.names[b] && why && slots.length, a + b)
     for (const s of slots) assert.ok(Q[s], s)
@@ -435,4 +435,12 @@ test('the other two ways to decide a full match: what is required, what lowers i
   assert.match(run('irreducible-plus-evidence', against).policy, /^You disagree with a belief that most holders share: “/)
   const need = { ...tables('irreducible-plus-evidence'), confirm: { [id]: [{ all: [{ slot: 'S2.a/Clarify/1', codes: ['sa'] }], note: 'A full match needs this.' }] } }, grade = value => reconcile({ ...answers, 'S2.a/Clarify/1': value }, { [id]: { ...row(), evidence: evidence.concat({ claim: 'CIV.1', slot: 'S3.b/Common/1', role: 'Core', value: 100 }) } }, need)[id].grade
   assert.deepEqual(['sa', 'skip', 'd'].map(grade), ['full', 'full', 'qualified'])
+})
+
+test('a pair that no answers can show together is not in the table of contradictory pairs', () => {
+  const listed = new Set(tables.incompatible.map(([a, b]) => [a, b].sort().join(' ')))
+  assert.deepEqual([tables.incompatible.length, tables.impossible.length], [303, 43])
+  for (const pair of tables.impossible) assert.ok(pair.every(id => ids.includes(id)) && !listed.has([...pair].sort().join(' ')), pair.join())
+  // Every rule-out that took the place of a pair names the passage of the profile's own description that it rests on.
+  assert.ok(Object.values(tables.blocks).flat().filter(r => r.for === 'pair').every(r => r.source))
 })

@@ -8256,30 +8256,6 @@
   ],
   [
    "AUTH.ABS",
-   "ECON.06",
-   "One wants a society without a government in the end. The other wants a government that lasts.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.ABS",
-   "ECON.07",
-   "One wants a society without a government in the end. The other wants a government that lasts.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.ABS",
-   "ECON.08",
-   "One keeps a monarch. The other wants a society without classes.",
-   [
-    "S5b.b/Common/1"
-   ]
-  ],
-  [
-   "AUTH.ABS",
    "ECON.10",
    "One wants no government that can force people to obey. The other needs a government like that.",
    [
@@ -8321,14 +8297,6 @@
   [
    "AUTH.ABS",
    "SOC.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "AUTH.CD",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
     "S5a.a/Common/1"
@@ -8352,58 +8320,10 @@
   ],
   [
    "AUTH.AUTH",
-   "AUTH.RD",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "AUTH.REP",
-   "One leaves rulers unchecked. The other protects people from unchecked power.",
-   [
-    "S5b.a/D07b/ruler-limits"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
    "AUTH.SL",
    "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "CULT.02",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "CULT.07",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "ECON.03",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "ECON.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
    ]
   ],
   [
@@ -8439,32 +8359,8 @@
    ]
   ],
   [
-   "AUTH.AUTH",
-   "ECON.17",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.AUTH",
-   "SOC.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
    "AUTH.CD",
    "AUTH.FAS",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.CD",
-   "AUTH.OP",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
     "S5a.a/Common/1"
@@ -8556,14 +8452,6 @@
    "One gives rulers very wide power. The other keeps government within tight limits.",
    [
     "S5b.a/D07b/ruler-limits"
-   ]
-  ],
-  [
-   "AUTH.CL",
-   "AUTH.PA",
-   "One wants no government that can force people to obey. The other gives government lasting duties.",
-   [
-    "S1.c/D08/state"
    ]
   ],
   [
@@ -8676,30 +8564,6 @@
    "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.CM",
-   "ECON.06",
-   "One wants a society without a government in the end. The other wants a government that lasts.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.CM",
-   "ECON.07",
-   "One wants a society without a government in the end. The other wants a government that lasts.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.CM",
-   "ECON.08",
-   "One keeps a monarch. The other wants a society without classes.",
-   [
-    "S5b.b/Common/1"
    ]
   ],
   [
@@ -8840,14 +8704,6 @@
   ],
   [
    "AUTH.FAS",
-   "CULT.10",
-   "One puts the nation above all else. The other says we owe as much to outsiders, or makes room for other cultures.",
-   [
-    "BE-15/Clarify/1"
-   ]
-  ],
-  [
-   "AUTH.FAS",
    "ECON.03",
    "One keeps rulers from being voted out. The other requires open, fair elections.",
    [
@@ -8960,14 +8816,6 @@
   ],
   [
    "AUTH.LL",
-   "AUTH.PAT",
-   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
-   [
-    "S4.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.LL",
    "AUTH.RL",
    "One gives owners nearly complete control over their property. The other limits it or shares it out.",
    [
@@ -8988,30 +8836,6 @@
    "One wants no taxes, and wants courts run by private companies. The other relies on public services, rules or shared ownership.",
    [
     "EC-16/Common/1/Other"
-   ]
-  ],
-  [
-   "AUTH.MIN",
-   "AUTH.MOR",
-   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
-   [
-    "S4.b/Common/1"
-   ]
-  ],
-  [
-   "AUTH.MIN",
-   "AUTH.PA",
-   "One wants no government that can force people to obey. The other needs a government like that.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.MIN",
-   "AUTH.PAT",
-   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
-   [
-    "S4.a/Common/1"
    ]
   ],
   [
@@ -9152,22 +8976,6 @@
   ],
   [
    "AUTH.MOR",
-   "AUTH.RL",
-   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
-   [
-    "S4.b/Common/1"
-   ]
-  ],
-  [
-   "AUTH.MOR",
-   "AUTH.SL",
-   "One would ban some acts for being immoral. The other protects acts that harm no one.",
-   [
-    "S4.b/Common/1"
-   ]
-  ],
-  [
-   "AUTH.MOR",
    "ECON.10",
    "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
@@ -9191,35 +8999,11 @@
    ]
   ],
   [
-   "AUTH.MOR",
-   "ECON.13",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
    "AUTH.OP",
    "AUTH.PA",
    "One wants no government that can force people to obey. The other needs a government like that.",
    [
     "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "AUTH.RD",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "AUTH.REP",
-   "One leaves rulers unchecked. The other protects people from unchecked power.",
-   [
-    "S5b.a/D07b/ruler-limits"
    ]
   ],
   [
@@ -9232,38 +9016,6 @@
   ],
   [
    "AUTH.OP",
-   "CULT.02",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "CULT.07",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "ECON.03",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "ECON.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
    "ECON.10",
    "One wants no government that can force people to obey. The other needs a government like that.",
    [
@@ -9296,34 +9048,10 @@
   ],
   [
    "AUTH.OP",
-   "ECON.17",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
    "OUT.01",
    "They disagree on whether voters should be able to replace the people in power.",
    [
     "S5a.c/Common/1"
-   ]
-  ],
-  [
-   "AUTH.OP",
-   "SOC.04",
-   "One keeps rulers from being voted out. The other requires open, fair elections.",
-   [
-    "S5a.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.PA",
-   "AUTH.PAT",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
-   [
-    "S1.c/D08/state"
    ]
   ],
   [
@@ -9442,46 +9170,6 @@
    "AUTH.PA",
    "SOC.04",
    "One wants no government that can force people to obey. The other gives government lasting duties.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.PAT",
-   "AUTH.RL",
-   "One lets government stop choices that harm no one else. The other lets it use force only against violence, theft or fraud.",
-   [
-    "S4.a/Common/1"
-   ]
-  ],
-  [
-   "AUTH.PAT",
-   "ECON.10",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.PAT",
-   "ECON.11",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.PAT",
-   "ECON.12",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
-   [
-    "S1.c/D08/state"
-   ]
-  ],
-  [
-   "AUTH.PAT",
-   "ECON.13",
-   "One wants no government that can force people to obey. The other has government protect people from their own choices or uphold morals.",
    [
     "S1.c/D08/state"
    ]
@@ -10839,35 +10527,11 @@
    ]
   ],
   [
-   "OUT.02",
-   "OUT.04",
-   "One limits growth for nature’s sake. The other would protect nature by getting more out of less land, with growth going on.",
-   [
-    "EN-09/Common/1"
-   ]
-  ],
-  [
    "OUT.03",
    "OUT.07",
    "One wants shared ownership and planning. The other relies on markets.",
    [
     "EC-08/Repair/main-endpoint-mechanism"
-   ]
-  ],
-  [
-   "OUT.12",
-   "OUT.13",
-   "One says some moral rules apply to everyone. The other says right and wrong depend on the culture.",
-   [
-    "PH-01/Common/1"
-   ]
-  ],
-  [
-   "OUT.14",
-   "OUT.15",
-   "One says several values matter in their own right. The other says they all come down to one.",
-   [
-    "PH-02/Common/1"
    ]
   ],
   [
@@ -10900,14 +10564,6 @@
    "The radical right puts the nation’s own people first. Cosmopolitanism gives everyone, in every country, the same claim.",
    [
     "BE-03/Common/1"
-   ]
-  ],
-  [
-   "SOC.03",
-   "CULT.10",
-   "The radical right sees foreign customs as a threat. Multiculturalism makes room for them.",
-   [
-    "BE-15/Common/1"
    ]
   ],
   [
@@ -11155,5 +10811,179 @@
     }
    ]
   ]
- }
+ },
+ "impossible": [
+  [
+   "AUTH.ABS",
+   "ECON.06"
+  ],
+  [
+   "AUTH.ABS",
+   "ECON.07"
+  ],
+  [
+   "AUTH.ABS",
+   "ECON.08"
+  ],
+  [
+   "AUTH.AUTH",
+   "AUTH.CD"
+  ],
+  [
+   "AUTH.AUTH",
+   "AUTH.RD"
+  ],
+  [
+   "AUTH.AUTH",
+   "AUTH.REP"
+  ],
+  [
+   "AUTH.AUTH",
+   "CULT.02"
+  ],
+  [
+   "AUTH.AUTH",
+   "CULT.07"
+  ],
+  [
+   "AUTH.AUTH",
+   "ECON.03"
+  ],
+  [
+   "AUTH.AUTH",
+   "ECON.04"
+  ],
+  [
+   "AUTH.AUTH",
+   "ECON.17"
+  ],
+  [
+   "AUTH.AUTH",
+   "SOC.04"
+  ],
+  [
+   "AUTH.CD",
+   "AUTH.OP"
+  ],
+  [
+   "AUTH.CL",
+   "AUTH.PA"
+  ],
+  [
+   "AUTH.CM",
+   "ECON.06"
+  ],
+  [
+   "AUTH.CM",
+   "ECON.07"
+  ],
+  [
+   "AUTH.CM",
+   "ECON.08"
+  ],
+  [
+   "AUTH.FAS",
+   "CULT.10"
+  ],
+  [
+   "AUTH.LL",
+   "AUTH.PAT"
+  ],
+  [
+   "AUTH.MIN",
+   "AUTH.MOR"
+  ],
+  [
+   "AUTH.MIN",
+   "AUTH.PA"
+  ],
+  [
+   "AUTH.MIN",
+   "AUTH.PAT"
+  ],
+  [
+   "AUTH.MOR",
+   "AUTH.RL"
+  ],
+  [
+   "AUTH.MOR",
+   "AUTH.SL"
+  ],
+  [
+   "AUTH.MOR",
+   "ECON.13"
+  ],
+  [
+   "AUTH.OP",
+   "AUTH.RD"
+  ],
+  [
+   "AUTH.OP",
+   "AUTH.REP"
+  ],
+  [
+   "AUTH.OP",
+   "CULT.02"
+  ],
+  [
+   "AUTH.OP",
+   "CULT.07"
+  ],
+  [
+   "AUTH.OP",
+   "ECON.03"
+  ],
+  [
+   "AUTH.OP",
+   "ECON.04"
+  ],
+  [
+   "AUTH.OP",
+   "ECON.17"
+  ],
+  [
+   "AUTH.OP",
+   "SOC.04"
+  ],
+  [
+   "AUTH.PA",
+   "AUTH.PAT"
+  ],
+  [
+   "AUTH.PAT",
+   "AUTH.RL"
+  ],
+  [
+   "AUTH.PAT",
+   "ECON.10"
+  ],
+  [
+   "AUTH.PAT",
+   "ECON.11"
+  ],
+  [
+   "AUTH.PAT",
+   "ECON.12"
+  ],
+  [
+   "AUTH.PAT",
+   "ECON.13"
+  ],
+  [
+   "OUT.02",
+   "OUT.04"
+  ],
+  [
+   "OUT.12",
+   "OUT.13"
+  ],
+  [
+   "OUT.14",
+   "OUT.15"
+  ],
+  [
+   "SOC.03",
+   "CULT.10"
+  ]
+ ]
 }

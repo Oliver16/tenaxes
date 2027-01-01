@@ -483,15 +483,12 @@
     "Civic republicanism",
     "Classical liberalism",
     "Collectivist anarchism",
-    "Communism",
     "Constitutional monarchy",
     "Constitutionalism",
     "Democratic socialism",
     "Direct democracy",
     "Liberal conservatism",
     "Liberal nationalism",
-    "Marxism",
-    "Marxism-Leninism",
     "Mutualism",
     "Political anarchism",
     "Progressivism",
@@ -499,6 +496,11 @@
     "Social democracy",
     "Social liberalism",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Communism",
+    "Marxism",
+    "Marxism-Leninism"
    ],
    "mixes": [],
    "doubts": [
@@ -949,19 +951,21 @@
    "contradicts": [
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Christian democracy",
-    "Civic republicanism",
     "Classical liberalism",
     "Collectivist anarchism",
+    "Mutualism",
+    "Political anarchism",
+    "Social liberalism"
+   ],
+   "never_shown_together": [
+    "Christian democracy",
+    "Civic republicanism",
     "Democratic socialism",
     "Liberal conservatism",
     "Liberal nationalism",
-    "Mutualism",
-    "Political anarchism",
     "Progressivism",
     "Representative democracy",
     "Social democracy",
-    "Social liberalism",
     "Third Way"
    ],
    "mixes": [],
@@ -1665,13 +1669,15 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Collectivist anarchism",
     "Fascism",
     "Marxism-Leninism",
     "Mutualism",
-    "One-party government",
     "Political anarchism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [
@@ -2328,6 +2334,7 @@
     "Marxism-Leninism",
     "One-party government"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 4.",
@@ -3991,10 +3998,12 @@
     "Marxism-Leninism",
     "Mutualism",
     "One-party government",
-    "Political anarchism",
     "Social democracy",
     "Syndicalism",
     "Theocracy"
+   ],
+   "never_shown_together": [
+    "Political anarchism"
    ],
    "mixes": [],
    "doubts": [
@@ -4249,11 +4258,13 @@
     "Anarcho-capitalism",
     "Anarcho-communism",
     "Collectivist anarchism",
-    "Communism",
-    "Marxism",
-    "Marxism-Leninism",
     "Mutualism",
     "Political anarchism"
+   ],
+   "never_shown_together": [
+    "Communism",
+    "Marxism",
+    "Marxism-Leninism"
    ],
    "mixes": [],
    "doubts": [
@@ -4786,6 +4797,7 @@
     "Fascism",
     "Marxism-Leninism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -5201,6 +5213,7 @@
     "Absolute monarchism",
     "Technocracy"
    ],
+   "never_shown_together": [],
    "mixes": [
     {
      "with": "Representative democracy",
@@ -5411,6 +5424,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3."
@@ -5666,6 +5680,7 @@
     "example": null
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "This is a finding. It describes a system a person defends, and few people would put it in these words. The same answers support both of its beliefs.",
@@ -6306,7 +6321,6 @@
     "Marxism",
     "Marxism-Leninism",
     "Minarchism",
-    "Multiculturalism",
     "Mutualism",
     "Political anarchism",
     "Progressivism",
@@ -6315,6 +6329,9 @@
     "Social democracy",
     "Social liberalism",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Multiculturalism"
    ],
    "mixes": [],
    "doubts": [
@@ -6608,6 +6625,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 3 of 3."
@@ -6872,6 +6890,7 @@
    "contradicts": [
     "Military restraint"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 4.",
@@ -7137,6 +7156,7 @@
    "contradicts": [
     "National sovereignty"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3.",
@@ -7785,10 +7805,12 @@
    "contradicts": [
     "Anarcho-capitalism",
     "Fascism",
-    "Hard paternalism",
     "Legal moralism",
     "Right-libertarianism",
     "Theocracy"
+   ],
+   "never_shown_together": [
+    "Hard paternalism"
    ],
    "mixes": [],
    "doubts": [
@@ -8637,19 +8659,21 @@
     "Democratic socialism",
     "Eco-socialism",
     "Fascism",
-    "Hard paternalism",
-    "Legal moralism",
     "Market socialism",
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
     "One-nation (paternalist) conservatism",
-    "Political anarchism",
     "Progressivism",
     "Social conservatism on secular grounds",
     "Social democracy",
     "Social liberalism",
     "Theocracy"
+   ],
+   "never_shown_together": [
+    "Hard paternalism",
+    "Legal moralism",
+    "Political anarchism"
    ],
    "mixes": [],
    "doubts": [
@@ -8912,13 +8936,15 @@
     ]
    },
    "contradicts": [
-    "Anarcho-capitalism",
     "Anarcho-communism",
     "Collectivist anarchism",
     "Left-libertarianism",
-    "Minarchism",
     "Mutualism",
-    "Political anarchism",
+    "Political anarchism"
+   ],
+   "never_shown_together": [
+    "Anarcho-capitalism",
+    "Minarchism",
     "Right-libertarianism",
     "Social liberalism"
    ],
@@ -9268,21 +9294,23 @@
    "contradicts": [
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Christian democracy",
-    "Civic republicanism",
     "Civil libertarianism",
     "Classical liberalism",
     "Collectivist anarchism",
-    "Democratic socialism",
     "Green politics",
-    "Liberal conservatism",
-    "Liberal nationalism",
     "Mutualism",
     "Political anarchism",
+    "Social liberalism"
+   ],
+   "never_shown_together": [
+    "Christian democracy",
+    "Civic republicanism",
+    "Democratic socialism",
+    "Liberal conservatism",
+    "Liberal nationalism",
     "Progressivism",
     "Representative democracy",
     "Social democracy",
-    "Social liberalism",
     "Third Way"
    ],
    "mixes": [],
@@ -9768,16 +9796,13 @@
     "Absolute monarchism",
     "Authoritarianism",
     "Christian democracy",
-    "Classical liberalism",
     "Constitutional monarchy",
     "Democratic socialism",
     "Fascism",
     "Georgism",
-    "Hard paternalism",
     "Legal moralism",
     "Liberal conservatism",
     "Marxism-Leninism",
-    "Minarchism",
     "National conservatism",
     "National sovereignty",
     "One-nation (paternalist) conservatism",
@@ -9791,6 +9816,11 @@
     "Social liberalism",
     "Theocracy",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Classical liberalism",
+    "Hard paternalism",
+    "Minarchism"
    ],
    "mixes": [],
    "doubts": [
@@ -10011,7 +10041,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Anarcho-capitalism",
     "Anarcho-communism",
     "Collectivist anarchism",
@@ -10200,6 +10231,7 @@
     "Mutualism",
     "Political anarchism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3."
@@ -10394,6 +10426,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "An answer on when breaking a law is wrong can support this view but cannot count against it. That follows the approved card for the question.",
@@ -10688,6 +10721,7 @@
    "contradicts": [
     "Technocracy"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "The belief that the people’s will should direct government is read from one case, about a senator and a bill the state’s voters want.",
@@ -10769,6 +10803,7 @@
     "example": null
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Any one of its three answers is enough to show this finding, unless the person also says that every human being has the same moral worth."
@@ -11185,6 +11220,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3.",
@@ -11754,12 +11790,14 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Fascism",
     "Marxism-Leninism",
-    "One-party government",
     "Political anarchism",
     "Technocracy"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [
     {
@@ -12343,8 +12381,10 @@
    },
    "contradicts": [
     "Absolute monarchism",
+    "Fascism"
+   ],
+   "never_shown_together": [
     "Authoritarianism",
-    "Fascism",
     "One-party government"
    ],
    "mixes": [],
@@ -12652,6 +12692,7 @@
    "contradicts": [
     "Humanitarian intervention"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 4."
@@ -12934,6 +12975,7 @@
    "contradicts": [
     "Positive retributivism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -13139,6 +13181,7 @@
    "contradicts": [
     "Restorative justice"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -14657,9 +14700,7 @@
     "Eco-socialism",
     "Fascism",
     "Georgism",
-    "Hard paternalism",
     "Left-libertarianism",
-    "Legal moralism",
     "Market socialism",
     "Marxism",
     "Marxism-Leninism",
@@ -14670,6 +14711,10 @@
     "Social liberalism",
     "Syndicalism",
     "Theocracy"
+   ],
+   "never_shown_together": [
+    "Hard paternalism",
+    "Legal moralism"
    ],
    "mixes": [],
    "doubts": [
@@ -15068,6 +15113,7 @@
    "contradicts": [
     "Theocracy"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -15991,7 +16037,6 @@
     "Authoritarianism",
     "Collectivist anarchism",
     "Fascism",
-    "Legal moralism",
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
@@ -15999,6 +16044,9 @@
     "Political anarchism",
     "Right-libertarianism",
     "Theocracy"
+   ],
+   "never_shown_together": [
+    "Legal moralism"
    ],
    "mixes": [],
    "doubts": [
@@ -16259,6 +16307,7 @@
     "Institutional internationalism",
     "Political anarchism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3.",
@@ -16474,6 +16523,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -16699,6 +16749,7 @@
     "Populist radical right",
     "Representative democracy"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3.",
@@ -17076,6 +17127,7 @@
     "Social conservatism on secular grounds",
     "Social liberalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "The third belief is read from a council that may block laws that conflict with the shared faith. Someone could want that council and still leave every other question to voters.",
@@ -18061,6 +18113,7 @@
     "Revolutionary",
     "Syndicalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 5 of 5.",
@@ -19364,7 +19417,6 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Collectivist anarchism",
     "Communism",
     "Democratic socialism",
@@ -19374,10 +19426,13 @@
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
-    "One-party government",
     "Political anarchism",
     "Revolutionary",
     "Syndicalism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [
@@ -20381,6 +20436,7 @@
     "Right-libertarianism",
     "Syndicalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 6 of 6.",
@@ -21371,6 +21427,7 @@
     "Mutualism",
     "Political anarchism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 7 of 7.",
@@ -21941,6 +21998,7 @@
    "contradicts": [
     "Ethnic nationalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 4 of 4.",
@@ -22417,6 +22475,7 @@
     "Civic nationalism",
     "Liberal nationalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 4 of 4."
@@ -23359,10 +23418,12 @@
    },
    "contradicts": [
     "Absolute monarchism",
-    "Authoritarianism",
     "Ethnic nationalism",
     "Fascism",
-    "Marxism-Leninism",
+    "Marxism-Leninism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
     "One-party government"
    ],
    "mixes": [],
@@ -23704,6 +23765,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 3.",
@@ -24073,6 +24135,7 @@
     "Fascism",
     "Populist radical right"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3."
@@ -24440,7 +24503,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Fascism",
     "Populist radical right"
    ],
@@ -25053,6 +25117,7 @@
     "Mutualism",
     "Syndicalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 5 of 5.",
@@ -26643,7 +26708,6 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Classical liberalism",
     "Collectivist anarchism",
     "Communism",
@@ -26651,10 +26715,13 @@
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
-    "One-party government",
     "Political anarchism",
     "Revolutionary",
     "Right-libertarianism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [
@@ -28014,7 +28081,6 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Capitalism",
     "Classical liberalism",
     "Collectivist anarchism",
@@ -28024,11 +28090,14 @@
     "Minarchism",
     "Mutualism",
     "One-nation (paternalist) conservatism",
-    "One-party government",
     "Ordoliberalism",
     "Political anarchism",
     "Right-libertarianism",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [
@@ -28640,6 +28709,7 @@
     "Ordoliberalism",
     "Right-libertarianism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 4 of 4."
@@ -29341,11 +29411,9 @@
     ]
    },
    "contradicts": [
-    "Absolute monarchism",
     "Anarcho-capitalism",
     "Capitalism",
     "Classical liberalism",
-    "Constitutional monarchy",
     "Distributism",
     "Fascism",
     "Free-market environmentalism",
@@ -29362,6 +29430,10 @@
     "Theocracy",
     "Third Way",
     "Traditional conservatism"
+   ],
+   "never_shown_together": [
+    "Absolute monarchism",
+    "Constitutional monarchy"
    ],
    "mixes": [],
    "doubts": [
@@ -30270,11 +30342,9 @@
     ]
    },
    "contradicts": [
-    "Absolute monarchism",
     "Anarcho-capitalism",
     "Capitalism",
     "Classical liberalism",
-    "Constitutional monarchy",
     "Distributism",
     "Fascism",
     "Free-market environmentalism",
@@ -30287,6 +30357,10 @@
     "Theocracy",
     "Third Way",
     "Traditional conservatism"
+   ],
+   "never_shown_together": [
+    "Absolute monarchism",
+    "Constitutional monarchy"
    ],
    "mixes": [],
    "doubts": [
@@ -31514,7 +31588,6 @@
     ]
    },
    "contradicts": [
-    "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
     "Capitalism",
@@ -31522,7 +31595,6 @@
     "Civil libertarianism",
     "Classical liberalism",
     "Collectivist anarchism",
-    "Constitutional monarchy",
     "Constitutionalism",
     "Democratic socialism",
     "Distributism",
@@ -31547,6 +31619,10 @@
     "Theocracy",
     "Third Way",
     "Traditional conservatism"
+   ],
+   "never_shown_together": [
+    "Absolute monarchism",
+    "Constitutional monarchy"
    ],
    "mixes": [
     {
@@ -32490,6 +32566,7 @@
     "Marxism",
     "Marxism-Leninism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 6 of 6.",
@@ -33485,7 +33562,6 @@
     "Fascism",
     "Free-market environmentalism",
     "Georgism",
-    "Hard paternalism",
     "Legal moralism",
     "Liberal conservatism",
     "Market socialism",
@@ -33506,6 +33582,9 @@
     "Theocracy",
     "Third Way",
     "Traditional conservatism"
+   ],
+   "never_shown_together": [
+    "Hard paternalism"
    ],
    "mixes": [],
    "doubts": [
@@ -34435,7 +34514,6 @@
     "Fascism",
     "Free-market environmentalism",
     "Georgism",
-    "Hard paternalism",
     "Legal moralism",
     "Liberal conservatism",
     "Marxism-Leninism",
@@ -34453,6 +34531,9 @@
     "Theocracy",
     "Third Way",
     "Traditional conservatism"
+   ],
+   "never_shown_together": [
+    "Hard paternalism"
    ],
    "mixes": [],
    "doubts": [
@@ -35583,7 +35664,6 @@
     "Democratic socialism",
     "Fascism",
     "Georgism",
-    "Hard paternalism",
     "Legal moralism",
     "Liberal conservatism",
     "Marxism-Leninism",
@@ -35600,6 +35680,9 @@
     "Social liberalism",
     "Theocracy",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Hard paternalism"
    ],
    "mixes": [],
    "doubts": [
@@ -37081,9 +37164,7 @@
     "Fascism",
     "Georgism",
     "Green politics",
-    "Hard paternalism",
     "Left-libertarianism",
-    "Legal moralism",
     "Liberal conservatism",
     "Market socialism",
     "Marxism",
@@ -37103,6 +37184,10 @@
     "Syndicalism",
     "Theocracy",
     "Third Way"
+   ],
+   "never_shown_together": [
+    "Hard paternalism",
+    "Legal moralism"
    ],
    "mixes": [],
    "doubts": [
@@ -37692,6 +37777,7 @@
     "Third Way",
     "Traditional conservatism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 6 of 6.",
@@ -38335,6 +38421,7 @@
     "Political anarchism",
     "Right-libertarianism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3."
@@ -39169,6 +39256,7 @@
     "Political anarchism",
     "Syndicalism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 8 of 8.",
@@ -40155,7 +40243,6 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Collectivist anarchism",
     "Communism",
     "Democratic socialism",
@@ -40164,9 +40251,12 @@
     "Marxism",
     "Marxism-Leninism",
     "Mutualism",
-    "One-party government",
     "Political anarchism",
     "Syndicalism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [
@@ -41350,6 +41440,7 @@
     "Marxism-Leninism",
     "One-party government"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 4 of 4.",
@@ -41949,7 +42040,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Ecomodernism"
    ],
    "mixes": [],
@@ -42832,6 +42924,7 @@
     "Right-libertarianism",
     "Third Way"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 5 of 5.",
@@ -43365,7 +43458,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Deep ecology"
    ],
    "mixes": [],
@@ -43754,6 +43848,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -44255,6 +44350,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3.",
@@ -44712,6 +44808,7 @@
     "Marxism",
     "Marxism-Leninism"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 3."
@@ -45005,6 +45102,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [
     {
      "with": "Revolutionary",
@@ -45241,6 +45339,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": []
   },
@@ -45615,6 +45714,7 @@
     "Social democracy",
     "Traditional conservatism"
    ],
+   "never_shown_together": [],
    "mixes": [
     {
      "with": "Gradualism and reformism",
@@ -45820,6 +45920,7 @@
     "example": null
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 1 of 2."
@@ -45983,7 +46084,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Moral relativist"
    ],
    "mixes": [],
@@ -46137,7 +46239,8 @@
     "count": null,
     "example": null
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Moral objectivist"
    ],
    "mixes": [],
@@ -46304,7 +46407,8 @@
      }
     ]
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Value monist"
    ],
    "mixes": [],
@@ -46462,7 +46566,8 @@
     "count": null,
     "example": null
    },
-   "contradicts": [
+   "contradicts": [],
+   "never_shown_together": [
     "Value pluralist"
    ],
    "mixes": [],
@@ -47179,6 +47284,7 @@
     ]
    },
    "contradicts": [],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 2 of 4.",
@@ -47606,6 +47712,7 @@
     "Political anarchism",
     "Theocracy"
    ],
+   "never_shown_together": [],
    "mixes": [],
    "doubts": [
     "Defining beliefs from edition 08.9 with no source passage on record: 3 of 3.",
@@ -48079,8 +48186,10 @@
    },
    "contradicts": [
     "Cosmopolitanism",
-    "Multiculturalism",
     "Technocracy"
+   ],
+   "never_shown_together": [
+    "Multiculturalism"
    ],
    "mixes": [],
    "doubts": []
@@ -48921,15 +49030,17 @@
     "Absolute monarchism",
     "Anarcho-capitalism",
     "Anarcho-communism",
-    "Authoritarianism",
     "Collectivist anarchism",
     "Fascism",
     "Marxism-Leninism",
     "Minarchism",
     "Mutualism",
-    "One-party government",
     "Political anarchism",
     "Right-libertarianism"
+   ],
+   "never_shown_together": [
+    "Authoritarianism",
+    "One-party government"
    ],
    "mixes": [],
    "doubts": [

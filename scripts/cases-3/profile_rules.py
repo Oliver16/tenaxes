@@ -150,7 +150,7 @@ def record(p, words):
     return {'id': p, 'name': name(p), 'kind': 'Finding' if finding else kind, 'counts': {'defining_beliefs': len(defining), 'irreducible': len(firm), 'usual_cases': len(cases), 'questions_that_can_count': len(asks), 'separate_answers_in_the_smallest_full_match': fewest and len(fewest)}, 'defining': defining, 'typical': role('Typical'), 'contradictory': role('Contradictory'),
             'answers_that_set_it_apart': required, 'limits': held('limits'), 'rule_outs': held('blocks'), 'special': special,
             'full_match_in_words': text.strip(), 'fewest_answers': {'count': fewest and len(fewest), 'example': fewest and [asked(s, v if isinstance(v, list) else [v]) for s, v in fewest.items()]},
-            'contradicts': sorted({name(y if x == p else x) for x, y, *_ in TABLES['incompatible'] if p in (x, y)}), 'mixes': [{'with': name(y if x == p else x), 'note': n} for x, y, n in TABLES['mixes'] if p in (x, y)],
+            'contradicts': sorted({name(y if x == p else x) for x, y, *_ in TABLES['incompatible'] if p in (x, y)}), 'never_shown_together': sorted(name(y if x == p else x) for x, y in TABLES['impossible'] if p in (x, y)), 'mixes': [{'with': name(y if x == p else x), 'note': n} for x, y, n in TABLES['mixes'] if p in (x, y)],
             'doubts': NOTES['doubts'].get(p, []) + found_doubts(defining, special, p in words['rebuilt'].RULES)}
 
 
