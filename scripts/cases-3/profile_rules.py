@@ -21,7 +21,10 @@ SOURCE, SCORER = written(), read('d8_runtime/_cases3/tables.json')['profiles']
 TABLES = read('src/app/d8/reconcile-cases-3.json')
 KINDS = read('src/app/d8/readings-cases-3.json')['kinds']
 NOTES = read('scripts/cases-3/profile-notes.json')
-MODE = read('scripts/cases-3/settings.json')['defining']
+SETTINGS = read('scripts/cases-3/settings.json')
+MODE = SETTINGS['defining']
+QUARTER = {'all': 'a quarter of them supported', 'asked': 'a quarter supported of those the person was asked about (every question of at least one supporting line was shown, answered or not)',
+           'settled': 'a quarter supported of those the answers settle'}[SETTINGS['common_quarter_of']]
 plain = lambda s: ' '.join((s or '').replace('**', '').split())
 name = lambda p: re.sub(r' \([A-Z]{2}\)$', '', SOURCE[p]['name'])
 
@@ -33,7 +36,7 @@ GENERAL = [
     {'rule': 'One irreducible belief left open gives a qualified match, and the card names it. At least as many open as supported gives none. Nor does one left open beside an application that is opposed.'},
     {'rule': 'Opposing an application, or answering both ways on it, gives a qualified match, and the card names it. So does holding a belief that contradicts the view. Leaving an application open costs nothing.', 'review_ids': ['M1']},
     {'rule': 'Below a match: shared beliefs if more irreducible beliefs are supported than opposed, otherwise not a match. An opposed irreducible belief always ends a match.', 'review_ids': ['END-1', 'PAGE-3', 'PAGE-6']},
-    {'rule': 'A tradition also needs its common beliefs: a quarter of them supported, at least 60 percent of the settled ones in favor, and support from two questions beyond those on its defining beliefs. A belief marked “partial” weighs half.'},
+    {'rule': f'A tradition also needs its common beliefs: {QUARTER}, at least 60 percent of the settled ones in favor, and support from two questions beyond those on its defining beliefs. A belief marked “partial” weighs half.'},
     {'rule': 'Then one step looks across profiles and only lowers results: rule-outs, limits, the answers that set a holder apart, the floor of three answers, and the pairs that contradict each other. When two profiles contradict each other and the answers support both, neither is a full match.'},
 ]
 
@@ -123,6 +126,7 @@ def record(p):
 
 if __name__ == '__main__':
     assert MODE == 'irreducible-plus-evidence', 'The sentences on what a full match needs are written for that mode'
+    assert not SETTINGS['common_for_all'], 'No sentence here says that every profile is held to the 60 percent'
     rows = [record(p) for p in SOURCE]
     text = json.dumps({'note': 'Written by scripts/cases-3/profile_rules.py. Do not edit.', 'general': GENERAL, 'profiles': rows}, ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
