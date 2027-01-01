@@ -7,22 +7,12 @@ from . import run83 as r
 from .score88 import revise as revise
 from . import rebuilt as rebuilt
 from ._model import TABLES
-FAMILY={i:r['family'] for i,r in TABLES['rc3.base'].items()}
 
 def evaluate89(a):
  a=Answers(a)
  b=r.index({k:v for k,v in a.old.items() if k in r.by})
  tests=proposals(a)
  out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}
- # Populism: all three defining beliefs supported is a full match.
- q=out['AUTH.POP']
- if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'
- # Below a match there is one question: are more defining beliefs supported than opposed? The checks above act on would-be matches
- # only, so without this a further rejection could lift "not a match" to "shared beliefs".
- for z in out.values():
-  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:
-   both=set(z['split']['support'])&set(z['split']['oppose'])
-   yes,no=({FAMILY.get(i,i) for i in z['split'][k] if i not in both} for k in ('support','oppose'))
-   z['grade']='shared' if len(yes-no)>len(no) else 'hidden'
- out.update({p:rebuilt.score(p,a) for p in rebuilt.RULES})
+ # Every profile's defining beliefs are checked once more, with those of defining.json.
+ out={p:rebuilt.finish(p,z,a) for p,z in out.items()}
  return out

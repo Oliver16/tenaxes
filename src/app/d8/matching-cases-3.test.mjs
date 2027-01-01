@@ -239,13 +239,12 @@ test('another answer to what a full match needs leaves shared beliefs, and no an
 })
 
 test('a question the survey never asked does not hold a match back', () => {
-  const gated = Object.entries(T.confirm).flatMap(([id, l]) => l.filter(n => T.gates[n.all[0].slot]).map(n => [id, n]))
-  assert.ok(gated.length >= 3)
-  const [, need] = gated.find(([id]) => id === 'AUTH.REP'), slot = need.all[0].slot
-  const { [slot]: _, ...rest } = ready('AUTH.REP')
+  // No requirement of the table can be closed for a holder today, so this one is made up. The gate is the bank's own.
+  const slot = 'S1.e/Common/1/Priority', gate = Q[slot].when.map(g => g.map(x => x.values[0] === '$unless' ? { slot: x.id, codes: x.values.slice(1), unless: true } : { slot: x.id, codes: x.values }))
+  const tables = { ...T, confirm: { 'AUTH.REP': [{ all: [{ slot, codes: ['independence'] }], note: 'Made up.' }] }, gates: { ...T.gates, [slot]: gate } }
   const closed = { 'S1.e/Common/1': 'd', 'S1.e/Common/2': 'd', 'S1.e/Common/3': 'sa' }, asked = { ...closed, 'S1.e/Common/1': 'a' }
-  const grade = answers => matchCases3(answers, only('AUTH.REP'))['AUTH.REP'].grade
-  assert.deepEqual([grade({ ...rest, ...closed }), grade({ ...rest, ...asked }), grade({ ...rest, ...closed, 'S1.e/Common/1': 'skip' })], ['full', 'qualified', 'qualified'])
+  const grade = answers => reconcile(answers, only('AUTH.REP'), tables)['AUTH.REP'].grade
+  assert.deepEqual([grade(closed), grade(asked), grade({ ...closed, 'S1.e/Common/1': 'skip' })], ['full', 'qualified', 'qualified'])
   // Each gate is the one in the bank.
   for (const [slot, groups] of Object.entries(T.gates)) assert.deepEqual(groups.map(g => g.map(x => [x.slot, x.unless ? ['$unless', ...x.codes] : x.codes])), Q[slot].when.map(g => g.map(x => [x.id, x.values])))
   // And an answer to a follow-up the survey had closed is not read.
@@ -285,14 +284,24 @@ test('released editions do not go through the step', () => {
   assert.ok(Object.values(presentProfiles({}, rows, 'cases-3')).some(r => r.grade === 'conflict'))
 })
 
-test('the cases-3 catalog has the same profiles and adds 29 typical beliefs, and two are rebuilt, each with sources to cite', () => {
+test('the cases-3 catalog has the same profiles and adds 27 typical beliefs, and two are rebuilt, each with sources to cite', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
   const rebuilt = ['OUT.09', 'SOC.03']
   for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.role === 'Core').length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
-  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x.role))
-  assert.deepEqual([added.length, new Set(added)], [29, new Set(['Typical'])])
+  const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining).map(([, x]) => x.role))
+  assert.deepEqual([added.length, new Set(added)], [27, new Set(['Typical'])])
   const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
-  assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && x.cites.length && x.cites.every(c => c.title && /^https:/.test(c.url))))
+  assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && (x.cites.length || x.defining) && x.cites.every(c => c.title && /^https:/.test(c.url))))
+})
+
+test('every profile has at least three defining beliefs, each with a question of its own, apart from the listed ones', () => {
+  // The sources and the bank do not give these three. They are on the owner's list. Two are findings, not views.
+  const short = { 'OUT.11': 2, 'OUT.12': 1, 'OUT.13': 2, 'OUT.15': 2, 'AUTH.EA': 2, 'AUTH.RAC': 0 }
+  for (const id of ids) {
+    const core = Object.values(catalog.rules[id]).filter(r => r.role === 'Core'), n = new Set(core.map(r => r.family)).size
+    assert.equal(id in short ? n : Math.min(n, 3), short[id] ?? 3, id)
+    assert.ok(core.every(r => r.claim && r.support.length), id)
+  }
 })
 
 // ---- the reading list

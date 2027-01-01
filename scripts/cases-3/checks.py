@@ -177,20 +177,11 @@ PATCHES = [
     ('draft08.py', "  if yes(slots['identity']) and get('BE-01/Common/2')=='chosen' and z.get('extra',0)>=2:\n   return qualify('Inherited identity and unchosen duty are explicit. Chosen ties matter most and birth alone need not imply extra duties.')\n", '', 'review C1', 'Ties a person chose go against the defining belief, so they open no route to a match.'),
     ('score89.py', " elif p=='AUTH.PAT' and v(606)=='relevant' and y(608) and y(609):", " elif p=='AUTH.PAT' and v(606) in ('relevant',None) and y(608) and y(609):",
      'review C1', 'The narrow finding rests on the two cases. Leaving the general question open does not take it away.'),
-    ('export89.py', "from .score88 import revise as revise\n", "from .score88 import revise as revise\nfrom . import rebuilt as rebuilt\nfrom ._model import TABLES\nFAMILY={i:r['family'] for i,r in TABLES['rc3.base'].items()}\n", 'review C1d', 'Two rules on one belief count once.'),
+    ('export89.py', "from .score88 import revise as revise\n", "from .score88 import revise as revise\nfrom . import rebuilt as rebuilt\nfrom ._model import TABLES\n", 'review C1d', 'Two rules on one belief count once.'),
     ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
      " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
-     " # Populism: all three defining beliefs supported is a full match.\n"
-     " q=out['AUTH.POP']\n"
-     " if q['grade']=='scoped' and set(q['split']['support'])>={'POP.1','POP.2','POP.3'} and not q['split']['oppose']:q['grade']='full'\n"
-     " # Below a match there is one question: are more defining beliefs supported than opposed? The checks above act on would-be matches\n"
-     " # only, so without this a further rejection could lift \"not a match\" to \"shared beliefs\".\n"
-     " for z in out.values():\n"
-     "  if z.get('kind')=='profile' and z['grade'] in ('hidden','shared') and z.get('split') is not None:\n"
-     "   both=set(z['split']['support'])&set(z['split']['oppose'])\n"
-     "   yes,no=({FAMILY.get(i,i) for i in z['split'][k] if i not in both} for k in ('support','oppose'))\n"
-     "   z['grade']='shared' if len(yes-no)>len(no) else 'hidden'\n"
-     " out.update({p:rebuilt.score(p,a) for p in rebuilt.RULES})\n"
+     " # Every profile's defining beliefs are checked once more, with those of defining.json.\n"
+     " out={p:rebuilt.finish(p,z,a) for p,z in out.items()}\n"
      " return out", 'blind test, review C1d', 'It was capped at a narrow finding.'),
 
     # ---- Text that was stored with the wrong character set.
@@ -198,6 +189,7 @@ PATCHES = [
     # ---- Every defining belief has to be supported for a full match. The matching step reads this list.
     ('build.py', " row['publishable']=row['observed']>=2 and", " settled={}\n for i,x in keys.items():\n  if x['role']=='Core':settled.setdefault(x['family'],{})[i]=seen[i][0]\n"
      " row['unsettled']=[next(iter(v)) for v in settled.values() if 1 not in v.values() or any(x is not None and x<1 for x in v.values())]\n"
+     " row['opposed']=[next(iter(v)) for v in settled.values() if 0 in v.values() and 1 not in v.values()]\n"
      " row['publishable']=row['observed']>=2 and", 'owner', 'One belief of three is not a match, and two of three is not a full one.'),
     # ---- Round four: a secular case for family policy does not turn on letting others argue from faith.
     ('score_k.py', " AND C3a.a/Repair/OfficialGrounds=disagree AND C3a.a/Common/1=agree'", " AND C3a.a/Repair/OfficialGrounds=disagree'", 'source check', 'A separate belief.'),

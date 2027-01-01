@@ -885,9 +885,9 @@ OUT.03.323 | 204 | The same.
 + EN-12/D07/sunlight-reflection-use=against|opposed
 - EN-12/D07/sunlight-reflection-use=preferred
 
-OUT.08.502 | 211, 215, 216 | Replacing a system in stages is gradual. One decisive change is not.
-+ PH-03/Common/1=small AND PH-03/Clarify/1=trial OR PH-03/D07/replacement-path=stages AND PH-03/Clarify/1=trial
-- PH-03/Common/1=comprehensive OR PH-03/Clarify/1=accept OR PH-03/D07/replacement-path=break
+OUT.08.502 | three beliefs | The size of the step is one belief. Being able to undo it is another.
++ PH-03/Common/1=small
+- PH-03/Common/1=comprehensive
 
 OUT.10.563 | 218, 219 | "Leave it as it is" joins "make small improvements".
 + PH-04/Common/1=as_is|keep|deep AND PH-04/Common/2=as_is|keep|deep AND PH-05/Common/1=keep|reform AND PH-05/Common/2=keep|reform
@@ -937,9 +937,9 @@ ECON.09.897 | 219 | A distributist keeps private ownership and spreads it.
 + PH-04/Common/2=replace|deep
 - PH-04/Common/2=as_is|keep
 
-OUT.11.582 | 223, 224 | "Move on to new ways" is not restoring.
-+ PH-06/Common/1=restore OR PH-06/Clarify/1=restore
-- PH-06/Common/1=build|recover|new AND PH-06/Clarify/1=build|recover|new
+OUT.11.582 | three beliefs | How people live is one belief, and government is another.
++ PH-06/Common/1=restore|recover
+- PH-06/Common/1=build|new
 
 OUT.11.594 | 223, 224 | The same.
 + PH-06/Common/1=build|new AND PH-06/Clarify/1=build|new
@@ -1112,6 +1112,7 @@ SUB.1 | 465 | Same opposing answers as Distributism. "Other" settles nothing.
 - G1.c/Common/1=higher|local
 
 SUB.2 | 466 | Relabeled. The answers are the same.
+= family SUB.2
 = claim When a town cannot cope alone, help it before taking over.
 
 CD.7 | 467 | Letting the state step in over sewage is this claim.
@@ -1315,11 +1316,12 @@ DEF.1 | 695 | Force only at home, or never, rules out the promise.
 - W2a.b/Common/1=no_commitment|rejected OR W2b.c/P87/purposes=never|us_only
 
 DEF.2 | 670 | Reads the duty itself.
+= family DEF.2
 + W2a.b/D07/ally-duty=agree
 - W2a.b/D07/ally-duty=disagree
 
-HUM.1 | 695 | Never using force abroad rules this out. Limits cover the two middle answers.
-+ W2b.a/Common/1=agree OR W2b.c/Common/2=agree
+HUM.1 | three beliefs | Each defining belief has a question of its own.
++ W2b.a/Common/1=agree
 - W2b.a/Common/1=disagree OR W2b.c/P87/purposes=never
 
 CULT.08.662 | 693 | One local case is evidence, not a requirement.
@@ -1430,9 +1432,9 @@ LL.value NEW AUTH.LL Typical partial | EC-06/D08b/value | The value of a resourc
 
 # ---- A full match needs every defining belief, so each has to be read from answers that a holder would give
 
-CULT.01.313 | every defining belief | Burke calls society a partnership of the living, the dead and the unborn. The older question asked about owing the people of Ireland help, which few holders would say.
-+ CU-02/Common/1=binding|defeasible
-- CU-02/Common/1=none
+CULT.01.313 | every defining belief | Burke calls society a partnership of the living, the dead and the unborn. This question asks for that duty in both directions. The older one asked about owing the people of Ireland help, which few holders would say.
++ EN-05/D08/inherit=agree
+- EN-05/D08/inherit=disagree
 
 CULT.03.426 | every defining belief | Disraeli’s rich owe care to the poor of the same nation. The older question was about Ireland.
 + CU-10/Common/1=agree OR BE-01/Common/1=conditional AND BE-01/Common/1/Conditions=reciprocity
@@ -1477,3 +1479,28 @@ SOC.04.373 | every defining belief | The same.
 ECON.02.561 | every defining belief | What the market pays for work is market income. A box left empty is not a rejection.
 + EC-09/Common/1=2
 - EC-09/Common/1=6 OR EC-09/Repair/need-endpoint-scope=all|primary
+
+ABS.1 | three beliefs | The first belief is only that a monarch should reign. How much power is the next one.
++ S5b.b/Common/1=hereditary|selected
+- S5b.b/Common/1=appointed|collective|elected|none
+
+# ---- At least three defining beliefs for every profile, each read from its own question. The added ones are in defining.json
+
+TEC.1 | three beliefs | Who decides is one belief. Whether anyone may overrule them is another.
++ G4a.a/Common/1=experts OR G4a.a/Common/1/budget=experts OR G4a.a/Common/1/health=experts OR G4a.a/Common/1/education=experts OR G4a.a/Common/1/defense=experts OR G4a.a/Common/1/climate=experts
+- G4a.a/Common/1=representatives|voters
+
+OUT.13.634 | three beliefs | That no rule holds for everyone is one belief. What makes an act right instead is another.
++ PH-01/Common/1=none_universal
+- PH-01/Common/1=core|universal
+
+OUT.14.655 | three beliefs | Several basic goods is one belief. That none always wins is another.
++ PH-02/Common/1=several
+- PH-02/Common/1=harmony|one
+
+CULT.10.734 | three beliefs | Newcomers and long-settled communities are separate questions.
++ BE-15/Common/1=accommodation
+- BE-15/Common/1=assimilation
+
+CON.2 | three beliefs | Obeying a ruling is a separate belief from where the right to rule comes from.
+= family CON.2

@@ -6285,108 +6285,9 @@
      }
     ],
     "note": "A full match needs you to say that immorality alone is reason enough in the second case too, the ban on pornography."
-   },
-   {
-    "all": [
-     {
-      "slot": "S4.c/Common/1",
-      "codes": [
-       "restricted",
-       "conformity"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let the law limit some ways of life that harm no one.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "AUTH.PER": [
-   {
-    "all": [
-     {
-      "slot": "S5b.d.appointments/Common/1",
-      "codes": [
-       "leader"
-      ]
-     }
-    ],
-    "note": "A full match also needs you to give the leader the final say on who gets the top government jobs."
-   },
-   {
-    "all": [
-     {
-      "slot": "S5b.a/Common/1",
-      "codes": [
-       "partial",
-       "unchecked"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let the leader go ahead at least sometimes when the legislature blocks an order.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "OUT.15": [
-   {
-    "all": [
-     {
-      "slot": "PH-02/D07/values-conflict",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to deny that freedom, fairness and security ever truly clash.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "OUT.14": [
-   {
-    "all": [
-     {
-      "slot": "PH-02/D07/values-conflict",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that freedom, fairness and security sometimes truly clash.",
-    "round": "r3"
    }
   ],
   "AUTH.RES": [
-   {
-    "all": [
-     {
-      "slot": "W2b.c/P87/purposes",
-      "codes": [
-       "never",
-       "us_only",
-       "allies"
-      ]
-     }
-    ],
-    "note": "A full match needs you to keep force for defense against attack.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W2b.a/Common/2",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to reject striking first at a country that is building a weapon.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -6400,19 +6301,6 @@
     "note": "A full match needs you to avoid promising in advance to fight for an ally.",
     "round": "r3",
     "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "W2b.a/Common/1",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to reject using force abroad when the United States has not been attacked.",
-    "round": "r3"
    },
    {
     "all": [
@@ -6440,45 +6328,6 @@
      }
     ],
     "note": "A full match needs you to protect political speech that most people find deeply offensive.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/unpopular-groups-pair/a",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let both of the unpopular groups keep organizing.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/unpopular-groups-pair/b",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let both of the unpopular groups keep organizing.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "S3.b/Cases/2",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to refuse a search of everyone’s messages, even to stop a bombing.",
     "round": "r3"
    },
    {
@@ -6523,32 +6372,6 @@
     "note": "A full match needs you to give religion no official role at all.",
     "round": "r3",
     "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/holiday-display-pair/a",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to end the town’s holiday display, whichever faith it honors.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/holiday-display-pair/b",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to end the town’s holiday display, whichever faith it honors.",
-    "round": "r3"
    }
   ],
   "AUTH.CON": [
@@ -6580,19 +6403,6 @@
    {
     "all": [
      {
-      "slot": "G6.c/Common/1",
-      "codes": [
-       "limited",
-       "compromise"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that a majority cannot override the Constitution.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
       "slot": "G2.a/Common/1",
       "codes": [
        "invalidate"
@@ -6605,42 +6415,6 @@
    }
   ],
   "OUT.08": [
-   {
-    "all": [
-     {
-      "slot": "PH-03/Common/1",
-      "codes": [
-       "small"
-      ]
-     }
-    ],
-    "note": "A full match needs you to change one part of a big system at a time.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "PH-03/Common/2",
-      "codes": [
-       "gradual"
-      ]
-     }
-    ],
-    "note": "A full match needs you to prefer phasing in a major law.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "PH-03/Clarify/1",
-      "codes": [
-       "trial"
-      ]
-     }
-    ],
-    "note": "A full match needs you to choose the plan that can be undone when results are uncertain.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -6657,19 +6431,6 @@
    }
   ],
   "AUTH.SUB": [
-   {
-    "all": [
-     {
-      "slot": "CU-09/D07b/subsidiarity",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to leave the food banks to the local groups that run them well.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -6710,33 +6471,6 @@
     ],
     "note": "A full match needs you to say we have a duty to protect the places we inherited.",
     "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EN-05/D07g/places",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that local traditions are an important reason to protect land.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EN-07.N/Explore/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to give local communities more responsibility for the land.",
-    "round": "r3",
-    "strict": true
    }
   ],
   "AUTH.FED": [
@@ -6812,19 +6546,6 @@
    {
     "all": [
      {
-      "slot": "BE-10/Common/1",
-      "codes": [
-       "strong",
-       "manageable"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say we owe refugees a safe home, even at a real cost.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
       "slot": "BE-04/Clarify/1",
       "codes": [
        "a",
@@ -6850,48 +6571,7 @@
     "strict": true
    }
   ],
-  "AUTH.REP": [
-   {
-    "all": [
-     {
-      "slot": "NEW/unused-power",
-      "codes": [
-       "less_free",
-       "not_free"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that people are less free under a leader nothing can stop, even one who never misuses that power.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "S1.e/Common/1/Priority",
-      "codes": [
-       "independence"
-      ]
-     }
-    ],
-    "note": "A full match needs you to put not being at the mercy of someone’s unchecked power first when you think of freedom.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
   "SOC.01": [
-   {
-    "all": [
-     {
-      "slot": "SO-12/D07i/custom",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that customs still unfairly limit women today.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -6903,19 +6583,6 @@
      }
     ],
     "note": "A full match needs you to want people to work together to change a custom that keeps women out.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "SO-05/D07b/sex-decides-role",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to reject separate main jobs for fathers and mothers.",
     "round": "r3"
    }
   ],
@@ -6930,18 +6597,6 @@
      }
     ],
     "note": "A full match needs you to count promises to defend allies as a way to prevent attacks.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W2a.c/Cases/2",
-      "codes": [
-       "combat"
-      ]
-     }
-    ],
-    "note": "A full match needs you to send troops when an ally is being overrun.",
     "round": "r3"
    },
    {
@@ -6984,47 +6639,6 @@
     "round": "r3"
    }
   ],
-  "AUTH.HUM": [
-   {
-    "all": [
-     {
-      "slot": "W2b.a/Common/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that force can be justified to stop mass killing abroad.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W2b.c/Common/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to support using force against a massacre even though some civilians would die.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/sovereignty-shield",
-      "codes": [
-       "weighs",
-       "none_here"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that a government’s right to run its country does not settle the matter when it is killing its citizens.",
-    "round": "r3"
-   }
-  ],
   "AUTH.RET": [
    {
     "all": [
@@ -7038,35 +6652,9 @@
     ],
     "note": "A full match needs you to punish the bookkeeper even though she repaid everything years ago.",
     "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "O5.a/Common/3",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that no punishment should be more severe than the crime deserves.",
-    "round": "r3"
    }
   ],
   "AUTH.INT": [
-   {
-    "all": [
-     {
-      "slot": "W1.a/D07/veto-principle",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that a member cannot refuse rules it agreed to be bound by.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -7079,33 +6667,9 @@
     ],
     "note": "A full match needs you to give up the veto even when a vital interest is at stake.",
     "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W1.b/Common/1",
-      "codes": [
-       "tribunal"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let an international court settle what a treaty requires.",
-    "round": "r3"
    }
   ],
   "OUT.05": [
-   {
-    "all": [
-     {
-      "slot": "EN-08/D07/main-approach",
-      "codes": [
-       "managed"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that land should be used at a pace that can last.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -7120,105 +6684,7 @@
     "strict": true
    }
   ],
-  "CULT.10": [
-   {
-    "all": [
-     {
-      "slot": "BE-06/Common/1",
-      "codes": [
-       "autonomy",
-       "unspecified",
-       "statehood"
-      ]
-     }
-    ],
-    "note": "A full match needs you to grant self-government to a nation inside a larger country.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "CULT.08": [
-   {
-    "all": [
-     {
-      "slot": "BE-01/Common/2",
-      "codes": [
-       "inherited",
-       "both"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that ties you grew up with shaped your sense of where you belong, at least as much as ties you chose.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "BE-01/P87/sustain",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to want public help to keep the town theater open.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "BE-02/Common/1",
-      "codes": [
-       "strong",
-       "limited"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that family counts when you choose whom to help.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "BE-01/D07h/unchosen",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that you owe help to the town you grew up in first.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
   "AUTH.CD": [
-   {
-    "all": [
-     {
-      "slot": "CU-10/Clarify/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that government has a duty to help people in poverty.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "CU-09/D07b/subsidiarity",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to leave the food banks to the local groups that run them well.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -7269,19 +6735,6 @@
    {
     "all": [
      {
-      "slot": "O5.a/Common/2",
-      "codes": [
-       "d",
-       "sd"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that no one should be punished once the harm is fully repaired.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
       "slot": "NEW/repaired-burglary",
       "codes": [
        "repair_enough",
@@ -7318,19 +6771,6 @@
     ],
     "note": "A full match needs you to say that immorality is no reason for a ban.",
     "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "EC-06/07/rent",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that rent from land belongs to the whole community.",
-    "round": "r3"
    }
   ],
   "ECON.17": [
@@ -7347,62 +6787,7 @@
     "round": "r3"
    }
   ],
-  "AUTH.PAT": [
-   {
-    "all": [
-     {
-      "slot": "S4.a/Cases/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let government stop the rider when a crash could leave him paralyzed.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "S4.a/Clarify/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let government stop the climber, by force if needed, to protect her.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
   "AUTH.DD": [
-   {
-    "all": [
-     {
-      "slot": "G5.a/D07i/regular",
-      "codes": [
-       "final",
-       "revisable"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let a national vote undo a law that Congress passed.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "G5.b/Common/1",
-      "codes": [
-       "initiative",
-       "mandated"
-      ]
-     }
-    ],
-    "note": "A full match needs you to send proposed laws to a binding vote when citizens ask for one or the subject calls for it.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -7414,36 +6799,6 @@
      }
     ],
     "note": "A full match needs you to want voters to decide more questions directly than they do now.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "OUT.11": [
-   {
-    "all": [
-     {
-      "slot": "PH-06/Common/1",
-      "codes": [
-       "restore",
-       "recover"
-      ]
-     }
-    ],
-    "note": "A full match needs you to bring back at least some earlier practices in how families and communities live.",
-    "round": "r3",
-    "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "PH-06/Clarify/1",
-      "codes": [
-       "restore",
-       "recover"
-      ]
-     }
-    ],
-    "note": "A full match needs you to bring back at least some earlier practices in government.",
     "round": "r3",
     "strict": true
    }
@@ -7522,33 +6877,6 @@
     "strict": true
    }
   ],
-  "AUTH.PH": [
-   {
-    "all": [
-     {
-      "slot": "S1.b/Clarify/1",
-      "codes": [
-       "harm_only"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that breaking a law is wrong only when it hurts or wrongs someone.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/duty-own-government",
-      "codes": [
-       "not_mine",
-       "none"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that your own government has no moral right to your obedience.",
-    "round": "r3"
-   }
-  ],
   "CULT.05": [
    {
     "all": [
@@ -7577,62 +6905,7 @@
     "strict": true
    }
   ],
-  "AUTH.PA": [
-   {
-    "all": [
-     {
-      "slot": "S1.f/Common/1",
-      "codes": [
-       "no_functions"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that no government should force people to do or pay for things.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.SOV": [
-   {
-    "all": [
-     {
-      "slot": "W1.a/D07/veto-principle",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let a member country refuse a new rule it disagrees with.",
-    "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "W1.b/Common/1",
-      "codes": [
-       "national",
-       "advisory"
-      ]
-     }
-    ],
-    "note": "A full match needs you to leave the last word on a treaty to each country.",
-    "round": "r3"
-   }
-  ],
   "AUTH.RC": [
-   {
-    "all": [
-     {
-      "slot": "C3a.a/Common/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that your religious beliefs influence which laws you support.",
-    "round": "r3"
-   },
    {
     "all": [
      {
@@ -7644,67 +6917,6 @@
      }
     ],
     "note": "A full match needs you to want more officials to ask what Christian teaching says before they vote.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "AUTH.CM": [
-   {
-    "all": [
-     {
-      "slot": "S5b.c/D07k/monarch-review",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to let an independent court overturn an unlawful royal order.",
-    "round": "r3"
-   }
-  ],
-  "AUTH.TEC": [
-   {
-    "all": [
-     {
-      "slot": "G4b.a/Common/1",
-      "codes": [
-       "independent",
-       "joint"
-      ]
-     }
-    ],
-    "note": "A full match needs you to give specialists a part in choosing the methods as well as the goals.",
-    "round": "r3",
-    "strict": true
-   }
-  ],
-  "OUT.10": [
-   {
-    "all": [
-     {
-      "slot": "S6.a/Common/2",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that replacing even a fairly elected government outside the constitution can be justified.",
-    "round": "r3",
-    "strict": true
-   },
-   {
-    "all": [
-     {
-      "slot": "S6.a/Clarify/1",
-      "codes": [
-       "a",
-       "sa"
-      ]
-     }
-    ],
-    "note": "A full match needs you to say that the system you want cannot come about by lawful steps.",
     "round": "r3",
     "strict": true
    }
@@ -8397,6 +7609,22 @@
      "codes": [
       "a",
       "sa"
+     ]
+    }
+   ]
+  ],
+  "OUT.11": [
+   [
+    {
+     "slot": "PH-06/Common/1",
+     "codes": [
+      "restore"
+     ]
+    },
+    {
+     "slot": "PH-06/Clarify/1",
+     "codes": [
+      "restore"
      ]
     }
    ]
@@ -11190,26 +10418,8 @@
   ]
  ],
  "noSide": {
-  "S5b.d.appointments/Common/1": [
-   "other"
-  ],
-  "W2b.c/P87/purposes": [
-   "other"
-  ],
   "S1.a/Clarify/1": [
    "other"
-  ],
-  "G6.c/Common/1": [
-   "other"
-  ],
-  "PH-03/Common/1": [
-   "no_rule"
-  ],
-  "PH-03/Common/2": [
-   "no_rule"
-  ],
-  "PH-03/Clarify/1": [
-   "no_rule"
   ],
   "G1.a/Common/1": [
    "other"
@@ -11223,22 +10433,10 @@
   "G1.b.voice/Common/1": [
    "other"
   ],
-  "BE-10/Common/1": [
-   "other"
-  ],
-  "NEW/unused-power": [
-   "other"
-  ],
   "EC-13/Common/1": [
    "other"
   ],
   "NEW/governor-women": [
-   "other"
-  ],
-  "NEW/sovereignty-shield": [
-   "other"
-  ],
-  "EN-08/D07/main-approach": [
    "other"
   ],
   "EN-08/Clarify/1": [
@@ -11253,22 +10451,7 @@
   "EC-10/D07g/priority": [
    "other"
   ],
-  "G5.a/D07i/regular": [
-   "other"
-  ],
   "EC-10/D07b/main-aim": [
-   "other"
-  ],
-  "S1.b/Clarify/1": [
-   "other"
-  ],
-  "NEW/duty-own-government": [
-   "other"
-  ],
-  "S1.f/Common/1": [
-   "different"
-  ],
-  "G4b.a/Common/1": [
    "other"
   ],
   "EC-20/Common/1": [
@@ -11420,67 +10603,6 @@
     }
    ]
   ],
-  "S1.e/Common/1/Priority": [
-   [
-    {
-     "slot": "S1.e/Common/1",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S1.e/Common/2",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    }
-   ],
-   [
-    {
-     "slot": "S1.e/Common/1",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S1.e/Common/3",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    }
-   ],
-   [
-    {
-     "slot": "S1.e/Common/2",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S1.e/Common/3",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    }
-   ]
-  ],
-  "S4.a/Clarify/1": [
-   [
-    {
-     "slot": "S4.a/Common/1",
-     "codes": [
-      "sufficient",
-      "relevant"
-     ]
-    }
-   ]
-  ],
   "S4.b/Common/1/Detail": [
    [
     {
@@ -11510,56 +10632,6 @@
       "persuasion",
       "privilege",
       "monopoly"
-     ]
-    }
-   ]
-  ],
-  "S6.a/Clarify/1": [
-   [
-    {
-     "slot": "S6.a/Common/1",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S6.a/Common/2",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    }
-   ],
-   [
-    {
-     "slot": "S6.a/Common/1",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S6.a/Common/3",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    }
-   ],
-   [
-    {
-     "slot": "S6.a/Common/2",
-     "codes": [
-      "a",
-      "sa"
-     ]
-    },
-    {
-     "slot": "S6.a/Common/3",
-     "codes": [
-      "a",
-      "sa"
      ]
     }
    ]

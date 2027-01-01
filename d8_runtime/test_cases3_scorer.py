@@ -123,7 +123,7 @@ class Sources(unittest.TestCase):
             self.assertTrue(families and all(any(r['support'] for r in catalog[p].values() if r['family'] == f) for f in families), p)
             self.assertEqual({catalog[p][k]['family'] for k in empty[p]['unsettled']}, families, p)
         one = cases3.score({'S1.a/Common/1': 'denied'})['AUTH.PA']['unsettled']
-        self.assertEqual(one, ['PA.2'])
+        self.assertEqual(one, ['PA.2', 'PA.force'])
 
     def test_radicalism_and_the_radical_right_are_read_from_their_beliefs(self):
         grade = lambda p, a: cases3.score(a)[p]['grade']
@@ -146,7 +146,7 @@ class Sources(unittest.TestCase):
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 785)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 832)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):

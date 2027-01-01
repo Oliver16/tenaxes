@@ -5,6 +5,9 @@ The older checks could give either one a narrow finding at most. Radicalism came
 The Populist radical right asked whether only the native-born may live here, which is stricter than what such parties say.
 Each belief below rests on the sources named beside it. They are the ones the published descriptions cite.
 """
+import json
+from pathlib import Path
+
 from ._model import TABLES
 
 A, D = ('a', 'sa'), ('d', 'sd')
@@ -105,6 +108,64 @@ def score(profile, answers):
     row.update(grade=grade, baseline=grade, policy=policy, missing=left if grade == 'qualified' else [], possible=len(core), observed=len(yes + no),
                eligible=grade in ('full', 'qualified'), publishable=grade == 'full', review=bool(policy or row['conflicts']),
                display='balance' if grade == 'full' else 'position' if yes or no else 'insufficient')
+    return row
+
+
+# profile -> belief -> the defining beliefs added or promoted so that each profile has at least three (defining.json).
+ADDED = json.loads(Path(__file__).with_name('defining.json').read_text(encoding='utf-8'))
+FAMILY = {i: r['family'] for i, r in TABLES['rc3.base'].items()}
+MATCH = ('full', 'qualified')
+
+
+def finish(profile, row, answers):
+    """The last word on a profile: its added defining beliefs, and what an open or an opposed one means."""
+    if profile in RULES:
+        return score(profile, answers)
+    if row.get('kind') != 'profile' or row.get('split') is None:
+        return row
+    if profile == 'AUTH.POP' and row['grade'] == 'scoped' and set(row['split']['support']) >= {'POP.1', 'POP.2', 'POP.3'} and not row['split']['oppose']:
+        row['grade'] = 'full'   # all three defining beliefs; an older check held it at a finding
+    added = ADDED.get(profile, {})
+    if row['grade'] in MATCH and not row['split']['support']:
+        row['grade'] = 'scoped'   # an older route to a qualified match that rests on no defining belief
+    if added:
+        # A promoted belief is no longer a typical one.
+        for part in (row, *row['fields'].values()):
+            part['evidence'] = [e for e in part['evidence'] if e.get('claim') not in added]
+            part['conflicts'] = [c for c in part['conflicts'] if c not in added]
+    for name, belief in added.items():
+        rule = ('Core', belief['claim'], belief['support'], belief['oppose'])
+        value, hits = read(rule, answers)
+        fields = {s: row['fields'].setdefault(TABLES['build.Q'][s]['field'], dict(Core=None, Typical=None, conflicts=[], evidence=[]))
+                  for side in rule[2:4] for line in side for s, _ in line}
+        for sign, slots in zip((1, -1), hits):
+            for slot in sorted(set(slots)):
+                item = dict(claim=name, slot=slot, role='Core', weight=round(1 / len(set(slots)), 4), value=100.0 * sign)
+                row['evidence'].append(item)
+                fields[slot]['evidence'].append(item)
+                if sign < 0:
+                    fields[slot]['conflicts'].append(name)
+            if slots:
+                row['split']['support' if sign > 0 else 'oppose'].append(name)
+        row['possible'] += 1
+        row['observed'] += value is not None
+        if value != 1:
+            row['unsettled'].append(name)
+        if value == -1:
+            row['opposed'].append(name)
+        if hits[1]:
+            row['conflicts'].append(name)
+    for part in (row, *row['fields'].values()):
+        for role in ('Core', 'Typical') if added else ():
+            items = [e for e in part['evidence'] if e['role'] == role]
+            part[role] = round(sum(e['value'] * e['weight'] for e in items) / sum(e['weight'] for e in items), 1) if sum(e['weight'] for e in items) else None
+    # Below a match there is one question: are more defining beliefs supported than opposed? A belief with answers on both
+    # sides counts on neither. An opposed defining belief is never part of a match.
+    if row['grade'] in ('hidden', 'shared') or row['grade'] in MATCH and row['opposed']:
+        both = set(row['split']['support']) & set(row['split']['oppose'])
+        yes, no = ({FAMILY.get(i, i) if i not in added else i for i in row['split'][k] if i not in both} for k in ('support', 'oppose'))
+        row['grade'] = 'shared' if len(yes - no) > len(no) else 'hidden'
+        row['publishable'] = False
     return row
 
 

@@ -97,7 +97,7 @@ def read_rules(path=HERE / 'rules.txt'):
         if mark in '+-=' and now is not None:
             if mark == '=':
                 field, value = text.split(' ', 1)
-                need(field in ('claim', 'role'), f'rules.txt line {number}: unknown change {field}')
+                need(field in ('claim', 'role', 'family'), f'rules.txt line {number}: unknown change {field}')
                 now[field] = value
             else:
                 now['positive' if mark == '+' else 'negative'] = '' if text in ('', '-') else text
@@ -221,7 +221,7 @@ def change_model(model):
         if 'positive' in change:
             texts = [change[s] for s in ('positive', 'negative')]
             sides = dict(positive=grid_text(texts[0]), negative=grid_text(texts[1]), expr=[compile_side(t, asked) for t in texts])
-        extra = {field: change[field] for field in ('claim', 'role') if field in change}
+        extra = {field: change[field] for field in ('claim', 'role', 'family') if field in change}
         if 'new' in change:
             new = change['new']
             need(not any(rule in t for t in tables), f'{rule} already exists')
@@ -314,6 +314,7 @@ def build(out, empty=False):
     else:
         model = change_model(json.loads(raw, object_hook=decode))
         (out / 'model.json').write_text(json.dumps(encode(model), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        (out / 'defining.json').write_text((HERE / 'defining.json').read_text(encoding='utf-8'), encoding='utf-8')
         for name in ('older.py', 'rebuilt.py'):
             (out / name).write_text('# Copied by scripts/cases-3/build_scorer.py. Edit the original there.\n' + (HERE / name).read_text(encoding='utf-8'), encoding='utf-8')
     for path in sorted(source.glob('*.py')):
@@ -355,10 +356,15 @@ def catalog(folder):
             out[profile] = {rule: rules[rule] for rule in [*(r for r in released['rules'].get(profile, {}) if r in rules), *(r for r in rules if r not in released['rules'].get(profile, {}))]}
     rebuilt = importlib.import_module(name + '.rebuilt')
     out.update({profile: rebuilt.rules(profile) for profile in rebuilt.RULES})
+    for profile, added in rebuilt.ADDED.items():
+        for rule, belief in added.items():
+            cites = [] if isinstance(belief['source'], str) else [{**belief['source'], 'extract': True}]
+            out[profile][rule] = {'family': rule, 'claim': belief['claim'], 'role': 'Core', 'quality': 'full', 'tentative': False, 'support': belief['support'],
+                                  'oppose': belief['oppose'], 'cases': [], 'source': 'sourced', 'cites': cites, 'defining': belief['status']}
     marks = beliefs()
     for rules in out.values():
         for rule, row in rules.items():
-            if rule in marks:
+            if rule in marks and 'defining' not in row:
                 row['source'] = marks[rule]['mark']
                 # What the methodology page can cite. `extract`: only selected passages
                 # were read, not the page. `part`: it supports the belief only in part.
