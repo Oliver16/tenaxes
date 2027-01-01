@@ -436,6 +436,10 @@
 @media(max-width:1000px){.d8g .mtiles.seven{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.d8g .mtiles.seven{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .d8g .pcard[open] .why.once{display:none}
+.d8g .pbody .qa{margin:8px 0 0;padding-left:12px;border-left:2px solid #e4e1ee}
+.d8g .tp{font-weight:400;display:grid;gap:2px;margin-top:5px;font-size:13px;line-height:1.4;color:#443e56}
+.d8g .tp b{font-size:13px;color:#17171c}
+.d8g .tp b::before{content:'\2192\00a0'}
 /* page chrome that lives outside the renderer */
 .d8g .wrap{padding-top:44px}
 .d8g .d8g-foot{max-width:1180px;margin:-40px auto 0;padding:0 clamp(16px,4vw,40px) 40px;font-size:12.5px;color:#6d6982}

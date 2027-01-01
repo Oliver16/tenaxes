@@ -1,5 +1,6 @@
 // What only the results page needs for cases-3: one download, loaded by cases-3.ts.
 import { matchCases3 } from '@/app/d8/matching-cases-3'
+export { cardDetails } from '@/app/d8/card-details'
 import { cases3Notes, cutNotes } from '@/app/d8/notes-cases-3'
 import catalogJson from './cases-3-catalog.json'
 import type { Catalog } from './catalogs'
