@@ -75,10 +75,12 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     const primary = packet.sources?.find((x) => x.kind === 'answer')
     const other = packet.sources?.find((x) => x.kind === 'answer' && x.topic !== primary?.topic)
     let answer
-    if (Array.isArray(packet)) {
+    if (packet.essay) {
+      assert.ok(packet.essay.startsWith('Thesis'))
       assert.equal(request.text.format.name, 'plain_questions')
       answer = {
-        questions: packet
+        headline: 'A specific headline',
+        questions: packet.questions
           .map((q) => ({
             id: q.id,
             why: 'A situation for ' + q.id + '.',
@@ -94,15 +96,14 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
         title: 'Revised',
         reading:
           packet.finding.section === 'philosophy'
-            ? [packet.reply, 'Scope', 'Freedom', 'Human nature', 'Purpose', 'Limit']
+            ? [packet.reply, 'Freedom', 'Human nature', 'Purpose', 'Limit']
             : packet.reply,
         ...(bad ? { id: 'unrelated' } : {}),
       }
     } else {
       const make = (i) => ({
         title: 'Finding ' + i,
-        reading:
-          i === 1 ? ['Thesis', 'Scope', 'Freedom', 'Human nature', 'Purpose', 'Limit'] : 'Original ' + i,
+        reading: i === 1 ? ['Thesis', 'Freedom', 'Human nature', 'Purpose', 'Limit'] : 'Original ' + i,
         support:
           i === 1
             ? [...new Set([primary.id, other.id, ...packet.moralEvidence.slice(0, 8).map((x) => x.id)])]
@@ -165,20 +166,12 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal((await call('POST', { ...second, revision: 2 })).status, 200)
   assert.equal(calls, 6)
   const [original, updated] = state.history
+  assert.equal(original.findings[0].title, 'A specific headline')
   assert.equal(original.findings.length, 6)
-  assert.equal(original.findings[0].reading, 'Thesis\n\nScope\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
-  assert.equal(
-    updated.findings[0].reading,
-    'Context one\n\nScope\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit',
-  )
+  assert.equal(original.findings[0].reading, 'Thesis\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
+  assert.equal(updated.findings[0].reading, 'Context one\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
   for (const report of [original, updated]) {
-    const [essay, next] = report.findings
-    assert.deepEqual(
-      essay.passages.map((p) => p.text),
-      essay.reading.split('\n\n'),
-    )
-    assert.equal(essay.passages[3].heading, 'A view of human nature')
-    assert.equal(next.passages, undefined)
+    assert.equal(report.findings[0].passages, undefined)
   }
   assert.equal(updated.findings[2].reading, 'Context two')
   assert.equal(new Set(original.findings.map((f) => f.id)).size, 6)
@@ -228,7 +221,7 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   const packet = prepare(result, undefined, {})
   const essay = {
     title: 'Test',
-    reading: ['Claim', 'Scope', 'Limits', 'Application', 'Purpose', 'Boundary'],
+    reading: ['Claim', 'Limits', 'Application', 'Purpose', 'Boundary'],
     question: null,
     support: [],
     counter: [],
@@ -248,12 +241,15 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   essay.support = moral.slice(0, 2)
   assert.throws(run, /Narrow synthesis/)
   essay.support.push(...other.slice(0, 2))
-  assert.equal(run().findings[0].reading.split('\n\n').length, 6)
+  assert.equal(run().findings[0].reading.split('\n\n').length, 5)
+  essay.reading.push('Sixth')
+  assert.throws(run)
+  essay.reading.splice(4)
+  essay.reading[0] = 'One\n\nthought'
+  assert.equal(run().findings[0].reading.split('\n\n')[0], 'One thought')
   const last = essay.reading.pop()
   assert.throws(run)
   essay.reading.push(last)
-  essay.reading[0] = 'One\n\nthought'
-  assert.equal(run().findings[0].passages[0].text, 'One thought')
   raw.philosophy.push(essay)
   assert.throws(run)
   raw.philosophy.pop()

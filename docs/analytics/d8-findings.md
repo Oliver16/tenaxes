@@ -2,18 +2,13 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
-See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v5-sample.json) and [the earlier paired example](deep-dive-sample.json).
+See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v6-sample.json) and [the earlier paired example](deep-dive-sample.json).
 
-## Writing rubric for deep-dive-5
+## Writing rubric for deep-dive-6
 
-Write one argument about the person's moral priorities and how those priorities play out in public life. Use six connected paragraphs, usually 50–85 words each when the evidence warrants it. A political label, a collection of matching answers or a moral score cannot substitute for an explanation.
+Write one argument in four or five paragraphs under a title that makes a specific claim. Open with a choice that reveals a moral principle. Use the next paragraphs to test how that principle shapes freedom, legitimate authority and the shared purpose of society. Connect assumptions about human judgment to the discretion given to officials who can make the same mistakes. Weave these ideas together wherever evidence allows. A paragraph should depend on the one before it.
 
-1. **Whose claims matter?** Lead with a concrete choice about what people owe each other. Compare stated values with the choice. Distinguish a personal commitment from a rule the person believes everyone must follow. Preserve conditional wording. Choosing an administrator for a hypothetical program does not establish support for that program.
-2. **What freedom protects.** Test a personal or civil liberty against a limit the person accepts. Distinguish disapproval from prohibition.
-3. **When authority is legitimate.** Separate a right to rule, obedience to particular laws and confidence in officials. Explain who can challenge power.
-4. **A view of human nature.** Prefer explicit answers about judgment, cooperation and capacity for change. Test them against institutional choices and consider other explanations.
-5. **What society is for.** Connect a material choice with a social or cultural one to explore what people should achieve together and what remains a private responsibility.
-6. **The hardest test.** Use the strongest counterexample to distinguish rival explanations in a specific case. Mark hypothetical cases clearly and leave genuine uncertainty open.
+Return to the opening case at the end. Use the strongest relevant exception to narrow the thesis. Explain what the evidence establishes and where it stops. Keep unrelated tensions in other findings. Leave hypothetical predictions out of the essay and put any clarifying question in the follow-up field.
 
 These are prompts for interpretation, never a diagnosis or a fixed moral typology. The same answers can sustain different explanations. The model should make uncertainty explicit and use fewer words when evidence is thin.
 
@@ -40,7 +35,7 @@ Show evidence coverage separately. A skipped item, a recorded “Not sure”, a 
 
 1. Show an owner-only preview of the categories being sent. Explain that positions may reveal political opinions and identify OpenAI as processor. Obtain explicit opt-in on the private results page. No automatic reports on submit, comparison, admin view or link access.
 2. Verify result ownership on the server. Reconstruct the correct edition, route, presentation and carries. Use the existing scorer and display rules as the authority. Traverse the whole genome locally. Minimize the provider input to vetted evidence, including contrary evidence where available. Strip identifiers, links, timestamps, exact order, raw answer maps and free text.
-3. Reuse the legacy OpenAI provider's Responses API transport, strict schema, cancellation, usage limits and store=false setting with a D8-specific adapter. Select evidence locally, then request the five grouped readings and linked optional questions. A bounded second OpenAI request edits only prompt wording and setup using the linked readings. Keep the original questions if that edit fails validation or times out. For each changed nonblank reply, send only the baseline finding, its sources, the question and the current reply. Keep all unrelated readings identical. Clearing a reply restores its initial finding locally. Bind every reference to the current evidence packet. Never let the model change scores, fill gaps or alter survey content.
+3. Reuse the legacy OpenAI provider's Responses API transport, strict schema, cancellation, usage limits and store=false setting with a D8-specific adapter. Select evidence locally, then request the five grouped readings and linked optional questions. A bounded second OpenAI request writes the essay headline from the completed text and edits prompt wording and setup using the linked readings. Keep the original title and questions if that edit fails validation or times out. For each changed nonblank reply, send only the baseline finding, its sources, the question and the current reply. Keep all unrelated readings identical. Clearing a reply restores its initial finding locally. Bind every reference to the current evidence packet. Never let the model change scores, fill gaps or alter survey content.
 4. Render readable source labels and the actual selected positions locally. Let the reader open both sides of a tension. Clarification is optional and affects only the interpretation. Permit declining, deleting or retrying without losing a prior accepted report. Block concurrent duplicate billing. Invalidate on answer, edition, presentation, rubric or model change.
 5. Keep outputs private and separate from the administrative dashboard. Log status, duration, usage and version only. Before persisting reports, implement owner-only access, deletion on result deletion and a clear retention policy.
 
