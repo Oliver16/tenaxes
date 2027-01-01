@@ -10,4 +10,8 @@ Within one Python process calls are serialized because the reference code tempor
 
 The reproducible builder scripts/package-d8.py projects functions and model tables from the locked source tree. Run it from the repo root on Python 3.12 only when rebuilding. The emitted modules use relative imports in place of research module search paths. The loader restores sets, tuples and integer keys from plain JSON. Do not edit generated rules directly. Run python -m unittest d8_runtime.test_runtime and the full frozen panel parity check after rebuilding.
 
+## The cases-3 scorer
+
+`_cases3/` is a second copy of the scorer, generated from `_frozen/` by scripts/build-d8-cases3-scorer.py and scripts/cases-3/scorer-delta.json. Change the delta and rebuild. Never edit `_cases3/` or `_frozen/` by hand. The delta is empty today, so both give the same results. No selectable edition uses `_cases3/` yet.
+
 Run python -m unittest d8_runtime.test_freeze after any change. It compares 882 scored answer sets across the released editions with recorded fingerprints. See src/lib/d8/freeze/README.md.
