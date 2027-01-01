@@ -40,14 +40,16 @@ export type Tables = {
   gates: Record<string, Gate[][]>
   incompatible: Pair[]
   /** The published beliefs, so that a card can name the one that is still open and the question that would settle it. */
-  rules?: Record<string, Record<string, { claim?: string; family?: string; role?: string; support: [slot: string, codes: string[]][][] }>>
+  rules?: Record<string, Record<string, { claim?: string; family?: string; role?: string; kind?: string; support: [slot: string, codes: string[]][][] }>>
   mixes: [a: string, b: string, note: string][]
+  /** How a full match is decided (scripts/cases-3/settings.json). Only the first value asks for every defining belief. */
+  mode?: 'minimum-three-defining' | 'by-kind' | 'irreducible-plus-evidence'
 }
-type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; rests?: string[]; unsettled?: string[]; evidence?: { slot?: string; role?: string; value?: number }[] }
+type Match = { kind?: string; grade?: string; policy?: string; baseline?: string; conflict?: Conflict; rests?: string[]; unsettled?: string[]; against?: string[]; evidence?: { claim?: string; slot?: string; role?: string; value?: number }[] }
 export type Against = { kind: 'conflict' | 'pair' | 'mix'; id: string; name: string; why: string; question: string }
 export type Conflict = {
   /** The first thing found. A limited profile that also disagrees with another keeps its limit here and names the other in `with`. */
-  kind: 'block' | 'limit' | 'confirm' | 'unanswered' | 'unsettled' | 'mix' | 'pair' | 'conflict'
+  kind: 'block' | 'limit' | 'confirm' | 'unanswered' | 'unsettled' | 'against' | 'few' | 'mix' | 'pair' | 'conflict'
   /** The person's answers this rests on, or the questions still open. */
   slots: string[]
   /** The other profiles, what each pair disagrees about and the question that settles it. */
@@ -61,7 +63,7 @@ const list = (names: string[]) => names.length < 2 ? names.join('') : `${names.s
 const plain = (name: string) => name.replace(/ \([A-Z]{2}\)$/, '')
 
 export function reconcile(given: Answers, rows: Record<string, unknown>, tables: Tables, rule: PairRule = PAIR_RULE): Record<string, unknown> {
-  const out = { ...rows }, answers = { ...given }
+  const out = { ...rows }, answers = { ...given }, strictly = !tables.mode || tables.mode === 'minimum-three-defining', counted = tables.mode === 'irreducible-plus-evidence'
   const at = (id: string) => out[id] as Match | undefined
   const holds = ({ slot, codes }: Row) => ([answers[slot]].flat() as Answer[]).some(v => codes.includes(String(v)))
   const met = (rules: Rule[] | undefined) => (rules ?? []).filter(rule => rule.all.every(holds))
@@ -90,15 +92,17 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   for (const id of Object.keys(rows)) {
     const grade = at(id)?.grade
     if (!shown(grade) && grade !== 'scoped' && !(grade === 'shared' && tables.findings.includes(id))) continue
-    const against = met(tables.blocks[id])
-    if (against.length) {
-      mark(id, { kind: 'block', slots: slotsOf(against) }, `${against.length > 1 ? 'Some of your answers rule' : 'One of your answers rules'} out a match. ${notes(against)}`, tables.findings.includes(id) ? 'hidden' : 'shared')
+    const stops = met(tables.blocks[id])
+    if (stops.length) {
+      mark(id, { kind: 'block', slots: slotsOf(stops) }, `${stops.length > 1 ? 'Some of your answers rule' : 'One of your answers rules'} out a match. ${notes(stops)}`, tables.findings.includes(id) ? 'hidden' : 'shared')
       continue
     }
     if (!shown(grade)) continue
-    const missing = (tables.confirm[id] ?? []).filter(need => !need.all.every(holds) && !neverAsked(need))
-    const contrary = missing.filter(need => need.all.some(row => !holds(row) && another(row)))
-    const ruledOut = contrary.filter(need => !need.strict)
+    const needed = tables.mode === 'by-kind' ? [] : (tables.confirm[id] ?? []).filter(need => !need.all.every(holds) && !neverAsked(need))
+    const contrary = needed.filter(need => need.all.some(row => !holds(row) && another(row)))
+    // Unless every belief is required, these answers are evidence: one that is open costs nothing, and a different one leaves a qualified match.
+    const missing = strictly ? needed : contrary
+    const ruledOut = strictly ? contrary.filter(need => !need.strict) : []
     if (ruledOut.length) {
       mark(id, { kind: 'confirm', slots: slotsOf(ruledOut) }, `${ruledOut.length > 1 ? 'Some of your answers go' : 'One of your answers goes'} against a belief this view turns on. ${notes(ruledOut)}`, 'shared')
       continue
@@ -111,6 +115,13 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
     }
     if (contrary.length) {
       mark(id, { kind: 'confirm', slots: slotsOf(contrary) }, notes(contrary), 'qualified')
+      continue
+    }
+    const against = counted ? at(id)?.against ?? [] : []
+    if (against.length) {
+      const names = against.map(claim => `“${(tables.rules?.[id]?.[claim]?.claim ?? '').replace(/\.$/, '')}”`)
+      mark(id, { kind: 'against', slots: [...new Set((at(id)?.evidence ?? []).filter(e => e.claim && against.includes(e.claim) && (e.value ?? 0) < 0).map(e => e.slot!))] },
+        `You disagree with ${against.length > 1 ? 'beliefs' : 'a belief'} that most holders share: ${list(names)}. So this match is qualified.`, 'qualified')
       continue
     }
     // Questions still open wait until the pairs are compared, so leaving one open never takes a profile out of a conflict.
@@ -148,6 +159,11 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   const grades = Object.fromEntries(Object.keys(out).map(id => [id, tables.findings.includes(id) ? undefined : at(id)?.grade]))
   const moves = (x: string, y: string) => grades[y] === 'full' || rule === 'any' || rule === 'both' && grades[x] === 'qualified'
   const support = (id: string) => [...new Set((at(id)?.evidence ?? []).filter(e => e.role === 'Core' && (e.value ?? 0) > 0 && e.slot && e.slot in answers).map(e => e.slot!))]
+  const usual = (id: string) => (at(id)?.evidence ?? []).filter(e => e.claim && tables.rules?.[id]?.[e.claim]?.kind === 'application' && (e.value ?? 0) > 0 && e.slot && e.slot in answers).map(e => e.slot!)
+  /** Every question whose answers could count toward the three. */
+  const bearing = (id: string) => new Set([...Object.values(tables.rules?.[id] ?? {}).filter(r => r.role === 'Core' || r.kind === 'application').flatMap(r => r.support.flat().map(([slot]) => slot)),
+    ...[...(tables.confirm[id] ?? []).flatMap(need => need.all), ...(tables.deciding[id] ?? []).flat()].map(row => row.slot)])
+  const resting = (id: string) => [...new Set([...support(id), ...(strictly ? [] : usual(id)), ...[...(tables.confirm[id] ?? []).flatMap(need => need.all), ...(tables.deciding[id] ?? []).flat()].filter(holds).map(row => row.slot)])]
   const facing = new Map<string, { clash: Against[]; beside: Against[] }>()
   for (const [a, b, why, questions] of tables.incompatible) {
     if (!shown(grades[a]) || !shown(grades[b])) continue
@@ -183,8 +199,12 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   // 6. What a match rests on: the answers that support its defining beliefs, and those it was required to have.
   for (const id of Object.keys(out)) {
     if (!shown(at(id)?.grade)) continue
-    const required = [...(tables.confirm[id] ?? []).flatMap(need => need.all), ...(tables.deciding[id] ?? []).flat()].filter(holds).map(row => row.slot)
-    out[id] = { ...at(id)!, rests: [...new Set([...support(id), ...required])] }
+    out[id] = { ...at(id)!, rests: resting(id) }
+    // With fewer beliefs required, a full match must rest on three separate answers.
+    const few = at(id)!.rests!.length, asked = bearing(id).size
+    if (counted && at(id)!.grade === 'full' && few < 3) mark(id, { kind: 'few', slots: at(id)!.rests! }, asked < 3
+      ? `The survey asks only ${asked === 1 ? 'one question' : 'two questions'} about this view so far. A full match needs answers to three, so this is as far as it can go.`
+      : `Only ${few === 1 ? 'one of your answers supports' : 'two of your answers support'} this view. A full match needs three.`, 'qualified')
   }
   return out
 }

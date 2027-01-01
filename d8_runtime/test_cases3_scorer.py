@@ -106,6 +106,32 @@ class Sources(unittest.TestCase):
         done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/build_scorer.py'), '--check'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
 
+    def test_a_usual_case_is_not_required_in_the_other_two_modes(self):
+        from d8_runtime._cases3 import export89, rebuilt
+        default = rebuilt.MODE
+        self.assertEqual(default, 'irreducible-plus-evidence')
+        restraint = {'W2b.a/Common/1': 'sd', 'W2b.c/P87/purposes': 'never', 'W2b.c/D07e/threshold': 'sa', 'W2b.a/Common/2': 'sd', 'W2a.b/Common/1': 'no_commitment', 'W2b.a/Cases/1': 'd'}
+
+        def grades(answers):
+            rows = []
+            for rebuilt.MODE in rebuilt.MODES:
+                row = export89.evaluate89(answers)['AUTH.RES']
+                rows.append((row['grade'], row['unsettled'], row.get('against', [])))
+            return rows
+        try:
+            self.assertEqual(grades(restraint), [('full', [], [])] * 3)
+            # Striking first is a case. It takes the match away when every belief is required, and is only named otherwise.
+            strict, *others = grades({**restraint, 'W2b.a/Common/2': 'a'})
+            self.assertIn(strict[0], ('shared', 'hidden'))
+            self.assertEqual(others, [('full', [], ['RES.2'])] * 2)
+            strict, *others = grades({k: v for k, v in restraint.items() if k != 'W2b.a/Common/2'})
+            self.assertEqual((strict[1], others), (['RES.2'], [('full', [], [])] * 2))
+            # The purposes of force are not a case. Rejecting them takes the match away in every mode.
+            for grade, *_ in grades({**restraint, 'W2b.c/P87/purposes': 'wide'} if 'wide' in BANK['W2b.c/P87/purposes']['ids'] else {**restraint, 'W2b.c/D07e/threshold': 'sd'}):
+                self.assertIn(grade, ('shared', 'hidden'))
+        finally:
+            rebuilt.MODE = default
+
     def test_the_written_rules_are_what_the_scorer_runs(self):
         done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/profile_rules.py'), '--check'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
@@ -130,7 +156,7 @@ class Sources(unittest.TestCase):
             self.assertTrue(families and all(any(r['support'] for r in catalog[p].values() if r['family'] == f) for f in families), p)
             self.assertEqual({catalog[p][k]['family'] for k in empty[p]['unsettled']}, families, p)
         one = cases3.score({'S1.a/Common/1': 'denied'})['AUTH.PA']['unsettled']
-        self.assertEqual(one, ['PA.2', 'PA.force'])
+        self.assertEqual(one, ['PA.2'])   # what a government may do is a usual case here, and not required
 
     def test_radicalism_and_the_radical_right_are_read_from_their_beliefs(self):
         grade = lambda p, a: cases3.score(a)[p]['grade']

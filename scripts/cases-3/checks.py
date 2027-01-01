@@ -181,8 +181,12 @@ PATCHES = [
     ('export89.py', " return {p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}",
      " out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}\n"
      " # Every profile's defining beliefs are checked once more, with those of defining.json.\n"
-     " out={p:rebuilt.finish(p,z,a) for p,z in out.items()}\n"
-     " return out", 'blind test, review C1d', 'It was capped at a narrow finding.'),
+     " out={p:rebuilt.finish(p,rebuilt.lenient(p,z,dict(a),evaluate_one),a) for p,z in out.items()}\n"
+     " return out\n"
+     "def evaluate_one(p,given):\n"
+     " a=Answers(given)\n"
+     " b=r.index({k:v for k,v in a.old.items() if k in r.by})\n"
+     " return adjust(p,a,revise(p,evaluate(p,a,b)[0],proposals(a)))", 'blind test, review C1d', 'It was capped at a narrow finding.'),
 
     # ---- Text that was stored with the wrong character set.
 

@@ -6,6 +6,7 @@ The Populist radical right asked whether only the native-born may live here, whi
 Each belief below rests on the sources named beside it. They are the ones the published descriptions cite.
 """
 import json
+import os
 from pathlib import Path
 
 from ._model import TABLES
@@ -104,7 +105,7 @@ def score(profile, answers):
     if not no and len(left) < 2 and len(yes) > 1:
         grade = 'qualified' if left else 'full'
     policy = ''   # the matching step names the open belief
-    row['unsettled'] = [k for k in core if core[k] != 1]
+    row['unsettled'], row['opposed'] = [k for k in core if core[k] != 1], [k for k in core if core[k] == -1]
     row.update(grade=grade, baseline=grade, policy=policy, missing=left if grade == 'qualified' else [], possible=len(core), observed=len(yes + no),
                eligible=grade in ('full', 'qualified'), publishable=grade == 'full', review=bool(policy or row['conflicts']),
                display='balance' if grade == 'full' else 'position' if yes or no else 'insufficient')
@@ -116,11 +117,60 @@ ADDED = json.loads(Path(__file__).with_name('defining.json').read_text(encoding=
 FAMILY = {i: r['family'] for i, r in TABLES['rc3.base'].items()}
 MATCH = ('full', 'qualified')
 
+# Which defining beliefs a full match must have (settings.json). A belief is `irreducible` when nobody who rejects it holds the
+# view, and an `application` when it is a case or a consequence that a holder may still judge otherwise (belief-kinds.json).
+MODES = ('minimum-three-defining', 'by-kind', 'irreducible-plus-evidence')
+# A run that compares them can name another one in CASES3_MODE. The matching step on the page reads the same name.
+MODE = os.environ.get('CASES3_MODE') or json.loads(Path(__file__).with_name('settings.json').read_text(encoding='utf-8'))['defining']
+if MODE not in MODES:
+    raise ValueError(f'Unknown CASES3_MODE: {MODE}')
+KINDS = {name: row['kind'] for name, row in json.loads(Path(__file__).with_name('belief-kinds.json').read_text(encoding='utf-8')).items()}
+# Rules on one belief count once. One irreducible rule makes the belief irreducible.
+FIRM = {FAMILY.get(name, name) for name, kind in KINDS.items() if kind == 'irreducible'}
+
+
+def usual(name):
+    """A belief that the present mode does not require."""
+    return MODE != MODES[0] and name in KINDS and FAMILY.get(name, name) not in FIRM
+
+
+def spare(row):
+    """The answers against a usual belief that say nothing about a required one."""
+    against, firm = (({e['slot'] for e in row.get('evidence', []) if e['role'] == 'Core' and usual(e.get('claim')) == side and (e['value'] < 0 or not side)}) for side in (True, False))
+    return against - firm
+
+
+def lenient(profile, row, given, again):
+    """An opposed usual belief does not take a match away. Ask the older checks again without the answers against it."""
+    if MODE == MODES[0] or profile in RULES or row.get('kind') != 'profile' or row['grade'] in MATCH or not (out := spare(row)):
+        return row
+    other = again(profile, {k: v for k, v in given.items() if k not in out})
+    return {**row, 'grade': other['grade'], 'policy': other.get('policy', '')} if other['grade'] in MATCH else row
+
+
+def demote(row):
+    """Usual beliefs count as common ones. Those opposed are named, for the mode that holds them against a full match."""
+    row['against'] = [k for k in row.get('opposed', []) if usual(k)]
+    for key in ('unsettled', 'opposed'):
+        row[key] = [k for k in row.get(key, []) if not usual(k)]
+    row['split'] = {k: [x for x in v if not usual(x)] for k, v in row['split'].items()}
+    for part in (row, *row['fields'].values()):
+        for e in part['evidence']:
+            if e['role'] == 'Core' and usual(e.get('claim')):
+                e['role'], e['usual'] = 'Typical', True
+
 
 def finish(profile, row, answers):
     """The last word on a profile: its added defining beliefs, and what an open or an opposed one means."""
     if profile in RULES:
-        return score(profile, answers)
+        row = score(profile, answers)
+        if MODE != MODES[0]:
+            backed = len(row['split']['support'])   # one supported belief alone is no match, as above
+            demote(row)
+            firm = len(row['split']['support'])
+            row['grade'] = ('hidden' if not firm else 'shared') if row['opposed'] else row['grade'] if not firm else 'full' if not row['unsettled'] else 'qualified' if backed > 1 else 'shared'
+            row['publishable'] = row['grade'] == 'full'
+        return row
     if row.get('kind') != 'profile' or row.get('split') is None:
         return row
     if profile == 'AUTH.POP' and row['grade'] == 'scoped' and set(row['split']['support']) >= {'POP.1', 'POP.2', 'POP.3'} and not row['split']['oppose']:
@@ -159,6 +209,10 @@ def finish(profile, row, answers):
         for role in ('Core', 'Typical') if added else ():
             items = [e for e in part['evidence'] if e['role'] == role]
             part[role] = round(sum(e['value'] * e['weight'] for e in items) / sum(e['weight'] for e in items), 1) if sum(e['weight'] for e in items) else None
+    if MODE != MODES[0]:
+        demote(row)
+        if row['grade'] in MATCH and not row['split']['support']:
+            row['grade'] = 'scoped'
     # Below a match there is one question: are more defining beliefs supported than opposed? A belief with answers on both
     # sides counts on neither. An opposed defining belief is never part of a match.
     if row['grade'] in ('hidden', 'shared') or row['grade'] in MATCH and row['opposed']:

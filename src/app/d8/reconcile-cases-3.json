@@ -36,6 +36,20 @@
      }
     ],
     "note": "You would let a court overturn a monarch’s order that breaks the country’s basic law."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "a king or queen to have the final say in government",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.AUTH": [
@@ -49,6 +63,26 @@
      }
     ],
     "note": "In the system you have in mind, other parties could win and replace the party in power."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     },
+     {
+      "slot": "S1.a/Common/1",
+      "codes": [
+       "denied"
+      ]
+     }
+    ],
+    "note": "You say no government has a right to rule, and you want a society without one.",
+    "source": "a strong, continuous government serves the public better",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.CD": [
@@ -134,6 +168,20 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "public help when those cannot cope",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.CIV": [
@@ -348,6 +396,20 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "a limited government that protects people and property",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.CM": [
@@ -362,6 +424,20 @@
      }
     ],
     "note": "You disagreed that the top leader should have to obey the law and that another body should be able to enforce it."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "a king or queen as head of state, with powers set and limited by law",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.CON": [
@@ -703,6 +779,20 @@
      }
     ],
     "note": "You say a president must obey when the highest court rules against an order."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "puts the nation above every other loyalty and wants people actively involved in remaking the country",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.HUM": [
@@ -786,6 +876,34 @@
      }
     ],
     "note": "You would let government stop adults from taking risks, just to protect them."
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/farm-land",
+      "codes": [
+       "full"
+      ]
+     }
+    ],
+    "note": "You say land belongs outright to whoever first worked it.",
+    "source": "Someone who claims land or other resources may therefore owe payment to everyone else",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/Common/2",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say a person can simply claim land that no one owns.",
+    "source": "Someone who claims land or other resources may therefore owe payment to everyone else",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.MIN": [
@@ -891,6 +1009,20 @@
      }
     ],
     "note": "You say immorality is reason enough by itself to ban something."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "Police, courts and national defense are its proper work",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.MOR": [
@@ -915,6 +1047,20 @@
      }
     ],
     "note": "You say that immorality is not enough on its own for a ban.",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "the law may forbid something because it is morally wrong",
+    "for": "pair",
     "round": "r3"
    }
   ],
@@ -965,6 +1111,26 @@
      }
     ],
     "note": "You say government should not be allowed to force people to do things or to pay for things."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     },
+     {
+      "slot": "S1.a/Common/1",
+      "codes": [
+       "denied"
+      ]
+     }
+    ],
+    "note": "You say no government has a right to rule, and you want a society without one.",
+    "source": "want a single party to hold all the offices that matter",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.PA": [
@@ -1093,6 +1259,20 @@
      }
     ],
     "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "government may sometimes stop adults from harming themselves",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.POP": [
@@ -1106,6 +1286,21 @@
      }
     ],
     "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
+   },
+   {
+    "all": [
+     {
+      "slot": "G4a.a/D07e/authority",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say specialists should be able to overrule voters in some areas.",
+    "source": "the people share a common will and that government should carry it out",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.RAC": [
@@ -1227,6 +1422,20 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "voters to choose lawmakers in fair elections and the winners to govern",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.REP": [
@@ -1655,6 +1864,34 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "want government to secure conditions such as education, health care and a chance to earn a decent living",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "want government to secure conditions such as education, health care",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "AUTH.SOV": [
@@ -1705,6 +1942,20 @@
      }
     ],
     "note": "You say that government should not force people to do anything."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "have government rest on divine authority",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "CULT.01": [
@@ -1729,6 +1980,20 @@
      }
     ],
     "note": "You would most like people to change the system by breaking with the constitution."
+   },
+   {
+    "all": [
+     {
+      "slot": "PH-04/Common/2",
+      "codes": [
+       "replace"
+      ]
+     }
+    ],
+    "note": "You would replace the country’s economic system.",
+    "source": "prefer careful repair to sweeping change",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "CULT.02": [
@@ -1874,6 +2139,20 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "individual liberty, constitutional government and a market economy",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "CULT.03": [
@@ -1937,6 +2216,34 @@
      }
     ],
     "note": "You would most like people to change the system by breaking with the constitution."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "support public services and social reform",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "support public services and social reform",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "CULT.05": [
@@ -2256,6 +2563,36 @@
      }
     ],
     "note": "In the long run you would replace the economic system."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-22/Common/1",
+      "codes": [
+       "alternative",
+       "none_needed"
+      ]
+     }
+    ],
+    "note": "You want most people not to depend on a paycheck from an employer.",
+    "source": "most other people work for pay",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/D07b/ownership-income",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You say people should not earn income just from owning something.",
+    "source": "Owners keep the profits",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.03": [
@@ -2385,6 +2722,48 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "an elected government reduces inequality and protects people from hardship",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "progressive taxes, public services, firm business rules",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-13/Common/1",
+      "codes": [
+       "harm"
+      ]
+     }
+    ],
+    "note": "You would limit business rules to contracts, fraud and harm to others.",
+    "source": "firm business rules",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.04": [
@@ -2494,6 +2873,48 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "keep free elections and the right to organize afterward",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "broad public services",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "social ownership to replace investor ownership",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.05": [
@@ -2521,6 +2942,49 @@
      }
     ],
     "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "the profits would go to workers or society instead of private investors",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-16/Common/1/Other",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to make people pay taxes.",
+    "source": "the public owning firms and taking the profits",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-08/Repair/main-endpoint-mechanism",
+      "codes": [
+       "association"
+      ]
+     }
+    ],
+    "note": "You want producers and communities to agree on what gets made, in place of a market.",
+    "source": "buying and selling stay free",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.06": [
@@ -2603,6 +3067,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "without classes, private ownership of productive property",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.07": [
@@ -2685,6 +3163,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "owners profit from work that workers are not paid for",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.08": [
@@ -2854,6 +3346,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "a workers’ state that owns and plans the economy",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.09": [
@@ -2983,6 +3489,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "goods held in common",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.11": [
@@ -3086,6 +3606,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "Each person’s reward would depend on the work they do",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.12": [
@@ -3189,6 +3723,20 @@
      }
     ],
     "note": "You would give the head of state the final word, which no court or legislature could overrule."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "oppose rent, interest and profit earned only from owning something",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.13": [
@@ -3392,6 +3940,20 @@
      }
     ],
     "note": "You would support a workers’ government taking power to change the economy, without competing parties."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "private investors removed",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.16": [
@@ -3432,6 +3994,20 @@
      }
     ],
     "note": "In the long run you would replace the economic system."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "a strong legal framework that the government sets and enforces",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "ECON.17": [
@@ -3566,6 +4142,20 @@
      }
     ],
     "note": "You say a movement that changed the system should not have to face an election."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "an active government that helps everyone take part",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "OUT.02": [
@@ -3617,6 +4207,35 @@
      }
     ],
     "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-04/Common/1",
+      "codes": [
+       "3"
+      ]
+     }
+    ],
+    "note": "You say owners who do not work at a company have a fair claim to its profit.",
+    "source": "social ownership to replace capitalism",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-16/Common/1/Other",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to make people pay taxes.",
+    "source": "major industries owned and planned democratically",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "OUT.04": [
@@ -3677,6 +4296,20 @@
      }
     ],
     "note": "You would allow government no more than protecting people from force and fraud and settling disputes."
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "you want government to encourage a shared moral order and marriage",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "SOC.03": [
@@ -3723,6 +4356,21 @@
      }
     ],
     "note": "You would give specialists the final say on the country’s goals when they disagree with voters and elected officials."
+   },
+   {
+    "all": [
+     {
+      "slot": "G4a.a/D07e/authority",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     }
+    ],
+    "note": "You say specialists should be able to overrule voters in some areas.",
+    "source": "a corrupt elite has betrayed ordinary people",
+    "for": "pair",
+    "round": "r3"
    }
   ],
   "SOC.04": [
@@ -3823,6 +4471,34 @@
    {
     "all": [
      {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "want government to widen opportunity",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "S1.f/Common/1",
+      "codes": [
+       "exceptions"
+      ]
+     }
+    ],
+    "note": "You would limit government to protection and a few basics, such as roads.",
+    "source": "They favor public services, rules on business",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
       "slot": "C4a.b/Common/1",
       "codes": [
        "d",
@@ -3859,6 +4535,127 @@
     "note": "The society you ultimately want has no government.",
     "round": "r3"
    }
+  ],
+  "AUTH.PER": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "one leader makes the major decisions and picks the top officials",
+    "for": "pair",
+    "round": "r3"
+   }
+  ],
+  "CULT.04": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "independent nations that protect their own culture, borders and traditions",
+    "for": "pair",
+    "round": "r3"
+   }
+  ],
+  "ECON.15": [
+   {
+    "all": [
+     {
+      "slot": "S1.c/D08/state",
+      "codes": [
+       "no"
+      ]
+     }
+    ],
+    "note": "The society you ultimately want has no government.",
+    "source": "collect most of its rental value as a tax",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-16/Common/1/Other",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You say government should not be allowed to make people pay taxes.",
+    "source": "collect most of its rental value as a tax",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/farm-land",
+      "codes": [
+       "full"
+      ]
+     }
+    ],
+    "note": "You say land belongs outright to whoever first worked it.",
+    "source": "the value of land belongs to the whole community",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-06/Common/2",
+      "codes": [
+       "none"
+      ]
+     }
+    ],
+    "note": "You say a person can simply claim land that no one owns.",
+    "source": "the value of land belongs to the whole community",
+    "for": "pair",
+    "round": "r3"
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-01/Common/1",
+      "codes": [
+       "ban"
+      ]
+     }
+    ],
+    "note": "You would ban businesses owned by outside investors.",
+    "source": "leave land in private hands and lower or end taxes on work and buildings",
+    "for": "pair",
+    "round": "r3"
+   }
+  ],
+  "OUT.07": [
+   {
+    "all": [
+     {
+      "slot": "EC-01/Common/1",
+      "codes": [
+       "ban"
+      ]
+     }
+    ],
+    "note": "You would ban businesses owned by outside investors.",
+    "source": "clear property rights, trade and lawsuits over damage",
+    "for": "pair",
+    "round": "r3"
+   }
   ]
  },
  "limits": {
@@ -3873,17 +4670,6 @@
      }
     ],
     "note": "You want a society without classes."
-   },
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
    },
    {
     "all": [
@@ -3922,17 +4708,6 @@
    }
   ],
   "AUTH.CD": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -4088,17 +4863,6 @@
    {
     "all": [
      {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
-   {
-    "all": [
-     {
       "slot": "S5a.e/Common/1",
       "codes": [
        "monopoly"
@@ -4198,17 +4962,6 @@
      }
     ],
     "note": "You want a society without classes."
-   },
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
    }
   ],
   "AUTH.CON": [
@@ -4260,17 +5013,6 @@
      }
     ],
     "note": "You want a society without classes."
-   },
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
    },
    {
     "all": [
@@ -4366,31 +5108,7 @@
     "note": "You say a country’s right to run itself rules out invading, even to stop mass killing."
    }
   ],
-  "AUTH.LL": [
-   {
-    "all": [
-     {
-      "slot": "NEW/farm-land",
-      "codes": [
-       "full"
-      ]
-     }
-    ],
-    "note": "You would give a family that clears unowned land full ownership of it."
-   }
-  ],
   "AUTH.MIN": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -4461,17 +5179,6 @@
    }
   ],
   "AUTH.MOR": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -4553,32 +5260,6 @@
      }
     ],
     "note": "You would let the government draft adults in a major war."
-   }
-  ],
-  "AUTH.PAT": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   }
-  ],
-  "AUTH.PER": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
    }
   ],
   "AUTH.RD": [
@@ -4778,17 +5459,6 @@
    {
     "all": [
      {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
-   {
-    "all": [
-     {
       "slot": "S5a.e/Common/1",
       "codes": [
        "monopoly"
@@ -4892,17 +5562,6 @@
    {
     "all": [
      {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
-   {
-    "all": [
-     {
       "slot": "S1.a/Common/1",
       "codes": [
        "denied"
@@ -4924,31 +5583,7 @@
     "note": "You do not want a council of religious scholars that can block new laws."
    }
   ],
-  "CULT.01": [
-   {
-    "all": [
-     {
-      "slot": "PH-04/Common/2",
-      "codes": [
-       "replace"
-      ]
-     }
-    ],
-    "note": "In the long run you would replace the economic system."
-   }
-  ],
   "CULT.02": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -5052,31 +5687,9 @@
      }
     ],
     "note": "In the long run you would replace the economic system."
-   },
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
    }
   ],
   "CULT.04": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -5318,17 +5931,6 @@
    {
     "all": [
      {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
-   {
-    "all": [
-     {
       "slot": "S5a.e/Common/1",
       "codes": [
        "monopoly"
@@ -5418,17 +6020,6 @@
    }
   ],
   "ECON.04": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -5779,55 +6370,7 @@
     "note": "You would have government own and run some services or industries, such as water, hospitals or banks."
    }
   ],
-  "ECON.15": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
-   {
-    "all": [
-     {
-      "slot": "NEW/farm-land",
-      "codes": [
-       "full"
-      ]
-     }
-    ],
-    "note": "You would give a family that clears unowned land full ownership of it."
-   }
-  ],
-  "ECON.16": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   }
-  ],
   "ECON.17": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {
@@ -6097,19 +6640,6 @@
     "note": "You would let government stop adults from taking risks, just to protect them."
    }
   ],
-  "SOC.02": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   }
-  ],
   "SOC.03": [
    {
     "all": [
@@ -6124,17 +6654,6 @@
    }
   ],
   "SOC.04": [
-   {
-    "all": [
-     {
-      "slot": "S1.c/D08/state",
-      "codes": [
-       "no"
-      ]
-     }
-    ],
-    "note": "The society you ultimately want has no government."
-   },
    {
     "all": [
      {

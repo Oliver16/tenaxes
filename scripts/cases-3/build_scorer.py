@@ -10,12 +10,14 @@ checks.py and older.py. The build stops on an answer code that the survey does n
 """
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import sys
 import tempfile
 
+os.environ.pop('CASES3_MODE', None)   # the build follows settings.json alone
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNTIME = ROOT / 'd8_runtime'
@@ -314,7 +316,8 @@ def build(out, empty=False):
     else:
         model = change_model(json.loads(raw, object_hook=decode))
         (out / 'model.json').write_text(json.dumps(encode(model), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-        (out / 'defining.json').write_text((HERE / 'defining.json').read_text(encoding='utf-8'), encoding='utf-8')
+        for name in ('defining.json', 'belief-kinds.json', 'settings.json'):
+            (out / name).write_text((HERE / name).read_text(encoding='utf-8'), encoding='utf-8')
         for name in ('older.py', 'rebuilt.py'):
             (out / name).write_text('# Copied by scripts/cases-3/build_scorer.py. Edit the original there.\n' + (HERE / name).read_text(encoding='utf-8'), encoding='utf-8')
     for path in sorted(source.glob('*.py')):
@@ -377,8 +380,17 @@ def catalog(folder):
             if rule in sentences:
                 need(rules[rule]['role'] == 'Core', f'belief-sentences.json: {rule} is not a defining belief')
                 rules[rule]['claim'] = sentences.pop(rule)
+    for profile, rules in out.items():
+        for rule in rules:
+            if rule in rebuilt.KINDS:
+                need(rules[rule]['role'] == 'Core', f'belief-kinds.json: {rule} is not a defining belief')
+                rules[rule]['kind'] = 'application' if rebuilt.FAMILY.get(rule, rule) not in rebuilt.FIRM else 'irreducible'
+                if rebuilt.usual(rule):
+                    rules[rule]['role'] = 'Typical'
+            else:
+                need(rules[rule]['role'] != 'Core', f'belief-kinds.json has no entry for {rule}')
     need(not sentences, f'belief-sentences.json: unknown rules {sorted(sentences)}')
-    return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping']}
+    return {'names': released['names'], 'rules': {p: out.get(p, {}) for p in released['rules']}, 'grouping': released['grouping'], 'mode': rebuilt.MODE}
 
 
 def outputs(folder):

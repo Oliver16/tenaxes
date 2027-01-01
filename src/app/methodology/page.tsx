@@ -170,14 +170,14 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
                   <tr><th scope="row">Enough evidence</th><td data-label="Traditions">Core fit 65%, typical fit 50%, core coverage 50%, typical coverage 25%. At least two supporting questions from typical claims and three overall.</td><td data-label="Other profiles">Core fit 75% and core coverage 60%. Or core fit 100% with no reservations, when everything the survey can test is settled and that is at least half.</td></tr>
                   <tr><th scope="row">Shown as a match</th><td data-label="Traditions">Core fit 80%, typical fit 60%, support in at least half of the tradition’s most distinctive groups of claims, and no reservations or mixed answers.</td><td data-label="Other profiles">No reservation on a core claim.</td></tr>
                   <tr><th scope="row">Full, not qualified</th><td data-label="Traditions">Core fit 85%, typical fit 65%, and core coverage above 50%.</td><td data-label="Other profiles">No reservations or mixed answers.</td></tr>
-                  <tr><th scope="row">Every defining belief</th><td data-label="Traditions">All supported. One left open makes it qualified.</td><td data-label="Other profiles">The same.</td></tr>
+                  <tr><th scope="row">Defining beliefs</th><td data-label="Traditions">All supported, and none opposed. The match rests on at least three separate answers.</td><td data-label="Other profiles">The same.</td></tr>
                 </tbody>
               </table>
             </div>
             <p><b>What counts toward the 25%.</b> Only typical beliefs you support. In earlier editions a typical belief you opposed also counted as settled, so disagreeing with a tradition could help it clear this cutoff. Results saved in those editions keep the grade they were given.</p>
             <p>Each profile gets one of these:</p>
             <dl>
-              <dt>Full match</dt><dd>Your answers support every defining belief, and it clears every step with no stated reservation.</dd>
+              <dt>Full match</dt><dd>Your answers support every defining belief, the match rests on at least three separate answers, and it clears every step with no stated reservation.</dd>
               <dt>Qualified match</dt><dd>Established with a limit, which is written on the card.</dd>
               <dt>Narrow finding</dt><dd>A specific commitment is established, without the wider profile.</dd>
               <dt>Shared beliefs only</dt><dd>You support part of it. The profile as a whole is not established.</dd>
@@ -192,9 +192,8 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
           <Part id="specific">
             <p>General arithmetic misses things a definition depends on. Supporting open elections says little about social democracy if you reject public services. So 67 of the 82 profiles are also named in written rules that apply on top of the general ones. Most of them hold back a grade or turn a full match into a qualified one. Some do the reverse and allow a qualified match when a stated combination of answers shows the commitment even though the totals fell short. The reason is written on the card.</p>
             <ul>
-              <li><b>Graded by stated conditions instead of totals.</b> “Racism, explicit claims” needs a direct answer asserting unequal worth or rights. “Radicalism” needs a choice to replace an institution outright. The populist radical right needs every one of its stated conditions together, and views on the amount of immigration alone never count.</li>
+              <li><b>Graded by stated conditions instead of totals.</b> “Racism, explicit claims” needs a direct answer asserting unequal worth or rights. Radicalism and the populist radical right are graded from their own beliefs alone. Views on the amount of immigration are never enough for the radical right.</li>
               <li><b>Read from a few decisive questions.</b> Technocracy, national sovereignty, institutional internationalism, philosophical anarchism and the revolutionary profile turn on one narrow commitment, so the questions that ask about it directly can replace the longer list.</li>
-              <li><b>Limited to a narrow finding.</b> Populism is reported as an outlook, never as a full match.</li>
             </ul>
           </Part>
 
@@ -203,14 +202,14 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
             <ul>
               <li><b>Answers that rule a profile out.</b> Some answers contradict what defines a profile, however well the rest fits. For example, someone who would give government no powers at all cannot match one-party government. The grade becomes “shared beliefs only.” {Object.keys(matching.blocks).length} profiles have a list like this.</li>
               <li><b>Answers that limit it.</b> Others fit a profile badly without ruling it out. A full match then becomes a qualified one.</li>
-              <li><b>Answers a full match needs.</b> Most people agree with some defining beliefs, whatever their politics. So {Object.keys(matching.confirm).length} profiles also ask for the answers that set a holder apart. If you gave a different answer, the grade becomes “shared beliefs only.” If you skipped the question or took no side, the match stays qualified. Holders can differ on a few of these. A different answer to one of those only keeps the match at qualified.</li>
-              <li><b>Every defining belief.</b> A full match needs all of them. If one is open because you skipped its question, took no side or never saw it, the most the profile can be is a qualified match. The card names the open belief and the question that would settle it.</li>
+              <li><b>Every defining belief.</b> A defining belief is one that nobody who rejects it could hold the view. A full match needs all of them. If one is open because you skipped its question, took no side or never saw it, the most the profile can be is a qualified match. The card names the open belief and the question that would settle it.</li>
+              <li><b>At least three answers.</b> Some views come down to one or two beliefs. So a full match must also rest on three separate answers. Beliefs and cases that most holders accept count toward the three. If you disagree with one of those, the match is qualified and the card names it. Leaving one open costs nothing. Where the survey asks fewer than three questions about a view, it stops at a qualified match.</li>
               <li><b>Questions that decide it.</b> Some full matches also need one of a few named answers to a particular question. With any other answer, or none, the match stays qualified.</li>
               <li><b>Contradictory pairs.</b> We list {matching.incompatible.length} pairs of profiles that contradict each other. If your answers fit both equally well, fully or with a qualification, neither is counted as a match. Both appear below your matches, under “In conflict.” Each card names the other profile, shows the answers involved and gives a question that could settle it. If one is a full match and the other only a qualified one, the full match stays and the other moves.</li>
               <li><b>Findings.</b> Two results are never matches, because few people hold them as a view: explicit racism and electoral autocracy. They can only show as a narrow finding.</li>
               <li><b>Mixes.</b> Three pairs are real combinations, not contradictions, such as wanting voters to decide some national laws and elected representatives to make the rest. Both are shown as qualified matches with a sentence about the mix.</li>
             </ul>
-            <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. Neither does a box you left empty. The most a missing answer can do here is keep a full match at qualified. No answer against a profile, and no question left open, can improve its grade.</p>
+            <p>Questions you skipped, never saw, or answered “unsure” or “neutral” never rule a profile out. Neither does a box you left empty. The most a missing answer can do here is keep a match at qualified. No answer against a profile, and no question left open, can improve its grade.</p>
           </Part>
 
           <Part id="example">

@@ -4,5 +4,7 @@ import type { Answers } from '@/lib/d8/bank'
 import { reconcile, type Tables } from './reconcile'
 import rules from './reconcile-cases-3.json'
 
-export const cases3Tables = { ...rules, names: catalog.names, rules: catalog.rules } as unknown as Tables
+// A comparison run names another way to decide a full match in CASES3_MODE, as in the scorer. The site never sets it.
+const mode = (typeof process !== 'undefined' && process.env?.CASES3_MODE) || catalog.mode
+export const cases3Tables = { ...rules, names: catalog.names, rules: catalog.rules, mode } as unknown as Tables
 export const matchCases3 = (answers: Answers, profiles: Record<string, unknown>) => reconcile(answers, profiles, cases3Tables)

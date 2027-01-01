@@ -14,5 +14,9 @@ def evaluate89(a):
  tests=proposals(a)
  out={p:adjust(p,a,revise(p,evaluate(p,a,b)[0],tests)) for p in r.P}
  # Every profile's defining beliefs are checked once more, with those of defining.json.
- out={p:rebuilt.finish(p,z,a) for p,z in out.items()}
+ out={p:rebuilt.finish(p,rebuilt.lenient(p,z,dict(a),evaluate_one),a) for p,z in out.items()}
  return out
+def evaluate_one(p,given):
+ a=Answers(given)
+ b=r.index({k:v for k,v in a.old.items() if k in r.by})
+ return adjust(p,a,revise(p,evaluate(p,a,b)[0],proposals(a)))

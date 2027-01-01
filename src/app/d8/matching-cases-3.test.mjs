@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { reconcile, PAIR_RULE } from './reconcile.ts'
-import { cases3Tables as T, matchCases3 } from './matching-cases-3.ts'
+import { cases3Tables } from './matching-cases-3.ts'
 import { applicationTopics } from './application-readings.ts'
 import { cases3Notes, cutNotes } from './notes-cases-3.ts'
 import { presentProfiles } from './profile-presentation.ts'
@@ -21,6 +21,9 @@ import frozenCatalog from '../../lib/d8/catalog.json' with { type: 'json' }
 import bank from '../../../d8_runtime/cases-3-bank.json' with { type: 'json' }
 import sample from '../sample/example.json' with { type: 'json' }
 
+// Made-up rows carry no evidence, so the step's other rules are tested in the mode that asks for every defining belief.
+// The mode the site uses has its own tests at the end, and the scored surveys go through the real step.
+const T = { ...cases3Tables, mode: 'minimum-three-defining' }, matchCases3 = (answers, rows) => reconcile(answers, rows, T)
 const Q = bank.questions, ids = Object.keys(catalog.names), rank = { hidden: 0, shared: 1, scoped: 2, conflict: 2.5, qualified: 3, full: 4 }
 const row = (grade = 'full') => ({ kind: 'profile', grade, policy: '', evidence: [], split: { support: ['x'], oppose: [] } })
 // The best grade the scorer can give. No test may hand a profile more than that. The flip test checks it against the scorer.
@@ -124,10 +127,10 @@ test('a limit that needs several answers does not fire on one of them', () => {
 })
 
 test('a full match has every defining belief, and the card names the one that is open', () => {
-  const core = Object.entries(catalog.rules['CULT.02']).filter(([, r]) => r.role === 'Core').map(([k]) => k), open = core.find(k => k === 'CULT.02.379')
+  const core = Object.entries(catalog.rules['CULT.02']).filter(([, r]) => r.role === 'Core').map(([k]) => k), held = ready('CULT.02'), open = core.find(k => catalog.rules['CULT.02'][k].support.length === 1 && catalog.rules['CULT.02'][k].support[0].every(([slot]) => !held[slot]))
   const rows = { ...only('CULT.02'), 'CULT.02': { ...row(), unsettled: [open] } }, out = matchCases3(ready('CULT.02'), rows)['CULT.02']
-  assert.deepEqual([out.grade, out.conflict.kind, out.conflict.slots], ['qualified', 'unsettled', ['PH-07/Common/1']])
-  assert.match(out.policy, /^Your answers do not settle one of its defining beliefs: “The country’s basic institutions should be kept and improved, not replaced”/)
+  assert.deepEqual([out.grade, out.conflict.kind, out.conflict.slots], ['qualified', 'unsettled', catalog.rules['CULT.02'][open].support[0].map(x => x[0])])
+  assert.match(out.policy, /^Your answers do not settle one of its defining beliefs: “/); assert.ok(out.policy.includes(catalog.rules['CULT.02'][open].claim.replace(/\.$/, '')))
   assert.equal(matchCases3(ready('CULT.02'), { ...rows, 'CULT.02': { ...row(), unsettled: [] } })['CULT.02'].grade, 'full')
   // It still counts in a contradictory pair, so leaving a belief open never takes a profile out of a conflict.
   const [a, b] = T.incompatible[0], tables = { ...T, blocks: {}, limits: {}, confirm: {}, deciding: {} }
@@ -289,20 +292,22 @@ test('released editions do not go through the step', () => {
 test('the cases-3 catalog has the same profiles and adds 27 typical beliefs, and two are rebuilt, each with sources to cite', () => {
   assert.deepEqual(catalog.names, frozenCatalog.names)
   const rebuilt = ['OUT.09', 'SOC.03']
-  for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.role === 'Core').length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
+  for (const id of rebuilt) assert.ok(Object.values(catalog.rules[id]).filter(x => x.kind).length >= 3 && !Object.keys(frozenCatalog.rules[id]).length)
   const added = Object.entries(catalog.rules).filter(([p]) => !rebuilt.includes(p)).flatMap(([p, r]) => Object.entries(r).filter(([k, x]) => !frozenCatalog.rules[p][k] && !x.defining).map(([, x]) => x.role))
   assert.deepEqual([added.length, new Set(added)], [27, new Set(['Typical'])])
   const news = Object.entries(catalog.rules).flatMap(([p, r]) => Object.entries(r).filter(([k]) => !frozenCatalog.rules[p][k]).map(([, x]) => x))
   assert.ok(news.every(x => ['sourced', 'provisional'].includes(x.source) && (x.cites.length || x.defining) && x.cites.every(c => c.title && /^https:/.test(c.url))))
 })
 
-test('every profile has at least three defining beliefs, each with a question of its own, apart from the listed ones', () => {
-  // The sources and the bank do not give these three. They are on the owner's list. Two are findings, not views.
-  const short = { 'OUT.11': 2, 'OUT.12': 1, 'OUT.13': 2, 'OUT.15': 2, 'AUTH.EA': 2, 'AUTH.RAC': 0 }
+test('every defining belief is marked irreducible or application, and every profile but one finding has an irreducible one', () => {
   for (const id of ids) {
-    const core = Object.values(catalog.rules[id]).filter(r => r.role === 'Core'), n = new Set(core.map(r => r.family)).size
+    const rules = Object.values(catalog.rules[id]), core = rules.filter(r => r.kind)
+    assert.ok(core.every(r => ['irreducible', 'application'].includes(r.kind) && r.claim && r.support.length && r.role === (r.kind === 'irreducible' ? 'Core' : 'Typical')), id)
+    assert.ok(rules.every(r => r.kind || r.role !== 'Core'), id)
+    assert.equal(core.some(r => r.kind === 'irreducible'), id !== 'AUTH.RAC', id)
+    // At least three defining beliefs of both kinds. The listed ones are on the owner's list.
+    const short = { 'OUT.11': 2, 'OUT.12': 1, 'OUT.13': 2, 'OUT.15': 2, 'AUTH.EA': 2, 'AUTH.RAC': 0 }, n = new Set(core.map(r => r.family)).size
     assert.equal(id in short ? n : Math.min(n, 3), short[id] ?? 3, id)
-    assert.ok(core.every(r => r.claim && r.support.length), id)
   }
 })
 
@@ -406,10 +411,28 @@ test('a match that turns on few questions is still a match, and says which answe
   assert.deepEqual([out.grade, out.rests], ['full', ['PH-01/Common/1', 'SO-12/Common/2']])
 })
 
-test('the smallest example recorded for each profile gives a full match, and every profile but the two findings has one', () => {
+test('the smallest example recorded for each profile gives a full match, and five profiles have none', () => {
   const surveys = Object.entries(profileNotes.fewest)
-  assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC'])
+  // The survey asks only two questions about the last three. They stop at a qualified match until it asks a third.
+  assert.deepEqual(ids.filter(id => !profileNotes.fewest[id]).sort(), ['AUTH.EA', 'AUTH.RAC', 'OUT.11', 'OUT.13', 'OUT.15'])
   const code = "import json,sys\nfrom d8_runtime import cases3\nprint(json.dumps([cases3.score(a) for a in json.load(sys.stdin)]))"
   const scores = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(surveys.map(x => x[1])), maxBuffer: 2 ** 30 }).toString())
   assert.deepEqual(surveys.filter(([id, a], i) => presentProfiles(a, scores[i], 'cases-3')[id].grade !== 'full').map(x => x[0]), [])
+  assert.ok(surveys.every(([id, a], i) => presentProfiles(a, scores[i], 'cases-3')[id].rests.length >= 3))
+})
+
+test('the other two ways to decide a full match: what is required, what lowers it, and the floor of three answers', () => {
+  assert.equal(cases3Tables.mode, 'irreducible-plus-evidence')
+  const [id, claim] = ids.flatMap(p => Object.entries(catalog.rules[p]).filter(([, r]) => r.kind === 'application').map(([k]) => [p, k])).find(([p]) => p === 'AUTH.CIV')
+  const evidence = ['S2.a/Common/1', 'S2.a/Clarify/1', 'S3.a/Common/1'].map(slot => ({ claim: 'CIV.1', slot, role: 'Core', value: 100 })), answers = Object.fromEntries(evidence.map(e => [e.slot, 'sa']))
+  const tables = mode => ({ ...T, mode, blocks: {}, limits: {}, confirm: {}, deciding: {}, mixes: [] }), run = (mode, over = {}, given = answers) => reconcile(given, { [id]: { ...row(), evidence, ...over } }, tables(mode))[id]
+  for (const mode of ['minimum-three-defining', 'by-kind', 'irreducible-plus-evidence']) assert.equal(run(mode).grade, 'full')
+  const two = { evidence: evidence.slice(0, 2) }
+  assert.deepEqual(['by-kind', 'irreducible-plus-evidence'].map(mode => run(mode, two).grade), ['full', 'qualified'])
+  assert.equal(run('irreducible-plus-evidence', two).conflict.kind, 'few')
+  const against = { against: [claim] }
+  assert.deepEqual(['by-kind', 'irreducible-plus-evidence'].map(mode => run(mode, against).grade), ['full', 'qualified'])
+  assert.match(run('irreducible-plus-evidence', against).policy, /^You disagree with a belief that most holders share: “/)
+  const need = { ...tables('irreducible-plus-evidence'), confirm: { [id]: [{ all: [{ slot: 'S2.a/Clarify/1', codes: ['sa'] }], note: 'A full match needs this.' }] } }, grade = value => reconcile({ ...answers, 'S2.a/Clarify/1': value }, { [id]: { ...row(), evidence: evidence.concat({ claim: 'CIV.1', slot: 'S3.b/Common/1', role: 'Core', value: 100 }) } }, need)[id].grade
+  assert.deepEqual(['sa', 'skip', 'd'].map(grade), ['full', 'full', 'qualified'])
 })

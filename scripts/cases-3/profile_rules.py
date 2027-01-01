@@ -7,6 +7,7 @@ Three inputs are kept by hand, because no table holds them: the sources of each 
 found by search for each full match. All three are in profile-notes.json, and a test scores every example."""
 import importlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -22,6 +23,8 @@ CATALOG = read('src/lib/d8/cases-3-catalog.json')
 TABLES = read('src/app/d8/reconcile-cases-3.json')
 READINGS = read('src/app/d8/readings-cases-3.json')
 NOTES = read('scripts/cases-3/profile-notes.json')
+KINDS = read('scripts/cases-3/belief-kinds.json')
+MODE = read('scripts/cases-3/settings.json')['defining']
 plain = lambda s: ' '.join((s or '').replace('**', '').split())
 name = lambda p: CATALOG['names'][p].rsplit(' (', 1)[0] if CATALOG['names'][p].endswith(')') else CATALOG['names'][p]
 
@@ -55,11 +58,13 @@ def belief(rule, source):
 GENERAL = [
     'The steps run in this order. First the older general test and the older checks, which can raise a profile to a qualified match or take a match away. Then the rules on defining beliefs. Last the step across profiles, which only ever lowers a result.',
     'Each belief is supported, opposed, both, or open. “Not sure”, a skip, and a question never shown all leave it open. None of them counts against a profile.',
-    'A full match needs every defining belief supported and none opposed. One open defining belief makes the profile a qualified match at most, and the card names it. One opposed defining belief leaves shared beliefs at most.',
+'Each defining belief is marked irreducible or application. Nobody who rejects an irreducible belief holds the view. An application is a case or a consequence that most holders accept.',
+    'A full match needs every irreducible belief supported and none opposed. It must also rest on at least three separate answers among the irreducible beliefs, the applications, and the answers that set a holder apart. One open irreducible belief makes the profile a qualified match at most, and the card names it. One opposed irreducible belief leaves shared beliefs at most.',
+    'Disagreeing with an application lowers a full match to qualified, and the card names it. Leaving one open costs nothing, as long as three other answers support the view. Where the survey asks fewer than three questions about a view, it stops at a qualified match.',
     'The older general test for a tradition: at least half of the defining evidence is settled and at least 65 percent of it is in favor, at least a quarter of the common beliefs are supported, at least half of the settled common evidence is in favor, and answers beyond the defining ones come from at least two more questions. For a full match, 85 percent of the defining evidence and 65 percent of the common evidence must be in favor.',
     'The older general test for every other kind: at least 60 percent of the defining evidence is settled and at least 75 percent of it is in favor. A profile with very few beliefs may pass with half settled if all of it is in favor.',
     'Shares weigh each belief. A belief marked “partial” counts for less than one marked “full”.',
-    'The step across profiles applies the rule-outs, the limits, the answers a full match also needs, and the pairs that contradict each other. When two profiles contradict each other and the answers support both, neither is a full match.',
+    'The step across profiles applies the rule-outs, the limits, the answers that set a holder apart, the floor of three answers, and the pairs that contradict each other. When two profiles contradict each other and the answers support both, neither is a full match.',
 ]
 
 
@@ -79,7 +84,8 @@ def families(p, role):
     """Rules on one belief count once, so they are one entry with several readings."""
     out = {}
     for rule_id, rule in CATALOG['rules'][p].items():
-        if rule['role'] == role:
+        usual = rule.get('kind') == 'application'
+        if (rule['role'] == role and not usual) or (usual and role == 'Core'):
             out.setdefault(rule['family'], []).append((rule_id, rule))
     return out
 
@@ -100,6 +106,8 @@ def record(p, words):
         else:
             source = 'Inherited from edition 08.9 with no passage recorded. The profile as a whole rests on: ' + '; '.join(sources) + '.'
         one = belief(rule, source)
+        firm = [i for i, _ in rows if KINDS[i]['kind'] == 'irreducible']
+        one['kind'], one['kind_why'] = ('irreducible', KINDS[firm[0]]['why']) if firm else ('application', KINDS[rule_id]['why'])
         one['status'] = mine['status'] if mine else 'rebuilt' if p in words['rebuilt'].RULES else 'inherited'
         if len(rows) > 1:
             one['also_read_as'] = [belief(r, 'The same belief, counted once.') for _, r in rows[1:]]
@@ -107,11 +115,10 @@ def record(p, words):
     role = lambda r: [belief(x, 'Cited in the catalog: ' + '; '.join(c['title'] for c in x['cites']) if x.get('cites') else 'No source recorded.') for _, x in [y for f in families(p, r).values() for y in f]]
     required = []
     for need in TABLES['confirm'].get(p, []):
-        required.append({'needs': [asked(x['slot'], x['codes']) for x in need['all']], 'shown': need['note'],
-                         'a_different_answer': 'Qualified match.' if need.get('strict') else 'Shared beliefs only.',
-                         'no_answer': 'Qualified match. The same for “not sure”, a neutral answer, a skip, or a box left empty. If the survey never asked, it is waived.'})
+        required.append({'answers': [asked(x['slot'], x['codes']) for x in need['all']], 'why': need['note'], 'this_answer': 'Counts toward the three answers a full match rests on.',
+                         'a_different_answer': 'Qualified match.', 'no_answer': 'No effect. The same for “not sure”, a neutral answer, a skip, or a box left empty.'})
     for group in TABLES['deciding'].get(p, []):
-        required.append({'needs' if len(group) == 1 else 'needs_any_one_of': [asked(x['slot'], x['codes']) for x in group], 'a_different_answer': 'Qualified match.', 'no_answer': 'Qualified match.'})
+        required.append({'any_one_of': [asked(x['slot'], x['codes']) for x in group], 'this_answer': 'Counts toward the three answers a full match rests on.', 'a_different_answer': 'Qualified match.', 'no_answer': 'Qualified match.'})
     held = lambda table: [{'answers': [asked(x['slot'], x['codes']) for x in r['all']], 'shown': r['note']} for r in TABLES[table].get(p, [])]
     special = [dict(x, when=tidy(x['when'])) for x in words['checks'](p)]
     special += words['signature'](p)
@@ -120,19 +127,28 @@ def record(p, words):
     special += words['display'](p)
     fewest = NOTES['fewest'].get(p)
     finding = p in TABLES['findings'] or p == 'AUTH.RAC'
-    parts = [d['belief'].rstrip('.') for d in defining]
-    text = ('This is a finding and never a match. ' if finding else '') + (f"{'It is shown only with' if finding else 'A full match needs'} all {len(parts)} defining beliefs, and nothing opposed: " + '; '.join(parts) + '. ' if parts else '')
-    strict = [r for r in required]
-    if strict:
-        text += 'It also needs: ' + '; '.join(' and '.join(f"{' or '.join(f'“{a}”' for a in n['answers'][:3])}{' or another answer listed under required_for_full' if len(n['answers']) > 3 else ''} to “{label_of(n['question'])}”" for n in r.get('needs', [])) or 'any one of ' + str(len(r['needs_any_one_of'])) + ' deciding answers, listed under required_for_full' for r in strict) + '. '
+    firm, cases = ([d['belief'].rstrip('.') for d in defining if d['kind'] == k] for k in ('irreducible', 'application'))
+    asks = {x['question'] for d in defining for e in (d, *d.get('also_read_as', [])) for way in e['supported_by'] for x in way} | {x['question'] for r in required for x in r.get('answers', r.get('any_one_of'))}
+    count = 'its one defining belief' if len(firm) == 1 else f'all {len(firm)} defining beliefs'
+    text = 'This is a finding and never a match. ' if finding else ''
+    if firm:
+        text += f"{'It is shown only with' if finding else 'A full match needs'} {count} supported and none opposed: {'; '.join(firm)}. "
+    if firm and not finding:
+        text += ('It must also rest on at least three separate answers. ' if len(asks) > 2 else f'It would also have to rest on three separate answers, and the survey asks only {len(asks)} questions about it. So it stops at a qualified match until there are more. ')
+        if cases:
+            text += f"These usual beliefs count toward the three, and disagreeing with one leaves a qualified match: {'; '.join(cases)}. "
+        if TABLES['confirm'].get(p):
+            text += 'So do the answers listed under answers_that_set_it_apart. '
+        if TABLES['deciding'].get(p):
+            text += 'One of its deciding questions must be answered in its favor. '
     kind = READINGS['kinds'].get(p)
-    if kind == 'Political tradition' and p not in words['rebuilt'].RULES and parts:
+    if kind == 'Political tradition' and p not in words['rebuilt'].RULES and firm:
         text += 'As a tradition it must also have enough common beliefs on its side: a quarter of them supported, at least 65 percent of the settled ones in favor, and two or more of its questions. '
     if TABLES['limits'].get(p) or TABLES['blocks'].get(p):
         counts = [f"{n} {word if n == 1 else word + 's'}" for n, word in ((len(TABLES['limits'].get(p, [])), 'limit'), (len(TABLES['blocks'].get(p, [])), 'rule-out')) if n]
         text += f"None of its {' or '.join(counts)} may apply. "
-    return {'id': p, 'name': name(p), 'kind': 'Finding' if finding else kind, 'defining': defining, 'typical': role('Typical'), 'contradictory': role('Contradictory'),
-            'required_for_full': required, 'limits': held('limits'), 'rule_outs': held('blocks'), 'special': special,
+    return {'id': p, 'name': name(p), 'kind': 'Finding' if finding else kind, 'counts': {'defining_beliefs': len(defining), 'irreducible': len(firm), 'usual_cases': len(cases), 'questions_that_can_count': len(asks), 'separate_answers_in_the_smallest_full_match': fewest and len(fewest)}, 'defining': defining, 'typical': role('Typical'), 'contradictory': role('Contradictory'),
+            'answers_that_set_it_apart': required, 'limits': held('limits'), 'rule_outs': held('blocks'), 'special': special,
             'full_match_in_words': text.strip(), 'fewest_answers': {'count': fewest and len(fewest), 'example': fewest and [asked(s, v if isinstance(v, list) else [v]) for s, v in fewest.items()]},
             'contradicts': sorted({name(y if x == p else x) for x, y, *_ in TABLES['incompatible'] if p in (x, y)}), 'mixes': [{'with': name(y if x == p else x), 'note': n} for x, y, n in TABLES['mixes'] if p in (x, y)],
             'doubts': NOTES['doubts'].get(p, []) + found_doubts(defining, special, p in words['rebuilt'].RULES)}
@@ -144,8 +160,6 @@ def found_doubts(defining, special, rebuilt):
     old = [d['belief'] for d in defining if 'with no passage recorded' in d['source']]
     if old:
         out.append(f"Defining beliefs from edition 08.9 with no source passage on record: {len(old)} of {len(defining)}.")
-    if 0 < len(defining) < 3:
-        out.append(f"It has {len(defining)} defining {'belief' if len(defining) == 1 else 'beliefs'}. The minimum is three.")
     for d in defining:
         if d['supported_by'] and not d['opposed_by']:
             out.append(f"No answer can oppose “{d['belief'].rstrip('.')}”. Someone who rejects it is shown it as open.")
@@ -186,10 +200,10 @@ def build():
         if p == 'AUTH.POP':
             out.append({'when': 'all three defining beliefs are supported and none is opposed', 'effect': 'Full match. An older check held it at a finding.', 'where': 'the last check of the scorer'})
         if p in rebuilt.RULES:
-            out.append({'when': 'always', 'effect': 'This profile is scored from its beliefs alone. All supported is a full match, one open is a qualified match, and an opposed one leaves at most shared beliefs. No older check applies.', 'where': 'the last check of the scorer'})
+            out.append({'when': 'always', 'effect': 'This profile is scored from its beliefs alone. No older check applies.', 'where': 'the last check of the scorer'})
         elif p != 'AUTH.RAC':
-            out += [{'when': 'a defining belief is opposed', 'effect': 'At most shared beliefs.', 'where': 'the last check of the scorer'},
-                    {'when': 'a defining belief is unsettled', 'effect': 'At most a qualified match. The card names the belief and the question that would settle it.', 'where': 'the step across profiles'},
+            out += [{'when': 'an irreducible belief is opposed', 'effect': 'At most shared beliefs.', 'where': 'the last check of the scorer'},
+                    {'when': 'an irreducible belief is unsettled', 'effect': 'At most a qualified match. The card names the belief and the question that would settle it.', 'where': 'the step across profiles'},
                     {'when': 'an older route gives a qualified match although no inherited defining belief is supported', 'effect': 'Narrow finding.', 'where': 'the last check of the scorer'}]
         return out
     def signature(p):
@@ -205,6 +219,7 @@ def build():
             named = [' or '.join(f'“{plain(CATALOG["rules"][p][i]["claim"])}”' for i in g if i in CATALOG['rules'][p]) for g in groups]
             out.append({'when': 'fewer than half of these beliefs, which set the tradition apart, are supported: ' + '; '.join(x for x in named if x), 'effect': 'Not a match in the older general test.', 'where': 'the table of distinctive beliefs'})
         return out
+    os.environ.pop('CASES3_MODE', None)
     help_ = {'signature': signature, 'rebuilt': rebuilt, 'checks': lambda p: [] if p in rebuilt.RULES else checks(words, p), 'display': display,
              'stand_ins': lambda p: [(r, k) for r, k in direct.items() if r in CATALOG['rules'][p] and k in BANK]}
     rows = [record(p, help_) for p in CATALOG['names']]
@@ -223,10 +238,18 @@ def build():
             said = NOTES['branches'].get(f"{p} {x['where'].split(':')[0]}")
             if said and (p == 'AUTH.RAC' or 'cannot put' in x['effect'] + x['when']):
                 x.update(said)
+        # An id for each older check: profile, file, and its place among the checks of that file.
+        seen = {}
+        for x in row['special']:
+            f, _, line = x['where'].partition('.py:')
+            if line:
+                seen[f] = seen.get(f, 0) + 1
+                x['id'] = f'{p}/{f}/{seen[f]}'
     return rows
 
 
 if __name__ == '__main__':
+    assert MODE == 'irreducible-plus-evidence', 'The sentences on what a full match needs are written for that mode'
     text = json.dumps({'note': 'Written by scripts/cases-3/profile_rules.py from the scorer. Do not edit.', 'general': GENERAL, 'profiles': build()}, ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding='utf-8') != text:

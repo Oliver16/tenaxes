@@ -96,7 +96,7 @@ def main(surveys, count, seed=1):
         if key not in memo:
             cases3.validate(answers)
             memo[key] = len(memo)
-            rows = {p: {k: r[k] for k in ('kind', 'grade', 'split', 'policy', 'applications', 'evidence') if k in r} for p, r in cases3.score(answers).items()}
+            rows = {p: {k: r[k] for k in ('kind', 'grade', 'split', 'policy', 'applications', 'evidence', 'unsettled', 'opposed', 'against') if k in r} for p, r in cases3.score(answers).items()}
             print(json.dumps({'id': memo[key], 'answers': answers, 'scores': rows}))
         return memo[key]
     for n in range(surveys):
