@@ -1,0 +1,6 @@
+/* The sample shares the results page's header. Only its button and note are its own. */
+.d8g .sample-start{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:40px;background:#5939df;color:#fff;font-weight:600;font-size:17px;text-decoration:none;transition:background .15s}
+.d8g .sample-start:hover{background:#17171c}
+.d8g .sample-start:focus-visible{outline:3px solid #8675df;outline-offset:3px}
+.d8g p.sample-note{margin:16px 0 0;max-width:40em;color:#59556c;text-wrap:pretty}
+.d8g .d8g-head:has(.sample-start){padding-bottom:30px}

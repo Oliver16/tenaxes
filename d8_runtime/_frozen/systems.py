@@ -21,7 +21,7 @@ def repair(p,a,t):
                     and v(539)=='yes' and v(537)=='compulsory')
         endpoint=(v(7)=='common' and v(539)=='no' and v(537)=='voluntary' and v(622)=='persuasion')
         if transition and economics and (leadership or endpoint):
-            qualify('A planned transition through a workersâ€™ government and a guaranteed leading movement align. '+(
+            qualify('A planned transition through a workers’ government and a guaranteed leading movement align. '+(
                 'Permanent state ownership and enforcement conflict with the eventual dissolution of the state.'
                 if leadership else 'The movement competes on equal terms afterward. Continued party leadership is unconfirmed.'),
                 {'Transition':[9,59,140,141,621,648],'Exploitation and class':[135,145],

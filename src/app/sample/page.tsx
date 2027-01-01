@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import SampleGenome from './SampleGenome'
+import './sample.css'
 export const metadata = {
   title:'Sample political profile | Polyaxis',
   description:'Explore a fictional respondent’s 412 political positions and compare them with 82 profiles.',
@@ -7,11 +8,16 @@ export const metadata = {
 }
 export default function Sample(){
   return <main className="d8g">
-    <section className="wrap py-5">
-      <h1>Sample profile</h1>
-      <p>This example uses fictional answers to show how a result works. Exploring it won’t change your survey or save a result.</p>
-      <Link className="inline-block mt-3 underline" href="/d8/survey">Start your survey</Link>
-    </section>
+    <div className="wrap d8g-head">
+      <div className="d8g-title">
+        <div>
+          <p className="k">Sample profile</p>
+          <h1>A sample belief genome</h1>
+          <p className="sample-note">These answers belong to a fictional person. Explore them freely: nothing here changes your own survey or saves a result.</p>
+        </div>
+        <Link className="sample-start" href="/d8/survey">Start the survey</Link>
+      </div>
+    </div>
     <SampleGenome/>
   </main>
 }
