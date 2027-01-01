@@ -11839,7 +11839,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "PH-06/Common/1 = recover|restore"
+     "PH-06/Common/1 = restore"
     ],
     "oppose": [
      "PH-06/Common/1 = build|new"

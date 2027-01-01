@@ -248,6 +248,10 @@ class Behavior(unittest.TestCase):
         self.assertIn(grades({**nation, 'W1.a/Explore/1': 'd'})['CULT.04'], ('full', 'qualified'))
         self.assertEqual(grades({**nation, 'W1.a/Explore/1': 'a'})['CULT.04'], 'shared')
 
+    def test_some_practices_are_not_an_earlier_order(self):
+        for way, grade in (('restore', 'full'), ('recover', 'hidden'), ('build', 'hidden')):
+            self.assertEqual(grades({**HOLDERS['OUT.11'], 'PH-06/Common/1': way})['OUT.11'], grade, way)
+
     def test_restricted_ballot_access_is_never_opposition(self):
         slot = 'S5a.a/Common/1'
         for name in list(GOLDEN['sets'])[:12]:

@@ -6340,7 +6340,7 @@
       ]
      }
     ],
-    "note": "You would leave it to the court to decide what makes things right, with both sides only giving their views.",
+    "note": "You would have the court hear both sides on how the harm is repaired, but keep the last word. Many supporters would have the two sides work it out themselves.",
     "round": "r3"
    }
   ],
@@ -7792,6 +7792,13 @@
    {
     "all": [
      {
+      "slot": "PH-03/Cases/1",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
       "slot": "PH-03/Cases/2",
       "codes": [
        "a",
@@ -7799,7 +7806,7 @@
       ]
      }
     ],
-    "note": "You would have the district make all its changes within six months.",
+    "note": "You would have the district make all its changes within six months, whether or not most students are behind in reading.",
     "round": "r3"
    }
   ],

@@ -12880,7 +12880,7 @@
        ]
       }
      ],
-     "shown": "You would leave it to the court to decide what makes things right, with both sides only giving their views."
+     "shown": "You would have the court hear both sides on how the harm is repaired, but keep the last word. Many supporters would have the two sides work it out themselves."
     }
    ],
    "rule_outs": [
@@ -44714,6 +44714,13 @@
     {
      "answers": [
       {
+       "question": "A school district has approved four changes to how it teaches reading. Most of its students already read at grade level. It could make all four within six months, which would reach every student sooner. Or it could spread them over four years, which would give teachers time to adjust. Both cost about the same. The district should make the changes within six months.",
+       "answers": [
+        "Agree",
+        "Strongly agree"
+       ]
+      },
+      {
        "question": "A school district has approved four changes to how it teaches reading. Most of its students read below grade level. It could make all four within six months, which would reach every student sooner. Or it could spread them over four years, which would give teachers time to adjust. Both cost about the same. The district should make the changes within six months.",
        "answers": [
         "Agree",
@@ -44721,7 +44728,7 @@
        ]
       }
      ],
-     "shown": "You would have the district make all its changes within six months."
+     "shown": "You would have the district make all its changes within six months, whether or not most students are behind in reading."
     }
    ],
    "rule_outs": [],
@@ -45359,7 +45366,6 @@
        {
         "question": "Think about the way families and communities live today and the moral standards they share. Which way should society go?",
         "answers": [
-         "Bring back some practices from an earlier time",
          "Go back to the basic way of life of an earlier time"
         ]
        }
