@@ -324,7 +324,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(4)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length} of the {DATA.chr.length} chromosomes, with {FEW_DIFF} of the {DATA.count.different} differences.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length}{' of the ' + DATA.chr.length + ' chromosomes, with '}{FEW_DIFF} of the {DATA.count.different} differences.</span></p>
         </div>
 
         {tip && <div className={'tip ' + tip.at} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
