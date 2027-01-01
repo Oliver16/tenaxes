@@ -54,6 +54,8 @@
  },
  "cut": {"EN-02/Common/3/Conditions": {"card": "155", "words": "Question 157 loses its trigger; retire it."}},
  "exclusive": {
+    "NEW/something-real": {"codes": ["none"], "card": "BP-02", "words": "Select all that apply (last choice clears the others)"},
+    "NEW/government-did": {"codes": ["none"], "card": "BP-11", "words": "Select all that apply (last choice clears the others)"},
   "NEW/loan-program": {"codes": ["none"], "card": "701", "words": "Select all that apply (last choice clears the others)"},
   "EC-18/Common/1": {"codes": ["open"], "card": "124", "words": "Never (choose this alone)"},
   "NEW/guaranteed-services": {"codes": ["no_guarantee"], "card": "76", "words": "Select all that apply (last choice clears the others)"},
@@ -868,5 +870,11 @@
    "lead": "Parents, schools and doctors: who decides for a child",
    "words": "Rename the card \"Children: when parents disagree\" [...] to \"Parents, schools and doctors: who decides for a child\"."
   }
- }
+ },
+  "new_modules": [
+    {"id": "bey-strange", "chapter": "Beyond politics", "lead": "Aliens, psychics and Bigfoot", "weight": "plain", "roots": ["NEW/aliens", "NEW/something-real"], "after": []},
+    {"id": "bey-faith", "chapter": "Beyond politics", "lead": "Prayer, spirits and miracles", "weight": "plain", "roots": ["NEW/prayer-sick-friend", "NEW/spirits-active", "NEW/bible-miracles", "NEW/spirits-appear"], "after": []},
+    {"id": "bey-official", "chapter": "Beyond politics", "lead": "Official stories", "weight": "plain", "roots": ["NEW/moon-landing", "NEW/kennedy", "NEW/september-11", "NEW/government-did", "NEW/secret-group"], "after": []},
+    {"id": "bey-science", "chapter": "Beyond politics", "lead": "Vaccines and the shape of the Earth", "weight": "plain", "roots": ["NEW/earth-shape", "NEW/childhood-vaccines", "NEW/covid-vaccines"], "after": []}
+  ]
 }

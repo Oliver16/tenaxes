@@ -139,7 +139,7 @@ def outputs(ideologies, across, bank, headings, mode, compiled, catalog, need):
     graded = {p: r for p, r in source.items() if 'beliefs' in r}
     published = {
         'names': {p: r['name'] for p, r in source.items()},
-        'kinds': {p: 'Issue stance' if p in graded else 'Specific finding' for p in source},
+        'kinds': {p: source[p].get('kind', 'Issue stance') if p in graded else 'Specific finding' for p in source},
         'texts': {p: {'name': r['name'], 'description': r['description'], 'matches_when': r['matches_when'], **({'finding': r['claim']} if 'finding' in r else {})} for p, r in source.items()},
         'rules': catalog(graded, tables, {'names': {}, 'rules': graded, 'grouping': {}})['rules'],
         # Who stands beside whom. With a label the two are not strict opposites, and the page says what the label says.

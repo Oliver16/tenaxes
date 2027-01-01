@@ -370,8 +370,8 @@ function ProfilesPane({ report: d, jump }: { report: Report; jump: Jump }) {
           <PageFooter page={page} total={profiles.length} onPage={setPage} />
         </> : <Empty>No profiles match this search.</Empty>}
       </Card>
-      {d.stances.length > 0 && <Card title="Issue stances" note="Graded like profiles and counted apart from them. Scored counts only results that were scored for stances.">
-        <Table label="Issue stances" headers={['Issue stance', 'Scored', ...grades.map(gradeName), 'Changed']}>
+      {d.stances.length > 0 && <Card title="Issue stances and personal beliefs" note="Graded like profiles and counted apart from them. Scored counts only results that were scored for them.">
+        <Table label="Issue stances and personal beliefs" headers={['Stance or belief', 'Scored', ...grades.map(gradeName), 'Changed']}>
           {d.stances.filter(s => matches(query, s.id, s.name)).map(s => <tr key={s.id}>
             <td>{s.name}<br /><small>{s.id}</small></td><td>{count(s.scored)}</td>
             {grades.map(grade => <td key={grade}>{count(s[gradeView][grade] ?? 0)}</td>)}<td>{count(s.changed)}</td>

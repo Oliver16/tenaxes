@@ -8,7 +8,21 @@
   "N3": "X.3",
   "N6": "X.6",
   "P8a": "X.3",
-  "P8b": "X.3"
+  "P8b": "X.3",
+  "NEW/aliens": "BP-01",
+  "NEW/something-real": "BP-01",
+  "NEW/prayer-sick-friend": "BP-02",
+  "NEW/spirits-active": "BP-02",
+  "NEW/bible-miracles": "BP-02",
+  "NEW/spirits-appear": "BP-02",
+  "NEW/moon-landing": "BP-03",
+  "NEW/kennedy": "BP-03",
+  "NEW/september-11": "BP-03",
+  "NEW/government-did": "BP-03",
+  "NEW/secret-group": "BP-03",
+  "NEW/earth-shape": "BP-04",
+  "NEW/childhood-vaccines": "BP-04",
+  "NEW/covid-vaccines": "BP-04"
  },
  "pairs": [
   [
@@ -82,6 +96,55 @@
    "One says policy should not aim to narrow income gaps. The other says it should.",
    [
     "EC-10/Common/1"
+   ]
+  ],
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.PARANORMAL",
+   "One says aliens have visited Earth. The other says they have not.",
+   [
+    "NEW/aliens"
+   ]
+  ],
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.SPIRITUAL",
+   "One sees something real in astrology or psychics. The other sees nothing real in them.",
+   [
+    "NEW/something-real"
+   ]
+  ],
+  [
+   "BELIEF.FAITH",
+   "BELIEF.NATURALISM",
+   "One believes God or a higher power may act when people pray. The other thinks prayer gives comfort and nothing more.",
+   [
+    "NEW/prayer-sick-friend",
+    "NEW/spirits-active"
+   ]
+  ],
+  [
+   "BELIEF.NATURALISM",
+   "BELIEF.SPIRITUAL",
+   "One thinks prayer gives comfort and nothing more. The other believes it does something real.",
+   [
+    "NEW/prayer-sick-friend"
+   ]
+  ],
+  [
+   "BELIEF.OFFICIAL",
+   "BELIEF.RABBITHOLE",
+   "One thinks secret groups are seldom behind world events. The other thinks they often are.",
+   [
+    "NEW/secret-group"
+   ]
+  ],
+  [
+   "BELIEF.SCIENCE",
+   "BELIEF.VACCINEDOUBT",
+   "One thinks the standard childhood vaccines are safe and worth it. The other thinks they are too risky for many kids.",
+   [
+    "NEW/childhood-vaccines"
    ]
   ],
   [
@@ -240,5 +303,16 @@
    ]
   ]
  ],
- "not_opposites": []
+ "not_opposites": [
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.RABBITHOLE",
+   "A person can doubt aliens and psychics and still think officials hide other things. The hidden truth can be about the Moon landing, jets or vaccines."
+  ],
+  [
+   "BELIEF.RABBITHOLE",
+   "BELIEF.SCIENCE",
+   "A person can trust vaccines and still think officials hide other things, such as what happened on September 11."
+  ]
+ ]
 }

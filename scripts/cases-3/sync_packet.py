@@ -15,6 +15,8 @@ FILES = ('approved-manifest.json', 'site/items.json', 'owner-authorized-fixes.js
 KEEP = ('id', 'part', 'row', 'slot', 'key', 'cls', 'carry', 'codes', 'rev', 'kind', 'proposed', 'pair')
 # The parts that hold survey text. Part 5, for one, holds scoring decisions between profiles.
 PARTS = (1, 2, 3, 4, 6, 13)
+# Cards written in this repository and not on the review page. A refresh from the review folder keeps them.
+HERE_ONLY = (15,)
 
 
 def keep_admin_edits(incoming):
@@ -54,6 +56,9 @@ def read(folder):
         'when_second': [{k: w[k] for k in ('card', 'slot', 'half', 'setup') if k in w} for w in fixes['when_second']],
     }
     edits = keep_admin_edits({'cards': cards})
+    here = json.loads((HERE / 'packet/packet.json').read_text(encoding='utf-8'))
+    cards += [c for c in here['cards'] if c['part'] in HERE_ONLY]
+    decisions += [d for d in here['decisions'] if d['part'] in HERE_ONLY]
     return {
         'source': {name: hashlib.sha256(data).hexdigest() for name, data in raw.items()},
         'generated': manifest['generated'],

@@ -46,7 +46,7 @@ function sides(kind: string): { id: string; text: string; label?: string }[] {
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
   ['claims', 'Testing one claim'], ['weights', 'Counting and weighing'], ['fit', 'What a tradition also needs'], ['conflicts', 'Defining beliefs, one by one'],
-  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['stances', 'Issue stances'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
+  ['grades', 'From numbers to a grade'], ['specific', 'Rules for specific profiles'], ['across', 'Looking across profiles'], ['stances', 'Issue stances and personal beliefs'], ['example', 'A worked example'], ['balance', 'Strength of agreement'],
   ['comparison', 'Comparing two people'], ['tensions', 'Tensions'], ['updates', 'Updating a survey'], ['privacy', 'Privacy and earlier results'], ['limits', 'Checks and limits'],
 ]
 const Part = ({ id, children }: { id: string; children: ReactNode }) => {
@@ -229,6 +229,8 @@ export default function Methodology({ label }: { label: string }) {
               <li><b>Contradictions.</b> {stances.incompatible.length} more pairs contradict each other, either two stances or a stance and a profile. A pair is listed only if no set of answers could fully match both. Here only a stance can be lowered. A stance never changes the grade of a profile.</li>
               <li><b>Findings.</b> Some positions come down to a single statement. Those have no grade. They appear as narrow findings when your answers say them directly.</li>
             </ul>
+            <p><b>Personal beliefs</b> are profiles about things outside politics: faith, spirits, strange reports, official accounts and science. They are graded and paired by the same rules as the stances, and the results page lists them among the profiles. None of them can change the grade of a political profile, and no answer about prayer, spirits or miracles counts toward the ones about official accounts or science.</p>
+            <details><summary>All personal beliefs</summary><ul>{sides('Personal belief').map(x => <li key={x.id}>{x.text}.</li>)}</ul></details>
             <details><summary>All issue stances</summary><ul>{sides('Issue stance').map(x => <li key={x.id}>{x.text}{x.label ? <>. <small>{x.label}</small></> : '.'}</li>)}</ul></details>
             <details><summary>Findings on single issues</summary><ul>{sides('Specific finding').map(x => <li key={x.id}>{x.text}{x.label ? <>. <small>{x.label}</small></> : '.'}</li>)}</ul></details>
           </Part>

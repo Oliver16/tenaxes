@@ -321,8 +321,8 @@ test('every defining belief is marked irreducible or application, and every prof
 
 // ---- the reading list
 const bands = readings.bands, visible = readings.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
-test('446 visible positions, each on a real question with a place for every answer', () => {
-  assert.equal(visible.length, 446); assert.equal(new Set(visible).size, 446)
+test('460 visible positions, each on a real question with a place for every answer', () => {
+  assert.equal(visible.length, 460); assert.equal(new Set(visible).size, 460)
   const before = released.chromosomes.flatMap(c => c.regions.flatMap(r => r.bands))
   assert.deepEqual(visible.filter(b => before.includes(b)), before)
   for (const [id, b] of Object.entries(bands)) {

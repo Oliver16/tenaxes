@@ -883,6 +883,22 @@
    },
    "end": ".",
    "alone": {}
+  },
+  "NEW/government-did": {
+   "title": "What is on the record about the US government",
+   "start": "You say the US government really did these: ",
+   "end": ". The first three choices are documented: the Tuskegee syphilis study, the CIA’s MKUltra tests, and Operation Northwoods, a 1962 military proposal that was never carried out. There is no good evidence that jets spray the public.",
+   "word": "and",
+   "parts": {
+    "syphilis": "leaving Black men’s syphilis untreated to study it",
+    "lsd": "giving people LSD without telling them",
+    "cuba": "drafting a plan to stage attacks and blame Cuba",
+    "jets": "spraying the public with chemicals from passenger jets"
+   },
+   "alone": {
+    "none": "You say the US government did none of these. Three are documented: the Tuskegee syphilis study, the CIA’s MKUltra tests, and Operation Northwoods, a 1962 military proposal that was never carried out."
+   },
+   "topic": "BP-03"
   }
  }
 }

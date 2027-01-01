@@ -3983,5 +3983,632 @@
     "read": "Read through a fetch summary: sets out the objections, including doubts about free choice and a slide toward cases without consent"
    }
   ]
+ },
+ "BELIEF.FAITH": {
+  "name": "Religious faith",
+  "kind": "Personal belief",
+  "description": "People of religious faith believe God or a higher power is at work in the world. They trust that prayer can be answered and that there is more to life than what we can see. Most also take the Bible’s miracles, or many of them, as real events. Beliefs about politics vary widely among them.",
+  "matches_when": "This appears as a match when you say God or a higher power may act when people pray, and that angels or other spirits exist.",
+  "pair_with": "BELIEF.NATURALISM",
+  "separating_answer": "NEW/prayer-sick-friend, where a higher power that may act and comfort alone are separate choices.",
+  "beliefs": {
+   "FTH.prayer": {
+    "claim": "God or a higher power may act when people pray.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/prayer-sick-friend = power"
+    ],
+    "oppose": [
+     "NEW/prayer-sick-friend = comfort|nothing"
+    ]
+   },
+   "FTH.spirits": {
+    "claim": "Angels or other spirits exist.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/spirits-active = both|good|apart"
+    ],
+    "oppose": [
+     "NEW/spirits-active = no"
+    ]
+   },
+   "FTH.miracles": {
+    "claim": "At least some of the Bible’s miracles happened.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The usual case. A believer outside the biblical religions may not hold it.",
+    "support": [
+     "NEW/bible-miracles = all|some"
+    ],
+    "oppose": [
+     "NEW/bible-miracles = events|stories"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "AP-NORC Center for Public Affairs Research",
+    "title": "Poll on belief in angels, heaven, prayer and the unexplained",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://apnorc.org/?p=8000",
+    "opened": false,
+    "read": "At least two-thirds of US adults believe in angels, heaven and the power of prayer. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.NATURALISM": {
+  "name": "Naturalism",
+  "kind": "Personal belief",
+  "description": "Naturalists believe the natural world is all there is. Nothing supernatural answers prayers or works miracles, though religion can still comfort people and its stories can carry meaning. They look for natural causes, even for things nobody can explain yet.",
+  "matches_when": "This appears as a match when you say prayer does nothing beyond giving comfort, that no spirits are active in the world, and that the Bible’s miracles did not happen.",
+  "pair_with": "BELIEF.FAITH",
+  "separating_answer": "NEW/prayer-sick-friend, as for religious faith.",
+  "beliefs": {
+   "NAT.prayer": {
+    "claim": "Prayer can comfort people, and does nothing more.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/prayer-sick-friend = comfort|nothing"
+    ],
+    "oppose": [
+     "NEW/prayer-sick-friend = power|something"
+    ]
+   },
+   "NAT.spirits": {
+    "claim": "No angels, demons or other spirits are at work in the world.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/spirits-active = no"
+    ],
+    "oppose": [
+     "NEW/spirits-active = both|good|apart"
+    ]
+   },
+   "NAT.miracles": {
+    "claim": "The Bible’s miracles did not happen as miracles.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/bible-miracles = events|stories"
+    ],
+    "oppose": [
+     "NEW/bible-miracles = all|some"
+    ]
+   },
+   "NAT.dead": {
+    "claim": "The dead can appear to the living.",
+    "role": "contrary",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/spirits-appear = experienced|yes"
+    ],
+    "oppose": []
+   }
+  },
+  "sources": [
+   {
+    "author": "David Papineau",
+    "title": "Naturalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2020",
+    "type": "scholarly or reference",
+    "url": "https://plato.stanford.edu/entries/naturalism/",
+    "opened": false,
+    "read": "Naturalism says reality has no place for supernatural entities. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.SPIRITUAL": {
+  "name": "Open spirituality",
+  "kind": "Personal belief",
+  "description": "People with an open spirituality sense more to the world than science can measure, and they look for it in more than one place. They may feel close to those who have died, trust that prayer does something real, and find insight in astrology or psychics. Some belong to a religion and many do not.",
+  "matches_when": "This appears as a match when you believe the dead can appear to the living, that prayer does something real, and that there is something to astrology or psychics.",
+  "separating_answer": "NEW/something-real. Religious faith does not need astrology or psychics, and this does.",
+  "beliefs": {
+   "SPI.dead": {
+    "claim": "The dead can appear to the living.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/spirits-appear = experienced|yes"
+    ],
+    "oppose": [
+     "NEW/spirits-appear = no"
+    ]
+   },
+   "SPI.prayer": {
+    "claim": "Prayer does something real.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/prayer-sick-friend = power|something"
+    ],
+    "oppose": [
+     "NEW/prayer-sick-friend = comfort|nothing"
+    ]
+   },
+   "SPI.insight": {
+    "claim": "There is something real in astrology or psychics.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/something-real = astrology|psychics"
+    ],
+    "oppose": [
+     "NEW/something-real = none"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Pew Research Center",
+    "title": "Spirituality Among Americans",
+    "year": "2023",
+    "type": "scholarly or reference",
+    "url": "https://www.pewresearch.org/religion/2023/12/07/spirituality-among-americans/",
+    "opened": false,
+    "read": "Belief in spirits beyond the natural world is common among people who do not call themselves religious. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.PARANORMAL": {
+  "name": "Paranormal belief",
+  "kind": "Personal belief",
+  "description": "People with paranormal beliefs think some strange reports are true. Aliens may have come here, a few psychics may have a real gift, and something may be out in the woods. They would sooner look into a strange story than laugh at it.",
+  "matches_when": "This appears as a match when you believe aliens have visited Earth and see something real in astrology, psychics, curses or Bigfoot.",
+  "pair_with": "BELIEF.DOUBTER",
+  "separating_answer": "NEW/aliens, where visits to Earth and life elsewhere are separate choices.",
+  "beliefs": {
+   "PAR.aliens": {
+    "claim": "Intelligent aliens have visited Earth.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/aliens = hidden|visited"
+    ],
+    "oppose": [
+     "NEW/aliens = elsewhere|alone"
+    ]
+   },
+   "PAR.real": {
+    "claim": "There is something real in astrology, psychics, curses or Bigfoot.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/something-real = astrology|psychics|curses|bigfoot"
+    ],
+    "oppose": [
+     "NEW/something-real = none"
+    ]
+   },
+   "PAR.dead": {
+    "claim": "The dead can appear to the living.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The usual case, and the most common paranormal belief in polls.",
+    "support": [
+     "NEW/spirits-appear = experienced|yes"
+    ],
+    "oppose": [
+     "NEW/spirits-appear = no"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Gallup",
+    "title": "Paranormal Phenomena Met With Skepticism",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://news.gallup.com/poll/692738/paranormal-phenomena-met-skepticism.aspx",
+    "opened": false,
+    "read": "Asks about eight paranormal beliefs, and finds one group open to several of them and another that doubts most. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.DOUBTER": {
+  "name": "Paranormal skepticism",
+  "kind": "Personal belief",
+  "description": "Paranormal skeptics want good evidence before they believe a strange claim. They see no sign that aliens have come here, or that psychics, astrology, curses or Bigfoot are real. Many would change their minds if the proof turned up.",
+  "matches_when": "This appears as a match when you say aliens have not visited Earth and see nothing real in astrology, psychics, curses or Bigfoot.",
+  "pair_with": "BELIEF.PARANORMAL",
+  "separating_answer": "NEW/aliens, as for paranormal belief.",
+  "beliefs": {
+   "SKP.aliens": {
+    "claim": "Intelligent aliens have not visited Earth.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/aliens = elsewhere|alone"
+    ],
+    "oppose": [
+     "NEW/aliens = hidden|visited"
+    ]
+   },
+   "SKP.real": {
+    "claim": "Astrology, psychics, curses and Bigfoot have nothing real to them.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/something-real = none"
+    ],
+    "oppose": [
+     "NEW/something-real = astrology|psychics|curses|bigfoot"
+    ]
+   },
+   "SKP.dead": {
+    "claim": "The dead probably do not appear to the living.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The usual case. Some people doubt the rest and believe this for religious reasons.",
+    "support": [
+     "NEW/spirits-appear = doubt|no"
+    ],
+    "oppose": [
+     "NEW/spirits-appear = experienced|yes"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Gallup",
+    "title": "Paranormal Phenomena Met With Skepticism",
+    "year": "2025",
+    "type": "scholarly or reference",
+    "url": "https://news.gallup.com/poll/692738/paranormal-phenomena-met-skepticism.aspx",
+    "opened": false,
+    "read": "Asks about eight paranormal beliefs, and finds one group open to several of them and another that doubts most. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.RABBITHOLE": {
+  "name": "Down the rabbit hole",
+  "kind": "Personal belief",
+  "description": "For people down the rabbit hole, the official story is where the questions start. They think hidden groups shape many big events, that officials have had a hand in some of the worst, and that the truth is being kept from the public. They can point to real cover-ups from the past as a reason to keep digging.",
+  "matches_when": "This appears as a match when you think secret groups are often behind world events, that US officials had a part in September 11 or Kennedy’s death, and that another big truth is being hidden.",
+  "pair_with": "BELIEF.OFFICIAL",
+  "separating_answer": "NEW/secret-group, where “often” and “sometimes” are separate choices.",
+  "beliefs": {
+   "RAB.groups": {
+    "claim": "Secret groups are often behind the events that shock the world.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/secret-group = often|always"
+    ],
+    "oppose": [
+     "NEW/secret-group = never|sometimes"
+    ]
+   },
+   "RAB.officials": {
+    "claim": "US officials had a part in September 11 or in Kennedy’s death.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/september-11 = let|helped",
+     "NEW/kennedy = inside"
+    ],
+    "oppose": [
+     "NEW/september-11 = none AND NEW/kennedy = alone|others"
+    ]
+   },
+   "RAB.hidden": {
+    "claim": "The public is being deceived about something big, such as aliens, the Moon landing, the shape of the Earth or vaccines.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/aliens = hidden",
+     "NEW/moon-landing = footage|staged",
+     "NEW/government-did = jets",
+     "NEW/earth-shape = flat|doubts",
+     "NEW/childhood-vaccines = covered",
+     "NEW/covid-vaccines = control"
+    ],
+    "oppose": [
+     "NEW/aliens = visited|elsewhere|alone AND NEW/moon-landing = yes AND NEW/government-did = ~jets AND NEW/earth-shape = round AND NEW/childhood-vaccines = safe|schedule|risky AND NEW/covid-vaccines = worked|played|oversold|harm"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Robert Brotherton, Christopher C. French and Alan D. Pickering",
+    "title": "Measuring Belief in Conspiracy Theories: The Generic Conspiracist Beliefs Scale, Frontiers in Psychology",
+    "year": "2013",
+    "type": "scholarly or reference",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00279/full",
+    "opened": false,
+    "read": "Treats conspiracy belief as a general outlook resting on a few assumptions about how common conspiracies are, not on any one event. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.OFFICIAL": {
+  "name": "Trust in the official record",
+  "kind": "Personal belief",
+  "description": "People who trust the official record think the usual account of big events is mostly right. Governments make mistakes and sometimes lie, they would say, but large secrets are hard to keep and a hidden plot is rarely the best explanation. They want strong proof before they drop the standard account.",
+  "matches_when": "This appears as a match when you accept the standard account of September 11 and the Moon landing, and think secret groups are seldom behind world events.",
+  "pair_with": "BELIEF.RABBITHOLE",
+  "separating_answer": "NEW/secret-group, as for down the rabbit hole.",
+  "beliefs": {
+   "OFF.groups": {
+    "claim": "Secret groups are seldom behind the events that shock the world.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/secret-group = never|sometimes"
+    ],
+    "oppose": [
+     "NEW/secret-group = often|always"
+    ]
+   },
+   "OFF.sept11": {
+    "claim": "The US government failed to stop September 11 and had no other part in it.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/september-11 = none"
+    ],
+    "oppose": [
+     "NEW/september-11 = let|helped|doubt"
+    ]
+   },
+   "OFF.moon": {
+    "claim": "Astronauts landed on the Moon in 1969.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/moon-landing = yes"
+    ],
+    "oppose": [
+     "NEW/moon-landing = footage|staged"
+    ]
+   },
+   "OFF.kennedy": {
+    "claim": "Oswald killed Kennedy alone.",
+    "role": "common",
+    "strength": "partial",
+    "why": "Part of the official account, though many who accept the rest doubt it.",
+    "support": [
+     "NEW/kennedy = alone"
+    ],
+    "oppose": [
+     "NEW/kennedy = inside"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Robert Brotherton, Christopher C. French and Alan D. Pickering",
+    "title": "Measuring Belief in Conspiracy Theories: The Generic Conspiracist Beliefs Scale, Frontiers in Psychology",
+    "year": "2013",
+    "type": "scholarly or reference",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2013.00279/full",
+    "opened": false,
+    "read": "Treats conspiracy belief as a general outlook resting on a few assumptions about how common conspiracies are, not on any one event. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.VACCINEDOUBT": {
+  "name": "Vaccine skepticism",
+  "kind": "Personal belief",
+  "description": "Vaccine skeptics think the risks of vaccines are greater than people are told. They doubt the standard childhood shots as well as the COVID vaccines, and they want each person or parent to decide. Some distrust drug companies or health agencies, and some have seen what they believe was an injury.",
+  "matches_when": "This appears as a match when you think the standard childhood vaccines are too risky for many kids or harmful, and that the COVID vaccines did more harm than good or were meant to harm.",
+  "pair_with": "BELIEF.SCIENCE",
+  "separating_answer": "NEW/childhood-vaccines. Doubt about the COVID vaccines alone is not enough.",
+  "beliefs": {
+   "VAX.childhood": {
+    "claim": "The standard childhood vaccines are too risky for many kids.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/childhood-vaccines = risky|covered"
+    ],
+    "oppose": [
+     "NEW/childhood-vaccines = safe"
+    ]
+   },
+   "VAX.covid": {
+    "claim": "The COVID vaccines did more harm than good.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/covid-vaccines = harm|control"
+    ],
+    "oppose": [
+     "NEW/covid-vaccines = worked|played"
+    ]
+   },
+   "VAX.choice": {
+    "claim": "Workers should decide for themselves about a vaccine, even in a nursing home.",
+    "role": "defining",
+    "kind": "application",
+    "strength": "full",
+    "why": "The usual case when a vaccine is required for a job.",
+    "support": [
+     "T6 = leave_choice_to_worker"
+    ],
+    "oppose": [
+     "T6 = require_vaccine"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Noni E. MacDonald and the SAGE Working Group on Vaccine Hesitancy",
+    "title": "Vaccine hesitancy: Definition, scope and determinants, Vaccine",
+    "year": "2015",
+    "type": "scholarly or reference",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25896383/",
+    "opened": false,
+    "read": "Hesitancy varies by vaccine, so a person can accept some and doubt others. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.SCIENCE": {
+  "name": "Trust in mainstream science",
+  "kind": "Personal belief",
+  "description": "People who trust mainstream science accept what most scientists have concluded, on vaccines as on the shape of the Earth. They know studies can be wrong and that treatments carry risks. They expect science to find and fix its own mistakes.",
+  "matches_when": "This appears as a match when you say the Earth is round, the standard childhood vaccines are safe and worth it, and the COVID vaccines helped overall.",
+  "pair_with": "BELIEF.VACCINEDOUBT",
+  "separating_answer": "NEW/childhood-vaccines, as for vaccine skepticism.",
+  "beliefs": {
+   "SCI.earth": {
+    "claim": "The Earth is round.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/earth-shape = round"
+    ],
+    "oppose": [
+     "NEW/earth-shape = flat|doubts"
+    ]
+   },
+   "SCI.childhood": {
+    "claim": "The standard childhood vaccines are safe and worth it.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/childhood-vaccines = safe"
+    ],
+    "oppose": [
+     "NEW/childhood-vaccines = risky|covered"
+    ]
+   },
+   "SCI.covid": {
+    "claim": "The COVID vaccines helped overall.",
+    "role": "defining",
+    "kind": "irreducible",
+    "strength": "full",
+    "why": "Part of what the name means.",
+    "support": [
+     "NEW/covid-vaccines = worked|played"
+    ],
+    "oppose": [
+     "NEW/covid-vaccines = harm|control"
+    ]
+   }
+  },
+  "sources": [
+   {
+    "author": "Noni E. MacDonald and the SAGE Working Group on Vaccine Hesitancy",
+    "title": "Vaccine hesitancy: Definition, scope and determinants, Vaccine",
+    "year": "2015",
+    "type": "scholarly or reference",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25896383/",
+    "opened": false,
+    "read": "Hesitancy varies by vaccine, so a person can accept some and doubt others. Read as a search extract, not in full."
+   },
+   {
+    "author": "Centers for Disease Control and Prevention",
+    "title": "Safety Considerations for COVID-19 Vaccines",
+    "year": "",
+    "type": "primary",
+    "url": "https://cdc.gov/covid/hcp/vaccine-considerations/safety-considerations.html",
+    "opened": false,
+    "read": "Lists a rare risk of heart inflammation after mRNA vaccines, mostly in young males. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.COVIDONLY": {
+  "name": "COVID vaccine criticism",
+  "description": "You think the standard childhood vaccines are worth it, and you have a complaint about the COVID ones. The risks were played down, they were oversold, or they did more harm than good. Doubting one vaccine is not the same as doubting them all.",
+  "matches_when": "This finding appears when you say the childhood vaccines are worth it and criticize the COVID vaccines.",
+  "separating_answer": "NEW/covid-vaccines, read together with NEW/childhood-vaccines.",
+  "claim": "Childhood vaccines are worth it, and the COVID vaccines deserve criticism.",
+  "finding": [
+   "NEW/childhood-vaccines = safe|schedule AND NEW/covid-vaccines = played|oversold|harm"
+  ],
+  "sources": [
+   {
+    "author": "Noni E. MacDonald and the SAGE Working Group on Vaccine Hesitancy",
+    "title": "Vaccine hesitancy: Definition, scope and determinants, Vaccine",
+    "year": "2015",
+    "type": "scholarly or reference",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25896383/",
+    "opened": false,
+    "read": "Hesitancy varies by vaccine, so a person can accept some and doubt others. Read as a search extract, not in full."
+   },
+   {
+    "author": "Centers for Disease Control and Prevention",
+    "title": "Safety Considerations for COVID-19 Vaccines",
+    "year": "",
+    "type": "primary",
+    "url": "https://cdc.gov/covid/hcp/vaccine-considerations/safety-considerations.html",
+    "opened": false,
+    "read": "Lists a rare risk of heart inflammation after mRNA vaccines, mostly in young males. Read as a search extract, not in full."
+   }
+  ]
+ },
+ "BELIEF.FLATEARTH": {
+  "name": "Flat Earth",
+  "description": "You think the Earth is flat. People who hold this view tend to trust what they can see for themselves over what scientists and space agencies report.",
+  "matches_when": "This finding appears when you say the Earth is flat.",
+  "separating_answer": "NEW/earth-shape, where “flat” is a separate choice from having doubts.",
+  "claim": "The Earth is flat.",
+  "finding": [
+   "NEW/earth-shape = flat"
+  ],
+  "sources": [
+   {
+    "author": "Lawrence C. Hamilton, Carsey School of Public Policy",
+    "title": "Conspiracy vs. Science: A Survey of U.S. Public Beliefs",
+    "year": "2022",
+    "type": "scholarly or reference",
+    "url": "https://carsey.unh.edu/publication/conspiracy-vs-science-survey-us-public-beliefs",
+    "opened": false,
+    "read": "About one in ten people in a US survey agreed that the Earth is flat. Read as a search extract, not in full."
+   }
+  ]
  }
 }

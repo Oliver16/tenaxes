@@ -248,10 +248,11 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   }
 
   const variant = layout.orders[orderIndex!]
+  const partSize = Math.ceil(variant.length / 7)
   const transitionModule = variant[Math.max(variant.indexOf('chg-econ'), variant.indexOf('own-mix'))]
   for (const [index, id] of variant.entries()) {
     const mod = layout.modules.get(id)!
-    currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / 16), slots: [] }
+    currentModule = { id, chapter: mod.chapter, lead: mod.lead, part: 1 + Math.floor(index / partSize), slots: [] }
     for (const slot of mod.roots) {
       if (!ruled || !transitionSlotSet.has(slot)) visit(slot)
     }
