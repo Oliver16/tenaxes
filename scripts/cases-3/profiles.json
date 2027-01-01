@@ -2895,8 +2895,7 @@
      "S4.a/Common/1 = sufficient"
     ],
     "oppose": [
-     "S4.a/Common/1 = rejected|relevant",
-     "S1.d.body/Common/1 = disagree"
+     "S4.a/Common/1 = rejected|relevant"
     ]
    },
    "PAT.informed": {
