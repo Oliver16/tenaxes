@@ -1,8 +1,9 @@
 // The usual ways a political test hands back its result: a dot on a compass, a point in a cube, a row of sliders.
 // Generic drawings with made-up scores, kept consistent with the numbers printed under them.
 
-const COMPASS = { economic: -3.5, social: 4 }
-const CUBE = { economic: -3.5, social: 4, foreign: -4 }
+const COMPASS = { economic: -3.5, social: 3 }
+// placed so the dot stays clear of the cube's own edges
+const CUBE = { economic: -3.5, social: 3, foreign: 1 }
 const SLIDERS: [string, string, number, string, string][] = [
   ['Equality', 'Markets', 66, '#f2a09b', '#f3d27a'],
   ['Nation', 'World', 41, '#f3b98a', '#8fcfc6'],
@@ -30,16 +31,16 @@ function Compass() {
 const at = (e: number, s: number, f: number): [number, number] => { const k = (f + 10) / 20; return [4 + (e + 10) * 3.15 + k * 31, 97 - (s + 10) * 3.15 - k * 28] }
 const poly = (...p: [number, number, number][]) => p.map(q => at(...q).map(n => n.toFixed(1)).join(',')).join(' ')
 function Cube() {
-  const { economic: e, social: s, foreign: f } = CUBE, [x, y] = at(e, s, f)
+  const { economic: e, social: s, foreign: f } = CUBE, [x, y] = at(e, s, f), [fx, fy] = at(e, -10, f)
   return (
     <div className="f-cube">
       <svg viewBox="0 0 102 100">
         <polygon points={poly([-10, -10, 10], [10, -10, 10], [10, 10, 10], [-10, 10, 10])} fill="#96bfec" />
         <polygon points={poly([-10, -10, -10], [10, -10, -10], [10, -10, 10], [-10, -10, 10])} fill="#a5d79f" />
         <polygon points={poly([-10, -10, -10], [-10, -10, 10], [-10, 10, 10], [-10, 10, -10])} fill="#f2a09b" />
-        <g stroke="#17171c" strokeWidth=".8" strokeDasharray="2 1.8" fill="none">
-          <polyline points={poly([e, s, f], [e, -10, f], [e, -10, -10])} /><polyline points={poly([e, -10, f], [-10, -10, f])} /><polyline points={poly([e, s, f], [-10, s, f])} />
-        </g>
+        {/* one drop line to a shadow on the floor shows the depth */}
+        <ellipse cx={fx} cy={fy} rx="4" ry="1.7" fill="#17171c" fillOpacity=".4" />
+        <path d={`M${x} ${y}V${fy}`} stroke="#17171c" strokeWidth=".8" strokeDasharray="2 1.8" />
         <circle cx={x} cy={y} r="4" fill="#d92f49" stroke="#17171c" strokeWidth="1.3" />
         <g stroke="#17171c" strokeWidth="1" fill="none" strokeLinejoin="round">
           <polygon points={poly([-10, -10, -10], [10, -10, -10], [10, 10, -10], [-10, 10, -10])} />
