@@ -2,17 +2,18 @@
 
 **Queued for review.** This is an optional report for the result owner. Admin analytics cannot request a report for an individual. Generating, saving and sharing are separate decisions. The backend is disabled by default. Explicit consent and server configuration are required.
 
-See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v4-sample.json) and [the earlier paired example](deep-dive-sample.json).
+See [the six-section UI contract](deep-dive-claude.md), [the current sample](deep-dive-v5-sample.json) and [the earlier paired example](deep-dive-sample.json).
 
-## Writing rubric for deep-dive-4
+## Writing rubric for deep-dive-5
 
-Write one argument about the person's moral priorities and how those priorities play out in public life. Use five connected paragraphs, usually 300–420 words when the evidence warrants it. A political label, a collection of matching answers or a moral score cannot substitute for an explanation.
+Write one argument about the person's moral priorities and how those priorities play out in public life. Use six connected paragraphs, usually 50–85 words each when the evidence warrants it. A political label, a collection of matching answers or a moral score cannot substitute for an explanation.
 
 1. **Whose claims matter?** Lead with a concrete choice about what people owe each other. Compare stated values with the choice. Distinguish a personal commitment from a rule the person believes everyone must follow. Preserve conditional wording. Choosing an administrator for a hypothetical program does not establish support for that program.
-2. **Where do obligations change?** Test the same idea against distance, need, family, citizenship, cost or concern for future people or animals. Equal worth and identical treatment are distinct.
-3. **Who can enforce that duty?** Examine the line between moral disapproval and coercion, or between a personal duty and a duty for public institutions. Use an applied case.
-4. **How should power be used?** Connect policy and institutional design. Identify whose interests the arrangement protects, who has discretion and who bears a cost. Weigh another reading of the evidence.
-5. **Where is the limit?** Return to the opening claim with the strongest relevant exception. End on a concrete unresolved choice that could distinguish two interpretations. Keep unrelated contradictions in their own section.
+2. **What freedom protects.** Test a personal or civil liberty against a limit the person accepts. Distinguish disapproval from prohibition.
+3. **When authority is legitimate.** Separate a right to rule, obedience to particular laws and confidence in officials. Explain who can challenge power.
+4. **A view of human nature.** Prefer explicit answers about judgment, cooperation and capacity for change. Test them against institutional choices and consider other explanations.
+5. **What society is for.** Connect a material choice with a social or cultural one to explore what people should achieve together and what remains a private responsibility.
+6. **The hardest test.** Use the strongest counterexample to distinguish rival explanations in a specific case. Mark hypothetical cases clearly and leave genuine uncertainty open.
 
 These are prompts for interpretation, never a diagnosis or a fixed moral typology. The same answers can sustain different explanations. The model should make uncertainty explicit and use fewer words when evidence is thin.
 

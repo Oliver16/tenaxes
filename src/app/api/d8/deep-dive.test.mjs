@@ -94,14 +94,15 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
         title: 'Revised',
         reading:
           packet.finding.section === 'philosophy'
-            ? [packet.reply, 'Scope', 'Freedom', 'Test case', 'Limit']
+            ? [packet.reply, 'Scope', 'Freedom', 'Human nature', 'Purpose', 'Limit']
             : packet.reply,
         ...(bad ? { id: 'unrelated' } : {}),
       }
     } else {
       const make = (i) => ({
         title: 'Finding ' + i,
-        reading: i === 1 ? ['Thesis', 'Scope', 'Freedom', 'Test case', 'Limit'] : 'Original ' + i,
+        reading:
+          i === 1 ? ['Thesis', 'Scope', 'Freedom', 'Human nature', 'Purpose', 'Limit'] : 'Original ' + i,
         support:
           i === 1
             ? [...new Set([primary.id, other.id, ...packet.moralEvidence.slice(0, 8).map((x) => x.id)])]
@@ -165,8 +166,20 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal(calls, 6)
   const [original, updated] = state.history
   assert.equal(original.findings.length, 6)
-  assert.equal(original.findings[0].reading, 'Thesis\n\nScope\n\nFreedom\n\nTest case\n\nLimit')
-  assert.equal(updated.findings[0].reading, 'Context one\n\nScope\n\nFreedom\n\nTest case\n\nLimit')
+  assert.equal(original.findings[0].reading, 'Thesis\n\nScope\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
+  assert.equal(
+    updated.findings[0].reading,
+    'Context one\n\nScope\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit',
+  )
+  for (const report of [original, updated]) {
+    const [essay, next] = report.findings
+    assert.deepEqual(
+      essay.passages.map((p) => p.text),
+      essay.reading.split('\n\n'),
+    )
+    assert.equal(essay.passages[3].heading, 'A view of human nature')
+    assert.equal(next.passages, undefined)
+  }
   assert.equal(updated.findings[2].reading, 'Context two')
   assert.equal(new Set(original.findings.map((f) => f.id)).size, 6)
   assert.deepEqual(updated.questions, original.questions)
@@ -215,7 +228,7 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   const packet = prepare(result, undefined, {})
   const essay = {
     title: 'Test',
-    reading: ['Claim', 'Scope', 'Limits', 'Application', 'Boundary'],
+    reading: ['Claim', 'Scope', 'Limits', 'Application', 'Purpose', 'Boundary'],
     question: null,
     support: [],
     counter: [],
@@ -235,7 +248,15 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   essay.support = moral.slice(0, 2)
   assert.throws(run, /Narrow synthesis/)
   essay.support.push(...other.slice(0, 2))
-  assert.equal(run().findings[0].reading.split('\n\n').length, 5)
+  assert.equal(run().findings[0].reading.split('\n\n').length, 6)
+  const last = essay.reading.pop()
+  assert.throws(run)
+  essay.reading.push(last)
+  essay.reading[0] = 'One\n\nthought'
+  assert.equal(run().findings[0].passages[0].text, 'One thought')
+  raw.philosophy.push(essay)
+  assert.throws(run)
+  raw.philosophy.pop()
   const thin = {
     ...packet,
     moralEvidence: [],
