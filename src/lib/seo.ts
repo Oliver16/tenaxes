@@ -13,7 +13,7 @@ export function page(path: string, title: string, description: string): Metadata
   }
 }
 /** Pages worth finding in a search. Everything else is personal or an old address. */
-export const PUBLIC_PAGES = ['/', '/sample', '/methodology', '/privacy', '/terms', '/contact']
+export const PUBLIC_PAGES = ['/', '/sample', '/labels', '/methodology', '/privacy', '/terms', '/contact']
 
 /** The same facts in the form search engines read directly. */
 export const structuredData = (description: string) => ({

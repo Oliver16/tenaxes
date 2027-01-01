@@ -4,6 +4,7 @@ import { permanentRedirect } from 'next/navigation'
 import { page } from '@/lib/seo'
 import 'katex/dist/katex.min.css'
 import catalogJson from '@/lib/d8/catalog.json'
+import slugs from '@/lib/label-slugs.json'
 import readingsJson from '../d8/genome-readings.json'
 import { applicationPrompts } from '../d8/application-prompts'
 import { Eq, M } from './math'
@@ -31,6 +32,7 @@ const KINDS: [string, string][] = [
   ['Philosophical position', 'Philosophical positions'], ['Economic system', 'Economic systems'], ['Specific finding', 'Specific finding'],
 ]
 const byKind = KINDS.map(([kind, label]) => ({ label, names: Object.entries(readings.kinds).filter(([, k]) => k === kind).map(([id]) => plain(catalog.names[id])).sort() }))
+const labels = slugs as Record<string, string>
 
 const SECTIONS: [string, string][] = [
   ['overview', 'Overview'], ['questions', 'Questions and routing'], ['bands', 'From answers to bands'], ['profiles', 'What a profile is'],
@@ -122,7 +124,7 @@ export default async function MethodologyPage({ searchParams }: { searchParams?:
               <li><b>{roles('Contradictory')}</b><span>Contradictory</span>Beliefs that conflict with it</li>
             </ul>
             <details><summary>All {Object.keys(catalog.names).length} profiles</summary>
-              {byKind.map(k => <p key={k.label}><b>{k.label} ({k.names.length}).</b> {k.names.join(', ')}.</p>)}
+              {byKind.map(k => <p key={k.label}><b>{k.label} ({k.names.length}).</b> {k.names.map((n, i) => <span key={n}>{i > 0 && ', '}<Link href={'/labels/' + labels[n]} prefetch={false}>{n}</Link></span>)}.</p>)}
             </details>
             <p>The profiles overlap, and many answer different questions. One is about who should own firms, another about how punishment works. So each is graded on its own, and you can match several or none.</p>
           </Part>

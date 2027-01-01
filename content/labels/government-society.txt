@@ -1,0 +1,374 @@
+@AUTH.CL|classical-liberalism|What is classical liberalism?
+L Classical liberalism holds that people should be free from interference, and that private property, markets and limited government protect that freedom. [sep-lib@§§2.1–2.3] Most classical liberals still give government some jobs: Adam Smith included defense, justice, public works and part of basic schooling. [smith]
+B Interference with people’s freedom needs a good reason.
+B Secure property helps people stay independent of rulers and patrons. [sep-lib@§§2.1–2.3]
+B Private firms and open trade should be the basis of the economy.
+B A state is needed, but strong legal limits should bind it.
+X Central planning of the economy.
+V The preferred size of government ranges from a near-minimal state to one that guarantees a modest minimum. [sep-lib@§§2.1–2.3] Friedrich Hayek accepted a basic minimum while rejecting attempts to fix everyone’s share. [zwolhayek]
+N AUTH.SL|Social liberalism holds that freedom also takes real opportunity, which government should help provide. [sep-lib@§§2.1–2.3]
+N AUTH.RL|Right-libertarianism allows far less taxation, in strict versions only enough to protect rights. [sep-libt]
+
+@AUTH.RL|right-libertarianism|What is right-libertarianism?
+L Right-libertarianism holds that people own themselves, may acquire strong private property rights, and may be forced only in response to force or fraud. It differs from left-libertarianism over natural resources: first owners owe others no equal share of their value. [sep-libt]
+B People have strong rights to control their own bodies and lives. [sep-libt]
+B Owners may keep what they justly acquire and earn.
+B Force is justified only against force or fraud.
+B Government should regulate the economy lightly, if at all.
+X The claim that everyone is owed an equal share of the value of natural resources.
+V Robert Nozick defended a minimal state, while others reject the state entirely. Some argue from rights and others from results. [sep-libt]
+N AUTH.LL|Left-libertarianism shares self-ownership but gives everyone an equal claim to natural resources. [sep-libt]
+N AUTH.MIN|Minarchism answers a narrower question, about how much state there should be. One person can hold both.
+
+@AUTH.LL|left-libertarianism|What is left-libertarianism?
+L Left-libertarianism combines strong rights over oneself with the view that natural resources belong to everyone equally. People who take exclusive use of land or resources may owe others compensation. [sep-libt]
+B People have strong rights to control their own bodies and lives. [sep-libt]
+B Everyone has an equal claim to the value of natural resources. [sep-libt]
+X Unlimited private claims to natural resources with nothing owed to others.
+V Writers such as Hillel Steiner differ over how equal shares should be measured. The same name is also used for an anti-capitalist, mostly anarchist school, which is a separate view. [sep-libt]
+N AUTH.RL|Right-libertarianism also begins with self-ownership but rejects equal shares in resources. [sep-libt]
+N ECON.15|Georgism claims land rent for the community and need not rest on self-ownership.
+
+@AUTH.MIN|minarchism|What is minarchism?
+L Minarchism holds that a state is justified but should do little more than protect people from force, theft and fraud. Robert Nozick’s minimal state, which may protect rights and nothing more, is the best-known version. [sep-libt@§5]
+B A state with compulsory authority can be legitimate.
+B A protective state, with police, courts and defense, should be permanent.
+B Public services beyond protection should be tightly limited. [sep-libt@§5]
+X Abolishing all compulsory public authority.
+V Some would pay for the state through taxes and others through voluntary means. The argument works for both right- and left-libertarians. [sep-libt@§5]
+N ECON.13|Anarcho-capitalism would leave even courts and police to private firms.
+N AUTH.CL|Classical liberalism usually allows public goods and a modest safety net. [sep-lib@§2.1]
+
+@AUTH.PA|political-anarchism|What is political anarchism?
+L Political anarchism holds that the state’s compulsory power is illegitimate and that society should in the end do without it. [sep-anar] Anarchists propose other ways to organize shared life, such as voluntary associations and local self-management.
+B Compulsory state authority is not justified. [sep-anar]
+B The long-run aim is a society without a state.
+X A state with compulsory authority as the permanent arrangement.
+V The tradition includes collectivist, communist, individualist, market, religious and feminist strands, and not every anarchist makes abolishing the state the main task. [sep-anar]
+N AUTH.PH|Philosophical anarchism denies that there is a duty to obey, without having to seek abolition. [sep-oblig]
+N AUTH.MIN|Minarchism accepts a permanent state with a narrow job. [sep-libt@§5]
+
+@AUTH.PH|philosophical-anarchism|What is philosophical anarchism?
+L Philosophical anarchism holds that there is no general duty to obey the law simply because the state made it. [sep-oblig] Its holders need not want to abolish the state, and may still see strong moral reasons to do much of what the law requires. [sep-oblig]
+B A law’s existence does not by itself create a moral duty to obey it. [sep-oblig]
+X An unconditional duty to obey because the state commands it.
+V Robert Paul Wolff argued that state authority can never fit with personal autonomy. A. John Simmons argues that existing states have not earned it. Critics say the view leaves open what anyone should do in practice. [sep-anar]
+N AUTH.PA|Political anarchism adds the goal of a society without a state.
+N AUTH.MIN|Minarchism holds that a limited state can have legitimate authority.
+
+@AUTH.REP|civic-republicanism|What is civic republicanism?
+L Civic republicanism holds that freedom means not being under anyone’s unchecked power, even if that power is never used. [sep-repu] A person with a kind master is still unfree, because the master could interfere at any time. It is a theory of freedom, and has no tie to the US Republican Party.
+B Freedom includes security against arbitrary power. [sep-repu]
+B Power that is never used can still limit freedom. [sep-repu]
+X Seeing freedom only as the absence of actual interference points away from it.
+V Philip Pettit stresses the power of citizens to contest decisions, while other writers stress fair procedures, and civic humanists prize taking part for its own sake. [sep-repu] Older texts such as Machiavelli’s already weighed how to limit those who hold power. [machiavelli]
+N AUTH.CON|Constitutionalism supports limits on rulers, for this or for other reasons.
+N AUTH.CL|Classical liberalism usually understands freedom as the absence of interference.
+
+@AUTH.SL|social-liberalism|What is social liberalism?
+L Social liberalism holds that people are free only if they have real opportunities as well as legal rights, and that government should help provide them. L. T. Hobhouse, an early defender, argued that society owes its members the conditions for supporting themselves as a matter of justice. [hobhouse]
+B Individuals should be free to shape their own lives.
+B Freedom takes real opportunity, not only the absence of a ban. [hobhouse]
+B Government should secure the conditions that make freedom practical. [sep-lib@§§2.1–2.3]
+X Permanently placing civil freedom beneath one compulsory way of life.
+V Hobhouse, John Maynard Keynes, William Beveridge and John Rawls supported different economic programs. Services can be provided by government or by voluntary groups.
+N AUTH.CL|Classical liberalism ties freedom more closely to private property. [sep-lib@§§2.1–2.3]
+N ECON.03|Social democracy starts from equality and the position of workers, not from individual freedom.
+
+@SOC.01|feminism|What is feminism?
+L Feminism holds that women face injustice because they are women, and that this should end. It is a family of views, not a single theory: most treat equal rights as necessary, but many say equal rights are not enough. [sep-fem]
+B Women and men should have the same civil, political, property and family rights. [sep-fem]
+B The subordination of women is unjust and should end. [sep-fem]
+X Unequal rights for women in law, politics or the family.
+V Liberal, socialist, radical and intersectional feminists explain injustice differently. Equity feminists think the political task is largely finished in the United States, while cultural libertarian feminists oppose sexist customs but reject government remedies. [sep-libfem]
+N AUTH.SL|Supporting equal rights is common well beyond feminism. In a 2020 US survey, 74% of feminists and 39% of other adults said the country had not gone far enough on equality. [pew]
+N SOC.04|Progressivism covers many other subjects.
+
+@SOC.04|progressivism|What is progressivism?
+L Progressivism holds that government should be used actively to open opportunity, check private power and reduce injustice. The US Progressive Party of 1912 promised social and industrial justice, direct democracy and votes for women. [prog1912]
+B Elections should be open and competitive.
+B Government should widen opportunity and narrow gaps. [cpc]
+B Government should guarantee essential services. [cpc]
+B Women and men, and people of every race, should have equal rights.
+X Unequal rights, closed elections, or leaving opportunity to chance.
+V The label has changed over time. Leading reform economists of the original Progressive Era defended excluding immigrants and workers on eugenic grounds, though not all progressives agreed. [leonard] Today’s progressives make racial justice a central aim. [cpc]
+N AUTH.SL|Social liberalism starts from personal freedom. Progressivism starts from removing barriers and injustice.
+N ECON.03|Social democracy has a clearer view on ownership and the economy.
+
+@SOC.02|secular-social-conservatism|What is secular social conservatism?
+L Secular social conservatism defends traditional family and moral norms with social and practical reasons instead of religious ones. Conservatism itself does not depend on religious belief. [sep-cons]
+B Public life should encourage a shared moral order.
+B Public policy should favor the married, two-parent family.
+B The public case for these norms should rest on social and practical reasons.
+X A case that rests only on religious authority points to religious conservatism.
+V Patrick Devlin argued that society may use the law to protect its shared morality, within limits. [sep-law] Others rely on custom and persuasion. Some support same-sex marriage as a way to strengthen marriage.
+N AUTH.RC|Religious conservatism gives religious teaching as the reason.
+N CULT.01|Traditional conservatism is about institutions and the pace of change, and may have no program for the family.
+
+@SOC.03|populist-radical-right|What is the populist radical right?
+L The populist radical right is a family of parties and movements that combines nativism, authoritarianism and populism. That is the political scientist Cas Mudde’s definition, and he requires all three together. [mudde10] In his usage it is radical, not extreme: it accepts elections but opposes parts of liberal democracy. [mudde10]
+B The country should belong to its native group, and outsiders and foreign ideas are a threat. [mudde10]
+B Authority and order come first, with tough punishment for people who break the rules. [mudde10]
+B Politics is a struggle between a pure people and a corrupt elite. [mudde10]
+X Holding only one or two of these three. Polyaxis then shows the separate beliefs and not this label.
+V Economic views range from free-market to generous welfare for natives. Some researchers find that nationalism matters more than populism in these parties and advise against defining them by populism. [rodi]
+N AUTH.POP|Populism can be left-wing or right-wing and need not be nativist. [mudde04]
+N CULT.04|National conservatism puts the nation first without requiring the appeal against elites.
+
+@AUTH.RC|religious-conservatism|What is religious conservatism?
+L Religious conservatism holds that public life should sustain moral traditions rooted in faith and pass them on. The Manhattan Declaration of 2009, signed by Orthodox, Catholic and Evangelical Christians, argues on this basis for laws protecting life, marriage and religious liberty. [manhattan]
+B Public life should carry inherited religious moral norms from one generation to the next.
+X Holding the same policies for purely practical reasons points to secular social conservatism.
+V It is found in many religions. Holders differ over having an official church, over the death penalty and over how much morality the law should enforce. The Manhattan Declaration itself acknowledges that some Christians disagree. [manhattan]
+N AUTH.THEO|Theocracy gives religious authority the final say over law. Religious conservatives can leave law to elected officials.
+N AUTH.CD|Christian democracy adds public solidarity and a commitment to sharing power.
+
+@AUTH.CD|christian-democracy|What is Christian democracy?
+L Christian democracy draws on Christian social teaching to guide policy within a pluralist democracy. Its parties speak of solidarity, decisions at the lowest capable level, and a market economy with social duties. [epp]
+B Christian social ethics should inform politics. [cdu]
+B Opponents must be able to compete for office and govern. [epp]
+X Permanently denying opponents the chance to win power.
+V Catholic, Protestant and mixed parties carry the name, and some are more market-minded than others. Germany’s CDU bases its policy on the Christian view of the person while welcoming members of any belief. [cdu]
+N AUTH.RC|Religious conservatism centers on moral norms and may see help for the poor as a private matter.
+N ECON.03|Social democracy has similar welfare policies but gives more weight to narrowing inequality.
+
+@AUTH.FAS|fascism|What is fascism?
+L Fascism is a form of revolutionary nationalism that seeks the rebirth of a nation seen as a single body, and rejects lasting political competition. The historian Roger Griffin treats national rebirth joined to populist ultranationalism as its core. [griffin] Benito Mussolini described the fascist state as revolutionary and rejected both liberalism and majority democracy. [mussolini]
+B The nation is a single living body whose needs come before other attachments.
+B The nation must be reborn through a radical break. [griffin]
+B Lasting competition between rival political movements should end, in the name of unity. [mussolini]
+X Accepting lasting multiparty competition and handing power to rivals as a matter of principle.
+V Scholars disagree about how to define it. Robert Paxton studies what fascist movements did at each stage instead of looking for an essence. [paxton] Movements also differed: Italian Fascism centered on the state, and Mussolini denied that a nation is a race, [mussolini] while Nazism was built on biological racism.
+N AUTH.AUTH|Authoritarian rulers often prefer a passive population, where fascism mobilizes people behind a cause. [paxton]
+N AUTH.OP|One-party government need not involve any idea of national rebirth.
+
+@AUTH.THEO|theocracy|What is theocracy?
+L Theocracy gives religious authority or sacred law the final word over public law, for everyone in the country. Forms range from direct rule by clergy to constitutional theocracy, in which elected officials govern under religious review. [hirschl]
+B Sacred law comes first when it conflicts with civil law. [hirschl]
+B This applies to the whole society, not only to believers who choose it.
+B Some body or person has the power to judge whether laws conform. [iran]
+B Ordinary lawmakers cannot set that authority aside.
+X Civil courts and lawmakers having the last word over religious review.
+V In Iran, voters elect officials while the clerical jurists of the Guardian Council judge laws against Islamic criteria. [iran] Vatican City, under its 2000 law, gave full power to an elected religious monarch. [vatican] Religious traditions differ widely on what sacred law requires.
+N AUTH.RC|Religious conservatism can accept that an elected parliament may overrule religious teaching.
+N AUTH.SEC|Political secularism gives no faith the right to govern.
+
+@AUTH.ABS|absolute-monarchism|What is absolute monarchism?
+L Absolute monarchism holds that a monarch should have the final say in government, with no other institution able to overrule the crown. Jean Bodin gave the idea a classic form: the ruler stands above civil law, though still under divine and natural law. [sep-bodin]
+B A monarch should hold the governing office and use real power.
+B The monarch’s decision should be final in the main areas of government. [saudi]
+B No independent body should be able to enforce limits on that power. [sep-bodin]
+X A ceremonial crown under a binding constitution.
+V Defenses have rested on divine right or on the need for one clear source of order. Most absolute monarchies are hereditary, but the Vatican’s monarch is elected. [vatican] Saudi Arabia’s king receives advice from a council without being bound by it. [saudi]
+N AUTH.CM|Constitutional monarchy keeps a crown but binds it by law. [uclmon]
+N AUTH.PER|Personalism concentrates power in one leader who need not be a monarch.
+
+@AUTH.AUTH|authoritarianism|What is authoritarianism?
+L Authoritarianism is rule in which people have no real chance to replace those in power through open and fair competition. Political scientists count a government as autocratic when power is gained without reasonably fair elections, or when rules are changed to limit later competition. [geddes] As a belief, it means approving of that arrangement.
+B Those who govern should not have to face a genuine chance of being voted out.
+X Support for elections that are open, fair and able to remove a government.
+V It takes many forms: rule by a party, a royal family, the military or one person’s circle. [geddes] Some versions ban opponents, while others allow elections they have made unfair. [row]
+N AUTH.EA|Electoral autocracy is the version that keeps multiparty elections. [row]
+N AUTH.FAS|Fascism adds a revolutionary project of national rebirth. [griffin]
+
+@AUTH.EA|electoral-autocracy|What is electoral autocracy?
+L Electoral autocracy is a system that holds multiparty elections while those in power keep the contest from being fair. Opposition parties are legal and may seriously contest power, but on a tilted playing field. [levway] As a belief, it means approving of that arrangement.
+B Elections with more than one party should take place. [row]
+B The system should still keep rivals from competing equally or taking office. [levway]
+X Wanting a fair contest, or banning every rival party.
+V In competitive versions the opposition can sometimes win. In hegemonic versions the result is not in doubt. [levway] Every democracy gives those in office some advantage, which is not enough on its own. [levway]
+N AUTH.OP|One-party government shuts rivals out of power altogether.
+N AUTH.RD|Representative democracy needs elections that the governing party can lose.
+
+@AUTH.PER|personalism|What is personalism?
+L Personalism is rule centered on one leader who personally controls senior appointments and major decisions. Political scientists classify governments this way when one person’s circle, and not a party or the military as a body, controls policy and the choice of leaders. [geddes] As a belief, it means approving of that arrangement.
+B One leader should control who holds senior office.
+B The same leader should decide major policy. [geddes]
+X Wanting a party or cabinet that can overrule the leader.
+V The leader can be a civilian or a soldier, with or without a ruling party. A milder form appears in democracies, when a leader dominates the party and weakens its ability to resist. [frantz]
+N AUTH.OP|In one-party government, the party as a body can be collective and can remove its leader.
+N AUTH.ABS|Absolute monarchism rests on the office of the crown, usually inherited.
+
+@AUTH.OP|one-party-government|What is one-party government?
+L One-party government is a system in which a single party controls access to power and organized opponents have no practical way to replace it. A party that keeps winning fair elections does not count. [magaloni] As a belief, it means approving of that arrangement.
+B One party should control who can hold important office.
+B Organized opponents should not have a real path to power.
+X Wanting rivals to be able to win.
+V Some writers defended it as a stage: Sun Yat-sen planned a period of political tutelage before constitutional government. [sunyat] Julius Nyerere defended it as the most democratic system for Tanzania at the time. [nyerere] China writes Communist Party leadership into its constitution and allows other parties only under it. [china]
+N AUTH.EA|Electoral autocracy lets rivals compete, but not fairly.
+N AUTH.FAS|Fascism adds the goal of national rebirth. One-party government can serve many goals.
+
+@AUTH.CM|constitutional-monarchy|What is constitutional monarchy?
+L Constitutional monarchy keeps a monarch as head of state while placing royal power under binding limits. In the United Kingdom the monarch does not rule, and strong convention holds that remaining powers are used on ministers’ advice. [uclmon]
+B The country should keep a monarchy.
+B Constitutional limits should bind the monarch. [uclmon]
+X A monarch with unlimited final power.
+V Some crowns are purely ceremonial. Others keep real powers: Liechtenstein’s prince must approve every law, yet acts under a constitution that lets citizens vote to abolish the monarchy. [liecht]
+N AUTH.ABS|Absolute monarchism leaves no institution able to overrule the crown.
+N AUTH.CON|Constitutionalism wants binding limits on any government, with or without a crown.
+
+@AUTH.CON|constitutionalism|What is constitutionalism?
+L Constitutionalism holds that government has authority only while it respects fundamental limits. [sep-constit] Those limits matter most when a popular government would like to set them aside.
+B Public authority depends on keeping to binding limits. [sep-constit]
+B Rulers are subject to fundamental rules, as everyone else is.
+X A ruler or executive free to ignore every limit.
+V Some rely on courts to enforce the limits and others on parliaments. The limits need not be in one written document, and strong judicial review is not required. [sep-constit] European guidance holds that emergency powers should be limited in length and scope. [venice]
+N AUTH.CL|Classical liberalism also takes a position on markets and property.
+N AUTH.REP|Civic republicanism gives one particular reason for the limits: freedom from arbitrary power. [sep-repu]
+
+@AUTH.FED|federalism|What is federalism?
+L Federalism divides power between a central government and regional ones, so that neither level can change the division alone. [sep-fed] It joins self-rule in the regions with shared rule at the center. [watts]
+B Regional governments should make binding decisions of their own. [watts]
+B Regions should have a part in the shared government. [watts]
+B The center should not be able to take protected powers back by itself. [sep-fed]
+X A center that can recall all powers.
+V Some federations keep the two levels separate, while others have them decide together, as Germany does through its Bundesrat. [sep-fed] Regions may have equal or unequal powers.
+N AUTH.SUB|Subsidiarity moves a task to the level best able to handle it. Federalism protects a region’s powers even when the center could do better.
+N AUTH.CON|Constitutionalism limits government as a whole and can exist without regions.
+
+@AUTH.SUB|subsidiarity|What is subsidiarity?
+L Subsidiarity holds that decisions belong at the lowest level able to handle them, with larger bodies stepping in only when needed. Pope Pius XI stated the principle in 1931: larger bodies should help smaller ones and not absorb them. [quadra]
+B The smallest capable level should decide by default. [quadra]
+B A higher level may act when a task is too large or its effects spread too far. [teu]
+X Central control as the default.
+V Catholic teaching applies the idea to families and associations as well as governments. [quadra] The European Union applies it between member states and EU institutions. [teu]
+N AUTH.FED|Federalism fixes powers in a constitution. Subsidiarity asks which level can do the job.
+N ECON.09|Distributism applies a similar preference for the small and local to who owns property.
+
+@AUTH.RD|representative-democracy|What is representative democracy?
+L Representative democracy is government by officials whom citizens choose, and can replace, in free and fair elections. Robert Dahl argued that a large country needs several institutions to count as democratic, including fair elections, free expression and inclusive citizenship. [dahl]
+B Citizens should choose among real alternatives. [dahl]
+B Winners should be able to take office and govern.
+B Elected representatives should make ordinary policy decisions. [dahl]
+X Elections that the governing party cannot lose.
+V Minimal accounts see democracy mainly as a way to choose and remove rulers, while others ask for much more. [sep-dem] Voting systems also differ, and some representative democracies hold frequent referendums. [swiss]
+N AUTH.DD|Direct democracy has citizens decide policy questions themselves.
+N AUTH.EA|Electoral autocracy holds elections that are not fair. [levway]
+
+@AUTH.DD|direct-democracy|What is direct democracy?
+L Direct democracy has citizens decide policy questions themselves, usually by voting in a referendum. In practice it mostly adds to elected government and does not replace it. [idea]
+B Public votes should regularly settle questions of policy.
+B The result should take legal effect.
+X Leaving all policy to representatives.
+V In Switzerland, referendums and citizens’ initiatives work beside an elected parliament. [swiss] Votes can be triggered by citizens, by the constitution or by officials, [idea] and some researchers also count advisory votes. [altman]
+N AUTH.RD|Representative democracy leaves ordinary decisions to elected officials. One person can support both.
+N AUTH.POP|Populists often like referendums, but populism is a claim about the people and the elite. [mudde04]
+
+@AUTH.TEC|technocracy|What is technocracy?
+L Technocracy holds that experts should have final authority because of what they know. In survey research, technocratic attitudes combine trust in expertise, a preference for rule by the able and a dislike of politics. [bertsou]
+B On some matters, experts should set the goals themselves, not only advise on how to reach them.
+X Keeping goals in elected hands.
+V Some look to scientists and engineers and others to economists. Versions differ on how closely elected officials should watch the experts.
+N AUTH.POP|Populism locates the common interest in the will of the people. Technocracy locates it in expertise. [caramani]
+N AUTH.RD|Representative democracy can use expert advice, and independent agencies, while voters’ representatives set the goals.
+
+@AUTH.POP|populism|What is populism?
+L Populism holds that politics is a struggle between a virtuous people and a corrupt elite, and that the people’s will should rule. This definition comes from Cas Mudde, who contrasts populism with both elitism and pluralism. [mudde04]
+B Ordinary people are morally good and the elite is corrupt. [mudde04]
+B The true people share one general will. [mudde04]
+B That will should direct government. [mudde04]
+X Seeing the public as many groups with legitimate disagreements. [mudde04]
+V It appears on the left and the right, and attaches itself to very different economic programs. Researchers find that people who hold only some of these beliefs should not be counted as populist. [wuttke]
+N SOC.03|The populist radical right adds nativism and authoritarianism. [mudde10]
+N AUTH.DD|Direct democracy is a way of deciding. It does not claim that the people have a single will.
+
+@AUTH.SEC|political-secularism|What is political secularism?
+L Political secularism holds that public law should rest on civil authority and that no faith should have a built-in right to govern. Rajeev Bhargava makes refusing to establish a religion part of what defines a secular state. [bhargava]
+B General laws should rest on civil authority.
+B No faith should carry formal privileges in government. [bhargava]
+X Making sacred law supreme over everyone.
+V France, the United States and India separate religion and state in different ways. [bhargava] Alfred Stepan argues that religion and government need to respect each other’s sphere, not be strictly separated, and that some countries with official churches manage it. [stepan]
+N AUTH.THEO|Theocracy gives religious authority the final word. [hirschl]
+N AUTH.CON|Constitutionalism limits government in general and says less about religion.
+
+@AUTH.CIV|civil-libertarianism|What is civil libertarianism?
+L Civil libertarianism holds that freedoms such as speech, assembly and due process need strong protection, including for people with unpopular views. Its supporters come from across the political spectrum. [civlib]
+B Unpopular political speech should be protected. [sep-speech]
+X Banning views because they are offensive.
+V Civil libertarians disagree on hard cases. The American Civil Liberties Union accepts reasonable gun regulation. [aclu2a] The journalist Nat Hentoff opposed abortion and criticized the ACLU over it. [hentoff] Limits on hate speech are disputed even among defenders of free speech. [sep-speech]
+N AUTH.CL|Classical liberalism adds views on markets and property.
+N AUTH.CON|Constitutionalism is about binding limits in general, not about one list of freedoms.
+
+@AUTH.PAT|hard-paternalism|What is hard paternalism?
+L Hard paternalism holds that government may stop competent adults from harming themselves, even when they understand the risk and choose it freely. [sep-pat] Soft paternalism steps in only when a choice is uninformed or not truly voluntary. [sep-pat]
+B Protecting a capable, informed adult for that person’s own good can justify interference. [sep-pat]
+X Leaving informed adults free to take risks.
+V Some would only correct the means people choose and others would override their aims too. [sep-pat] Sarah Conly would weigh costs against benefits and aim bans, such as one on cigarettes, at producers. [conly]
+N AUTH.MOR|Legal moralism bans an act because it is wrong, not because it harms the person who does it. [sep-pat]
+N AUTH.CL|Classical liberalism usually allows interference only to protect others.
+
+@AUTH.MOR|legal-moralism|What is legal moralism?
+L Legal moralism holds that the wrongness of an act is itself a reason to prohibit it, even when it harms nobody. [sep-law]
+B Wrongness counts in favor of using the law. [sep-law]
+B That holds even when everyone involved consents and no one else is harmed. [sep-law]
+X The view that only harm can justify a ban.
+V Patrick Devlin defended a society’s right to protect its shared morality, and Michael Moore argues from wrongdoing in general. [sep-law] R. A. Duff limits criminal law to wrongs that concern the public. [duff] Most treat wrongness as one reason among others.
+N AUTH.PAT|Hard paternalism bans risky acts for the person’s own good. [sep-pat]
+N AUTH.THEO|Theocracy bases law on sacred authority. Legal moralism can rest on any moral view.
+
+@AUTH.RAC|racism|What does Polyaxis mean by racism?
+L Polyaxis uses this label only for explicit claims: that one race is superior to another, or that people should have fewer civic rights because of their race. International law covers both ideas: the 1965 convention against racial discrimination addresses doctrines of superiority and equal civic rights. [icerd]
+B Either of two claims is enough to show it: that races can be ranked by worth, or that race should limit a person’s civic rights. [icerd]
+X Opposing both claims.
+V This is narrower than many definitions. Lawrence Blum, for example, defines racism by both inferiority and hatred. [sep-race] The label describes specific answers. It cannot show someone’s motives, feelings or conduct.
+N CULT.06|Ethnic nationalism is about who belongs to a nation, and does not by itself rank races.
+N AUTH.AUTH|Authoritarianism is about access to power for everyone, not about race.
+
+@AUTH.SOV|national-sovereignty|What is support for national sovereignty?
+L Support for national sovereignty means that a country should keep the final say over new international rules that bind it. International law reflects this: treaties normally bind only the states that consent to them. [vienna]
+B A country should be able to refuse any new rule it has not accepted. [vienna]
+X Accepting new rules by majority vote.
+V In Europe, many sovereigntists want to stay in the European Union while taking back some powers and keeping national vetoes. [fabbrini] Others would leave. Some accept rulings by international courts under treaties already signed.
+N AUTH.INT|Institutional internationalism accepts some binding decisions a country voted against.
+N CULT.04|National conservatism adds the protection of an inherited culture. [natcon]
+
+@AUTH.INT|institutional-internationalism|What is institutional internationalism?
+L Institutional internationalism holds that countries should sometimes give joint institutions the power to make decisions that bind them all. The United Nations Charter works this way in part: members agree to carry out Security Council decisions. [uncharter]
+B Within an agreed area, a joint decision may bind a member that disagreed. [uncharter]
+X Insisting on a national veto over every new rule.
+V Giving power to independent bodies and deciding by joint vote are separate choices, and organizations combine them differently. [hooghe] Some supporters look to the United Nations and others to regional bodies such as the European Union.
+N AUTH.SOV|Support for national sovereignty keeps the final say at home.
+N CULT.09|Cosmopolitanism is a moral view about equal worth. Institutions are one possible way to act on it. [sep-cosmo]
+
+@AUTH.DEF|collective-defense|What is collective defense?
+L Collective defense is the commitment of countries to treat an attack on one as an attack on all. The North Atlantic Treaty is the best-known example: each member must help, and each judges what action is needed. [nato]
+B Countries should promise in advance to help allies who are attacked. [nato]
+B That help is owed even if one’s own country has not been attacked. [nato]
+X Refusing any advance promise.
+V Supporters differ on sending troops or other help, on nuclear weapons, on sharing costs and on which alliances to join.
+N AUTH.RES|Military restraint sets a high bar for using force. Some restrainers still back alliances. [walt]
+N AUTH.HUM|Humanitarian intervention is about protecting civilians in a country that is not an ally. [r2p]
+
+@AUTH.RES|military-restraint|What is military restraint?
+L Military restraint holds that using force abroad needs a demanding justification and should be a last resort. Stephen Walt, a leading advocate in the United States, says restrainers are neither pacifists nor isolationists. [walt]
+B Military action abroad must meet a high standard of justification. [walt]
+X Supporting frequent intervention.
+V Realists such as Walt and Barry Posen would still fight to stop a hostile power from dominating a key region. [posen] Libertarian restrainers go further, and others argue on moral grounds. They disagree over alliances.
+N AUTH.HUM|Humanitarian intervention accepts war to stop mass killing. Some restrainers allow that exception and others do not.
+N AUTH.DEF|Collective defense is a promise to allies, and can go together with restraint elsewhere.
+
+@AUTH.HUM|humanitarian-intervention|What is humanitarian intervention?
+L Support for humanitarian intervention means accepting military force in another country to protect its people from mass atrocities. In 2001 an international commission proposed a threshold of large-scale killing or ethnic cleansing, with force as a last resort. [r2p]
+B Protecting civilians from atrocities can justify using force abroad. [r2p]
+X Ruling out force for this purpose in every case.
+V Supporters set the bar in different places. Robert Pape asks for mass killing under way, a low-cost plan and lasting security afterward. [pape] They also differ over whether the UN Security Council must approve. [r2p]
+N AUTH.RES|Military restraint starts from a presumption against force. [walt]
+N AUTH.DEF|Collective defense protects allies from attack by others. [nato]
+
+@AUTH.RET|positive-retributivism|What is positive retributivism?
+L Positive retributivism holds that people who knowingly do wrong deserve punishment, and that this is itself a reason to punish them. [sep-ret] Negative retributivism is weaker: it says only that nobody should be punished beyond what they deserve. [sep-ret]
+B Blameworthy wrongdoing is a reason to punish. [sep-ret]
+B Punishment can be right even when the harm is repaired and no future benefit follows. [sep-ret]
+X The view that punishment is justified only by its results.
+V Michael Moore holds that desert is enough to justify punishment, though other considerations can outweigh it. [sep-ret] Holders disagree about the death penalty, and about whether remorse changes what someone deserves. [sep-ret]
+N AUTH.REST|Restorative justice aims at repairing harm. A person can support both. [sep-pun]
+N AUTH.MOR|Legal moralism is about what the law may prohibit, not about why to punish.
+
+@AUTH.REST|restorative-justice|What is restorative justice?
+L Restorative justice holds that the response to crime should repair harm, with the people affected taking part in deciding how. The United Nations handbook on the subject lists voluntary participation among the elements most definitions share. [unodc]
+B Repairing harm is a goal in its own right. [unodc]
+B Those affected should have a voluntary part in deciding what repair means. [unodc]
+X Giving victims and offenders no part in the response.
+V Some want it to replace punishment, and others argue that the two can work together. [sep-pun] Meetings can be face to face or through a go-between. [unodc]
+N AUTH.RET|Positive retributivism holds that wrongdoers deserve punishment whether or not harm is repaired. [sep-ret]
+N AUTH.AUTH|Being strict or lenient about crime is a separate question. Restorative justice is about who takes part and what the response is for.

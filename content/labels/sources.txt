@@ -1,0 +1,145 @@
+sep-cons|Andy Hamilton, “Conservatism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/conservatism/|§§1.2–1.5
+sep-nat|David Miller, “Nationalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/nationalism/|Introduction, §§1 and 4. Miller is himself a leading liberal nationalist
+sep-comm|Daniel Bell, “Communitarianism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/communitarianism/|§§2–3
+sep-cosmo|Pauline Kleingeld and Eric Brown, “Cosmopolitanism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/cosmopolitanism/|Introduction, §§1–3
+sep-multi|Sarah Song, “Multiculturalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/multiculturalism/|Introduction, §§1, 2.2 and 3.2
+sep-soc|Pablo Gilabert and Martin O’Neill, “Socialism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/socialism/|§§1, 4.2 and 4.3
+sep-lib|Shane D. Courtland, Gerald Gaus and David Schmidtz, “Liberalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/liberalism/|§§1.2–1.4 and 2.1–2.3
+sep-libt|Bas van der Vossen and Billy Christmas, “Libertarianism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/libertarianism/|Introduction, §§1–5
+sep-marx|Jonathan Wolff and David Leopold, “Karl Marx,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/marx/|§3.3
+sep-expl|“Exploitation,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/exploitation/|Discussion of Marx and G. A. Cohen
+sep-anar|Andrew Fiala, “Anarchism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/anarchism/|§§1, 1.1, 1.3 and 4.5
+sep-oblig|“Political Obligation,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/political-obligation/|§§3 and 4
+sep-envi|Andrew Brennan and Norva Lo, “Environmental Ethics,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/ethics-environmental/|§2
+sep-popper|Stephen Thornton, “Karl Popper,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/popper/|Passage on piecemeal social engineering
+sep-rev|Allen Buchanan and Alexander Motchoulski, “Revolution,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/revolution/|§§1 and 2
+sep-rel|Chris Gowans, “Moral Relativism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/moral-relativism/|§§2 and 7
+sep-plur|Elinor Mason, “Value Pluralism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/value-pluralism/|Introduction, §§1 and 4.2
+sep-berlin|Joshua Cherniss and Henry Hardy, “Isaiah Berlin,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/berlin/|Section on value pluralism
+sep-fem|“Feminist Philosophy,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/feminist-philosophy/|§1
+sep-libfem|“Liberal Feminism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/feminism-liberal/|§§2.2 and 2.3
+sep-law|“The Limits of Law,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/law-limits/|§§1–4
+sep-repu|“Republicanism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/republicanism/|§§1.2, 1.3, 3.2 and 4
+sep-bodin|“Jean Bodin,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/bodin/|Discussion of absolute sovereignty and its limits
+sep-constit|“Constitutionalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/constitutionalism/|§§1–6 and 12
+sep-fed|“Federalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/federalism/|§§1, 3.1 and 4.4
+sep-dem|“Democracy,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/democracy/|§§1, 4.2.1 and 5
+sep-pat|“Paternalism,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/paternalism/|§§2.1–2.5 and 3
+sep-race|“Race,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/race/|§4.1, on Lawrence Blum’s account
+sep-ret|“Retributive Justice,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/justice-retributive/|§§1.2, 2.2, 3.1 and 4.5
+sep-pun|“Legal Punishment,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/legal-punishment/|§§5 and 7
+sep-speech|“Freedom of Speech,” Stanford Encyclopedia of Philosophy|https://plato.stanford.edu/entries/freedom-speech/|§§2 and 3
+lakoff|Sanford Lakoff, “Tocqueville, Burke, and the Origins of Liberal Conservatism,” The Review of Politics, 1998|https://www.cambridge.org/core/journals/review-of-politics/article/abs/tocqueville-burke-and-the-origins-of-liberal-conservatism/EA0357FB7B4F9113F665B865C8AB5830|Abstract only
+hayton|Richard Hayton, “The Demise of the One Nation Tradition,” Global Discourse 5(1), 2015|https://eprints.whiterose.ac.uk/id/eprint/85295/|Accepted version, pp. 1–2
+onenation|“One-nation conservatism,” EBSCO Research Starters|https://ebsco.com/research-starters/religion-and-philosophy/one-nation-conservatism|Overview and background
+natcon|Edmund Burke Foundation, “National Conservatism: A Statement of Principles,” 2022|https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/|All ten principles
+halik|Daphne Halikiopoulou, “Right-Wing Populism as a Nationalist Vision of Legitimating Collective Choice,” The International Spectator 54(2), 2019|https://centaur.reading.ac.uk/82405/1/Halikiopoulou%20edited_TIS.pdf|Section on civic nationalist normalization
+etzioni|Amitai Etzioni, “Communitarianism Revisited,” Journal of Political Ideologies 19(3), 2014|https://www.uv.es/sasece/docum2015/Etzioni%20Communitarianism%20Revisited.pdf|Abstract and passages on authoritarian communitarians
+smith|Adam Smith, The Wealth of Nations, 1776|https://www.gutenberg.org/files/3300/3300-h/3300-h.htm|Book IV ch. 9 and Book V ch. 1
+zwolhayek|Matt Zwolinski, “Hayek, Republican Freedom, and the Minimum Income,” Niskanen Center|https://hypertext.niskanencenter.org/p/hayek-republican-freedom-and-the|Section on a guaranteed minimum income
+frankfurt|Socialist International, Aims and Tasks of Democratic Socialism (Frankfurt Declaration), 1951|https://www.socialistinternational.org/congresses/i-frankfurt/|Whole declaration
+godesberg|Social Democratic Party of Germany, Godesberg Program, 1959|https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/godesberg-program-of-the-spd-november-1959|Economic policy; ownership and power; income and wealth
+dsa|Democratic Socialists of America, “What Is Democratic Socialism?”|https://www.dsausa.org/about-us/what-is-democratic-socialism/|Whole page, read in summary
+gotha|Karl Marx, Critique of the Gotha Programme, 1875|https://www.marxists.org/archive/marx/works/1875/gotha/ch04.htm|Parts I and IV
+kautsky|Karl Kautsky, The Dictatorship of the Proletariat, 1918|https://www.marxists.org/archive/kautsky/1918/dictprole/ch02.htm|Chs. 2 and 4
+stalinparty|Joseph Stalin, On the Draft Constitution of the U.S.S.R., 1936|https://www.marxists.org/reference/archive/stalin/works/1936/11/25.htm|Passage on freedom for political parties
+stalinlen|Joseph Stalin, The Foundations of Leninism, 1924|https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch04.htm|Chs. 4 and 8
+ussr77|Constitution of the USSR, 1977|https://www.marxists.org/history/ussr/government/constitution/1977/constitution-ussr-1977.pdf|Preamble and Article 6
+cpim|Communist Party of India (Marxist), Party Programme|https://cpim.org/party-programme/|§§1, 6, 7 and 8
+belloc|Hilaire Belloc, The Servile State, 1912|https://www.gutenberg.org/files/64882/64882-h/64882-h.htm|Introduction and Sections One and Three
+blackfriars|“Chesterton and Distributism,” New Blackfriars|https://www.cambridge.org/core/journals/new-blackfriars/article/abs/chesterton-and-distributism/BA1C42595D15D789410CAA6A54F370D7|Published extract
+newcath|R. P. Walsh, “Distributism,” New Catholic Encyclopedia|https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/distributism|Whole entry
+chesterton|G. K. Chesterton, The Outline of Sanity, 1926||pp. 65, 90–91 and 122–123
+kropotkin|Peter Kropotkin, The Conquest of Bread|https://www.gutenberg.org/files/23428/23428-h/23428-h.htm|Ch. 13, “The Collectivist Wages System”
+guillaume|James Guillaume, Ideas on Social Organization, 1876|https://theanarchistlibrary.org/library/james-guillaume-ideas-on-social-organization|Sections on the peasants and industrial workers
+bakcat|Mikhail Bakunin, Revolutionary Catechism, 1866|https://www.marxists.org/reference/archive/bakunin/works/1866/catechism.htm|Social organization, items D to L
+bakstate|Mikhail Bakunin, Stateless Socialism: Anarchism (collected extracts)|https://www.marxists.org/reference/archive/bakunin/works/various/soc-anar.htm|Passages on state socialism and free association
+proudgen|Pierre-Joseph Proudhon, General Idea of the Revolution in the Nineteenth Century, 1851|https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-general-idea-of-the-revolution-in-the-19th-century|Passages on land, association and the end of governments
+proudfed|Pierre-Joseph Proudhon, The Principle of Federation, 1863|https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-principle-of-federation|Part One, chs. 4, 7 and 8
+proudlet|Pierre-Joseph Proudhon, letter to Karl Marx, May 17, 1846|https://www.marxists.org/reference/subject/economics/proudhon/letters/46_05_17.htm|Paragraph on the moment of action
+tucker|Benjamin Tucker, State Socialism and Anarchism|https://theanarchistlibrary.org/library/benjamin-tucker-state-socialism-and-anarchism|Passages on the four monopolies
+friedman|David D. Friedman, The Machinery of Freedom|http://www.daviddfriedman.com/Libertarian/Machinery_of_Freedom/MofF_Contents.html|Ch. 41, “Problems,” and later chapters on anarchy
+rocker|Rudolf Rocker, Anarcho-Syndicalism|https://libcom.org/library/anarcho-syndicalism-rudolf-rocker-chapter-4|Ch. 4, “The Objectives of Anarcho-Syndicalism”
+linden|Marcel van der Linden, “Second Thoughts on Revolutionary Syndicalism”|https://libcom.org/article/second-thoughts-revolutionary-syndicalism-marcel-van-der-linden|Whole article
+george|Henry George, Progress and Poverty, 1879|https://standardebooks.org/ebooks/henry-george/progress-and-poverty/text/chapter-8-2|Book VIII ch. 2
+ordo|Jan Schnellenbach, “The Concept of Ordnungspolitik,” Public Choice 195, 2023|https://link.springer.com/doi/10.1007/s11127-021-00903-z|Sections on Eucken’s principles, competition and the state
+blair|Tony Blair and Gerhard Schröder, Europe: The Third Way/Die Neue Mitte, 1999|https://sites.ualberta.ca/~yreshef/orga417/blair/thirdway.html|Introduction and parts I–IV
+giddens|Anthony Giddens, “‘No Rights Without Responsibilities’ Should Sum Up a New Politics,” Times Higher Education, 1998|https://timeshighereducation.com/node/18484|Whole article
+honderich|Ted Honderich, “Going Down the Third Way in Politics,” 2000|https://www.homepages.ucl.ac.uk/~uctytho/thirdway.htm|Sections on Giddens and Blair. A critic’s account
+greens|Global Greens, Global Greens Charter, 2023|https://globalgreens.org/wp-content/uploads/2023/07/GlobalGreens_Charter_2023.pdf|Principles and policy sections
+finn|Tea Törmänen and Marco Visscher, “How Finland’s Green Party Chose Nuclear Power,” Palladium, 2022|https://www.palladiummag.com/2022/10/28/how-finlands-green-party-chose-nuclear-power/|Whole article. The authors support nuclear power
+naess|Arne Naess and George Sessions, “Basic Principles of Deep Ecology,” 1984|https://theanarchistlibrary.org/library/arne-naess-and-george-sessions-basic-principles-of-deep-ecology|Eight points and comments
+lowy|Michael Löwy, Ecosocialism|https://static1.squarespace.com/static/53c91652e4b09f1cf07c75bc/t/57364910d51cd47f818d882f/1463175441657/Lowy_+Ecosocialism+%5BCh+2%5D.pdf|Ch. 2, pp. 19–32
+ecomod|An Ecomodernist Manifesto, 2015|https://thebreakthrough.org/manifesto/manifesto-english|§§1–7
+pinchot|Gifford Pinchot, The Fight for Conservation, 1910|https://www.gutenberg.org/ebooks/11238|Chapter on the principles of conservation
+scruton|Roger Scruton, “Conservatism Means Conservation”|https://voegelinview.com/conservatism-means-conservation/|Most of the essay
+pitt|Daniel Pitt, “Oikophilia and the Poetics of Conservative Environmentalism,” in The Post-Liberal Turn and the Future of Conservatism|https://doi.org/10.36250/01203_07|pp. 109–125
+andleal|Terry L. Anderson and Donald R. Leal, “Free Market Environmentalism: Hindsight and Foresight,” Cornell Journal of Law and Public Policy 8, 1998|https://ww3.lawschool.cornell.edu/research/JLPP/upload/Anderson-Leal-111.pdf|Introduction and conclusion
+adler|Jonathan H. Adler, “Free and Green: A New Approach to Environmental Protection,” Harvard Journal of Law and Public Policy 24, 2001|https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2026/03/42_24HarvJLPubPoly6532000-2001.pdf|Introduction and Part III
+hill|Peter J. Hill, “Market-Based Environmentalism and the Free Market,” The Independent Review 1(3), 1997|https://www.independent.org/wp-content/uploads/tir/1997/01/tir_01_3_05_hill.pdf|Taxes, subsidies and pollution permits
+bernstein|Eduard Bernstein, Evolutionary Socialism, 1899|https://www.marxists.org/reference/archive/bernstein/works/1899/evsoc/preface.htm|Preface
+luxemburg|Rosa Luxemburg, Reform or Revolution, 1900|https://www.marxists.org/archive/luxemburg/1900/reform-revolution/ch08.htm|Ch. 8
+radical|“Radicalism,” International Encyclopedia of the Social Sciences|https://www.encyclopedia.com/philosophy-and-religion/philosophy/philosophy-terms-and-concepts/radicalism|Opening and the section on context
+radicals|“Radicals/Radicalism,” New Dictionary of the History of Ideas|https://www.encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/radicalsradicalism|Opening and “Radical Liberalism”
+lilla|“A Chat with Mark Lilla,” Humanities, National Endowment for the Humanities, 2017|https://www.neh.gov/humanities/2017/winter/conversation/chat-mark-lilla-about-those-who-think-history-has-gone-course|Whole interview
+maistre|Joseph de Maistre, Considerations on France, 1797||Chs. 9 and 10
+kprf|Programme of the Communist Party of the Russian Federation, partial translation, GeoHistory|https://geohistory.today/communist_platform_post_soviet_history|Passage on rebirth of the Soviet order
+dworkinrev|Gerald Doppelt, review of Ronald Dworkin, Justice for Hedgehogs, Notre Dame Philosophical Reviews, 2011|https://ndpr.nd.edu/reviews/justice-for-hedgehogs/|Opening and §1
+pew|Pew Research Center, “Most Americans Support Gender Equality, Even If They Don’t Identify as Feminists,” 2020|https://www.pewresearch.org/short-reads/2020/07/14/most-americans-support-gender-equality-even-if-they-dont-identify-as-feminists/|Main text
+mudde10|Cas Mudde, “The Populist Radical Right: A Pathological Normalcy,” Eurozine, 2010|https://eurozine.com/the-populist-radical-right-a-pathological-normalcy|Section on ideology
+rodi|Patricia Rodi, Lazaros Karavasilis and Leonardo Puleo, “When Nationalism Meets Populism,” European Politics and Society 24(2), 2023|https://dipot.ulb.ac.be/dspace/bitstream/2013/367098/3/Whennationalismmeetspopulism.pdf|Abstract, parts of the introduction and conclusion
+prog1912|Progressive Party Platform of 1912, The American Presidency Project|https://www.presidency.ucsb.edu/documents/progressive-party-platform-1912|Opening sections
+cpc|Congressional Progressive Caucus, “The Progressive Promise”|https://progressives.house.gov/the-progressive-promise|Whole page
+leonard|Thomas C. Leonard, “Retrospectives: Eugenics and Economics in the Progressive Era,” Journal of Economic Perspectives 19(4), 2005|https://www.princeton.edu/~tleonard/papers/retrospectives.pdf|pp. 207–208
+hobhouse|L. T. Hobhouse, Liberalism, 1911|https://www.gutenberg.org/cache/epub/28278/pg28278-images.html|Chs. 2, 7 and 8
+machiavelli|Niccolò Machiavelli, Discourses on Livy|https://www.gutenberg.org/cache/epub/10827/pg10827-images.html|Book I, chs. 9 and 34
+manhattan|Manhattan Declaration, 2009|https://www.manhattandeclaration.org/|Preamble, declaration, and sections on marriage and religious liberty
+cdu|David McAllister, “Towards a New Programme of Fundamental Principles of the German CDU,” European People’s Party, 2022|https://www.epp.eu/files/uploads/2022/08/2022-06-30-CDU-Grundwerte-Charter-ENG-final.pdf|Parts I–III
+epp|European People’s Party, Manifesto, Bucharest, 2012|https://epp.eu/files/uploads/2015/09/Manifesto2012_EN.pdf|§2
+griffin|Roger Griffin, “The Palingenetic Core of Generic Fascist Ideology,” 2003|https://www.libraryofsocialscience.com/ideologies/resources/griffin-the-palingenetic-core/|Definition and replies to critics
+paxton|Robert O. Paxton, “The Five Stages of Fascism,” The Journal of Modern History 70(1), 1998|https://doi.org/10.1086/235168|pp. 9–10 and 18–22
+mussolini|Benito Mussolini, The Doctrine of Fascism, 1932|https://sjsu.edu/faculty/wooda/2B-HUM/Readings/The-Doctrine-of-Fascism.pdf|Part II
+hirschl|Ran Hirschl, chapter on constitutional theocracy, Routledge handbook|https://www.law.utoronto.ca/sites/default/files/users/rhirschl/10.4324_9780367260569-13_chapterpdf.pdf|Constitutional theocracy section
+iran|Constitution of the Islamic Republic of Iran, 1979, revised 1989|https://www.constituteproject.org/constitution/Iran_1989|Articles 4–6, 91, 96, 98, 99 and 112
+vatican|Fundamental Law of Vatican City State, 2000 (since replaced)|https://www.wipo.int/wipolex/en/text/220613|Articles 1, 3–5 and 15–17
+saudi|Basic Law of Governance of Saudi Arabia, 1992, amended 2013|https://www.constituteproject.org/constitution/Saudi_Arabia_2013|Provisions on monarchy, state authorities and the Shura Council
+liecht|Constitution of Liechtenstein, 1921, revised to 2011|https://www.constituteproject.org/constitution/Liechtenstein_2011|Articles 2, 9, 10, 13ter, 65, 80 and 113
+uclmon|UCL Constitution Unit, briefing on constitutional monarchy|https://www.ucl.ac.uk/constitution-unit/sites/constitution_unit/files/constitutional_monarchy.pdf|Definition and prerogative powers
+geddes|Barbara Geddes, Joseph Wright and Erica Frantz, “Autocratic Breakdown and Regime Transitions: A New Data Set,” Perspectives on Politics, 2014|https://doi.org/10.1017/S1537592714000851|Coding rules, read in the authors’ version
+row|Anna Lührmann, Marcus Tannenberg and Staffan I. Lindberg, “Regimes of the World,” V-Dem Working Paper 47, 2017|https://www.v-dem.net/media/publications/v-dem_working_paper_2017_47.pdf|Introduction, classification section and Table 1
+levway|Steven Levitsky and Lucan A. Way, Competitive Authoritarianism, Cambridge University Press, 2010|https://doi.org/10.1017/CBO9780511781353|pp. 5–7
+magaloni|Beatriz Magaloni and Ruth Kricheli, “Political Order and One-Party Rule,” Annual Review of Political Science 13, 2010||pp. 123–124 and note 2
+frantz|Erica Frantz, Andrea Kendall-Taylor, Joseph Wright and others, working paper on personalism in democracies, 2021|https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/b/13577/files/2021/06/Luminate1.pdf|§§1, 2 and 3.4
+sunyat|Sun Yat-sen, Fundamentals of National Reconstruction, 1924|https://en.wikisource.org/wiki/Fundamentals_of_National_Reconstruction|Articles 5–8, 16, 19 and 23–25
+nyerere|“Nyerere and the African Theory of Democracy,” Roskilde University repository|https://rucforsk.ruc.dk/ws/portalfiles/portal/103715264/Nyerere_and_the_African_Theory_of_Democracy.pdf|Sections on one-party democracy and criticisms
+china|Constitution of the People’s Republic of China, 1982, amended 2018|https://www.constituteproject.org/constitution/China_2018|Preamble and Article 1
+venice|Venice Commission, Rule of Law Checklist, 2016|https://www.venice.coe.int/webforms/documents/default.aspx?pdffile=CDL-AD(2016)007-e|Paragraphs 51–52, on emergencies
+watts|Ronald L. Watts, Comparing Federal Systems, third edition, 2008|https://www.queensu.ca/iigr/sites/iirwww/files/uploaded_files/PDF%20Publications/ComparingFedSys3rd%2008.pdf|§1.4, pp. 9–10
+quadra|Pius XI, Quadragesimo Anno, 1931|https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html|Paragraphs 79–80
+teu|Treaty on European Union, consolidated 2016|https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12016M005|Article 5(3)
+dahl|Robert A. Dahl, On Democracy, Yale University Press, 1998||Ch. 8, pp. 85–99
+altman|David Altman, working paper on measuring direct democracy, V-Dem Working Paper 17, 2015|https://www.v-dem.net/media/publications/v-dem_working_paper_2015_17_v3.pdf|pp. 3–5 and 12
+idea|International IDEA, Direct Democracy Primer|https://www.idea.int/sites/default/files/publications/direct-democracy-primer.pdf|pp. 3, 7, 13–14 and 17
+swiss|Federal Constitution of the Swiss Confederation, 2014 text|https://www.constituteproject.org/constitution/Switzerland_2014?lang=en|Articles 136–142 and 148
+bertsou|Eri Bertsou and Daniele Caramani, “People Haven’t Had Enough of Experts,” 2020|https://alexandria.unisg.ch/server/api/core/bitstreams/aa21b715-75e7-4097-af74-3ce7e45cd4ea/content|Sections on ideology and on the survey design
+caramani|Daniele Caramani, “Will vs. Reason,” American Political Science Review, 2017|https://www.cambridge.org/core/product/58444AC41CD6B6A4116F12CFF2585E15/core-reader|Abstract only
+mudde04|Cas Mudde, “The Populist Zeitgeist,” Government and Opposition, 2004|https://www.cambridge.org/core/product/2CD34F8B25C4FFF4F322316833DB94B7/core-reader|Definition and reactions sections
+wuttke|Alexander Wuttke, Christian Schimpf and Harald Schoen, “When the Whole Is Greater than the Sum of Its Parts,” American Political Science Review, 2020|https://www.cambridge.org/core/product/4B025EF483E1564EF495972540E5A34D/core-reader|Sections on populist attitudes and combining components
+bhargava|Rajeev Bhargava, “The Distinctiveness of Indian Secularism”|https://iow.eui.eu/wp-content/uploads/sites/18/2014/05/Bhargava-04-Bhargava.pdf|pp. 3, 8 and 12–14
+stepan|“Twin Tolerations Today: An Interview with Alfred Stepan,” The Immanent Frame, 2012|https://tif.ssrc.org/2012/06/15/twin-tolerations-today-an-interview-with-alfred-stepan/|Whole interview
+civlib|“Civil Liberties,” Encyclopedia.com|https://www.encyclopedia.com/law/encyclopedias-almanacs-transcripts-and-maps/civil-liberties|Whole entry
+aclu2a|American Civil Liberties Union, “Second Amendment” policy, 2015|https://www.aclu.org/documents/second-amendment|Policy text
+hentoff|Nat Hentoff, essay for the AUL Forum, 1986|https://groups.csail.mit.edu/mac/users/rauch/nvp/consistent/indivisible.html|Whole essay
+conly|Gerald Dworkin, review of Sarah Conly, Against Autonomy, Notre Dame Philosophical Reviews|https://ndpr.nd.edu/reviews/against-autonomy-justifying-coercive-paternalism/|Whole review
+duff|R. A. Duff, “Towards a Modest Legal Moralism,” Criminal Law and Philosophy 8(1), 2014|https://storre.stir.ac.uk/handle/1893/22002|§§1 and 3
+icerd|International Convention on the Elimination of All Forms of Racial Discrimination|https://www.ohchr.org/en/instruments-mechanisms/instruments/international-convention-elimination-all-forms-racial|Articles 1, 4 and 5
+fabbrini|Sergio Fabbrini and Tiziano Zgaga, article on sovereignism, Journal of Common Market Studies, 2023|https://iris.luiss.it/retrieve/d1c3bc6e-4fc9-4b60-b621-e0640ce85611/Fabbrini_Zgaga_Journal%20of%20Common%20Market%20Studies_%20online%20June%202023.pdf|Section I and the sections on supranationalism and repatriating powers
+vienna|Vienna Convention on the Law of Treaties, 1969|https://legal.un.org/ilc/texts/instruments/english/conventions/1_1_1969.pdf|Articles 26, 34, 35, 39 and 40
+hooghe|Liesbet Hooghe and Gary Marks, “Delegation and Pooling in International Organizations”|https://garymarks.web.unc.edu/wp-content/uploads/sites/13018/2016/09/Hooghe-marks-2014-Delegation-and-pooling-RIO.pdf|§§1, 2 and 4
+uncharter|Charter of the United Nations|https://www.un.org/en/about-us/un-charter/full-text|Articles 25, 27, 94 and 108
+nato|The North Atlantic Treaty, 1949|https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/1949/04/04/the-north-atlantic-treaty|Articles 3, 5, 6 and 11
+walt|Stephen M. Walt, “Envisioning a U.S. Foreign Policy of Restraint,” DAWN, 2023|https://dawnmena.org/envisioning-a-u-s-foreign-policy-of-restraint/|Whole article
+posen|MIT News, article on Barry R. Posen’s Restraint, 2014|https://news.mit.edu/2014/rethink-foreign-policy-0709|Section on the three-part strategy
+r2p|International Commission on Intervention and State Sovereignty, The Responsibility to Protect, 2001|https://idrc-crdi.ca/sites/default/files/openebooks/960-7/index.html|Synopsis and chapters 4 and 6
+pape|Robert A. Pape, “When Duty Calls: A Pragmatic Standard of Humanitarian Intervention,” International Security, 2012|https://www.belfercenter.org/sites/default/files/pantheon_files/files/publication/IS3701_whendutycalls.pdf|Introduction and definition
+unodc|United Nations Office on Drugs and Crime, Handbook on Restorative Justice Programmes, second edition, 2020|https://www.unodc.org/documents/justice-and-prison-reform/20-01146_Handbook_on_Restorative_Justice_Programmes.pdf|§§1.1 and 2.1–2.3

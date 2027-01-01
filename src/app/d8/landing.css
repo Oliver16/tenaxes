@@ -238,6 +238,8 @@
 .d8l .seg button:focus-visible{border-radius:40px}
 .d8l .wall{display:flex;flex-wrap:wrap;gap:.1em .8em;margin-top:28px;font-size:clamp(17px,2.05vw,29px);line-height:1.42;letter-spacing:-.035em;color:#6c6880}
 .d8l .wall li{position:relative;transition:color .25s}
+.d8l .wall a{color:inherit;text-decoration:none}
+.d8l .wall a:is(:hover,:focus-visible){color:var(--ink);-webkit-text-fill-color:var(--ink)}
 .d8l .wall li::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:3px;background:linear-gradient(90deg,var(--violet),#db3a9c);transform:scaleX(0);transform-origin:100% 50%;transition:transform .35s}
 .d8l .wall .on{color:var(--violet)}
 .d8l .wall .on::after{transform:none}

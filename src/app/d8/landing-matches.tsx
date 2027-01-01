@@ -1,8 +1,10 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { DATA } from './landing-data'
 import { useReveal } from './landing-reveal'
+import slugs from '@/lib/label-slugs.json'
 
 const VIEWS = [
   { id: 1, label: 'Example A' },
@@ -59,7 +61,7 @@ export function Matches() {
       <div className="in">
         <div className="m-head">
           <h2 id="m-h">You will probably fit more than one label.</h2>
-          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
+          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage. Pick any label to read what it means.</p>
         </div>
         <div className="m-bar">
           <div className="seg" role="group" aria-label="Whose matches to show">
@@ -69,7 +71,7 @@ export function Matches() {
         </div>
         <ul ref={wall} className={'wall' + (state === 'wait' ? ' wait' : '')} style={CELLS}
           onAnimationEnd={e => { if (e.animationName === 'd8l-close') (e.target as HTMLElement).classList.remove('run') }}>
-          {DATA.names.map(([n, m]) => <li key={n} className={held(m, view) ? 'on' : undefined}>{n}{held(m, view) && <span className="sr"> (full match)</span>}</li>)}
+          {DATA.names.map(([n, m]) => <li key={n} className={held(m, view) ? 'on' : undefined}><Link href={'/labels/' + (slugs as Record<string, string>)[n]} prefetch={false}>{n}</Link>{held(m, view) && <span className="sr"> (full match)</span>}</li>)}
         </ul>
         <p className="m-foot"><b>{s.name}</b> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
       </div>

@@ -1,0 +1,65 @@
+/* One page per political label, and the list of all of them. Type and colour follow the methodology and landing pages. */
+.label{--ink:#17171c;--soft:#59556c;--line:#d9d5e4;--violet:#573be4;padding:clamp(36px,5vw,72px) max(20px,calc(50% - 560px)) 96px;font-size:17px;line-height:1.6;color:var(--ink)}
+.label h1{max-width:13em;text-wrap:balance}
+.label .lead{max-width:34em;margin-top:24px;font-size:clamp(19px,1.75vw,23px);line-height:1.5;text-wrap:pretty}
+.label a{color:var(--violet);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.label a:hover{text-decoration-thickness:2px}
+.label a:focus-visible{outline:3px solid #8675df;outline-offset:3px;border-radius:4px}
+.label .crumb{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:22px;font-size:15px;color:var(--soft)}
+.label sup{font-size:.68em;line-height:0;vertical-align:super;margin-left:.18em}
+.label sup a{padding:.45em .3em;margin:-.45em -.12em;text-decoration:none;font-weight:600}
+.label sup a:hover{text-decoration:underline}
+
+.label .cols{display:grid;grid-template-columns:minmax(0,690px) minmax(0,290px);justify-content:space-between;gap:clamp(36px,6vw,80px);margin-top:clamp(40px,5vw,68px)}
+.label article>section{border-top:1px solid #b9b4cc;padding-top:20px}
+.label article>section+section{margin-top:44px}
+.label .cols h2{font-size:clamp(25px,2.3vw,31px);line-height:1.15}
+.label article :is(h2+*){margin-top:14px}
+.label :is(article,aside) :is(p,li,dd){text-wrap:pretty}
+.label .holds{display:grid;gap:11px}
+.label .holds li{padding-left:20px;border-left:5px solid var(--violet);line-height:1.5}
+.label dl{display:grid;gap:18px}
+.label dt{font-weight:600}
+
+.label .strip{display:block;width:100%;height:auto;margin-top:24px;overflow:visible}
+.label .strip .body{fill:#d8d4e5}
+.label .strip .lit{fill:var(--violet)}
+.label .strip text{font:600 17px Arial,Helvetica,sans-serif;fill:#77728c}
+.label .strip .on text{fill:var(--ink)}
+.label .spots{display:grid;gap:8px;margin-top:20px;font-size:15px;line-height:1.45;color:var(--soft)}
+.label .spots b{font-weight:600;color:var(--ink);margin-right:.35em}
+
+.label aside{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding-top:20px;border-top:1px solid #b9b4cc;font-size:14px;line-height:1.45}
+.label .cols aside h2{font-size:20px;letter-spacing:-.03em}
+.label aside ol{counter-reset:s;display:grid;gap:13px;margin-top:14px}
+.label aside li{counter-increment:s;position:relative;padding-left:24px;scroll-margin-top:30px;overflow-wrap:anywhere}
+.label aside li::before{content:counter(s);position:absolute;left:0;font-weight:600;color:var(--violet)}
+.label aside li:target{background:#e6e0fb;box-shadow:0 0 0 6px #e6e0fb}
+.label aside li a{color:var(--ink)}
+.label aside :is(li span,p){color:var(--soft)}
+.label aside p{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+
+.label .ask{margin-top:72px;padding:clamp(26px,4vw,44px);background:#17152d;color:#fff}
+.label .ask h2{font-size:clamp(27px,2.7vw,36px)}
+.label .ask p{max-width:34em;margin:10px 0 24px;color:#d6d2ec}
+.label .ask a{display:inline-block;padding:15px 26px;border-radius:40px;background:#fff;color:#17152d;font-weight:600;text-decoration:none}
+.label .ask a:hover{background:#e6e0fb}
+
+.label .group{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px clamp(30px,5vw,64px);margin-top:64px;padding-top:22px;border-top:1px solid #b9b4cc}
+.label .group h2{font-size:clamp(25px,2.3vw,31px);line-height:1.1}
+.label .group div p{margin-top:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+.label .group ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.label .group li a{font-size:20px;letter-spacing:-.025em;line-height:1.2}
+.label .group li p{margin-top:5px;font-size:15px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+
+@media(max-width:900px){
+  .label .cols{grid-template-columns:minmax(0,1fr)}
+  .label aside{position:static;max-height:none;font-size:15px}
+  .label .group{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .label{font-size:16.5px}
+  .label .group ul{grid-template-columns:1fr}
+  .label .strip text{font-size:21px;letter-spacing:-.04em}
+  .label aside li a{display:inline-block;padding-block:2px}
+}
