@@ -132,7 +132,7 @@ class Cases3RegistryTests(unittest.TestCase):
                 validate(bad, 'cases-3')
         from .cases3 import score as alone
         self.assertEqual(score(good, 'cases-3'), alone(good))
-        self.assertEqual(len(score(good, 'cases-3')), 82 + 57)   # the profiles and the issue stances
+        self.assertEqual(len(score(good, 'cases-3')), 83 + 57)   # the profiles and the issue stances
 
 
 class ScorerHttpTests(unittest.TestCase):

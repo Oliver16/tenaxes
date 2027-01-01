@@ -11,7 +11,7 @@ const { profiles } = map.profileList(), { questions } = map.questionList()
 
 test('the admin pages show what the sources say, and the built files are not stale', () => {
   assert.ok(facts.built, 'run scripts/cases-3/build_scorer.py')
-  assert.equal(profiles.length, 82)
+  assert.equal(profiles.length, 83)
   for (const p of profiles) {
     const view = map.profileView(p.id)
     assert.deepEqual({ defining: p.defining, irreducible: p.irreducible, questions: p.questions, beliefs: view.beliefs.length }, facts.profiles[p.id], p.id)
