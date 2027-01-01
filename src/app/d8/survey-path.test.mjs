@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { cases2Bank, route } from '../../lib/d8/bank.ts'
-import { nextOpenScreen, surveyScreens } from './survey-path.ts'
+import { nextOpenScreen, previousVisit, resumeTrail, surveyScreens } from './survey-path.ts'
 import { parseDraft, readBackups, writeBackup } from './survey-recovery.ts'
 
 const { pairs, grids } = JSON.parse(readFileSync(new URL('./survey-cards.json', import.meta.url), 'utf8'))
@@ -71,5 +71,32 @@ test('unsent first-write recovery retains the assigned order and its card select
     assert.throws(() => parseDraft({ ...draft, orderIndex: undefined }), /metadata/)
   } finally {
     delete globalThis.window
+  }
+})
+
+test('Back retraces visited cards across gaps and skips closed branches and the current card', () => {
+  const screens = [
+    {key:'first', slots:['a']}, {key:'inherited', slots:['b']},
+    {key:'pair', slots:['c','d']}, {key:'next', slots:['e']},
+  ]
+  const r = { used:{a:'a', b:'b', c:'c', d:'d'}, remaining:['e'] }
+  const history = resumeTrail(r,screens,['b','c'])
+  assert.deepEqual(history,['first','pair'])
+  assert.deepEqual(previousVisit([...history,'closed','next'],screens,'next'),{slot:'c',index:1})
+  assert.deepEqual(previousVisit(history.slice(0,1),screens,'pair'),{slot:'a',index:0})
+  assert.equal(previousVisit([],screens,'first'),null)
+  assert.deepEqual(previousVisit(['pair','first'],screens),{slot:'a',index:1})
+  assert.deepEqual(resumeTrail(r,screens,Object.keys(r.used)),[])
+})
+
+test('a newly created update never sends Back to a carried question', async () => {
+  const {prepareUpdate} = await import('../../lib/d8/patch.ts')
+  const {answers} = JSON.parse(readFileSync(new URL('../sample/example.json', import.meta.url),'utf8'))
+  for (const edition of [undefined,'cases-1']) {
+    for (const order of [0,1,63,127]) {
+      const initial=prepareUpdate(answers,edition,order)
+      const draft=parseDraft({revision:1,edition:'cases-2',orderIndex:order,answers:initial.draftAnswers,carried:{slots:Object.keys(initial.draftAnswers)}})
+      assert.deepEqual(resumeTrail(initial,surveyScreens(initial,order),draft.carried.slots),[])
+    }
   }
 })

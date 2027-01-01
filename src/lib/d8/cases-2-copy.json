@@ -220,7 +220,9 @@
     "stem": "Two people disagree about whether a practice is wrong. If no moral rule applies to everyone, what could make either person’s judgment right?"
   },
   "PH-02/Clarify/1": {
-    "stem": "A transit agency weighs passengers’ freedom of movement against security. Risks differ at a neighborhood stop and a busy terminal. Whenever the same values conflict, they should take priority in the same fixed order.",
+    "lead": "A transit agency must balance freedom of movement and security. The risk is higher at a busy terminal than at a quiet bus stop.",
+    "stem": "When two values conflict, the same one should always come first, even if the circumstances change.",
+    "help": "Agree if you would put the same value first in both places. Disagree if the difference in risk could change which value comes first.",
     "help": null
   },
   "PH-03/Common/1": {

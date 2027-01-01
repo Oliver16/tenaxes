@@ -12,7 +12,7 @@ import { case2Edits, caseEdits, questionsForEdition, surveyQuestions } from '@/l
 import { newest, drawOrder } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Rich } from './GroupedSurveyCard'
-import { nextOpenScreen, surveyScreens } from './survey-path'
+import { nextOpenScreen, previousVisit, resumeTrail, surveyScreens } from './survey-path'
 import {
   VERSION, changes, dropBackup, optedIn, parseDraft, readBackups, readDeviceCopy, same, sameLayout, writeBackup, writeDeviceCopy,
   type BackupRef, type Change, type Draft, type Interaction, type Interactions,
@@ -124,7 +124,7 @@ const ReviewList = memo(function ReviewList({ r, onOpen, revised, toggleRevised,
         <li key={x.slot}>
           <button type="button" onClick={() => onOpen(x.slot)}>
             <span>
-              {x.slot.startsWith('CU-09/Repair/') && questions[x.slot].lead && <>{questions[x.slot].lead} </>}
+              {questions[x.slot].lead && <><Rich text={questions[x.slot].lead!} />{' '}</>}
               <Rich text={questions[x.slot].stem} />
             </span>
             <small>{x.label}</small>
@@ -200,6 +200,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const [deviceMessage, setDeviceMessage] = useState('')
   const [rechecking, setRechecking] = useState(false)
   const [answers, setAnswers] = useState<Answers>({})
+  const [trail, setTrail] = useState<string[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
   const [picked, setPicked] = useState<string[]>([])
   const [save, setSave] = useState<Save>('idle')
@@ -268,8 +269,11 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     marks.current = { ...server.interactions, ...interactions }
     setDraftLayout(server)
     setAnswers(latest.current)
-    if (fresh) setCursor(null)
-    else {
+    if (fresh) {
+      setCursor(null)
+      const initial = tryRoute(latest.current, server.edition, server.orderIndex)
+      setTrail(initial ? resumeTrail(initial, surveyScreens(initial, server.orderIndex), server.carried?.slots) : [])
+    } else {
       const r = tryRoute(latest.current, server.edition, server.orderIndex)
       const at = cursorNow.current
       if (r && (!at || !r.active.includes(at) || (own(r.used, at) && !mine.some(c => c.slot === at)))) {
@@ -297,7 +301,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
         const sentMarks = marks.current
         setSave('saving')
         const body = JSON.stringify({
-          ...stored.current, answers: sending, version: VERSION,
+          ...stored.current, carried: undefined, answers: sending, version: VERSION,
           interactions: stored.current.edition === newest ? sentMarks : undefined,
         })
         // keepalive lets a save finish after the page has closed. Browsers cap it at 64 KB; a full survey is about 17 KB.
@@ -481,7 +485,15 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
   const clashBox = useRef<HTMLDivElement | null>(null)
   const arrived = useRef(0), acted = useRef(-BETWEEN), openAt = useRef(0), away = useRef(false)
   const moved = useRef(false)
-  const go = useCallback((slot: string | null) => { moved.current = true; setFailure(null); setCursor(slot) }, [])
+  const activeKey = useRef(screenKey)
+  activeKey.current = screenKey
+  const go = useCallback((slot: string | null, remember = true) => {
+    const key = activeKey.current
+    if (remember && key && slot !== cursorNow.current) setTrail(old => [...old, key])
+    moved.current = true
+    setFailure(null)
+    setCursor(slot)
+  }, [])
   const place = useCallback(() => {
     const el = clashBox.current ?? card.current
     if (!el) return
@@ -578,11 +590,12 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     })
   }, [q])
 
+  const previous = useMemo(() => previousVisit(trail, screens, screenKey), [trail, screens, screenKey])
   const back = useCallback(() => {
-    if (!screens.length || pendingTimer.current) return
-    const at = current ? screenIndex : screens.length
-    if (at > 0) go(screens[at - 1].slots[0])
-  }, [screens, current, screenIndex, go])
+    if (!previous || pendingTimer.current) return
+    setTrail(old => old.slice(0, previous.index))
+    go(previous.slot, false)
+  }, [previous, go])
 
   const submit = useCallback(async () => {
     if (submitting || halted.current || completed) return
@@ -592,7 +605,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
       const res = await timed('/api/d8/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner },
         body: JSON.stringify({
-          ...stored.current, version: VERSION, answers: latest.current,
+          ...stored.current, carried: undefined, version: VERSION, answers: latest.current,
           interactions: stored.current.edition === newest ? marks.current : undefined,
         }),
       }, SUBMIT_TIMEOUT)
@@ -657,7 +670,8 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
     marks.current = recover?.interactions ?? {}
     setAnswers(latest.current)
     setLocalDraft(null)
-    go(null)
+    setTrail([])
+    go(null, false)
     clearTimeout(retry.current)
     fails.current = 0
     troubled.current = false
@@ -983,7 +997,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
               }} />
             <div className="d8s-actions">
               <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !groupDone} onClick={() => advance(current)}>Continue</button>
-              <button type="button" className="d8s-quiet d8s-back" disabled={screenIndex < 1 || submitting} onClick={back}>← Back</button>
+              <button type="button" className="d8s-quiet d8s-back" disabled={!previous || submitting} onClick={back}>← Back</button>
               {groupDone && resume && resume !== nextOpenScreen(r, screens, current) && <button type="button" className="d8s-link" onClick={() => go(resume)}>Resume where you left off</button>}
             </div>
           </section>
@@ -996,9 +1010,8 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             </div>
             <div className="d8s-in" key={current}>
               {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. {!modern && <>{done} answers recorded. </>}<button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
-              {q.lead && <p className="d8s-lead"><Rich text={q.lead} /></p>}
               <fieldset disabled={!!blocked || submitting}>
-                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}><Rich text={q.stem} /></h2></legend>
+                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /></h2></legend>
                 {q.help && <Help text={q.help} fold={choices.length > 8} />}
                 {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
                 {!q.multi && !isScale && !stacked && <p className="d8s-note">Choose one answer.</p>}
@@ -1019,7 +1032,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
               <div className="d8s-actions">
                 {q.multi && !onward && <button type="button" className="d8s-primary" disabled={!!blocked || submitting || !picked.length} onClick={() => { if (ready()) give(current, picked) }}>Continue</button>}
                 {onward && <button type="button" className="d8s-primary" onClick={() => go(resume)}>{r.remaining.length ? 'Next open question' : 'Back to the finish'}</button>}
-                <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={submitting || position <= 1}>← Back</button>
+                <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={submitting || !previous}>← Back</button>
                 <button type="button" className="d8s-quiet" disabled={!!blocked || submitting} aria-pressed={existing === 'unsure'} onClick={() => { if (ready()) choose(current, 'unsure') }}>Not sure</button>
                 <button type="button" className="d8s-quiet" disabled={!!blocked || submitting} aria-pressed={existing === 'skip'} onClick={() => { if (ready()) choose(current, 'skip') }}>Skip</button>
               </div>
@@ -1041,7 +1054,7 @@ function SurveySession({ owner, initializing, signedOut }: { owner: string; init
             )}
             <div className="d8s-actions">
               <button type="button" className="d8s-primary" onClick={() => { if (ready()) void submit() }} disabled={submitting || !!blocked}>{submitting ? 'Making your genome…' : 'See my genome'}</button>
-              <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={submitting}>← Back</button>
+              <button type="button" className="d8s-quiet d8s-back" onClick={back} disabled={submitting || !previous}>← Back</button>
             </div>
           </section>
         )}

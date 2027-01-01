@@ -167,20 +167,19 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
   return <div data-survey-card="pair" className="d8s-grouped">
     <h2 ref={heading} tabIndex={-1} className="d8s-pair-title">Compare the cases</h2>
     {rule && <fieldset disabled={disabled} className="d8s-group-row">
-      <legend><span className="d8s-group-label">General rule</span><Rich text={rule.label} /></legend>
+      <legend className="d8s-stem"><span className="d8s-group-label">General rule</span><Rich text={rule.label} /></legend>
       {rule.help && <p className="d8s-help"><Rich text={rule.help} /></p>}
       {controls(rule)}
     </fieldset>}
     {(!rule || rule.value !== undefined) && <fieldset disabled={disabled} className="d8s-group-row">
-      <legend><span className="d8s-group-label">First case</span><Rich text={first.label} /></legend>
-      {first.q.lead && <p className="d8s-note"><Rich text={first.q.lead} /></p>}
+      <legend className="d8s-stem"><span className="d8s-group-label">First case</span>{first.q.lead && <span className="d8s-lead"><Rich text={first.q.lead} /></span>}<Rich text={first.label} /></legend>
       {first.help && <p className="d8s-help"><Rich text={first.help} /></p>}
       {controls(first)}
     </fieldset>}
     {showSecond && value !== undefined && <fieldset disabled={disabled} className="d8s-group-row" aria-describedby={id}>
-      <legend ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={switchText} /></legend>
+      <legend className="d8s-stem" ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={switchText} /></legend>
       <p id={id} className="d8s-group-switch"><b>Your first answer</b> · {chosenLabel(first.q, value)}</p>
-      {prompt && <p className="d8s-group-prompt"><Rich text={prompt} /></p>}
+      {prompt && <p className="d8s-group-prompt d8s-stem"><Rich text={prompt} /></p>}
       {second.help && second.help !== first.help && <p className="d8s-help"><Rich text={second.help} /></p>}
       {sameAnswer && <button type="button" className="d8s-quiet d8s-same-answer"
         onClick={() => onAnswer({ [second.slot]: value }, 'same-answer')}>Same answer</button>}
