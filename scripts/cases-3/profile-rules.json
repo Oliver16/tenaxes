@@ -1060,7 +1060,7 @@
     "irreducible": 3,
     "usual_cases": 1,
     "questions_that_can_count": 8,
-    "separate_answers_in_the_smallest_full_match": 7
+    "separate_answers_in_the_smallest_full_match": 8
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Christian teaching about society should guide politics; Rivals should be able to win elections and take office; Government has a duty to help people in poverty, beyond private charity. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Local groups that do a job well should keep it. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 8 limits or 10 rule-outs may apply.",
    "defining": [
@@ -1824,7 +1824,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 7,
+    "count": 8,
     "example": [
      {
       "question": "Some members of Congress say that before they vote on a bill, they ask what Christian teaching says about family, work and caring for the poor. More elected officials should do this.",
@@ -1864,6 +1864,12 @@
      },
      {
       "question": "The Christian belief that everyone is made in God's image is one reason I believe that every person has dignity.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "The Christian teaching to love your neighbor is one reason I feel responsible for helping people in need.",
       "answers": [
        "Strongly agree"
       ]
@@ -3362,7 +3368,7 @@
     "irreducible": 7,
     "usual_cases": 4,
     "questions_that_can_count": 19,
-    "separate_answers_in_the_smallest_full_match": 13
+    "separate_answers_in_the_smallest_full_match": 23
    },
    "full_match_in_words": "A full match needs all 7 irreducible beliefs supported and none opposed: People should be free to act unless there is a good reason to stop them; Private owners, including outside investors, should be free to own most businesses; Market prices should be the main way to decide what gets made; Government should regulate business lightly: contracts, property, fraud and harm to others; Trade with other countries should be open; Government has a right to rule, but its role should be small; Leaders must obey the legislature and the courts. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owning property helps keep people independent of those in power; Profit belongs to the owners, including those who do not work there; People’s incomes should depend on what the market pays; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 8 limits or 20 rule-outs may apply.",
    "defining": [
@@ -5782,7 +5788,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 13,
+    "count": 23,
     "example": [
      {
       "question": "When something new comes along that no law covers, as electric scooters once did, people should be free to use it without waiting for government's permission.",
@@ -5851,6 +5857,36 @@
       ]
      },
      {
+      "question": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing?",
+      "answers": [
+       "Private investors and banks acting independently"
+      ]
+     },
+     {
+      "question": "A founder builds a company from nothing, breaks no laws and cheats no one, and ends up owning $200 billion worth of businesses. There should be no legal limit on how much one person can own this way.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "In your ideal economy, how should most land be owned?",
+      "answers": [
+       "Privately, whether or not the owner uses it"
+      ]
+     },
+     {
+      "question": "Which kinds of land ownership should the law allow?",
+      "answers": [
+       "Private, even if the owner never uses the land"
+      ]
+     },
+     {
+      "question": "What should be government's main aim about economic inequality?",
+      "answers": [
+       "Make sure no one falls below a basic minimum"
+      ]
+     },
+     {
       "question": "Your state is considering a law that would make it harder to get a divorce. What would matter most in deciding whether you support it?",
       "answers": [
        "People's freedom to decide for themselves"
@@ -5860,6 +5896,36 @@
       "question": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage?",
       "answers": [
        "Checks on government officials"
+      ]
+     },
+     {
+      "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
+      "answers": [
+       "Owners who work there"
+      ]
+     },
+     {
+      "question": "A government wants more of the country's computer chips to be made at home. It could offer tax breaks to draw in private investors, who would still be free to put their money elsewhere. What should the law say about using tax breaks to steer investment like this?",
+      "answers": [
+       "Allow it, but I would rather government didn't do it"
+      ]
+     },
+     {
+      "question": "In your ideal economy, should government set targets for how much businesses make?",
+      "answers": [
+       "Never"
+      ]
+     },
+     {
+      "question": "Government should be allowed to use public funds to rescue a failing private company.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "A country cannot stay free for long unless most of its farms, factories and shops are privately owned.",
+      "answers": [
+       "Strongly agree"
       ]
      }
     ]
@@ -8050,7 +8116,7 @@
     "irreducible": 3,
     "usual_cases": 0,
     "questions_that_can_count": 4,
-    "separate_answers_in_the_smallest_full_match": 6
+    "separate_answers_in_the_smallest_full_match": 7
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: The nation should come before every other loyalty; The nation can be reborn only through a complete break with the present; Rival political movements should not have a real chance to win power. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 7 limits or 12 rule-outs may apply.",
    "defining": [
@@ -8674,7 +8740,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 6,
+    "count": 7,
     "example": [
      {
       "question": "Loyalty to the nation should come before every other loyalty.",
@@ -8704,6 +8770,12 @@
       "question": "A public duty to your country conflicts with your commitment to care for a relative. Which should usually come first?",
       "answers": [
        "Serving the country"
+      ]
+     },
+     {
+      "question": "Your country needs you for a duty on a day when your religion says you must not work. Which should usually come first?",
+      "answers": [
+       "The duty to the country"
       ]
      },
      {
@@ -10312,7 +10384,7 @@
     "irreducible": 2,
     "usual_cases": 1,
     "questions_that_can_count": 8,
-    "separate_answers_in_the_smallest_full_match": 8
+    "separate_answers_in_the_smallest_full_match": 9
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: People have the final say over their own bodies and their own labor; Everyone has an equal claim to the value of natural resources. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Rent that comes from land itself belongs to the whole community. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 2 limits or 9 rule-outs may apply.",
    "defining": [
@@ -10913,7 +10985,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 8,
+    "count": 9,
     "example": [
      {
       "question": "After an operation, an adult patient is losing blood. She can make her own medical decisions and understands that she will die without a transfusion, but she refuses it. The law should allow doctors to give it anyway.",
@@ -10958,6 +11030,12 @@
       ]
      },
      {
+      "question": "Think of everyday things like bread, shoes, phones and haircuts. In the economy you ultimately want, what should be the main way to decide how much of each gets made or offered?",
+      "answers": [
+       "Market prices and what people buy"
+      ]
+     },
+     {
       "question": "Imagine that lithium is found under remote land that no one has ever owned. One company will get the only right to mine it. Who should get the money that right is worth?",
       "answers": [
        "Everyone in the world, in equal shares"
@@ -10995,7 +11073,7 @@
     "irreducible": 3,
     "usual_cases": 0,
     "questions_that_can_count": 4,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 10
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: A government can have a right to make people obey; There should always be a government that protects people; Government should do little or nothing beyond protecting people. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 15 rule-outs may apply.",
    "defining": [
@@ -12400,7 +12478,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 10,
     "example": [
      {
       "question": "A man tells a judge that he never agreed to be governed, so the government has no right to make him follow its laws. Is he right?",
@@ -12427,9 +12505,39 @@
       ]
      },
      {
+      "question": "Think of everyday things like bread, shoes, phones and haircuts. In the economy you ultimately want, what should be the main way to decide how much of each gets made or offered?",
+      "answers": [
+       "Market prices and what people buy"
+      ]
+     },
+     {
+      "question": "What should be government's main aim about economic inequality?",
+      "answers": [
+       "Leave differences alone"
+      ]
+     },
+     {
       "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
       "answers": [
        "Owners who work there"
+      ]
+     },
+     {
+      "question": "A government wants more of the country's computer chips to be made at home. It could offer tax breaks to draw in private investors, who would still be free to put their money elsewhere. What should the law say about using tax breaks to steer investment like this?",
+      "answers": [
+       "Allow it, but I would rather government didn't do it"
+      ]
+     },
+     {
+      "question": "Government should be allowed to use public funds to rescue a failing private company.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly disagree"
       ]
      }
     ]
@@ -13105,7 +13213,7 @@
     "irreducible": 2,
     "usual_cases": 1,
     "questions_that_can_count": 3,
-    "separate_answers_in_the_smallest_full_match": 6
+    "separate_answers_in_the_smallest_full_match": 7
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: No government has a right to rule people who never agreed to it; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: No government should force people to do things or to pay for them. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
    "defining": [
@@ -13615,7 +13723,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 6,
+    "count": 7,
     "example": [
      {
       "question": "A man tells a judge that he never agreed to be governed, so the government has no right to make him follow its laws. Is he right?",
@@ -13633,6 +13741,12 @@
       "question": "What should government be allowed to use its laws and taxes for?",
       "answers": [
        "Nothing. It should not force people to do things or pay for things"
+      ]
+     },
+     {
+      "question": "The main decisions in a town should be made at open meetings where any adult resident can vote, rather than by an elected council.",
+      "answers": [
+       "Strongly agree"
       ]
      },
      {
@@ -14625,7 +14739,7 @@
     "irreducible": 2,
     "usual_cases": 1,
     "questions_that_can_count": 5,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 7
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Public life should pass on religious moral teaching; Faith shapes which laws a person supports. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government should encourage marriage. As a tradition it must also have enough of its common beliefs supported. None of its 1 limit may apply.",
    "defining": [
@@ -15137,7 +15251,7 @@
    "rule_outs": [],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 7,
     "example": [
      {
       "question": "A public school district is considering a program that teaches children traditional religious morals, such as honoring their parents, keeping the Sabbath and being faithful in marriage. It would present these as religious duties, not just good habits. Families could opt out. The district should offer the program.",
@@ -15167,6 +15281,18 @@
       "question": "I could make the full case for the laws my faith leads me to support without relying on religious beliefs.",
       "answers": [
        "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Religious communities should adapt their moral teachings as society changes.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Your country needs you for a duty on a day when your religion says you must not work. Which should usually come first?",
+      "answers": [
+       "The religious duty"
       ]
      }
     ]
@@ -15760,7 +15886,7 @@
     "irreducible": 1,
     "usual_cases": 4,
     "questions_that_can_count": 8,
-    "separate_answers_in_the_smallest_full_match": 7
+    "separate_answers_in_the_smallest_full_match": 9
    },
    "full_match_in_words": "A full match needs its one irreducible belief supported and none opposed: Power that nobody has misused can still make people less free. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: A worker who depends on a manager’s goodwill is less free; People need an independent way to challenge officials, even fair ones; People are less free under a leader nothing could stop, even one who never misuses that power; The same limits apply to leaders you like and leaders you dislike. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits or 10 rule-outs may apply.",
    "defining": [
@@ -16564,7 +16690,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 7,
+    "count": 9,
     "example": [
      {
       "question": "A landlord can end a renter's lease at any time without giving a reason, but has never done so. Just having to depend on the landlord's goodwill makes the renter less free.",
@@ -16592,6 +16718,18 @@
      },
      {
       "question": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "A regional transit board cuts the only bus line into a small town. Nobody in the town votes for the board, and there is no way to appeal. Residents should have some way to make the board answer for a decision like that.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "When a few firms control most jobs in a town, that can limit workers’ freedom even if the law lets them quit.",
       "answers": [
        "Strongly agree"
       ]
@@ -17555,7 +17693,7 @@
     "irreducible": 4,
     "usual_cases": 2,
     "questions_that_can_count": 13,
-    "separate_answers_in_the_smallest_full_match": 6
+    "separate_answers_in_the_smallest_full_match": 21
    },
    "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: Land can be fully private property; Market prices should be the main way to decide what gets made; Force is wrong except against force or fraud; People have the final say over their own bodies. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Profit belongs to the owners, including those who do not work there; Government should regulate business lightly, if at all. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 5 limits or 14 rule-outs may apply.",
    "defining": [
@@ -19938,7 +20076,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 6,
+    "count": 21,
     "example": [
      {
       "question": "Which kinds of land ownership should the law allow?",
@@ -19974,6 +20112,96 @@
       "question": "A town wants to ban strip clubs because many residents think they are immoral. The dancers and customers are all willing adults, and no one else is harmed. Should immorality be a good enough reason for the ban?",
       "answers": [
        "No, it should not count as a reason"
+      ]
+     },
+     {
+      "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
+      "answers": [
+       "Whoever people freely choose. I have no goal"
+      ]
+     },
+     {
+      "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
+      "answers": [
+       "Allow it, and I'd be glad to see it"
+      ]
+     },
+     {
+      "question": "In my ideal economy, what should the law say about businesses owned by each of these? The people who run them: one person, partners or a family",
+      "answers": [
+       "Allow it, and I'd be glad to see it"
+      ]
+     },
+     {
+      "question": "A founder builds a company from nothing, breaks no laws and cheats no one, and ends up owning $200 billion worth of businesses. There should be no legal limit on how much one person can own this way.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "When a few people own so much business that they gain unusual influence over government, government should limit how much they are allowed to own.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "One owner buys up most of the companies in an industry. Customers have few other places to go, so the owner can raise prices without losing much business. Government should limit how much one owner can hold in cases like this.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "A woman bought a workshop fairly years ago. It now sits locked and empty. Several out-of-work carpenters nearby want to use it, and she says no. Which comes closest to your view?",
+      "answers": [
+       "She may keep it locked. She got it fairly, and that is enough"
+      ]
+     },
+     {
+      "question": "Picture your ideal society, where everyone already has enough to live on. Ana earns money from a popular app she wrote. Ben works the longest hours, caring for people in a nursing home. Carla works part time and is raising three children. Dev lives on rent from buildings he owns. Who should end up with the most on top of the basics?",
+      "answers": [
+       "Whoever earns the most in the market, and Dev’s rent counts"
+      ]
+     },
+     {
+      "question": "What should be government's main aim about economic inequality?",
+      "answers": [
+       "Leave differences alone"
+      ]
+     },
+     {
+      "question": "In your ideal society, whose job should it mainly be to see that people get basic medical care and schooling?",
+      "answers": [
+       "Families themselves, using private providers, with charity as a backup"
+      ]
+     },
+     {
+      "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
+      "answers": [
+       "Owners who work there"
+      ]
+     },
+     {
+      "question": "A government wants more of the country's computer chips to be made at home. It could offer tax breaks to draw in private investors, who would still be free to put their money elsewhere. What should the law say about using tax breaks to steer investment like this?",
+      "answers": [
+       "Allow it, but I would rather government didn't do it"
+      ]
+     },
+     {
+      "question": "In your ideal economy, should government set targets for how much businesses make?",
+      "answers": [
+       "Never"
+      ]
+     },
+     {
+      "question": "Government should be allowed to use public funds to rescue a failing private company.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly disagree"
       ]
      }
     ]
@@ -20543,7 +20771,7 @@
     "irreducible": 3,
     "usual_cases": 0,
     "questions_that_can_count": 5,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 10
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Government should give people the means to use their freedom; People should be free to live as they choose if they harm no one else; People are not really free to do something they have no means to do. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 9 limits or 17 rule-outs may apply.",
    "defining": [
@@ -21558,7 +21786,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 10,
     "example": [
      {
       "question": "A student has been admitted to her state university, but her family cannot afford it. No law or rule is stopping her from going. The government has a duty to help pay for her college.",
@@ -21579,6 +21807,30 @@
       ]
      },
      {
+      "question": "Bicycles suddenly become popular, and their price goes up. In the economy I ultimately want, bicycle makers would decide for themselves how many more to build, based on what people will pay.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "How far should government go in regulating business?",
+      "answers": [
+       "All of that, and set safety rules before anyone is hurt, such as food inspections"
+      ]
+     },
+     {
+      "question": "Government has a duty to help people living in poverty even when private charity is available.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "In one state, schools in the richest towns spend $5,000 more per student than schools in the poorest towns. Most of the money comes from local property taxes. What should the state do about the gap?",
+      "answers": [
+       "Spend state money to close the whole gap"
+      ]
+     },
+     {
       "question": "One owner buys up most of the companies in an industry. Customers have few other places to go, so the owner can raise prices without losing much business. Government should limit how much one owner can hold in cases like this.",
       "answers": [
        "Strongly agree"
@@ -21588,6 +21840,12 @@
       "question": "Your state is considering a law that would make it harder to get a divorce. What would matter most in deciding whether you support it?",
       "answers": [
        "People's freedom to decide for themselves"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly agree"
       ]
      }
     ]
@@ -22819,7 +23077,7 @@
     "irreducible": 5,
     "usual_cases": 0,
     "questions_that_can_count": 10,
-    "separate_answers_in_the_smallest_full_match": 8
+    "separate_answers_in_the_smallest_full_match": 12
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: When a practice has lasted many generations, that tells us a great deal about whether it works; Customs handed down to us have a claim on our loyalty; We have a duty to protect the natural places we inherited for the people who come after us; Big changes should come gradually; Families, schools, churches and local communities should be kept, not replaced. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 3 rule-outs may apply.",
    "defining": [
@@ -23873,7 +24131,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 8,
+    "count": 12,
     "example": [
      {
       "question": "When a custom has survived for many generations, how much does that tell you that it works?",
@@ -23912,6 +24170,12 @@
       ]
      },
      {
+      "question": "Who should be allowed to get legally married?",
+      "answers": [
+       "Only a man and a woman"
+      ]
+     },
+     {
       "question": "You can help only one person: a relative, or a stranger whose need is more urgent. How much should family count?",
       "answers": [
        "Family can come first, even though the stranger's need is more urgent"
@@ -23921,6 +24185,24 @@
       "question": "How important to you is your personal attachment to your country and its people?",
       "answers": [
        "One of my most important ties"
+      ]
+     },
+     {
+      "question": "Some newcomers have customs that differ from most Americans'. What should be expected of them?",
+      "answers": [
+       "They should fit in at school and at work, and keep their own customs at home"
+      ]
+     },
+     {
+      "question": "For fifty years, a town’s volunteer mediation board has settled disputes between neighbors. The town council wants to hire a professional to do it instead. The council should have to prove that its plan is better. People who want to keep the board shouldn’t have to prove anything.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "We have a duty to preserve places inherited from earlier generations, such as landscapes and historic towns.",
+      "answers": [
+       "Strongly agree"
       ]
      }
     ]
@@ -32227,7 +32509,7 @@
     "irreducible": 6,
     "usual_cases": 4,
     "questions_that_can_count": 18,
-    "separate_answers_in_the_smallest_full_match": 13
+    "separate_answers_in_the_smallest_full_match": 23
    },
    "full_match_in_words": "A full match needs all 6 irreducible beliefs supported and none opposed: Private firms should own most of today’s economy, with public firms and cooperatives beside them; Markets should decide most of what gets made, within rules set by government; Government should narrow the gap between rich and poor; Government should guarantee medical care and schooling; Change should come through elected representatives who pass laws; Elections should be open to rivals, and losers should leave office. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Government should set broad rules for how businesses treat people; People with higher incomes should pay a larger share of them in tax; The law should protect unions and let them bargain for a whole industry; Political change should come without violence. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 9 limits or 17 rule-outs may apply.",
    "defining": [
@@ -33920,7 +34202,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 13,
+    "count": 23,
     "example": [
      {
       "question": "Now think about the United States over the next few years. Who should own most of the economy?",
@@ -33990,15 +34272,75 @@
       ]
      },
      {
+      "question": "A furniture maker has $1 million left after paying its expenses and setting aside what it needs to grow. Its employees, the owners who work there and its outside shareholders all expect a share. In your ideal economy, who should get most of it?",
+      "answers": [
+       "The owners, in proportion to what they own, whether or not they work there"
+      ]
+     },
+     {
+      "question": "When a few people own so much business that they gain unusual influence over government, government should limit how much they are allowed to own.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "Which limits should apply to private owners of assets used to produce goods or services, such as equipment or farmland? Select all that apply.",
+      "answers": [
+       "Duties toward employees"
+      ]
+     },
+     {
+      "question": "Picture your ideal society, where everyone already has enough to live on. Ana earns money from a popular app she wrote. Ben works the longest hours, caring for people in a nursing home. Carla works part time and is raising three children. Dev lives on rent from buildings he owns. Who should end up with the most on top of the basics?",
+      "answers": [
+       "Whoever earns the most from their own work, and Dev’s rent should not count"
+      ]
+     },
+     {
+      "question": "In your ideal economy, how much should people’s needs decide what they receive?",
+      "answers": [
+       "Enough to guarantee everyone the basics, plus extra help for special needs"
+      ]
+     },
+     {
+      "question": "In peacetime, how far should government go to influence the country's industries?",
+      "answers": [
+       "All of that, and give extra help to industries it picks, such as tax breaks for computer chip makers"
+      ]
+     },
+     {
       "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
       "answers": [
        "The workers or their union"
       ]
      },
      {
+      "question": "What should count when regulators decide whether to block a merger?",
+      "answers": [
+       "Workers would lose bargaining power"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
       "question": "Other parties are allowed to run in a country’s elections. The party in power writes the rules on things like drawing districts, getting on the ballot and time on public television. How should those rules treat the party in power?",
       "answers": [
        "The same as every other party"
+      ]
+     },
+     {
+      "question": "Someone owns a workshop and decides who may use it and who may not. What makes that fair, if anything does?",
+      "answers": [
+       "They made it, bought it or were given it"
+      ]
+     },
+     {
+      "question": "The two biggest makers of commercial elevators want to merge. Together they could raise prices, and no rival would be big enough to stop them. What should the law say about regulators blocking the deal?",
+      "answers": [
+       "They can block it only if set conditions are met"
       ]
      }
     ]
@@ -34041,7 +34383,7 @@
     "irreducible": 4,
     "usual_cases": 3,
     "questions_that_can_count": 11,
-    "separate_answers_in_the_smallest_full_match": 8
+    "separate_answers_in_the_smallest_full_match": 14
    },
    "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; Change should come through elected representatives, with unions and movements behind them; Elections should be open to rivals, and losers should leave office; In the long run, a different economic system should replace today’s. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The gap between rich and poor should be small; Government should guarantee a wide range of services, well beyond medical care and schooling; The law should protect unions and their right to bargain. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 9 limits or 14 rule-outs may apply.",
    "defining": [
@@ -35699,7 +36041,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 8,
+    "count": 14,
     "example": [
      {
       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
@@ -35739,9 +36081,45 @@
       ]
      },
      {
+      "question": "A furniture maker has $1 million left after paying its expenses and setting aside what it needs to grow. Its employees, the owners who work there and its outside shareholders all expect a share. In your ideal economy, who should get most of it?",
+      "answers": [
+       "The employees, for the work they do, whether or not they own any of it"
+      ]
+     },
+     {
+      "question": "Reducing the difference between high and low incomes should be a goal of public policy.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "In your ideal economy, how much should people’s needs decide what they receive?",
+      "answers": [
+       "Enough to guarantee everyone the basics, plus extra help for special needs"
+      ]
+     },
+     {
+      "question": "Someone loses their job and asks government for regular cash help. What should they have to show to get it?",
+      "answers": [
+       "Nothing more: losing the job is enough"
+      ]
+     },
+     {
       "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
       "answers": [
        "The workers or their union"
+      ]
+     },
+     {
+      "question": "A country cannot stay free for long unless most of its farms, factories and shops are privately owned.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly agree"
       ]
      },
      {
@@ -38147,7 +38525,7 @@
     "irreducible": 5,
     "usual_cases": 4,
     "questions_that_can_count": 15,
-    "separate_answers_in_the_smallest_full_match": 9
+    "separate_answers_in_the_smallest_full_match": 13
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Government should own most businesses during the change, and no private investors should remain; A workers’ government should run the country during the change; One movement should lead and hold power during the change; Change should come through a break with the constitution; The goal is a society without economic classes. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Public planners, not private investors, should decide where money goes; Profit made from someone else’s work is exploitation; The government should be taken over and used now, and disappear in the end; A different economic system should replace today’s. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 17 rule-outs may apply.",
    "defining": [
@@ -39304,7 +39682,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 9,
+    "count": 13,
     "example": [
      {
       "question": "A country is moving from today’s economy to the new system you want. The change is under way but not finished. During that time, who should own most of the country’s businesses?",
@@ -39346,6 +39724,30 @@
       "question": "Some people own businesses and others work for them. In the society you'd like to see, what happens to that divide?",
       "answers": [
        "It goes away, and so does every other economic class"
+      ]
+     },
+     {
+      "question": "In your ideal economy, how should most land be owned?",
+      "answers": [
+       "By government"
+      ]
+     },
+     {
+      "question": "A country is moving from today’s economy to the new system you want. The change is under way but not finished. During that time, what should decide how much each person receives? Select all that apply.",
+      "answers": [
+       "The work they do"
+      ]
+     },
+     {
+      "question": "In your ideal economy, how much should people’s needs decide what they receive?",
+      "answers": [
+       "More than anything else: need is the main basis for sharing goods and services"
+      ]
+     },
+     {
+      "question": "Think of everyday things like bread, shoes, phones and haircuts. In the economy you ultimately want, what should be the main way to decide how much of each gets made or offered?",
+      "answers": [
+       "Production targets set by government"
       ]
      },
      {
@@ -39425,7 +39827,7 @@
     "irreducible": 2,
     "usual_cases": 4,
     "questions_that_can_count": 7,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 15
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Most businesses should belong to the people or families who run them; Most people should own something they can earn a living from. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Very large companies should be broken up, even when they face strong competition; Most people should be able to live without a paycheck from an employer; Small, local producers should make most goods; A job should be done by the most local level that can do it. As a tradition it must also have enough of its common beliefs supported. None of its 2 rule-outs may apply.",
    "defining": [
@@ -40481,7 +40883,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 15,
     "example": [
      {
       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
@@ -40502,6 +40904,48 @@
       ]
      },
      {
+      "question": "In your ideal economy, who should have the final say over major decisions at a large company when the groups involved disagree?",
+      "answers": [
+       "The company's own workers"
+      ]
+     },
+     {
+      "question": "In my ideal economy, what should the law say about businesses owned by each of these? The people who run them: one person, partners or a family",
+      "answers": [
+       "Allow it, and I'd be glad to see it"
+      ]
+     },
+     {
+      "question": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing?",
+      "answers": [
+       "Credit unions, cooperative banks or other member-owned lenders"
+      ]
+     },
+     {
+      "question": "A furniture maker has $1 million left after paying its expenses and setting aside what it needs to grow. Its employees, the owners who work there and its outside shareholders all expect a share. In your ideal economy, who should get most of it?",
+      "answers": [
+       "The owners who work there"
+      ]
+     },
+     {
+      "question": "A saver lends $10,000 to a local business for a year, and there is no doubt it will be paid back. It is fair for the saver to charge interest beyond what covers paperwork and rising prices.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Which limits should apply to private owners of assets used to produce goods or services, such as equipment or farmland? Select all that apply.",
+      "answers": [
+       "Duties toward employees"
+      ]
+     },
+     {
+      "question": "Public policy should aim for households to end up with nearly equal wealth.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
       "question": "An adult becomes too disabled to work and needs help paying for food and rent. Each of the following could afford to help. Who should be responsible for helping?",
       "answers": [
        "First"
@@ -40511,6 +40955,24 @@
       "question": "An adult becomes too disabled to work and needs help paying for food and rent. Each of the following could afford to help. Who should be responsible for helping?",
       "answers": [
        "First"
+      ]
+     },
+     {
+      "question": "A country cannot stay free for long unless most of its farms, factories and shops are privately owned.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "Someone owns a workshop and decides who may use it and who may not. What makes that fair, if anything does?",
+      "answers": [
+       "They made it, bought it or were given it"
+      ]
+     },
+     {
+      "question": "Reducing differences in accumulated wealth should be a goal of public policy.",
+      "answers": [
+       "Agree"
       ]
      }
     ]
@@ -42922,7 +43384,7 @@
     "irreducible": 5,
     "usual_cases": 3,
     "questions_that_can_count": 10,
-    "separate_answers_in_the_smallest_full_match": 9
+    "separate_answers_in_the_smallest_full_match": 14
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should belong to the people who run them, with worker-owned firms where more hands are needed; Lenders should charge only enough to cover their costs; Income should come from work, not from owning alone; Market prices should be the main way to decide what gets made; In the end, society should run without a government that forces people to obey. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Workers should run their own workplaces; People should receive what their own work earns; Profit made from someone else’s work is exploitation. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 3 limits or 10 rule-outs may apply.",
    "defining": [
@@ -44113,7 +44575,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 9,
+    "count": 14,
     "example": [
      {
       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
@@ -44155,6 +44617,36 @@
       "question": "Some people hope society will one day run without any government. Others think there will always need to be one. In the society you ultimately want, would there still be a government that can make people follow its laws?",
       "answers": [
        "No. People would run things together without one"
+      ]
+     },
+     {
+      "question": "Government policy should aim for most families to own property they can make a living from, such as a farm, a shop or a share of the company where they work.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "A woman bought a workshop fairly years ago. It now sits locked and empty. Several out-of-work carpenters nearby want to use it, and she says no. Which comes closest to your view?",
+      "answers": [
+       "The carpenters have the better claim. People should control what they actually use"
+      ]
+     },
+     {
+      "question": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
+      "answers": [
+       "Ban it"
+      ]
+     },
+     {
+      "question": "In your ideal society, whose job should it mainly be to see that people get basic medical care and schooling?",
+      "answers": [
+       "Mutual-aid groups and community organizations"
+      ]
+     },
+     {
+      "question": "A city lets only one company collect trash. Other companies want to compete for customers, but the city won't license them. The city should open the business to any company that meets its standards.",
+      "answers": [
+       "Strongly agree"
       ]
      },
      {
@@ -44223,7 +44715,7 @@
     "irreducible": 5,
     "usual_cases": 6,
     "questions_that_can_count": 23,
-    "separate_answers_in_the_smallest_full_match": 14
+    "separate_answers_in_the_smallest_full_match": 23
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Land can become fully private through first use or claim; Market prices should be the main way to decide what gets made; Private businesses and voluntary groups should provide every service; Government should not be allowed to make people pay taxes; No government has a right to rule people who never agreed to it. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: The law should allow any kind of business ownership that people choose freely; Profit belongs to the owners, including those who do not work there; Government should not try to change who ends up with how much; Government should not regulate business at all; Government should have no role in the country’s industries; Force is wrong except against force or fraud. As a tradition it must also have enough of its common beliefs supported. Each of its deciding questions must be answered in its favor. None of its 6 limits or 14 rule-outs may apply.",
    "defining": [
@@ -46289,7 +46781,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 14,
+    "count": 23,
     "example": [
      {
       "question": "Which kinds of land ownership should the law allow?",
@@ -46370,9 +46862,63 @@
       ]
      },
      {
+      "question": "A founder builds a company from nothing, breaks no laws and cheats no one, and ends up owning $200 billion worth of businesses. There should be no legal limit on how much one person can own this way.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "One owner buys up most of the companies in an industry. Customers have few other places to go, so the owner can raise prices without losing much business. Government should limit how much one owner can hold in cases like this.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "When a few people own so much business that they gain unusual influence over government, government should limit how much they are allowed to own.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Picture your ideal society, where everyone already has enough to live on. Ana earns money from a popular app she wrote. Ben works the longest hours, caring for people in a nursing home. Carla works part time and is raising three children. Dev lives on rent from buildings he owns. Who should end up with the most on top of the basics?",
+      "answers": [
+       "Whoever earns the most in the market, and Dev’s rent counts"
+      ]
+     },
+     {
+      "question": "When should the United States tax or limit imports of factory goods?",
+      "answers": [
+       "When the goods are vital to national defense"
+      ]
+     },
+     {
+      "question": "A welder has three good job offers and takes the one that suits her best. The company sells what she makes for more than it pays in wages and other costs, and keeps the difference as profit. Is the company taking unfair advantage of her?",
+      "answers": [
+       "No. The profit would be fair even if the welder had few other choices"
+      ]
+     },
+     {
       "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
       "answers": [
        "Owners who work there"
+      ]
+     },
+     {
+      "question": "Government should help small, independent businesses survive, even when bigger companies are beating them fairly with lower prices or better service.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Government should be allowed to use public funds to rescue a failing private company.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "Two people do the same job for the same pay, and both earn enough to cover food, rent and other basics. One of them has a disability that costs $500 a month in care and equipment. Government should help pay that cost.",
+      "answers": [
+       "Strongly disagree"
       ]
      }
     ]
@@ -47137,7 +47683,7 @@
     "irreducible": 3,
     "usual_cases": 0,
     "questions_that_can_count": 5,
-    "separate_answers_in_the_smallest_full_match": 6
+    "separate_answers_in_the_smallest_full_match": 7
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Land may be privately owned, but its rental value belongs to everyone; Government should be funded mainly by the rental value of land; Everyone has an equal right to the value of natural resources. It must also rest on at least three separate answers. As a tradition it must also have enough of its common beliefs supported. None of its 5 rule-outs may apply.",
    "defining": [
@@ -47704,7 +48250,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 6,
+    "count": 7,
     "example": [
      {
       "question": "An empty lot downtown rents for $5,000 a month purely because of where it is. The owner has never built anything on it. Rent that comes from land itself should go to the whole community, not to the landowner, as long as owners keep what they earn from buildings and other improvements.",
@@ -47742,6 +48288,12 @@
        "Owners who work there, including members of a worker cooperative",
        "Owners who don't work there, such as shareholders"
       ]
+     },
+     {
+      "question": "Think of everyday things like bread, shoes, phones and haircuts. In the economy you ultimately want, what should be the main way to decide how much of each gets made or offered?",
+      "answers": [
+       "Market prices and what people buy"
+      ]
      }
     ]
    },
@@ -47773,7 +48325,7 @@
     "irreducible": 5,
     "usual_cases": 3,
     "questions_that_can_count": 15,
-    "separate_answers_in_the_smallest_full_match": 10
+    "separate_answers_in_the_smallest_full_match": 11
    },
    "full_match_in_words": "A full match needs all 5 irreducible beliefs supported and none opposed: Most businesses should be privately owned; Market prices should be the main way to decide what gets made; The same general rules should apply to every business; Government should stop companies from gaining too much control of a market; Government should keep prices stable and its borrowing limited. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Owners keep the profit and must also pay for the losses; Government should do no more than it does today; Basic rules of fair competition belong in the constitution. As a tradition it must also have enough of its common beliefs supported. None of its 4 rule-outs may apply.",
    "defining": [
@@ -48714,7 +49266,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 10,
+    "count": 11,
     "example": [
      {
       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
@@ -48762,6 +49314,12 @@
       "question": "A government wants more of the country's computer chips to be made at home. It could offer tax breaks to draw in private investors, who would still be free to put their money elsewhere. What should the law say about using tax breaks to steer investment like this?",
       "answers": [
        "Allow it, but I would rather government didn't do it"
+      ]
+     },
+     {
+      "question": "In your ideal economy, should government set targets for how much businesses make?",
+      "answers": [
+       "Never"
       ]
      },
      {
@@ -49778,7 +50336,7 @@
     "irreducible": 3,
     "usual_cases": 1,
     "questions_that_can_count": 10,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 19
    },
    "full_match_in_words": "A full match needs all 3 irreducible beliefs supported and none opposed: Protecting the environment is a main goal of politics; Government should narrow the gap between rich and poor; Voters should decide more policy questions themselves. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious economic cost. As a tradition it must also have enough of its common beliefs supported. None of its 9 limits or 7 rule-outs may apply.",
    "defining": [
@@ -51460,7 +52018,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 19,
     "example": [
      {
       "question": "How important is protecting the environment in your politics?",
@@ -51481,6 +52039,48 @@
       ]
      },
      {
+      "question": "I favor enforceable limits on the amount of pollution factories can release.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "An old city's sewers carry rain and sewage in the same pipes. In heavy storms the pipes overflow and push raw sewage into the river. Rebuilding them would cost $500 million, which would add about $150 a year to each household's taxes for ten years. The city should raise taxes to rebuild the sewers.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "I favor letting local users of a shared water supply set rules to protect it from pollution.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "Glass factories release nitrogen oxides, gases that help form smog. Regulators can measure them by the ton. Under one proposal, factories would pay a fee for each ton, so the more a factory pollutes, the more it pays. Supporters say this rewards cutting pollution. Critics say it raises prices and lets factories with enough money keep polluting. What should the law do about the fee?",
+      "answers": [
+       "Require it"
+      ]
+     },
+     {
+      "question": "What should be the main way to protect the environment?",
+      "answers": [
+       "Government rules and limits"
+      ]
+     },
+     {
+      "question": "A forest has moral value of its own as a living system, apart from any benefit to people or individual animals.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "In your ideal society, whose job should it mainly be to see that people get basic medical care and schooling?",
+      "answers": [
+       "Government"
+      ]
+     },
+     {
       "question": "Starting next year, how many people should the United States admit as permanent residents compared with now?",
       "answers": [
        "More"
@@ -51490,6 +52090,50 @@
       "question": "When should the United States be able to turn away someone who wants to settle here?",
       "answers": [
        "Almost never. People should be free to live where they choose"
+      ]
+     },
+     {
+      "question": "A movement to change what the country stands for has to decide what to do next. Who should have the final say?",
+      "answers": [
+       "The people taking part, by voting or through groups they run"
+      ]
+     },
+     {
+      "question": "A company's factory makes money, but the company could cut costs by a fifth by moving it to another state. The move would end 300 jobs in a town of 6,000. Whose approval should the company need?",
+      "answers": [
+       "The local community"
+      ]
+     },
+     {
+      "question": "What should matter before government can take over a company that controls a market?",
+      "answers": [
+       "Voters approve"
+      ]
+     },
+     {
+      "question": "A paper mill releases treated waste into a river and stays within its legal limits. It should still pay a fee for every ton of pollution it releases.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "What are the main causes of environmental damage?",
+      "answers": [
+       "A few people having too much power over everyone else",
+       "Polluting being cheaper than not polluting",
+       "People buying more than they need"
+      ]
+     },
+     {
+      "question": "Suppose a movement wanted to change what the country stands for. Who should take part in it?",
+      "answers": [
+       "As many ordinary people as possible"
+      ]
+     },
+     {
+      "question": "One company controls a market, and no rival can get in. What should the law say about government buying the company and running it?",
+      "answers": [
+       "Allow it only if set conditions are met"
       ]
      }
     ]
@@ -52354,7 +52998,7 @@
     "irreducible": 4,
     "usual_cases": 3,
     "questions_that_can_count": 11,
-    "separate_answers_in_the_smallest_full_match": 8
+    "separate_answers_in_the_smallest_full_match": 17
    },
    "full_match_in_words": "A full match needs all 4 irreducible beliefs supported and none opposed: The public, workers or communities should own most businesses, in place of investors; In the long run, a different economic system should replace today’s; The economy should meet needs within nature’s limits, not produce more for its own sake; Protecting the environment is a main goal of politics. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Protecting nature is worth a serious economic cost; Businesses chasing profit and growth are a main cause of environmental damage; Moving major industries to public or worker ownership should be a priority for protecting the environment. As a tradition it must also have enough of its common beliefs supported. None of its 3 limits or 5 rule-outs may apply.",
    "defining": [
@@ -53350,7 +53994,7 @@
    ],
    "special": [],
    "fewest_answers": {
-    "count": 8,
+    "count": 17,
     "example": [
      {
       "question": "Picture the farms, shops, factories and other businesses of your ideal economy. Who should own most of that economy?",
@@ -53398,6 +54042,61 @@
       "question": "Reducing differences in accumulated wealth should be a goal of public policy.",
       "answers": [
        "Strongly agree"
+      ]
+     },
+     {
+      "question": "What should be the main way to protect the environment?",
+      "answers": [
+       "Government rules and limits"
+      ]
+     },
+     {
+      "question": "I favor enforceable limits on the amount of pollution factories can release.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "An old city's sewers carry rain and sewage in the same pipes. In heavy storms the pipes overflow and push raw sewage into the river. Rebuilding them would cost $500 million, which would add about $150 a year to each household's taxes for ten years. The city should raise taxes to rebuild the sewers.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "Government sets a limit on a pollutant and issues permits that add up to it. Each permit lets its holder release a set amount. The law should allow companies to buy and sell these permits.",
+      "answers": [
+       "Strongly disagree"
+      ]
+     },
+     {
+      "question": "To whom do you personally owe a duty to care for the natural world? Select all that apply.",
+      "answers": [
+       "People alive today",
+       "Future generations"
+      ]
+     },
+     {
+      "question": "When should the United States tax or limit imports of factory goods?",
+      "answers": [
+       "When the goods are made with abusive labor or heavy pollution"
+      ]
+     },
+     {
+      "question": "In another country, the government bars members of one religious group from most jobs. They still have enough to live on. We have a duty to help end that treatment.",
+      "answers": [
+       "Strongly agree"
+      ]
+     },
+     {
+      "question": "In which industries should businesses and local communities negotiate how much gets produced?",
+      "answers": [
+       "Manufacturing"
+      ]
+     },
+     {
+      "question": "In your ideal economy, should producers and communities agree together on how much to make?",
+      "answers": [
+       "It depends on the industry"
       ]
      }
     ]
@@ -57921,7 +58620,7 @@
     "irreducible": 2,
     "usual_cases": 2,
     "questions_that_can_count": 7,
-    "separate_answers_in_the_smallest_full_match": 5
+    "separate_answers_in_the_smallest_full_match": 6
    },
    "full_match_in_words": "A full match needs all 2 irreducible beliefs supported and none opposed: Women and men should have the same legal rights; Keeping women below men is unjust and should end. It must also rest on at least three separate answers. These usual beliefs count toward the three, and opposing one leaves a qualified match: Customs still unfairly limit women today; Work and care should not be divided by sex. As a tradition it must also have enough of its common beliefs supported. None of its 2 limits may apply.",
    "defining": [
@@ -58596,7 +59295,7 @@
    "rule_outs": [],
    "special": [],
    "fewest_answers": {
-    "count": 5,
+    "count": 6,
     "example": [
      {
       "question": "Should women and men have the same legal rights?",
@@ -58614,6 +59313,12 @@
       "question": "A newly married couple asks their pastor for advice. He tells them that when they can't agree on a big decision, the husband should have the final say. What do you think of that advice?",
       "answers": [
        "It's wrong, even if both of them agree to it"
+      ]
+     },
+     {
+      "question": "When should abortion be legal in the United States?",
+      "answers": [
+       "For any reason, at any point in pregnancy"
       ]
      },
      {
