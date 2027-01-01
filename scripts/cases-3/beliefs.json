@@ -29,7 +29,7 @@
   ]
  },
  "local-groups-keep-jobs": {
-  "claim": "Families, churches and local groups should keep the jobs they do well.",
+  "claim": "Local groups that do a job well should keep it.",
   "support": [
    "CU-09/D07b/subsidiarity = agree"
   ],
@@ -38,7 +38,7 @@
   ]
  },
  "no-death-penalty": {
-  "claim": "death penalty rejected",
+  "claim": "The death penalty should be abolished.",
   "support": [
    "SO-08.capital/Common/1 = disagree"
   ],
@@ -47,7 +47,7 @@
   ]
  },
  "no-drug-use-punishment": {
-  "claim": "Criminal punishment for personal use opposed",
+  "claim": "Having a small amount of drugs for personal use should not be a crime.",
   "support": [
    "SO-10/Common/1 = civil|permitted|regulated AND SO-10/Explore/1 = civil|permitted|regulated"
   ],
@@ -57,7 +57,7 @@
   ]
  },
  "searches-need-grounds": {
-  "claim": "Search and surveillance require justification",
+  "claim": "Police should need a good reason to invade privacy, and usually a judge’s approval to search a home.",
   "support": [
    "S3.b/Common/1 = evidence|evidence_or_threat|prohibited AND S3.b/Clarify/1 = evidence|evidence_or_threat|prohibited AND NEW/home-search = always|emergency"
   ],
@@ -68,7 +68,7 @@
   ]
  },
  "same-legal-rights-sexes": {
-  "claim": "The same legal rights",
+  "claim": "Women and men should have the same legal rights in every area.",
   "support": [
    "SO-03/Common/1 = equal"
   ],
@@ -86,7 +86,7 @@
   ]
  },
  "free-criticism": {
-  "claim": "Independent expression protects criticism of government",
+  "claim": "Unpopular political speech should be protected.",
   "support": [
    "S2.a/Common/1 = protect|safety_only",
    "S2.a/Clarify/1 = agree"
@@ -98,7 +98,7 @@
   ]
  },
  "mostly-private-outside-investors": {
-  "claim": "Most businesses should be privately owned, and outside investors may own them.",
+  "claim": "Private owners, including outside investors, should be free to own most businesses.",
   "support": [
    "EC-01/Common/1/Detail = investor|private_mix|working AND EC-01/Common/1 = allow|glad",
    "EC-01/Common/1/Detail = open AND EC-01/Common/1 = glad AND EC-04/D07b/main-recipient = owners AND EC-08/Repair/main-endpoint-mechanism = market"
@@ -119,7 +119,7 @@
   ]
  },
  "no-wealth-limit-if-lawful": {
-  "claim": "No limit if gained lawfully",
+  "claim": "There should be no legal limit on how much one person can fairly own.",
   "support": [
    "EC-05/Repair/lawful-concentration = agree"
   ],
@@ -146,7 +146,7 @@
   ]
  },
  "profit-fair-return": {
-  "claim": "Profit is a fair return",
+  "claim": "A company’s profit from its workers is fair, even when they have few other choices.",
   "support": [
    "EC-21/Common/1 = fair"
   ],
@@ -155,7 +155,7 @@
   ]
  },
  "wage-work-normal": {
-  "claim": "Working for wages is normal",
+  "claim": "It is normal for most people to depend on a paycheck from an employer.",
   "support": [
    "EC-22/Common/1 = normal"
   ],
@@ -199,7 +199,7 @@
   ]
  },
  "bodily-autonomy": {
-  "claim": "Bodily autonomy is protected against compulsory social purposes",
+  "claim": "Adults should have the final say over what is done to their own bodies.",
   "support": [
    "S1.d.body/D07b/principle = agree"
   ],
@@ -227,7 +227,7 @@
   ]
  },
  "accepts-a-state": {
-  "claim": "Accepting a state",
+  "claim": "Even in an ideal society, there should be a government that can make people follow its laws.",
   "support": [
    "S1.c/D08/state = yes"
   ],
@@ -236,7 +236,7 @@
   ]
  },
  "direct-assemblies": {
-  "claim": "Local self-management can substitute for centralized command",
+  "claim": "Towns should make their main decisions at open meetings where every adult resident can vote.",
   "support": [
    "G5.a/D07e/assembly = agree"
   ],
@@ -263,7 +263,7 @@
   ]
  },
  "market-income": {
-  "claim": "Market income and gifts",
+  "claim": "What people earn in the market should decide who gets more, including income from property.",
   "support": [
    "EC-09/D07b/main-basis = market"
   ],
@@ -272,7 +272,7 @@
   ]
  },
  "end-state-privileges": {
-  "claim": "Remove state privileges",
+  "claim": "Government should let any company that meets its standards compete.",
   "support": [
    "EC-15/Clarify/2 = agree"
   ],
@@ -281,7 +281,7 @@
   ]
  },
  "parties-may-compete": {
-  "claim": "Any serious party should be able to compete for power on equal terms.",
+  "claim": "Any serious party should be able to compete for power.",
   "support": [
    "S5a.a/Common/1 = open"
   ],
@@ -290,7 +290,7 @@
   ]
  },
  "most-local-level-that-can": {
-  "claim": "A job should go to the most local level that can do it.",
+  "claim": "A job should be done by the most local level that can do it.",
   "support": [
    "G1.c/Common/1 = lowest_capable"
   ],
@@ -317,7 +317,7 @@
   ]
  },
  "no-weight-to-inheritance": {
-  "claim": "Inheritance carries no weight at all",
+  "claim": "A custom’s age tells us nothing, and only its worth today should matter.",
   "support": [
    "CU-01/Common/1 = none AND CU-02/Common/1 = none"
   ],
@@ -345,7 +345,7 @@
   ]
  },
  "historic-marriage-in-law": {
-  "claim": "Historic form in law",
+  "claim": "Only a man and a woman should be allowed to marry.",
   "support": [
    "CU-03/Common/1 = 1"
   ],
@@ -355,7 +355,7 @@
   ]
  },
  "parents-decide": {
-  "claim": "Parents",
+  "claim": "A parent, not the school, should have the final say over what their child is taught.",
   "support": [
    "CU-05/Common/1 = parents"
   ],
@@ -364,7 +364,7 @@
   ]
  },
  "near-ties-first": {
-  "claim": "Strong priority to near ties",
+  "claim": "Family can come first, even when a stranger’s need is more urgent.",
   "support": [
    "BE-02/Common/1 = strong"
   ],
@@ -382,7 +382,7 @@
   ]
  },
  "assimilation-or-integration": {
-  "claim": "Assimilation or strong integration",
+  "claim": "Newcomers should fit in with most Americans, at least at school and at work.",
   "support": [
    "BE-15/Common/1 = assimilation|integration"
   ],
@@ -391,7 +391,7 @@
   ]
  },
  "prefer-local": {
-  "claim": "Prefer local",
+  "claim": "More public decisions should be made at the local level.",
   "support": [
    "G1.a/D07b/more-local = agree"
   ],
@@ -400,7 +400,7 @@
   ]
  },
  "integration": {
-  "claim": "Integration",
+  "claim": "Newcomers should fit in at school and at work and keep their own customs at home.",
   "support": [
    "BE-15/Common/1 = integration"
   ],
@@ -418,7 +418,7 @@
   ]
  },
  "private-ownership-main": {
-  "claim": "Private",
+  "claim": "Most businesses should be privately owned.",
   "support": [
    "EC-01/Common/1/Detail = investor|private_mix|working"
   ],
@@ -436,7 +436,7 @@
   ]
  },
  "no-duty-to-compatriots": {
-  "claim": "No special duties to compatriots",
+  "claim": "Citizenship should make no difference to whom we owe help.",
   "support": [
    "BE-03/Common/1 = none"
   ],
@@ -445,7 +445,7 @@
   ]
  },
  "shared-ancestry": {
-  "claim": "Shared ancestry necessary",
+  "claim": "Shared ancestry is essential to belonging to the American nation.",
   "support": [
    "BE-13/Common/1 = necessary"
   ],
@@ -541,7 +541,7 @@
   ]
  },
  "abortion-on-request": {
-  "claim": "On request",
+  "claim": "Abortion should be legal for any reason, at least up to a certain point in pregnancy.",
   "support": [
    "SO-01/Common/1 = stage|throughout"
   ],
@@ -562,7 +562,7 @@
   ]
  },
  "pay-by-work": {
-  "claim": "Pay by work as the final rule",
+  "claim": "People who do or earn the most through their own work should receive the most.",
   "support": [
    "EC-09/D07b/main-basis = market_labor|work"
   ],
@@ -589,7 +589,7 @@
   ]
  },
  "common-or-public-land": {
-  "claim": "Common or public land",
+  "claim": "Most land should be owned by government or held in common.",
   "support": [
    "EC-06/D07b/main-title = common|public"
   ],
@@ -598,7 +598,7 @@
   ]
  },
  "work-first-need-later": {
-  "claim": "By work first, by need later",
+  "claim": "Pay should depend on work during the change to a new economy, and mainly on need afterward.",
   "support": [
    "EC-09/Clarify/2 = 1 AND EC-09/Repair/need-endpoint-scope = all|primary"
   ],
@@ -638,7 +638,7 @@
   ]
  },
  "investor-title-allowed": {
-  "claim": "Investor ownership or private title to the bulk",
+  "claim": "It is fine for businesses to be privately owned.",
   "support": [
    "EC-01/Common/1 = allow|glad",
    "EC-01/Common/1/Detail = investor|private_mix|working"
@@ -667,7 +667,7 @@
   ]
  },
  "peaceful-means": {
-  "claim": "Peaceful",
+  "claim": "It is wrong to use violence to advance a political cause when no one is under attack.",
   "support": [
    "S6.b/Common/2 = disagree"
   ],
@@ -684,7 +684,7 @@
   ]
  },
  "nature-worth-household-cost": {
-  "claim": "Protecting nature is worth a serious cost to my own household.",
+  "claim": "Protecting nature is worth a serious economic cost.",
   "support": [
    "EN-01/Common/1 = serious",
    "EN-01/Explore/1 = serious",
@@ -695,7 +695,7 @@
   ]
  },
  "high-caution-technology": {
-  "claim": "High caution (precautionary principle)",
+  "claim": "New technologies should come into wide use only with evidence that they are safe.",
   "support": [
    "EN-11/Common/1 = high"
   ],
@@ -704,7 +704,7 @@
   ]
  },
  "against-gm-crops": {
-  "claim": "Opposed for commercial crops",
+  "claim": "Farms should not grow genetically modified food crops for sale.",
   "support": [
    "EN-12/Common/2 = against|ban"
   ],
@@ -713,7 +713,7 @@
   ]
  },
  "against-sunlight-reflection": {
-  "claim": "Wary, especially of full use",
+  "claim": "Countries should not release particles into the sky to cool the planet.",
   "support": [
    "EN-12/D07/sunlight-reflection-use = against|opposed"
   ],
@@ -732,7 +732,7 @@
   ]
  },
  "renewables-over-coal": {
-  "claim": "Replace coal power with renewables, even when that costs more.",
+  "claim": "Coal power should be replaced with renewables, even when that costs more.",
   "support": [
    "NEW/coal-and-gas = renewables"
   ],
@@ -750,7 +750,7 @@
   ]
  },
  "against-nuclear-power": {
-  "claim": "Opposed",
+  "claim": "The United States should not build new nuclear power plants.",
   "support": [
    "EN-12/Common/1 = against|ban"
   ],
@@ -760,7 +760,7 @@
   ]
  },
  "allow-gm-crops": {
-  "claim": "Preferred or permitted",
+  "claim": "It is good for farms to grow genetically modified food crops for sale.",
   "support": [
    "EN-12/Common/2 = support"
   ],
@@ -769,7 +769,7 @@
   ]
  },
  "human-centred-nature": {
-  "claim": "Mainly human-centred, including spiritual and aesthetic reasons",
+  "claim": "Nature matters mainly because of what it means for people.",
   "support": [
    "EN-05/D07/main-reason = users",
    "EN-03/Repair/humans-only = agree"

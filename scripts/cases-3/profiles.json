@@ -27,7 +27,7 @@
     ]
    },
    "ABS.3": {
-    "claim": "The monarch has the final word.",
+    "claim": "The monarch should have the final word.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -59,7 +59,7 @@
     ]
    },
    "ABS.5": {
-    "claim": "Hereditary succession is characteristic",
+    "claim": "A king or queen should inherit the throne.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -70,7 +70,7 @@
     ]
    },
    "ABS.9": {
-    "claim": "A ceremonial crown under binding constitutional control conflicts with absolutism",
+    "claim": "The country should have a monarch, but only in a ceremonial role with no real power.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -137,7 +137,7 @@
     ]
    },
    "AUTH.8": {
-    "claim": "Independent checks on rulers are weakened or subordinated.",
+    "claim": "A leader should be able to override the legislature or the highest court.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -149,7 +149,7 @@
     ]
    },
    "AUTH.9": {
-    "claim": "Authorities restrict dissent capable of challenging their rule.",
+    "claim": "Government should be able to stop people from expressing political views that are too offensive or extreme.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -200,7 +200,7 @@
     ]
    },
    "CD.13": {
-    "claim": "Permanent denial of legitimate electoral alternation conflicts with this democratic reading",
+    "claim": "Organized opponents should have no real way to replace the party in power.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -264,7 +264,7 @@
     ]
    },
    "CD.7": {
-    "claim": "A higher public level can act when lower public levels cannot discharge the responsibility.",
+    "claim": "When a town is not handling a job well, a higher level of government may step in.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -278,7 +278,7 @@
     ]
    },
    "CD.8": {
-    "claim": "Markets can operate within social obligations",
+    "claim": "Business owners have duties to workers or the community, but market demand should guide what they make.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -355,7 +355,7 @@
     ]
    },
    "CIV.2": {
-    "claim": "Independent information must remain accessible",
+    "claim": "People should be free to follow political news from sources the government does not control.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -366,7 +366,7 @@
     ]
    },
    "CIV.3": {
-    "claim": "Peaceful assembly is protected",
+    "claim": "Officials should not be allowed to shut down a peaceful demonstration because of its political message.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -424,7 +424,7 @@
     "strength": "partial"
    },
    "CIV.7": {
-    "claim": "Exceptional powers require constraints",
+    "claim": "The president should not be able to extend emergency powers alone.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -450,7 +450,7 @@
     "source": "sourced"
    },
    "CIV.both-sides": {
-    "claim": "A rally for the other side deserves the same freedom as a rally for yours.",
+    "claim": "Speakers from both sides of a political fight deserve the same freedom to be heard.",
     "role": "defining",
     "kind": "application",
     "why": "Review CIV-1. Judged from the approved description.",
@@ -513,7 +513,7 @@
     ]
    },
    "CL.13": {
-    "claim": "Opposition parties may lawfully replace the governing party in high office.",
+    "claim": "Any serious party should be able to run, and high office should not be limited to one party’s members.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -524,7 +524,7 @@
     ]
    },
    "CL.2": {
-    "claim": "Government owes a justification for coercive interference",
+    "claim": "Government should not restrict people’s freedoms without a good reason.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -561,7 +561,7 @@
     "strength": "partial"
    },
    "CL.9": {
-    "claim": "Power to detain requires individual safeguards",
+    "claim": "Anyone held by police should have an independent legal review and go free if the detention is illegal.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -581,7 +581,7 @@
     "strength": "full"
    },
    "ECON.02.553": {
-    "claim": "Private investors and competing banks",
+    "claim": "Private investors and banks, acting independently, should mainly decide which businesses get financing.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -605,7 +605,7 @@
     "strength": "full"
    },
    "ECON.02.556": {
-    "claim": "Full private title",
+    "claim": "Most land should be privately owned, even when the owner does not use it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -629,7 +629,7 @@
     "strength": "full"
    },
    "ECON.02.560": {
-    "claim": "Central planning of the economy",
+    "claim": "Government production targets should be the main way to decide what gets made.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -661,7 +661,7 @@
     ]
    },
    "ECON.02.562": {
-    "claim": "A floor against destitution (Hayek, Friedman)",
+    "claim": "Government should make sure people can afford the basics.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -674,7 +674,7 @@
     ]
    },
    "ECON.02.564": {
-    "claim": "Market and voluntary provision first; the state pays for public goods and may fund basic schooling",
+    "claim": "Government may tax people for roads, but families should be free to choose private schooling.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -687,7 +687,7 @@
     ]
    },
    "ECON.02.565": {
-    "claim": "Only those in need",
+    "claim": "People should have to show they need money before getting cash help.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -713,7 +713,7 @@
     ]
    },
    "ECON.02.567": {
-    "claim": "None; set the rules only",
+    "claim": "Government should set the same basic rules for every industry and do nothing more for them.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -724,7 +724,7 @@
     ]
    },
    "ECON.02.569": {
-    "claim": "Low and broad",
+    "claim": "Extra revenue should go to tax cuts, and everyone should pay some income tax.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -743,7 +743,7 @@
     "provisional": true
    },
    "ECON.02.572": {
-    "claim": "Unions as voluntary bodies, with no legal privileges",
+    "claim": "Workers should have a right to unionize, but unions should not override the choices of individual workers.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -790,7 +790,7 @@
     "provisional": true
    },
    "ECON.02.578": {
-    "claim": "General, stable rules rather than discretion",
+    "claim": "Officials should follow published rules and not make exceptions whenever they like.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -844,7 +844,7 @@
     ]
    },
    "CM.6": {
-    "claim": "Unrestricted final royal discretion conflicts with this reading",
+    "claim": "The monarch should have the final word.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -913,7 +913,7 @@
     "provisional": true
    },
    "CON.3": {
-    "claim": "Review and remedy make limits effective",
+    "claim": "People should be able to get government decisions reviewed, and an independent body should be able to reverse wrong ones.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -925,7 +925,7 @@
     ]
    },
    "CON.8": {
-    "claim": "A ruler or executive free to disregard all binding limits conflicts with this reading. Parliamentary supremacy alone leaves executive constraints open.",
+    "claim": "Leaders should be free to ignore both the legislature and the highest court.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -970,7 +970,7 @@
   "name": "Direct democracy",
   "beliefs": {
    "DD.1": {
-    "claim": "Voters should decide laws themselves, in public votes.",
+    "claim": "Voters should have a binding vote on at least some national laws.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -979,7 +979,7 @@
     "provisional": true,
     "support": [
      "G5.a/Common/1 = binding|concurrent",
-     "G5.a/Common/1 = some_binding"
+     "G5.a/Common/1 = some_binding AND G5.a/D07b/more-direct = agree"
     ],
     "oppose": [
      "G5.a/Common/1 = advisory|representatives",
@@ -990,7 +990,7 @@
     ]
    },
    "DD.2": {
-    "claim": "What voters decide becomes law.",
+    "claim": "Voters should have a binding say on most national laws.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -1005,7 +1005,7 @@
     ]
    },
    "DD.binding": {
-    "claim": "A public vote binds officials. It is not advice.",
+    "claim": "A public vote should bind officials, not just advise them.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Binding and not advisory referendums",
@@ -1029,7 +1029,7 @@
     ]
    },
    "DD.call": {
-    "claim": "Citizens can call a vote, or some subjects always go to one.",
+    "claim": "Some proposed laws should go to a binding public vote without politicians deciding whether to hold one.",
     "role": "defining",
     "kind": "application",
     "why": "Who may start a vote differs between places that have binding votes.",
@@ -1093,7 +1093,7 @@
     ]
    },
    "DEF.fight": {
-    "claim": "When an ally is being overrun, members should send forces.",
+    "claim": "When an ally is being overrun, the United States should send troops to fight.",
     "role": "defining",
     "kind": "application",
     "why": "One case: troops. Members may choose how they help.",
@@ -1172,7 +1172,7 @@
     ]
    },
    "FAS.14": {
-    "claim": "Endorsing lasting multiparty competition and the legitimate transfer of governing power to ideological rivals as permanent principles conflicts with this anti-pluralist account. Tactical electoral participation is distinct.",
+    "claim": "Rivals should be able to win elections and take office.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -1186,7 +1186,7 @@
     ]
    },
    "FAS.15": {
-    "claim": "Independent political dissent is subordinated to the project of national regeneration.",
+    "claim": "Government should be allowed to limit criticism that stands in the way of restoring national greatness.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1197,7 +1197,7 @@
     ]
    },
    "FAS.16": {
-    "claim": "Independent institutional constraints on the movement's leadership are rejected.",
+    "claim": "A movement that wins power should be free to stop independent bodies from checking its leaders.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1222,7 +1222,7 @@
     ]
    },
    "FAS.4": {
-    "claim": "Active mass mobilization is sought for the same project",
+    "claim": "The country needs a national rebirth, and as many ordinary people as possible should take part.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1233,7 +1233,7 @@
     ]
    },
    "FAS.5": {
-    "claim": "Rival political movements should not compete for power, because the nation must be united.",
+    "claim": "Rival political movements should not have a real chance to win power.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -1247,7 +1247,7 @@
     ]
    },
    "FAS.6": {
-    "claim": "A political movement claims special authority to embody the nation",
+    "claim": "One political movement should have a special right to speak for the whole nation.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1500,7 +1500,7 @@
   "tradition": true,
   "beliefs": {
    "ECON.18.1233": {
-    "claim": "Self-ownership gives title to one's labour, but not to raw nature",
+    "claim": "Everyone has an equal right to natural resources, but people own what they make, buy or are given.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1516,7 +1516,7 @@
     "strength": "full"
    },
    "ECON.18.1237": {
-    "claim": "On resource values",
+    "claim": "The rental value of land, leaving out buildings, should be taxed.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1548,7 +1548,7 @@
     ]
    },
    "LL.11": {
-    "claim": "Unrestricted appropriation without regard to equal resource claims conflicts with this reading",
+    "claim": "People should be able to claim unowned land without using it or paying anyone.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -1652,7 +1652,7 @@
     "provisional": true
    },
    "MIN.11": {
-    "claim": "The market-libertarian strand permits privately owned productive firms.",
+    "claim": "Private ownership of businesses should be allowed.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1669,7 +1669,7 @@
     "strength": "partial"
    },
    "MIN.13": {
-    "claim": "The rights-based strand reserves force for defense against aggression or fraud.",
+    "claim": "Force is wrong except against force or fraud.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1681,7 +1681,7 @@
     ]
    },
    "MIN.14": {
-    "claim": "The strict protective state has no independent mandate to equalize market outcomes.",
+    "claim": "Government should not try to narrow the gap between rich and poor.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1709,7 +1709,7 @@
     ]
    },
    "MIN.3": {
-    "claim": "Protection against aggression is a public function",
+    "claim": "Government should be responsible for policing and may make residents pay for it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1721,7 +1721,7 @@
     ]
    },
    "MIN.4": {
-    "claim": "Courts may settle disputes with binding decisions",
+    "claim": "Courts should be able to settle private disputes with decisions that bind both sides.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1732,7 +1732,7 @@
     ]
    },
    "MIN.5": {
-    "claim": "Protection of property and enforcement of agreements belong within the remit",
+    "claim": "Government should protect property and enforce agreements between people and businesses.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -1759,7 +1759,7 @@
     ]
    },
    "MIN.7": {
-    "claim": "Voluntary association can deliver other services",
+    "claim": "Nonprofits or mutual groups should provide care or schooling, and government should only protect people and settle disputes.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1771,7 +1771,7 @@
     ]
    },
    "MIN.9": {
-    "claim": "Protection itself must respect individual rights",
+    "claim": "Anyone held by police should have access to a court and go free if the detention is illegal.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1878,7 +1878,7 @@
     ]
    },
    "OP.2": {
-    "claim": "Organized opponents should have no real way to replace that party.",
+    "claim": "Organized opponents should have no real way to replace the party in power.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -1894,7 +1894,7 @@
     ]
    },
    "OP.3": {
-    "claim": "Selection occurs through party structures",
+    "claim": "Leaders of the governing party should choose who gets the top government jobs.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -1929,7 +1929,7 @@
   "tradition": true,
   "beliefs": {
    "PA.1": {
-    "claim": "No government has a right to force people to obey.",
+    "claim": "No government has a right to rule people who never agreed to it.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -1962,7 +1962,7 @@
     "strength": "partial"
    },
    "PA.5": {
-    "claim": "Unaccountable hierarchy is a recurring object of criticism",
+    "claim": "Power that does not have to answer to the people under it is a problem.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2067,7 +2067,7 @@
     ]
    },
    "PAT.force": {
-    "claim": "It may use force to do so.",
+    "claim": "Government may use force to stop a person from taking a deadly risk, solely to protect that person.",
     "role": "defining",
     "kind": "application",
     "why": "A means. Some would use fines or bans and not force.",
@@ -2177,7 +2177,7 @@
     ]
    },
    "PH.6": {
-    "claim": "An unconditional duty to obey merely because the state enacted a rule conflicts with this account",
+    "claim": "People always have a moral duty to obey the law just because it is the law.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -2305,7 +2305,7 @@
   "tradition": true,
   "beliefs": {
    "AUTH.RC.SO-01.add1": {
-    "claim": "Prohibited, or permitted on very narrow grounds",
+    "claim": "Abortion should be illegal, except perhaps to save the woman’s life.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2316,7 +2316,7 @@
     ]
    },
    "AUTH.RC.SO-02.add1": {
-    "claim": "Prohibited: life is not ours to end",
+    "claim": "The law should never allow medical help to die.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2358,7 +2358,7 @@
     ]
    },
    "RC.15": {
-    "claim": "Parents have primary responsibility for children's moral formation.",
+    "claim": "Parents should have the final say on what their child is taught, at least beyond state requirements.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2369,7 +2369,7 @@
     ]
    },
    "RC.16": {
-    "claim": "Public institutions should encourage a shared moral order informed by inherited religious teaching.",
+    "claim": "Government should encourage people to live by a religious moral code.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2380,7 +2380,7 @@
     ]
    },
    "RC.8": {
-    "claim": "Public policy can be justified by religious reasoning",
+    "claim": "Religious teaching alone can be a good enough reason for lawmakers to adopt a law.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2389,7 +2389,7 @@
     "oppose": []
    },
    "RC.display": {
-    "claim": "A town may honor its religious tradition with a holiday display.",
+    "claim": "A town should keep a long-standing holiday display of its religious tradition.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2492,7 +2492,7 @@
     ]
    },
    "RD.4": {
-    "claim": "Independent political organization supports accountability",
+    "claim": "Peaceful political groups should not need government permission to organize.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2573,7 +2573,7 @@
     ]
    },
    "REP.5": {
-    "claim": "Officials ought to answer to those affected",
+    "claim": "Officials should have to answer to the people their decisions affect.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2750,7 +2750,7 @@
     ]
    },
    "RES.purposes": {
-    "claim": "Force is for defense against attack.",
+    "claim": "Military force is acceptable, but only to defend against an attack.",
     "role": "defining",
     "kind": "irreducible",
     "why": "America does not go abroad to fight for others",
@@ -2822,7 +2822,7 @@
     ]
    },
    "REST.4": {
-    "claim": "Reintegration can be an aim",
+    "claim": "Courts should treat helping offenders rejoin the community as a goal in its own right.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2959,7 +2959,7 @@
     "strength": "full"
    },
    "AUTH.RL.SO-09.add1": {
-    "claim": "Broad right to own and carry, for self-defence",
+    "claim": "Adults with no criminal record should be able to own a handgun without a license.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2978,7 +2978,7 @@
     "strength": "partial"
    },
    "ECON.19.1256": {
-    "claim": "Any form owners freely choose, mostly private firms",
+    "claim": "People should be free to own businesses in whatever way they choose.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -2998,7 +2998,7 @@
     "provisional": true
    },
    "ECON.19.1258": {
-    "claim": "No limit if gained justly",
+    "claim": "There should be no limit on how much business one person can fairly own, even if it brings great power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3032,7 +3032,7 @@
     ]
    },
    "ECON.19.1261": {
-    "claim": "Natural right from first use and transfer",
+    "claim": "People are entitled to control property they gained fairly.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3058,7 +3058,7 @@
     "strength": "partial"
    },
    "ECON.19.1264": {
-    "claim": "Leave results alone",
+    "claim": "Government should leave economic inequality alone.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3072,7 +3072,7 @@
     ]
    },
    "ECON.19.1266": {
-    "claim": "Market and voluntary",
+    "claim": "Families should arrange their own medical care and schooling, with charity as a backup.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3098,7 +3098,7 @@
     ]
    },
    "ECON.19.1268": {
-    "claim": "None",
+    "claim": "Government should have no role in the country’s industries.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3120,7 +3120,7 @@
     "strength": "partial"
    },
    "ECON.19.1272": {
-    "claim": "Individual contracts",
+    "claim": "A worker’s pay should be set by the worker’s own agreement with the employer.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3176,7 +3176,7 @@
     ]
    },
    "RL.12": {
-    "claim": "A mandatory equal-share claim to initial resource value conflicts with this acquisition account.",
+    "claim": "Unowned land should be divided so that no one takes more than an equal share.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -3189,7 +3189,7 @@
     ]
    },
    "RL.13": {
-    "claim": "Protecting informed adults from their own voluntary choices alone is insufficient grounds for coercion.",
+    "claim": "Protecting adults from risks they freely choose is not, by itself, a good enough reason to stop them.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3231,7 +3231,7 @@
     ]
    },
    "RL.7": {
-    "claim": "Private investors may own enterprises",
+    "claim": "Investors who do not work in a business should be allowed to own it.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3242,7 +3242,7 @@
     ]
    },
    "RL.9": {
-    "claim": "Moral disapproval alone does not warrant prohibiting consensual adult conduct that infringes no one else’s rights.",
+    "claim": "Moral disapproval alone is not a good enough reason to ban what adults freely agree to do.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3293,7 +3293,7 @@
     ]
    },
    "SEC.3": {
-    "claim": "Equal public standing across belief and unbelief matters",
+    "claim": "People with no religion or a minority religion should be able to run for office on equal terms.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3307,7 +3307,7 @@
     ]
    },
    "SEC.6": {
-    "claim": "Compulsory broad sacred-law supremacy conflicts with this reading",
+    "claim": "Religious rulings should bind people who do not agree to them.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -3373,7 +3373,7 @@
     "provisional": true
    },
    "SL.12": {
-    "claim": "Permanent subordination of civil freedom to a single compulsory way of life conflicts with this reading",
+    "claim": "The law should require people to follow social custom, even when breaking it harms no one.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -3385,7 +3385,7 @@
     ]
    },
    "SL.13": {
-    "claim": "Market exchange can support independent choice within public rules.",
+    "claim": "Businesses should decide what to make based on what people will pay, within public rules.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3397,7 +3397,7 @@
     ]
    },
    "SL.14": {
-    "claim": "Reducing deprivation and barriers to opportunity protects effective freedom.",
+    "claim": "Government has a duty to help people in poverty and should pay for basic services in poorer communities.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3409,7 +3409,7 @@
     ]
    },
    "SL.15": {
-    "claim": "Regulation can protect individuals against concentrated private power.",
+    "claim": "Government should limit ownership when it gives a few people too much power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3419,7 +3419,7 @@
     "oppose": []
    },
    "SL.16": {
-    "claim": "Progressive taxation can fund broadly available opportunities and services.",
+    "claim": "Higher earners should pay a larger share in tax, and the state should help fund schools in poorer towns.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3458,7 +3458,7 @@
     ]
    },
    "SL.7": {
-    "claim": "Social insurance can be a public responsibility",
+    "claim": "Government should be able to make workers pay into a public pension.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3467,7 +3467,7 @@
     "oppose": []
    },
    "SL.9": {
-    "claim": "Public power remains subject to enforceable rights",
+    "claim": "People should have a legal right to challenge unfair decisions, and even top leaders must obey the law.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3651,7 +3651,7 @@
     ]
    },
    "TEC.methods": {
-    "claim": "Specialists should also have a say of their own in the methods.",
+    "claim": "Specialists should help choose how public goals are reached, not only give advice.",
     "role": "defining",
     "kind": "application",
     "why": "Few would deny it, and it does not set technocrats apart.",
@@ -3731,7 +3731,7 @@
     ]
    },
    "THEO.9": {
-    "claim": "Routine civil supremacy over all religious review conflicts with this model",
+    "claim": "Civil authorities, not religious ones, should have the final say on what is legally binding.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -3769,7 +3769,7 @@
     "provisional": true
    },
    "CULT.01.313": {
-    "claim": "Society joins past, present and future generations, and we owe something to each.",
+    "claim": "We have a duty to protect the natural places we inherited for the people who come after us.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -3796,7 +3796,7 @@
     "strength": "full"
    },
    "CULT.01.317": {
-    "claim": "Rebuild society from an abstract blueprint",
+    "claim": "Families, schools, churches and local communities should be replaced with different institutions.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -3808,7 +3808,7 @@
     ]
    },
    "CULT.01.318": {
-    "claim": "Associations first: family, neighbourhood, church",
+    "claim": "Some kinds of help are better left to families or local groups than to government.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3820,7 +3820,7 @@
     ]
    },
    "CULT.01.319": {
-    "claim": "Rank is natural and useful, and carries duties",
+    "claim": "High standing brings a greater duty to help others.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3835,7 +3835,7 @@
     ]
    },
    "CULT.01.320": {
-    "claim": "Promote or encourage a shared moral order",
+    "claim": "Government should encourage religious or traditional moral standards in public life.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3874,7 +3874,7 @@
     "strength": "partial"
    },
    "CULT.01.327": {
-    "claim": "Protect it, as part of the inheritance",
+    "claim": "The law should protect shared national culture, such as by requiring schools to teach it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3890,7 +3890,7 @@
     "strength": "full"
    },
    "CULT.01.332": {
-    "claim": "Private property, as a source of independence and duty",
+    "claim": "Private property protects people from the powerful, and it carries duties to employees or the community.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3903,7 +3903,7 @@
     ]
    },
    "CULT.01.334": {
-    "claim": "Limited; relief of need accepted, equality not a goal",
+    "claim": "Government should make sure no one falls below a basic minimum, not reduce income differences.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3920,7 +3920,7 @@
     "strength": "partial"
    },
    "CULT.01.338": {
-    "claim": "Representative",
+    "claim": "Legislators, not voters, should decide most laws.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3931,7 +3931,7 @@
     ]
    },
    "CULT.01.340": {
-    "claim": "Settled constitution and rule of law",
+    "claim": "Even the top leader should have to obey the law, and another body should be able to enforce it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -3969,7 +3969,7 @@
     "provisional": true
    },
    "CULT.02.371": {
-    "claim": "A claim that good reasons can outweigh",
+    "claim": "We should preserve what earlier generations handed down unless there are stronger reasons to change it.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -3988,7 +3988,7 @@
     "provisional": true
    },
    "CULT.02.373": {
-    "claim": "Government unbound by law",
+    "claim": "Leaders should be free to ignore both the legislature and the highest court.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -4031,7 +4031,7 @@
     ]
    },
    "CULT.02.377": {
-    "claim": "Low; some public firms tolerated",
+    "claim": "Most businesses should be privately owned, but government may own some.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4045,7 +4045,7 @@
     ]
    },
    "CULT.02.378": {
-    "claim": "General state ownership or central planning",
+    "claim": "Government should have a leading role in running the economy.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -4070,7 +4070,7 @@
     "strength": "full"
    },
    "CULT.02.385": {
-    "claim": "Acceptable when open to talent",
+    "claim": "Unequal standing is fair when people can earn it through ability or start with the same chances.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4082,7 +4082,7 @@
     ]
    },
    "CULT.02.386": {
-    "claim": "Associations first, or partnership",
+    "claim": "Local churches and charities should have a leading role in helping people in need.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4092,7 +4092,7 @@
     "oppose": []
    },
    "CULT.02.387": {
-    "claim": "Limited; safety net accepted",
+    "claim": "Government should make sure no one falls below a basic minimum.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4103,7 +4103,7 @@
     ]
    },
    "CULT.02.389": {
-    "claim": "Low taxes, balanced budgets",
+    "claim": "Government should balance its budget every year and use extra money for tax cuts or savings.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4121,7 +4121,7 @@
     "strength": "partial"
    },
    "CULT.02.391": {
-    "claim": "Limited union power",
+    "claim": "Unions should not be able to bind workers who would rather decide for themselves.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4134,7 +4134,7 @@
     ]
    },
    "CULT.02.392": {
-    "claim": "Middle: ties and individual choice both matter",
+    "claim": "Ties I grew up with and ties I chose shape where I belong about equally.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4156,7 +4156,7 @@
     "strength": "full"
    },
    "CULT.02.396": {
-    "claim": "Encourage a shared culture lightly",
+    "claim": "Government should support a shared national culture without requiring anyone to take part.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4167,7 +4167,7 @@
     ]
    },
    "CULT.02.397": {
-    "claim": "Support alliances and defence",
+    "claim": "Allies should promise in advance to defend each other.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4195,7 +4195,7 @@
   "name": "One-nation (paternalist) conservatism (ON)",
   "beliefs": {
    "CULT.03.425": {
-    "claim": "No public duty to the poor",
+    "claim": "Government has no duty to help people living in poverty.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -4207,7 +4207,7 @@
     ]
    },
    "CULT.03.426": {
-    "claim": "People in one society owe each other help, and the better-off owe more.",
+    "claim": "The better-off have a greater duty than others to help neighbors in need.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -4238,7 +4238,7 @@
     ]
    },
    "CULT.03.428": {
-    "claim": "Easing divisions between classes helps the country’s order last.",
+    "claim": "Divisions between rich and poor should be eased by improving the system we have, not replacing it.",
     "role": "defining",
     "kind": "application",
     "why": "One case: choosing a candidate.",
@@ -4266,7 +4266,7 @@
     ]
    },
    "CULT.03.430": {
-    "claim": "Rank accepted, with duties attached",
+    "claim": "High standing brings a greater duty to help others.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4279,7 +4279,7 @@
     ]
    },
    "CULT.03.431": {
-    "claim": "Abolishing ranks or private ownership as a goal",
+    "claim": "Private ownership of businesses should be banned.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -4321,7 +4321,7 @@
     "strength": "partial"
    },
    "CULT.03.439": {
-    "claim": "Work with unions; seek agreement between classes",
+    "claim": "The law should make employers share some decisions with workers’ representatives.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4333,7 +4333,7 @@
     ]
    },
    "CULT.03.442": {
-    "claim": "Favour the family, mildly",
+    "claim": "Government should encourage people to form families, through marriage or having children.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4345,7 +4345,7 @@
     ]
    },
    "CULT.03.443": {
-    "claim": "Partnership between associations and state",
+    "claim": "Charities and government should both be first to help someone too disabled to work.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4400,7 +4400,7 @@
     "strength": "partial"
    },
    "CULT.04.476": {
-    "claim": "The nation deserves no special loyalty",
+    "claim": "My country has no special importance to me, and citizenship should not decide whom we help.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -4483,7 +4483,7 @@
     "strength": "full"
    },
    "CULT.04.484": {
-    "claim": "The nation and the family both matter, and government should back them.",
+    "claim": "The nation matters, and government should encourage couples to marry.",
     "role": "defining",
     "kind": "application",
     "why": "Many want state support for the family, as the description says. Not all do.",
@@ -4497,7 +4497,7 @@
     ]
    },
    "CULT.04.485": {
-    "claim": "Restrictive",
+    "claim": "The United States should admit fewer permanent residents than it does now.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4508,7 +4508,7 @@
     ]
    },
    "CULT.04.487": {
-    "claim": "Broad right",
+    "claim": "The country should be able to turn away anyone who wants to settle here, for any reason.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4519,7 +4519,7 @@
     ]
    },
    "CULT.04.488": {
-    "claim": "Cultural fit preferred; skill permitted",
+    "claim": "I favor priority for immigrants who know American customs, and the law should allow priority for needed skills.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4531,7 +4531,7 @@
     ]
    },
    "CULT.04.489": {
-    "claim": "Limited duty; help nearby preferred",
+    "claim": "We owe refugees a home here only at small cost, but we should pay for their protection elsewhere.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4544,7 +4544,7 @@
     ]
    },
    "CULT.04.490": {
-    "claim": "Earned slowly, with strict removal of people without status",
+    "claim": "Legal immigrants should earn citizenship, and people without legal permission should not be guaranteed the right to stay.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4563,7 +4563,7 @@
     "strength": "full"
    },
    "CULT.04.493": {
-    "claim": "Favour the traditional family and births",
+    "claim": "Government should encourage people to marry and have children.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4588,7 +4588,7 @@
     "strength": "partial"
    },
    "CULT.04.497": {
-    "claim": "Promote a shared national and moral culture",
+    "claim": "Government should support national culture and encourage tradition or religious morality in public life.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4600,7 +4600,7 @@
     ]
    },
    "CULT.04.498": {
-    "claim": "Public role for the majority faith; weaker in secular countries",
+    "claim": "Government should give Christianity a special place in public life.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4617,7 +4617,7 @@
     "strength": "full"
    },
    "CULT.04.505": {
-    "claim": "Elected government over courts and agencies",
+    "claim": "Elected lawmakers should be able to keep or bring back laws that courts find unconstitutional.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4667,7 +4667,7 @@
     ]
    },
    "CULT.05.538": {
-    "claim": "Citizenship and shared political values make someone American. Ancestry does not.",
+    "claim": "An immigrant who becomes a citizen can be fully American, whatever their ancestry.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -4691,7 +4691,7 @@
     "provisional": true
    },
    "CULT.05.540": {
-    "claim": "Birthplace, residence or open naturalisation; citizen parentage is also normal",
+    "claim": "Citizenship should pass automatically from a citizen parent to a child, but other routes should exist too.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4703,7 +4703,7 @@
     ]
    },
    "CULT.05.543": {
-    "claim": "A route to citizenship once settled",
+    "claim": "Legal immigrants who have lived here for years should have an assured path to citizenship.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4738,7 +4738,7 @@
     ]
    },
    "CULT.06.575": {
-    "claim": "We owe more help to people of our own nation.",
+    "claim": "We owe more help to people who share our ethnic background.",
     "role": "defining",
     "kind": "application",
     "why": "Follows for most holders.",
@@ -4751,7 +4751,7 @@
     ]
    },
    "CULT.06.576": {
-    "claim": "No special duties to co-nationals",
+    "claim": "Shared ethnic background should make no difference to whom we owe help.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -4763,7 +4763,7 @@
     ]
    },
    "CULT.06.577": {
-    "claim": "A people should govern itself.",
+    "claim": "The nation should keep the power to govern itself, even at a cost.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -4795,7 +4795,7 @@
     ]
    },
    "CULT.06.579": {
-    "claim": "Ancestry and inherited ethnicity play no primary role",
+    "claim": "Ancestry should make no difference to who belongs to the American nation.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -4807,7 +4807,7 @@
     ]
    },
    "CULT.06.581": {
-    "claim": "Shared ancestry preferred",
+    "claim": "Immigration officials should give priority to people with the same ethnic background as the country’s historic majority.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4818,7 +4818,7 @@
     ]
    },
    "CULT.06.582": {
-    "claim": "Restrictive for others; open for co-ethnics",
+    "claim": "Immigration should be reduced, with special preference for people who share the historic majority’s ancestry.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4830,7 +4830,7 @@
     ]
    },
    "CULT.06.584": {
-    "claim": "Protect ancestral language, customs and homeland",
+    "claim": "The law should protect national culture, and early settler ancestry gives people the strongest claim to be American.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4909,7 +4909,7 @@
     "provisional": true
    },
    "CULT.07.624": {
-    "claim": "Integration, or multicultural accommodation",
+    "claim": "Newcomers should take part in schools and workplaces while keeping their own customs.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -4920,7 +4920,7 @@
     ]
    },
    "CULT.07.625": {
-    "claim": "Forcible suppression of a minority culture",
+    "claim": "Government should ban some minority customs, even harmless ones.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -4955,7 +4955,7 @@
     "provisional": true
    },
    "CULT.07.628": {
-    "claim": "Basic duties to all",
+    "claim": "We must help prevent starvation in other countries when it costs us little.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4966,7 +4966,7 @@
     ]
    },
    "CULT.07.629": {
-    "claim": "A right to limit entry (Miller)",
+    "claim": "The country should be able to turn away, for any reason, newcomers who do not qualify for protection.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4977,7 +4977,7 @@
     ]
    },
    "CULT.07.632": {
-    "claim": "Open to all origins, earned",
+    "claim": "Long-settled legal immigrants should become citizens once they meet set requirements, such as a language test.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -4989,7 +4989,7 @@
     ]
    },
    "CULT.07.633": {
-    "claim": "Not neutral about national culture; nearer neutral on religion and lifestyle",
+    "claim": "Government should support national culture, treat Christianity like other religions, and leave people free to live harmlessly as they choose.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5002,7 +5002,7 @@
     ]
    },
    "CULT.07.635": {
-    "claim": "Often supported, on the claim that identity builds trust. That claim is disputed",
+    "claim": "Government should narrow the gap between rich and poor.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5038,7 +5038,7 @@
     ]
    },
    "CULT.08.661": {
-    "claim": "Pursue a common good; do not stay neutral",
+    "claim": "Government should encourage shared responsibility for meeting people’s needs.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5140,7 +5140,7 @@
     ]
    },
    "CULT.09.700": {
-    "claim": "Unequal ultimate worth (modern position)",
+    "claim": "People do not all have the same basic moral worth.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5168,7 +5168,7 @@
     "source": "sourced"
    },
    "CULT.09.706": {
-    "claim": "Near-equal",
+    "claim": "Long-settled legal immigrants should get the same income support as citizens and not be deported for losing a job.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5179,7 +5179,7 @@
     ]
    },
    "CULT.09.708": {
-    "claim": "Stronger international institutions",
+    "claim": "Members of an international organization should have to follow its rules, even ones they voted against.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5208,7 +5208,7 @@
     ]
    },
    "CULT.10.735": {
-    "claim": "Full assimilation expected",
+    "claim": "Newcomers should give up the customs that set them apart.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -5244,7 +5244,7 @@
     ]
    },
    "CULT.10.738": {
-    "claim": "Any origin; ancestry irrelevant",
+    "claim": "Ancestry should make no difference to who belongs to the American nation.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5255,7 +5255,7 @@
     ]
    },
    "CULT.10.739": {
-    "claim": "Near-equal, with a route to citizenship",
+    "claim": "Long-settled legal immigrants should get equal income support, protection from deportation over job loss, and a path to citizenship.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5267,7 +5267,7 @@
     ]
    },
    "CULT.10.741": {
-    "claim": "Middle to community: culture shapes the person",
+    "claim": "The ties I grew up with shape where I belong at least as much as ties I chose.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5341,7 +5341,7 @@
     "strength": "full"
    },
    "ECON.01.518": {
-    "claim": "Public or common title to the bulk of the economy, or worker or co-operative ownership deliberately adopted as the general system in place of investor ownership",
+    "claim": "Investor ownership should be banned, and most of the economy should be owned cooperatively, publicly or in common.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5353,7 +5353,7 @@
     ]
    },
    "ECON.01.520": {
-    "claim": "Private investors and banks",
+    "claim": "Private investors and banks should mainly decide which businesses get financing.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5453,7 +5453,7 @@
     ]
    },
    "ECON.03.602": {
-    "claim": "Now: takeover of most industry",
+    "claim": "Government should own much of the American economy.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -5466,7 +5466,7 @@
     ]
    },
    "ECON.03.604": {
-    "claim": "Private, steered by public policy",
+    "claim": "Private investors and banks should decide which businesses get financing, guided by public policy.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5477,7 +5477,7 @@
     ]
    },
    "ECON.03.605": {
-    "claim": "Owners keep profit, subject to tax and social duties",
+    "claim": "Most of a company’s profit should go to its owners, whether or not they work there.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5488,7 +5488,7 @@
     ]
    },
    "ECON.03.606": {
-    "claim": "Act when size gives too much power",
+    "claim": "Government should limit ownership when it gives a few people too much power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5500,7 +5500,7 @@
     ]
    },
    "ECON.03.607": {
-    "claim": "Rightful but conditional on social justice",
+    "claim": "Owners of businesses should have duties to the people who work or live around them.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5518,7 +5518,7 @@
     "strength": "full"
    },
    "ECON.03.609": {
-    "claim": "Market income, with essentials by need",
+    "claim": "Everyone should be guaranteed the basics, and beyond that income should depend on what people earn.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5564,7 +5564,7 @@
     "strength": "full"
    },
    "ECON.03.614": {
-    "claim": "Leaving markets and investor power unregulated",
+    "claim": "Government should not regulate business at all.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5576,7 +5576,7 @@
     ]
    },
    "ECON.03.615": {
-    "claim": "General support, and backing for chosen industries",
+    "claim": "Government should help all industries and give extra help to the ones it picks.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5587,7 +5587,7 @@
     ]
    },
    "ECON.03.616": {
-    "claim": "Enforce competition; public ownership where power cannot be checked otherwise",
+    "claim": "Government should block harmful mergers and take over companies that no rival can challenge.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5610,7 +5610,7 @@
     ]
    },
    "ECON.03.619": {
-    "claim": "Open, with conditions",
+    "claim": "Imports should be taxed or limited when they are made or sold unfairly.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5639,7 +5639,7 @@
     ]
    },
    "ECON.03.622": {
-    "claim": "Normal, but protected",
+    "claim": "Working for an employer is normal, and the law should protect workers who do it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5681,7 +5681,7 @@
     ]
    },
    "ECON.03.627": {
-    "claim": "Rule without political democracy",
+    "claim": "The party in power should be able to decide whether anyone may run against it.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5717,7 +5717,7 @@
     "strength": "full"
    },
    "ECON.03.SO-04.add1": {
-    "claim": "Active measures: parental leave, childcare and equal pay",
+    "claim": "Government should require equal pay and help working parents afford leave or child care.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5731,7 +5731,7 @@
     ]
    },
    "ECON.03.full-employment": {
-    "claim": "Full employment is a main aim of economic policy.",
+    "claim": "When unemployment is high, creating jobs should come before holding down prices.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5828,7 +5828,7 @@
     ]
    },
    "ECON.03.mixed-goal": {
-    "claim": "A mixed economy can last; it need not lead to something else.",
+    "claim": "A mix of private and public ownership can last and need not lead to something else.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5881,7 +5881,7 @@
     ]
    },
    "ECON.04.654": {
-    "claim": "Investor-led capitalism or a mixed economy as the final goal",
+    "claim": "Private ownership should remain a large part of the economy for good.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5894,7 +5894,7 @@
     ]
    },
    "ECON.04.656": {
-    "claim": "State control with no democratic check",
+    "claim": "Government officials who do not answer to elected representatives should have the final say at large companies.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -5906,7 +5906,7 @@
     ]
    },
    "ECON.04.657": {
-    "claim": "Public or social bodies",
+    "claim": "Public bodies or member-owned lenders, not private investors, should mainly decide which businesses get financing.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5917,7 +5917,7 @@
     ]
    },
    "ECON.04.658": {
-    "claim": "Workers or the public share it",
+    "claim": "Profit should go to the workers or to all citizens, not to private investors.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -5931,7 +5931,7 @@
     ]
    },
    "ECON.04.659": {
-    "claim": "Large private holdings should be ended",
+    "claim": "There should be a legal limit on how much one person can own, and very large companies should be broken up.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5942,7 +5942,7 @@
     ]
    },
    "ECON.04.661": {
-    "claim": "Narrow pay gaps, essentials by need",
+    "claim": "Government should guarantee everyone the basics and narrow the gap between high and low incomes.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -5969,7 +5969,7 @@
     ]
    },
    "ECON.04.663": {
-    "claim": "Government should guarantee a wide range of services, including college or job training.",
+    "claim": "Government should guarantee a wide range of services, well beyond medical care and schooling.",
     "role": "defining",
     "kind": "application",
     "why": "The range of services differs.",
@@ -5992,7 +5992,7 @@
     ]
    },
    "ECON.04.664": {
-    "claim": "Everyone, as a right",
+    "claim": "People who lose their jobs should get cash help without having to prove anything more.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6008,7 +6008,7 @@
     "strength": "full"
    },
    "ECON.04.666": {
-    "claim": "Government backs or directs key industries",
+    "claim": "Government should give extra help to the industries it picks.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6019,7 +6019,7 @@
     ]
    },
    "ECON.04.667": {
-    "claim": "Regulate it or take it into public ownership",
+    "claim": "Government should step in directly when one company controls a market.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6069,7 +6069,7 @@
     ]
    },
    "ECON.04.675": {
-    "claim": "A democratic state remains",
+    "claim": "Even an ideal society needs a government that people can vote out in open elections.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6095,7 +6095,7 @@
     ]
    },
    "ECON.04.678": {
-    "claim": "One-party or undemocratic rule",
+    "claim": "Only one party should be allowed to hold power.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6108,7 +6108,7 @@
     ]
    },
    "ECON.04.679": {
-    "claim": "Peaceful and democratic",
+    "claim": "Political change should come through legal steps, not through violence.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6139,7 +6139,7 @@
     "strength": "full"
    },
    "ECON.04.public-delivery": {
-    "claim": "Public money should not go to services run for profit.",
+    "claim": "Public school money should not go to schools run for profit.",
     "role": "common",
     "strength": "partial",
     "provisional": true,
@@ -6282,7 +6282,7 @@
     ]
    },
    "ECON.05.707": {
-    "claim": "Private control with privately kept profit as the main form",
+    "claim": "Private owners should own most businesses and receive most of the profit.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6294,7 +6294,7 @@
     ]
    },
    "ECON.05.708": {
-    "claim": "Productive wealth widely shared by design",
+    "claim": "Most people should own something they can earn a living from.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6312,7 +6312,7 @@
     "strength": "full"
    },
    "ECON.05.710": {
-    "claim": "Planning in place of markets",
+    "claim": "Government targets, not what people will pay, should decide how much gets made.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6325,7 +6325,7 @@
     ]
    },
    "ECON.05.711": {
-    "claim": "Earnings through markets, plus a social share of profit",
+    "claim": "People should be rewarded for their own work, and the public should share in business profits.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6337,7 +6337,7 @@
     ]
    },
    "ECON.05.712": {
-    "claim": "Narrow the gaps",
+    "claim": "Government should narrow the gap between rich and poor.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6350,7 +6350,7 @@
     ]
    },
    "ECON.05.713": {
-    "claim": "State guarantees essentials",
+    "claim": "Government should make sure people can get basic medical care.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6405,7 +6405,7 @@
     ]
    },
    "ECON.06.741": {
-    "claim": "Private productive property",
+    "claim": "It is fine for businesses to be privately owned.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6478,7 +6478,7 @@
     "provisional": true
    },
    "ECON.06.751": {
-    "claim": "Large-scale industry under common control",
+    "claim": "Farms, shops and factories should be held in common, with large producers making most goods.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6525,7 +6525,7 @@
   "name": "Marxism",
   "beliefs": {
    "ECON.07.775": {
-    "claim": "Common or public ownership should replace ownership by investors.",
+    "claim": "Common, public or worker ownership should replace ownership by investors.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -6543,7 +6543,7 @@
     ]
    },
    "ECON.07.776": {
-    "claim": "Capitalist ownership kept, or investor-owned firms in the end state",
+    "claim": "It is fine for investors who do not work in a business to own it.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6556,7 +6556,7 @@
     ]
    },
    "ECON.07.777": {
-    "claim": "The associated producers",
+    "claim": "Workers should run their own workplaces.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6588,7 +6588,7 @@
     "strength": "full"
    },
    "ECON.07.780": {
-    "claim": "Planning by associated producers",
+    "claim": "Producers and communities should decide together how much gets made.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6605,7 +6605,7 @@
     "strength": "partial"
    },
    "ECON.07.783": {
-    "claim": "Steeply progressive, as a step in the transition only",
+    "claim": "Income taxes should rise steeply while the economic system is being replaced, but not afterward.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6617,7 +6617,7 @@
     ]
    },
    "ECON.07.784": {
-    "claim": "Unions backed as a means of struggle, not as the final answer",
+    "claim": "Strikes and union action should help bring about economic change.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6649,7 +6649,7 @@
     "provisional": true
    },
    "ECON.07.791": {
-    "claim": "Large-scale industry",
+    "claim": "Large producers should make most goods.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6674,7 +6674,7 @@
     "provisional": true
    },
    "ECON.07.796": {
-    "claim": "Critical of religion's public role",
+    "claim": "Religious teaching alone cannot justify a law, and public schools should not teach religious duties.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6695,7 +6695,7 @@
     ]
    },
    "ECON.07.SO-03.add1": {
-    "claim": "The same legal rights, though not sufficient alone",
+    "claim": "Women and men should have the same legal rights, but that alone is not enough to end inequality.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6715,7 +6715,7 @@
     "provisional": true
    },
    "ECON.07.transition": {
-    "claim": "Workers take political power during the change.",
+    "claim": "People should take over the government and use its power to build the new society.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6818,7 +6818,7 @@
     "strength": "partial"
    },
    "ECON.08.828": {
-    "claim": "State provides nearly all services",
+    "claim": "Government should guarantee medical care and schooling and have public agencies provide them.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6830,7 +6830,7 @@
     ]
    },
    "ECON.08.829": {
-    "claim": "Government directs production",
+    "claim": "Government should set targets for how much gets made.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6843,7 +6843,7 @@
     ]
    },
    "ECON.08.831": {
-    "claim": "Off the scale: unions exist but work under party leadership",
+    "claim": "Leaders of the ruling party should be able to overrule a union’s decisions.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6881,7 +6881,7 @@
     ]
    },
    "ECON.08.837": {
-    "claim": "Rejecting a transitional workers' state",
+    "claim": "A workers’ government should not rule without facing elections, even while the economy is being changed.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6930,7 +6930,7 @@
     ]
    },
    "ECON.08.842": {
-    "claim": "Rejecting vanguard leadership",
+    "claim": "A movement that changes the system should have no special power while the new one is set up.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -6942,7 +6942,7 @@
     ]
    },
    "ECON.08.843": {
-    "claim": "Few outside limits on the party",
+    "claim": "An independent court should not be able to punish the party that controls the government.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -6953,7 +6953,7 @@
     ]
    },
    "ECON.08.844": {
-    "claim": "Restricted when judged hostile",
+    "claim": "Officials should be allowed to stop speakers whose political views they find extreme.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6964,7 +6964,7 @@
     ]
    },
    "ECON.08.845": {
-    "claim": "The change should come through a revolution.",
+    "claim": "Change should come through a break with the constitution.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -6979,7 +6979,7 @@
     ]
    },
    "ECON.08.846": {
-    "claim": "Central direction",
+    "claim": "National rules should cover most subjects, and higher levels of government should run public services.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -6990,7 +6990,7 @@
     ]
    },
    "ECON.08.847": {
-    "claim": "Kept out of public life, often repressed",
+    "claim": "Citizens should not be free to argue for laws from religion, and religious teaching alone cannot justify one.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7040,7 +7040,7 @@
     ]
    },
    "ECON.09.872": {
-    "claim": "Investor ownership in few hands as the main form",
+    "claim": "Investors and other owners who do not work in a business should own most of the economy.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -7053,7 +7053,7 @@
     ]
    },
    "ECON.09.873": {
-    "claim": "State or common title to the bulk of property. Member-owned co-ops are private and do not count",
+    "claim": "Most of the economy should belong to government, a community trust or everyone in common.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7065,7 +7065,7 @@
     ]
    },
    "ECON.09.874": {
-    "claim": "The owner who works there; workers together in larger firms",
+    "claim": "Owner-run businesses are welcome, and workers should have the final say in large companies.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7076,7 +7076,7 @@
     ]
    },
    "ECON.09.875": {
-    "claim": "Local and co-operative credit; dislike of high finance",
+    "claim": "Credit unions and cooperative banks should play a big part in funding businesses.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7088,7 +7088,7 @@
     ]
    },
    "ECON.09.876": {
-    "claim": "Owners who work keep it; suspicion of usury and absentee profit",
+    "claim": "Most profit should go to owners who work in the business, and lenders should not charge whatever they like.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7112,7 +7112,7 @@
     "oppose": []
    },
    "ECON.09.878": {
-    "claim": "Private family land, widely spread",
+    "claim": "Most families should own property they can earn a living from, and most land should be privately owned.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7123,7 +7123,7 @@
     ]
    },
    "ECON.09.879": {
-    "claim": "Rightful but with social duties",
+    "claim": "Owners of businesses should have duties to the people who work or live around them.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -7136,7 +7136,7 @@
     ]
    },
    "ECON.09.880": {
-    "claim": "Markets, limited by guilds and rules; how limited is disputed",
+    "claim": "Markets should decide most of what gets made, within rules set by government.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7148,7 +7148,7 @@
     ]
    },
    "ECON.09.881": {
-    "claim": "Spread ownership rather than equal wealth",
+    "claim": "Policy should help most families own property they can earn a living from, not make wealth nearly equal.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -7162,7 +7162,7 @@
     ]
    },
    "ECON.09.882": {
-    "claim": "Family, parish and local bodies first",
+    "claim": "Families and charities should be the first to help someone too disabled to work.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7173,7 +7173,7 @@
     ]
    },
    "ECON.09.884": {
-    "claim": "Very large companies should be broken up so that small ones can survive.",
+    "claim": "Very large companies should be broken up, even when they face strong competition.",
     "role": "defining",
     "kind": "application",
     "why": "One tool.",
@@ -7191,7 +7191,7 @@
     ]
    },
    "ECON.09.885": {
-    "claim": "Heavier on large holdings",
+    "claim": "Large fortunes or estates should be taxed.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7233,7 +7233,7 @@
     "provisional": true
    },
    "ECON.09.896": {
-    "claim": "In stages",
+    "claim": "Major changes should be phased in over several years.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7246,7 +7246,7 @@
     ]
    },
    "ECON.09.897": {
-    "claim": "Replace concentrated capitalism",
+    "claim": "The economic system needs major change in the long run.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7257,7 +7257,7 @@
     ]
    },
    "ECON.09.lighter": {
-    "claim": "Taxes and charges should favor small owners over large ones.",
+    "claim": "Small businesses should pay lower fees than large ones to meet the same rules.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7352,7 +7352,7 @@
     ]
    },
    "ECON.10.922": {
-    "claim": "Decided by communes and federations",
+    "claim": "Local communities, not banks or investors, should decide which new businesses get funding.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -7459,7 +7459,7 @@
     ]
    },
    "ECON.10.935": {
-    "claim": "A state used on the way",
+    "claim": "Government power should be used to bring about the change to a new society.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7579,7 +7579,7 @@
     ]
    },
    "ECON.11.970": {
-    "claim": "Land should be held in common and used by those who work it.",
+    "claim": "Land should be held in common.",
     "role": "defining",
     "kind": "application",
     "why": "Follows from common ownership.",
@@ -7597,7 +7597,7 @@
     ]
    },
    "ECON.11.971": {
-    "claim": "Association; whether associations trade in markets is not stated",
+    "claim": "Producers and communities should decide together how much gets made.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7647,7 +7647,7 @@
     ]
    },
    "ECON.11.979": {
-    "claim": "A workers' state on the way",
+    "claim": "People should take over the government and use its power to bring about the new society.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7721,7 +7721,7 @@
     ]
    },
    "ECON.12.1005": {
-    "claim": "Investor ownership as an accepted form",
+    "claim": "It is fine for investors who do not work in a business to own it.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7733,7 +7733,7 @@
     ]
    },
    "ECON.12.1006": {
-    "claim": "Community title, or a ban on individual producers",
+    "claim": "Most businesses should not belong to the people who run them.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7791,7 +7791,7 @@
     ]
    },
    "ECON.12.1010": {
-    "claim": "Rent, interest or profit from owning alone",
+    "claim": "It is fine for people to earn income from owning or lending, not only from working.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7805,7 +7805,7 @@
     ]
    },
    "ECON.12.1011": {
-    "claim": "Ownership spread among producers",
+    "claim": "Policy should aim for most families to own property they can earn a living from.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7817,7 +7817,7 @@
     ]
    },
    "ECON.12.1013": {
-    "claim": "Only possession and use are rightful",
+    "claim": "Investor ownership should be banned, and property should belong to people who use it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7831,7 +7831,7 @@
     ]
    },
    "ECON.12.1014": {
-    "claim": "Free producers should trade with each other at market prices.",
+    "claim": "Market prices should be the main way to decide what gets made.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -7857,7 +7857,7 @@
     ]
    },
    "ECON.12.1017": {
-    "claim": "Mutual societies",
+    "claim": "Mutual-aid groups and community organizations should make sure people get medical care and schooling.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -7885,7 +7885,7 @@
     "strength": "partial"
    },
    "ECON.12.1022": {
-    "claim": "Building alternatives such as mutual banks and worker companies",
+    "claim": "People should bring about change by building alternatives to existing institutions.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -7912,7 +7912,7 @@
     "provisional": true
    },
    "ECON.12.transition": {
-    "claim": "A workers' state on the way",
+    "claim": "People should take over the government and use its power to bring about the new society.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -7943,7 +7943,7 @@
     "strength": "full"
    },
    "ECON.12.1029": {
-    "claim": "Replace",
+    "claim": "In the long run, a different economic system should replace today’s.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -7976,7 +7976,7 @@
     ]
    },
    "ECON.13.1053": {
-    "claim": "Public title or compulsory common title",
+    "claim": "It is fine for government to own businesses.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -7989,7 +7989,7 @@
     ]
    },
    "ECON.13.1055": {
-    "claim": "Private investors and free banking",
+    "claim": "Private lenders should be largely free to act on their own terms.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8010,7 +8010,7 @@
     "shared": "profit-to-owners"
    },
    "ECON.13.1057": {
-    "claim": "No limit if gained justly",
+    "claim": "There should be no limit on how much business one person can fairly own, even if it brings great power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8057,7 +8057,7 @@
     ]
    },
    "ECON.13.1061": {
-    "claim": "Non-market allocation as a rule, or bans on voluntary ownership forms",
+    "claim": "Production should follow a plan, not market prices alone.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -8160,7 +8160,7 @@
     "strength": "partial"
    },
    "ECON.13.1070": {
-    "claim": "Individual contracts; unions as voluntary bodies",
+    "claim": "Workers should be free to form unions, but a worker’s own contract should come first.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8183,7 +8183,7 @@
     "strength": "full"
    },
    "ECON.13.1073": {
-    "claim": "No government has a right to rule.",
+    "claim": "No government has a right to rule people who never agreed to it.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -8261,7 +8261,7 @@
     ]
    },
    "ECON.14.1098": {
-    "claim": "Industry managed by the state",
+    "claim": "Government should have the final say over major decisions at large companies.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -8273,7 +8273,7 @@
     ]
    },
    "ECON.14.1099": {
-    "claim": "Workers",
+    "claim": "The people who do the work should share what it earns.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -8287,7 +8287,7 @@
     ]
    },
    "ECON.14.1100": {
-    "claim": "Federations of unions coordinate; how firms trade is not stated",
+    "claim": "Unions should run their industries, and producers and communities should agree on how much to make.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8321,7 +8321,7 @@
     "oppose": []
    },
    "ECON.14.1107": {
-    "claim": "Parliamentary politics rejected as a route",
+    "claim": "Elections and constitutional amendments are not the way to get the system I want.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8371,7 +8371,7 @@
     "strength": "full"
    },
    "ECON.15.1130": {
-    "claim": "Owners keep returns on capital and improvements",
+    "claim": "Profit belongs to the owners, including those who do not work there.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8398,7 +8398,7 @@
     ]
    },
    "ECON.15.1133": {
-    "claim": "Private capture of land rent",
+    "claim": "Landowners should keep the rent their land earns, even when the community raises its value.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -8410,7 +8410,7 @@
     ]
    },
    "ECON.15.1134": {
-    "claim": "Labour gives title to things made; nobody made land",
+    "claim": "Everyone has an equal right to natural resources, but people own what they make, buy or are given.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8427,7 +8427,7 @@
     "strength": "full"
    },
    "ECON.15.1137": {
-    "claim": "Light",
+    "claim": "Government should regulate business lightly, if at all.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8438,7 +8438,7 @@
     ]
    },
    "ECON.15.1138": {
-    "claim": "Public ownership or control of natural monopolies",
+    "claim": "Government should own essential utilities or limit the prices they charge.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8473,7 +8473,7 @@
     "strength": "full"
    },
    "ECON.15.1144": {
-    "claim": "Elected government, by tax law",
+    "claim": "Change should come through elected representatives who pass laws.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8546,7 +8546,7 @@
     ]
    },
    "ECON.16.1164": {
-    "claim": "Economic power should be dispersed",
+    "claim": "Government should limit ownership when it gives a few people too much power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8566,7 +8566,7 @@
     "provisional": true
    },
    "ECON.16.1166": {
-    "claim": "Central planning",
+    "claim": "Government production targets should be the main way to decide what gets made.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -8610,7 +8610,7 @@
     ]
    },
    "ECON.16.1171": {
-    "claim": "Government must stop companies from gaining too much control of a market.",
+    "claim": "Government should stop companies from gaining too much control of a market.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -8626,7 +8626,7 @@
     ]
    },
    "ECON.16.1172": {
-    "claim": "Laissez-faire toward market power",
+    "claim": "Government should never block a merger or break up a company that controls a market.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -8657,7 +8657,7 @@
     ]
    },
    "ECON.16.1174": {
-    "claim": "Open markets",
+    "claim": "Trade with other countries should be open in most cases.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8668,7 +8668,7 @@
     ]
    },
    "ECON.16.1175": {
-    "claim": "Government should be strong but limited.",
+    "claim": "Government should do no more than it does today.",
     "role": "defining",
     "kind": "application",
     "why": "A matter of degree.",
@@ -8706,7 +8706,7 @@
     "strength": "full"
    },
    "ECON.17.1196": {
-    "claim": "Lasting state control of the economy",
+    "claim": "Government should own most of the economy.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -8747,7 +8747,7 @@
     ]
    },
    "ECON.17.1199": {
-    "claim": "Government should pay for main services, and private and nonprofit groups may provide them.",
+    "claim": "When government pays for medical care, businesses and nonprofits should be allowed to provide it.",
     "role": "defining",
     "kind": "application",
     "why": "One way to deliver services.",
@@ -8779,7 +8779,7 @@
     ]
    },
    "ECON.17.1201": {
-    "claim": "Moderate; flexible for business",
+    "claim": "Government should make businesses stop causing harm but should not set their pay or fees.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8790,7 +8790,7 @@
     ]
    },
    "ECON.17.1202": {
-    "claim": "Unregulated market-first policy",
+    "claim": "Government should do no more about business than enforce contracts, protect property and punish fraud.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -8815,7 +8815,7 @@
     ]
    },
    "ECON.17.1205": {
-    "claim": "Budget discipline",
+    "claim": "There should be a firm limit on federal borrowing outside of emergencies.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -8831,7 +8831,7 @@
     "strength": "partial"
    },
    "ECON.17.1207": {
-    "claim": "Unions free, with legal minimum standards; no return to earlier powers",
+    "claim": "The law should guarantee that workers can join a union without being punished for it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8843,7 +8843,7 @@
     ]
    },
    "ECON.17.1209": {
-    "claim": "Elected government",
+    "claim": "People who want economic change should keep trying to win elections and pass laws.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -8931,7 +8931,7 @@
     "strength": "full"
    },
    "OUT.01.216": {
-    "claim": "Opposed",
+    "claim": "The United States should move away from nuclear power.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -8954,7 +8954,7 @@
     "strength": "partial"
    },
    "OUT.01.222": {
-    "claim": "Rules, public investment and community management preferred; pricing permitted",
+    "claim": "Pollution should be controlled through legal limits, fees, public spending and rules made by local users.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8968,7 +8968,7 @@
     ]
    },
    "OUT.01.223": {
-    "claim": "Living things or ecosystems count for their own sake",
+    "claim": "Nature has moral value of its own, apart from its usefulness to people.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -8988,7 +8988,7 @@
     ]
    },
    "OUT.01.228": {
-    "claim": "Live lightly within natural limits; protect habitats",
+    "claim": "People should live lightly everywhere, in ways that suit the local land.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -8999,7 +8999,7 @@
     ]
    },
    "OUT.01.231": {
-    "claim": "Active state on welfare and environment",
+    "claim": "Government should guarantee medical care and schooling and take the lead in protecting the environment.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9015,7 +9015,7 @@
     "strength": "full"
    },
    "OUT.01.235": {
-    "claim": "Open and rights-based",
+    "claim": "The country should not be free to turn away everyone who wants to settle here.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9032,7 +9032,7 @@
     "strength": "partial"
    },
    "OUT.01.237": {
-    "claim": "Supports treaties and international bodies",
+    "claim": "Countries should follow joint decisions they agreed to accept, and an international court should settle treaty disputes.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9041,7 +9041,7 @@
     "oppose": []
    },
    "OUT.01.242": {
-    "claim": "Ecology is a minor issue",
+    "claim": "Protecting the environment matters little to my politics.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -9063,7 +9063,7 @@
     "strength": "partial"
    },
    "OUT.01.SO-06.add1": {
-    "claim": "Recognition on easy terms, often self-declaration",
+    "claim": "Adults should be able to change the sex or gender on their ID by signing a statement.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9080,7 +9080,7 @@
     "strength": "partial"
    },
    "OUT.01.SO-10.add1": {
-    "claim": "Decriminalised use and regulated cannabis",
+    "claim": "Marijuana sales should be legal under special rules, and having a small amount of drugs should not be a crime.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9179,7 +9179,7 @@
     ]
    },
    "OUT.02.266": {
-    "claim": "Economic growth should not be a goal.",
+    "claim": "Economic growth should not be a goal for its own sake.",
     "role": "defining",
     "kind": "application",
     "why": "A consequence that holders put in different ways.",
@@ -9196,7 +9196,7 @@
     ]
    },
    "OUT.02.267": {
-    "claim": "Owed to nature itself; the deeper ground varies by person",
+    "claim": "We owe a duty of care to nature itself.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -9211,7 +9211,7 @@
     ]
    },
    "OUT.02.268": {
-    "claim": "Very high; extinction is often a line not to be crossed",
+    "claim": "Protecting nature is worth a large economic loss, and no profit justifies wiping out a species.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9227,7 +9227,7 @@
     "strength": "partial"
    },
    "OUT.02.270": {
-    "claim": "Live lightly; keep large wild areas free from use",
+    "claim": "Wild land should not be built on, and people should leave nature alone or live lightly on it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9263,7 +9263,7 @@
     "strength": "partial"
    },
    "OUT.02.283": {
-    "claim": "Nature matters only for human benefit",
+    "claim": "Only human beings have moral value in their own right.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -9277,7 +9277,7 @@
     ]
    },
    "OUT.02.284": {
-    "claim": "An ever-rising material standard as society's aim",
+    "claim": "Wealthy countries should keep producing more, and economic growth is good in itself.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -9348,7 +9348,7 @@
     ]
    },
    "OUT.03.311": {
-    "claim": "Strong redistribution",
+    "claim": "Government should narrow the gaps in both income and wealth between rich and poor.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9360,7 +9360,7 @@
     ]
    },
    "OUT.03.313": {
-    "claim": "Public investment and rules preferred; tradable permits distrusted; property rights opposed as the main tool",
+    "claim": "Government should limit pollution and spend on cleanup, but companies should not trade permits to pollute.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9373,7 +9373,7 @@
     ]
    },
    "OUT.03.315": {
-    "claim": "Owed to people now and in future",
+    "claim": "We owe care for nature to people alive today and to future generations.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -9388,7 +9388,7 @@
     ]
    },
    "OUT.03.316": {
-    "claim": "Shared, planned care for land and commons",
+    "claim": "Land should be used at a pace that can last, and local users should help set the rules.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9419,7 +9419,7 @@
     "strength": "partial"
    },
    "OUT.03.325": {
-    "claim": "Critical of free trade; the global North owes the South",
+    "claim": "We have a duty to help end discrimination abroad, and imports made in harmful ways should be taxed or limited.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9435,7 +9435,7 @@
     "strength": "partial"
    },
    "OUT.03.332": {
-    "claim": "Investor ownership as the main form in the end state",
+    "claim": "Investors and other owners who do not work in a business should own most of the economy.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -9493,7 +9493,7 @@
     ]
    },
    "OUT.04.353": {
-    "claim": "Prosperity should keep growing, above all in poorer countries.",
+    "claim": "Raising living standards in poorer countries should be a major goal.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -9510,7 +9510,7 @@
     ]
    },
    "OUT.04.355": {
-    "claim": "Middle: protection is a real aim, but routes that raise prosperity are preferred to sacrifice",
+    "claim": "The country should accept some economic loss to protect nature, but only when the benefits outweigh the cost.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9521,7 +9521,7 @@
     ]
    },
    "OUT.04.356": {
-    "claim": "Preferred",
+    "claim": "The United States should build new nuclear power plants.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9538,7 +9538,7 @@
     "strength": "partial"
    },
    "OUT.04.361": {
-    "claim": "Public investment in innovation preferred; pricing and rules permitted; markets alone are not enough",
+    "claim": "Government should spend on cleaner technology to protect the environment and may charge factories that pollute.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9550,7 +9550,7 @@
     ]
    },
    "OUT.04.363": {
-    "claim": "Middle to low caution; count the harm of not using a technology",
+    "claim": "New technologies should not have to be proven safe before they come into wide use.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9566,7 +9566,7 @@
     "strength": "partial"
    },
    "OUT.04.366": {
-    "claim": "Human needs come first; sparing land is meant to avoid the conflict",
+    "claim": "Filling in a wetland can be justified by everyday needs such as housing or power.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9577,7 +9577,7 @@
     ]
    },
    "OUT.04.367": {
-    "claim": "A major aim beside human development",
+    "claim": "Protecting the environment matters in politics, but it is not the single most important goal.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9588,7 +9588,7 @@
     ]
    },
    "OUT.04.373": {
-    "claim": "Degrowth as the goal",
+    "claim": "Wealthy countries should produce less for good, now or after a period of change.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -9663,7 +9663,7 @@
     "strength": "partial"
    },
    "OUT.05.398": {
-    "claim": "Middle: accept limits on use now to keep use going",
+    "claim": "Land should be used at a pace that can last, and protecting nature must be worth its cost.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9674,7 +9674,7 @@
     ]
    },
    "OUT.05.399": {
-    "claim": "Public management, permits and limits preferred; private reserves permitted",
+    "claim": "Government rules and limits on pollution should be the main way to protect the environment.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9686,7 +9686,7 @@
     ]
    },
    "OUT.05.401": {
-    "claim": "An important concern inside another outlook",
+    "claim": "Protecting the environment matters, alongside many other issues.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -9697,7 +9697,7 @@
     ]
    },
    "OUT.05.409": {
-    "claim": "Free use with no care for renewal",
+    "claim": "People should be able to use public forests however they want, including for logging and building.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -9790,7 +9790,7 @@
     "strength": "partial"
    },
    "OUT.06.431": {
-    "claim": "Middle, higher for cherished landscapes",
+    "claim": "The country should accept some economic loss to protect nature, but only when the benefits outweigh the cost.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9801,7 +9801,7 @@
     ]
    },
    "OUT.06.435": {
-    "claim": "Wise use, and keeping cherished landscapes",
+    "claim": "Land is for use, at a pace that can last.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9812,7 +9812,7 @@
     ]
    },
    "OUT.06.436": {
-    "claim": "Growth accepted, but not above home and beauty",
+    "claim": "Wealthy countries should produce more, but growth counts only when it makes people’s lives better.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9823,7 +9823,7 @@
     ]
    },
    "OUT.06.437": {
-    "claim": "Permitted or preferred",
+    "claim": "The United States should build new nuclear power plants.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9839,7 +9839,7 @@
     "strength": "partial"
    },
    "OUT.06.443": {
-    "claim": "Small, correctable steps",
+    "claim": "Big changes should come in small steps that can be checked and undone.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -9851,7 +9851,7 @@
     ]
    },
    "OUT.06.446": {
-    "claim": "Low to middle: start from what exists, recover some lost practices",
+    "claim": "Society should build on what it has now, without going back entirely to an earlier way of life.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -9916,7 +9916,7 @@
     "provisional": true
    },
    "OUT.07.470": {
-    "claim": "Private ownership, including some land now public",
+    "claim": "Most businesses should be privately owned, and some public land should be sold to private owners.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9927,7 +9927,7 @@
     ]
    },
    "OUT.07.472": {
-    "claim": "Leave it to the owner, whether for use or for private reserves",
+    "claim": "Landowners should decide for themselves how to use their land, even when it is wild.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9938,7 +9938,7 @@
     ]
    },
    "OUT.07.473": {
-    "claim": "Yes; wealth is seen as helping protection",
+    "claim": "Wealthy countries should produce more goods and services over the next 20 years.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9949,7 +9949,7 @@
     ]
    },
    "OUT.07.475": {
-    "claim": "Low caution; liability after proven harm",
+    "claim": "New technologies should be allowed right away, and people harmed by pollution should be able to sue.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9961,7 +9961,7 @@
     ]
    },
    "OUT.07.476": {
-    "claim": "Permitted, without subsidy",
+    "claim": "The United States should build new nuclear plants, but taxpayers should not help pay for them.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -9978,7 +9978,7 @@
     "strength": "partial"
    },
    "OUT.07.479": {
-    "claim": "Local knowledge and control over distant agencies",
+    "claim": "More public decisions should be made at the local level.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10029,7 +10029,7 @@
     ]
    },
    "OUT.08.503": {
-    "claim": "Lawful, inside existing institutions. Central to reformism, usual in gradualism",
+    "claim": "Change should come through legal steps such as elections, new laws and constitutional amendments.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10045,7 +10045,7 @@
     "strength": "full"
    },
    "OUT.08.512": {
-    "claim": "One-step comprehensive change as the normal method. Exceptions do not count against it",
+    "claim": "When a big change is needed, all the connected parts should change together.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10134,7 +10134,7 @@
     ]
    },
    "RAD.2": {
-    "claim": "Improving the system we have does not reach the root of the problem.",
+    "claim": "Easing deep divisions takes more than improving the system we already have.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -10157,7 +10157,7 @@
     ]
    },
    "RAD.3": {
-    "claim": "The change should reach beyond one system, into both of them or into how people live together.",
+    "claim": "The country needs change that goes beyond the economy or the government alone.",
     "role": "defining",
     "kind": "application",
     "why": "How far the change reaches differs.",
@@ -10204,7 +10204,7 @@
     "strength": "full"
    },
    "OUT.10.556": {
-    "claim": "Sweeping change once the break comes",
+    "claim": "A new system should replace the old one in one decisive change.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10215,7 +10215,7 @@
     ]
    },
    "OUT.10.563": {
-    "claim": "Keep both basic systems in place",
+    "claim": "The country should keep both its basic economic system and its basic system of government.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10287,7 +10287,7 @@
   "name": "Restorationist",
   "beliefs": {
    "OUT.11.582": {
-    "claim": "Society should go back to an earlier order.",
+    "claim": "The country should go back to an earlier order in how it is governed or how people live.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -10303,7 +10303,7 @@
     ]
    },
    "OUT.11.586": {
-    "claim": "Older family norms",
+    "claim": "Government should encourage marriage.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10314,7 +10314,7 @@
     ]
    },
    "OUT.11.594": {
-    "claim": "Start from what exists; nothing basic needs bringing back",
+    "claim": "Society and government should build on today or move forward, not return to an earlier time.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10404,7 +10404,7 @@
     ]
    },
    "OUT.12.617": {
-    "claim": "True only relative to a culture, about the same claims",
+    "claim": "No moral rule applies to everyone, and what is right depends on what a society accepts.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10489,7 +10489,7 @@
     ]
    },
    "OUT.13.638": {
-    "claim": "No moral claims are true",
+    "claim": "No moral rule applies to everyone, because nothing is really right or wrong.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10719,7 +10719,7 @@
     ]
    },
    "OUT.15.679": {
-    "claim": "Several goods with no order among them",
+    "claim": "Freedom, fairness and security sometimes clash, and no one of them should always come first.",
     "role": "contrary",
     "strength": "full",
     "provisional": true,
@@ -10819,7 +10819,7 @@
   "tradition": true,
   "beliefs": {
    "NEW:SOC.01:persisting-injustice": {
-    "claim": "Support collective action against unfair customary barriers.",
+    "claim": "People should work together to change customs that keep women out of leadership.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10849,7 +10849,7 @@
     ]
    },
    "SOC.01.181": {
-    "claim": "Government acts against discrimination in work, pay and public office",
+    "claim": "Government should act against sex discrimination in the workplace.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10863,7 +10863,7 @@
     ]
    },
    "SOC.01.183": {
-    "claim": "Roles not fixed by sex: freely chosen or equally shared",
+    "claim": "A parent’s sex should not decide who earns a living and who cares for the children.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -10885,7 +10885,7 @@
     "strength": "partial"
    },
    "SOC.01.192": {
-    "claim": "Inherited practice has no binding claim where it subordinates women",
+    "claim": "Laws that let a husband bar his wife from work or travel are unjust, and good reasons can outweigh tradition.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10896,7 +10896,7 @@
     ]
    },
    "SOC.01.193": {
-    "claim": "Support shared care and varied families",
+    "claim": "Families should get the same public support for their children whether or not the parents are married.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -10908,7 +10908,7 @@
     ]
    },
    "SOC.01.194": {
-    "claim": "Any couple",
+    "claim": "Any two adults should be allowed to marry, whatever their sex.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -10958,7 +10958,7 @@
     ]
    },
    "SOC.01.roles": {
-    "claim": "Work and care are not divided by sex.",
+    "claim": "Work and care should not be divided by sex.",
     "role": "defining",
     "kind": "application",
     "why": "One case: roles at home.",
@@ -10992,7 +10992,7 @@
     ]
    },
    "SOC.02.230": {
-    "claim": "Policy should favor married couples raising children.",
+    "claim": "Government policy should favor marriage.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -11007,7 +11007,7 @@
     ]
    },
    "SOC.02.234": {
-    "claim": "Distinct roles are valued, or at least the choice of a parent to stay at home",
+    "claim": "It is good for a family to have one parent at home caring for the children.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -11034,7 +11034,7 @@
     ]
    },
    "SOC.02.250": {
-    "claim": "A preferred norm in public life, with private choice largely left alone",
+    "claim": "Government should fund the promotion of traditional morals, but leave adults free to choose any harmless way of life.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -11266,7 +11266,7 @@
   "name": "Progressivism (PG)",
   "beliefs": {
    "SOC.04.360": {
-    "claim": "Ordinary reform through law and elections",
+    "claim": "Change should come through legal steps such as elections, new laws and constitutional amendments.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -11327,7 +11327,7 @@
     "strength": "partial"
    },
    "SOC.04.368": {
-    "claim": "Enforce competition; some want large firms broken up",
+    "claim": "Government should act when companies gain too much control of a market.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -11359,7 +11359,7 @@
     ]
    },
    "SOC.04.384": {
-    "claim": "Unequal voting rights by race",
+    "claim": "Voting rights should not have to be equal across races.",
     "role": "contrary",
     "strength": "partial",
     "provisional": true,
@@ -11369,7 +11369,7 @@
     "oppose": []
    },
    "SOC.04.389": {
-    "claim": "High: accept clear costs",
+    "claim": "The country should accept a large economic loss when protecting nature requires it.",
     "role": "common",
     "strength": "partial",
     "support": [
@@ -11382,7 +11382,7 @@
     ]
    },
    "SOC.04.390": {
-    "claim": "Trust independent experts with the means, under elected goals",
+    "claim": "Specialists, not elected officials, should choose how to reach the goals that officials set.",
     "role": "common",
     "strength": "full",
     "support": [
@@ -11393,7 +11393,7 @@
     ]
    },
    "SOC.04.pattern": {
-    "claim": "A lopsided pattern of promotions can be challenged in court without proof of intent.",
+    "claim": "A lopsided pattern of promotions should be open to challenge in court without proof of intent.",
     "role": "common",
     "strength": "partial",
     "provisional": true,
