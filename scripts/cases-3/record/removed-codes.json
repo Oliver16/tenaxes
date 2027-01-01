@@ -1,0 +1,1267 @@
+{
+ "EC-01/Common/1": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/2": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/3": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/4": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/5": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/1/Preference": {
+  "card": "W-owners",
+  "removed": [
+   "investor",
+   "working",
+   "worker_coop",
+   "consumer_coop",
+   "public",
+   "community",
+   "common",
+   "other",
+   "none"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EC-01/Explore/1": {
+  "card": "9",
+  "removed": [
+   "investor",
+   "working",
+   "consumer_coop",
+   "none",
+   "social_mix"
+  ],
+  "added": [],
+  "card_says": "investor, working, private_mix → private_mix; consumer_coop, community → community; mixed, social_mix → mixed; none → removed (handled by the gate). Ask again."
+ },
+ "EC-01/D07c/today-working": {
+  "card": "10",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/public-run",
+  "card_says": "sd → None; d → None; n → None; a → None; sa → None"
+ },
+ "EC-01/D07c/today-coop": {
+  "card": "11",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/mixed-next",
+  "card_says": "sd → None; d → None; n → None; a → None; sa → None"
+ },
+ "EC-01/D07c/today-public": {
+  "card": "12",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/farm-land",
+  "card_says": "sd → None; d → None; n → None; a → None; sa → None"
+ },
+ "EC-06/D07e/exclusive": {
+  "card": "49",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "nothing",
+   "fee",
+   "equal_share",
+   "no_sole",
+   "other"
+  ],
+  "card_says": "sd → None; d → None; n → None; a → None; sa → None"
+ },
+ "EC-09/Clarify/2": {
+  "card": "64",
+  "removed": [
+   "5"
+  ],
+  "added": [],
+  "card_says": "1 to 4 keep their meaning; 5 (no transition) removed because of the gate. Premise is clearer, so ask again."
+ },
+ "EC-10/Common/3": {
+  "card": "69",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "equalize",
+   "adequate",
+   "local",
+   "other"
+  ],
+  "card_says": "sd → ask again; d → ask again; n → ask again; a → ask again; sa → ask again"
+ },
+ "EC-10/Common/1/Detail": {
+  "card": "71",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "equal",
+   "small",
+   "large",
+   "market",
+   "other"
+  ],
+  "card_says": "sd → ask again; d → ask again; n → ask again; a → ask again; sa → ask again"
+ },
+ "EC-10/D07g/priority": {
+  "card": "75",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "chances",
+   "gap",
+   "neither",
+   "other"
+  ],
+  "card_says": "sd → ask again; d → ask again; n → ask again; a → ask again; sa → ask again"
+ },
+ "EC-11/Common/1": {
+  "card": "76",
+  "removed": [
+   "public",
+   "mutual",
+   "other",
+   "none"
+  ],
+  "replaced_by": "NEW/guaranteed-services",
+  "card_says": "public → ask again; mutual → ask again (now measured by question 80); other → ask again; none → ask again"
+ },
+ "EC-11/D08b/health": {
+  "card": "83",
+  "removed": [
+   "stateless"
+  ],
+  "added": [],
+  "card_says": "both → both; firm → firm; nonprofit → nonprofit; neither → neither; varies → varies; oppose → oppose; stateless → oppose"
+ },
+ "EC-11/D08b/school": {
+  "card": "84",
+  "removed": [
+   "stateless"
+  ],
+  "added": [],
+  "card_says": "both → both; firm → firm; nonprofit → nonprofit; neither → neither; varies → varies; oppose → oppose; stateless → oppose"
+ },
+ "EC-12/Common/1/Conditions": {
+  "card": "Q582971",
+  "removed": [
+   "need",
+   "contributions",
+   "work",
+   "another",
+   "combinations"
+  ],
+  "replaced_by": "NEW/fed-jobs-first",
+  "card_says": ""
+ },
+ "EC-15/Clarify/4": {
+  "card": "106",
+  "removed": [
+   "split",
+   "entry"
+  ],
+  "added": [
+   "bid"
+  ],
+  "card_says": "public, prices, other, none→same; split, entry→retired"
+ },
+ "EC-16/Common/1": {
+  "card": "Qe5170e",
+  "removed": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "replaced_by": "NEW/tax-base",
+  "card_says": ""
+ },
+ "EC-16/Clarify/1/Duty": {
+  "card": "Q14bed1",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EC-16/Repair/low-total-burden": {
+  "card": "117",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/surplus",
+  "card_says": "sd → ask again; d → ask again; n → ask again; a → ask again; sa → ask again"
+ },
+ "EC-18/Common/1": {
+  "card": "124",
+  "removed": [
+   "conditional"
+  ],
+  "added": [
+   "unfair",
+   "abusive"
+  ],
+  "control": "single choice to checklist",
+  "card_says": "Single choice becomes checklist; no automatic mapping. open≈'Never', managed≈answer 4, strategic≈answer 3, conditional≈answers 1 and/or 2. Ask again."
+ },
+ "EC-18/Common/1/Conditions": {
+  "card": "Qe212a8",
+  "removed": [
+   "labor",
+   "environment",
+   "access",
+   "subsidy",
+   "safety",
+   "another"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EC-19/Common/2/Pay": {
+  "card": "129",
+  "removed": [
+   "individual",
+   "workplace",
+   "sector",
+   "better",
+   "another"
+  ],
+  "replaced_by": "NEW/inspection-fee",
+  "card_says": "No mapping: a new question in a retired slot. Give it a new ID."
+ },
+ "EC-19/Common/2/Hours": {
+  "card": "130",
+  "removed": [
+   "individual",
+   "workplace",
+   "sector",
+   "better",
+   "another"
+  ],
+  "replaced_by": "NEW/cashier-pay",
+  "card_says": "No mapping: a new question in a retired slot. Give it a new ID."
+ },
+ "EC-23/Common/1/Conditions": {
+  "card": "Q1df0c0",
+  "removed": [
+   "war",
+   "laws",
+   "revolution",
+   "culture",
+   "none",
+   "another"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EC-24/Clarify/1": {
+  "card": "138",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "elected",
+   "workers_state",
+   "no_state",
+   "other"
+  ],
+  "card_says": "Agree scale replaced by a choice. No old answer maps (ask again)."
+ },
+ "EN-01/Cases/1": {
+  "card": "Q3af410",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EN-01/Cases/2": {
+  "card": "Q3af410",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EN-02/Common/2/Conditions": {
+  "card": "Qf59353",
+  "removed": [
+   "amount",
+   "pollutant",
+   "harm",
+   "cap",
+   "another"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "EN-02/Common/3": {
+  "card": "155",
+  "removed": [
+   "opposed",
+   "other",
+   "permitted",
+   "required"
+  ],
+  "replaced_by": "NEW/permit-pollution",
+  "card_says": "opposed → ask again; permitted → ask again; required → ask again; other → ask again"
+ },
+ "EN-02/Common/3/Conditions": {
+  "card": "155",
+  "removed": [
+   "damage",
+   "link",
+   "alternative",
+   "another"
+  ],
+  "retired": true,
+  "card_says": "opposed → ask again; permitted → ask again; required → ask again; other → ask again"
+ },
+ "EN-12/Common/1": {
+  "card": "195",
+  "removed": [
+   "oppose",
+   "permit"
+  ],
+  "added": [
+   "ban",
+   "against",
+   "neutral"
+  ],
+  "card_says": "oppose → ask again (ban or against); permit → ask again (against or neutral); support → support; other → other"
+ },
+ "EN-12/Common/2": {
+  "card": "196",
+  "removed": [
+   "oppose",
+   "permit"
+  ],
+  "added": [
+   "ban",
+   "against",
+   "neutral"
+  ],
+  "card_says": "oppose → ask again (ban or against); permit → ask again (against or neutral); support → support; other → other"
+ },
+ "EN-12/Repair/hiring-ai-research": {
+  "card": "199",
+  "removed": [
+   "permitted",
+   "required"
+  ],
+  "added": [
+   "against",
+   "neutral"
+  ],
+  "card_says": "opposed → opposed; permitted → ask again (against or neutral); preferred → preferred; required → ask again (code removed)"
+ },
+ "EN-12/Repair/hiring-ai-trials": {
+  "card": "200",
+  "removed": [
+   "permitted",
+   "required"
+  ],
+  "added": [
+   "against",
+   "neutral"
+  ],
+  "card_says": "opposed → opposed; permitted → ask again (against or neutral); preferred → preferred; required → ask again (code removed)"
+ },
+ "EN-12/Repair/sunlight-reflection-research": {
+  "card": "201",
+  "removed": [
+   "required"
+  ],
+  "added": [],
+  "card_says": "opposed → ask again (the method and risks are new facts); against → ask again (the method and risks are new facts); permitted → ask again (the method and risks are new facts); preferred → ask again (the method and risks are new facts); required → ask again (code removed)"
+ },
+ "EN-12/Repair/sunlight-reflection-trials": {
+  "card": "202",
+  "removed": [
+   "required"
+  ],
+  "added": [],
+  "card_says": "opposed → ask again (the method and risks are new facts); against → ask again (the method and risks are new facts); permitted → ask again (the method and risks are new facts); preferred → ask again (the method and risks are new facts); required → ask again (code removed)"
+ },
+ "EN-12/D07/hiring-ai-routine": {
+  "card": "203",
+  "removed": [
+   "permitted",
+   "required"
+  ],
+  "added": [
+   "against",
+   "neutral"
+  ],
+  "card_says": "opposed → opposed; permitted → ask again (against or neutral); preferred → preferred; required → ask again (code removed)"
+ },
+ "EN-12/D07/sunlight-reflection-use": {
+  "card": "204",
+  "removed": [
+   "required"
+  ],
+  "added": [],
+  "card_says": "opposed → ask again (the method and risks are new facts); against → ask again (the method and risks are new facts); permitted → ask again (the method and risks are new facts); preferred → ask again (the method and risks are new facts); required → ask again (code removed)"
+ },
+ "PH-05/Clarify/1": {
+  "card": "Q6bc274",
+  "removed": [
+   "source",
+   "access",
+   "removal",
+   "other_part"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "BE-01/D07g/ethnicity": {
+  "card": "237",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/ethnic-neighbor",
+  "card_says": "Codes keep their meaning, but the question changed, so nothing converts."
+ },
+ "BE-08/Common/1": {
+  "card": "261",
+  "removed": [
+   "hear"
+  ],
+  "added": [
+   "open"
+  ],
+  "card_says": "broad, limited and none keep their meaning; hear -> removed (overlaps broad); open -> new. Ask again, because someone who chose \"none\" may prefer \"open\"."
+ },
+ "BE-13/Clarify/1": {
+  "card": "293",
+  "removed": [
+   "ancestry",
+   "culture",
+   "citizenship",
+   "values",
+   "residence",
+   "self",
+   "other",
+   "none",
+   "irrelevant"
+  ],
+  "replaced_by": "NEW/american-claim",
+  "card_says": "No mapping: a checklist of factors becomes a choice among three people. Retire the old code set."
+ },
+ "BE-14/Common/1": {
+  "card": "296",
+  "removed": [
+   "protect"
+  ],
+  "added": [
+   "work_translate",
+   "english_only"
+  ],
+  "card_says": "none, encourage→same; protect→ask again (splits in two)"
+ },
+ "C3a.a/Explore/1": {
+  "card": "317",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "effects",
+   "faith",
+   "both",
+   "choice",
+   "other"
+  ],
+  "card_says": "The agree scale is replaced by named answers. Nothing converts."
+ },
+ "C8.a/Common/1/Conditions": {
+  "card": "345",
+  "removed": [
+   "severity"
+  ],
+  "added": [
+   "substitute"
+  ],
+  "card_says": "threat, promise, another→same; harm→same in practice; severity→retired"
+ },
+ "C8.a/Explore/1/Conditions": {
+  "card": "346",
+  "removed": [
+   "harm",
+   "severity"
+  ],
+  "added": [
+   "holy_day",
+   "movable"
+  ],
+  "card_says": "threat, promise, another→same; harm, severity→retired"
+ },
+ "CU-04/D07e/marriage": {
+  "card": "367",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "married",
+   "same",
+   "single",
+   "no_break",
+   "other"
+  ],
+  "card_says": "Ask again: the old agree/disagree answers never offered these choices."
+ },
+ "CU-04/D07g/birth": {
+  "card": "368",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/strike-abroad",
+  "card_says": "No mapping: a new question in a retired slot. Give it a new ID. Old answers stay with the old edition."
+ },
+ "CU-09/Repair/Insurance": {
+  "card": "388",
+  "removed": [
+   "first",
+   "fallback",
+   "none"
+  ],
+  "replaced_by": "NEW/employer-help",
+  "card_says": "Codes keep their meaning, but the question changed, so nothing converts."
+ },
+ "CU-10/D07b/main-ground": {
+  "card": "393",
+  "removed": [
+   "teaching"
+  ],
+  "added": [
+   "faith",
+   "dignity",
+   "other"
+  ],
+  "card_says": "position, unity, justice, citizenship, charity, none unchanged. teaching splits into faith and dignity and cannot be converted. New: other. Re-ask only teaching."
+ },
+ "O5.c/Common/1": {
+  "card": "402",
+  "removed": [
+   "required"
+  ],
+  "added": [
+   "decides"
+  ],
+  "card_says": "voluntary → nearest is voluntary; ask again; required → removed; unavailable → unavailable"
+ },
+ "O5.d/Common/1": {
+  "card": "Q331823",
+  "removed": [
+   "rehabilitation",
+   "prevention",
+   "accountability",
+   "denunciation",
+   "none"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "SO-02/Repair/FinalAct": {
+  "card": "416",
+  "removed": [
+   "neither"
+  ],
+  "added": [],
+  "card_says": "patient, clinician, both, other → unchanged. neither → ask again."
+ },
+ "SO-03/Clarify/1": {
+  "card": "419",
+  "removed": [
+   "military",
+   "none"
+  ],
+  "added": [
+   "draft",
+   "combat",
+   "spaces"
+  ],
+  "card_says": "religious, family, other keep their meanings. military → ask again (draft or combat). none → ask again; it contradicts the answer that opens this question."
+ },
+ "SO-07/Common/1": {
+  "card": "434",
+  "removed": [
+   "birth",
+   "identity",
+   "legal",
+   "safety",
+   "open"
+  ],
+  "added": [
+   "mens",
+   "womens",
+   "review",
+   "separate"
+  ],
+  "control": "checklist to single choice",
+  "card_says": "No old answer maps: a checklist of factors becomes one placement decision. Ask again."
+ },
+ "SO-07/Explore/1": {
+  "card": "435",
+  "removed": [
+   "birth",
+   "identity",
+   "legal",
+   "medical"
+  ],
+  "added": [
+   "birth_only",
+   "medical_limit",
+   "all_trans"
+  ],
+  "control": "checklist to single choice",
+  "card_says": "open and abolish keep their meanings. birth, identity, legal, medical and other could be combined, so ask again."
+ },
+ "SO-08/Common/1": {
+  "card": "436",
+  "removed": [
+   "other"
+  ],
+  "added": [],
+  "card_says": "milder → milder; same → same; harsher → harsher; other → removed; ask again"
+ },
+ "SO-08/Explore/1": {
+  "card": "437",
+  "removed": [
+   "milder",
+   "same",
+   "harsher",
+   "other"
+  ],
+  "replaced_by": "NEW/terror-review",
+  "card_says": ""
+ },
+ "SO-08/D07b/other-severity": {
+  "card": "439",
+  "removed": [
+   "milder",
+   "same",
+   "harsher"
+  ],
+  "replaced_by": "NEW/repaired-burglary",
+  "card_says": ""
+ },
+ "SO-08/D08/authority": {
+  "card": "440",
+  "removed": [
+   "some"
+  ],
+  "added": [
+   "serious_only"
+  ],
+  "card_says": "yes → new scenario; ask again; some → removed; no → new scenario; ask again"
+ },
+ "SO-12/Common/1": {
+  "card": "453",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "good",
+   "choice",
+   "wrong",
+   "other"
+  ],
+  "card_says": "Ask again: the old agree/disagree answers never offered these choices. The old statement described a whole society; this is one marriage."
+ },
+ "G1.a/Common/1": {
+  "card": "457",
+  "removed": [
+   "delegated",
+   "central",
+   "shared"
+  ],
+  "added": [
+   "local",
+   "floor",
+   "national"
+  ],
+  "card_says": "regional → regional. delegated, central and shared → ask again: each combined rules with running schools. other → ask again."
+ },
+ "G1.a/Explore/1": {
+  "card": "458",
+  "removed": [
+   "delegated",
+   "central",
+   "shared"
+  ],
+  "added": [
+   "local",
+   "floor",
+   "national"
+  ],
+  "card_says": "No old answer maps: the decision changed from rules plus operation to safety rules alone."
+ },
+ "G1.a/Repair/education-delivery": {
+  "card": "459",
+  "removed": [
+   "divided"
+  ],
+  "added": [],
+  "card_says": "local, regional, both, central, other → unchanged. divided → ask again."
+ },
+ "G1.a/D07b/state-decisions": {
+  "card": "460",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "state",
+   "state_mostly",
+   "national",
+   "other"
+  ],
+  "card_says": "Ask again: the old agree/disagree answers never offered these choices."
+ },
+ "G1.b.voice/Common/1": {
+  "card": "464",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "equal",
+   "weighted",
+   "none",
+   "other"
+  ],
+  "card_says": "Ask again: the old agree/disagree answers never offered these choices."
+ },
+ "G2.b/Common/1": {
+  "card": "470",
+  "removed": [
+   "neither"
+  ],
+  "added": [
+   "other"
+  ],
+  "card_says": "political, judicial, both → unchanged. neither → ask again (new code: other)."
+ },
+ "G2.b/Explore/1": {
+  "card": "471",
+  "removed": [
+   "neither"
+  ],
+  "added": [
+   "other"
+  ],
+  "card_says": "political, judicial, both → unchanged. neither → ask again (new code: other)."
+ },
+ "G3.a/Explore/1": {
+  "card": "474",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "entrenched",
+   "ordinary",
+   "no_rule",
+   "other"
+  ],
+  "card_says": "Ask again: the old agree/disagree answers never offered these choices."
+ },
+ "G5.a/D07i/regular": {
+  "card": "488",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "final",
+   "revisable",
+   "advisory",
+   "no_vote",
+   "other"
+  ],
+  "card_says": "The agree scale is replaced by named answers. Nothing converts."
+ },
+ "S1.b/Common/1": {
+  "card": "532",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "always",
+   "limits",
+   "no",
+   "other"
+  ],
+  "card_says": "sa, a -> always or limits (cannot tell which); d, sd -> no, or limits (cannot tell which); n -> nothing. Ask again."
+ },
+ "S1.b/Clarify/1": {
+  "card": "533",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "always",
+   "weak",
+   "harm_only",
+   "other"
+  ],
+  "card_says": "Old agree-scale answers cannot be mapped. Ask again."
+ },
+ "S1.c/Common/1": {
+  "card": "534",
+  "removed": [
+   "compulsory",
+   "coexist",
+   "voluntary"
+  ],
+  "added": [
+   "more",
+   "same",
+   "less",
+   "minimal"
+  ],
+  "card_says": "compulsory -> more or same (cannot tell which); coexist -> less or minimal (cannot tell which); voluntary -> moves to S1.c/D08/state = no; other -> other. Ask again."
+ },
+ "S1.d.labor/Common/1/Detail": {
+  "card": "Q9fe65e",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/military-draft",
+  "card_says": ""
+ },
+ "S1.f/Common/4/Duty": {
+  "card": "Q71acd6",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/clinic-tax",
+  "card_says": ""
+ },
+ "S1.f/Explore/1/Duty": {
+  "card": "Qd17ee0",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
+ "S1.f/Explore/2/Duty": {
+  "card": "Qb1c89d",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/until-then",
+  "card_says": ""
+ },
+ "S2.a/Common/1": {
+  "card": "568",
+  "removed": [
+   "threat",
+   "conduct"
+  ],
+  "added": [
+   "safety_only"
+  ],
+  "control": "checklist to single choice",
+  "card_says": "protect → protect; content → content; threat → not mapped; ask again; conduct → not mapped; ask again"
+ },
+ "S2.c/Common/1": {
+  "card": "572",
+  "removed": [
+   "safety",
+   "access",
+   "viewpoint",
+   "protected"
+  ],
+  "replaced_by": "NEW/fee-rally",
+  "card_says": ""
+ },
+ "S3.b/Common/1": {
+  "card": "582",
+  "removed": [
+   "suspicion",
+   "preventive"
+  ],
+  "added": [
+   "evidence",
+   "evidence_or_threat"
+  ],
+  "card_says": "prohibited → prohibited; suspicion → nearest is evidence; ask again; preventive → nearest is evidence_or_threat; ask again; unrestricted → unrestricted"
+ },
+ "S3.b/Clarify/1": {
+  "card": "585",
+  "removed": [
+   "suspicion",
+   "preventive"
+  ],
+  "added": [
+   "evidence",
+   "evidence_or_threat"
+  ],
+  "card_says": "prohibited → prohibited; suspicion → nearest is evidence; ask again; preventive → nearest is evidence_or_threat; ask again; unrestricted → unrestricted"
+ },
+ "S3.e/Common/2": {
+  "card": "598",
+  "removed": [
+   "favor",
+   "neutral",
+   "reject"
+  ],
+  "replaced_by": "NEW/home-search",
+  "card_says": ""
+ },
+ "S3.e/Repair/sanction-range": {
+  "card": "599",
+  "removed": [
+   "short_jail",
+   "six_months"
+  ],
+  "added": [
+   "jail_30_days",
+   "jail_six_months"
+  ],
+  "card_says": "none → none; warning → warning; noncustodial → noncustodial; short_jail → could be either new jail range; ask again; six_months → nearest is jail_six_months; ask again; longer_jail → longer_jail; other → other"
+ },
+ "S4.b/Common/1": {
+  "card": "604",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "sufficient",
+   "relevant",
+   "rejected"
+  ],
+  "card_says": "sd, d → nearest is rejected; ask again; n → not mapped; a, sa → could be relevant or sufficient; ask again"
+ },
+ "S5a.b/Common/1": {
+  "card": "610",
+  "removed": [
+   "tilted"
+  ],
+  "added": [
+   "edge",
+   "hard_to_beat"
+  ],
+  "card_says": "fair stays fair; closed stays closed; tilted splits into edge and hard_to_beat (ask again)."
+ },
+ "S5a.e/Explore/1": {
+  "card": "616",
+  "removed": [
+   "none"
+  ],
+  "added": [
+   "postpone",
+   "other"
+  ],
+  "card_says": "persuasion, privilege, monopoly keep their direction. Removed: the code `none` (step aside). New: postpone, other. Ask again."
+ },
+ "S5b.e/Clarify/1": {
+  "card": "633",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/unused-power",
+  "card_says": "Old slot retired; new slot ID. No old answer maps."
+ },
+ "S5b.f/Common/1/Conditions": {
+  "card": "Q46b154",
+  "removed": [
+   "error",
+   "law",
+   "bias",
+   "process",
+   "new",
+   "another"
+  ],
+  "replaced_by": "NEW/paid-leave",
+  "card_says": ""
+ },
+ "T8": {
+  "card": "660",
+  "removed": [
+   "original_route",
+   "alternate_route"
+  ],
+  "added": [
+   "same_rules",
+   "elsewhere",
+   "refuse"
+  ],
+  "card_says": "original_route → not mapped; new scenario; alternate_route → not mapped; new scenario"
+ },
+ "W2b.c/D07g/negotiation": {
+  "card": "692",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "replaced_by": "NEW/sovereignty-shield",
+  "card_says": "Old slot retired; new slot ID. No old answer maps."
+ },
+ "S1.b/P87/duty": {
+  "card": "694",
+  "removed": [
+   "consent",
+   "other"
+  ],
+  "added": [],
+  "card_says": "yes -> yes, none -> none for people who still see it; consent -> now an answer to NEW/duty-own-government; other -> removed. Ask again."
+ },
+ "W2b.c/P87/purposes": {
+  "card": "695",
+  "removed": [
+   "defense"
+  ],
+  "added": [
+   "us_only",
+   "allies"
+  ],
+  "card_says": "never, rare, broad, other keep their meaning; defense splits into us_only and allies. \"Should use\" becomes \"acceptable\" (ask again)."
+ },
+ "NEW/face-cameras": {
+  "card": "700",
+  "removed": [
+   "targeted"
+  ],
+  "added": [
+   "targeted_erase"
+  ],
+  "card_says": "yes → yes; erase → erase; targeted → nearest is targeted_erase; ask again; no → no"
+ },
+ "NEW/loan-program": {
+  "card": "701",
+  "removed": [
+   "explanation"
+  ],
+  "added": [
+   "reasons",
+   "ban_unexplained"
+  ],
+  "control": "single choice to checklist",
+  "card_says": "none → ask again; disclosure → ask again; review → ask again; explanation → ask again (split into reasons and ban_unexplained); other → ask again"
+ },
+ "NEW/duty-own-government": {
+  "card": "704",
+  "removed": [
+   "all",
+   "unjust",
+   "not-earned",
+   "impossible"
+  ],
+  "added": [
+   "yes",
+   "not_mine",
+   "none"
+  ],
+  "card_says": "all, unjust -> yes, or consent (cannot tell which); not-earned -> not_mine; impossible -> none; other -> other. Ask again."
+ },
+ "NEW/duty-abusive-government": {
+  "card": "705",
+  "removed": [
+   "protective"
+  ],
+  "added": [],
+  "card_says": "all -> all; protective -> removed (usually lost, but do not assume it); lost -> lost; none -> none; other -> other. Ask again."
+ }
+}

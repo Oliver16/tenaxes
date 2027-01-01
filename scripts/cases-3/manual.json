@@ -1,0 +1,880 @@
+{
+ "about": "What the approved cards state only in words, as data. Every entry names its card. The two headings are quoted from their cards; no other survey wording belongs here.",
+ "names": {
+  "572": "NEW/fee-rally",
+  "237": "NEW/ethnic-neighbor",
+  "76": "NEW/guaranteed-services",
+  "293": "NEW/american-claim",
+  "10": "NEW/public-run",
+  "11": "NEW/mixed-next",
+  "12": "NEW/farm-land",
+  "129": "NEW/inspection-fee",
+  "130": "NEW/cashier-pay",
+  "117": "NEW/surplus",
+  "155": "NEW/permit-pollution",
+  "388": "NEW/employer-help",
+  "368": "NEW/strike-abroad",
+  "437": "NEW/terror-review",
+  "439": "NEW/repaired-burglary",
+  "598": "NEW/home-search",
+  "633": "NEW/unused-power",
+  "692": "NEW/sovereignty-shield"
+ },
+ "acts_on": {"Qe5170e": {"slot": "EC-16/Common/1", "words": "I propose replacing row 108 with this and adding nothing"}},
+ "retires": {"Q3af410": {"slots": ["EN-01/Cases/1", "EN-01/Cases/2"], "words": "makes these two fixed-price cards redundant"}},
+ "split": {
+  "W-owners": {
+   "slots": [
+    "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "NEW/owners-customers", "EC-01/Common/4", "EC-01/Common/5",
+    "NEW/owners-common"
+   ],
+   "rows_begin": [
+    "Owners who don't work there", "The people who run them", "All the workers", "The customers", "The government",
+    "A community trust", "No one"
+   ],
+   "retire": ["EC-01/Common/1/Preference"],
+   "grid": "owners-ideal",
+   "words": "This replaces the cards for rows 1 to 6. Two rows are added: customer-owned, and held in common."
+  }
+ },
+ "cut": {"EN-02/Common/3/Conditions": {"card": "155", "words": "Question 157 loses its trigger; retire it."}},
+ "exclusive": {
+  "NEW/loan-program": {"codes": ["none"], "card": "701", "words": "Select all that apply (last choice clears the others)"},
+  "EC-18/Common/1": {"codes": ["open"], "card": "124", "words": "Never (choose this alone)"},
+  "NEW/guaranteed-services": {"codes": ["no_guarantee"], "card": "76", "words": "Select all that apply (last choice clears the others)"},
+  "NEW/public-run": {"codes": ["none"], "card": "10", "words": "'None' is exclusive."}
+ },
+ "apart": {
+  "EC-06/Common/1": {"codes": [["1", "2"]], "card": "42", "words": "Make codes 1 and 2 switch each other off"}
+ },
+ "gates": {
+  "G1.a/Explore/1": {
+   "card": "458",
+   "words": "Show it to everyone: today only people who picked two of the school answers see it.",
+   "under": [],
+   "when": null
+  },
+  "S1.b/Clarify/1": {
+   "card": "533",
+   "words": "Proposed: show it to everyone, not only to people who said there is a duty",
+   "under": [],
+   "when": null
+  },
+  "EC-10/Common/1/Detail": {
+   "card": "71",
+   "words": "Question 72 leaves the shared card and stands alone. (Show to everyone: plan, decision 12.)",
+   "under": [],
+   "when": null
+  },
+  "PH-03/D07/replacement-path": {"card": "216", "words": "Gate removed: shown to everyone in module chg-pace.", "under": [], "when": null},
+  "SO-11/Explore/1": {
+   "card": "452",
+   "words": "Show it to everyone: the people who disagree also have a view on causes.",
+   "under": [],
+   "when": null
+  },
+  "C8.a/Explore/1": {"card": "344", "words": "Show it to everyone.", "under": [], "when": null},
+  "G2.b/Explore/1": {"card": "471", "words": "Show it to everyone, or the comparison is lost.", "under": [], "when": null},
+  "G1.c/Clarify/1": {
+   "card": "466",
+   "words": "This question is shown only after lowest_capable; show it to everyone.",
+   "under": [],
+   "when": null
+  },
+  "S2.d/Explore/1": {"card": "577", "words": "Show it to everyone.", "under": [], "when": null},
+  "S1.a/D07k/limits": {
+   "card": "531",
+   "words": "Show only when S1.a/Common/1 is not \"denied\".",
+   "under": [],
+   "when": [[{"id": "S1.a/Common/1", "values": ["$unless", "denied"]}]]
+  },
+  "S1.c/Common/1": {
+   "card": "534",
+   "words": "Ask after S1.c/D08/state, and skip it when that answer is \"no\".",
+   "under": [],
+   "when": [[{"id": "S1.c/D08/state", "values": ["$unless", "no"]}]]
+  },
+  "NEW/duty-abusive-government": {
+   "card": "705",
+   "words": "Skip this question when S1.b/Common/1 = no: abuse cannot cancel a duty the person never believed in.",
+   "under": [],
+   "when": [[{"id": "S1.b/Common/1", "values": ["$unless", "no"]}]]
+  },
+  "EC-24/D07b/main-route": {
+   "card": "139",
+   "words": "Gate: skip if EC-24/Common/1 = none only.",
+   "under": [],
+   "when": [[{"id": "EC-24/Common/1", "values": ["$unless", "none"]}]]
+  },
+  "S1.b/P87/duty": {
+   "card": "694",
+   "words": "Show only after NEW/duty-own-government = \"not mine\".",
+   "under": ["NEW/duty-own-government"],
+   "when": [[{"id": "NEW/duty-own-government", "values": ["not_mine"]}]]
+  },
+  "S1.c/Clarify/1": {
+   "card": "535",
+   "words": "show this for the new \"less\" and \"only police, courts and defense\" answers.",
+   "under": ["S1.c/Common/1"],
+   "when": [[{"id": "S1.c/Common/1", "values": ["less", "minimal"]}]]
+  },
+  "S4.b/Common/1/Detail": {
+   "card": "605",
+   "words": "Gate: open it after \"enough\" or \"counts\" on the new S4.b/Common/1.",
+   "under": ["S4.b/Common/1"],
+   "when": [[{"id": "S4.b/Common/1", "values": ["sufficient", "relevant"]}]]
+  },
+  "EC-13/Clarify/1": {
+   "card": "88",
+   "words": "Follow-up 89 must open on the new code",
+   "under": ["EC-13/Common/1"],
+   "when": [[{"id": "EC-13/Common/1", "values": ["fraud_only", "harm", "prevent", "extensive"]}]]
+  },
+  "S1.f/Common/1/Conditions": {
+   "card": "564",
+   "words": "Show for \"a few basics\", \"a wide range\" and \"somewhere else\".",
+   "under": ["S1.f/Common/1"],
+   "when": [[{"id": "S1.f/Common/1", "values": ["exceptions", "broad", "different"]}]]
+  },
+  "S1.f/Clarify/1": {
+   "card": "560",
+   "words": "If the powers grid is gated on \"Nothing\", this follows only \"protecting people\".",
+   "under": ["S1.f/Common/4"],
+   "when": [[{"id": "S1.f/Common/1", "values": ["protection_only"]}, {"id": "S1.f/Common/4", "values": ["a", "sa"]}]]
+  },
+  "EC-01/Explore/1": {
+   "card": "9",
+   "words": "Gate: PH-04 = replace or EC-24/Common/1 = workers_state (today `deep` opens it too).",
+   "under": ["PH-04/Common/1", "PH-04/Common/2", "EC-24/Common/1"],
+   "when": [
+    [{"id": "PH-04/Common/1", "values": ["replace"]}],
+    [{"id": "PH-04/Common/2", "values": ["replace"]}],
+    [{"id": "EC-24/Common/1", "values": ["workers_state"]}]
+   ]
+  },
+  "EC-09/Clarify/2": {
+   "card": "64",
+   "words": "Gate: PH-04 = replace or EC-24/Common/1 = workers_state.",
+   "under": ["PH-04/Common/1", "PH-04/Common/2", "EC-24/Common/1"],
+   "when": [
+    [{"id": "PH-04/Common/1", "values": ["replace"]}],
+    [{"id": "PH-04/Common/2", "values": ["replace"]}],
+    [{"id": "EC-24/Common/1", "values": ["workers_state"]}]
+   ]
+  },
+  "EC-24/Clarify/1": {
+   "card": "138",
+   "words": "Gate: PH-04 = replace, and also open it after EC-24/Common/1 = workers_state.",
+   "under": ["EC-24/Common/1"],
+   "when": [
+    [{"id": "PH-04/Common/1", "values": ["replace"]}],
+    [{"id": "PH-04/Common/2", "values": ["replace"]}],
+    [{"id": "EC-24/Common/1", "values": ["workers_state"]}]
+   ]
+  },
+  "O5.c/Clarify/1": {
+   "card": "402",
+   "words": "The old code \"required\" goes away, and it also opens O5.c/Clarify/1, so change that gate.",
+   "under": ["O5.c/Common/1"],
+   "when": [[{"id": "O5.c/Common/1", "values": ["voluntary", "decides"]}]]
+  },
+  "NEW/mixed-next": {
+   "card": "11",
+   "words": "Show it only to people who pick a private, even or free-choice mix in EC-01/Common/6.",
+   "under": ["EC-01/Common/6"],
+   "when": [[{"id": "EC-01/Common/6", "values": ["investor", "working", "private_mix", "mixed", "open"]}]]
+  },
+  "NEW/leave-the-plan": {
+   "card": "Q21ad60",
+   "words": "Only people who choose agreements among producers and communities on row 61 see it",
+   "under": ["EC-08/Repair/main-endpoint-mechanism"],
+   "when": [[{"id": "EC-08/Repair/main-endpoint-mechanism", "values": ["association"]}]]
+  },
+  "NEW/until-then": {
+   "card": "Qb1c89d",
+   "words": "Only people who answer \"no government\" on row 536 see it.",
+   "under": ["S1.c/D08/state"],
+   "when": [[{"id": "S1.c/D08/state", "values": ["no"]}]]
+  },
+  "S3.a/Common/1/Detail": {
+   "card": "579",
+   "words": "It opens only for people who agreed with S3.a/Common/1",
+   "under": ["S3.a/Common/1"],
+   "when": [[{"id": "S3.a/Common/1", "values": ["a", "sa"]}]]
+  },
+  "NEW/terror-review": {
+   "card": "579",
+   "words": "show its partner behind the same gate.",
+   "under": ["S3.a/Common/1"],
+   "when": [[{"id": "S3.a/Common/1", "values": ["a", "sa"]}]]
+  },
+  "EC-16/D07g/transition": {
+   "card": "119",
+   "words": "Live rule kept (plan, decision 12): a replace answer now or in the long run, and a collective ownership goal. Listed in both modules; asked in whichever comes later.",
+   "under": [],
+   "when": [
+    [
+     {"id": "PH-04/Common/1", "values": ["replace"]},
+     {
+      "id": "EC-01/Common/1/Detail",
+      "values": ["worker_coop", "consumer_coop", "public", "community", "social_mix", "common"]
+     }
+    ],
+    [
+     {"id": "PH-04/Common/2", "values": ["replace"]},
+     {
+      "id": "EC-01/Common/1/Detail",
+      "values": ["worker_coop", "consumer_coop", "public", "community", "social_mix", "common"]
+     }
+    ]
+   ]
+  },
+  "EC-16/D07g/endpoint": {
+   "card": "120",
+   "words": "Live rule kept (plan, decision 12): a replace answer now or in the long run, and a collective ownership goal. Listed in both modules; asked in whichever comes later.",
+   "under": [],
+   "when": [
+    [
+     {"id": "PH-04/Common/1", "values": ["replace"]},
+     {
+      "id": "EC-01/Common/1/Detail",
+      "values": ["worker_coop", "consumer_coop", "public", "community", "social_mix", "common"]
+     }
+    ],
+    [
+     {"id": "PH-04/Common/2", "values": ["replace"]},
+     {
+      "id": "EC-01/Common/1/Detail",
+      "values": ["worker_coop", "consumer_coop", "public", "community", "social_mix", "common"]
+     }
+    ]
+   ]
+  },
+  "S1.f/Common/2": {
+   "card": "552",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Common/3": {
+   "card": "553",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Common/4": {
+   "card": "554",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Clarify/2": {
+   "card": "555",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Explore/1": {
+   "card": "556",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Explore/2": {
+   "card": "557",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Cases/1": {
+   "card": "558",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "S1.f/Cases/2": {
+   "card": "559",
+   "words": "Skip when S1.f/Common/1 = \"Nothing\": that person has already rejected every government power.",
+   "under": [],
+   "when": [[{"id": "S1.f/Common/1", "values": ["$unless", "no_functions"]}]]
+  },
+  "BE-09/Common/1": {
+   "card": "262",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "BE-09/Common/1/Preference": {
+   "card": "263",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "BE-09/Common/2": {
+   "card": "265",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "BE-09/Common/2/Preference": {
+   "card": "266",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "BE-09/Clarify/1": {
+   "card": "268",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "BE-09/Clarify/2": {
+   "card": "269",
+   "words": "Gate: skip for someone who wants all new permanent immigration stopped indefinitely (BE-07/Clarify/2 = b).",
+   "under": [],
+   "when": [[{"id": "BE-07/Clarify/2", "values": ["$unless", "b"]}]]
+  },
+  "G4a.a/Common/1/budget": {
+   "card": null,
+   "words": "Live rule, moved out of bank.ts code and into data.",
+   "under": ["G4a.a/Common/1", "G4a.a/D07e/authority"],
+   "when": [
+    [{"id": "G4a.a/Common/1", "values": ["subject"]}],
+    [
+     {"id": "G4a.a/D07e/authority", "values": ["a", "sa"]},
+     {"id": "G4a.a/Common/1", "values": ["$unless", "experts"]}
+    ]
+   ]
+  },
+  "G4a.a/Common/1/health": {
+   "card": null,
+   "words": "Live rule, moved out of bank.ts code and into data.",
+   "under": ["G4a.a/Common/1", "G4a.a/D07e/authority"],
+   "when": [
+    [{"id": "G4a.a/Common/1", "values": ["subject"]}],
+    [
+     {"id": "G4a.a/D07e/authority", "values": ["a", "sa"]},
+     {"id": "G4a.a/Common/1", "values": ["$unless", "experts"]}
+    ]
+   ]
+  },
+  "G4a.a/Common/1/education": {
+   "card": null,
+   "words": "Live rule, moved out of bank.ts code and into data.",
+   "under": ["G4a.a/Common/1", "G4a.a/D07e/authority"],
+   "when": [
+    [{"id": "G4a.a/Common/1", "values": ["subject"]}],
+    [
+     {"id": "G4a.a/D07e/authority", "values": ["a", "sa"]},
+     {"id": "G4a.a/Common/1", "values": ["$unless", "experts"]}
+    ]
+   ]
+  },
+  "G4a.a/Common/1/defense": {
+   "card": null,
+   "words": "Live rule, moved out of bank.ts code and into data.",
+   "under": ["G4a.a/Common/1", "G4a.a/D07e/authority"],
+   "when": [
+    [{"id": "G4a.a/Common/1", "values": ["subject"]}],
+    [
+     {"id": "G4a.a/D07e/authority", "values": ["a", "sa"]},
+     {"id": "G4a.a/Common/1", "values": ["$unless", "experts"]}
+    ]
+   ]
+  },
+  "G4a.a/Common/1/climate": {
+   "card": null,
+   "words": "Live rule, moved out of bank.ts code and into data.",
+   "under": ["G4a.a/Common/1", "G4a.a/D07e/authority"],
+   "when": [
+    [{"id": "G4a.a/Common/1", "values": ["subject"]}],
+    [
+     {"id": "G4a.a/D07e/authority", "values": ["a", "sa"]},
+     {"id": "G4a.a/Common/1", "values": ["$unless", "experts"]}
+    ]
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "id": "fee",
+   "rule": null,
+   "slots": ["NEW/fee-rally", "NEW/fee-handgun"],
+   "card": "572",
+   "words": "New slot, paired with the handgun version in the memo."
+  },
+  {
+   "id": "replace-government",
+   "rule": null,
+   "slots": ["S6.a/Common/2", "NEW/break-canceled-elections"],
+   "card": "Q668484",
+   "words": "as one tap on the same card as row 639"
+  },
+  {
+   "id": "sit-in",
+   "rule": null,
+   "slots": ["S6.b/Common/1", "NEW/sit-in-opposed-cause"],
+   "card": "Q0393a5",
+   "words": "as one tap on the same card as row 643"
+  },
+  {
+   "id": "fed-goals",
+   "rule": null,
+   "slots": ["EC-17.M/Common/1", "NEW/fed-jobs-first"],
+   "card": "Q582971",
+   "words": "It is the second half of a pair with card 123 (part 3) and must sit beside it."
+  },
+  {
+   "id": "goodwill",
+   "rule": null,
+   "slots": ["S1.e/Common/3", "S1.e/D07g/private-dependence"],
+   "card": "549",
+   "words": "Show it as a pair card with 545."
+  },
+  {
+   "id": "jail-review",
+   "rule": null,
+   "slots": ["S3.a/Common/1/Detail", "NEW/terror-review"],
+   "card": "437",
+   "words": "New slot, paired with S3.a/Common/1/Detail."
+  }
+ ],
+ "grids": [
+  {
+   "id": "child-care",
+   "after": "household-cost",
+   "rows": ["SO-04/Common/3", "SO-04/Common/3/Preference"],
+   "sameForAll": false,
+   "card": "422",
+   "words": "Both cards carry the same grid heading. \"Same for all\" is off, as on the other grids that ask \"allowed\" and \"I favor\" together."
+  }
+ ],
+ "modules": {
+  "ele-head": [
+   "S5b.b/Common/1", "S5b.c/Common/1", "S5b.c/D07k/monarch-review", "NEW/unused-power",
+   "S5b.d.appointments/Common/1", "S5b.d.policy/Common/1"
+  ],
+  "civ-protest": [
+   "S2.c/Repair/access-response", "S2.c/Repair/traffic-response", "S2.c/D07b/viewpoint", "N6", "P10b", "P10a", "T8",
+   "NEW/fee-rally", "NEW/fee-handgun"
+  ],
+  "chg-gov": ["PH-05/Common/1", "PH-05/Common/2", "PH-06/Clarify/1", "S5a.e/Common/1"],
+  "chg-old": [
+   "CU-01/Common/1", "CU-01/Explore/1", "CU-01/D07b/main-reason", "CU-01/D07h/presumption", "PH-06/Common/1",
+   "PH-08/Common/2", "CU-02/Common/1", "CU-02/D07b/places"
+  ],
+  "chg-inst": [
+   "PH-07/Common/1", "PH-07/Common/2", "PH-07/Repair/family", "PH-07/Repair/religion",
+   "PH-07/Repair/local-community", "PH-07/D07k/continuity", "PH-08/Common/1"
+  ],
+  "chg-pace": [
+   "PH-03/Common/1", "PH-03/Common/2", "PH-03/Cases/2", "PH-03/Cases/1", "PH-03/Clarify/1", "PH-03/D07g/continuity",
+   "PH-03/D07/replacement-path"
+  ],
+  "chg-break": ["S6.a/Common/1", "S6.a/Common/2", "NEW/break-canceled-elections", "S6.a/Common/3", "S6.a/Repair/preferred-route"],
+  "chg-means": ["S6.b/Common/1", "NEW/sit-in-opposed-cause", "S6.b/Common/2", "S6.b/Repair/lawful", "S6.c/Common/1"],
+  "law-police": [
+   "S3.b/Common/1", "S3.b/Clarify/1", "NEW/home-search", "S3.b/Cases/2", "S3.b/Cases/1", "S3.a/Common/1",
+   "S3.a/Common/2", "S3.a/Common/3", "T5", "NEW/face-cameras"
+  ],
+  "sta-free": [
+   "S1.e/Common/1", "S1.e/Common/2", "S1.e/Common/3", "S1.e/D07g/private-dependence", "S5b.f/D07k/challenge",
+   "S1.e/D07i/public-duty", "NEW/tenant-lawyer"
+  ],
+  "int-kill": [
+   "W2b.a/Common/1", "W2b.a/Cases/2", "W2b.a/Cases/1", "W2b.b/Common/1", "W2b.b/Repair/after-refusal-with-partners",
+   "W2b.c/Common/2", "NEW/sovereignty-shield"
+  ],
+  "int-start": [
+   "W2b.a/Common/2", "W2b.c/Common/1", "W2b.c/D07/nonmilitary-first", "W2b.c/D07e/threshold", "W2b.c/P87/purposes",
+   "NEW/shipping-lane"
+  ],
+  "tax-service": [
+   "NEW/guaranteed-services", "EC-11/D07b/main-guarantor", "EC-11/Common/2", "EC-11/Common/3", "EC-11/Clarify/1",
+   "EC-11/D08b/health", "EC-11/D08b/school", "NEW/school-voucher", "T12", "NEW/clinic-tax"
+  ],
+  "tax-who": ["NEW/tax-base", "EC-16/D07b/main-tax", "EC-16/Repair/estate-tax", "EC-16/Repair/consumption-tax", "NEW/top-tax"],
+  "tax-budget": ["EC-17.F/Common/1", "EC-17.F/Common/2", "NEW/surplus", "EC-17.M/Common/1", "NEW/fed-jobs-first"],
+  "tax-gap": [
+   "EC-10/Common/1", "EC-10/Clarify/1", "EC-10/Common/1/Detail", "EC-10/Common/2", "EC-10/Common/3",
+   "EC-10/D07b/main-aim", "EC-10/D07g/priority", "PH-07/D07/unity-reason", "T3"
+  ],
+  "tax-income": [
+   "EC-09/Common/1", "EC-09/Clarify/1", "EC-09/Repair/need-endpoint-scope", "EC-09/D07b/main-basis",
+   "NEW/equal-start"
+  ],
+  "mkt-rules": [
+   "EC-13/Common/1", "NEW/inspection-fee", "EC-13/D07g/proprietors", "EC-14/Common/1", "EC-25/Common/1",
+   "NEW/last-store", "T1", "NEW/loan-program"
+  ],
+  "mkt-class": [
+   "EC-22/Common/1", "EC-20/Common/1", "EC-26/Common/1", "EC-10/D07e/strike", "EN-12/Repair/hiring-ai-research",
+   "EN-12/Repair/hiring-ai-trials", "EN-12/D07/hiring-ai-routine"
+  ],
+  "mkt-union": ["EC-19/Common/1", "EC-19/Common/2", "EC-19/D07h/industry-agreements", "NEW/union-dues", "NEW/cashier-pay"],
+  "fam-parent": ["SO-05/Common/1", "SO-05/Clarify/1", "SO-05/D07b/sex-decides-role", "CU-04/Clarify/1", "NEW/paid-leave"],
+  "fam-hire": [
+   "SO-04/Common/1", "SO-04/Cases/2", "SO-04/Cases/1", "SO-04/Common/1/Preference", "SO-04/Explore/1",
+   "NEW/governor-women"
+  ],
+  "fam-custom": ["SO-12/Common/1", "SO-11/Explore/1", "SO-12/Common/2", "SO-12/D07i/custom", "SO-12/D07j/action"],
+  "env-cost": ["EN-01/Common/1", "EN-01/Explore/1", "EN-01/D07/general-cost", "EN-06/Common/1"],
+  "pol-tech": [
+   "EN-12/Common/1", "EN-12/Common/2", "NEW/nuclear-subsidy", "EN-12/D07j/phaseout", "NEW/coal-and-gas",
+   "EN-12/Repair/sunlight-reflection-research", "EN-12/Repair/sunlight-reflection-trials",
+   "EN-12/D07/sunlight-reflection-use"
+  ],
+  "pol-law": [
+   "EN-02/Common/2", "EN-02/Common/2/Preference", "NEW/permit-pollution", "EN-02/Common/3/Preference",
+   "EN-02/D07/tradable-permits"
+  ],
+  "pol-tool": [
+   "EN-02/Common/1", "NEW/who-pays-cleanup", "EN-02/Explore/1", "EN-02/Explore/2", "EN-02/D07/main-instrument",
+   "S1.f/Repair/environment-tax", "S1.f/Repair/environment-provision", "S1.f/Repair/environment-regulation"
+  ],
+  "own-who": [
+   "EC-01/Common/1", "EC-01/Common/2", "EC-01/Common/3", "NEW/owners-customers", "EC-01/Common/4", "EC-01/Common/5",
+   "NEW/owners-common", "NEW/public-run", "EC-01/D08b/public", "EC-01/D08b/coop"
+  ],
+  "own-land": [
+   "EC-06/Common/1", "EC-06/07/rent", "EC-06/Common/2", "NEW/farm-land", "EC-06/D07b/main-title",
+   "EC-06/D07b/equal-resource-claim", "EC-06/D07e/exclusive", "EC-06/D08b/value"
+  ],
+  "own-invest": [
+   "EC-03/Common/1", "EC-03/Common/2", "EC-03/Common/3", "EC-03/Common/4", "EC-03/D07b/main-finance",
+   "EC-03/D07e/communes", "NEW/lending-at-cost"
+  ],
+  "own-run": [
+   "EC-02/Common/1", "EC-02/Cases/1", "EC-02/Cases/2", "EC-02/D07b/main-control", "NEW/workers-on-board",
+   "EC-02/D08b/title"
+  ],
+  "sta-body": [
+   "S1.d.body/Common/1", "S1.d.body/D07b/principle", "S1.d.labor/Common/1", "NEW/military-draft",
+   "S1.d.labor/D07j/control", "T6"
+  ],
+  "sta-need": ["S1.c/D08/state", "S1.c/Common/1", "EC-11/D07c/private-courts", "EC-11/D07c/private-police"],
+  "sta-duty": ["S1.b/Common/1", "S1.b/Clarify/1", "NEW/duty-own-government", "NEW/duty-abusive-government"],
+  "nat-loyal": [
+   "BE-05/Common/1", "BE-05/D07b/main-loyalty", "C8.a/Common/1", "C8.a/Explore/1", "C8.a/D07b/nation-first",
+   "NEW/strike-abroad"
+  ],
+  "nat-citizen": ["BE-12/Common/1", "BE-12/Clarify/1", "BE-12/Clarify/2", "BE-12/D07g/return"],
+  "nat-belong": [
+   "BE-13/Common/1", "BE-13/Common/2", "BE-13/Common/3", "BE-13/Common/4", "BE-13/Repair/Relevance-5",
+   "BE-13/Repair/Relevance-6", "NEW/american-claim", "BE-17/D08b/membership"
+  ],
+  "com-ties": [
+   "BE-01/Common/1", "BE-01/Common/2", "NEW/ethnic-neighbor", "BE-01/D07h/unchosen", "BE-01/D08/identity",
+   "BE-01/P87/sustain"
+  ],
+  "com-stand": ["CU-08/Common/1", "CU-08/Repair/Origin", "NEW/flat-company", "CU-11/Common/1"],
+  "com-poor": [
+   "CU-10/Common/1", "CU-10/Clarify/1", "CU-10/Repair/PrivateDuty", "CU-10/D07b/main-ground", "CU-09/Repair/Family",
+   "CU-09/Repair/Charity", "CU-09/Repair/Government", "CU-09/Repair/Savings", "NEW/employer-help",
+   "CU-09/D07b/subsidiarity"
+  ],
+  "law-goal": [
+   "O5.d/Explore/1", "O5.d/Repair/prevention", "O5.d/Repair/accountability", "O5.d/Repair/denunciation",
+   "NEW/repaired-burglary"
+  ],
+  "law-order": ["S3.e/Common/1", "S3.e/Repair/sanction-range"],
+  "civ-group": [
+   "S2.b/Common/1", "S2.d/Common/1", "S2.d/Explore/1", "N2", "P4b", "P4a", "NEW/unpopular-groups-pair/a",
+   "NEW/unpopular-groups-pair/b"
+  ],
+  "civ-gun": ["SO-09/Common/1", "SO-09/Clarify/1", "NEW/ar15"],
+  "ele-compete": [
+   "S5a.a/Common/1", "S5a.b/Common/1", "S5a.d/Common/1", "S5a.d/D07b/one-party", "NEW/results-or-elections",
+   "NEW/districts-pair/a", "NEW/districts-pair/b", "NEW/who-draws-districts"
+  ],
+  "ele-hand": ["S5a.c/Common/1", "G7.a/Common/1", "N3", "P8a", "P8b", "NEW/court-ruling-pair/a", "NEW/court-ruling-pair/b"],
+  "eth-court": [
+   "C3a.b/Common/1", "C3b.a/Common/1", "C3b.a/Common/2", "NEW/religious-council", "C3b.b/Common/1",
+   "C3b.b/Common/2", "C4a.c/Common/1", "C4a.c/Clarify/1"
+  ],
+  "eth-christ": [
+   "C3a.d/Common/1", "C3a.c/Explore/1", "C3a.c/D07e/christian", "NEW/holiday-display-pair/a",
+   "NEW/holiday-display-pair/b"
+  ],
+  "mig-long": [
+   "BE-11/Common/1", "BE-11/Common/2", "BE-11/Clarify/1", "BE-11/Repair/PermanentResidence",
+   "BE-11/D07b/without-status", "NEW/recent-crossing"
+  ],
+  "lim-school": ["G1.a/Common/1", "G1.a/Repair/education-delivery"],
+  "lim-const": [
+   "G2.a/Common/1", "G2.b/Common/1", "G2.b/Explore/1", "G3.a/Common/1", "G3.a/Common/2", "G3.a/Explore/1",
+   "CU-07.N/Common/1"
+  ],
+  "lim-local": ["G1.c/Common/1", "G1.c/Clarify/1", "G1.c/D07b/spillover", "G1.c/D07e/hierarchy", "G1.a/D07b/more-local", "T10"],
+  "lim-state": [
+   "G1.b.powers/Common/1", "G1.b.powers/07/reserved", "G1.a/Explore/1", "G1.a/D07b/state-decisions",
+   "G1.b.voice/Common/1", "N4", "P1b", "P1a"
+  ]
+ },
+ "after": {
+  "mig-count": {
+   "add": ["mig-number"],
+   "card": "268",
+   "words": "That needs the \"what should count\" module to come after the \"how many\" module."
+  }
+ },
+ "carry": {
+  "568": {
+   "codes": {"protect": "protect", "content": "content"},
+   "words": "protect → protect; content → content; threat → not mapped; ask again; conduct → not mapped; ask again",
+   "single": true
+  },
+  "457": {
+   "codes": {"regional": "regional"},
+   "words": "regional → regional. delegated, central and shared → ask again. other → ask again."
+  },
+  "608": {
+   "codes": {"nominal": "nominal", "monopoly": "monopoly", "other": "other"},
+   "words": "Kept: open, nominal, monopoly, other. `open` is narrower, so re-ask everyone who chose it."
+  },
+  "88": {
+   "codes": {"none": "none", "fraud_only": "fraud_only", "harm": "harm", "other": "other"},
+   "words": "none, fraud_only, harm→same; extensive→ask again; other→other"
+  },
+  "199": {
+   "codes": {"opposed": "opposed", "preferred": "preferred"},
+   "words": "opposed → opposed; permitted → ask again; preferred → preferred; required → ask again"
+  },
+  "200": {
+   "codes": {"opposed": "opposed", "preferred": "preferred"},
+   "words": "opposed → opposed; permitted → ask again; preferred → preferred; required → ask again"
+  },
+  "203": {
+   "codes": {"opposed": "opposed", "preferred": "preferred"},
+   "words": "opposed → opposed; permitted → ask again; preferred → preferred; required → ask again"
+  },
+  "195": {
+   "codes": {"support": "support", "other": "other"},
+   "words": "oppose → ask again; permit → ask again; support → support; other → other"
+  },
+  "196": {
+   "codes": {"support": "support", "other": "other"},
+   "words": "oppose → ask again; permit → ask again; support → support; other → other"
+  },
+  "700": {
+   "codes": {"yes": "yes", "erase": "erase", "no": "no"},
+   "words": "yes → yes; erase → erase; targeted → ask again; no → no"
+  },
+  "16": {
+   "codes": {
+    "investors": "investors",
+    "workers": "workers",
+    "public": "public",
+    "working": "working",
+    "community": "community",
+    "management": "management",
+    "other": "other"
+   },
+   "words": "Ask again only people whose saved answer includes 'varies', because that label was unclear"
+  },
+  "23": {
+   "codes": {"opposed": "opposed", "steered": "steered", "permitted": "permitted", "required": "required", "other": "other"},
+   "words": "each code maps to itself, but 'preferred' now has a clear meaning it lacked"
+  },
+  "24": {
+   "codes": {
+    "opposed": "opposed",
+    "permitted": "permitted",
+    "preferred": "preferred",
+    "required": "required",
+    "other": "other"
+   },
+   "words": "opposed → opposed; permitted → permitted; preferred → preferred; required → required; other → other"
+  },
+  "19": {
+   "codes": {
+    "investors": "investors",
+    "workers": "workers",
+    "public": "public",
+    "community": "community",
+    "management": "management",
+    "another": "another"
+   },
+   "words": "each code maps to itself"
+  },
+  "20": {
+   "codes": {
+    "investors": "investors",
+    "workers": "workers",
+    "public": "public",
+    "community": "community",
+    "management": "management",
+    "another": "another"
+   },
+   "words": "each code maps to itself"
+  },
+  "134": {
+   "codes": {"normal": "normal", "alternative": "alternative", "open": "open", "other": "other"},
+   "words": "normal→normal; alternative→alternative; end→ask again; open→open; other→other"
+  },
+  "215": {"codes": {"trial": "trial", "accept": "accept"}, "words": "Kept: trial, accept. New: no_rule."},
+  "218": {"codes": {"keep": "keep", "deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is."},
+  "219": {"codes": {"keep": "keep", "deep": "deep", "replace": "replace"}, "words": "Kept: keep, deep, replace. New: as_is."},
+  "223": {
+   "codes": {"build": "build", "recover": "recover", "restore": "restore"},
+   "words": "Kept: build, recover, restore. New: new."
+  },
+  "224": {
+   "codes": {"build": "build", "recover": "recover", "restore": "restore"},
+   "words": "Kept: build, recover, restore. New: new."
+  },
+  "225": {
+   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
+   "words": "Kept: unchanged, reform, replace. New: mixed."
+  },
+  "226": {
+   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
+   "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
+  },
+  "227": {
+   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
+   "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
+  },
+  "228": {
+   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
+   "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
+  },
+  "229": {
+   "codes": {"unchanged": "unchanged", "reform": "reform", "replace": "replace"},
+   "words": "unchanged, reform, replace keep their meaning; `other` changes (ask those people again)"
+  },
+  "301": {
+   "codes": {"accommodation": "accommodation", "separation": "separation", "none": "none"},
+   "words": "accommodation, separation, none→same meaning; assimilation and integration→ask again"
+  },
+  "302": {
+   "codes": {"accommodation": "accommodation", "separation": "separation", "none": "none"},
+   "words": "accommodation, separation, none→same meaning; assimilation and integration→ask again"
+  },
+  "303": {
+   "codes": {"encourage": "encourage", "school": "school", "citizenship": "citizenship", "none": "none"},
+   "words": "encourage, school, citizenship, none→same; ban→ask again"
+  },
+  "319": {"codes": {"none": "none"}, "words": "Re-ask only people who chose ceremonial or privilege"},
+  "443": {
+   "codes": {"prohibited": "prohibited", "exceptions": "exceptions", "licensed": "licensed", "other": "other"},
+   "words": "permitted → could be check_only or permitted; ask again; the others map to themselves"
+  },
+  "610": {
+   "codes": {"fair": "fair", "closed": "closed"},
+   "words": "fair stays fair; closed stays closed; tilted splits into edge and hard_to_beat (ask again)."
+  },
+  "106": {
+   "codes": {"public": "public", "prices": "prices", "other": "other", "none": "none"},
+   "words": "public, prices, other, none→same; split, entry→retired"
+  },
+  "128": {"codes": {"state": "state", "party": "party"}, "words": "state, party→same; autonomous→ask again"},
+  "142": {
+   "codes": {"classless": "classless", "change": "change", "other": "other"},
+   "words": "classless, change, other→same; retain→ask again"
+  },
+  "148": {
+   "codes": {
+    "income": "income",
+    "effect": "effect",
+    "distribution": "distribution",
+    "alternatives": "alternatives",
+    "another": "another"
+   },
+   "words": "each code maps to itself"
+  },
+  "356": {
+   "codes": {"knowledge": "knowledge", "freedom": "freedom", "loyalty": "loyalty", "unity": "unity", "none": "none"},
+   "words": "Kept: knowledge, freedom, loyalty, unity, none. New: other."
+  },
+  "393": {
+   "codes": {
+    "position": "position",
+    "unity": "unity",
+    "justice": "justice",
+    "citizenship": "citizenship",
+    "charity": "charity",
+    "none": "none"
+   },
+   "words": "position, unity, justice, citizenship, charity, none unchanged. Re-ask only teaching."
+  },
+  "296": {
+   "codes": {"none": "none", "encourage": "encourage"},
+   "words": "none, encourage→same; protect→ask again (splits in two)"
+  },
+  "297": {
+   "codes": {"encourage": "encourage", "official": "official", "other": "other"},
+   "words": "encourage, official, other→same; none and protect→ask again"
+  },
+  "345": {
+   "codes": {"threat": "threat", "promise": "promise", "another": "another", "harm": "harm"},
+   "words": "threat, promise, another→same; harm→same in practice; severity→retired"
+  },
+  "346": {
+   "codes": {"threat": "threat", "promise": "promise", "another": "another"},
+   "words": "threat, promise, another→same; harm, severity→retired"
+  },
+  "419": {
+   "codes": {"religious": "religious", "family": "family", "other": "other"},
+   "words": "religious, family, other keep their meanings. military → ask again. none → ask again"
+  },
+  "483": {
+   "codes": {"independent": "independent", "joint": "joint"},
+   "words": "independent, joint, approval, other unchanged. Re-ask people who chose approval or other."
+  },
+  "497": {
+   "codes": {"binding": "binding", "limited": "limited"},
+   "words": "binding, limited, other unchanged. Re-ask people who chose compromise or other."
+  },
+  "402": {
+   "codes": {"unavailable": "unavailable"},
+   "words": "voluntary → ask again; required → removed; unavailable → unavailable"
+  },
+  "404": {
+   "codes": {"voluntary": "voluntary", "required": "required"},
+   "words": "voluntary → voluntary; required → required; unavailable → ask again"
+  },
+  "436": {
+   "codes": {"milder": "milder", "same": "same", "harsher": "harsher"},
+   "words": "milder → milder; same → same; harsher → harsher; other → removed; ask again"
+  },
+  "582": {
+   "codes": {"prohibited": "prohibited", "unrestricted": "unrestricted"},
+   "words": "prohibited → prohibited; unrestricted → unrestricted; suspicion, preventive → ask again"
+  },
+  "585": {
+   "codes": {"prohibited": "prohibited", "unrestricted": "unrestricted"},
+   "words": "prohibited → prohibited; unrestricted → unrestricted; suspicion, preventive → ask again"
+  },
+  "599": {
+   "codes": {
+    "none": "none",
+    "warning": "warning",
+    "noncustodial": "noncustodial",
+    "longer_jail": "longer_jail",
+    "other": "other"
+   },
+   "words": "short_jail, six_months → ask again; the others map to themselves"
+  },
+  "609": {
+   "codes": {"yes": "yes", "nominal": "nominal", "no": "no", "nonparty": "nonparty", "none": "none"},
+   "words": "Kept: yes, nominal, no, nonparty, none. New: other."
+  },
+  "Qe5170e": {
+   "codes": {"2": "flat", "3": "fall", "4": "other", "5": "none"},
+   "words": "Old answers map cleanly except \"rise\", which has to be asked again"
+  }
+ },
+ "headings": {
+  "lim-school": {
+   "card": "457",
+   "lead": "Public schools: who decides and who runs them",
+   "words": "Rename the card \"State and federal responsibilities\" to \"Public schools: who decides and who runs them\"."
+  },
+  "fam-child": {
+   "card": "370",
+   "lead": "Parents, schools and doctors: who decides for a child",
+   "words": "Rename the card \"Children: when parents disagree\" [...] to \"Parents, schools and doctors: who decides for a child\"."
+  }
+ }
+}
