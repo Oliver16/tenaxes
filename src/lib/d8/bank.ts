@@ -3,8 +3,7 @@ import additions from '../../../d8_runtime/cases-2-additions.json'
 import extensionsJson from '../../../d8_runtime/cases-2-option-extensions.json'
 import retirements from '../../../d8_runtime/cases-2-retired.json'
 import moduleData from './cases-2-order.json'
-import bank3 from '../../../d8_runtime/cases-3-bank.json'
-import order3 from './cases-3-order.json'
+import { isLoaded, once, survey } from './cases-3'
 import { editionOf, isEdition, validOrder } from './edition'
 import type { Edition } from './editions'
 
@@ -22,7 +21,7 @@ export type Question = {
   /** Pairs of answers that switch each other off. */
   apart?: string[][]
 }
-type RoutedQuestion = Question & {
+export type RoutedQuestion = Question & {
   when?: { id: string; values: string[] }[][]
   states?: Record<string, string | null>
   endorsedFrom?: Record<string, string>
@@ -110,12 +109,14 @@ type Bank = {
   children: Record<string, string[]>
   parents: Map<string, string[]>
 }
-const cases3BySlot = bank3.questions as unknown as Record<string, RoutedQuestion>
-export const cases3Bank: Record<string, Question> = cases3BySlot
+const cases3 = once((): Bank => {
+  const { questions, roots, children } = survey().bank
+  return { questions, roots: new Set(roots), children, parents: openedBy(children) }
+})
 const banks: Record<Edition['bank'], Bank> = {
   original: { questions: bySlot, roots: new Set([...roots, ...pilots]), children, parents },
   'cases-2': { questions: cases2BySlot, roots: cases2Roots, children, parents },
-  'cases-3': { questions: cases3BySlot, roots: new Set(bank3.roots), children: bank3.children, parents: openedBy(bank3.children) },
+  get 'cases-3'() { return cases3() },
 }
 function openedBy(children: Record<string, string[]>) {
   const found = new Map<string, string[]>()
@@ -130,9 +131,13 @@ type Layout = {
   additionsAtEnd: Record<string, string[]>
   inlineSlots: Record<string, string[]>
 }
+const layout3 = once((): Layout => {
+  const { modules, orders } = survey().order
+  return { modules: new Map(modules.map(m => [m.id, m])), orders, additionsAtEnd: {}, inlineSlots: {} }
+})
 const layouts: Record<NonNullable<Edition['layout']>, Layout> = {
   'cases-2': { modules: new Map(moduleData.modules.map(m => [m.id, m])), orders: moduleData.orders, additionsAtEnd, inlineSlots },
-  'cases-3': { modules: new Map(order3.modules.map(m => [m.id, m])), orders: order3.orders, additionsAtEnd: {}, inlineSlots: {} },
+  get 'cases-3'() { return layout3() },
 }
 
 function valid(q: Question, v: unknown): v is Answer {
@@ -157,7 +162,7 @@ export function ticked(q: Question, before: string[], code: string): string[] {
 }
 
 export function validateAnswers(value: unknown, edition?: string): value is Answers {
-  if (!isEdition(edition)) return false
+  if (!isEdition(edition) || !isLoaded(edition)) return false
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
   const proto = Object.getPrototypeOf(value)
   if (proto !== Object.prototype && proto !== null) return false

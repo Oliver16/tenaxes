@@ -9,6 +9,7 @@ import { choicesFor, route, ticked, type Answer, type Answers, type Route } from
 import { GENOME_MAP, genomeMap, ladder, surveyChoices, whereIs } from './genome-map'
 import './survey.css'
 import { editsForEdition, questionsForEdition, surveyQuestions } from '@/lib/d8/survey-questions'
+import { loadOpenEditions } from '@/lib/d8/cases-3'
 import { plain } from '@/lib/d8/labels'
 import { newest, drawOrder, editionOf, isModular } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
@@ -421,9 +422,12 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     let live = true
     setPhase('loading')
     setDeviceCopy(optedIn(owner))
-    const local = readDeviceCopy(owner)
-    setLocalDraft(local)
-    readDraft(owner).then(server => {
+    let local: Draft | null = null
+    loadOpenEditions().then(() => {
+      if (!live) return null
+      setLocalDraft(local = readDeviceCopy(owner))
+      return readDraft(owner)
+    }).then(server => {
       if (!live) return
       if (!server) { setPhase('missing'); return }
       const { draft, found, missing } = readBackups(owner, server)

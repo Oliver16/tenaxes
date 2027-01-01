@@ -1,4 +1,5 @@
-import { cases3Bank, order } from '@/lib/d8/bank'
+import { order } from '@/lib/d8/bank'
+import { once, survey } from '@/lib/d8/cases-3'
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import { applicationTopics } from './application-readings'
@@ -68,11 +69,12 @@ function withNotes(base: Record<string, Topic>, noteTopics: Record<string, strin
   }
   return moved
 }
+const topics3 = once(() => withNotes(topicsFrom(readingsFor('cases-3'), Object.keys(readingsFor('cases-3').slots)),
+  Object.fromEntries(Object.entries(applicationTopics).filter(([slot]) => slot in survey().bank.questions))))
 const topicSets: Record<Edition['readings'], Record<string, Topic>> = {
   original: topics,
   'cases-2': withNotes(topics, applicationTopics),
-  'cases-3': withNotes(topicsFrom(readingsFor('cases-3'), Object.keys(readingsFor('cases-3').slots)),
-    Object.fromEntries(Object.entries(applicationTopics).filter(([slot]) => slot in cases3Bank))),
+  get 'cases-3'() { return topics3() },
 }
 
 export const topicsForEdition = (edition?: string) => topicSets[editionOf(edition).readings]

@@ -11,7 +11,10 @@ process.env[SWITCH] = 'cases-3'
 process.env.D8_MODE = 'live'
 const load = async path => { const m = await import(path); return m.default && Object.keys(m).filter(k => k !== 'module.exports').length === 1 ? m.default : m }
 const { newest, isOpen, hasUpdate, carryFrom, originOf } = await load('./edition.ts')
-const { route, validateAnswers, cases3Bank, cases2Bank, questions, ticked } = await load('./bank.ts')
+const { route, validateAnswers, cases2Bank, questions, ticked } = await load('./bank.ts')
+const { questions: cases3Bank } = (await load('./cases-3-survey.ts')).bank
+const { editEffect, parseClosed, same, settle } = await load('./closed.ts')
+const { choicesFor } = await load('./bank.ts')
 const { prepareUpdate } = await load('./patch.ts')
 const { parseWrite } = await load('./server.ts')
 const { surveyScreens } = await load('../../app/d8/survey-path.ts')
@@ -139,4 +142,68 @@ test('bold option names are drawn on the card and read plainly everywhere else',
   assert.equal(withPlainLabels(questions), questions)
   const { C } = buildGenome({ [slot]: 'gas' }, {}, cases3Bank, 'cases-3')
   assert.equal(C.questions[slot].options.gas, 'Replace it with a natural gas plant. The cheapest choice, with the lowest rates. About half the carbon. A few dozen jobs.')
+})
+
+/** A complete cases-3 path, with `start` fixed. */
+function complete(seed, orderIndex, start = {}) {
+  let n = seed, answers = start
+  const random = max => ((n = (n * 1103515245 + 12345) % 2147483648) >> 8) % max
+  for (;;) {
+    const r = route(answers, 'cases-3', orderIndex)
+    if (!r.remaining.length) return r.used
+    const slot = r.remaining[0], codes = choicesFor(slot, r.used, 'cases-3'), code = codes[random(codes.length)]
+    answers = { ...answers, [slot]: cases3Bank[slot].multi ? [code] : code }
+  }
+}
+
+test('a draft keeps the follow-ups an edit closes and gives them back unchanged, at every kind of cases-3 gate', () => {
+  // [answers that open it, the edit, a follow-up it closes]
+  const named = [
+    [{ 'S1.f/Common/1': 'broad' }, { 'S1.f/Common/1': 'no_functions' }, 'S1.f/Common/2'], // skipped after one answer
+    [{ 'BE-07/Common/1': 'c', 'BE-07/Clarify/1': 'halt', 'BE-07/Clarify/2': 'a' }, { 'BE-07/Clarify/2': 'b' }, 'BE-09/Common/1'], // skipped after an answer in an earlier module
+    [{ 'S1.c/D08/state': 'no' }, { 'S1.c/D08/state': 'yes' }, 'NEW/until-then'], // shown after one answer
+    [{ 'PH-04/Common/1': 'replace', 'PH-04/Common/2': 'deep', 'EC-01/Common/1/Detail': 'public' }, { 'PH-04/Common/1': 'deep' }, 'EC-16/D07g/transition'], // two conditions, asked in the later of two modules
+    [{ 'G4a.a/Common/1': 'subject' }, { 'G4a.a/Common/1': 'experts' }, 'G4a.a/Common/1/health'], // a rule the older editions keep in code
+  ]
+  for (const [n, [start, edit, child]] of named.entries()) for (const orderIndex of [3, 90]) {
+    for (const [slot, code] of Object.entries({ ...start, ...edit })) assert.ok(cases3Bank[slot].ids.includes(code), slot + '=' + code)
+    const used = complete(n + 11, orderIndex, start), [gate] = Object.keys(edit)
+    assert.ok(child in used, child)
+    const go = (before, next, closed) => settle({ before, next, closed, edition: 'cases-3', orderIndex })
+    const shut = go(used, { ...used, ...edit }, {})
+    assert.deepEqual(shut.closed[child], { value: used[child], gates: { [gate]: used[gate] } })
+    assert.ok(!(child in shut.answers) && !(child in shut.routed.used))
+    // It survives being saved and read again, and is never submitted.
+    const stored = parseClosed(JSON.parse(JSON.stringify(shut.closed)), 'cases-3', shut.answers)
+    assert.deepEqual(stored, shut.closed)
+    const back = go(shut.answers, { ...shut.answers, [gate]: used[gate] }, stored)
+    assert.deepEqual(back.routed.used, used)
+    assert.deepEqual(back.closed, {})
+  }
+  const gates = new Set()
+  for (let seed = 1; seed <= 2; seed++) {
+    const orderIndex = seed * 19, used = complete(seed * 7919, orderIndex), before = route(used, 'cases-3', orderIndex)
+    for (const slot of Object.keys(used)) {
+      const tried = new Set()
+      for (const code of [...choicesFor(slot, used, 'cases-3'), 'unsure']) {
+        const value = code !== 'unsure' && cases3Bank[slot].multi ? [code] : code
+        if (same(value, used[slot])) continue
+        const r = route({ ...used, [slot]: value }, 'cases-3', orderIndex), lost = Object.keys(used).filter(k => !(k in r.draftAnswers))
+        if (!lost.length || tried.has(lost.join())) continue
+        tried.add(lost.join()); gates.add(slot)
+        const shut = settle({ before: used, next: { ...used, [slot]: value }, closed: {}, edition: 'cases-3', orderIndex })
+        assert.deepEqual(Object.keys(shut.closed).sort(), lost.sort(), slot)
+        assert.match(editEffect(before, shut.routed, [slot]), /closes|opens/)
+        const back = settle({ before: shut.answers, next: { ...shut.answers, [slot]: used[slot] }, closed: shut.closed, edition: 'cases-3', orderIndex })
+        assert.deepEqual([back.routed.used, back.closed], [used, {}], slot)
+      }
+    }
+  }
+  assert.ok(gates.size > 30, gates.size + ' gates')
+})
+
+test('the browser file for cases-3 is held back by the same switch as the edition', () => {
+  const source = file => readFileSync(new URL('src/lib/d8/' + file, root), 'utf8')
+  const gate = "process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'"
+  assert.equal(source('editions.ts').includes('const preview = ' + gate), source('cases-3.ts').includes('if (' + gate + ') {'))
 })

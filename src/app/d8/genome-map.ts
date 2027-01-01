@@ -1,4 +1,5 @@
 // The genome's layout, for pages that only need to know where a question sits (the survey's progress map).
+import { once } from '@/lib/d8/cases-3'
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import { readingsFor } from './readings'
@@ -63,10 +64,11 @@ function layout(edition: string | undefined, steps: Record<string, string>) {
   for (const c of map) for (const r of c.regions) for (const b of r.bands) place[b.id] = { band: b.id, chromosome: c.name, region: r.name }
   return { spec, map, place, steps, bySlot: Object.fromEntries(Object.values(spec.bands).map(b => [b.slot, b])) }
 }
+const layout3 = once(() => layout('cases-3', {}))
 const layouts: Record<Edition['readings'], ReturnType<typeof layout>> = {
   original: layout(undefined, displaySteps),
   'cases-2': layout('cases-2', displaySteps),
-  'cases-3': layout('cases-3', {}),
+  get 'cases-3'() { return layout3() },
 }
 const layoutFor = (edition?: string) => layouts[editionOf(edition).readings]
 

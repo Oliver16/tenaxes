@@ -1,9 +1,9 @@
 import type { Answers, Route } from '@/lib/d8/bank'
 import { same } from '@/lib/d8/closed'
+import { isLoaded, once, survey } from '@/lib/d8/cases-3'
 import { editionOf } from '@/lib/d8/edition'
 import type { Edition } from '@/lib/d8/editions'
 import data from './survey-cards.json'
-import cards3 from './cases-3-cards.json'
 
 export type Pair = {
   id: string
@@ -40,8 +40,10 @@ function cardSet({ pairs, grids }: { pairs: Pair[]; grids: Grid[] }) {
   ))
   return { pairs, gridFrom, pairFrom }
 }
+const cards3 = once(() => cardSet(survey().cards))
 const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = {
-  'cases-2': cardSet(data), 'cases-3': cardSet(cards3 as unknown as { pairs: Pair[]; grids: Grid[] }),
+  'cases-2': cardSet(data),
+  get 'cases-3'() { return cards3() },
 }
 
 /** The pairs an edition shows, or none for an edition without cards. */
@@ -50,12 +52,20 @@ export function pairsFor(edition?: string): Pair[] {
   return cards ? cardSets[cards].pairs : []
 }
 
-/** The other case of each matched pair, in any edition. Saved marks are checked without knowing the edition, so a case must keep its partner. */
-export const otherCase = new Map<string, string>()
-for (const { pairs } of Object.values(cardSets)) for (const { slots: [a, b] } of pairs) for (const [slot, other] of [[a, b], [b, a]]) {
-  if ((otherCase.get(slot) ?? other) !== other) throw new Error(slot + ' is paired differently in two editions')
-  otherCase.set(slot, other)
+/** The other case of a matched pair, in any edition. Saved marks are checked without knowing the edition, so a case must keep its partner. */
+export function otherCase(slot: string): string | undefined {
+  return isLoaded('cases-3') ? partners().get(slot) : partners2.get(slot)
 }
+function partnersIn(sets: { pairs: Pair[] }[]) {
+  const found = new Map<string, string>()
+  for (const { pairs } of sets) for (const { slots: [a, b] } of pairs) for (const [slot, other] of [[a, b], [b, a]]) {
+    if ((found.get(slot) ?? other) !== other) throw new Error(slot + ' is paired differently in two editions')
+    found.set(slot, other)
+  }
+  return found
+}
+const partners2 = partnersIn([cardSets['cases-2']])
+const partners = once(() => partnersIn(Object.values(cardSets)))
 
 /** What the second case of a pair says, which can depend on which case came first. */
 export function secondCase(pair: Pair, first: { slot: string; stem: string }) {

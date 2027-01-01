@@ -6,6 +6,7 @@ import ProfileContext from './ProfileContext'
 import { validPresentation, editionOf, hasUpdate, type Carry } from '@/lib/d8/edition'
 import { editions } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
+import { loadEdition } from '@/lib/d8/cases-3'
 import EditCopy from './EditCopy'
 import { validateAnswers, type Answers } from '@/lib/d8/bank'
 import { friendChoices, connectFriendSelector } from './friend-selector'
@@ -69,6 +70,8 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
         if (res.status === 401 || res.status === 403 || res.status === 404) return setState({ kind: 'missing' })
         if (!res.ok) throw new Error('The results service answered ' + res.status + '.')
         const body: unknown = await res.json()
+        await loadEdition((body as Result | null)?.edition, 'results')
+        if (stop.signal.aborted) return
         if (!isResult(body)) throw new Error('The saved result could not be read.')
         setState({ kind: 'ready', result: body })
       })

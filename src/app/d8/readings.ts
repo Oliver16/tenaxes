@@ -1,9 +1,9 @@
 // The results page's reading list for each edition: bands, positions, chromosomes, principle-and-case pairs and review
 // prompts. A saved result or shared link is always read through the list of its own edition.
 import { editionOf } from '@/lib/d8/edition'
+import { once, survey } from '@/lib/d8/cases-3'
 import type { Edition } from '@/lib/d8/editions'
 import readingsJson from './genome-readings.json'
-import readings3 from './readings-cases-3.json'
 
 type Case = { slot: string; map: Record<string, number | null> }
 export type Reading = {
@@ -12,7 +12,7 @@ export type Reading = {
   codes?: string[]; ex?: string[]; multi?: number
   strong?: string[]; stops?: Record<string, string>; host?: string; cases?: Case[]
 }
-type Spec = {
+export type Spec = {
   version: string; compare: string
   bands: Record<string, Reading>
   groups: Record<string, { name: string; detail: string[] }>
@@ -52,10 +52,11 @@ function readings(spec: Spec, extra: Record<string, string[]> = {}): Readings {
 }
 
 const first = readingsJson as unknown as Spec
+const readings3 = once(() => readings(survey().readings))
 const sets: Record<Edition['readings'], Readings> = {
   original: readings(first),
   'cases-2': readings(first, { 'EC-02/D08b/title': ['working', 'private'] }),
-  'cases-3': readings(readings3 as unknown as Spec),
+  get 'cases-3'() { return readings3() },
 }
 
 export const readingsFor = (edition?: string): Readings => sets[editionOf(edition).readings]

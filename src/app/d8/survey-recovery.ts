@@ -46,7 +46,7 @@ export function changes(from: Answers, to: Answers): Change[] {
   return [
     ...Object.keys(to).filter(k => !same(from[k], to[k])).map(k => ({ slot: k, to: to[k], from: from[k] })),
     // Routing drops closed follow-ups by itself. Only a paired case can be taken back while its question stays open.
-    ...Object.keys(from).filter(k => to[k] === undefined && otherCase.has(k)).map(k => ({ slot: k, from: from[k] })),
+    ...Object.keys(from).filter(k => to[k] === undefined && otherCase(k)).map(k => ({ slot: k, from: from[k] })),
   ]
 }
 
@@ -60,7 +60,7 @@ export function trueInteractions(answers: Answers, marks: InteractionChanges): I
   return Object.fromEntries(Object.entries(marks).filter((entry): entry is [string, Interaction] => {
     const [slot, mark] = entry
     return mark !== null && answers[slot] !== undefined &&
-      (mark !== 'same-answer' || same(answers[slot], answers[otherCase.get(slot) ?? slot]))
+      (mark !== 'same-answer' || same(answers[slot], answers[otherCase(slot) ?? slot]))
   }))
 }
 
@@ -145,7 +145,7 @@ export function readBackups(owner: string, server: Draft) {
       if (b.edition !== layout.edition || (b.rev > 0 && b.orderIndex !== layout.orderIndex)) continue
       if (b.rev > server.revision || fits < b.check.length * 0.6) continue
       const mine = b.mine.filter(c => c && typeof c.slot === 'string' &&
-        (c.to === undefined ? otherCase.has(c.slot) : validateAnswers({ [c.slot]: c.to }, b.edition)))
+        (c.to === undefined ? otherCase(c.slot) : validateAnswers({ [c.slot]: c.to }, b.edition)))
       const answers = { ...server.answers }
       for (const { slot, to } of mine) if (to !== undefined) answers[slot] = to
       const interactions: InteractionChanges = {

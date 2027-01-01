@@ -1,7 +1,7 @@
 // Answer by answer, what an update does with a question whose choices changed. For each edition that can be updated to,
 // one table for each edition it can come from. Questions that are not listed carry or are asked again whole: updates.ts.
 import type { Answer } from './bank'
-import cases3Carry from './cases-3-carry.json'
+import { survey } from './cases-3'
 import type { EditionKey } from './editions'
 
 type Move = {
@@ -15,10 +15,9 @@ type Move = {
 type Moves = Partial<Record<EditionKey, Partial<Record<EditionKey, Record<string, Move>>>>>
 
 const moves: Moves = {
-  'cases-3': {
-    original: cases3Carry.original.some,
-    'cases-1': cases3Carry['cases-1'].some,
-    'cases-2': cases3Carry['cases-2'].some,
+  get 'cases-3'() {
+    const { carry } = survey()
+    return { original: carry.original.some, 'cases-1': carry['cases-1'].some, 'cases-2': carry['cases-2'].some }
   },
 }
 export const movesBetween = (from: EditionKey, to: EditionKey): Record<string, Move> => moves[to]?.[from] ?? {}

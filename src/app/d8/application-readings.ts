@@ -1,6 +1,6 @@
 import type { Answer, Answers } from '@/lib/d8/bank'
 import { editionOf } from '@/lib/d8/edition'
-import rewrite from './notes-to-rewrite-cases-3.json'
+import { once, results } from '@/lib/d8/cases-3'
 import type { Edition } from '@/lib/d8/editions'
 
 type Interpret = (answer: Answer) => string | undefined
@@ -427,8 +427,8 @@ const rules: Rules = {
   }, 'S1.b'),
 }
 
-const rewrite3 = new Set<string>(rewrite.slots)
-const noteSets: Record<NonNullable<Edition['notes']>, Rules> = { 'cases-2': rules, 'cases-3': Object.fromEntries(Object.entries(rules).filter(([slot]) => !rewrite3.has(slot))) }
+const rules3 = once((): Rules => Object.fromEntries(Object.entries(rules).filter(([slot]) => !results().hiddenNotes.has(slot))))
+const noteSets: Record<NonNullable<Edition['notes']>, Rules> = { 'cases-2': rules, get 'cases-3'() { return rules3() } }
 
 export type ApplicationReading = { slot: string; topic: string; title: string; text: string }
 
@@ -447,6 +447,7 @@ const topicsOf = (set: Rules): Record<string, string> => Object.fromEntries(
   Object.entries(set).map(([slot, rule]) => [slot, rule.topic ?? slot.split('/')[0]]),
 )
 export const applicationTopics = topicsOf(rules)
-const topicSets: Record<NonNullable<Edition['notes']>, Record<string, string>> = { 'cases-2': applicationTopics, 'cases-3': topicsOf(noteSets['cases-3']) }
+const topics3 = once(() => topicsOf(rules3()))
+const topicSets: Record<NonNullable<Edition['notes']>, Record<string, string>> = { 'cases-2': applicationTopics, get 'cases-3'() { return topics3() } }
 /** An edition without notes has always been reported under the topics of the first set, so it keeps them. */
 export const noteTopicsFor = (edition?: string) => topicSets[editionOf(edition).notes ?? 'cases-2']

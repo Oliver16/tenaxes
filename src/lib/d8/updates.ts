@@ -2,7 +2,7 @@
 // Lists name questions whose meaning or choices changed. They need not name retired questions or answers that no longer
 // exist, because an answer the new edition does not accept is never carried. Where only some answers changed: moves.ts.
 import cases2Carry from './cases-2-carry.json'
-import cases3Carry from './cases-3-carry.json'
+import { survey } from './cases-3'
 import cases2Copy from './cases-2-copy.json'
 import type { EditionKey } from './editions'
 
@@ -14,9 +14,8 @@ export const updates: Partial<Record<EditionKey, Partial<Record<EditionKey, stri
     original: [...Object.keys(cases2Copy).filter(slot => !cosmetic.has(slot)), ...extended],
     'cases-1': cases2Carry.fromCases1AskAgain,
   },
-  'cases-3': {
-    original: cases3Carry.original.ask,
-    'cases-1': cases3Carry['cases-1'].ask,
-    'cases-2': cases3Carry['cases-2'].ask,
+  get 'cases-3'() {
+    const { carry } = survey()
+    return { original: carry.original.ask, 'cases-1': carry['cases-1'].ask, 'cases-2': carry['cases-2'].ask }
   },
 }

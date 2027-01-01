@@ -5,6 +5,7 @@ import { withEvaluatedRules } from './evaluated-claims'
 // pairs and overlay routing all come from the edition's list in readings.ts. tools/make_readings.py trimmed the first
 // one from docs/d8-renderer.json. One visible band is one question-level reading; nothing is averaged across readings.
 import { questions, type Answer, type Answers } from '@/lib/d8/bank'
+import { isLoaded, loadEdition } from '@/lib/d8/cases-3'
 import { editionKey, isModular } from '@/lib/d8/edition'
 import { editions, type EditionKey } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
@@ -225,13 +226,16 @@ export function comparisonVersion(edition?: string) {
   return readingsFor(edition).compare + '/' + key
 }
 /** Every version a stored link may carry, with the reading list that explains it. */
-const acceptedVersions = new Map<string, Readings>([[COMPARISON_VERSION, readingsFor()],
-  ...(Object.keys(editions) as EditionKey[]).map(key => {
-    const edition = key === 'original' ? undefined : key
-    return [comparisonVersion(edition), readingsFor(edition)] as const
-  })])
+function acceptedVersion(version: string): Readings | undefined {
+  if (version === COMPARISON_VERSION) return readingsFor()
+  const key = (Object.keys(editions) as EditionKey[]).find(key => version.endsWith('/' + key))
+  const edition = key === 'original' ? undefined : key
+  return key && isLoaded(edition) && version === comparisonVersion(edition) ? readingsFor(edition) : undefined
+}
+/** Load what a shared snapshot needs before reading it in the browser. */
+export const loadVersion = (version: unknown) => loadEdition(typeof version === 'string' ? version.split('/')[1] : undefined)
 export function readingsForVersion(version: string): Readings {
-  const set = acceptedVersions.get(version)
+  const set = acceptedVersion(version)
   if (!set) throw Error('Unknown edition')
   return set
 }
@@ -240,7 +244,7 @@ export type SharedPositions = { version: string; positions: Record<string, Compa
 export function isSharedPositions(x: unknown): x is SharedPositions {
   if (!x || typeof x !== 'object') return false
   const g = x as SharedPositions
-  if (!acceptedVersions.has(g.version) || !g.positions || typeof g.positions !== 'object' || Array.isArray(g.positions)) return false
+  if (typeof g.version !== 'string' || !acceptedVersion(g.version) || !g.positions || typeof g.positions !== 'object' || Array.isArray(g.positions)) return false
   const keys = Object.keys(g.positions), set = readingsForVersion(g.version)
   return keys.length === set.ids.length && set.ids.every(id => {
     const v = g.positions[id], b = set.bands[id]
