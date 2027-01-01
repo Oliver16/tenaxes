@@ -1,11 +1,16 @@
 import type { Answer, Answers, Route } from '@/lib/d8/bank'
+import { editionOf } from '@/lib/d8/edition'
+import type { Edition } from '@/lib/d8/editions'
 import data from './survey-cards.json'
 
 export type Pair = {
   id: string
   rule: string | null
   slots: string[]
+  /** How the second case is introduced. The first entry is used when slots[0] came first, the second when slots[1] did. */
   switches: string[]
+  /** The question under it, in the same two orders. Without it, `prompt` or the first case's last sentence is used. */
+  prompts?: string[]
   prompt?: string
 }
 
@@ -24,16 +29,34 @@ export type Screen = { key: string; slots: string[]; module?: Module } & (
   { kind: 'single' } | { kind: 'pair'; pair: Pair; rule?: string } | { kind: 'grid'; grid: Grid }
 )
 
-const pairs: Pair[] = data.pairs
-const grids: Grid[] = data.grids
-const gridFrom = new Map(grids.flatMap(grid => grid.rows.map(({ slot }) => [slot, grid] as const)))
-const pairedSlots = new Set(pairs.flatMap(pair => pair.slots))
-/** The other case of each matched pair. */
-export const otherCase = new Map(pairs.flatMap(({ slots: [a, b] }) => [[a, b], [b, a]] as const))
-const pairFrom = new Map(pairs.flatMap(pair =>
-  [...pair.slots, ...(pair.rule && !gridFrom.has(pair.rule) && !pairedSlots.has(pair.rule) ? [pair.rule] : [])]
-    .map(slot => [slot, pair] as const),
-))
+function cardSet({ pairs, grids }: { pairs: Pair[]; grids: Grid[] }) {
+  const gridFrom = new Map(grids.flatMap(grid => grid.rows.map(({ slot }) => [slot, grid] as const)))
+  const pairedSlots = new Set(pairs.flatMap(pair => pair.slots))
+  const pairFrom = new Map(pairs.flatMap(pair =>
+    [...pair.slots, ...(pair.rule && !gridFrom.has(pair.rule) && !pairedSlots.has(pair.rule) ? [pair.rule] : [])]
+      .map(slot => [slot, pair] as const),
+  ))
+  return { pairs, gridFrom, pairFrom }
+}
+const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = { 'cases-2': cardSet(data) }
+
+/** The other case of each matched pair, in any edition. Saved marks are checked without knowing the edition, so a case must keep its partner. */
+export const otherCase = new Map<string, string>()
+for (const { pairs } of Object.values(cardSets)) for (const { slots: [a, b] } of pairs) for (const [slot, other] of [[a, b], [b, a]]) {
+  if ((otherCase.get(slot) ?? other) !== other) throw new Error(slot + ' is paired differently in two editions')
+  otherCase.set(slot, other)
+}
+
+/** What the second case of a pair says, which can depend on which case came first. */
+export function secondCase(pair: Pair, first: { slot: string; stem: string }) {
+  const order = pair.slots[0] === first.slot ? 0 : 1
+  return {
+    intro: pair.switches[order],
+    // For matched statements, the final sentence states the shared proposition.
+    // Some cases embed the change in this sentence and supply their own prompt.
+    prompt: pair.prompts?.[order] ?? pair.prompt ?? first.stem.replaceAll('**', '').split(/(?<=[.!?])\s+/).at(-1),
+  }
+}
 
 function isReversed(orderIndex: number, pair: Pair) {
   // Every pair has 64 assignments in each direction. The mask gives different
@@ -47,9 +70,11 @@ function isReversed(orderIndex: number, pair: Pair) {
 }
 
 export function surveyScreens(route: Route, orderIndex?: number): Screen[] {
-  if (!route.modules || orderIndex === undefined) {
+  const cards = editionOf(route.edition).cards
+  if (!route.modules || !cards || orderIndex === undefined) {
     return route.active.map(slot => ({ kind: 'single', key: slot, slots: [slot] }))
   }
+  const { gridFrom, pairFrom } = cardSets[cards]
   return route.modules.flatMap(module => {
     const seen = new Set<string>()
     const inModule = new Set(module.slots)

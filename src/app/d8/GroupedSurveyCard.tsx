@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
 import { surveyChoices } from './genome-map'
-import { same, type Grid, type Screen } from './survey-path'
+import { same, secondCase, type Grid, type Screen } from './survey-path'
 import type { Interaction } from './survey-recovery'
 
 export function Rich({ text }: { text: string }) {
@@ -164,10 +164,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
   if (screen.kind !== 'pair' || !first || !second) return null
   const value = first.value
   const sameAnswer = value !== undefined && (Array.isArray(value) ? value : [value]).every(c => second.choices.includes(c))
-  const switchText = screen.pair.switches[screen.pair.slots[0] === first.slot ? 0 : 1]
-  // For matched statements, the final sentence states the shared proposition.
-  // Some cases embed the change in this sentence and supply their own prompt.
-  const prompt = screen.pair.prompt ?? plain(first.q.stem).split(/(?<=[.!?])\s+/).at(-1)
+  const { intro, prompt } = secondCase(screen.pair, first.q)
 
   return <div data-survey-card="pair" className="d8s-grouped">
     <h2 ref={heading} tabIndex={-1} className="d8s-pair-title">Compare the cases</h2>
@@ -182,7 +179,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
       {controls(first)}
     </fieldset>}
     {showSecond && value !== undefined && <fieldset disabled={disabled} className="d8s-group-row" aria-describedby={id}>
-      <legend className="d8s-stem" ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={switchText} /></legend>
+      <legend className="d8s-stem" ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={intro} /></legend>
       <p id={id} className="d8s-group-switch"><b>Your first answer</b> · {chosenLabel(first.q, value)}</p>
       {prompt && <p className="d8s-group-prompt d8s-stem"><Rich text={prompt} /></p>}
       {second.help && second.help !== first.help && <p className="d8s-help"><Rich text={second.help} /></p>}
