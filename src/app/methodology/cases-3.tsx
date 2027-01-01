@@ -91,7 +91,7 @@ export default function Methodology({ label }: { label: string }) {
       <header>
         <p className="paper-kicker">Scoring rules for {label}</p>
         <h1>Methodology</h1>
-        <p className="lead">Polyaxis does two separate things with your answers. It draws each belief as its own band, and it tests your answers against the defining beliefs of 82 political profiles. This page sets out the rules and the arithmetic for both.</p>
+        <p className="lead">Polyaxis does two separate things with your answers. It draws each belief as its own band, and it tests your answers against the defining beliefs of {Object.keys(names).length} political profiles. It also covers positions on single issues, such as guns, immigration and trade. This page sets out the rules and the arithmetic for both.</p>
       </header>
       <div className="cols">
         <nav aria-label="On this page"><ol>{SECTIONS.map(([id, label]) => <li key={id}><a href={'#' + id}>{label}</a></li>)}</ol></nav>

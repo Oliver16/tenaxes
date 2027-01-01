@@ -70,6 +70,26 @@ test('a result scored for stances gets their group, and any other result is as i
   for (const text of ["'Issue stance','Specific finding'", 'class="ppair"', "'Opposite: '"]) assert.ok(view.includes(text), text)
 })
 
+test('a finding nobody answered says “Not enough answers”, and the older racism finding does not change', () => {
+  const finding = (...slots) => ({ kind: 'finding', grade: 'hidden', display: 'conditions', policy: '', evidence: [], fields: { X: { evidence: slots.map(slot => ({ slot, met: false })) } } })
+  const id = 'FINDING.NUKESKEEP', one = 'W2a.d/Common/1', two = 'W2a.d/Repair/present-posture'
+  const shown = (answers, held = finding(one, two)) => matchCases3(answers, rows('hidden', { [id]: held }))[id]
+  for (const answers of [{}, { [one]: 'skip' }, { [one]: 'unsure', [two]: 'skip' }]) assert.equal(shown(answers).display, 'insufficient')
+  assert.equal(shown({ [one]: 'never', [two]: 'skip' }).display, 'conditions')
+  assert.equal(shown({}, { ...finding(one), grade: 'scoped' }).display, 'conditions')
+  const racism = finding('C4a.a/Common/1')
+  assert.deepEqual(matchCases3({}, rows('hidden', { 'AUTH.RAC': racism }))['AUTH.RAC'], racism)
+})
+
+test('the landing page takes its count and its line on single issues from the current catalog', () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), 'utf8'), landing = read('./landing-matches.tsx')
+  assert.match(read('../layout.tsx'), /const \{ names, stances \} = catalogFor\(newest\)\nconst compared = \{ profiles: Object\.keys\(names\)\.length, stances: !!stances \}/)
+  assert.match(landing, /compared\.profiles/)
+  assert.match(landing, /compared\?\.stances && 'Your results also cover positions on single issues/)
+  assert.doesNotMatch(landing, /\d+ political traditions/)
+  assert.ok(!catalogFor('cases-2').stances && catalogFor('cases-3').stances)
+})
+
 test('the web server expects every stance from the cases-3 scorer and none from the others', async () => {
   const { scoreRouted } = await load('../../lib/d8/server.ts'), was = [globalThis.fetch, process.env.D8_SCORER_SECRET, process.env.D8_SCORER_URL]
   process.env.D8_SCORER_SECRET = 'x'.repeat(40); process.env.D8_SCORER_URL = 'http://127.0.0.1:1/score'
