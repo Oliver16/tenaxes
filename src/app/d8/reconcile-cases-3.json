@@ -2667,18 +2667,6 @@
    {
     "all": [
      {
-      "slot": "C3b.b/Common/1",
-      "codes": [
-       "voluntary",
-       "none"
-      ]
-     }
-    ],
-    "note": "You would not have government enforce a religious court’s ruling on someone who objects."
-   },
-   {
-    "all": [
-     {
       "slot": "S1.f/Common/1",
       "codes": [
        "no_functions"
@@ -4061,17 +4049,6 @@
    {
     "all": [
      {
-      "slot": "S5b.c/Common/1",
-      "codes": [
-       "final"
-      ]
-     }
-    ],
-    "note": "You would give the head of state the final word, which no court or legislature could overrule."
-   },
-   {
-    "all": [
-     {
       "slot": "EC-04/Common/1",
       "codes": [
        "3"
@@ -4210,17 +4187,6 @@
    {
     "all": [
      {
-      "slot": "S5b.a/Common/1",
-      "codes": [
-       "binding"
-      ]
-     }
-    ],
-    "note": "You say a president must obey when the legislature lawfully blocks an order."
-   },
-   {
-    "all": [
-     {
       "slot": "S5b.a/Common/2",
       "codes": [
        "binding"
@@ -4240,17 +4206,6 @@
      }
     ],
     "note": "You would have a king or queen as head of state."
-   },
-   {
-    "all": [
-     {
-      "slot": "S5b.c/Common/1",
-      "codes": [
-       "final"
-      ]
-     }
-    ],
-    "note": "You would give the head of state the final word, which no court or legislature could overrule."
    },
    {
     "all": [
@@ -6092,19 +6047,6 @@
     ],
     "note": "Voters and legislators must both approve, and you would let Congress pass a new version of a law that voters rejected.",
     "round": "r3"
-   },
-   {
-    "all": [
-     {
-      "slot": "G5.a/Common/1",
-      "codes": [
-       "some_binding"
-      ]
-     }
-    ],
-    "note": "You want legislators to decide most laws and voters to decide some.",
-    "round": "r5",
-    "review": "DD-5"
    }
   ],
   "AUTH.EA": [

@@ -8,8 +8,6 @@
   ["AUTH.AUTH", "AUTH.FED"],
   ["AUTH.AUTH", "AUTH.RL"],
   ["AUTH.AUTH", "ECON.06"],
-  ["AUTH.AUTH", "ECON.07"],
-  ["AUTH.AUTH", "ECON.08"],
   ["AUTH.AUTH", "OUT.01"],
   ["AUTH.AUTH", "SOC.03"],
   ["AUTH.CD", "ECON.06"],

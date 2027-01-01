@@ -1469,7 +1469,7 @@
   "name": "Direct democracy",
   "beliefs": {
    "DD.1": {
-    "claim": "Voters should have a binding vote on at least some national laws.",
+    "claim": "Voters should decide most national laws by binding vote, or have to approve each one.",
     "role": "defining",
     "kind": "irreducible",
     "why": "Judged from the approved description. No separate passage was looked up.",
@@ -1477,8 +1477,7 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "G5.a/Common/1 = binding|concurrent",
-     "G5.a/Common/1 = some_binding AND G5.a/D07b/more-direct = agree"
+     "G5.a/Common/1 = binding|concurrent"
     ],
     "oppose": [
      "G5.a/Common/1 = advisory|representatives",
@@ -3301,7 +3300,7 @@
     ],
     "oppose": [
      "G6.b/D07b/one-will = disagree",
-     "G6.b/Common/1 = agree"
+     "G6.b/Common/1 = sa"
     ]
    },
    "POP.3": {
@@ -5232,11 +5231,11 @@
     "strength": "full",
     "provisional": true,
     "support": [
-     "C3b.a/Common/1 = religious AND C3b.b/Common/1 = compulsory AND C3b.b/Common/2 = compulsory"
+     "C3b.a/Common/1 = religious AND C3b.b/Common/1 = compulsory AND C3b.b/Common/2 = compulsory",
+     "C3b.a/Common/1 = religious AND CU-06/Common/1 = binding AND CU-06/Clarify/1 = religious"
     ],
     "oppose": [
-     "C3b.a/Common/1 = civil",
-     "C3b.b/Common/1 = none|voluntary AND C3b.b/Common/2 = none|voluntary"
+     "C3b.a/Common/1 = civil"
     ]
    },
    "THEO.3": {
@@ -10073,7 +10072,7 @@
      "EC-08/Repair/main-endpoint-mechanism = market"
     ],
     "oppose": [
-     "EC-08/Repair/main-endpoint-mechanism = plan"
+     "EC-08/Repair/main-endpoint-mechanism = plan|association"
     ]
    },
    "ECON.12.1016": {
@@ -13887,13 +13886,13 @@
     "provisional": true,
     "support": [
      "CU-06/Common/1 = binding|encourage AND CU-06/Clarify/1 = moral",
-     "CU-06/Repair/Example = favored|required",
-     "CU-06/Repair/Schooling = favored|required"
+     "CU-06/Repair/Example = favored|required AND CU-06/Repair/Schooling = favored|required"
     ],
     "oppose": [
      "CU-06/Common/1 = private",
      "CU-06/Repair/Example = opposed|reluctant AND CU-06/Repair/Schooling = opposed|reluctant"
-    ]
+    ],
+    "never_open": true
    },
    "SOC.02.230": {
     "claim": "Government policy should favor marriage.",
