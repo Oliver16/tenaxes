@@ -26,20 +26,23 @@ export type Edition = {
   catalog: '08.9'
   /** Private sentences and the extra prompts that go with them: application-readings.ts, application-prompts.ts */
   notes: 'cases-2' | null
-  /** Earlier editions whose results can be updated straight to this one: patch.ts */
+  /** Rules that look across profiles: profile-matching.ts */
+  matching: 'none'
+  /** Earlier editions whose results can be updated straight to this one. What each is asked again: updates.ts */
   updatesFrom: readonly string[]
 }
 
 const original: Edition = {
   modular: false, label: 'Original edition', carriedAs: 'original',
   bank: 'original', layout: null, wording: 'original', cards: null, readings: 'original', catalog: '08.9', notes: null,
+  matching: 'none',
   updatesFrom: [],
 }
 const cases1: Edition = { ...original, label: 'Scenario edition 1', carriedAs: 'first scenario', wording: 'cases-1' }
 const cases2: Edition = {
   modular: true, label: 'Module edition', carriedAs: 'module',
   bank: 'cases-2', layout: 'cases-2', wording: 'cases-2', cards: 'cases-2',
-  readings: 'cases-2', catalog: '08.9', notes: 'cases-2',
+  readings: 'cases-2', catalog: '08.9', notes: 'cases-2', matching: 'none',
   updatesFrom: ['original', 'cases-1'],
 }
 
