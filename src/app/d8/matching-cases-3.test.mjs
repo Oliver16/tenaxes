@@ -8,6 +8,7 @@ import { buildGenome } from './genome-model.ts'
 import { case2Questions } from '../../lib/d8/survey-questions.ts'
 import cards from './cases-3-cards.json' with { type: 'json' }
 import tables from './reconcile-cases-3.json' with { type: 'json' }
+import unread from '../../../scripts/cases-3/feeds-nothing.json' with { type: 'json' }
 import notes from './notes-cases-3.json' with { type: 'json' }
 import readings from './readings-cases-3.json' with { type: 'json' }
 import released from './genome-readings.json' with { type: 'json' }
@@ -307,4 +308,14 @@ test('a results page shows the setup and the grid row of a question, and plain a
   // An older edition keeps its bank. Only a pair of answers now comes with the setup of both questions.
   const old = { 'S1.f/Common/3': 'a' }
   assert.equal(buildGenome(old, {}, case2Questions, 'cases-2').C.questions, case2Questions)
+})
+
+test('every question feeds a rule, a position or a tension, apart from the listed ones', () => {
+  const read = new Set([
+    ...Object.values(catalog.rules).flatMap(r => Object.values(r).flatMap(x => [...x.support, ...x.oppose].flat().map(([slot]) => slot))),
+    ...[T.blocks, T.limits, T.confirm].flatMap(t => Object.values(t).flat().flatMap(r => r.all.map(x => x.slot))), ...Object.values(T.deciding).flat(2),
+    ...Object.values(bands).flatMap(b => [b.slot, ...(b.cases ?? []).map(c => c.slot)]),
+    ...readings.cases.flatMap(c => [c.p, c.c]), ...readings.prompts.flatMap(p => [p.l, p.r]),
+  ])
+  assert.deepEqual(Object.keys(Q).filter(slot => !read.has(slot)).sort(), [...unread.slots].sort())
 })
