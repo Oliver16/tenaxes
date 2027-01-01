@@ -4,7 +4,9 @@ import { route, type Answers } from '@/lib/d8/bank'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import taxonomy from '@/lib/d8/taxonomy.json'
 import { presentProfiles } from '@/app/d8/profile-presentation'
-import catalog from '@/lib/d8/catalog.json'
+import { catalogFor } from '@/lib/d8/catalogs'
+import { editionKey } from '@/lib/d8/edition'
+import type { EditionKey } from '@/lib/d8/editions'
 
 export const D8_FINDINGS_VERSION = 'd8-findings-1' as const
 const sections = ['throughlines', 'tradeoffs', 'profiles', 'unknowns', 'clarification'] as const
@@ -16,7 +18,7 @@ type Candidate = { id: string; text: string; citations: string[] }
 export type FindingsEvidence = {
   version: typeof D8_FINDINGS_VERSION
   genomeVersion: typeof READINGS_VERSION
-  edition: 'original' | 'cases-1' | 'cases-2'
+  edition: EditionKey
   citations: Citation[]
   candidates: Record<Section, Candidate[]>
 }
@@ -151,7 +153,7 @@ export function buildFindingsEvidence(
   }
 
   for (const grade of shownGrades) {
-    for (const [id, name] of Object.entries(catalog.names)) {
+    for (const [id, name] of Object.entries(catalogFor(edition).names)) {
       if (candidates.profiles.length >= 5) break
       const row = displayed[id] as DisplayedProfile | undefined
       if (row?.kind !== 'profile' || row.grade !== grade || !Array.isArray(row.evidence)) continue
@@ -195,7 +197,7 @@ export function buildFindingsEvidence(
   const referenced = new Set(sections.flatMap(section => candidates[section].flatMap(candidate => candidate.citations)))
   return {
     version: D8_FINDINGS_VERSION, genomeVersion: READINGS_VERSION,
-    edition: edition === 'cases-2' || edition === 'cases-1' ? edition : 'original',
+    edition: editionKey(edition) ?? 'original',
     citations: [...citations.values()].filter(citation => referenced.has(citation.id)), candidates,
   }
 }
