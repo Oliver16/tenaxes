@@ -54,9 +54,9 @@ class NationalSocialism(unittest.TestCase):
             self.assertEqual(lines(ID, own), lines(p, theirs))
         self.assertNotIn('tradition', TABLES[ID])
 
-    def test_no_other_profile_has_a_belief_that_may_never_be_open(self):
+    def test_only_two_profiles_have_a_belief_that_may_never_be_open(self):
         marked = [(p, k) for p, t in TABLES.items() for k, b in t.get('beliefs', {}).items() if b.get('never_open')]
-        self.assertEqual(marked, [(ID, 'NS.racial-rank')])
+        self.assertEqual(marked, [(ID, 'NS.racial-rank'), ('SOC.02', 'SOC.02.228')])
 
 
 if __name__ == '__main__':
