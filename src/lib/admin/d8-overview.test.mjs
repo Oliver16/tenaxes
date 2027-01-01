@@ -56,7 +56,7 @@ test('reject mixed editions and incomplete records without exposing individual a
 
 test('the dashboard offers every registered edition, newest first', () => {
   assert.deepEqual(adminEditions, [
-    { id: 'cases-2', label: 'Module edition' }, { id: 'cases-1', label: 'Earlier case edition' }, { id: 'original', label: 'Original edition' },
+    { id: 'cases-3', label: 'Scenario edition 3' }, { id: 'cases-2', label: 'Module edition' }, { id: 'cases-1', label: 'Earlier case edition' }, { id: 'original', label: 'Original edition' },
   ])
-  assert.deepEqual(editions, ['cases-2', 'cases-1', 'original'])
+  assert.deepEqual(editions, ['cases-3', 'cases-2', 'cases-1', 'original'])
 })

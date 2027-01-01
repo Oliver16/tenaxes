@@ -52,12 +52,10 @@ const cases2: Edition = {
   updatesFrom: ['original', 'cases-1'],
 }
 
-// Releasing takes two steps. First this code ships, which can read cases-3 but gives it to nobody. Then `released` and
-// `newest` change together. Until then, NEXT_PUBLIC_D8_PREVIEW_EDITION=cases-3 opens it on a development server. A
-// production build ignores the variable.
-const preview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'
+// To take this release back, change `newest` to 'cases-2' and nothing else. `released` stays true, so surveys and results
+// already saved in cases-3 still open.
 const cases3: Edition = {
-  ...cases2, released: preview, selfContained: true, label: 'Scenario edition 3', carriedAs: 'third scenario',
+  ...cases2, released: true, selfContained: true, label: 'Scenario edition 3', carriedAs: 'third scenario',
   bank: 'cases-3', layout: 'cases-3', wording: 'cases-3', cards: 'cases-3',
   readings: 'cases-3', catalog: 'cases-3', notes: 'cases-3', matching: 'cases-3',
   updatesFrom: ['original', 'cases-1', 'cases-2'],
@@ -68,4 +66,4 @@ export const editions = { original, 'cases-1': cases1, 'cases-2': cases2, 'cases
 export type EditionKey = keyof typeof editions
 
 /** Only the edition a new draft or an update gets. To ask what an edition can do, read its record. */
-export const newest: Exclude<EditionKey, 'original'> = preview ? 'cases-3' : 'cases-2'
+export const newest: Exclude<EditionKey, 'original'> = 'cases-3'
