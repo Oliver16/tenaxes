@@ -66,23 +66,28 @@ function curve(slots: Slots, { out, roll, unroll }: Pose) {
   return { P, R }
 }
 
-/** Where each chromosome and band settles. Columns on wide screens, rows on narrow ones. */
+/** Narrow screens have no room for 18 pairs, so a comparison there keeps only the chromosomes the shared label is defined on. */
+export const FEW = Array.from(new Set(DATA.shared.traits.map(t => CHR[t[0]]))).sort((a, b) => a - b)
+const kept = (c: number) => FEW.includes(c)
+
+/** Where each chromosome and band settles. Columns on wide screens, rows on narrow ones, where the few that stay spread out. */
 export function layout(box: Box, columns: boolean, wide: number) {
   const gap = columns ? 3 : 2, head = columns ? mix(26, 44, wide) : 0, lead = columns ? 0 : 20
   const most = Math.max(...SIZE), pitch = (columns ? box.w : box.h) / C
   const unit = ((columns ? box.h - head : box.w - lead) - 3 * gap) / most
   // side by side, the two genomes need room for the slit between them and the marks on either side
-  const thick = columns ? mix(Math.min(34, Math.max(pitch * .38, Math.min(22, pitch - 20))), Math.min(44, pitch - 24), wide) : Math.min(mix(16, 18, wide), pitch * mix(.38, .62, wide))
+  const roomy = box.h / FEW.length
+  const thick = columns ? mix(Math.min(34, Math.max(pitch * .38, Math.min(22, pitch - 20))), Math.min(44, pitch - 24), wide) : mix(Math.min(16, pitch * .38), Math.max(14, Math.min(44, roomy - 31)), wide)
   const first = columns ? box.x + (pitch - thick) / 2 : box.y + (pitch - thick) * .7
   const band = (n: number): Box => {
-    const c = CHR[n], a = INDEX[n] * unit + GAPS[n] * gap
-    return columns ? { x: first + c * pitch, y: box.y + head + a, w: thick, h: unit } : { x: box.x + lead + a, y: first + c * pitch, w: unit, h: thick }
+    const c = CHR[n], a = INDEX[n] * unit + GAPS[n] * gap, k = FEW.indexOf(c), row = first + c * pitch
+    return columns ? { x: first + c * pitch, y: box.y + head + a, w: thick, h: unit } : { x: box.x + lead + a, y: k < 0 ? row : mix(row, box.y + k * roomy + 22, wide), w: unit, h: thick }
   }
   const whole = (c: number): Box => {
     const p = band(START[c]), q = band(START[c] + SIZE[c] - 1)
     return { x: p.x, y: p.y, w: q.x + q.w - p.x, h: q.y + q.h - p.y }
   }
-  const slit = (columns ? Math.min(6, thick * .16) : 2.5) * wide
+  const slit = (columns ? Math.min(6, thick * .16) : Math.min(5, thick * .14)) * wide
   return { band, whole, unit, thick, slit }
 }
 
@@ -126,6 +131,8 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   // the second genome comes in from the right edge, chromosome by chromosome
   const dock = (c: number) => { const t = 1 - span(split, .1 + c / C * .42, .58 + c / C * .42); return t * t * t * (slots.width - box.x) }
   const held = (n: number) => !m.group || (n >= m.group[0] && n < m.group[1])
+  // on narrow screens the chromosomes that do not stay step out as the second genome comes in
+  const here = (c: number) => columns || kept(c) ? 1 : 1 - span(se, 0, .4)
   const stage = (c: number) => ease(span(fold * 1.5, c / C * .5, c / C * .5 + 1))
   const line = (q0: number, q1: number, h: number) => {
     g.beginPath()
@@ -154,7 +161,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
   // the bands
   for (let n = 0; n < N; n++) {
     const c = CHR[n], u = stage(c), grow = ease(clamp(m.grow * 2.2 - n / N * 1.2)), q = at(n)
-    if (!grow) continue
+    if (!grow || !here(c)) continue
     const [h0, h1] = height(n), first = INDEX[n] === 0, last = INDEX[n] === SIZE[c] - 1
     let p: Pt[] = [P(q + .13, h0 * grow), P(q + .87, h0 * grow), P(q + .87, h1 * grow), P(q + .13, h1 * grow)]
     let r = [0, 0, 0, 0], edge: Pt[] | null = null
@@ -168,7 +175,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
       p = p.map((x, i) => mixPt(x, k[i], u))
       const rad = near(half(L.thick, L.slit, se) / 2, columns ? b.h : b.w) * u
       r = [first ? rad : 0, last ? rad : 0, last ? rad : 0, first ? rad : 0]
-      if (split > 0) {
+      if (split > 0 && (columns || kept(c))) {
         const d = dock(c), h = (columns ? b.w - L.slit : b.h - L.slit) / 2
         edge = columns
           ? [[b.x + b.w + d, b.y], [b.x + b.w + d, b.y + b.h - hair], [b.x + b.w - h + d, b.y + b.h - hair], [b.x + b.w - h + d, b.y]]
@@ -176,7 +183,7 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
       }
     }
     // pointing at a group brings it back to full strength even where the rest has stepped back
-    g.globalAlpha = m.group ? (held(n) ? 1 : mix(.2, .1, back)) : TRAIT[n] ? 1 : 1 - back * .84
+    g.globalAlpha = here(c) * (m.group ? (held(n) ? 1 : mix(.2, .1, back)) : TRAIT[n] ? 1 : 1 - back * .84)
     paint(g, p, r, f, A.s[n], u)
     if (edge) { const rad = near(half(L.thick, L.slit, 1) / 2, L.unit); paint(g, edge, [first ? rad : 0, last ? rad : 0, last ? rad : 0, first ? rad : 0], FILL_B[n], B.s[n], 1) }
     g.globalAlpha = 1
@@ -184,14 +191,14 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
 
   // chromosome outlines, numbers and region brackets, once the bands arrive
   for (let c = 0; c < C; c++) {
-    const a = span(stage(c), .8, 1)
+    const a = span(stage(c), .8, 1) * here(c)
     if (!a) continue
     const w = L.whole(c), h = half(L.thick, L.slit, se), rad = near(h / 2, L.unit) + .7
     const quiet = a * (!m.group ? 1 - back * .6 : m.group[0] >= START[c] + SIZE[c] || m.group[1] <= START[c] ? .35 : 1)
     g.globalAlpha = quiet; g.lineWidth = 1; g.strokeStyle = 'rgba(23,23,28,.62)'
     const shell = (x: number, y: number) => { g.beginPath(); g.roundRect(x - .8, y - .8, (columns ? h : w.w - .6) + 1.6, (columns ? w.h - .6 : h) + 1.6, rad); g.stroke() }
     shell(w.x, w.y)
-    if (split > 0) { const d = dock(c); if (columns) shell(w.x + w.w - h + d, w.y); else shell(w.x + d, w.y + w.h - h) }
+    if (split > 0 && (columns || kept(c))) { const d = dock(c); if (columns) shell(w.x + w.w - h + d, w.y); else shell(w.x + d, w.y + w.h - h) }
     const on = m.hover >= 0 ? CHR[m.hover] === c : !!m.group && m.group[0] >= START[c] && m.group[1] <= START[c] + SIZE[c]
     // whose is whose: A is always ink and on the left, B is always violet and on the right
     if (columns && se > .9 && h > 8) {
@@ -201,7 +208,17 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
     }
     g.fillStyle = on ? VIOLET : INK; g.font = (columns ? '600 13px ' : '600 11px ') + font
     if (columns) g.fillText(String(c + 1), w.x + w.w / 2, w.y - mix(16, 31, se))
-    else { g.textAlign = 'right'; g.fillText(String(c + 1), w.x - 7, w.y + w.h / 2 + .5); g.textAlign = 'center' }
+    else {
+      g.textAlign = 'right'; g.globalAlpha = quiet * (1 - se); g.fillText(String(c + 1), w.x - 7, w.y + w.h / 2 + .5)
+      if (se > .5 && kept(c)) {
+        // with room to spare, each pair says its subject and whose half is whose
+        g.globalAlpha = quiet * (se * 2 - 1); g.font = '700 11px ' + font
+        g.fillStyle = INK; g.fillText('A', w.x - 7, w.y + h / 2 + .5); g.fillStyle = VIOLET; g.fillText('B', w.x - 7 + dock(c), w.y + w.h - h / 2 + .5)
+        g.textAlign = 'left'; g.font = '600 12.5px ' + font; g.fillStyle = on ? VIOLET : INK; g.globalAlpha = a * (se * 2 - 1)
+        g.fillText(c + 1 + '. ' + DATA.chr[c].n, w.x, w.y - 12.5)
+      }
+      g.textAlign = 'center'; g.globalAlpha = quiet
+    }
     // brackets step aside for the difference marks
     const off = mix(columns ? 6 : 3.5, columns ? 10 : 5.5, se); 
     if (columns || se < .5) {
@@ -235,8 +252,8 @@ export function draw(g: CanvasRenderingContext2D, slots: Slots, pose: Pose, m: M
 
   // a bar on both sides of every band where the two genomes differ
   if (count > 0) for (let n = 0; n < Math.round(count * N); n++) {
-    if (DATA.diff[n] < 1) continue
-    const b = L.band(n), t = columns ? 3 : 2, d = columns ? 3 : 2
+    if (DATA.diff[n] < 1 || (!columns && !kept(CHR[n]))) continue
+    const b = L.band(n), t = 3, d = columns ? 3 : 2
     g.fillStyle = DATA.diff[n] === 2 ? RED : AMBER; g.globalAlpha = held(n) ? 1 : .15
     if (columns) { g.fillRect(b.x - d - t, b.y + 1, t, b.h - 3); g.fillRect(b.x + b.w + d, b.y + 1, t, b.h - 3) }
     else { g.fillRect(b.x + 1, b.y - d - t, b.w - 2.5, t); g.fillRect(b.x + 1, b.y + b.h + d, b.w - 2.5, t) }
@@ -302,8 +319,9 @@ export function hit(x: number, y: number, slots: Slots, pose: Pose, columns: boo
     return closest((x - s.x) / s.w * UNITS)
   }
   if (pose.fold > .99 && (pose.split < .01 || pose.split > .99) && (pose.lift < .01 || pose.lift > .99)) {
-    const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0), pad = columns ? 0 : (slots.kar.h / C - L.thick) / 2
+    const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0), few = !columns && pose.split > .5, pad = columns ? 0 : few ? 6 : (slots.kar.h / C - L.thick) / 2
     for (let n = 0; n < N; n++) {
+      if (few && !kept(CHR[n])) continue
       const b = L.band(n)
       if (columns ? y >= b.y && y < b.y + b.h && x >= b.x - pad && x <= b.x + b.w + 10 : x >= b.x && x < b.x + b.w && y >= b.y - pad && y <= b.y + b.h + pad) return n
     }
@@ -323,8 +341,9 @@ export function hitGroup(x: number, y: number, slots: Slots, pose: Pose, columns
   if (!(pose.fold > .99 && (pose.split < .01 || pose.split > .99) && (pose.lift < .01 || pose.lift > .99))) return null
   const L = layout(pose.lift > .5 ? slots.cmp : pose.split > .5 ? slots.same : slots.kar, columns, pose.split > .5 ? 1 : 0)
   for (let c = 0; c < C; c++) {
-    const w = L.whole(c)
-    if (columns ? y < w.y - 1 && y > w.y - 44 && Math.abs(x - w.x - w.w / 2) < w.w / 2 + 10 : x < w.x - 1 && x > w.x - 30 && y > w.y - 4 && y < w.y + w.h + 4) return all(c, w.x + w.w / 2, w.y, w.w)
+    const w = L.whole(c), few = !columns && pose.split > .5
+    if (few && !kept(c)) continue
+    if (few ? y < w.y - 4 && y > w.y - 26 : columns ? y < w.y - 1 && y > w.y - 44 && Math.abs(x - w.x - w.w / 2) < w.w / 2 + 10 : x < w.x - 1 && x > w.x - 30 && y > w.y - 4 && y < w.y + w.h + 4) return all(c, w.x + w.w / 2, w.y, w.w)
     // everything left of the bar, up to its neighbour, reads as the bracket, so a one-pixel line is not the target
     if (!columns || x >= w.x || x < w.x - 22) continue
     let n = START[c]

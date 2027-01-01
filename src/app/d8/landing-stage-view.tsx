@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
 import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
-import { contact, draw, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
+import { contact, draw, FEW, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
 import { CAPTIONS, Formats } from './landing-formats'
 
 const [A, B] = DATA.people, SH = DATA.shared
@@ -32,6 +32,7 @@ const PACE = (p: number) => (p > 1 && p < 2 ? .00062 : p > 3 && p < 4 ? .0009 : 
 /** How each thing the ring hits flies: across, up and round, in fractions of the page and in turns. */
 const KICKS = [[-.5, -1.15, -.55], [-.34, -1.5, .5], [-.5, -1.5, -.7], [-.75, -1.1, .9], [-.3, -1.25, -1.1], [-.62, -.85, .6]]
 
+const FEW_DIFF = DATA.diff.filter((d, n) => d > 0 && FEW.includes(CHR[n])).length
 const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
 
 type Tip = { n: number; group: Group | null; x: number; y: number; scene: number; at: 'above' | 'below' | 'left' | 'right' } | null
@@ -289,7 +290,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(3)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">These {FEW.length} chromosomes hold all {SH.traits.length} bands.</span><span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
         </div>
 
         <div ref={scene(5)} className="scene pair">
@@ -305,7 +306,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(4)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers.</p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length} of the 18 chromosomes, with {FEW_DIFF} of the {DATA.count.different} differences.</span></p>
         </div>
 
         {tip && <div className={'tip ' + tip.at} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
@@ -324,8 +325,8 @@ export default function LandingStage() {
 function Who() {
   return (
     <ul className="who">
-      <li><i>A</i>Example A<span className="wide">, left of each pair</span><span className="narrow">, top of each pair</span></li>
-      <li><i>B</i>Example B<span className="wide">, right of each pair</span><span className="narrow">, bottom of each pair</span></li>
+      <li><i>A</i>Example A<span className="wide">, left of each pair</span></li>
+      <li><i>B</i>Example B<span className="wide">, right of each pair</span></li>
     </ul>
   )
 }
