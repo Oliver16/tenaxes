@@ -7,10 +7,11 @@ import { answerSets } from './freeze/sets.mjs'
 const unwrap = m => m.default && Object.keys(m).filter(k => k !== 'module.exports').length === 1 ? m.default : m
 const load = async path => unwrap(await import(path))
 const { editions } = await load('./editions.ts')
-const { updates } = await load('./updates.ts')
 const CHANGED = 'S5b.b/Common/1', LOST = 'EC-02/Cases/1'
 mock.module(new URL('./editions.ts', import.meta.url), { namedExports: { newest: 'cases-8',
   editions: { ...editions, 'cases-8': { ...editions['cases-2'], bank: 'original', wording: 'original', updatesFrom: ['original', 'cases-1', 'cases-2'] } } } })
+// Loaded after the stand-in, because it reads the registry.
+const { updates } = await load('./updates.ts')
 mock.module(new URL('./updates.ts', import.meta.url), { namedExports: { updates: { ...updates, 'cases-8': {
   original: [...updates['cases-2'].original, CHANGED], 'cases-1': [...updates['cases-2']['cases-1'], CHANGED], 'cases-2': [CHANGED],
 } } } })
