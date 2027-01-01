@@ -98,6 +98,25 @@ export function parseDraft(value: unknown): Draft {
     ...(Array.isArray(carried?.slots) ? { carried: { slots: carried.slots } } : {}) }
 }
 
+/** Saving has stopped until the person acts: the survey changed version, the draft is gone, or the session ended. */
+export type Blocked = null | 'version' | 'gone' | 'session'
+export type Refusal = Exclude<Blocked, null> | 'conflict' | 'error'
+
+/** Why the server refused a save. 412 means the request no longer comes from the account this page belongs to. */
+export function refusal(status: number, message = ''): Refusal {
+  if (status === 404) return 'gone'
+  if (status === 412) return 'session'
+  if (status === 409) return /refresh/i.test(message) ? 'version' : 'conflict'
+  return 'error'
+}
+
+/** What to tell someone whose session ended on this page. */
+export function sessionEndedText(unsent: 'browser' | 'page' | null) {
+  return 'Your session ended. Sign in again to resume your account survey.' + (unsent
+    ? ' Your latest answers have not been sent yet. ' + (unsent === 'browser' ? 'They are kept in this browser for up to 30 days and will be sent when you sign in.' : 'Keep this page open until you do, or they will be lost.')
+    : '')
+}
+
 export function sameLayout(a: Draft, b: Draft) {
   return a.edition === b.edition && a.orderIndex === b.orderIndex
 }

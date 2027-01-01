@@ -15,9 +15,9 @@ import GroupedSurveyCard, { Given, Rich } from './GroupedSurveyCard'
 import { splitHelp } from './card-help'
 import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, same, surveyScreens } from './survey-path'
 import {
-  VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, sameLayout,
-  trueInteractions, writeBackup, writeDeviceCopy,
-  type BackupRef, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
+  VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, refusal, sameLayout,
+  sessionEndedText, trueInteractions, writeBackup, writeDeviceCopy,
+  type BackupRef, type Blocked, type Change, type Draft, type Interaction, type InteractionChanges, type Interactions,
 } from './survey-recovery'
 import originalEdits from '@/lib/d8/survey-copy.json'
 
@@ -30,8 +30,6 @@ const SAVE_DELAY = 400, SAVE_TIMEOUT = 20000, SUBMIT_TIMEOUT = 45000
 
 type Save = 'idle' | 'pending' | 'saving' | 'saved'
 type Trouble = null | 'offline' | 'error'
-/** Saving has stopped until the person decides: the survey changed version, or the draft on the server is gone. */
-type Blocked = null | 'version' | 'gone'
 type Clash = { slot: string; kept: Answer; dropped: Answer }
 type Notice = { text: string; clashes?: Clash[] }
 const PACE = 'polyaxis-d8-pace'
@@ -174,14 +172,11 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
 
 function signedOutText(owner: string, chosen: boolean) {
   if (chosen) return 'You signed out. Sign in again to resume your account survey.'
-  const place = unsentPlace(owner)
-  return 'Your session ended. Sign in again to resume your account survey.' + (place
-    ? ' Your latest answers have not been sent yet. ' + (place === 'browser' ? 'They are kept in this browser for up to 30 days and will be sent when you sign in.' : 'Keep this page open until you do, or they will be lost.')
-    : '')
+  return sessionEndedText(unsentPlace(owner))
 }
 
 export default function Survey() {
-  const { user, loading } = useAuth()
+  const { user, session, loading } = useAuth()
   const owner = user?.id ?? 'guest'
   const previous = useRef(owner)
   const chosen = useRef(true)
@@ -193,12 +188,12 @@ export default function Survey() {
     return () => window.removeEventListener('d8-owner-signed-out', left)
   }, [])
   const findSaved = useRef(false)
-  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} findSaved={findSaved} />
+  const survey = <SurveySession key={owner} owner={owner} initializing={loading} signedOut={signedOut} findSaved={findSaved} session={session} />
   return user ? <D8Account key={owner} findSaved={findSaved.current}>{survey}</D8Account> : survey
 }
 
-function SurveySession({ owner, initializing, signedOut, findSaved }: {
-  owner: string; initializing: boolean; signedOut: string; findSaved: MutableRefObject<boolean>
+function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
+  session: unknown; owner: string; initializing: boolean; signedOut: string; findSaved: MutableRefObject<boolean>
 }) {
   const prefix = unsentPrefix(owner)
   const [layout, setLayout] = useState<Pick<Draft, 'edition' | 'orderIndex'>>({})
@@ -328,10 +323,9 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
         const res = await timed('/api/d8/progress', {
           method: 'PUT', headers: { 'Content-Type': 'application/json', 'x-d8-owner': owner }, body, keepalive: body.length < 60000,
         }, SAVE_TIMEOUT)
-        if (res.status === 404) { halted.current = 'gone'; break }
-        if (res.status === 412) { halted.current = 'version'; break }
-        if (res.status === 409) {
-          if (/refresh/i.test(await errorText(res))) { halted.current = 'version'; break }
+        const refused = res.ok ? null : refusal(res.status, await errorText(res))
+        if (refused === 'gone' || refused === 'version' || refused === 'session') { halted.current = refused; break }
+        if (refused === 'conflict') {
           if (++tries > 5) throw new Error('409')
           const server = await readDraft(owner)
           if (!server || server.revision < stored.current.revision) { halted.current = 'gone'; break }
@@ -632,10 +626,9 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
           interactions: stored.current.edition === newest ? marks.current : undefined,
         }),
       }, SUBMIT_TIMEOUT)
-      if (res.status === 404) { halted.current = 'gone'; setBlocked('gone'); return }
-      if (res.status === 412) { halted.current = 'version'; setBlocked('version'); return }
-      if (res.status === 409) {
-        if (/refresh/i.test(await errorText(res))) { halted.current = 'version'; setBlocked('version'); return }
+      const refused = res.ok || res.status === 422 ? null : refusal(res.status, await errorText(res))
+      if (refused === 'gone' || refused === 'version' || refused === 'session') { halted.current = refused; setBlocked(refused); return }
+      if (refused === 'conflict') {
         const server = await readDraft(owner)
         if (!server || server.revision < stored.current.revision) { halted.current = 'gone'; setBlocked('gone'); return }
         if (!sameLayout(server, stored.current)) { halted.current = 'version'; setBlocked('version'); return }
@@ -825,6 +818,22 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
     return () => window.removeEventListener('d8-before-auth', check)
   }, [owner, phase, submitting, blocked, current, answers, picked, q, flush, dirty, findSaved])
 
+  // Signing in again on this page makes a new session. Send what was waiting, without leaving the question.
+  const endedSession = useRef<unknown>(null)
+  useEffect(() => {
+    if (blocked !== 'session') { endedSession.current = session; return }
+    if (!session || session === endedSession.current) return
+    halted.current = null
+    setBlocked(null)
+    void flush()
+  }, [blocked, session, flush])
+  useEffect(() => {
+    if (blocked !== 'session') return
+    const allow = (e: Event) => { (e as CustomEvent).detail.ready = Promise.resolve('') }
+    window.addEventListener('d8-before-auth', allow)
+    return () => window.removeEventListener('d8-before-auth', allow)
+  }, [blocked])
+
   useEffect(() => {
     if (owner === 'guest') return
     const prepare = async () => {
@@ -973,6 +982,12 @@ function SurveySession({ owner, initializing, signedOut, findSaved }: {
             {blocked === 'version' ? <>
               <p><b>The survey was updated after you opened this page.</b> New answers can’t be saved from this older copy. Refresh to load the current one.{unsent > 0 && ' Your latest changes are pending.'}</p>
               <div className="d8s-row"><button type="button" className="d8s-primary" onClick={() => { refreshing.current = true; window.location.reload() }}>Refresh</button></div>
+            </> : blocked === 'session' ? owner === 'guest' ? <>
+              <p><b>You signed in after opening this page.</b> Refresh to continue with your account. The guest answers on this page are kept in this browser.</p>
+              <div className="d8s-row"><button type="button" className="d8s-primary" onClick={() => { refreshing.current = true; window.location.reload() }}>Refresh</button></div>
+            </> : <>
+              <p>{sessionEndedText(backedUp ? 'browser' : 'page')}</p>
+              <SaveGuest signInOnly />
             </> : <>
               <p><b>We can’t find your saved answers.</b> Check <a href="/d8/history">My genomes and saved drafts</a> if you submitted the survey.</p>
               <p>This page still holds your answers. You can save them as a new draft or start again.</p>
