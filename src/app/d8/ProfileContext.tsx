@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react'
 import { questions, type Answers } from '@/lib/d8/bank'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
+import descriptions from './profile-descriptions.json'
 import catalog from '@/lib/d8/catalog.json'
 import { applicationReadings } from './application-readings'
 import { topicsForEdition } from './profile-context'
@@ -32,6 +33,7 @@ export default function ProfileContext({result}:{result:{edition?:string; answer
         {ids.map(key=><option key={key} value={key}>{names[key]}</option>)}
       </select>
     </label>
+    {id && <p className="mb-4 leading-relaxed">{descriptions[id as keyof typeof descriptions]}</p>}
     {selected.map(t=>{
       const rows=t.slots.filter(s=>bank[s] && result.answers[s]!==undefined)
       if (!rows.length) return null

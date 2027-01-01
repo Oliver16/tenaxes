@@ -114,3 +114,37 @@ test('scored mirrors retain both original vignettes and their answer meanings',(
     assert.deepEqual(case2Questions[slot].ids,questions[slot].ids)
   }
 })
+
+import descriptions from './profile-descriptions.json' with {type:'json'}
+import catalog from '../../lib/d8/catalog.json' with {type:'json'}
+test('all profiles have their own two or three sentence explanation',()=>{
+  assert.deepEqual(Object.keys(descriptions).sort(),Object.keys(catalog.names).sort())
+  assert.equal(new Set(Object.values(descriptions)).size,82)
+  for(const [id,text] of Object.entries(descriptions)){
+    assert.match(text,/^(?:[^.!?]+[.!?]){2,3}$/,id)
+  }
+})
+test('shared authority qualifies both mechanisms without changing saved evidence',()=>{
+  const rd=score('full',['RD.1','RD.2'],[])
+  const dd=score('full',['DD.1','DD.2'],[])
+  const raw={'AUTH.RD':rd,'AUTH.DD':dd}
+  for(const law of ['some_binding','concurrent']){
+    const result=presentProfiles({'G5.a/Common/1':law},raw)
+    for(const id of Object.keys(raw)){
+      assert.equal(result[id].grade,'qualified')
+      assert.match(result[id].policy,/legislators/)
+      assert.equal(raw[id].grade,'full')
+      assert.deepEqual(result[id].split,raw[id].split)
+    }
+  }
+  const rep=score('full',['RD.1','RD.2','RD.3'],[])
+  for(const law of ['representatives','advisory']){
+    assert.equal(presentProfiles({'G5.a/Common/1':law},{'AUTH.RD':rep})['AUTH.RD'].grade,'full')
+  }
+  assert.equal(presentProfiles({'G5.a/Common/1':'binding'},raw)['AUTH.DD'].grade,'full')
+  assert.equal(presentProfiles({},raw)['AUTH.RD'].grade,'qualified')
+  for(const grade of ['qualified','shared','hidden','scoped']){
+    const original=score(grade,['DD.1'],[])
+    assert.equal(presentProfiles({'G5.a/Common/1':'some_binding'},{'AUTH.DD':original})['AUTH.DD'].grade,grade)
+  }
+})

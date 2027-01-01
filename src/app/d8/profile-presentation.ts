@@ -16,6 +16,18 @@ export function presentProfiles(answers:Answers,scores:Record<string,unknown>,ed
     const families=(claims:string[])=>new Set(claims.map(key=>rules[key]?.family??key))
     const support=families(row.split.support), oppose=families(row.split.oppose)
     const classify=(grade:'hidden'|'scoped',policy:string)=>[id,{...row,grade,policy,display:'position',publishable:false,baseline:grade}]
+    // Describe who decides ordinary laws without changing the stored rule evidence.
+    if(row.grade==='full' && (id==='AUTH.DD'||id==='AUTH.RD')){
+      const law=answers['G5.a/Common/1']
+      const reason=law==='concurrent'
+        ? 'You require both legislators and voters to approve a law. Neither can enact it alone.'
+        : law==='some_binding'
+          ? 'You give legislators the final say on most laws and voters a binding vote on some. This combines representative and direct democracy.'
+          : id==='AUTH.RD' && !row.split.support.includes('RD.3')
+            ? 'Electing representatives and letting winners take office leaves open who decides ordinary laws.'
+            : ''
+      if(reason)return [id,{...row,grade:'qualified',policy:reason}]
+    }
     if(id==='CULT.06'&&(answers['BE-13/Common/1']==='irrelevant'||['irrelevant','none'].includes(String(answers['BE-13/Clarify/1'])))){
       return classify('hidden','You reject an ancestry requirement. Other views you hold about national belonging do not establish ethnic nationalism.')
     }
