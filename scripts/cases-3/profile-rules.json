@@ -19624,34 +19624,6 @@
    ],
    "typical": [
     {
-     "id": "CULT.03.424",
-     "belief": "People of privilege owe special duties to those in poverty.",
-     "strength": "full, provisional",
-     "supported_by": [
-      [
-       {
-        "question": "The wealthiest and most influential family in a town lives very well while some of their neighbors struggle to buy groceries. That family has a greater duty to help than residents who are simply getting by.",
-        "answers": [
-         "Agree",
-         "Strongly agree"
-        ]
-       }
-      ]
-     ],
-     "opposed_by": [
-      [
-       {
-        "question": "The wealthiest and most influential family in a town lives very well while some of their neighbors struggle to buy groceries. That family has a greater duty to help than residents who are simply getting by.",
-        "answers": [
-         "Disagree",
-         "Strongly disagree"
-        ]
-       }
-      ]
-     ],
-     "source": "No passage recorded for this belief."
-    },
-    {
      "id": "CULT.03.430",
      "belief": "Rank accepted, with duties attached",
      "strength": "partial",

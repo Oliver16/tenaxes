@@ -87,6 +87,56 @@ class Sources(unittest.TestCase):
         done = subprocess.run([sys.executable, str(ROOT / 'scripts/cases-3/build_scorer.py'), '--check'], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr + done.stdout)
 
+    def test_each_check_of_the_build_stops_on_what_it_is_for(self):
+        script = build_script()
+        checks, pairs, load = script.checks, script.pairs, script.load
+        good = [load(f) for f in (script.BUILT, script.CATALOG, script.ACROSS)]
+        broken = lambda change: [change(*(copy := json.loads(json.dumps(good)))), copy][1]
+
+        def stops(change, words, bank=BANK):
+            with self.assertRaises(SystemExit) as stopped:
+                checks.run(*broken(change), bank, script.need)
+            self.assertIn(words, str(stopped.exception))
+        belief = lambda t, p, k: t['profiles'][p]['beliefs'][k]
+        checks.run(*good, BANK, script.need)
+        stops(lambda t, c, a: [b.update(support=[[['S5a.a/Common/1', ['open']]]]) for b in t['profiles']['AUTH.CIV']['beliefs'].values() if b['role'] == 'defining'], 'fewer than three questions')
+        stops(lambda t, c, a: belief(t, 'AUTH.ABS', 'ABS.1')['oppose'].append([['S5b.b/Common/1', ['hereditary']]]), 'counts for one defining belief and against one')
+        stops(lambda t, c, a: a['incompatible'].append(['AUTH.SUB', 'OUT.15', 'Made up.', ['S1.a/Common/1']]), 'no answer is behind')
+        stops(lambda t, c, a: None, 'no rule across profiles reads', {**BANK, 'NEW/made-up': BANK['S1.a/Common/1']})
+        stops(lambda t, c, a: belief(t, 'AUTH.ABS', 'ABS.5').update({s: belief(t, 'AUTH.ABS', 'ABS.1')[s] for s in ('support', 'oppose')}), 'exactly the same answers')
+        stops(lambda t, c, a: c['rules']['AUTH.CL']['ECON.02.571'].pop('alone'), 'ticked alone')
+        # A belief that no longer contradicts another takes its pairs off the generated list, and the build says so.
+        tables, _, across = broken(lambda t, c, a: [b.update(support=[], oppose=[]) for b in t['profiles']['AUTH.ABS']['beliefs'].values()])
+        with self.assertRaises(SystemExit) as stopped:
+            pairs.assembled(tables['profiles'], across, BANK, script.need)
+        self.assertIn('no answer now separates', str(stopped.exception))
+        self.assertEqual(pairs.assembled(good[0]['profiles'], good[2], BANK, script.need), good[2]['incompatible'])
+
+    def test_a_shared_belief_is_written_once(self):
+        script = build_script()
+        profiles, shared = script.load(script.HERE / 'profiles.json'), script.load(script.HERE / 'beliefs.json')
+        # A second copy of the same answers in another profile stops the build.
+        profiles['AUTH.ABS']['beliefs']['ABS.1'] = {**{k: v for k, v in profiles['AUTH.ABS']['beliefs']['ABS.1'].items() if k != 'shared'}, **shared['monarch']}
+        original = script.load
+        script.load = lambda path: {'profiles.json': profiles, 'beliefs.json': shared}.get(path.name) or original(path)
+        with self.assertRaises(SystemExit) as stopped:
+            script.written()
+        self.assertIn('Put it in beliefs.json once', str(stopped.exception))
+
+    def test_approved_sentences_go_to_the_right_place(self):
+        sys.path.insert(0, str(ROOT / 'scripts/cases-3'))
+        from apply_sentences import apply
+        fresh = lambda: [json.loads((ROOT / 'scripts/cases-3' / f).read_text(encoding='utf-8')) for f in ('profiles.json', 'beliefs.json')]
+        entry = lambda p, k, new: {'profile': p, 'id': k, 'new': new}
+        profiles, shared = fresh()
+        refused, gone, changed, also = apply([entry('AUTH.ABS', 'ABS.1', 'Made up.'), entry('AUTH.ABS', 'ABS.2', 'Also made up.'), entry('AUTH.ABS', 'ABS.99', 'Nowhere.')], profiles, shared)
+        self.assertEqual((refused, gone, changed, also), ([], ['AUTH.ABS ABS.99: Nowhere.'], 2, ['monarch: also changes AUTH.CM CM.1']))
+        self.assertEqual((shared['monarch']['claim'], profiles['AUTH.ABS']['beliefs']['ABS.2']['claim']), ('Made up.', 'Also made up.'))
+        self.assertNotIn('claim', profiles['AUTH.ABS']['beliefs']['ABS.1'])
+        profiles, shared = fresh()
+        refused, *_ = apply([entry('AUTH.ABS', 'ABS.1', 'One.'), entry('AUTH.CM', 'CM.1', 'Another.'), entry('AUTH.ABS', 'ABS.2', 'Third.')], profiles, shared)
+        self.assertEqual((len(refused), [profiles, shared]), (1, fresh()))   # and nothing changed
+
     def test_a_usual_case_is_not_required_in_the_other_two_modes(self):
         from d8_runtime._cases3 import export89
         default = export89.MODE
@@ -159,7 +209,7 @@ class Sources(unittest.TestCase):
     def test_the_published_catalog_reads_only_real_answers(self):
         catalog = json.loads((ROOT / 'src/lib/d8/cases-3-catalog.json').read_text(encoding='utf-8'))
         self.assertEqual(len(catalog['names']), 82)
-        self.assertEqual(sum(map(len, catalog["rules"].values())), 850)
+        self.assertEqual(sum(map(len, catalog["rules"].values())), 849)
         for rules in catalog['rules'].values():
             for rule, row in rules.items():
                 for side in ('support', 'oppose'):

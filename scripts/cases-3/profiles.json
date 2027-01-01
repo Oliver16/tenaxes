@@ -4194,18 +4194,6 @@
  "CULT.03": {
   "name": "One-nation (paternalist) conservatism (ON)",
   "beliefs": {
-   "CULT.03.424": {
-    "claim": "People of privilege owe special duties to those in poverty.",
-    "role": "common",
-    "strength": "full",
-    "provisional": true,
-    "support": [
-     "CU-10/Common/1 = agree"
-    ],
-    "oppose": [
-     "CU-10/Common/1 = disagree"
-    ]
-   },
    "CULT.03.425": {
     "claim": "No public duty to the poor",
     "role": "contrary",

@@ -25,3 +25,43 @@ An old answer carries only if the person would be saying the same thing to the s
 1. A general question that became a specific case is asked again. Such cards are under `ask_again`, and the build stops if one gets a carry rule. A script cannot recognize a new one.
 2. A new or reworded choice beside a carried answer may split it. The build lists these, and `check_bank.py` fails, until `carry_reviewed` names those choices in the same words. "Something else" and the like do not count.
 3. A checklist answer never carries onto a question with a box the old one lacked. The build stops.
+
+# The cases-3 matching rules
+
+| To change | Edit | Written for you |
+| --- | --- | --- |
+| A profile, or a belief only it holds | `profiles.json` | |
+| The sentence or the answers of a belief that two or more profiles hold | `beliefs.json`, once. Each profile points at it with `"shared": "its-id"` and keeps its own belief id, role, kind, strength, reason and sources | |
+| Rule-outs, limits and the other tables across profiles | `src/app/d8/reconcile-cases-3.json` | |
+| Which profiles cannot both match | Nothing. `pairs.py` works it out from the irreducible beliefs and the rule-outs | `incompatible` in `reconcile-cases-3.json` |
+| The sentence and questions shown for such a pair | `pair-reasons.json` | |
+| A pair the rules do not find | `pair-exceptions.json`, with a reason | |
+| A pair the rules find and the scorer does not use | `pair-candidates.json`. To use it, move it to `pair-reasons.json` | |
+| A question that no rule reads | `unscored.json`, with a reason | |
+| What a check lets through | `check-exceptions.json`, with a reason | |
+| How a full match is decided | `settings.json` | |
+
+To give one profile its own version of a shared belief, replace `shared` in that profile with `claim`, `support` and `oppose`. The build stops
+if two profiles hold exactly the same answers in two places, so a second copy cannot creep back. Two beliefs with the same support and a
+different `oppose` are two beliefs.
+
+After a change, in this order:
+
+```
+python3 scripts/cases-3/build_scorer.py      # the scorer's tables, the published catalog and the pair list. Runs every check
+python3 scripts/cases-3/holders.py           # a sincere holder and the smallest full match of each view
+python3 scripts/cases-3/profile_rules.py     # every rule in words, profile-rules.json
+python3 scripts/cases-3/grades.py compare FILE   # did a grade move? Record FILE before you start, outside the repo
+```
+
+`checks.py` holds the checks, and `python3 scripts/cases-3/checks.py` prints what each one counted. `build_scorer.py --check` runs them
+without writing, and pytest runs that. They stop the build when:
+
+1. an ordinary profile has fewer than three questions behind its defining beliefs;
+2. one answer on its own counts both for and against the defining beliefs of a profile;
+3. a contradictory pair has no answer behind it and no written reason, or an edit adds or removes a pair;
+4. a question is read by no rule and is not in `unscored.json`, or is in it and is read;
+5. two beliefs of one profile rest on exactly the same answers;
+6. the catalog loses a “ticked alone” condition (`A = x!`). The catalog lists those boxes in `alone`.
+
+`apply_sentences.py FILE --check` shows what a list of approved sentences would change, and without `--check` writes them where they belong.

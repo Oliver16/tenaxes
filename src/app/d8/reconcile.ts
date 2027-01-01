@@ -40,7 +40,9 @@ export type Tables = {
   gates: Record<string, Gate[][]>
   incompatible: Pair[]
   /** The published beliefs, so that a card can name the one that is still open and the question that would settle it. */
-  rules?: Record<string, Record<string, { claim?: string; family?: string; role?: string; kind?: string; support: [slot: string, codes: string[]][][] }>>
+  rules?: Record<string, Record<string, { claim?: string; family?: string; role?: string; kind?: string; support: [slot: string, codes: string[]][][]
+    /** Boxes that count only when no other box is ticked. */
+    alone?: { support?: Record<string, string[]> } }>>
   mixes: [a: string, b: string, note: string][]
   /** How a full match is decided (scripts/cases-3/settings.json). Only the first value asks for every defining belief. */
   mode?: 'minimum-three-defining' | 'by-kind' | 'irreducible-plus-evidence'
@@ -143,9 +145,11 @@ export function reconcile(given: Answers, rows: Record<string, unknown>, tables:
   const openBeliefs = (id: string) => {
     const claims = at(id)?.unsettled ?? [], all = tables.rules?.[id] ?? {}
     const toAsk = claims.flatMap(claim => {
-      const lines = all[claim]?.support ?? []
+      const lines = all[claim]?.support ?? [], alone = all[claim]?.alone?.support ?? {}
+      // A box that must be ticked alone settles nothing beside another box, so its question is still open.
+      const settles = (row: Row) => [answers[row.slot]].flat().length > 1 ? holds({ ...row, codes: row.codes.filter(code => !alone[row.slot]?.includes(code)) }) : holds(row)
       // The shortest way left to support it that the survey has not closed.
-      const ways = lines.map(line => line.filter(([slot, codes]) => !holds({ slot, codes })).map(([slot]) => slot)).filter(way => way.length)
+      const ways = lines.map(line => line.filter(([slot, codes]) => !settles({ slot, codes })).map(([slot]) => slot)).filter(way => way.length)
       return (ways.filter(way => !way.some(slot => closed(slot, v => v !== undefined))).sort((a, b) => a.length - b.length)[0] ?? ways[0] ?? [])
     })
     const names = claims.map(claim => `“${(all[claim]?.claim ?? '').replace(/\.$/, '')}”`)

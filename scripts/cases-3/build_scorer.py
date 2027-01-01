@@ -21,6 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import checks  # noqa: E402
 import pairs  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -108,11 +109,21 @@ def compiled(source, bank, headings, mode):
 
 
 def catalog(source, tables):
-    """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give."""
+    """The published rules. Lines that read an empty box are in `empty`, apart from the answers people give. `alone` names the boxes that
+    count only when no other box is ticked (“x!”), because the lines themselves name plain answers."""
     released = load(ROOT / 'src/lib/d8/catalog.json')
     mode, rules = tables['mode'], {}
     given = lambda lines: [[[s, sorted({c.rstrip('!') for c in codes})] for s, codes, *other in line if not other] for line in lines if not any(c[0] == '~' for _, codes, *_ in line for c in codes)]
     empty = lambda lines: [[[s, [c[1:] for c in codes]] for s, codes, *_ in line] for line in lines if any(c[0] == '~' for _, codes, *_ in line for c in codes)]
+    def alone(belief):
+        out = {}
+        for side in ('support', 'oppose'):
+            for line in belief[side]:
+                for slot, codes, *_ in line:
+                    for code in codes:
+                        if code[-1] == '!' and code[:-1] not in out.setdefault(side, {}).setdefault(slot, []):
+                            out[side][slot].append(code[:-1])
+        return {side: {slot: codes for slot, codes in slots.items() if codes} for side, slots in out.items() if any(slots.values())}
     for name in released['rules']:
         rules[name] = {}
         for rule, b in source[name]['beliefs'].items():
@@ -120,7 +131,7 @@ def catalog(source, tables):
             usual = b.get('kind') == 'application' and mode != 'minimum-three-defining'
             role = {'common': 'Typical', 'contrary': 'Contradictory'}.get(b['role']) or ('Typical' if usual else 'Core')
             rules[name][rule] = {'family': b.get('family', rule), 'claim': b['claim'], 'role': role, 'quality': b['strength'], 'tentative': b.get('provisional', False),
-                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), 'cases': [],
+                                 'support': given(t['support']), 'oppose': given(t['oppose']), **({'empty': empty(t['oppose'])} if empty(t['oppose']) else {}), **({'alone': alone(t)} if alone(t) else {}), 'cases': [],
                                  **{k: b[k] for k in ('source',) if k in b}, **({'cites': b.get('cites', [])} if 'source' in b else {}), **({'defining': b['added']} if 'added' in b else {}),
                                  **({'kind': b['kind']} if 'kind' in b else {})}
             need(not empty(t['support']), f'{rule}: an empty box cannot support a belief')
@@ -134,7 +145,9 @@ def outputs():
     text = lambda value: json.dumps(value, ensure_ascii=False, separators=(',', ':')) + '\n'
     across = load(ACROSS)
     across['incompatible'] = pairs.assembled(tables['profiles'], across, bank, need)
-    return {BUILT: text(tables), CATALOG: text(catalog(source, tables)), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n'}
+    published = catalog(source, tables)
+    checks.run(tables, published, across, bank, need)
+    return {BUILT: text(tables), CATALOG: text(published), ACROSS: json.dumps(across, ensure_ascii=False, indent=1) + '\n'}
 
 
 if __name__ == '__main__':
