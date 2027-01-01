@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
-import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START } from './landing-data'
-import { draw, hit, span, tally, type Box, type Pose, type Slots } from './landing-stage'
+import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
+import { contact, draw, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
+import { CAPTIONS, Formats } from './landing-formats'
 
 const [A, B] = DATA.people, SH = DATA.shared
 /** The hero reads one clear answer from each chromosome in turn. */
@@ -13,33 +14,40 @@ const STOPS = DATA.chr.map((_, c) => {
   const pool = all.length ? all : any
   return pool[Math.floor(pool.length / 2)] ?? START[c]
 })
+const ZERO: Pose = { out: 0, roll: 0, unroll: 0, fold: 0, split: 0, dim: 0, lift: 0, count: 0 }, STRIP: Pose = { ...ZERO, out: 1, roll: 1, unroll: 1 }
 const POSES: Pose[] = [
-  { unroll: 0, fold: 0, split: 0, dim: 0, lift: 0, count: 0 }, { unroll: 1, fold: 0, split: 0, dim: 0, lift: 0, count: 0 },
-  { unroll: 1, fold: 1, split: 0, dim: 0, lift: 0, count: 0 }, { unroll: 1, fold: 1, split: 1, dim: 1, lift: 0, count: 0 },
-  { unroll: 1, fold: 1, split: 1, dim: 0, lift: 1, count: 1 },
+  ZERO, { ...ZERO, out: 1 }, STRIP, { ...STRIP, fold: 1 }, { ...STRIP, fold: 1, split: 1, dim: 1 }, { ...STRIP, fold: 1, split: 1, lift: 1, count: 1 },
 ]
-/** Position along the story: 0 to 4, a whole number wherever a scene is at rest. Everything below is settled at whole numbers. */
+/** Where along the story the ring rolls back in through the ordinary tests. */
+const ROLL = [1.08, 1.6]
+/** Position along the story: 0 to 5, a whole number wherever a scene is at rest. Everything below is settled at whole numbers. */
 const poseAt = (p: number): Pose => ({
-  unroll: span(p, .08, .97), fold: span(p, 1.1, 1.92), split: span(p, 2.1, 2.7), dim: span(p, 2.3, 2.92) * (1 - span(p, 3.1, 3.5)),
-  lift: span(p, 3.1, 3.5), count: span(p, 3.2, 3.97),
+  out: span(p, .04, .8), roll: span(p, ROLL[0], ROLL[1]), unroll: span(p, ROLL[1], 1.97), fold: span(p, 2.1, 2.92), split: span(p, 3.06, 3.72),
+  dim: span(p, 3.74, 3.97) * (1 - span(p, 4.1, 4.5)), lift: span(p, 4.1, 4.5), count: span(p, 4.2, 4.97),
 })
-const FADES = [[-2, -1, .06, .32], [.8, .96, 1.04, 1.26], [1.76, 1.94, 2.04, 2.24], [2.62, 2.9, 3.02, 3.2], [3.3, 3.55, 9, 10]]
+const FADES = [[-2, -1, .06, .32], [.6, .9, 1.98, 2], [1.72, 1.94, 2.04, 2.26], [2.76, 2.94, 3.02, 3.16], [3.3, 3.55, 4.02, 4.2], [4.3, 4.55, 9, 10]]
 const LAST = POSES.length - 1
+/** The two changes that tell a story by moving, the kick and the second genome arriving, get longer than the rest. */
+const PACE = (p: number) => (p > 1 && p < 2 ? .00062 : p > 3 && p < 4 ? .0009 : .0018)
+/** How each thing the ring hits flies: across, up and round, in fractions of the page and in turns. */
+const KICKS = [[-.5, -1.15, -.55], [-.34, -1.5, .5], [-.5, -1.5, -.7], [-.75, -1.1, .9], [-.3, -1.25, -1.1], [-.62, -.85, .6]]
 
 const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
 
-type Tip = { n: number; x: number; y: number; both: boolean; below: boolean } | null
+type Tip = { n: number; group: Group | null; x: number; y: number; scene: number; at: 'above' | 'below' | 'left' | 'right' } | null
+const count = (g: Group, f: (n: number) => boolean) => { let k = 0; for (let n = g.from; n < g.to; n++) if (f(n)) k++; return k }
 
 export default function LandingStage() {
   const wrap = useRef<HTMLDivElement>(null), pin = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
   const scenes = useRef<(HTMLDivElement | null)[]>([]), slotEls = useRef<(HTMLDivElement | null)[]>([])
+  const tests = useRef<HTMLDivElement>(null), testText = useRef<(HTMLDivElement | null)[]>([])
   const nDiff = useRef<HTMLSpanElement>(null)
   const [flat, setFlat] = useState(false)
   const [stop, setStop] = useState(0)
   const [paused, setPaused] = useState(false)
   const [ringHover, setRingHover] = useState(-1)
   const [tip, setTip] = useState<Tip>(null)
-  const st = useRef({ slots: null as Slots | null, p: 0, goal: 0, grow: 0, hover: -1, scan: STOPS[0], columns: true, flat: false, raf: 0, dirty: true, seen: true })
+  const st = useRef({ slots: null as Slots | null, p: 0, goal: 0, grow: 0, hover: -1, group: null as Group | null, kicks: [] as { el: HTMLElement; at: number }[], scan: STOPS[0], columns: true, flat: false, raf: 0, dirty: true, seen: true })
 
   // No pinned scroll when motion is reduced or the window is too short to hold a scene: every scene is drawn still, in order.
   useEffect(() => {
@@ -59,9 +67,18 @@ export default function LandingStage() {
     if (!g) return
     const k = cv.width / (cv.clientWidth || 1)
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, cv.clientWidth, cv.clientHeight)
-    const m = { hover: s.hover, scan: s.scan, grow: s.grow }
-    if (s.flat) POSES.forEach(p => draw(g, s.slots as Slots, p, { ...m, hover: -1, grow: 1 }, s.columns))
+    const m = { hover: s.hover, group: s.group ? [s.group.from, s.group.to] as [number, number] : null, scan: s.scan, grow: s.grow }
+    if (s.flat) POSES.forEach(p => draw(g, s.slots as Slots, p, { ...m, hover: -1, group: null, grow: 1 }, s.columns))
     else draw(g, s.slots, poseAt(s.p), m, s.columns)
+    // the ordinary tests stand still until the ring reaches them, then go
+    const W = cv.clientWidth, H = cv.clientHeight
+    s.kicks.forEach(({ el, at }, i) => {
+      const t = s.flat ? 0 : Math.max(0, s.p - at) / .36, [x, y, r] = KICKS[i % KICKS.length]
+      el.style.transform = t ? `translate(${(x * W * t).toFixed(1)}px,${((y * t + .55 * t * t) * H).toFixed(1)}px) rotate(${(r * t).toFixed(3)}turn)` : ''
+      el.style.visibility = t > 1.6 ? 'hidden' : ''
+    })
+    const quiet = s.flat ? 1 : 1 - span(s.p, 1.04, 1.24)
+    testText.current.forEach(el => { if (el) el.style.opacity = quiet.toFixed(3) })
     if (nDiff.current) nDiff.current.textContent = String(tally(s.flat ? 1 : poseAt(s.p).count))
   }, [])
 
@@ -74,7 +91,7 @@ export default function LandingStage() {
       const dt = Math.min(50, now - last); last = now
       const gap = s.goal - s.p
       // follow the scroll, but let each change take about half a second even when the scroll itself is a flick
-      const most = .0018 * dt * Math.max(1, gap * gap), move = gap * (1 - Math.exp(-dt / 80))
+      const most = PACE(s.p + gap * .001) * dt * Math.max(1, gap * gap), move = gap * (1 - Math.exp(-dt / 80))
       s.p = Math.abs(gap) < .0008 ? s.goal : s.p + Math.max(-most, Math.min(most, move))
       if (s.grow < 1) s.grow = Math.min(1, s.grow + dt / 1500)
       scenes.current.forEach((el, i) => {
@@ -99,7 +116,12 @@ export default function LandingStage() {
       hold = parseFloat(css.getPropertyValue('--hold')) / 100 || 0; gap = parseFloat(css.getPropertyValue('--gap')) / 100 || 1
       const o = el.getBoundingClientRect()
       const box = (i: number): Box => { const r = (slotEls.current[i] as HTMLElement).getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height } }
-      s.slots = { ring: box(0), strip: box(1), kar: box(2), same: box(3), cmp: box(4) }
+      // the tests are measured where they stand, whatever the kick is doing to them
+      const place = (e: HTMLElement): Box => { let x = 0, y = 0, n: HTMLElement | null = e; while (n && n !== el) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null } return { x, y, w: e.offsetWidth, h: e.offsetHeight } }
+      const t = tests.current as HTMLElement, old = place(t), things = Array.from(t.querySelectorAll<HTMLElement>('[data-kick]')).map(e => ({ el: e, b: place(e) }))
+      const r = Math.min(old.h / 2, o.width * .3, 210), left = Math.min(...things.map(k => k.b.x))
+      s.slots = { ring: box(0), strip: box(1), kar: box(2), same: box(3), cmp: box(4), width: o.width, roll: { r, x0: o.width + r * 1.1, x1: left + r * 1.05, y: old.y + old.h - r } }
+      s.kicks = things.map(({ el, b }) => ({ el, at: ROLL[0] + (ROLL[1] - ROLL[0]) * contact(s.slots as Slots, b.x + b.w * .94) }))
       s.columns = o.width >= 820
       // keep the backing store under the size phones refuse to draw
       const k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(14e6 / (o.width * o.height)))
@@ -133,7 +155,7 @@ export default function LandingStage() {
         from = raw; seen = Math.round(s.goal)
       }, 120)
       if (rest !== null) { const g = on ? Math.max(rest, p) : Math.min(rest, p); if (g !== rest) rest = null; s.goal = g } else s.goal = p
-      if (s.hover >= 0) { s.hover = -1; setTip(null); setRingHover(-1) }
+      if (s.hover >= 0 || s.group) { s.hover = -1; s.group = null; setTip(null); setRingHover(-1) }
       wake()
     }
     // A drag too short to leave a scene is pulled back once. Snapping then lets go until another scene is reached, so small
@@ -162,14 +184,26 @@ export default function LandingStage() {
     const s = st.current, el = pin.current
     if (!s.slots || !el) return
     const o = el.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top
-    let n = -1, which = 0
-    if (s.flat) POSES.forEach((p, i) => { if (n < 0) { const f = hit(x, y, s.slots as Slots, p, s.columns); if (f >= 0) { n = f; which = i } } })
-    else { const p = poseAt(s.p); n = hit(x, y, s.slots, p, s.columns); which = p.lift > .5 ? 4 : p.split > .5 ? 3 : p.fold > .5 ? 2 : p.unroll > .5 ? 1 : 0 }
-    if (n !== s.hover) { s.hover = n; wake() }
-    setRingHover(which === 0 ? n : -1)
-    setTip(n >= 0 && which > 0 ? { n, x: Math.min(Math.max(x, 140), o.width - 140), y, both: which >= 3, below: y < [s.slots.ring, s.slots.strip, s.slots.kar, s.slots.same, s.slots.cmp][which].y + 130 } : null)
+    const slots = s.slots, boxes = [slots.ring, slots.ring, slots.strip, slots.kar, slots.same, slots.cmp]
+    const now = poseAt(s.p), which = now.lift > .5 ? 5 : now.split > .5 ? 4 : now.fold > .5 ? 3 : now.unroll > .5 ? 2 : 0
+    let n = -1, group: Group | null = null, scene = which
+    for (const i of s.flat ? POSES.keys() : [which]) {
+      const pose = s.flat ? POSES[i] : now
+      n = hit(x, y, slots, pose, s.columns); if (n < 0) group = hitGroup(x, y, slots, pose, s.columns)
+      if (n >= 0 || group) { scene = i; break }
+    }
+    if (n !== s.hover || group?.from !== s.group?.from || group?.to !== s.group?.to) { s.hover = n; s.group = group; wake() }
+    setRingHover(scene === 0 ? n : -1)
+    // a group's card stands beside its chromosome, so it never covers what it describes
+    if (group && s.columns && scene > 2) {
+      const left = group.x > o.width / 2, reach = group.wide / 2 + 20
+      setTip({ n, group, x: group.x + (left ? -reach : reach), y: Math.min(group.y, o.height - 210), scene, at: left ? 'left' : 'right' })
+      return
+    }
+    const on = group ?? { x, y }, half = Math.min(150, o.width / 2)
+    setTip(group || (n >= 0 && scene > 0) ? { n, group, x: Math.min(Math.max(on.x, half), o.width - half), y: on.y, scene, at: on.y < boxes[scene].y + (group ? 200 : 130) ? 'below' : 'above' } : null)
   }
-  const leave = () => { const s = st.current; if (s.hover >= 0) { s.hover = -1; wake() } setTip(null); setRingHover(-1) }
+  const leave = () => { const s = st.current; if (s.hover >= 0 || s.group) { s.hover = -1; s.group = null; wake() } setTip(null); setRingHover(-1) }
   const top = () => { if (!st.current.flat) wrap.current?.scrollIntoView({ block: 'start' }) }
 
   const read = ringHover >= 0 ? ringHover : STOPS[stop]
@@ -205,28 +239,32 @@ export default function LandingStage() {
           </div>
         </div>
 
-        <div ref={scene(1)} className="scene versus">
-          <div className="v-text">
+        <div ref={scene(1)} className="scene versus old">
+          <div ref={el => { testText.current[0] = el }} className="v-text">
             <h2>Most political tests turn you into two, three or four numbers.</h2>
-            <p>An average hides the places where you break with your own side. Polyaxis never averages one belief with another.</p>
+            <p>Dozens of answers are averaged into each one. The places where you break with your own side disappear.</p>
           </div>
-          <div className="v-rows">
-            <div className="v-four">
-              <p><b>4</b> readings from a four-axis test</p>
-              <div aria-hidden="true">{[34, 61, 46, 72].map(x => <i key={x}><u style={{ left: x + '%' }} /></i>)}</div>
-            </div>
-            <div className="v-all">
-              <p><b>412</b> bands in a belief genome</p>
-              <div ref={slot(1)} className="slot" />
-            </div>
+          <div ref={tests} className="tests" aria-hidden="true"><Formats /></div>
+          <div ref={el => { testText.current[1] = el }} className="t-caps">
+            <ul>{CAPTIONS.map(([n, unit, values]) => <li key={n}><b>{n}</b> {unit}<span>{values}</span></li>)}</ul>
+            <p className="hint">Common result formats, drawn with made-up scores.</p>
           </div>
         </div>
 
-        <div ref={scene(2)} className="scene map">
+        <div ref={scene(2)} className="scene versus new">
+          <div className="v-text">
+            <h2>Polyaxis gives you 412.</h2>
+            <p>One band for each belief, and no belief is averaged with another. This is a belief genome.</p>
+          </div>
+          <div ref={slot(1)} className="slot" />
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> a band to read it, or a number to see its subject. This is Example genome A.</p>
+        </div>
+
+        <div ref={scene(3)} className="scene map">
           <div className="m-text">
-            <h2>Every belief has its own place.</h2>
+            <h2>Your worldview has 18 chromosomes.</h2>
             <div>
-              <p>412 bands in 18 chromosomes, one for each subject, and 56 bracketed regions. The order is the same for everyone, so any two people can be laid side by side.</p>
+              <p>Each chromosome is a subject, divided into regions. Each band is one belief, recorded as a trait. The order is the same for everyone, so you can hold your genome up against anyone else&rsquo;s.</p>
               <ul className="key">
                 <li><i className="g" style={{ background: GRAD_CSS }} />which side, and how far</li>
                 <li><i style={{ background: 'linear-gradient(90deg,' + NAMED[0] + ' 50%,' + NAMED[1] + ' 50%)' }} />a named answer</li>
@@ -235,28 +273,30 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(2)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read it. This is Example genome A.</p>
-        </div>
-
-        <div ref={scene(3)} className="scene pair">
-          <div className="m-text">
-            <h2>Same label: {SH.name.toLowerCase()}.</h2>
-            <div>
-              <p>Examples A and B are both full matches. Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
-              <ul className="key">
-                <li><i className="k" />supports a defining belief, shown on {SH.traits.length} bands</li>
-              </ul>
-              <p className="traits">{SH.traits.map(t => DATA.b[t[0]][0]).join(', ')}.</p>
-            </div>
-          </div>
-          <div ref={slot(3)} className="slot" />
-          <p className="hint"><span className="wide">Left half and left mark: Example A. Right half and right mark: Example B.</span><span className="narrow">Top half and top mark: Example A. Bottom: Example B.</span> <span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
+          <p className="hint"><span className="fine">Point at a band, a region&rsquo;s bracket or a chromosome&rsquo;s number.</span><span className="coarse">Tap a band, or a chromosome&rsquo;s number.</span> This is Example genome A.</p>
         </div>
 
         <div ref={scene(4)} className="scene pair">
           <div className="m-text">
+            <h2>Two people. One label.</h2>
+            <div>
+              <Who />
+              <p>Both are full matches for <b>{SH.name.toLowerCase()}</b>. Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
+              <ul className="key">
+                <li><i className="k" />supports a defining belief, shown on {SH.traits.length} bands</li>
+              </ul>
+              <p className="sr">{SH.traits.map(t => DATA.b[t[0]][0]).join(', ')}.</p>
+            </div>
+          </div>
+          <div ref={slot(3)} className="slot" />
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
+        </div>
+
+        <div ref={scene(5)} className="scene pair">
+          <div className="m-text">
             <h2>Same label. <span className="nb"><span ref={nDiff} aria-hidden="true">{DATA.count.different}</span><span className="sr">{DATA.count.different}</span> differences.</span></h2>
             <div>
+              <Who />
               <p>The same two genomes, with everything back in view. They differ on {DATA.count.different} of the {DATA.count.common} readings they both answered.</p>
               <ul className="key">
                 <li><i className="r" />different position ({DATA.count.different - DATA.count.strength})</li>
@@ -265,15 +305,40 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(4)} className="slot" />
-          <p className="hint"><span className="wide">Left half of each band: Example A. Right half: Example B.</span><span className="narrow">Top half of each band: Example A. Bottom half: Example B.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers.</p>
         </div>
 
-        {tip && <div className={'tip' + (tip.below ? ' below' : '')} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
-          <span>{CHR[tip.n] + 1}. {DATA.chr[CHR[tip.n]].n}, {REGION[tip.n].toLowerCase()}</span>
-          <b>{DATA.b[tip.n][0]}</b>
-          {tip.both ? <><p><i>A</i>{A.r[tip.n]}</p><p><i>B</i>{B.r[tip.n]}</p></> : <p>{A.r[tip.n]}</p>}
+        {tip && <div className={'tip ' + tip.at} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
+          {tip.group ? <GroupTip g={tip.group} scene={tip.scene} /> : <>
+            <span>{CHR[tip.n] + 1}. {DATA.chr[CHR[tip.n]].n}, {REGION[tip.n].toLowerCase()}</span>
+            <b>{DATA.b[tip.n][0]}</b>
+            {tip.scene >= 4 ? <><p><i>A</i>{A.r[tip.n]}</p><p><i>B</i>{B.r[tip.n]}</p></> : <p>{A.r[tip.n]}</p>}
+          </>}
         </div>}
       </div>
     </div>
+  )
+}
+
+/** Which genome is which, said the same way the drawing says it. */
+function Who() {
+  return (
+    <ul className="who">
+      <li><i>A</i>Example A<span className="wide">, left of each pair</span><span className="narrow">, top of each pair</span></li>
+      <li><i>B</i>Example B<span className="wide">, right of each pair</span><span className="narrow">, bottom of each pair</span></li>
+    </ul>
+  )
+}
+
+/** A whole chromosome lists its regions; a region lists the beliefs in it. Comparison scenes add what the two do there. */
+function GroupTip({ g, scene }: { g: Group; scene: number }) {
+  const size = g.to - g.from, shared = count(g, n => !!TRAIT[n]), names = g.whole ? DATA.chr[g.c].r.map(r => r[0]) : DATA.b.slice(g.from, g.to).map(b => b[0]), most = g.whole ? names.length : 5
+  return (
+    <>
+      <span>{g.whole ? 'Chromosome ' + (g.c + 1) : g.c + 1 + '. ' + DATA.chr[g.c].n}</span>
+      <b>{g.name}</b>
+      <p>{size} {size === 1 ? 'belief' : 'beliefs'}{g.whole && ' in ' + names.length + ' regions'}{scene === 4 && shared > 0 && ', ' + shared + ' defining'}{scene === 5 && ', A and B differ on ' + count(g, n => DATA.diff[n] > 0)}</p>
+      <ul>{names.slice(0, most).map((x, i) => <li key={i}>{x}</li>)}{names.length > most && <li>and {names.length - most} more</li>}</ul>
+    </>
   )
 }
