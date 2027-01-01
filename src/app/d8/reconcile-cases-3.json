@@ -5146,6 +5146,17 @@
      }
     ],
     "note": "You would back workers or residents taking over workplaces or land without the owners’ permission."
+   },
+   {
+    "all": [
+     {
+      "slot": "EC-01/Common/1/Detail",
+      "codes": [
+       "common"
+      ]
+     }
+    ],
+    "note": "You would have most of the economy held in common, with no separate owners."
    }
   ],
   "SOC.02": [
