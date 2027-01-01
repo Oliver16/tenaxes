@@ -1,5 +1,4 @@
-// The cases-3 data. The server always has it. A browser downloads it only when a page needs it, and a production build
-// leaves it out of the public files altogether until the edition is released.
+// The cases-3 data. The server always has it. A browser downloads it only when a page needs it.
 import { editionKey, isOpen } from './edition'
 
 type Survey = typeof import('./cases-3-survey')
@@ -26,15 +25,9 @@ export function isLoaded(edition?: string): boolean {
 /** Call before reading an edition in the browser. Older editions are always there. */
 export async function loadEdition(edition: unknown, part: 'survey' | 'results' = 'survey'): Promise<void> {
   if (typeof window === 'undefined' || editionKey(edition) !== 'cases-3') return
-  // The build drops the two imports where this is false, so it has to be written out here. Remove it in the same commit
-  // that sets `released` in editions.ts. cases-3-join.test.mjs fails if only one of them changes.
-  if (process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3') {
-    const [a, b] = await Promise.all([import('./cases-3-survey'), part === 'results' ? import('./cases-3-results') : loaded.results])
-    loaded.survey = a
-    loaded.results = b
-    return
-  }
-  throw new Error('This survey edition is not available')
+  const [a, b] = await Promise.all([import('./cases-3-survey'), part === 'results' ? import('./cases-3-results') : loaded.results])
+  loaded.survey = a
+  loaded.results = b
 }
 
 /** What a survey page needs: a draft may be in any edition that is open. */
