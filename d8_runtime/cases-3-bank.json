@@ -1,236 +1,147 @@
 {
  "edition": "cases-3",
- "release": false,
- "pending": [
-  {
-   "card": "1",
-   "slot": "EC-01/Common/1",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "6",
-   "slot": "EC-01/Common/1/Preference",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "2",
-   "slot": "EC-01/Common/2",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "3",
-   "slot": "EC-01/Common/3",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "4",
-   "slot": "EC-01/Common/4",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "5",
-   "slot": "EC-01/Common/5",
-   "kept": "cases-2 wording"
-  },
-  {
-   "card": "Q13eece",
-   "slot": "NEW/ar15",
-   "kept": "left out"
-  },
-  {
-   "card": "Q81574e",
-   "slot": "NEW/coal-and-gas",
-   "kept": "left out"
-  },
-  {
-   "card": "Q38b095",
-   "slot": "NEW/court-ruling-pair",
-   "kept": "left out"
-  },
-  {
-   "card": "Qfa5cce",
-   "slot": "NEW/districts-pair",
-   "kept": "left out"
-  },
-  {
-   "card": "Qc30ac1",
-   "slot": "NEW/flat-company",
-   "kept": "left out"
-  },
-  {
-   "card": "Q7ac215",
-   "slot": "NEW/lending-at-cost",
-   "kept": "left out"
-  },
-  {
-   "card": "Qb6ebc5",
-   "slot": "NEW/recent-crossing",
-   "kept": "left out"
-  },
-  {
-   "card": "Qbd3be6",
-   "slot": "NEW/religious-council",
-   "kept": "left out"
-  },
-  {
-   "card": "Q233bdd",
-   "slot": "NEW/who-draws-districts",
-   "kept": "left out"
-  },
-  {
-   "card": "Qb8c010",
-   "slot": "NEW/workers-on-board",
-   "kept": "left out"
-  }
- ],
+ "release": true,
+ "pending": [],
  "questions": {
   "EC-01/Common/1": {
    "slot": "EC-01/Common/1",
    "lead": null,
-   "stem": "In the economy I ultimately want, outside investors should be **allowed** to own businesses.",
-   "help": "An outside investor owns a share of a business without working there. If you like the economy much as it is now, answer for that.",
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? Owners who don't work there, such as shareholders or a silent partner",
+   "help": "If you like the economy as it is now, answer for that.",
    "multi": false,
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither agree nor disagree",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [],
-   "pending": "1"
+   "exclusive": []
   },
   "EC-01/Common/2": {
    "slot": "EC-01/Common/2",
-   "lead": "In the economy you ultimately want, should each of these groups be allowed to own a business?",
-   "stem": "In the economy I ultimately want, people should be **allowed** to own businesses that they or their families run.",
-   "help": null,
+   "lead": null,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? The people who run them: one person, partners or a family",
+   "help": "If you like the economy as it is now, answer for that.",
    "multi": false,
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither agree nor disagree",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [],
-   "pending": "2"
+   "exclusive": []
   },
   "EC-01/Common/3": {
    "slot": "EC-01/Common/3",
-   "lead": "In the economy you ultimately want, should each of these groups be allowed to own a business?",
-   "stem": "In the economy I ultimately want, workers should be **allowed** to own their workplace together.",
-   "help": null,
+   "lead": null,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? All the workers together",
+   "help": "If you like the economy as it is now, answer for that.",
    "multi": false,
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither agree nor disagree",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [],
-   "pending": "3"
+   "exclusive": []
   },
   "EC-01/Common/4": {
    "slot": "EC-01/Common/4",
-   "lead": "In the economy you ultimately want, should each of these groups be allowed to own a business?",
-   "stem": "In the economy I ultimately want, government agencies should be **allowed** to own businesses.",
-   "help": null,
+   "lead": null,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? The customers together, like a grocery store owned by its shoppers",
+   "help": "If you like the economy as it is now, answer for that.",
    "multi": false,
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither agree nor disagree",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [],
-   "pending": "4"
+   "exclusive": []
   },
   "EC-01/Common/5": {
    "slot": "EC-01/Common/5",
-   "lead": "In the economy you ultimately want, should each of these groups be allowed to own a business?",
-   "stem": "In the economy I ultimately want, a trust should be **allowed** to own a business on behalf of local residents.",
-   "help": "A community trust holds a business or property on behalf of local residents.",
+   "lead": null,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? The government",
+   "help": "If you like the economy as it is now, answer for that.",
    "multi": false,
    "ids": [
-    "sd",
-    "d",
-    "n",
-    "a",
-    "sa"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither agree nor disagree",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [],
-   "pending": "5"
+   "exclusive": []
   },
-  "EC-01/Common/1/Preference": {
-   "slot": "EC-01/Common/1/Preference",
+  "NEW/owners-customers": {
+   "slot": "NEW/owners-customers",
    "lead": null,
-   "stem": "Which kinds of business ownership would you welcome in your ideal economy?",
-   "help": "Select all that apply. Worker cooperatives belong to workers, consumer cooperatives to customers. A community trust holds assets for local residents. Common ownership means no person, company or agency holds title.",
-   "multi": true,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? A community trust that owns them for local residents",
+   "help": "If you like the economy as it is now, answer for that.",
+   "multi": false,
    "ids": [
-    "investor",
-    "working",
-    "worker_coop",
-    "consumer_coop",
-    "public",
-    "community",
-    "common",
-    "other",
-    "none"
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
    "options": {
-    "investor": "Outside investors",
-    "working": "Owners or families who operate the business",
-    "worker_coop": "Worker cooperatives",
-    "consumer_coop": "Consumer cooperatives",
-    "public": "Government agencies",
-    "community": "Community trusts",
-    "common": "Everyone in common, with no separate owners",
-    "other": "Another arrangement",
-    "none": "No preference"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "exclusive": [
-    "none"
+   "exclusive": []
+  },
+  "NEW/owners-common": {
+   "slot": "NEW/owners-common",
+   "lead": null,
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these? No one: everything is held in common, with no separate owners",
+   "help": "If you like the economy as it is now, answer for that.",
+   "multi": false,
+   "ids": [
+    "ban",
+    "allow_not",
+    "allow",
+    "glad"
    ],
-   "pending": "6"
+   "options": {
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
+   },
+   "exclusive": []
   },
   "EC-01/Common/1/Detail": {
    "slot": "EC-01/Common/1/Detail",
@@ -17212,6 +17123,76 @@
    },
    "exclusive": []
   },
+  "NEW/religious-council": {
+   "slot": "NEW/religious-council",
+   "lead": "In Iran, a government council includes religious scholars who decide whether each new law conflicts with Islam. They can block it if it does.",
+   "stem": "This country should have a council like that for the faith most of its people share.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "exclusive": []
+  },
+  "NEW/districts-pair/a": {
+   "slot": "NEW/districts-pair/a",
+   "lead": "The party you usually favor controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side.",
+   "stem": "A court should throw out the new map.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa",
+    "no_party"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree",
+    "no_party": "I don't favor either party"
+   },
+   "exclusive": []
+  },
+  "NEW/districts-pair/b": {
+   "slot": "NEW/districts-pair/b",
+   "lead": "The party you usually oppose controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side.",
+   "stem": "A court should throw out the new map.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa",
+    "no_party"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree",
+    "no_party": "I don't favor either party"
+   },
+   "exclusive": []
+  },
   "NEW/results-or-elections": {
    "slot": "NEW/results-or-elections",
    "lead": "One country has had the same ruling party for forty years. It is safe and prosperous, but no other party is allowed to win. Another has free elections, higher crime and lower incomes.",
@@ -17259,6 +17240,26 @@
      }
     ]
    ]
+  },
+  "NEW/coal-and-gas": {
+   "slot": "NEW/coal-and-gas",
+   "lead": "A utility has to decide what to do about an old coal plant that employs 400 people. Suppose the choices come out like this.",
+   "stem": "What should the utility do?",
+   "help": "The figures are given for the sake of the question. You do not need to agree that they would come out this way.",
+   "multi": false,
+   "ids": [
+    "keep_coal",
+    "gas",
+    "renewables",
+    "other"
+   ],
+   "options": {
+    "keep_coal": "**Keep the coal plant.** All 400 jobs stay. Electric rates and carbon emissions stay where they are.",
+    "gas": "**Replace it with a natural gas plant.** The cheapest choice, with the lowest rates. About half the carbon. A few dozen jobs.",
+    "renewables": "**Replace it with solar, wind and batteries.** Costs much more and raises rates. Almost no carbon. Almost no permanent jobs.",
+    "other": "Something else"
+   },
+   "exclusive": []
   },
   "NEW/school-voucher": {
    "slot": "NEW/school-voucher",
@@ -17344,6 +17345,26 @@
    },
    "exclusive": []
   },
+  "NEW/lending-at-cost": {
+   "slot": "NEW/lending-at-cost",
+   "lead": "A lender can charge enough to cover its costs, or more than that to earn a profit.",
+   "stem": "In your ideal economy, how should most lending work?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "agreed",
+    "capped",
+    "at_cost",
+    "other"
+   ],
+   "options": {
+    "agreed": "Lenders should charge whatever borrowers agree to pay",
+    "capped": "Lenders should be allowed to earn interest, up to a legal limit",
+    "at_cost": "Lenders should charge only enough to cover their costs",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
   "NEW/who-pays-cleanup": {
    "slot": "NEW/who-pays-cleanup",
    "lead": "A chemical plant makes ingredients for common household goods. Cutting the pollution it puts in a river would cost $50 million. The company says it would cover that by raising prices, and some essential goods would cost about 20 percent more.",
@@ -17361,6 +17382,50 @@
     "public": "Require the cleanup, and have taxpayers cover the cost so prices stay put",
     "no": "Do not require it. The cost is too high",
     "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/court-ruling-pair/a": {
+   "slot": "NEW/court-ruling-pair/a",
+   "lead": "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted wins.",
+   "stem": "I would trust that the court decided fairly.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "exclusive": []
+  },
+  "NEW/court-ruling-pair/b": {
+   "slot": "NEW/court-ruling-pair/b",
+   "lead": "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted loses.",
+   "stem": "I would trust that the court decided fairly.",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "sd",
+    "d",
+    "n",
+    "a",
+    "sa"
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
    },
    "exclusive": []
   },
@@ -17408,6 +17473,26 @@
    },
    "exclusive": []
   },
+  "NEW/flat-company": {
+   "slot": "NEW/flat-company",
+   "lead": "A company gets rid of managers and job titles so that everyone is equal. Within a year, a few people are making most of the decisions.",
+   "stem": "What is the best explanation?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "natural",
+    "learned",
+    "both",
+    "other"
+   ],
+   "options": {
+    "natural": "Some people are naturally suited to lead",
+    "learned": "Old advantages and habits came back",
+    "both": "Both about equally",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
   "NEW/equal-start": {
    "slot": "NEW/equal-start",
    "lead": "Two children from very different families get equally good schooling and the same chances. Thirty years later, one is wealthy and influential and the other is neither.",
@@ -17427,6 +17512,28 @@
     "n": "Neither agree nor disagree",
     "a": "Agree",
     "sa": "Strongly agree"
+   },
+   "exclusive": []
+  },
+  "NEW/recent-crossing": {
+   "slot": "NEW/recent-crossing",
+   "lead": "Someone crossed the border illegally two months ago to find work. They are not asking for asylum. Crossing that way is itself a crime, but they have no other record.",
+   "stem": "What should the government do?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "leave",
+    "discretion",
+    "stay",
+    "route",
+    "other"
+   ],
+   "options": {
+    "leave": "Make them leave",
+    "discretion": "Let officials decide case by case",
+    "stay": "Let them stay and work, but without a way to become a citizen",
+    "route": "Let them stay, with a way to become a citizen",
+    "other": "Something else"
    },
    "exclusive": []
   },
@@ -17486,6 +17593,70 @@
     "yes": "Yes",
     "no_company": "No. If the company wants nuclear, it should pay for it",
     "no_nuclear": "No. It should not build a nuclear plant at all",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/workers-on-board": {
+   "slot": "NEW/workers-on-board",
+   "lead": "In Germany, the law gives workers a third of the seats on the board that oversees a company with more than 500 employees, and half the seats at companies with more than 2,000. In a tie, the owners' side decides.",
+   "stem": "What should the law in your country say about large companies?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "ban",
+    "free",
+    "minority",
+    "half",
+    "majority",
+    "other"
+   ],
+   "options": {
+    "ban": "Ban worker-elected board members",
+    "free": "Leave it to each company",
+    "minority": "Require some, but fewer than half",
+    "half": "Require half",
+    "majority": "Require a majority",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/who-draws-districts": {
+   "slot": "NEW/who-draws-districts",
+   "lead": "States draw the districts for electing members of Congress, usually after each census.",
+   "stem": "Who should draw them?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "legislature",
+    "commission",
+    "parties",
+    "other"
+   ],
+   "options": {
+    "legislature": "The state legislature",
+    "commission": "An independent commission",
+    "parties": "A panel with equal numbers from each major party",
+    "other": "Something else"
+   },
+   "exclusive": []
+  },
+  "NEW/ar15": {
+   "slot": "NEW/ar15",
+   "lead": null,
+   "stem": "Should adults with no criminal record be allowed to buy semi-automatic rifles such as the AR-15?",
+   "help": null,
+   "multi": false,
+   "ids": [
+    "no",
+    "licensed",
+    "same",
+    "other"
+   ],
+   "options": {
+    "no": "No",
+    "licensed": "Only with a special license or extra checks",
+    "same": "Yes, under the same rules as other guns",
     "other": "Something else"
    },
    "exclusive": []
@@ -17877,7 +18048,8 @@
   "EC-01/Common/3",
   "EC-01/Common/4",
   "EC-01/Common/5",
-  "EC-01/Common/1/Preference",
+  "NEW/owners-customers",
+  "NEW/owners-common",
   "EC-01/Common/1/Detail",
   "EC-01/Common/6",
   "NEW/public-run",
@@ -18446,17 +18618,29 @@
   "NEW/tenant-lawyer",
   "NEW/break-canceled-elections",
   "NEW/sit-in-opposed-cause",
+  "NEW/religious-council",
+  "NEW/districts-pair/a",
+  "NEW/districts-pair/b",
   "NEW/results-or-elections",
+  "NEW/coal-and-gas",
   "NEW/school-voucher",
   "NEW/holiday-display-pair/a",
   "NEW/holiday-display-pair/b",
   "NEW/shipping-lane",
+  "NEW/lending-at-cost",
   "NEW/who-pays-cleanup",
+  "NEW/court-ruling-pair/a",
+  "NEW/court-ruling-pair/b",
   "NEW/unpopular-groups-pair/a",
   "NEW/unpopular-groups-pair/b",
+  "NEW/flat-company",
   "NEW/equal-start",
+  "NEW/recent-crossing",
   "NEW/union-dues",
   "NEW/governor-women",
-  "NEW/nuclear-subsidy"
+  "NEW/nuclear-subsidy",
+  "NEW/workers-on-board",
+  "NEW/who-draws-districts",
+  "NEW/ar15"
  ]
 }

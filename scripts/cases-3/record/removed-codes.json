@@ -1,4 +1,105 @@
 {
+ "EC-01/Common/1": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/2": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/3": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/4": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/5": {
+  "card": "W-owners",
+  "removed": [
+   "sd",
+   "d",
+   "n",
+   "a",
+   "sa"
+  ],
+  "added": [
+   "ban",
+   "allow_not",
+   "allow",
+   "glad"
+  ],
+  "card_says": ""
+ },
+ "EC-01/Common/1/Preference": {
+  "card": "W-owners",
+  "removed": [
+   "investor",
+   "working",
+   "worker_coop",
+   "consumer_coop",
+   "public",
+   "community",
+   "common",
+   "other",
+   "none"
+  ],
+  "retired": true,
+  "card_says": ""
+ },
  "EC-01/Explore/1": {
   "card": "9",
   "removed": [

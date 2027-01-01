@@ -75,7 +75,8 @@
     "EC-03/Common/3",
     "EC-03/Common/4",
     "EC-03/D07b/main-finance",
-    "EC-03/D07e/communes"
+    "EC-03/D07e/communes",
+    "NEW/lending-at-cost"
    ],
    "after": []
   },
@@ -273,6 +274,7 @@
    "roots": [
     "CU-08/Common/1",
     "CU-08/Repair/Origin",
+    "NEW/flat-company",
     "CU-11/Common/1"
    ],
    "after": []
@@ -501,6 +503,8 @@
     "EC-01/Common/3",
     "EC-01/Common/4",
     "EC-01/Common/5",
+    "NEW/owners-customers",
+    "NEW/owners-common",
     "NEW/public-run",
     "EC-01/D08b/public",
     "EC-01/D08b/coop"
@@ -533,6 +537,7 @@
     "EN-12/Common/2",
     "NEW/nuclear-subsidy",
     "EN-12/D07j/phaseout",
+    "NEW/coal-and-gas",
     "EN-12/Repair/sunlight-reflection-research",
     "EN-12/Repair/sunlight-reflection-trials",
     "EN-12/D07/sunlight-reflection-use"
@@ -629,7 +634,8 @@
    "part": 3,
    "roots": [
     "SO-09/Common/1",
-    "SO-09/Clarify/1"
+    "SO-09/Clarify/1",
+    "NEW/ar15"
    ],
    "after": []
   },
@@ -730,7 +736,6 @@
    "weight": "plain",
    "part": 3,
    "roots": [
-    "EC-01/Common/1/Preference",
     "EC-01/Common/1/Detail",
     "EC-01/Common/6",
     "EC-01/D08b/majority",
@@ -846,7 +851,9 @@
     "G7.a/Common/1",
     "N3",
     "P8a",
-    "P8b"
+    "P8b",
+    "NEW/court-ruling-pair/a",
+    "NEW/court-ruling-pair/b"
    ],
    "after": []
   },
@@ -1276,7 +1283,8 @@
     "BE-11/Common/2",
     "BE-11/Clarify/1",
     "BE-11/Repair/PermanentResidence",
-    "BE-11/D07b/without-status"
+    "BE-11/D07b/without-status",
+    "NEW/recent-crossing"
    ],
    "after": []
   },
@@ -1291,7 +1299,10 @@
     "S5a.b/Common/1",
     "S5a.d/Common/1",
     "S5a.d/D07b/one-party",
-    "NEW/results-or-elections"
+    "NEW/results-or-elections",
+    "NEW/districts-pair/a",
+    "NEW/districts-pair/b",
+    "NEW/who-draws-districts"
    ],
    "after": []
   },
@@ -1500,6 +1511,7 @@
     "C3a.b/Common/1",
     "C3b.a/Common/1",
     "C3b.a/Common/2",
+    "NEW/religious-council",
     "C3b.b/Common/1",
     "C3b.b/Common/2",
     "C4a.c/Common/1",
@@ -1568,6 +1580,7 @@
     "EC-02/Cases/1",
     "EC-02/Cases/2",
     "EC-02/D07b/main-control",
+    "NEW/workers-on-board",
     "EC-02/D08b/title"
    ],
    "after": []

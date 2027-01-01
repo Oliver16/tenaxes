@@ -1,79 +1,79 @@
 {
  "original": {
   "EC-01/Common/1": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/2": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/3": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/4": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/5": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Preference": {
-   "result": "carry",
+   "result": "retired",
    "codes": {
-    "investor": "investor",
-    "working": "working",
-    "worker_coop": "worker_coop",
-    "consumer_coop": "consumer_coop",
-    "public": "public",
-    "community": "community",
-    "common": "common",
-    "other": "other",
-    "none": "none",
-    "skip": "skip",
-    "unsure": "unsure"
+    "investor": null,
+    "working": null,
+    "worker_coop": null,
+    "consumer_coop": null,
+    "public": null,
+    "community": null,
+    "common": null,
+    "other": null,
+    "none": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Detail": {
@@ -8280,79 +8280,79 @@
  },
  "cases-1": {
   "EC-01/Common/1": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/2": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/3": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/4": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/5": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Preference": {
-   "result": "carry",
+   "result": "retired",
    "codes": {
-    "investor": "investor",
-    "working": "working",
-    "worker_coop": "worker_coop",
-    "consumer_coop": "consumer_coop",
-    "public": "public",
-    "community": "community",
-    "common": "common",
-    "other": "other",
-    "none": "none",
-    "skip": "skip",
-    "unsure": "unsure"
+    "investor": null,
+    "working": null,
+    "worker_coop": null,
+    "consumer_coop": null,
+    "public": null,
+    "community": null,
+    "common": null,
+    "other": null,
+    "none": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Detail": {
@@ -16559,79 +16559,79 @@
  },
  "cases-2": {
   "EC-01/Common/1": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/2": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/3": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/4": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/5": {
-   "result": "carry",
+   "result": "ask",
    "codes": {
-    "sd": "sd",
-    "d": "d",
-    "n": "n",
-    "a": "a",
-    "sa": "sa",
-    "skip": "skip",
-    "unsure": "unsure"
+    "sd": null,
+    "d": null,
+    "n": null,
+    "a": null,
+    "sa": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Preference": {
-   "result": "carry",
+   "result": "retired",
    "codes": {
-    "investor": "investor",
-    "working": "working",
-    "worker_coop": "worker_coop",
-    "consumer_coop": "consumer_coop",
-    "public": "public",
-    "community": "community",
-    "common": "common",
-    "other": "other",
-    "none": "none",
-    "skip": "skip",
-    "unsure": "unsure"
+    "investor": null,
+    "working": null,
+    "worker_coop": null,
+    "consumer_coop": null,
+    "public": null,
+    "community": null,
+    "common": null,
+    "other": null,
+    "none": null,
+    "skip": null,
+    "unsure": null
    }
   },
   "EC-01/Common/1/Detail": {

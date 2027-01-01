@@ -468,6 +468,22 @@
    ]
   },
   {
+   "id": "districts-pair",
+   "rule": null,
+   "slots": [
+    "NEW/districts-pair/a",
+    "NEW/districts-pair/b"
+   ],
+   "switches": [
+    "The party you usually oppose controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side.",
+    "The party you usually favor controls your state's legislature. It redraws the voting districts so that it is almost sure to keep its majority, even if most voters choose the other side."
+   ],
+   "prompts": [
+    "A court should throw out the new map.",
+    "A court should throw out the new map."
+   ]
+  },
+  {
    "id": "holiday-display-pair",
    "rule": null,
    "slots": [
@@ -481,6 +497,22 @@
    "prompts": [
     "The town should keep the display.",
     "The town should keep the display."
+   ]
+  },
+  {
+   "id": "court-ruling-pair",
+   "rule": null,
+   "slots": [
+    "NEW/court-ruling-pair/a",
+    "NEW/court-ruling-pair/b"
+   ],
+   "switches": [
+    "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted loses.",
+    "In a close race, a court rules that 5,000 mailed ballots arrived too late to count. The ruling means the candidate you wanted wins."
+   ],
+   "prompts": [
+    "I would trust that the court decided fairly.",
+    "I would trust that the court decided fairly."
    ]
   },
   {
@@ -663,37 +695,44 @@
   },
   {
    "id": "owners-ideal",
-   "stem": "In the economy you ultimately want, should each of these groups be allowed to own businesses?",
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these?",
    "rows": [
     {
      "slot": "EC-01/Common/1",
-     "label": "Outside investors"
+     "label": "Owners who don't work there, such as shareholders or a silent partner"
     },
     {
      "slot": "EC-01/Common/2",
-     "label": "People and families who run them"
+     "label": "The people who run them: one person, partners or a family"
     },
     {
      "slot": "EC-01/Common/3",
-     "label": "The workers, together"
+     "label": "All the workers together"
     },
     {
      "slot": "EC-01/Common/4",
-     "label": "Government agencies"
+     "label": "The customers together, like a grocery store owned by its shoppers"
     },
     {
      "slot": "EC-01/Common/5",
-     "label": "A trust for local residents"
+     "label": "The government"
+    },
+    {
+     "slot": "NEW/owners-customers",
+     "label": "A community trust that owns them for local residents"
+    },
+    {
+     "slot": "NEW/owners-common",
+     "label": "No one: everything is held in common, with no separate owners"
     }
    ],
    "options": {
-    "sd": "Strongly disagree",
-    "d": "Disagree",
-    "n": "Neither",
-    "a": "Agree",
-    "sa": "Strongly agree"
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
    },
-   "help": "An outside investor owns a share of a business without working there. If you like the economy much as it is now, answer for that."
+   "help": "If you like the economy as it is now, answer for that."
   },
   {
    "id": "owners-role",

@@ -1,53 +1,88 @@
 {
  "packet": {
-  "approved-manifest.json": "0e6da4cad9c275a1facd2e28e7e0873844c2e48755e8358ce0e2d5f30c57a984",
+  "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
   "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf"
  },
  "totals": {
   "original": {
    "questions": {
-    "ask": 304,
-    "carry": 311,
-    "retired": 39,
+    "ask": 309,
+    "carry": 305,
+    "retired": 40,
     "some": 47
    },
-   "new_questions": 50,
+   "new_questions": 64,
    "answers": {
-    "asked again": 1523,
-    "carries": 1632,
-    "retired": 190
+    "asked again": 1548,
+    "carries": 1598,
+    "retired": 199
    }
   },
   "cases-1": {
    "questions": {
-    "ask": 306,
-    "carry": 305,
-    "retired": 39,
+    "ask": 311,
+    "carry": 299,
+    "retired": 40,
     "some": 51
    },
-   "new_questions": 50,
+   "new_questions": 64,
    "answers": {
-    "asked again": 1508,
-    "carries": 1647,
-    "retired": 190
+    "asked again": 1533,
+    "carries": 1613,
+    "retired": 199
    }
   },
   "cases-2": {
    "questions": {
-    "ask": 227,
-    "carry": 386,
-    "retired": 33,
+    "ask": 232,
+    "carry": 380,
+    "retired": 34,
     "some": 59
    },
-   "new_questions": 40,
+   "new_questions": 54,
    "answers": {
-    "asked again": 1174,
-    "carries": 2034,
-    "retired": 160
+    "asked again": 1199,
+    "carries": 2000,
+    "retired": 169
    }
   }
  },
  "cards": {
+  "EC-01/Common/1": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "fe93bfebe106248a"
+  },
+  "EC-01/Common/2": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "b148f61c5c6f4b68"
+  },
+  "EC-01/Common/3": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "4d8639c070a95bb3"
+  },
+  "EC-01/Common/4": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "de8a055a98d48470"
+  },
+  "EC-01/Common/5": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "3f2bda44cab9cf86"
+  },
+  "NEW/owners-customers": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "7ba8875f7847440d"
+  },
+  "NEW/owners-common": {
+   "card": "W-owners",
+   "rev": "d9807705",
+   "text": "df6fa8502a26553f"
+  },
   "EC-01/Common/1/Detail": {
    "card": "7",
    "rev": "ae95c171",
@@ -2648,6 +2683,21 @@
    "rev": "a78c8b4b",
    "text": "13147237e3443483"
   },
+  "NEW/religious-council": {
+   "card": "W-council",
+   "rev": "be1e514b",
+   "text": "59e4711ea515b5bc"
+  },
+  "NEW/districts-pair/a": {
+   "card": "W-rigged",
+   "rev": "58d526e3",
+   "text": "7795d63b9a2e1f6b"
+  },
+  "NEW/districts-pair/b": {
+   "card": "W-rigged",
+   "rev": "58d526e3",
+   "text": "6a27320fc214ed8c"
+  },
   "NEW/results-or-elections": {
    "card": "Qb6bc5e",
    "rev": "cfa2cf1c",
@@ -2657,6 +2707,11 @@
    "card": "Q21ad60",
    "rev": "46a38518",
    "text": "1a88a03872e9aa4a"
+  },
+  "NEW/coal-and-gas": {
+   "card": "W-coal",
+   "rev": "21c41699",
+   "text": "4b1100867ae43bec"
   },
   "NEW/school-voucher": {
    "card": "Q091fa5",
@@ -2678,10 +2733,25 @@
    "rev": "fc936796",
    "text": "ba2e5dfb189dad1f"
   },
+  "NEW/lending-at-cost": {
+   "card": "W-lending",
+   "rev": "698bce07",
+   "text": "7fa4342a96ff2c6e"
+  },
   "NEW/who-pays-cleanup": {
    "card": "Q4b45bd",
    "rev": "c792583d",
    "text": "e9ce5dd85d35370c"
+  },
+  "NEW/court-ruling-pair/a": {
+   "card": "W-court",
+   "rev": "25e12d38",
+   "text": "b0ae982aa9be2450"
+  },
+  "NEW/court-ruling-pair/b": {
+   "card": "W-court",
+   "rev": "25e12d38",
+   "text": "76507cba25311166"
   },
   "NEW/unpopular-groups-pair/a": {
    "card": "Qff77d8",
@@ -2693,10 +2763,20 @@
    "rev": "03f68410",
    "text": "270286791978f83e"
   },
+  "NEW/flat-company": {
+   "card": "W-flat",
+   "rev": "796ed560",
+   "text": "e75e1b2704b55a5a"
+  },
   "NEW/equal-start": {
    "card": "Q6dddf4",
    "rev": "b05bdfb2",
    "text": "9a0a0e4ff9031be1"
+  },
+  "NEW/recent-crossing": {
+   "card": "W-crossing",
+   "rev": "3fbda3b1",
+   "text": "5a05ee4edc3088db"
   },
   "NEW/union-dues": {
    "card": "Qbe66eb",
@@ -2712,6 +2792,21 @@
    "card": "Q16c4ed",
    "rev": "90731299",
    "text": "b574da0855feeeb6"
+  },
+  "NEW/workers-on-board": {
+   "card": "W-boards",
+   "rev": "4b850dd6",
+   "text": "9d5acacd3302b17c"
+  },
+  "NEW/who-draws-districts": {
+   "card": "W-districts",
+   "rev": "26aca4e1",
+   "text": "d2184f99fbeb68e3"
+  },
+  "NEW/ar15": {
+   "card": "W-ar15",
+   "rev": "d77436ec",
+   "text": "79d3d38ffdd34cd4"
   }
  },
  "renamed": {
@@ -2741,6 +2836,7 @@
   "W2b.c/D07g/negotiation": "NEW/sovereignty-shield"
  },
  "retired": {
+  "EC-01/Common/1/Preference": "W-owners",
   "EC-16/Clarify/1/Duty": "Q14bed1",
   "EC-18/Common/1/Conditions": "Qe212a8",
   "EC-23/Common/1/Conditions": "Q1df0c0",
@@ -2753,14 +2849,26 @@
   "S1.f/Explore/1/Duty": "Qd17ee0"
  },
  "new": [
+  "NEW/ar15",
   "NEW/break-canceled-elections",
+  "NEW/coal-and-gas",
+  "NEW/court-ruling-pair/a",
+  "NEW/court-ruling-pair/b",
+  "NEW/districts-pair/a",
+  "NEW/districts-pair/b",
   "NEW/equal-start",
   "NEW/fee-handgun",
+  "NEW/flat-company",
   "NEW/governor-women",
   "NEW/holiday-display-pair/a",
   "NEW/holiday-display-pair/b",
   "NEW/leave-the-plan",
+  "NEW/lending-at-cost",
   "NEW/nuclear-subsidy",
+  "NEW/owners-common",
+  "NEW/owners-customers",
+  "NEW/recent-crossing",
+  "NEW/religious-council",
   "NEW/results-or-elections",
   "NEW/school-voucher",
   "NEW/shipping-lane",
@@ -2769,11 +2877,17 @@
   "NEW/union-dues",
   "NEW/unpopular-groups-pair/a",
   "NEW/unpopular-groups-pair/b",
-  "NEW/who-pays-cleanup"
+  "NEW/who-draws-districts",
+  "NEW/who-pays-cleanup",
+  "NEW/workers-on-board"
  ],
  "second_case_shown_in_full": [
   "EC-17.M/Common/1",
   "NEW/break-canceled-elections",
+  "NEW/court-ruling-pair/a",
+  "NEW/court-ruling-pair/b",
+  "NEW/districts-pair/a",
+  "NEW/districts-pair/b",
   "NEW/fed-jobs-first",
   "NEW/fee-rally",
   "NEW/holiday-display-pair/a",

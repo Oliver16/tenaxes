@@ -1,9 +1,9 @@
 {
  "source": {
-  "approved-manifest.json": "0e6da4cad9c275a1facd2e28e7e0873844c2e48755e8358ce0e2d5f30c57a984",
+  "approved-manifest.json": "9a185d493b8a773e6056b4ee0f51d378de88ce55e21a401a4f0220e17176bbde",
   "site/items.json": "f1c13b96f9965034a837d240697d7db67ea495afe4b11bfd153ae443cb231ebf"
  },
- "generated": "2027-01-01T06:20Z",
+ "generated": "2027-01-01T06:45Z",
  "decisions": [
   {
    "id": "7",
@@ -380,7 +380,7 @@
    "id": "1",
    "part": 2,
    "slot": "EC-01/Common/1",
-   "status": "pending",
+   "status": "superseded",
    "rev": "1f18adfe"
   },
   {
@@ -1276,35 +1276,35 @@
    "id": "2",
    "part": 3,
    "slot": "EC-01/Common/2",
-   "status": "pending",
+   "status": "superseded",
    "rev": "499aa4b1"
   },
   {
    "id": "3",
    "part": 3,
    "slot": "EC-01/Common/3",
-   "status": "pending",
+   "status": "superseded",
    "rev": "64fdd75a"
   },
   {
    "id": "4",
    "part": 3,
    "slot": "EC-01/Common/4",
-   "status": "pending",
+   "status": "superseded",
    "rev": "f4cb3280"
   },
   {
    "id": "5",
    "part": 3,
    "slot": "EC-01/Common/5",
-   "status": "pending",
+   "status": "superseded",
    "rev": "a16cf79f"
   },
   {
    "id": "6",
    "part": 3,
    "slot": "EC-01/Common/1/Preference",
-   "status": "pending",
+   "status": "superseded",
    "rev": "b3afa0e0"
   },
   {
@@ -3908,7 +3908,7 @@
    "id": "Qbd3be6",
    "part": 4,
    "slot": "NEW/religious-council",
-   "status": "pending",
+   "status": "build",
    "rev": "5e27e9f1"
   },
   {
@@ -3964,7 +3964,7 @@
    "id": "Qfa5cce",
    "part": 4,
    "slot": "NEW/districts-pair",
-   "status": "pending",
+   "status": "build",
    "rev": "72a12286"
   },
   {
@@ -3985,7 +3985,7 @@
    "id": "Q81574e",
    "part": 4,
    "slot": "NEW/coal-and-gas",
-   "status": "pending",
+   "status": "build",
    "rev": "97510a46"
   },
   {
@@ -4034,7 +4034,7 @@
    "id": "Q7ac215",
    "part": 4,
    "slot": "NEW/lending-at-cost",
-   "status": "pending",
+   "status": "build",
    "rev": "f81f4fb4"
   },
   {
@@ -4048,7 +4048,7 @@
    "id": "Q38b095",
    "part": 4,
    "slot": "NEW/court-ruling-pair",
-   "status": "pending",
+   "status": "build",
    "rev": "eae72aee"
   },
   {
@@ -4062,7 +4062,7 @@
    "id": "Qc30ac1",
    "part": 4,
    "slot": "NEW/flat-company",
-   "status": "pending",
+   "status": "build",
    "rev": "0b08e460"
   },
   {
@@ -4083,7 +4083,7 @@
    "id": "Qb6ebc5",
    "part": 4,
    "slot": "NEW/recent-crossing",
-   "status": "pending",
+   "status": "build",
    "rev": "5c1ccfc4"
   },
   {
@@ -4139,21 +4139,21 @@
    "id": "Qb8c010",
    "part": 4,
    "slot": "NEW/workers-on-board",
-   "status": "pending",
+   "status": "build",
    "rev": "c5ff0525"
   },
   {
    "id": "Q233bdd",
    "part": 4,
    "slot": "NEW/who-draws-districts",
-   "status": "pending",
+   "status": "build",
    "rev": "fd98fceb"
   },
   {
    "id": "Q13eece",
    "part": 4,
    "slot": "NEW/ar15",
-   "status": "pending",
+   "status": "build",
    "rev": "6dd501f9"
   },
   {
@@ -4211,6 +4211,83 @@
    "slot": "EC-15/Clarify/1",
    "status": "keep-live",
    "rev": "0d66262d"
+  },
+  {
+   "id": "W-coal",
+   "part": 6,
+   "slot": "NEW/coal-and-gas",
+   "status": "build",
+   "rev": "21c41699"
+  },
+  {
+   "id": "W-owners",
+   "part": 6,
+   "slot": "EC-01/Common/1..5 + EC-01/Common/1/Preference",
+   "status": "build",
+   "rev": "d9807705"
+  },
+  {
+   "id": "W-boards",
+   "part": 6,
+   "slot": "NEW/workers-on-board",
+   "status": "build",
+   "rev": "4b850dd6"
+  },
+  {
+   "id": "W-districts",
+   "part": 6,
+   "slot": "NEW/who-draws-districts",
+   "status": "build",
+   "rev": "26aca4e1"
+  },
+  {
+   "id": "W-council",
+   "part": 6,
+   "slot": "NEW/religious-council",
+   "status": "build",
+   "rev": "be1e514b"
+  },
+  {
+   "id": "W-crossing",
+   "part": 6,
+   "slot": "NEW/recent-crossing",
+   "status": "build",
+   "rev": "3fbda3b1"
+  },
+  {
+   "id": "W-ar15",
+   "part": 6,
+   "slot": "NEW/ar15",
+   "status": "build",
+   "rev": "d77436ec"
+  },
+  {
+   "id": "W-flat",
+   "part": 6,
+   "slot": "NEW/flat-company",
+   "status": "build",
+   "rev": "796ed560"
+  },
+  {
+   "id": "W-lending",
+   "part": 6,
+   "slot": "NEW/lending-at-cost",
+   "status": "build",
+   "rev": "698bce07"
+  },
+  {
+   "id": "W-rigged",
+   "part": 6,
+   "slot": "NEW/districts-pair",
+   "status": "build",
+   "rev": "58d526e3"
+  },
+  {
+   "id": "W-court",
+   "part": 6,
+   "slot": "NEW/court-ruling-pair",
+   "status": "build",
+   "rev": "25e12d38"
   }
  ],
  "cards": [
