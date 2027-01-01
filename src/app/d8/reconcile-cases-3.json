@@ -299,6 +299,86 @@
      }
     ],
     "note": "You would support a law that gives one party all the top offices."
+   },
+   {
+    "all": [
+     {
+      "slot": "P7a",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "P7b",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let a speaker from one side of a political fight talk, and not one from the other side.",
+    "review": "CIV-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "P7b",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "P7a",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let a speaker from one side of a political fight talk, and not one from the other side.",
+    "review": "CIV-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/unpopular-groups-pair/a",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "NEW/unpopular-groups-pair/b",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let one unpopular group organize, and not another.",
+    "review": "CIV-1"
+   },
+   {
+    "all": [
+     {
+      "slot": "NEW/unpopular-groups-pair/b",
+      "codes": [
+       "a",
+       "sa"
+      ]
+     },
+     {
+      "slot": "NEW/unpopular-groups-pair/a",
+      "codes": [
+       "d",
+       "sd"
+      ]
+     }
+    ],
+    "note": "You would let one unpopular group organize, and not another.",
+    "review": "CIV-1"
    }
   ],
   "AUTH.CL": [
