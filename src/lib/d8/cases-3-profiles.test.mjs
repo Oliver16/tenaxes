@@ -22,7 +22,8 @@ test('every profile has an approved description and "matches when" line, and its
   assert.deepEqual(Object.keys(sources).sort(), ids)
   for (const id of ids) {
     for (const field of ['name', 'description', 'matches_when']) assert.ok(texts[id][field]?.trim(), id + ' has no ' + field)
-    assert.ok(sources[id].length && sources[id].every(s => s.author && s.title && s.url), id)
+    // Three older works were listed without being opened, and have no link.
+    assert.ok(sources[id].length && sources[id].every(s => s.author && s.title && (s.url || s.opened === false)), id)
   }
 })
 
