@@ -160,7 +160,8 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
       <div className="d8s-group-rows">
         {rows.map(row => <fieldset key={row.slot} disabled={disabled} className="d8s-group-row">
           <legend><Rich text={row.label} /></legend>
-          {grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-note"><Rich text={row.help ?? ''} /></p>}
+          {row.given && grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-given d8s-given-row"><Rich text={row.given} /></p>}
+          {row.help && grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-note"><Rich text={row.help} /></p>}
           {controls(row, true)}
         </fieldset>)}
       </div>

@@ -207,3 +207,15 @@ test('the browser file for cases-3 is held back by the same switch as the editio
   const gate = "process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_D8_PREVIEW_EDITION === 'cases-3'"
   assert.equal(source('editions.ts').includes('const preview = ' + gate), source('cases-3.ts').includes('if (' + gate + ') {'))
 })
+
+test('a question has the same partner in every edition', async () => {
+  const { otherCase, pairsFor } = await load('../../app/d8/survey-path.ts')
+  for (const edition of ['cases-2', 'cases-3']) for (const { slots: [a, b] } of pairsFor(edition)) assert.deepEqual([otherCase(a), otherCase(b)], [b, a])
+})
+
+test('admins are offered cases-3 only when it is open', () => {
+  const code = `const load = async p => { const m = await import(p); return m.default ?? m }
+    console.log((await load('./src/lib/admin/d8-editions.ts')).adminEditions.map(e => e.id).join())`
+  assert.equal(run({}, code), 'cases-2,cases-1,original')
+  assert.equal(run({ [SWITCH]: 'cases-3' }, code), 'cases-3,cases-2,cases-1,original')
+})
