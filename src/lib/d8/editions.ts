@@ -18,6 +18,8 @@ export type Edition = {
   layout: 'cases-2' | null
   /** Question and answer wording: survey-questions.ts */
   wording: 'original' | 'cases-1' | 'cases-2'
+  /** Pairs and grids: survey-path.ts */
+  cards: 'cases-2' | null
   /** Private sentences and the extra prompts that go with them: application-readings.ts, application-prompts.ts */
   notes: 'cases-2' | null
   /** Earlier editions whose results can be updated straight to this one: patch.ts */
@@ -26,13 +28,13 @@ export type Edition = {
 
 const original: Edition = {
   modular: false, label: 'Original edition', carriedAs: 'original',
-  bank: 'original', layout: null, wording: 'original', notes: null,
+  bank: 'original', layout: null, wording: 'original', cards: null, notes: null,
   updatesFrom: [],
 }
 const cases1: Edition = { ...original, label: 'Scenario edition 1', carriedAs: 'first scenario', wording: 'cases-1' }
 const cases2: Edition = {
   modular: true, label: 'Module edition', carriedAs: 'module',
-  bank: 'cases-2', layout: 'cases-2', wording: 'cases-2', notes: 'cases-2',
+  bank: 'cases-2', layout: 'cases-2', wording: 'cases-2', cards: 'cases-2', notes: 'cases-2',
   updatesFrom: ['original', 'cases-1'],
 }
 

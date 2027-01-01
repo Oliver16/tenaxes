@@ -31,6 +31,8 @@ export type SurveyModule = {
   slots: string[]
 }
 export type Route = {
+  /** Set on a modular route. Its cards come from the same edition. */
+  edition?: string
   used: Answers
   remaining: string[]
   active: string[]
@@ -256,5 +258,5 @@ export function route(answers: Answers, edition?: string, orderIndex?: number): 
   for (const [slot, value] of Object.entries(answers)) {
     if (!seen.has(slot) && couldReach(slot)) draftAnswers[slot] = value
   }
-  return {used, remaining, active, limited:false, modules, draftAnswers}
+  return {used, remaining, active, limited:false, modules, draftAnswers, edition}
 }
