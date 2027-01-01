@@ -45,10 +45,37 @@ export function validPresentation(edition: unknown, order: unknown, marks: unkno
 
 // Only the server can supply the list. A changed answer belongs to the
 // current edition, even if an earlier result once supplied its value.
-export type Carry = { from: EditionKey; slots: string[] }
+export type Carry = {
+  /** The edition of the result that was updated. */
+  from: EditionKey
+  slots: string[]
+  /** Answers that result had itself carried, under the edition they were first given in. Absent when there are none. */
+  origins?: Partial<Record<EditionKey, string[]>>
+}
+/** The edition a carried answer was first given in, or undefined when the answer was not carried. */
+export function originOf(carried: Carry, slot: string): EditionKey | undefined {
+  if (!carried.slots.includes(slot)) return undefined
+  const earlier = Object.entries(carried.origins ?? {}).find(([, slots]) => slots?.includes(slot))
+  return earlier ? earlier[0] as EditionKey : carried.from
+}
+function withOrigins(from: EditionKey, slots: string[], origin: (slot: string) => EditionKey | undefined): Carry {
+  const origins: Partial<Record<EditionKey, string[]>> = {}
+  for (const slot of slots) {
+    const first = origin(slot)
+    if (first && first !== from) (origins[first] ??= []).push(slot)
+  }
+  return Object.keys(origins).length ? { from, slots, origins } : { from, slots }
+}
+/** The record for an update: every answer it takes from the source result, keeping where each was first given. */
+export function carryFrom(source: { edition?: string; carried?: Carry }, answers: Record<string, unknown>): Carry {
+  const from = editionKey(source.edition)
+  if (!from) throw new TypeError('Unknown survey edition')
+  return withOrigins(from, Object.keys(answers), slot => source.carried && originOf(source.carried, slot))
+}
 export function carriedForward(previous: (Presentation & {answers:Record<string,unknown>}) | null, answers: Record<string,unknown>) {
-  if (!previous?.carried) return undefined
-  const slots = previous.carried.slots.filter(slot => Object.prototype.hasOwnProperty.call(answers,slot) &&
+  const carried = previous?.carried
+  if (!carried) return undefined
+  const slots = carried.slots.filter(slot => Object.prototype.hasOwnProperty.call(answers,slot) &&
     JSON.stringify(answers[slot]) === JSON.stringify(previous.answers[slot]))
-  return slots.length ? { from:previous.carried.from, slots } : undefined
+  return slots.length ? withOrigins(carried.from, slots, slot => originOf(carried, slot)) : undefined
 }

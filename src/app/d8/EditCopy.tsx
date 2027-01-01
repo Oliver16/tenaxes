@@ -6,19 +6,19 @@ import { hasUpdate } from '@/lib/d8/edition'
 import { prepareUpdate } from '@/lib/d8/patch'
 import { type Answers } from '@/lib/d8/bank'
 
-function previewUpdate(previous: Answers, sourceEdition?:string) {
+function previewUpdate(previous: Answers, sourceEdition?: string, sourceOrder?: number) {
   try {
-    return prepareUpdate(previous, sourceEdition, 0)
+    return prepareUpdate(previous, sourceEdition, 0, sourceOrder)
   } catch {
     return null
   }
 }
 
-export default function EditCopy({ id, owner, sourceEdition, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string }) {
+export default function EditCopy({ id, owner, sourceEdition, sourceOrder, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string; sourceOrder?: number }) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
   const updatable = hasUpdate(sourceEdition)
-  const plan = updatable ? previewUpdate(previous, sourceEdition) : null
+  const plan = updatable ? previewUpdate(previous, sourceEdition, sourceOrder) : null
   async function copy(update = false) {
     if (busy) return
     setBusy(true)
