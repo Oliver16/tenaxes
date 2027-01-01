@@ -454,10 +454,15 @@ test('the faults the two reviews proved stay fixed, from the answers to the page
   }
   // One answer about a court is no match for a view that turns on following joint decisions.
   assert.ok(grades('AUTH.INT', { 'W1.b/Common/1': 'tribunal' }, { 'W1.a/D08/delegated': 'bind' }).every(g => ['shared', 'hidden'].includes(g)))
-  // "Some laws by binding vote" supports Direct democracy only beside wanting more questions decided directly, and holds it at a qualified match.
-  assert.notEqual(grades('AUTH.DD', { 'G5.a/Common/1': 'some_binding', 'G5.b/Common/1': ['initiative'], 'G5.a/D07i/regular': 'final' })[0], 'qualified')
-  const some = { 'G5.a/Common/1': 'some_binding', 'G5.a/D07b/more-direct': 'a', 'G5.b/Common/1': ['initiative'] }
-  assert.deepEqual(grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' }, { 'G5.a/D07i/regular': 'final' }), ['shared', 'qualified', 'qualified'])
+  // "Legislators decide most laws, but voters decide some" is no match for Direct democracy, which is about most laws. The same sheet with most laws is.
+  const some = { 'G5.a/Common/1': 'some_binding', 'G5.a/D07b/more-direct': 'a', 'G5.b/Common/1': ['initiative'], 'G5.a/D07i/regular': 'final' }
+  assert.deepEqual(grades('AUTH.DD', some, { 'G5.a/D07i/regular': 'revisable' }, { 'G5.a/Common/1': 'binding' }), ['shared', 'shared', 'full'])
+  // Mild answers on public morals are not Social conservatism: officials speaking up is not enough without schools, and without the belief there is no match.
+  const holders = JSON.parse(readFileSync('scripts/cases-3/holders.json', 'utf8')), { 'CU-06/Common/1': _a, 'CU-06/Clarify/1': _b, ...mild } = holders['SOC.02']
+  assert.deepEqual(grades('SOC.02', holders['SOC.02']), ['full'])
+  assert.deepEqual(grades('SOC.02', mild, { 'CU-06/Repair/Example': 'favored' }, { 'CU-06/Repair/Example': 'favored', 'CU-06/Repair/Schooling': 'favored' }), ['shared', 'shared', 'full'])
+  // Collective leadership with the last word does not rule out Marxism-Leninism.
+  assert.deepEqual(grades('ECON.08', holders['ECON.08'], { 'S5b.c/Common/1': 'final' }), ['full', 'full'])
   // "Except when a vital national interest is at stake" keeps a veto, so it never lifts the view that gives it up. It limits it.
   const [full, vital] = shown([profileNotes.fewest['AUTH.INT'], { ...profileNotes.fewest['AUTH.INT'], 'W1.a/D08/delegated': 'vital' }]).map(r => r['AUTH.INT'].grade)
   assert.deepEqual([full, vital], ['full', 'qualified'])

@@ -1804,15 +1804,17 @@
  },
  "FINDING.SAMERULES": {
   "name": "Same rules for both parties",
-  "description": "You judged a court’s election ruling the same way whether it helped your side or hurt it, and you judged a district map the same way whichever party drew it.",
-  "matches_when": "This finding appears when your answers match within both pairs: the two court rulings and the two district maps.",
+  "description": "You judged a court’s election ruling the same way whether it helped your side or hurt it. On district maps, you judged both parties the same way or said you favor neither party.",
+  "matches_when": "This finding appears when your answers match on the two court rulings, and on the two district maps unless you favor neither party.",
   "separating_answer": "None. It compares a person’s own answers.",
   "claim": "The same election rules should apply whichever party gains.",
   "finding": [
    "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree AND NEW/districts-pair/a = agree AND NEW/districts-pair/b = agree",
    "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree AND NEW/districts-pair/a = disagree AND NEW/districts-pair/b = disagree",
    "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = agree AND NEW/districts-pair/b = agree",
-   "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = disagree AND NEW/districts-pair/b = disagree"
+   "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = disagree AND NEW/districts-pair/b = disagree",
+   "NEW/court-ruling-pair/a = agree AND NEW/court-ruling-pair/b = agree AND NEW/districts-pair/a = no_party AND NEW/districts-pair/b = no_party",
+   "NEW/court-ruling-pair/a = disagree AND NEW/court-ruling-pair/b = disagree AND NEW/districts-pair/a = no_party AND NEW/districts-pair/b = no_party"
   ],
   "sources": [
    {
@@ -3267,7 +3269,7 @@
     "kind": "irreducible",
     "strength": "full",
     "support": [
-     "SO-06/Common/1 = self|process"
+     "SO-06/Common/1 = self|process|omit"
     ],
     "oppose": [
      "SO-06/Common/1 = birth"
