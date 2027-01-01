@@ -44,6 +44,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   const toggle = (name: 'share' | 'manage') => setPanel(current => current === name ? null : name)
   const showShare = useCallback(() => setPanel('share'), [])
   const userId = user?.id
+  const [deepDive, setDeepDive] = useState<'' | 'new' | 'saved'>('')
 
   // Someone who signed in to keep a guest result still has to confirm the save, so show that step.
   useEffect(() => {
@@ -76,6 +77,17 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   }, [sessionId, attempt, loading, user?.id])
 
   const result = state.kind === 'ready' ? state.result : null
+  // Offer Deep Dive only where it can be used, or where there is a saved reading to open or delete.
+  useEffect(() => {
+    setDeepDive('')
+    if (!result) return
+    const stop = new AbortController()
+    fetch('/api/d8/results/' + encodeURIComponent(result.sessionId) + '/deep-dive', { signal: stop.signal, cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => { if (!stop.signal.aborted) setDeepDive(data?.revision > 0 ? 'saved' : data?.available === true ? 'new' : '') })
+      .catch(() => {})
+    return () => stop.abort()
+  }, [result])
   useEffect(() => {
     if (!result || !host.current) return
     const { D, C } = buildGenome(result.answers, result.scores, result.edition ? questionsForEdition(result.edition) : undefined, result.edition)
@@ -103,6 +115,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
             <div className="d8g-actions" role="group" aria-label="Share and manage this result">
               <button type="button" className="d8g-main-action" aria-expanded={panel === 'share'} aria-controls="d8g-share" onClick={() => toggle('share')}>Share or compare</button>
               <button type="button" aria-expanded={panel === 'manage'} aria-controls="d8g-manage" onClick={() => toggle('manage')}>Save, explore, edit</button>
+              {deepDive && <Link className="d8g-deep" href={'/d8/results/' + encodeURIComponent(sessionId) + '/deep-dive'}>{deepDive === 'saved' ? 'Read my Deep Dive' : 'Get a Deep Dive'}</Link>}
             </div>
           </div>
           {state.result.edition !== newest && panel !== 'manage' &&

@@ -9,10 +9,13 @@
 
 .d8g .d8g-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
 .d8g .d8g-actions{display:flex;flex-wrap:wrap;gap:8px}
-.d8g .d8g-actions button{font:inherit;font-weight:600;color:#17171c;background:#fff;border:1px solid #18153044;border-radius:40px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:9px;cursor:pointer}
+.d8g .d8g-actions :is(button,a){font:inherit;font-weight:600;color:#17171c;background:#fff;border:1px solid #18153044;border-radius:40px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:9px;cursor:pointer}
 .d8g .d8g-actions .d8g-main-action{background:#ebe8ff}
-.d8g .d8g-actions button:hover{color:#573be4}
+.d8g .d8g-actions :is(button,a):hover{color:#573be4}
 .d8g .d8g-actions button[aria-expanded=true]{border-color:#573be4;box-shadow:inset 0 0 0 1px #573be4}
+.d8g .d8g-actions .d8g-deep{background:#5939df;border-color:#5939df;color:#fff}
+.d8g .d8g-actions .d8g-deep:hover{background:#17171c;border-color:#17171c;color:#fff}
+.d8g .d8g-title+.d8g-btn{margin-top:14px}
 
 /* One chevron for every disclosure in this area */
 .d8g .d8g-actions button::after,.d8g .d8g-panel summary::after{content:'';flex:none;width:7px;height:7px;margin-top:-4px;border:solid #573be4;border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -45,7 +48,7 @@
 @media(max-width:700px){
 .d8g .wrap.d8g-head,.d8g .wrap.d8g-state{padding-top:20px}
 .d8g .d8g-title{gap:12px}
-.d8g .d8g-actions button{font-size:14px;gap:7px;padding:0 12px}
+.d8g .d8g-actions :is(button,a){font-size:14px;gap:7px;padding:0 12px}
 .d8g .card.d8g-panel{padding-left:14px;padding-right:14px}
 .d8g .d8g-view>.wrap>.row{margin-top:12px}}
 @media print{
