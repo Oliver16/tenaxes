@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "npm test -- src/app/api/d8/deep-dive.test.mjs src/lib/admin/d8-findings.test.mjs && node --conditions=react-server --import tsx verify-dive.mjs && next build",
+    "build": "npm test -- src/app/api/d8/deep-dive.test.mjs src/lib/admin/d8-findings.test.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "test": "node --conditions=react-server --experimental-test-module-mocks --import tsx --test",

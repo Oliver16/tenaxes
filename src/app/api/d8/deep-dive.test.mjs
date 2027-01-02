@@ -430,4 +430,8 @@ test('Cases-3 uses its own visible bands for private evidence', async () => {
   const oldSlots = new Set(Object.values(readingsFor().bands).map(b => b.slot))
   const added = new Set(current.ids.map(id => current.bands[id].slot).filter(slot => !oldSlots.has(slot)))
   assert.ok(packet.sources.some(s => s.kind === 'answer' && added.has(s.id.slice(7))))
+  for (const source of packet.sources.filter(s => s.id.startsWith('answer:NEW/'))) {
+    const [id] = current.slots[source.id.slice(7)]
+    assert.equal(source.topic, current.bands[id].g)
+  }
 })
