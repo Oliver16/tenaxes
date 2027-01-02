@@ -137,7 +137,8 @@ export function evidence(result: StoredResult) {
   for (const item of all.values()) {
     if (item.kind !== 'answer') continue
     const slot = item.id.slice('answer:'.length)
-    const band = Object.values(readings.bands).find((b) => b.slot === slot)
+    const bandId = readings.slots[slot]?.[0]
+    const band = bandId ? readings.bands[bandId] : Object.values(readings.bands).find((b) => b.slot === slot)
     if (band) {
       item.topic = band.g
       seen.add(band.g)
