@@ -32,7 +32,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
 
   // A card is drawn again only when something on it changes, and it is ready before a button asks for it: a phone opens
   // its share sheet only straight after a tap.
-  const keys = useMemo(() => ({ genome: picks.slice(0, 3).join(), matches: picks.join(), tension: String(turn.tension), chromosome: String(turn.chromosome) }), [picks, turn])
+  const keys = useMemo(() => ({ genome: pickMatches(story.matches, picks).slice(0, 3).map(m => m.id).join(), matches: pickMatches(story.matches, picks).map(m => m.id).join(), tension: String(turn.tension), chromosome: String(turn.chromosome) }), [story, picks, turn])
   useEffect(() => {
     const stop = new AbortController()
     const wait = setTimeout(() => cards.forEach(async name => {

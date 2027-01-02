@@ -20,6 +20,9 @@ export const MAX_PICKS = 5
 const KINDS = ['Political tradition', 'Political tendency', 'Philosophical position', 'Governing arrangement', 'Economic system', 'Issue stance', 'Personal belief']
 const POLITICAL = 5
 const MIN_ENDS = 3
+// Faith and personal beliefs are nobody's business on a card about politics. No slide is made from these chromosomes.
+// A person can still choose to show a match such as Religious faith by name.
+const PRIVATE = ['Ethics and religion', 'Beyond politics']
 
 type Row = { grade?: string; superseded?: unknown; display?: string; split?: { support?: string[] } }
 
@@ -36,7 +39,8 @@ export function buildStory(result: { answers: Answers; scores: Record<string, un
     .map(id => ({ id, name: plain(C.names[id]), kind: D.kind[id], grade: rows[id].grade as Grade,
       bands: Object.keys(C.overlay[id] ?? {}).flatMap(band => index.get(band) ?? []) }))
 
-  const pairs = Object.values(D.rv)[0] ?? []
+  const hidden = new Set(D.chr.filter(c => PRIVATE.includes(c.name)).flatMap(c => c.regions.flatMap(r => r.bands)))
+  const pairs = (Object.values(D.rv)[0] ?? []).filter(t => !hidden.has(t.left.bi) && !hidden.has(t.right.bi))
   const order = D.tens?.order ?? []
   const rank = (kind: string) => (order.indexOf(kind) + order.length + 1) % (order.length + 1)
   const tensions = [...pairs].sort((a, b) => rank(a.kind) - rank(b.kind)).map(({ left, right }) => {
@@ -51,9 +55,7 @@ export function buildStory(result: { answers: Answers; scores: Record<string, un
     const ends = read.filter(b => Math.abs(me.cv[b] as number) === 100)
       .map((b): [number, string, string] => [b, plainText(D.chars[b].t), plainText((me.cv[b] as number) > 0 ? D.chars[b].hi : D.chars[b].lo)])
     return { index: i, name: c.name, ends, of: read.length }
-  }).filter(c => c.ends.length >= MIN_ENDS).sort((a, b) => b.ends.length / b.of - a.ends.length / a.of || a.index - b.index)
-  // It can be shown, but a card about someone's politics should not open with it.
-  chromosomes.sort((a, b) => Number(a.name === 'Beyond politics') - Number(b.name === 'Beyond politics'))
+  }).filter(c => c.ends.length >= MIN_ENDS && !PRIVATE.includes(c.name)).sort((a, b) => b.ends.length / b.of - a.ends.length / a.of || a.index - b.index)
 
   return { matches, compared: held.some(id => !(rows[id].grade === 'hidden' && rows[id].display === 'insufficient')), tensions, chromosomes }
 }

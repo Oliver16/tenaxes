@@ -141,7 +141,7 @@ function TensionCard({pair}:{pair:StoryTension}){
 
 function ChromosomeCard({g,chromosome:c}:{g:Genome;chromosome:StoryChromosome}){
   const ids=groupsOf(g.version)[c.index].ids, {bands,index}=readingsForVersion(g.version)
-  const height=940, gap=height/ids.length
+  const height=c.name.length>21?860:940, gap=height/ids.length
   const shown=c.ends.slice(0,6)
   return frame([
     heading(c.name,'My answers sit at the far end of the scale on '+c.ends.length+' of '+c.of+' beliefs here.'),

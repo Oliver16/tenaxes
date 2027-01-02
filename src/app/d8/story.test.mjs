@@ -2,6 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {buildStory,cardsFor,defaultPicks,pickMatches,MAX_PICKS} from './story.ts'
+import {readingsFor} from './readings.ts'
+import {buildGenome} from './genome-model.ts'
 import {catalogFor} from '../../lib/d8/catalogs.ts'
 
 const example=JSON.parse(fs.readFileSync(new URL('../sample/example-cases-3.json',import.meta.url)))
@@ -37,6 +39,17 @@ test('tension cards hold whole questions and the chromosome cards count far-end 
   for(const c of story.chromosomes){
     assert(c.ends.length>=3&&c.ends.length<=c.of)
     assert(c.ends.every(([,belief,answer])=>belief&&answer))
+  }
+})
+test('no slide is made from religion or personal beliefs, in any edition',()=>{
+  for(const [person,edition] of [[example,'cases-3'],[older,undefined]]){
+    const set=readingsFor(edition), kept=set.chromosomes.filter(c=>['Ethics and religion','Beyond politics'].includes(c.name))
+    assert(kept.length>0)
+    const slots=new Set(kept.flatMap(c=>c.regions.flatMap(r=>r.bands)))
+    const {D}=buildGenome(person.answers,person.scores,undefined,edition), made=buildStory({...person,edition})
+    assert(made.chromosomes.every(c=>!kept.some(k=>k.name===c.name)))
+    const open=D.rv['01'].filter(t=>!slots.has(t.left.band)&&!slots.has(t.right.band))
+    assert.equal(made.tensions.length,open.length)
   }
 })
 test('a card with nothing on it is not offered, and "no label fits" needs a real comparison',()=>{
