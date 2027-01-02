@@ -400,7 +400,7 @@ function Reading({ id }: { id: string }) {
         })}
         <section className="dd-data" aria-labelledby="h-data">
           <h2 id="h-data">Your data</h2>
-          <p className="note">Every version stays private to you until you delete it. Deleting a reply from the form takes it out of the next version, but older versions keep it. <Link href="/privacy">How we handle your data</Link></p>
+          <p className="note">Polyaxis keeps every version until you delete it. Comparison links never include any of it. Deleting a reply from the form takes it out of the next version, but older versions keep it. <Link href="/privacy">How we handle your data</Link></p>
           <button type="button" className="dd-delete" disabled={busy === 'delete'} onClick={() => void remove()}>{busy === 'delete' ? 'Deleting…' : 'Delete Deep Dive'}</button>
         </section>
       </div>
