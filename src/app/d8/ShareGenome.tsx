@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import {comparisonVersion,loadVersion} from './genome-model'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
+import {ShareStory,type Posted} from './ShareStory'
+import type {Answers} from '@/lib/d8/bank'
 import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
 
 const lastResult='d8.latest'
@@ -48,8 +50,8 @@ async function request<T=List>(method:string,body?:unknown):Promise<T>{
  }
  return r.json()
 }
-type Props={id:string,edition?:string,panelId:string,open:boolean,onInvite:()=>void,setFriends:Dispatch<SetStateAction<SavedFriend[]>>,onCompare:(id:string)=>void}
-export function ShareGenome({id,edition,panelId,open,onInvite,onCompare,setFriends}:Props){
+type Props={id:string,result:{answers:Answers,scores:Record<string,unknown>,edition?:string},edition?:string,panelId:string,open:boolean,onInvite:()=>void,setFriends:Dispatch<SetStateAction<SavedFriend[]>>,onCompare:(id:string)=>void}
+export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,setFriends}:Props){
  const {user,loading}=useAuth()
  const [friends,list]=useState<SavedFriend[]>([])
  const [signedIn,account]=useState<boolean|null>(null)
@@ -203,6 +205,9 @@ export function ShareGenome({id,edition,panelId,open,onInvite,onCompare,setFrien
     }catch{if(scope===refreshScope.current)status('Could not update the comparison link. Try again.')}
     finally{if(scope===refreshScope.current)setBusy(false)}
   }
+  const posted=useCallback((link:Posted)=>{
+    setExpires(link.expiresAt);setRecoverable(true);setUrl(location.origin+'/d8/g/'+link.token)
+  },[])
   async function send(native:boolean){
     try{
       if(native&&navigator.share)await navigator.share({title:'Polyaxis',text:'Where do our political genomes overlap?',url})
@@ -215,10 +220,11 @@ export function ShareGenome({id,edition,panelId,open,onInvite,onCompare,setFrien
     </div>}
     {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
     <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
-      <p className="note mb-3">You can download a social card without creating a link. Cards and comparison links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
-      <div className="flex flex-wrap gap-2">{(['wide','story'] as const).map(f=><a key={f} className={button} download={'Polyaxis-'+f+'.png'} href={'/api/d8/card/'+encodeURIComponent(id)+'/'+f}>{f==='wide'?'Download social card':'Download story'}</a>)}</div>
+      {open&&<ShareStory id={id} result={result} links={enabled} live={!!expires&&(recoverable||!!url)} onPosted={posted}/>}
+      <p className="note my-3">Cards and links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question. For a chat or an article, <a className="underline" download="Polyaxis-wide.png" href={'/api/d8/card/'+encodeURIComponent(id)+'/wide'}>save the wide card</a>.</p>
       {enabled&&<>
-        <p className="note my-3">Anyone with a link can view your positions for 30 days. Direct comparisons require the same survey edition. Profile grades, follow-ups and cases are private. People and social platforms may keep copies after the link expires or is revoked.</p>
+        <h2>Comparison link</h2>
+        <p className="note my-3">Anyone with a link can view your positions for 30 days. Direct comparisons require the same survey edition. Your matches stay private unless you choose to show them on a card or post. Follow-ups and cases stay private unless a tension card shows one. People and social platforms may keep copies after the link expires or is revoked.</p>
         <div className="flex gap-2 flex-wrap">
           {expires&&recoverable&&!url&&<button className={button} disabled={busy} onClick={()=>change('recover')}>Show existing link</button>}
           <button className={button} disabled={busy} onClick={()=>change('create')}>{expires?'Replace existing link':'Create comparison link'}</button>

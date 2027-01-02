@@ -112,7 +112,7 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
           {hasUpdate(state.result.edition) && panel !== 'manage' &&
             <button className="d8g-btn" type="button" onClick={() => setPanel('manage')}>Review my survey update</button>}
           {/* Both panels stay mounted while closed: sharing keeps saved friends in sync with the view below. */}
-          <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
+          <ShareGenome result={state.result} edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
           <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
             <div className="d8g-account">{account}</div>
             {state.result.carried && <p className="note">Some responses were carried forward from the {editions[state.result.carried.from].carriedAs} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}

@@ -1,4 +1,4 @@
-import {manageInvite,type InviteAction} from '@/lib/d8/invites'
+import {manageInvite,postLink,type InviteAction} from '@/lib/d8/invites'
 import {reply,failure} from '@/lib/d8/server'
 export const dynamic='force-dynamic'
 type Context={params:{sessionId:string}}
@@ -10,6 +10,18 @@ async function handle(req:Request,{params}:Context,action:InviteAction){
     return result?reply(result):failure('Unavailable',404)
   }catch{return failure('Try again later',503)}
 }
-export function POST(req:Request,c:Context){return handle(req,c,req.headers.get('x-d8-consent')==='recover'?'recover':'create')}
+// A post's link names the matches the person chose, so it is asked for on its own.
+async function post(req:Request,{params}:Context){
+  if(req.headers.get('origin')!==new URL(req.url).origin)return failure('Confirmation required',403)
+  try{
+    const body=await req.json().catch(()=>null)
+    if(!Array.isArray(body?.picks))return failure('Invalid matches',400)
+    const result=await postLink(params.sessionId,body.picks)
+    if(!result)return failure('Unavailable',404)
+    return 'replace' in result?failure('Your current link can’t be shown again. Replace it under “Comparison link”, then post.',409):reply(result)
+  }catch{return failure('Try again later',503)}
+}
+export function POST(req:Request,c:Context){if(req.headers.get('x-d8-consent')==='post')return post(req,c)
+  return handle(req,c,req.headers.get('x-d8-consent')==='recover'?'recover':'create')}
 export function DELETE(req:Request,c:Context){return handle(req,c,'revoke')}
 export function GET(req:Request,c:Context){return handle(req,c,'status')}
