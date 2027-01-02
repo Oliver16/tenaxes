@@ -223,7 +223,7 @@ export default function Methodology({ label }: { label: string }) {
           </Part>
 
           <Part id="privacy">
-            <p>A link can open a read-only copy of a whole result, or carry visible positions alone for comparing. Each visible position comes from one question, so someone with either link may be able to infer nearly every displayed answer. A link lasts until its owner revokes it, or until an end date they set. Anyone who has already saved an image can keep it. Earlier survey results retain their original scoring.</p>
+            <p>A link can open a read-only copy of a whole result. A comparison code carries visible positions alone. Each visible position comes from one question, so someone with either may be able to infer nearly every displayed answer. Both last until their owner turns them off, or until an end date they set. Anyone who has already saved an image can keep it. Earlier survey results retain their original scoring.</p>
           </Part>
 
           <Part id="limits">

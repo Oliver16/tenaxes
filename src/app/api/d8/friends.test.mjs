@@ -43,7 +43,7 @@ test('saved friends resolve fresh, isolate accounts, drop revoked or expired inv
  assert.equal((await (await POST(req(guest))).json()).friends.length,1)
  assert.equal((await POST(req({guest:true,code,label:'Alex'}))).status,200)
  ownedResult=invites[0].session_id
- assert.equal((await (await POST(req({guest:true,code,label:'Mine'}))).json()).error,'This is your own comparison link.')
+ assert.equal((await (await POST(req({guest:true,code,label:'Mine'}))).json()).error,'That’s your own code. Ask your friend for theirs.')
  assert.equal(friends.length,0)
  account='a'
  assert.equal((await POST(req({code,label:'Mine'}))).status,409)

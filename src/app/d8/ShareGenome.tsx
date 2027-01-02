@@ -6,6 +6,7 @@ import {comparisonVersion,loadVersion} from './genome-model'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
 import {ShareStory} from './ShareStory'
 import {ShareLinks,linksRequest} from './ShareLinks'
+import {ShareCode} from './ShareCode'
 import type {ShareLink} from '@/lib/d8/link-model'
 import type {Answers} from '@/lib/d8/bank'
 import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
@@ -29,7 +30,7 @@ export function Accept({token}:{token:string}){
   return <div className="flex flex-wrap gap-3">
     {own&&<button className={button} onClick={()=>go('/d8/results/'+own)}>Compare with my latest result</button>}
     <button className={button} onClick={()=>go('/d8/survey')}>Take the test and compare</button>
-    <p className="w-full">Already have a result? You can also paste this link under “Saved friends” on your results page.</p>
+    <p className="w-full">Already have a result? You can also paste this link under “Compare with friends” on your results page.</p>
     {problem&&<p role="alert">Your browser blocked storage. Copy this link and paste it into your results page.</p>}
   </div>
 }
@@ -137,7 +138,7 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
    const name=label.trim()
-   if(!remove&&(!name||/[<>\x00-\x1f]/.test(name)||!token)){status('Enter a name and valid comparison code or link.');return}
+   if(!remove&&(!name||/[<>\x00-\x1f]/.test(name)||!token)){status('Enter a name and the code your friend sent you. It looks like K7QM-4TXR-9WBP.');return}
    const scope=refreshScope.current
    setBusy(true)
    try{
@@ -159,7 +160,7 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
      status(remove?'Friend removed.':'Friend saved.')
      await refresh()
    }catch(error){
-     if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:remove?'Could not remove friend.':'Could not save this friend. Check the link and try again.')
+     if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:remove?'Could not remove friend.':'Could not save this friend. Check the code and try again.')
    }finally{if(scope===refreshScope.current)setBusy(false)}
  }
  async function moveFriend(entry:LocalFriend){
@@ -179,17 +180,17 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
  }
   return <>
     {friends.some(f=>f.snapshot.version!==comparisonVersion(edition)) && <div className="d8g-dropped" role="status">
-      Some saved friends have a different or unknown survey edition. Compare results from the same edition by updating both surveys and sharing the new links.
+      Some saved friends have a different or unknown survey edition. Compare results from the same edition by updating both surveys and swapping new codes.
     </div>}
-    {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
+    {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s code no longer works. Ask them for a new one.</p>)}</div>}
     <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
       {open&&<ShareStory id={id} result={result} links={enabled} live={links.some(x=>x.posts)} onPosted={link=>setLinks(links.some(x=>x.id===link.id)?links:[link,...links])}/>}
       {enabled&&<>
-        <ShareLinks id={id} links={links} setLinks={setLinks}/>
+        <ShareLinks id={id} links={links.filter(x=>!x.code)} setLinks={rest=>setLinks([...rest,...links.filter(x=>x.code)])}/>
+        <h2>Compare with friends</h2>
+        <ShareCode id={id} links={links} setLinks={setLinks}/>
       </>}
       {signedIn!==null&&<>
-        <h2>Saved friends</h2>
-        <p className="note">{signedIn?'Saved privately to your account and available when you sign in on another device.':'Saved in this browser only. Anyone using this browser can access these links.'}</p>
         {!!browserFriends.length&&<details className="my-3">
           <summary>Friends saved in this browser · move to account to compare</summary>
           <p className="note my-2">Move friends you recognize to your account. Friends you leave here are available in this browser when signed out.</p>
@@ -198,15 +199,16 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
             <button type="button" className={button} disabled={busy||!user} onClick={()=>void moveFriend(friend)}>Move to my account</button>
           </div>)}
         </details>}
-        {pendingToken&&<p className="note my-2">A comparison invite is waiting. <button type="button" className="underline" onClick={()=>{
+        {pendingToken&&<p className="note my-2">Someone’s results are ready to compare. Add a name to save them. <button type="button" className="underline" onClick={()=>{
           try{clearPendingInvite(localStorage,pendingToken);syncPending()}
           catch{status('Could not remove this invite. Try again.')}
-        }}>Remove invite</button></p>}
+        }}>Cancel</button></p>}
         <form className="flex gap-2 flex-wrap my-3" onSubmit={e=>{e.preventDefault();void update()}}>
-          <input aria-label="Friend label" className="min-w-0 flex-1 border rounded p-2" placeholder="Name for your list" value={label} onChange={e=>labelInput(e.target.value)} maxLength={48} required/>
-          <input aria-label="Invite link or code" className="min-w-0 flex-1 border rounded p-2" autoComplete="off" placeholder="Paste link or code" value={code} onChange={e=>codeInput(e.target.value)} required/>
+          <input aria-label="Friend’s name" className="min-w-0 flex-1 border rounded p-2" placeholder="Friend’s name" value={label} onChange={e=>labelInput(e.target.value)} maxLength={48} required/>
+          <input aria-label="Friend’s code" className="min-w-0 flex-1 border rounded p-2" autoComplete="off" placeholder="Paste their code" value={code} onChange={e=>codeInput(e.target.value)} required/>
           <button className={button} disabled={busy||signedIn===null}>Add friend</button>
         </form>
+        <p className="note">{signedIn?'Friends are saved privately to your account.':'Friends are saved in this browser only. Anyone using it can see them.'}</p>
         {friends.map(f=><div key={f.id} className="flex flex-wrap items-center gap-2 py-1"><span className="mr-auto break-all">{f.label}{f.snapshot.version!==comparisonVersion(edition) && ' · Different or unknown edition'}</span>
           {f.snapshot.version===comparisonVersion(edition)&&<button type="button" className={button} disabled={busy} onClick={()=>onCompare(f.id)}>Compare</button>}
           <button className={button} disabled={busy} onClick={()=>update(f.id)}>Remove</button></div>)}

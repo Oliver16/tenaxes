@@ -1,6 +1,8 @@
 import {mock,test} from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {createHash,createHmac} from 'node:crypto'
+import {showCode} from '../../../lib/d8/link-model.ts'
 import {memoryDb} from './memory-db.mjs'
 const example=JSON.parse(fs.readFileSync(new URL('../../sample/example-cases-3.json',import.meta.url)))
 const session='11111111-2222-4333-8444-555555555555'
@@ -47,14 +49,26 @@ test('a new link has no end date, opens a read-only copy, and can be changed and
  assert.equal((await open(link.token)).status,404)
  assert.equal((await call('DELETE',{id:link.id})).status,404)
 })
-test('a comparison link opens positions and never the full result',async()=>{
+test('a comparison code opens positions for a friend, and no page',async()=>{
  const {link}=await (await call('POST',{kind:'compare'})).json()
- assert.equal(link.path,'/d8/g/'+link.token)
- assert.equal((await open(link.token)).status,404)
- assert.deepEqual(Object.keys(await readInvite(link.token)),['version','positions'])
- assert.deepEqual(await previewLabels(link.token,(await readInvite(link.token)).version,null),[])
+ assert.match(link.code,/^[0-9A-HJKMNP-TV-Z]{12}$/)
+ assert.equal(link.path,'')
+ assert(!JSON.stringify(links).includes(link.code),'the code is never stored')
+ assert.notEqual(links[0].token_hash,createHash('sha256').update(link.code).digest('hex'),'nor a hash that can be guessed at')
+ assert.equal((await open(link.code)).status,404)
+ assert.equal(await readInvite(link.code),null)
+ assert.equal((await (await call('POST',{kind:'compare'})).json()).link.code,link.code,'one code for each result')
+ assert.equal((await list())[0].code,link.code)
 })
-test('several links live side by side, and either kind can be saved as a friend',async()=>{
+test('a comparison link made before codes stays a link',async()=>{
+ const id='99999999-2222-4333-8444-555555555555', token=createHmac('sha256',process.env.D8_INVITE_SECRET).update(JSON.stringify(['polyaxis-d8-link-v1',id])).digest('hex')
+ links.push({id,session_id:session,token_hash:createHash('sha256').update(token).digest('hex'),kind:'compare',name:null,for_posts:false,expires_at:null,created_at:'2027-01-02T02:45:00Z'})
+ const old=(await list()).find(x=>x.id===id)
+ assert.deepEqual([old.code,old.path],[null,'/d8/g/'+token])
+ assert.deepEqual(Object.keys(await readInvite(token)),['version','positions'])
+ links.pop()
+})
+test('links and a code live side by side, and either can be saved as a friend',async()=>{
  const {link}=await (await call('POST',{kind:'results',days:30})).json()
  const all=await list()
  assert.equal(all.length,2)
@@ -62,7 +76,7 @@ test('several links live side by side, and either kind can be saved as a friend'
  const save=code=>friends.POST(new Request(site+'/x',{method:'POST',headers:{origin:site,'content-type':'application/json','x-d8-action':'friends'},body:JSON.stringify(code)}))
  assert.equal((await save({guest:true,code:site+link.path,label:'Me'})).status,409,'not your own')
  owner=false
- for(const {path} of all)assert.equal((await save({guest:true,code:site+path,label:'Oliver'})).status,200)
+ for(const {path,code} of all)assert.equal((await save({guest:true,code:code?'My code is '+showCode(code).toLowerCase()+'.':site+path,label:'Oliver'})).status,200)
  const {friends:found,dropped}=await (await save({resolve:[...all.map(({token,id})=>({id,label:'Oliver',code:token})),{id:session,label:'Gone',code:'f'.repeat(64)}]})).json()
  assert.deepEqual([found.length,dropped.length],[2,1])
  assert.deepEqual(Object.keys(found[0].snapshot),['version','positions'])
@@ -109,7 +123,7 @@ test('a new public link behind a post is always asked for first',async()=>{
  assert.equal((await post({picks:ids,kind:'everything'})).status,400)
  assert.equal((await post({picks:ids},'https://example.com')).status,403)
  assert.equal((await post({})).status,400)
- assert.match((await (await post({picks:ids,kind:'compare'})).json()).path,/^\/d8\/g\//)
+ assert.equal((await post({picks:ids,kind:'compare'})).status,400,'never more than an older page asked for')
  owner=false
  assert.equal((await post({picks:ids})).status,404)
  owner=true

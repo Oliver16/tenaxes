@@ -1,8 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Answers } from '@/lib/d8/bank'
-import { KindChoice } from './ShareLinks'
-import type { LinkKind, ShareLink } from '@/lib/d8/link-model'
+import type { ShareLink } from '@/lib/d8/link-model'
 import { buildStory, cardsFor, defaultPicks, MAX_PICKS, pickMatches, type StoryCard } from './story'
 
 const names: Record<StoryCard, string> = { genome: 'Genome', matches: 'Matches', tension: 'Tension', chromosome: 'Chromosome' }
@@ -23,8 +22,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
   const [card, setCard] = useState<StoryCard>('genome')
   const [drawn, setDrawn] = useState<Partial<Record<StoryCard, Drawn>>>({})
   const [failed, setFailed] = useState<string[]>([])
-  const [asking, setAsking] = useState<'facebook' | 'x' | null>(null)
-  const [kind, setKind] = useState<LinkKind>('results')
+  const [asking, setAsking] = useState<'facebook' | 'x' | 'instagram' | null>(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const cards = useMemo(() => cardsFor(story, picks.length), [story, picks])
@@ -79,48 +77,73 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
     } catch { setMessage('Could not draw the wide image. Try again.') }
     finally { setBusy(false) }
   }
-  async function instagram() {
+  /** The link behind this person's posts. Null means there is none yet, and the page has to ask before making one. */
+  async function postLink(confirmed: boolean): Promise<string | null> {
+    const r = await fetch('/api/d8/sharing/' + encodeURIComponent(id), { method: 'POST', referrerPolicy: 'strict-origin', mode: 'same-origin', redirect: 'error',
+      headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed, kind: 'results' }) })
+    const data = await r.json().catch(() => null)
+    // The link this page knew about is gone, so ask before making another.
+    if (data?.confirm) return null
+    if (!r.ok) throw Error(data?.error || '')
+    onPosted(data.link)
+    return location.origin + data.path
+  }
+  const explain = (error: unknown) => setMessage(error instanceof Error && error.message ? error.message : 'Could not prepare the post. Try again.')
+
+  // Instagram takes an image from a website but never a link, so the link goes on the clipboard for a Link sticker.
+  async function instagram(results: boolean) {
     if (!ready) return
-    // The file alone. With a title or text beside it, Instagram can leave Stories off its list.
-    const data = { files: [ready.file] }
-    if (navigator.canShare?.(data)) {
-      try { await navigator.share(data); setMessage(''); return }
-      catch (error) { if (error instanceof DOMException && error.name === 'AbortError') return }
-    }
-    save(ready.file, ready.url)
-    setMessage('Image saved. Add it to your story or a post in the Instagram app.')
+    setBusy(true)
+    try {
+      const link = results ? await postLink(true) : location.origin
+      const copied = !!link && await navigator.clipboard.writeText(link).then(() => true, () => false)
+      const sticker = copied ? 'Link copied. In your story, add a Link sticker and paste it.' : 'To add a link, copy it under “Share your results” and paste it into a Link sticker.'
+      setAsking(null)
+      // The file alone. With a title or text beside it, Instagram can leave Stories off its list.
+      const data = { files: [ready.file] }
+      if (navigator.canShare?.(data)) {
+        setMessage(sticker)
+        try { await navigator.share(data); return }
+        catch (error) { if (error instanceof DOMException && error.name === 'AbortError') return }
+      }
+      save(ready.file, ready.url)
+      setMessage('Image saved. ' + sticker)
+    } catch (error) { explain(error) } finally { setBusy(false) }
   }
   async function post(to: 'facebook' | 'x') {
     const confirmed = asking === to
     if (!live && !confirmed) { setAsking(to); setMessage(''); return }
+    // On a phone, Facebook's web address is handed to its app, which can lose the link. The phone's own share sheet keeps it.
+    const sheet = to === 'facebook' && typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches
     // Opened straight from the tap, so it isn't blocked as a pop-up, and pointed at the post once the link is ready.
-    const page = window.open('', '_blank')
+    const page = sheet ? null : window.open('', '_blank')
     if (page) page.opener = null
     setBusy(true)
     try {
-      const r = await fetch('/api/d8/sharing/' + encodeURIComponent(id), { method: 'POST', referrerPolicy: 'strict-origin', mode: 'same-origin', redirect: 'error',
-        headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed, kind }) })
-      const data = await r.json().catch(() => null)
-      // The link this page knew about is gone, so ask before making another.
-      if (data?.confirm) { page?.close(); setAsking(to); setMessage(''); return }
-      if (!r.ok) throw Error(data?.error || '')
-      onPosted(data.link)
-      const url = encodeURIComponent(location.origin + data.path)
+      const link = await postLink(confirmed)
+      if (!link) { page?.close(); setAsking(to); setMessage(''); return }
+      setAsking(null)
+      setMessage('Your post’s link is listed under “Share your results”. You can set an end date or revoke it there.')
+      const url = encodeURIComponent(link), facebook = 'https://www.facebook.com/sharer/sharer.php?u=' + url
+      if (sheet) {
+        // The address alone: Facebook builds the preview from it, and can ignore an address mixed in with text.
+        try { await navigator.share({ url: link }) }
+        catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) location.assign(facebook) }
+        return
+      }
       const text = (chosen.length ? 'My political genome. Some of my matches: ' + chosen.slice(0, 3).map(m => m.name).join(', ') + '. ' : 'My political genome. ') + 'Where do we agree?'
-      const href = to === 'x' ? 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + url : 'https://www.facebook.com/sharer/sharer.php?u=' + url
+      const href = to === 'x' ? 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + url : facebook
       if (page) page.location.replace(href)
       else location.assign(href)
-      setAsking(null)
-      setMessage('Your post’s link is listed under Links. You can set an end date or revoke it there.')
     } catch (error) {
       page?.close()
-      setMessage(error instanceof Error && error.message ? error.message : 'Could not prepare the post. Try again.')
+      explain(error)
     } finally { setBusy(false) }
   }
 
   return <div className="d8g-story">
     <h2>Your story</h2>
-    <p className="note">Choose a card for Instagram or to save. Facebook and X show a wide preview with your genome and the matches you chose.</p>
+    <p className="note">Choose a card for Instagram or to save. Facebook and X posts carry a link to your results, with a wide picture of your genome and the matches you chose.</p>
     <div className="d8g-cards" role="group" aria-label="Story cards">
       {cards.map(name => <button key={name} type="button" aria-pressed={shown === name} onClick={() => setCard(name)}>
         <span className="d8g-shot" data-stale={drawn[name]?.key !== keys[name] || undefined}>
@@ -138,7 +161,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       <div className="tfil">{story.matches.map(m => <button key={m.id} type="button" aria-pressed={picks.includes(m.id)} disabled={!picks.includes(m.id) && picks.length >= MAX_PICKS} onClick={() => toggle(m.id)}>{m.name}</button>)}</div>
     </details>}
     <div className="d8g-send">
-      <button type="button" className="d8g-pillbtn" disabled={!ready} onClick={() => void instagram()}>Instagram</button>
+      <button type="button" className="d8g-pillbtn" disabled={!ready || busy} aria-expanded={asking === 'instagram'} onClick={() => { if (links) { setAsking(asking === 'instagram' ? null : 'instagram'); setMessage('') } else void instagram(false) }}>Instagram</button>
       {links && <>
         <button type="button" className="d8g-pillbtn" disabled={busy} aria-expanded={live ? undefined : asking === 'facebook'} onClick={() => void post('facebook')}>Facebook</button>
         <button type="button" className="d8g-pillbtn" disabled={busy} aria-expanded={live ? undefined : asking === 'x'} onClick={() => void post('x')}>X</button>
@@ -146,10 +169,16 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       <button type="button" className="d8g-pillbtn" disabled={!ready} onClick={() => ready && save(ready.file, ready.url)}>Save image</button>
       <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void saveWide()}>Save wide image</button>
     </div>
-    {asking && <div className="d8g-ask">
-      <p className="note">Your post will carry a link. Its preview shows your genome and the matches you chose. Later posts use the same link, and you can revoke it at any time.</p>
-      <KindChoice name="post-kind" value={kind} onChange={setKind}/>
-      <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void post(asking)}>Create link and open {asking === 'x' ? 'X' : 'Facebook'}</button>{' '}
+    {asking === 'instagram' && <div className="d8g-ask">
+      <p className="note">Instagram won’t take a link from a website, so we copy one for you. In your story, add a <b>Link sticker</b> and paste it. {live ? 'It opens your read-only results.' : 'A link to your results opens a read-only copy: your genome, matches, tensions and the answers behind them, including religion and personal beliefs. You can revoke it at any time.'}</p>
+      <div className="d8g-send">
+        <button type="button" className="d8g-pillbtn" disabled={busy || !ready} onClick={() => void instagram(true)}>{live ? 'Share with my results link' : 'Create link and share'}</button>
+        <button type="button" className="d8g-pillbtn" disabled={busy || !ready} onClick={() => void instagram(false)}>Link to {location.host} instead</button>
+      </div>
+    </div>}
+    {(asking === 'facebook' || asking === 'x') && <div className="d8g-ask">
+      <p className="note">Your post will carry a link to a read-only copy of your results: your genome, matches, tensions and the answers behind them, including religion and personal beliefs. Its preview shows your genome and the matches you chose. Later posts use the same link, and you can revoke it at any time.</p>
+      <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void post(asking)}>Create link and {asking === 'x' ? 'open X' : 'share to Facebook'}</button>{' '}
       <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => setAsking(null)}>Cancel</button>
     </div>}
     <p role="status" className="note">{message}</p>
