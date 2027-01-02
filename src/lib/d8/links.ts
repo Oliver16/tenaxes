@@ -49,7 +49,7 @@ export async function createLink(session:string,{kind,name,expiresAt,posts=false
   if(!row)return null
   if(!validGenome(snapshot(row.answers,row.edition)))throw Error('Invalid projection')
   // One code for each result, however often it is asked for.
-  const existing=kind==='compare'?(await listLinks(session))?.find(x=>x.code):undefined
+  const existing=kind==='compare'?(await codesOf(session))[0]:undefined
   if(existing)return existing
   const cleared=await db.from('d8_share_links').delete().eq('session_id',session).lte('expires_at',new Date().toISOString())
   if(cleared.error)throw Error('Share failed')
@@ -60,18 +60,33 @@ export async function createLink(session:string,{kind,name,expiresAt,posts=false
   if(!token)throw Error('Share failed')
   const {data,error}=await db.from('d8_share_links').insert({id,session_id:session,token_hash:hash(token),kind,name,for_posts:posts,expires_at:expiresAt}).select(columns).single()
   if(error)throw Error('Share failed')
-  return show(data as Row)[0]
+  const made=show(data as Row)[0]
+  if(kind!=='compare')return made
+  // Two tabs can ask at the same moment. The first code stands, and the other is taken back before anyone sees it.
+  const kept=(await codesOf(session))[0]??made
+  if(kept.id!==made.id)await db.from('d8_share_links').delete().eq('session_id',session).eq('id',made.id)
+  return kept
+}
+/** The live codes for a result, first made first. There should be one. */
+async function codesOf(session:string){
+  const links=await listLinks(session)??[]
+  return links.filter(x=>x.code).sort((a,b)=>a.createdAt!.localeCompare(b.createdAt!)||a.id.localeCompare(b.id))
+}
+/** What a change to one link reaches. Codes for a result change together, so none can be left working out of sight. */
+async function reach(session:string,id:string){
+  const codes=(await codesOf(session)).map(x=>x.id)
+  return codes.includes(id)?codes:[id]
 }
 /** Both return false when the result is not theirs or the link is already gone. */
 export async function changeEnd(session:string,id:string,expiresAt:string|null){
   if(!sharing()||!await fetchResult(session))return false
-  const {data,error}=await db.from('d8_share_links').update({expires_at:expiresAt}).eq('session_id',session).eq('id',id).or(live()).select('id')
+  const {data,error}=await db.from('d8_share_links').update({expires_at:expiresAt}).eq('session_id',session).in('id',await reach(session,id)).or(live()).select('id')
   if(error)throw Error('Change failed')
   return !!data?.length
 }
 export async function revokeLink(session:string,id:string){
   if(!sharing()||!await fetchResult(session))return false
-  const {data,error}=await db.from('d8_share_links').delete().eq('session_id',session).eq('id',id).select('id')
+  const {data,error}=await db.from('d8_share_links').delete().eq('session_id',session).in('id',await reach(session,id)).select('id')
   if(error)throw Error('Revocation failed')
   return !!data?.length
 }

@@ -60,6 +60,22 @@ test('a comparison code opens positions for a friend, and no page',async()=>{
  assert.equal((await (await call('POST',{kind:'compare'})).json()).link.code,link.code,'one code for each result')
  assert.equal((await list())[0].code,link.code)
 })
+test('two tabs asking at once share one code, and codes change together',async()=>{
+ links.length=0
+ const ask=async()=>(await (await call('POST',{kind:'compare'})).json()).link
+ const both=await Promise.all([ask(),ask()])
+ assert.equal(both[0].code,both[1].code)
+ assert.equal(links.length,1)
+ // Should two ever be left, neither outlives the other.
+ const [first]=links.splice(0), second=await ask()
+ links.push(first)
+ assert.notEqual(second.code,both[0].code)
+ await call('PATCH',{id:second.id,days:7})
+ assert(links.every(x=>x.expires_at))
+ assert.equal((await call('DELETE',{id:second.id})).status,200)
+ assert.equal(links.length,0)
+ await ask()
+})
 test('a comparison link made before codes stays a link',async()=>{
  const id='99999999-2222-4333-8444-555555555555', token=createHmac('sha256',process.env.D8_INVITE_SECRET).update(JSON.stringify(['polyaxis-d8-link-v1',id])).digest('hex')
  links.push({id,session_id:session,token_hash:createHash('sha256').update(token).digest('hex'),kind:'compare',name:null,for_posts:false,expires_at:null,created_at:'2027-01-02T02:45:00Z'})

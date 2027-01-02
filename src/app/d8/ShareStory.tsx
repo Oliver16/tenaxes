@@ -78,16 +78,25 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
     finally { setBusy(false) }
   }
   /** The link behind this person's posts. Null means there is none yet, and the page has to ask before making one. */
+  const prepared = useRef<{ picks: string; link: string; until: number } | null>(null)
+  useEffect(() => { if (!live) prepared.current = null }, [live])
   async function postLink(confirmed: boolean): Promise<string | null> {
+    const now = Date.now(), known = prepared.current
+    if (known && known.picks === picks.join() && known.until > now) return known.link
     const r = await fetch('/api/d8/sharing/' + encodeURIComponent(id), { method: 'POST', referrerPolicy: 'strict-origin', mode: 'same-origin', redirect: 'error',
       headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed, kind: 'results' }) })
     const data = await r.json().catch(() => null)
     // The link this page knew about is gone, so ask before making another.
     if (data?.confirm) return null
     if (!r.ok) throw Error(data?.error || '')
+    const link = location.origin + data.path
+    prepared.current = { picks: picks.join(), link, until: Date.now() + 60000 }
     onPosted(data.link)
-    return location.origin + data.path
+    return link
   }
+  // A phone opens its share sheet only soon after a tap. If making the link took longer, it is ready for the next one.
+  const late = (error: unknown) => error instanceof DOMException && error.name === 'NotAllowedError'
+  const left = (error: unknown) => error instanceof DOMException && error.name === 'AbortError'
   const explain = (error: unknown) => setMessage(error instanceof Error && error.message ? error.message : 'Could not prepare the post. Try again.')
 
   // Instagram takes an image from a website but never a link, so the link goes on the clipboard for a Link sticker.
@@ -98,14 +107,17 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       const link = results ? await postLink(true) : location.origin
       const copied = !!link && await navigator.clipboard.writeText(link).then(() => true, () => false)
       const sticker = copied ? 'Link copied. In your story, add a Link sticker and paste it.' : 'To add a link, copy it under “Share your results” and paste it into a Link sticker.'
-      setAsking(null)
       // The file alone. With a title or text beside it, Instagram can leave Stories off its list.
       const data = { files: [ready.file] }
       if (navigator.canShare?.(data)) {
         setMessage(sticker)
-        try { await navigator.share(data); return }
-        catch (error) { if (error instanceof DOMException && error.name === 'AbortError') return }
+        try { await navigator.share(data); setAsking(null); return }
+        catch (error) {
+          if (left(error)) return
+          if (late(error)) { setMessage('Your link is ready. Tap the button once more to open Instagram.'); return }
+        }
       }
+      setAsking(null)
       save(ready.file, ready.url)
       setMessage('Image saved. ' + sticker)
     } catch (error) { explain(error) } finally { setBusy(false) }
@@ -128,7 +140,10 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       if (sheet) {
         // The address alone: Facebook builds the preview from it, and can ignore an address mixed in with text.
         try { await navigator.share({ url: link }) }
-        catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) location.assign(facebook) }
+        catch (error) {
+          if (late(error)) setMessage('Your link is ready. Tap Facebook once more.')
+          else if (!left(error)) location.assign(facebook)
+        }
         return
       }
       const text = (chosen.length ? 'My political genome. Some of my matches: ' + chosen.slice(0, 3).map(m => m.name).join(', ') + '. ' : 'My political genome. ') + 'Where do we agree?'
@@ -161,7 +176,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       <div className="tfil">{story.matches.map(m => <button key={m.id} type="button" aria-pressed={picks.includes(m.id)} disabled={!picks.includes(m.id) && picks.length >= MAX_PICKS} onClick={() => toggle(m.id)}>{m.name}</button>)}</div>
     </details>}
     <div className="d8g-send">
-      <button type="button" className="d8g-pillbtn" disabled={!ready || busy} aria-expanded={asking === 'instagram'} onClick={() => { if (links) { setAsking(asking === 'instagram' ? null : 'instagram'); setMessage('') } else void instagram(false) }}>Instagram</button>
+      <button type="button" className="d8g-pillbtn" disabled={!ready || busy} aria-expanded={asking === 'instagram'} onClick={() => { if (links) { setAsking(asking === 'instagram' ? null : 'instagram'); setMessage(''); if (live) void postLink(false).catch(() => {}) } else void instagram(false) }}>Instagram</button>
       {links && <>
         <button type="button" className="d8g-pillbtn" disabled={busy} aria-expanded={live ? undefined : asking === 'facebook'} onClick={() => void post('facebook')}>Facebook</button>
         <button type="button" className="d8g-pillbtn" disabled={busy} aria-expanded={live ? undefined : asking === 'x'} onClick={() => void post('x')}>X</button>
