@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { User, Session, AuthError } from '@supabase/supabase-js'
 import { supabase, Profile, Role } from '@/lib/supabase'
 import { getUserRoles } from '@/lib/roles'
+import { signInChanged } from '@/lib/auth-change'
 import { SIGN_OUT_WINDOW, endLocalSession, forgetSignOut, noteSignOut } from '@/lib/d8/browser-storage'
 
 interface AuthContextType {
@@ -29,7 +30,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
   const [roles, setRoles] = useState<Role[]>([])
-  const lastUser = useRef<string | null>(null)
+  const lastUser = useRef<string | null | undefined>(undefined)
 
   useEffect(() => {
     // Get initial session
@@ -53,7 +54,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const chosen = endLocalSession(owner)
         window.dispatchEvent(new CustomEvent('d8-owner-signed-out', { detail: { owner, chosen } }))
       }
-      lastUser.current = session?.user.id ?? null
+      const next = session?.user.id ?? null
+      const changed = signInChanged(lastUser.current, next)
+      lastUser.current = next
+      // The same person again: keep what is on screen, and take only the renewed session.
+      if (!changed) {
+        setSession(session)
+        if (event === 'USER_UPDATED') setUser(session?.user ?? null)
+        return
+      }
       setLoading(true)
       setSession(session)
       setUser(session?.user ?? null)
