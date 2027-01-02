@@ -419,3 +419,15 @@ test('v11 example exposes only resolvable evidence and stable question targets',
     assert.deepEqual(q.refs, [...finding.support, ...finding.counter])
   }
 })
+
+test('Cases-3 uses its own visible bands for private evidence', async () => {
+  const { prepare } = await import('../../../lib/d8/deep-dive.ts')
+  const { readingsFor } = await import('../../d8/readings.ts')
+  const sample = JSON.parse(readFileSync(new URL('../../sample/example-cases-3.json', import.meta.url)))
+  const packet = prepare({ ...sample, edition: 'cases-3' }, undefined, {})
+  assert.equal(packet.edition, 'cases-3')
+  const current = readingsFor('cases-3')
+  const oldSlots = new Set(Object.values(readingsFor().bands).map(b => b.slot))
+  const added = new Set(current.ids.map(id => current.bands[id].slot).filter(slot => !oldSlots.has(slot)))
+  assert.ok(packet.sources.some(s => s.kind === 'answer' && added.has(s.id.slice(7))))
+})
