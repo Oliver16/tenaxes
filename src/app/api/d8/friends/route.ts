@@ -1,13 +1,11 @@
-import {createHash} from 'node:crypto'
 import {supabaseAdmin as db} from '@/lib/supabase-admin'
 import {failure,reply} from '@/lib/d8/server'
 import {claimStorage,fetchResult} from '@/lib/d8/storage'
-import {sharing,positionsBehind,sessionBehind} from '@/lib/d8/links'
+import {hash,sharing,positionsBehind,sessionBehind} from '@/lib/d8/links'
 import {parseInvite,unpack} from '@/lib/d8/genome'
 import {privateResultId} from '@/lib/results/access-policy'
 export const dynamic='force-dynamic'
 type Row={id:string,label:string,token_hash:string}
-const digest=(code:string)=>createHash('sha256').update(code).digest('hex')
 const denied=()=>failure('Unavailable',404)
 const failed=()=>failure('Could not refresh friends. Try again.',503)
 async function resolve(rows:Row[]){
@@ -65,7 +63,7 @@ async function write(req:Request,remove:boolean){
     const code=typeof v?.code==='string'&&parseInvite(v.code,origin)
     const label=typeof v?.label==='string'&&v.label.trim()
     if(!code||!label||label.length>48||/[<>\x00-\x1f]/.test(label))return null
-    return {label,token_hash:digest(code)}
+    return {label,token_hash:hash(code)}
   }
   if(Array.isArray(body?.resolve)){
     if(user)return failure('Sign-in state changed',409)
@@ -79,7 +77,7 @@ async function write(req:Request,remove:boolean){
     return reply({signedIn:false,friends,dropped:stale})
   }
   const row=normalize(body)
-  if(!row)return failure('Enter a valid name and invite code or link.',400)
+  if(!row)return failure('Enter a name and the code your friend sent you.',400)
   if(body.transferTo!==undefined&&(!user||body.transferTo!==user||body.guest===true))
    return failure('Sign-in state changed. Try again.',409)
   if(body.guest===true?user:!user)return failure('Sign-in state changed. Try again.',409)
@@ -87,8 +85,8 @@ async function write(req:Request,remove:boolean){
     .eq('token_hash',row.token_hash).gt('expires_at',new Date().toISOString()).maybeSingle()
   if(error)throw error
   const source=invite?unpack(invite.snapshot)&&invite.session_id:await sessionBehind(row.token_hash)
-  if(!source)return failure('This comparison link is no longer available. Ask your friend for a new link.',404)
-  if(await fetchResult(source))return failure('This is your own comparison link.',409)
+  if(!source)return failure('That code isn’t working. Check it, or ask your friend for a new one.',404)
+  if(await fetchResult(source))return failure('That’s your own code. Ask your friend for theirs.',409)
   if(user){
    const {error}=await db.from('d8_friends').insert({...row,user_id:user})
    if(error?.code==='23505')return body.transferTo===user?reply({ok:true,alreadySaved:true}):failure('This friend is already saved.',409)

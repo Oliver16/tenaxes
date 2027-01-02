@@ -66,23 +66,21 @@
 /* Links: what each opens, when it ends, and how to stop it */
 .d8g .d8g-links ul{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid #19143118}
 .d8g .d8g-links li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 0;border-bottom:1px solid #19143118}
-.d8g .d8g-links li b,.d8g .d8g-kinds b{display:block;font-size:15px;font-weight:600}
-.d8g .d8g-links small,.d8g .d8g-kinds small{display:block;color:#59556c;font-size:14px;line-height:1.4}
+.d8g .d8g-links li b{display:block;font-size:15px;font-weight:600}
+.d8g .d8g-links small{display:block;color:#59556c;font-size:14px;line-height:1.4}
 .d8g .d8g-linkdo :is(button,a,select){width:auto;flex:none}
 .d8g .d8g-linkdo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .d8g .d8g-links a.d8g-pillbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.d8g .d8g-panel :is(.d8g-links select,.d8g-linknew input){font:inherit;font-size:16px;color:#17171c;background-color:#fff;border:1px solid #18153044;border-radius:8px;min-height:44px;padding:0 12px;flex:none}
-.d8g .d8g-kinds{border:0;margin:0;padding:0;display:grid;gap:4px}
-.d8g .d8g-kinds legend{padding:0;font-size:14px;font-weight:600;margin-bottom:4px}
-.d8g .d8g-kinds label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;max-width:44em}
-.d8g .d8g-panel .d8g-kinds input{flex:none;width:18px;height:18px;min-height:0;margin:2px 0 0;accent-color:#573be4}
+.d8g .d8g-panel :is(.d8g-links select,.d8g-code select,.d8g-linknew input){font:inherit;font-size:16px;color:#17171c;background-color:#fff;border:1px solid #18153044;border-radius:8px;min-height:44px;padding:0 12px;flex:none}
 .d8g .d8g-linknew{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:10px}
 .d8g .d8g-linknew label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .d8g .d8g-linknew label:has(input){flex:0 1 280px}
 .d8g .d8g-linknew :is(select,input){font-weight:400}
 .d8g .d8g-linknew .d8g-pillbtn{background:#ebe8ff}
-.d8g .d8g-ask .d8g-kinds{margin:0 0 12px}
-.d8g .d8g-panel .d8g-links>p[role=status]:not(:empty){margin-top:12px}
+.d8g .d8g-panel :is(.d8g-links,.d8g-code)>p[role=status]{margin:12px 0 0}
+.d8g .d8g-panel :is(.d8g-links,.d8g-code)>p[role=status]:empty{display:none}
+.d8g .d8g-code output{font:600 20px/44px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;padding:0 14px;border-radius:8px;background:#f1eefe;color:#17171c;user-select:all;white-space:nowrap}
+.d8g .d8g-code>.d8g-pillbtn{background:#ebe8ff}
 .d8g p.d8g-shared{margin:10px 0 18px;max-width:44em}
 
 @media(max-width:700px){

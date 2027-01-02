@@ -85,7 +85,7 @@ export default function D8Account({ onHistory, children, sessionId, compact = fa
     }
     if (action === 'delete') {
       const confirmation = target.type === 'result'
-        ? 'Permanently delete this result and revoke its comparison link?'
+        ? 'Permanently delete this result and turn off its links and comparison code?'
         : `Discard your ${target.scope} draft and delete its saved answers?`
       if (!window.confirm(confirmation)) return
     }

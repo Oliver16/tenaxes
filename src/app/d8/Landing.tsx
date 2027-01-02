@@ -33,8 +33,8 @@ function Privacy() {
       <div className="in">
         <h2 id="p-h">Your results are private unless you choose to share them.</h2>
         <div>
-          <p>You share with a link, and you choose what it opens: a read-only copy of your results, or only your position on each band for someone to compare with. A band comes from one question, so either link can reveal your exact answers.</p>
-          <p>Your name is not on it unless you add one. A link works until you revoke it, and you can give it an end date.</p>
+          <p>You can make a link that opens a read-only copy of your results, or give a friend a code that lays your position on each band beside theirs. A band comes from one question, so either can reveal your exact answers.</p>
+          <p>Your name is not on either unless you add one to the link. Both work until you turn them off, and you can give them an end date.</p>
           <p className="p-more"><Link href="/methodology">Read the methodology</Link></p>
         </div>
       </div>

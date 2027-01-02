@@ -13,7 +13,7 @@ async function earlier(id:string):Promise<ShareLink[]>{
   if(!status?.expiresAt)return []
   const link='recoverable' in status&&status.recoverable?await manageInvite(id,'recover'):null
   const token=link&&'token' in link&&link.token||''
-  return [{id:EARLIER,kind:'compare',name:null,posts:false,expiresAt:status.expiresAt,createdAt:null,token,path:token?linkPath('compare',token):''}]
+  return [{id:EARLIER,kind:'compare',code:null,name:null,posts:false,expiresAt:status.expiresAt,createdAt:null,token,path:token?linkPath('compare',token):''}]
 }
 export async function GET(_req:Request,{params}:Context){
   try{

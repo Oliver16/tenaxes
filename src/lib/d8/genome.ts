@@ -1,5 +1,6 @@
 import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,readingsForVersion,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
 import {isEdition} from './edition'
+import {readCode} from './link-model'
 export const tokenPattern=/^[a-f0-9]{64}$/
 export const ids=VISIBLE_IDS
 /** The bands of a shared link by chromosome, as its own edition arranged them. */
@@ -32,9 +33,12 @@ export function unpack(value:unknown, source?:unknown):Genome|null{
   const g={version,positions:stored.bands}
   return validGenome(g)?g:null
 }
+/** What a friend sent: a comparison code, or a link to their results. Codes and links are told apart by their shape. */
 export function parseInvite(input:string,origin:string){
   const s=input.trim()
   if(tokenPattern.test(s))return s
+  const code=readCode(s)
+  if(code)return code
   try{
     const url=new URL(s,origin)
     const match=/^\/d8\/[gr]\/([a-f0-9]{64})\/?$/.exec(url.pathname)

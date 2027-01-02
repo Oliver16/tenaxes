@@ -53,13 +53,16 @@ function trace(g:Genome,lit:number[],width:number,h:number){
   </svg>
 }
 const gradeWords={full:'Full match',qualified:'Qualified match'}
-const footer=(tall:boolean,ask='Where do we agree?')=><div style={{display:'flex',alignItems:'center',justifyContent:'space-between',fontSize:tall?39:27,color:soft}}><span>{ask}</span><span style={{color:teal}}>polyaxis.org</span></div>
+const footer=()=><div style={{display:'flex',alignItems:'center',justifyContent:'space-between',fontSize:27,color:soft}}><span>Where do we agree?</span><span style={{color:teal}}>polyaxis.org</span></div>
 // Instagram draws over the top and bottom of a story, so nothing sits there. The image renderer lays a fragment out as
 // a row, so the parts come as an array.
 const frame=(parts:React.ReactNode[])=><div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',background:ink,color:'#fff',padding:'200px 80px 250px',...shareFormats.story}}>
   {Logo({height:72,on:'dark'})}
   {parts.map((part,i)=><div key={i} style={{display:'flex',flexDirection:'column'}}>{part}</div>)}
-  {footer(true)}
+  <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',fontSize:39,color:soft}}>
+    <span>Where do you stand?</span>
+    <span style={{border:'3px solid '+teal,borderRadius:60,padding:'14px 34px',color:teal}}>polyaxis.org</span>
+  </div>
 </div>
 const heading=(text:string,note?:string)=><div style={{display:'flex',flexDirection:'column'}}>
   <div style={{display:'flex',fontSize:92,letterSpacing:-3,lineHeight:1.08}}>{text}</div>
@@ -89,7 +92,7 @@ export function GenomeCard({g,format,labels=[]}:{g:Genome;format:ShareFormat;lab
     {Logo({height:50,on:'dark'})}
     <div style={{display:'flex',fontSize:64,letterSpacing:-3}}>My political genome</div>
     {strips(g,width-160,290)}
-    {footer(false)}
+    {footer()}
   </div>
   const dense=labels.length>3||labels.some(m=>m.name.length>26)
   return <div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',background:ink,color:'#fff',padding:'46px 64px',width,height}}>
@@ -98,7 +101,7 @@ export function GenomeCard({g,format,labels=[]}:{g:Genome;format:ShareFormat;lab
       <div style={{display:'flex',width:440}}>{names(labels,dense?33:44)}</div>
       {strips(g,590,390)}
     </div>
-    {footer(false)}
+    {footer()}
   </div>
 }
 

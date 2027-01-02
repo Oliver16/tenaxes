@@ -4,7 +4,7 @@ import {supabaseAdmin} from '@/lib/supabase-admin'
 import {fetchResult} from './storage'
 import {snapshot,validGenome,tokenPattern,unpack} from './genome'
 import {createLink,hash,listLinks,openLink,sharing,sign} from './links'
-import {linkPath,type LinkKind} from './link-model'
+import {linkPath} from './link-model'
 import {catalogFor} from './catalogs'
 import {editionKey} from './edition'
 import {plain} from '@/app/d8/reconcile'
@@ -93,14 +93,14 @@ export async function manageInvite(id:string,action:InviteAction){
 }
 
 /** The link behind someone's Facebook and X posts: the one they already have, or a new one, with the chosen matches added. */
-export async function postLink(id:string,picks:unknown,confirmed:boolean,kind:LinkKind){
+export async function postLink(id:string,picks:unknown,confirmed:boolean){
   const links=await listLinks(id), row=links&&await fetchResult(id)
   if(!row)return null
   let link=links.find(x=>x.posts)
   // The page may still show a link that has since been revoked. A new one is public, so it is always asked for.
   if(!link&&!confirmed)return {confirm:true as const}
   if(!link){
-    const made=await createLink(id,{kind,name:null,expiresAt:null,posts:true})
+    const made=await createLink(id,{kind:'results',name:null,expiresAt:null,posts:true})
     if(!made)return null
     if(made==='full')return {full:true as const}
     link=made
