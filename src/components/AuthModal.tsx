@@ -50,8 +50,10 @@ export default function AuthModal({ onClose, defaultMode, opener, fallbackFocus 
     emailInput.current?.focus()
   }, [mode])
 
+  // A page whose session ended still knows its user, so close only on a new sign-in.
+  const openedAs = useRef(user)
   useEffect(() => {
-    if (user) onClose()
+    if (user && user !== openedAs.current) onClose()
   }, [user, onClose])
 
   function trapTab(event: KeyboardEvent<HTMLDialogElement>) {

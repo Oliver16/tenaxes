@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { CHR, DATA, GRAD_CSS, grad, INDEX, NAMED, REGION, SIZE, START } from './landing-data'
+import { useExamples } from './landing-context'
+import { GRAD_CSS, grad, NAMED, type Try } from './landing-data'
 
 /** What the visitor set: a position on a two-ended band, the index of a named answer, or neither when it stays blank. */
 export type Mine = Record<number, { o: number; v: number | null; k: number | null }>
@@ -15,9 +16,10 @@ function inkOn(c?: string): string | undefined {
   return .2126 * r + .7152 * g + .0722 * b > .19 ? '#17171c' : '#fff'
 }
 
-export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: number, value: Mine[number]) => void }) {
+export function TryBand({ tries, mine, onAnswer }: { tries: Try[]; mine: Mine; onAnswer: (band: number, value: Mine[number]) => void }) {
+  const { CHR, DATA, INDEX, REGION, SIZE, START } = useExamples()
   const [at, setAt] = useState(0), ask = useRef<HTMLDivElement>(null)
-  const t = DATA.tries[at], [title, lo, hi] = DATA.b[t.i], named = lo === undefined, m = mine[t.i], c = CHR[t.i]
+  const t = tries[at], [title, lo, hi] = DATA.b[t.i], named = lo === undefined, m = mine[t.i], c = CHR[t.i]
   const [A, B] = DATA.people
   const colour = (x?: Mine[number]) => (!x ? undefined : x.v !== null ? grad(x.v) : x.k !== null ? NAMED[x.k] : undefined)
   const timer = useRef<ReturnType<typeof setTimeout>>(), arrow = useRef(false), refocus = useRef(false)
@@ -36,7 +38,7 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
     const v = o === UNSURE ? null : t.o[o][1]
     onAnswer(t.i, { o, v: named ? null : v, k: named ? v : null })
     clearTimeout(timer.current); setDraft(null)
-    if (at < DATA.tries.length - 1) timer.current = setTimeout(() => { refocus.current = !!ask.current?.querySelector('fieldset')?.contains(document.activeElement); setAt(at + 1) }, 1500)
+    if (at < tries.length - 1) timer.current = setTimeout(() => { refocus.current = !!ask.current?.querySelector('fieldset')?.contains(document.activeElement); setAt(at + 1) }, 1500)
   }
   const pick = (o: number) => {
     if (!arrow.current) return choose(o)
@@ -58,17 +60,17 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
       <div className="in">
         <div className="y-head">
           <h2 id="y-h">One question sets one band. Try it.</h2>
-          <p>These are {['zero', 'one', 'two', 'three', 'four', 'five'][DATA.tries.length]} real questions from the survey. Nothing you choose here is saved.</p>
+          <p>These are {['zero', 'one', 'two', 'three', 'four', 'five'][tries.length]} real questions from the survey. Nothing you choose here is saved.</p>
         </div>
         <div className="y-grid">
           <div className="y-ask" ref={ask}>
             <div className="y-nav" role="group" aria-label="Choose a question">
-              {DATA.tries.map((x, i) => {
+              {tries.map((x, i) => {
                 const f = colour(mine[x.i])
                 return <button key={x.i} type="button" aria-current={i === at ? 'step' : undefined} aria-label={'Question ' + (i + 1) + ': ' + DATA.b[x.i][0] + (mine[x.i] ? ', answered' : '')} onClick={() => go(i)}><i style={f ? { background: f, borderColor: f } : undefined} /></button>
               })}
             </div>
-            <p className="sr" role="status">Question {at + 1} of {DATA.tries.length}</p>
+            <p className="sr" role="status">Question {at + 1} of {tries.length}</p>
             <fieldset key={t.i} onKeyDown={e => {
               arrow.current = e.key.startsWith('Arrow')
               if (e.key === 'Enter' && e.target instanceof HTMLInputElement) { e.preventDefault(); choose(Number(e.target.value)) }
@@ -80,7 +82,7 @@ export function TryBand({ mine, onAnswer }: { mine: Mine; onAnswer: (band: numbe
               })}
             </fieldset>
             {draft !== null && draft !== m?.o && <p className="y-tip" role="status">Press Enter to set this band.</p>}
-            {at === DATA.tries.length - 1 && m && <p className="y-end">{done === DATA.tries.length ? 'That is all five.' : 'You have answered ' + done + ' of the five.'} <Link href="/d8/survey">Start the survey</Link></p>}
+            {at === tries.length - 1 && m && <p className="y-end">{done === tries.length ? 'That is all five.' : 'You have answered ' + done + ' of the five.'} <Link href="/d8/survey">Start the survey</Link></p>}
           </div>
           <div className="y-band">
             <div className={'cell' + (colour(m) ? ' full' : '')} style={{ background: colour(m), color: inkOn(colour(m)) }} aria-live="polite"><p>{say()}</p></div>

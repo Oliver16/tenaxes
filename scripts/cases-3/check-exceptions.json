@@ -1,0 +1,7 @@
+{
+ "note": "What the checks in checks.py let through, each with its reason.",
+ "few_questions": {
+  "AUTH.EA": "Only two questions ask about electoral autocracy: who may compete, and how fair the contest is. So it is shown as a finding and never as a match."
+ },
+ "same_evidence": {}
+}

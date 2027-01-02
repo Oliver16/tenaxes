@@ -1,31 +1,43 @@
-import { retiredCases2Slots, route, type Answers } from './bank'
-import { newest } from './edition'
-import cases2Carry from './cases-2-carry.json'
-import cases2Copy from './cases-2-copy.json'
+import { route, validateAnswers, type Answers } from './bank'
+import { editionKey, isModular, newest } from './edition'
+import { moved, movesBetween } from './moves'
 import scenarios from './scenarios.json'
+import { updates } from './updates'
 import wordingOnly from './wording-only.json'
 
 export const edition = 'cases-1'
 export const latestEdition = newest
 const cosmetic = new Set<string>(wordingOnly)
 export const askAgain = new Set(Object.keys(scenarios).filter(slot => !cosmetic.has(slot)))
-const cases2Cosmetic = new Set<string>(cases2Carry.fromOriginalWordingOnly)
-const extended = ['EC-02/Cases/1', 'EC-02/Cases/2']
-const fromOriginal = [...Object.keys(cases2Copy).filter(slot => !cases2Cosmetic.has(slot)), ...extended]
 
+const accepts = (slot: string, answer: unknown) => validateAnswers({ [slot]: answer }, newest)
+
+/** Questions of the current edition that someone coming from an earlier one answers again. */
 export function slotsToAskAgain(sourceEdition?: string): ReadonlySet<string> {
-  if (sourceEdition === latestEdition) return new Set()
-  if (sourceEdition !== undefined && sourceEdition !== edition) throw new TypeError('Unknown survey edition')
-  const changed = sourceEdition === edition ? cases2Carry.fromCases1AskAgain : fromOriginal
-  return new Set(changed.filter(slot => !retiredCases2Slots.has(slot)))
+  const source = editionKey(sourceEdition)
+  if (source === newest) return new Set()
+  const changed = source && updates[newest]?.[source]
+  if (!changed) throw new TypeError('Unknown survey edition')
+  return new Set(changed.filter(slot => accepts(slot, 'skip')))
 }
 
-export function prepareUpdate(answers: Answers, sourceEdition?: string, orderIndex = 0) {
+/** `sourceOrder` is the module order the source was taken in. It is only needed when the source has one. */
+export function prepareUpdate(answers: Answers, sourceEdition?: string, orderIndex = 0, sourceOrder = orderIndex) {
   // Establish completeness on the source edition before applying its successor's gates and retirements.
-  const original = route(answers, sourceEdition, sourceEdition === latestEdition ? orderIndex : undefined)
+  const original = route(answers, sourceEdition, isModular(sourceEdition) ? sourceOrder : undefined)
   if (original.remaining.length) throw new Error('Incomplete source result')
   const changed = slotsToAskAgain(sourceEdition)
-  const retained = Object.fromEntries(Object.entries(original.used).filter(([slot]) =>
-    !changed.has(slot) && !retiredCases2Slots.has(slot)))
-  return route(retained, latestEdition, orderIndex)
+  const moves = movesBetween(editionKey(sourceEdition)!, newest)
+  const retained: Answers = {}, movedFrom: Record<string, string> = {}
+  for (const [slot, answer] of Object.entries(original.used)) {
+    if (changed.has(slot)) continue
+    const move = Object.hasOwn(moves, slot) ? moves[slot] : undefined
+    const target = move?.to ?? slot, kept = move ? moved(move, answer) : answer
+    // A question or choice that is gone cannot be carried, even when its list says to. It is asked again, and never
+    // turned into another answer.
+    if (kept === undefined || !accepts(target, kept)) continue
+    retained[target] = kept
+    if (target !== slot) movedFrom[target] = slot
+  }
+  return { ...route(retained, newest, orderIndex), movedFrom }
 }

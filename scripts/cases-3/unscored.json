@@ -1,0 +1,309 @@
+{
+ "note": "Questions of the cases-3 bank that no belief and no rule across profiles reads. A build fails if one is missing here, or is listed and is read after all. Each group is named for what its questions ask, and gives the reason they stay out of matching.",
+ "EC-13/Clarify/1/Conditions": {
+  "reason": "Asks which facts should decide between one rule, rules by industry and single decisions. Every box (public harm, specialist knowledge, local conditions, unequal treatment) fits any of the three outcomes, and the ordoliberal view cares about the outcome, which EC-13/Clarify/1 already scores. It feeds a private note.",
+  "slots": [
+   "EC-13/Clarify/1/Conditions"
+  ]
+ },
+ "EN-01/Common/1/Conditions": {
+  "reason": "Asks which facts would move the household’s payment. Income, certainty, who else pays, cheaper ways and the size of the habitat can each push the amount up or down, so no box says how much protection is worth. It feeds a private note.",
+  "slots": [
+   "EN-01/Common/1/Conditions"
+  ]
+ },
+ "EN-01/Explore/1/Conditions": {
+  "reason": "Asks which facts would move the household’s payment. Income, certainty, who else pays and cheaper ways can each push the amount up or down, so no box says how much cutting emissions is worth. It feeds a private note.",
+  "slots": [
+   "EN-01/Explore/1/Conditions"
+  ]
+ },
+ "EN-04/Clarify/1/Conditions": {
+  "reason": "Asks what the person wants to know before deciding. Wanting to know about rare species or another site fits a deep ecologist, a conservationist and a builder alike, and nothing asks what they would then decide. It feeds a private note.",
+  "slots": [
+   "EN-04/Clarify/1/Conditions"
+  ]
+ },
+ "EN-12/Common/2/Conditions": {
+  "reason": "Asks which facts about one crop would matter. Supporters and opponents both weigh food safety, spread, pesticide use, seed rights and yields, and EN-12/Common/2 already scores the stand on these crops. It feeds a private note.",
+  "slots": [
+   "EN-12/Common/2/Conditions"
+  ]
+ },
+ "EN-12/Repair/hiring-ai-research": {
+  "reason": "No approved description says anything about machines judging people, and holders of any of the 82 views can take either side. With no one’s job at stake, the views about power at work do not settle it either. See the candidate finding on automated decisions.",
+  "slots": [
+   "EN-12/Repair/hiring-ai-research"
+  ]
+ },
+ "EN-12/Repair/hiring-ai-trials": {
+  "reason": "No approved description says anything about machines judging people, and holders of any of the 82 views can take either side. Gradualism favors small trials of social changes, but wanting this trial can as easily be enthusiasm for the tool. It would count under the candidate finding on automated decisions.",
+  "slots": [
+   "EN-12/Repair/hiring-ai-trials"
+  ]
+ },
+ "EN-12/D07/hiring-ai-routine": {
+  "reason": "No approved description says anything about machines judging people, and holders of any of the 82 views can take either side. Civic republicanism objects to unchecked power, and the question does not say whether the employer is checked. It would count under the candidate finding on automated decisions.",
+  "slots": [
+   "EN-12/D07/hiring-ai-routine"
+  ]
+ },
+ "BE-09/Common/1/Preference": {
+  "reason": "Whether to favor scarce job skills is a labor-market choice. The nationalist descriptions name ancestry, culture, citizenship and values, and the market descriptions name trade in general; none mentions selecting immigrants by skill.",
+  "slots": [
+   "BE-09/Common/1/Preference"
+  ]
+ },
+ "BE-09/Common/1/Conditions": {
+  "reason": "Practical safeguards on a skills preference (proof of shortage, region, job offer, time limit). No description says how skilled immigration should be run, and each box fits supporters and critics alike. It feeds a private note.",
+  "slots": [
+   "BE-09/Common/1/Conditions"
+  ]
+ },
+ "BE-09/Common/2/Conditions": {
+  "reason": "Procedural safeguards on a customs preference (job relevance, a published standard, an appeal). Wanting a rule applied fairly does not show belief in a national culture, and the constitutional views speak of limits on rulers, not of admission tests. It feeds a private note.",
+  "slots": [
+   "BE-09/Common/2/Conditions"
+  ]
+ },
+ "BE-10/Common/1/Conditions": {
+  "reason": "Lists what matters in deciding whether a duty exists (another safe country, ties, urgency, capacity, our role), without saying that it does. No description names one of these as its test. It feeds a private note.",
+  "slots": [
+   "BE-10/Common/1/Conditions"
+  ]
+ },
+ "BE-11/Common/1/Conditions": {
+  "reason": "The extra conditions fall on immigrants only, so they do not show belief that everyone’s benefits come with duties (Third Way). Which one to use is not settled by any description. It feeds a private note.",
+  "slots": [
+   "BE-11/Common/1/Conditions"
+  ]
+ },
+ "BE-13/Repair/Relevance-5": {
+  "reason": "Asks whether residence helps make someone American. The national views name citizenship and values (civic), ancestry (ethnic) or a learned culture (liberal); none uses living here as its test, in either direction.",
+  "slots": [
+   "BE-13/Repair/Relevance-5"
+  ]
+ },
+ "C8.a/Common/1/Conditions": {
+  "reason": "Lists considerations (danger, harm, a substitute, a promise) that could settle it for either duty. That the order depends on the case already counts at C8.a/Common/1, and no description names one of these as decisive. It feeds a private note.",
+  "slots": [
+   "C8.a/Common/1/Conditions"
+  ]
+ },
+ "C8.a/Explore/1/Conditions": {
+  "reason": "Lists considerations (danger, the day’s importance, moving either one, a promise) that could settle it for either duty. “It depends” already counts at C8.a/Explore/1, and no description names one of these as decisive. It feeds a private note.",
+  "slots": [
+   "C8.a/Explore/1/Conditions"
+  ]
+ },
+ "CU-03/Common/1/Care": {
+  "reason": "Legal protection for adults who care for each other but are not a couple. It changes neither who may marry nor the standing of marriage, and the descriptions of feminism, religious and social conservatism and communitarianism do not say whether such pairs should be recognized.",
+  "slots": [
+   "CU-03/Common/1/Care"
+  ]
+ },
+ "CU-03/Common/1/Status": {
+  "reason": "Civil unions, asked only of people who limited or rejected legal marriage. The descriptions say what the conservative views want marriage to be, not whether other couples may have its rights, and people who favor equal marriage never see it. It would count under two of the candidate findings in new-profiles-B.json.",
+  "slots": [
+   "CU-03/Common/1/Status"
+  ]
+ },
+ "CU-07.D/Explore/1": {
+  "reason": "How far upbringing and institutions could cure selfishness and poor judgment. No approved description states a belief about this: liberal conservatism says that families teach self-control, not how far it can go. It would count under a candidate finding in new-profiles-B.json.",
+  "slots": [
+   "CU-07.D/Explore/1"
+  ]
+ },
+ "O5.d/Repair/prevention": {
+  "reason": "Names an aim no description settles. Retributivism says punishment can be right without prevention, not that prevention is no goal, and restorative justice says what comes first, not what is left out. It would count under the candidate profile “Deterrence-based punishment”.",
+  "slots": [
+   "O5.d/Repair/prevention"
+  ]
+ },
+ "O5.d/Repair/denunciation": {
+  "reason": "Names an aim no description states. Retributivism rests on desert, restorative justice on repair, and legal moralism on what the law may forbid, not on what a sentence should express.",
+  "slots": [
+   "O5.d/Repair/denunciation"
+  ]
+ },
+ "SO-01/Common/1/Conditions": {
+  "reason": "The only description that mentions abortion is religious conservatism (\"oppose abortion\"). Showing very narrow grounds would mean reading empty boxes as no, and the help says a blank records no opinion. Ticking a health, rape or fetal reason is found both among people who oppose abortion and among people who do not.",
+  "slots": [
+   "SO-01/Common/1/Conditions"
+  ]
+ },
+ "SO-01/Common/1/AfterCutoff": {
+  "reason": "Asked only of people who already allow abortion for any reason up to a limit. Exceptions after it fit views on every side, blanks record no opinion, and \"no exceptions\" is a strict time limit, not opposition to abortion itself.",
+  "slots": [
+   "SO-01/Common/1/AfterCutoff"
+  ]
+ },
+ "SO-02/Repair/FinalAct": {
+  "reason": "Asks who carries out an assisted death that is already allowed. Every counted answer permits it, and no description separates the person’s own act from the clinician’s.",
+  "slots": [
+   "SO-02/Repair/FinalAct"
+  ]
+ },
+ "SO-02/Repair/Safeguards": {
+  "reason": "Asks which procedural checks to add once aid in dying is legal. The descriptions bear on whether the person may choose, which SO-02/Common/1 asks. Checks on capacity and consent fit both self-ownership views and protective ones, blanks record no opinion, and no description says how many checks to require. It feeds a private note.",
+  "slots": [
+   "SO-02/Repair/Safeguards"
+  ]
+ },
+ "SO-07/Common/1": {
+  "reason": "No approved description mentions gender identity or transgender people. Tried progressivism (\"equal treatment by race and sex\"), feminism, both social conservatisms, Green politics and civil libertarianism: the text settles none of them. It would count under two candidate profiles in new-profiles-D.json.",
+  "slots": [
+   "SO-07/Common/1"
+  ]
+ },
+ "SO-07/Explore/1": {
+  "reason": "Same as the prison question: no approved description mentions transgender people, and \"equal treatment by race and sex\" or \"equal standing\" is argued both ways about a women’s division. It would count under two candidate profiles in new-profiles-D.json.",
+  "slots": [
+   "SO-07/Explore/1"
+  ]
+ },
+ "SO-09/Common/1/Conditions": {
+  "reason": "Asks which reason is good enough, and only of people who already said a special reason is needed. That earlier answer already counts against the broad gun right. No description ranks threats, jobs, sport or distance from police. It feeds a private note.",
+  "slots": [
+   "SO-09/Common/1/Conditions"
+  ]
+ },
+ "SO-09/Clarify/1/Conditions": {
+  "reason": "The same question about carrying in public, asked only of people who already said a special reason is needed, which already counts. No description ranks the reasons. It feeds a private note.",
+  "slots": [
+   "SO-09/Clarify/1/Conditions"
+  ]
+ },
+ "G3.a/Common/2": {
+  "reason": "Asks whether an amendment that follows every step can be barred. The descriptions that speak of fixed limits (constitutionalism, liberal conservatism, federalism) bar rulers from setting limits aside on their own; none says whether a lawful amendment may reach everything, and holders differ. It does count in a candidate finding, an unamendable core.",
+  "slots": [
+   "G3.a/Common/2"
+  ]
+ },
+ "G7.a/Common/1": {
+  "reason": "A judgment about how US courts perform today, not about how government should work. Even the populism description speaks of a corrupt elite in general and does not say whether courts belong to it. It does count in a candidate finding, distrust of election courts.",
+  "slots": [
+   "G7.a/Common/1"
+  ]
+ },
+ "S3.c/Common/1/Conditions": {
+  "reason": "Everyone who sees it has already chosen exceptions written into law, which is the rule-of-law answer the profiles read. It then asks which exceptions (emergency, hardship, error, public need), and no profile description prefers one of these over another. It feeds a private note.",
+  "slots": [
+   "S3.c/Common/1/Conditions"
+  ]
+ },
+ "S6.b/Explore/1": {
+  "reason": "Asks whether harmless property damage can be justified, and only people who accept peaceful lawbreaking and reject violence see it. No description settles it: Green nonviolence and syndicalist direct action are about harm to people and about strikes, and the radical and revolutionary descriptions are silent on means.",
+  "slots": [
+   "S6.b/Explore/1"
+  ]
+ },
+ "T1": {
+  "reason": "Sets 900 jobs against a quarter of the ambulance crews. A person can refuse the loan to keep the ambulances or because government should not lend, and can make it for the jobs or because it will be repaid, so neither answer shows a principle.",
+  "slots": [
+   "T1"
+  ]
+ },
+ "T11": {
+  "reason": "Sets exposing lawbreaking against keeping a legal duty. Constitutionalism and civil libertarianism value both, and giving up the records after one failed review does not show that law creates no duty, which is what philosophical anarchism claims.",
+  "slots": [
+   "T11"
+  ]
+ },
+ "T12": {
+  "reason": "A choice between the better record and a county without a doctor. No description says whether merit or local need should decide a school place, and communitarian support for communities does not reach that far. It would count under the candidate profile “Meritocracy”.",
+  "slots": [
+   "T12"
+  ]
+ },
+ "T7": {
+  "reason": "The patient is nine. Paternalism, self-ownership and personal freedom are all described for adults, and religious conservatism calls parents the main moral teachers of children without saying they may refuse care that saves a life.",
+  "slots": [
+   "T7"
+  ]
+ },
+ "NEW/aliens": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/aliens"
+  ]
+ },
+ "NEW/something-real": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/something-real"
+  ]
+ },
+ "NEW/spirits-appear": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/spirits-appear"
+  ]
+ },
+ "NEW/prayer-sick-friend": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/prayer-sick-friend"
+  ]
+ },
+ "NEW/spirits-active": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/spirits-active"
+  ]
+ },
+ "NEW/bible-miracles": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/bible-miracles"
+  ]
+ },
+ "NEW/september-11": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/september-11"
+  ]
+ },
+ "NEW/kennedy": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/kennedy"
+  ]
+ },
+ "NEW/moon-landing": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/moon-landing"
+  ]
+ },
+ "NEW/secret-group": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/secret-group"
+  ]
+ },
+ "NEW/government-did": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/government-did"
+  ]
+ },
+ "NEW/earth-shape": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/earth-shape"
+  ]
+ },
+ "NEW/childhood-vaccines": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/childhood-vaccines"
+  ]
+ },
+ "NEW/covid-vaccines": {
+  "reason": "No approved description of a political profile says anything about it. The personal-belief profiles in stances.json read it, and nothing political follows from the answer.",
+  "slots": [
+   "NEW/covid-vaccines"
+  ]
+ }
+}

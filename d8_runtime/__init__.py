@@ -3,12 +3,12 @@ from functools import cache
 import json
 from pathlib import Path
 from threading import RLock
+from typing import Callable, NamedTuple
 from ._frozen.export89 import evaluate89
 from ._frozen.engine import q
 from ._frozen.run83 import items
 
 VERSION = '08.9'
-EDITIONS = frozenset(('cases-1', 'cases-2'))
 _GUARD = RLock()
 _SCHEMA = {t['slot']: (t['multi'], frozenset(t['options']),
                        frozenset(items.get(int(n), {}).get('exclusive') or []))
@@ -33,11 +33,84 @@ def _cases_2_schema():
     return {slot: definition for slot, definition in schema.items() if slot not in retired}
 
 
+def _cases_2_answers(answers):
+    """Only frozen response codes enter the frozen scorer.
+
+    Edition-specific choices are used by the separate, qualitative result
+    readings.
+    """
+    frozen = {}
+    for slot, answer in answers.items():
+        if slot not in _SCHEMA:
+            continue
+        # Only the collective-title checks use this slot. Both alternatives
+        # specify private title. Preserve the actual choice in the band and
+        # never infer support for nonworking investors on other questions.
+        if slot == 'EC-02/D08b/title' and answer in ('working', 'private'):
+            answer = 'investors'
+        allowed = _SCHEMA[slot][1]
+        if isinstance(answer, list):
+            answer = [code for code in answer if code in allowed]
+        if answer and (isinstance(answer, list) or answer in allowed or answer in ('skip', 'unsure')):
+            frozen[slot] = answer
+    return frozen
+
+
+def _frozen_scorer():
+    return evaluate89
+
+
+@cache
+def _cases_3_scorer():
+    """Loaded on first use, so no released edition pays for the second model file."""
+    from ._cases3.stances import everything as evaluate
+    return evaluate
+
+
+@cache
+def _cases_3_schema():
+    with Path(__file__).with_name('cases-3-bank.json').open(encoding='utf-8') as source:
+        bank = json.load(source)['questions']
+    return {slot: (q['multi'], frozenset(q['options']), frozenset(q['exclusive']), q.get('apart', ()))
+            for slot, q in bank.items()}
+
+
+def _as_given(answers):
+    # Every cases-3 rule reads these answers themselves.
+    return answers
+
+
+class _Edition(NamedTuple):
+    modular: bool  # its answers come with one of the 128 module orders
+    schema: Callable[[], dict]  # slot -> (multi, allowed codes, exclusive codes[, pairs kept apart])
+    prepare: Callable[[dict], dict]  # valid answers -> what the scorer reads
+    scorer: Callable[[], Callable]  # -> the package's evaluate89
+
+
+_FIXED = _Edition(False, lambda: _SCHEMA, lambda answers: answers, _frozen_scorer)
+# Matches src/lib/d8/editions.ts. The original edition has no marker.
+_EDITIONS = {
+    None: _FIXED,
+    'cases-1': _FIXED,
+    'cases-2': _Edition(True, _cases_2_schema, _cases_2_answers, _frozen_scorer),
+    'cases-3': _Edition(True, _cases_3_schema, _as_given, _cases_3_scorer),
+}
+EDITIONS = frozenset(edition for edition in _EDITIONS if edition)
+
+
+def _edition(edition):
+    if edition is not None and (not isinstance(edition, str) or edition not in _EDITIONS):
+        raise ValueError('Unrecognized survey edition')
+    return _EDITIONS[edition]
+
+
+def is_modular(edition):
+    return _edition(edition).modular
+
+
 def validate(answers, edition=None):
     """Check each supplied slot without fabricating unasked or pilot responses."""
-    if edition is not None and (not isinstance(edition, str) or edition not in EDITIONS):
-        raise ValueError('Unrecognized survey edition')
-    schema = _cases_2_schema() if edition == 'cases-2' else _SCHEMA
+    schema = _edition(edition).schema()
     if not isinstance(answers, dict) or len(answers) > len(schema):
         raise ValueError('Expected a slot-keyed answer object')
     for slot, value in answers.items():
@@ -45,12 +118,13 @@ def validate(answers, edition=None):
             raise ValueError('Unrecognized answer slot')
         if value in ('skip', 'unsure'):
             continue
-        multi, allowed, exclusive = schema[slot]
+        multi, allowed, exclusive, *apart = schema[slot]
         if multi:
             if (not isinstance(value, list) or not 0 < len(value) <= len(allowed)
                     or any(not isinstance(x, str) or x not in allowed for x in value)
                     or len(set(value)) != len(value)
-                    or len(value) > 1 and exclusive.intersection(value)):
+                    or len(value) > 1 and exclusive.intersection(value)
+                    or any(set(pair) <= set(value) for pairs in apart for pair in pairs)):
                 raise ValueError(f'Invalid selection for {slot}')
         elif not isinstance(value, str) or value not in allowed:
             raise ValueError(f'Invalid option for {slot}')
@@ -64,26 +138,10 @@ def score(answers, edition=None):
     concurrent calls within a worker must not overlap.
     """
     validate(answers, edition)
-    if edition == 'cases-2':
-        # Only frozen response codes enter the frozen scorer. Edition-specific
-        # choices are used by the separate, qualitative result readings.
-        frozen = {}
-        for slot, answer in answers.items():
-            if slot not in _SCHEMA:
-                continue
-            # Only the collective-title checks use this slot. Both alternatives
-            # specify private title. Preserve the actual choice in the band and
-            # never infer support for nonworking investors on other questions.
-            if slot == 'EC-02/D08b/title' and answer in ('working', 'private'):
-                answer = 'investors'
-            allowed = _SCHEMA[slot][1]
-            if isinstance(answer, list):
-                answer = [code for code in answer if code in allowed]
-            if answer and (isinstance(answer, list) or answer in allowed or answer in ('skip', 'unsure')):
-                frozen[slot] = answer
-        answers = frozen
+    record = _edition(edition)
+    answers, evaluate = record.prepare(answers), record.scorer()
     with _GUARD:
-        return evaluate89(answers)
+        return evaluate(answers)
 
 
-__all__ = ['score', 'validate', 'VERSION', 'EDITIONS']
+__all__ = ['score', 'validate', 'is_modular', 'VERSION', 'EDITIONS']

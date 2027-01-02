@@ -6,8 +6,8 @@ import type { StoredResult } from './storage'
 import { buildFindingsEvidence } from '../admin/d8-findings'
 import { questionsForEdition } from './survey-questions'
 import { route } from './bank'
-import { VISIBLE_IDS, visiblePositions } from '@/app/d8/genome-model'
-import readings from '@/app/d8/genome-readings.json'
+import { visiblePositions } from '@/app/d8/genome-model'
+import { readingsFor } from '@/app/d8/readings'
 
 export const rubric = 'deep-dive-11'
 export const requestSchema = z
@@ -131,6 +131,7 @@ export function evidence(result: StoredResult) {
   const base = buildFindingsEvidence(used, scores, edition, orderIndex)
   const all = new Map<string, Entry>(base.citations.map((c) => [c.id, c]))
   const bank = questionsForEdition(edition)
+  const readings = readingsFor(edition)
   const { positions } = visiblePositions(used, edition)
   const seen = new Set<string>()
   for (const item of all.values()) {
@@ -143,8 +144,8 @@ export function evidence(result: StoredResult) {
     }
   }
   // Cover the whole genome locally. Include at most one additional worked example per characteristic.
-  for (const id of VISIBLE_IDS) {
-    const { g, slot } = readings.bands[id as keyof typeof readings.bands]
+  for (const id of readings.ids) {
+    const { g, slot } = readings.bands[id]
     const a = used[slot],
       q = bank[slot]
     if (positions[id] == null || !q || !a || seen.has(g) || ['skip', 'unsure', 'n'].includes(String(a)))

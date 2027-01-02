@@ -1,0 +1,44 @@
+/* Only what the dashboard's own stylesheet does not have. */
+.back { display: inline-block; margin-bottom: 12px; font-size: 13px; }
+.head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px 16px; }
+.head > div { flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
+.group { margin-top: 22px; font-size: 16px; font-weight: 670; }
+.entry { min-width: 0; border-top: 1px solid #eeeaf4; padding: 14px 0; overflow-wrap: anywhere; }
+.entry:first-of-type { margin-top: 10px; }
+.entry h4 { font-size: 15px; font-weight: 650; }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin-top: 10px; }
+.side { min-width: 0; font-size: 13px; line-height: 1.55; }
+.side > strong { color: var(--teal); }
+.side.against > strong { color: #a3182f; }
+.lines { margin: 5px 0 0; padding: 0; list-style: none; }
+.lines > li { padding: 6px 0 6px 12px; border-left: 2px solid #e4e1ee; }
+.lines > li + li { margin-top: 6px; }
+.lines b { font-weight: 650; }
+.and { display: block; margin: 3px 0; color: var(--quiet); font-size: 12px; }
+.code { color: var(--quiet); font: 11px/1.5 ui-monospace, Consolas, monospace; }
+.answers { margin: 6px 0 0; padding-left: 18px; list-style: disc; color: var(--muted); font-size: 14px; }
+.pass { background: #e1f5f0; color: #11695c; }
+.fail { background: #fbe9ec; color: #802c39; }
+.warn { background: #fff0cd; color: #6d501c; }
+.diff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin-top: 10px; font-size: 13px; line-height: 1.55; }
+.diff > h5 { grid-column: 1 / -1; font-weight: 650; }
+.diff > div { min-width: 0; padding: 8px 12px; border-radius: 8px; white-space: pre-line; }
+.before { background: #f6f5fa; color: var(--muted); }
+.after { background: #f1edff; }
+.diff p + p { margin-top: 8px; }
+.diff small { display: block; color: var(--quiet); font-size: 11px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* In the editor */
+.answerRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; margin-top: 8px; }
+.answerRow small { grid-column: 1 / -1; letter-spacing: 0; text-transform: none; }
+.answerRow textarea { min-height: 44px; }
+.small { padding: 9px 12px; border-radius: 9px; background: #f2effb; color: #534781; font-size: 13px; font-weight: 600; }
+.line { margin-top: 10px; padding: 12px; border: 1px solid #ddd8eb; border-radius: 10px; background: #fff; }
+.term + .term { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd8eb; }
+.pick { display: grid; gap: 2px; max-height: 230px; margin-top: 6px; overflow-y: auto; }
+.pick button { padding: 8px 10px; border-radius: 8px; text-align: left; font-size: 13px; line-height: 1.4; }
+.pick button:hover { background: #f1edff; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+@media (max-width: 720px) {
+  .sides, .diff { grid-template-columns: minmax(0, 1fr); }
+}

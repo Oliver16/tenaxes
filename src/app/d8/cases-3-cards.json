@@ -1,0 +1,1536 @@
+{
+ "pairs": [
+  {
+   "id": "P1",
+   "rule": "N4",
+   "slots": [
+    "P1b",
+    "P1a"
+   ],
+   "switches": [
+    "Now the new federal law limits gun sales instead of immigration. Everything else is the same.",
+    "Now the new federal law limits immigration instead of gun sales. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P2",
+   "rule": "S5b.a/Common/1",
+   "slots": [
+    "P2a",
+    "P2b"
+   ],
+   "switches": [
+    "Now the president wants to build offshore wind farms instead of a border wall. Everything else is the same.",
+    "Now the president wants to build a border wall instead of offshore wind farms. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P3",
+   "rule": "N1",
+   "slots": [
+    "P3b",
+    "P3a"
+   ],
+   "switches": [
+    "Now the campaign supports same-sex marriage, and the designer refuses because of that. Everything else is the same.",
+    "Now the campaign opposes same-sex marriage, and the designer refuses because of that. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P4",
+   "rule": "N2",
+   "slots": [
+    "P4b",
+    "P4a"
+   ],
+   "switches": [
+    "Now the march was against legal abortion instead of for it. Everything else is the same.",
+    "Now the march was for legal abortion instead of against it. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P5",
+   "rule": "CU-05/Common/1",
+   "slots": [
+    "P5a",
+    "P5b"
+   ],
+   "switches": [
+    "Now suppose the essay argues the other way: that schools should bar teachers from leading prayer. Everything else is the same.",
+    "Now suppose the essay argues the other way: that schools should let teachers lead prayer. Everything else is the same."
+   ],
+   "prompts": [
+    "Parents who object should be able to excuse their child from the lesson.",
+    "Parents who object should be able to excuse their child from the lesson."
+   ]
+  },
+  {
+   "id": "P6",
+   "rule": "S5b.a/Common/2",
+   "slots": [
+    "P6b",
+    "P6a"
+   ],
+   "switches": [
+    "Now the order the Court struck down restricted certain gun sales instead of certain abortions. Everything else is the same.",
+    "Now the order the Court struck down restricted certain abortions instead of certain gun sales. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P7",
+   "rule": "N5",
+   "slots": [
+    "P7a",
+    "P7b"
+   ],
+   "switches": [
+    "Now the speaker wants to end nearly all limits on immigration. Everything else is the same.",
+    "Now the speaker wants the opposite: to end nearly all immigration. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P8",
+   "rule": "N3",
+   "slots": [
+    "P8a",
+    "P8b"
+   ],
+   "switches": [
+    "Now a labor union is buying the ads instead of an oil company. Everything else is the same.",
+    "Now an oil company is buying the ads instead of a labor union. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P9",
+   "rule": "EC-12/Clarify/1",
+   "slots": [
+    "P9a",
+    "P9b"
+   ],
+   "switches": [
+    "Now the mill is in a large city with many other employers. Everything else is the same.",
+    "Now the mill is in a rural county with few other employers. Everything else is the same."
+   ]
+  },
+  {
+   "id": "P10",
+   "rule": "N6",
+   "slots": [
+    "P10b",
+    "P10a"
+   ],
+   "switches": [
+    "Now the protesters want stricter climate laws instead of opposing them. Everything else is the same.",
+    "Now the protesters oppose stricter climate laws instead of wanting them. Everything else is the same."
+   ]
+  },
+  {
+   "id": "sex-hiring",
+   "rule": "SO-04/Common/1",
+   "slots": [
+    "SO-04/Cases/2",
+    "SO-04/Cases/1"
+   ],
+   "switches": [
+    "Now the accountant who is turned down is a man. Everything else is the same.",
+    "Now the accountant who is turned down is a woman. Everything else is the same."
+   ],
+   "prompts": [
+    "Lawmakers should be allowed to prohibit that hiring decision.",
+    "Lawmakers should be allowed to prohibit that hiring decision."
+   ]
+  },
+  {
+   "id": "S3.b",
+   "rule": "S3.b/Common/1",
+   "slots": [
+    "S3.b/Cases/2",
+    "S3.b/Cases/1"
+   ],
+   "switches": [
+    "Now suppose the crime is a string of car break-ins, not a planned bombing. Everything else is the same.",
+    "Now suppose police have a believable warning of a bombing, not a string of car break-ins. Everything else is the same."
+   ],
+   "prompts": [
+    "Police should be allowed to read the private messages of everyone who lives there to find that person.",
+    "Police should be allowed to read the private messages of everyone who lives there to find that person."
+   ]
+  },
+  {
+   "id": "S4.a",
+   "rule": "S4.a/Common/1",
+   "slots": [
+    "S4.a/Cases/1",
+    "S4.a/Cases/2"
+   ],
+   "switches": [
+    "Now suppose a crash could leave him paralyzed for life, rather than break an arm or leg, which would heal. Everything else is the same.",
+    "Now suppose a crash could break an arm or leg, which would heal, rather than leave him paralyzed for life. Everything else is the same."
+   ],
+   "prompts": [
+    "The government should be allowed to stop him, solely to protect him.",
+    "The government should be allowed to stop him, solely to protect him."
+   ]
+  },
+  {
+   "id": "S5b.e",
+   "rule": "S5b.e/Common/1",
+   "slots": [
+    "S5b.e/Cases/2",
+    "S5b.e/Cases/1"
+   ],
+   "switches": [
+    "Now, thirty days after the flood, homes are still in immediate danger.",
+    "Now homes are no longer in immediate danger, though transportation is still disrupted."
+   ],
+   "prompt": "Who should be able to extend the governor’s emergency power to order evacuations?"
+  },
+  {
+   "id": "EN-11",
+   "rule": "EN-11/Common/1",
+   "slots": [
+    "EN-11/Cases/1",
+    "EN-11/Cases/2"
+   ],
+   "switches": [
+    "Now suppose any harm to the earthworms could last for decades. Everything else is the same. Would that change your answer?",
+    "Now suppose any harm to the earthworms would be gone within a season. Everything else is the same. Would that change your answer?"
+   ],
+   "prompts": [
+    "When should farmers be allowed to use it widely?",
+    "When should farmers be allowed to use it widely?"
+   ]
+  },
+  {
+   "id": "BE-03",
+   "rule": null,
+   "slots": [
+    "BE-03/Cases/1",
+    "BE-03/Cases/2"
+   ],
+   "switches": [
+    "Now the family of fellow citizens has food for two more days. The family in the other country still has none.",
+    "Now neither family has any food left."
+   ],
+   "prompts": [
+    "Which family should get the money now?",
+    "Which family should get the money now?"
+   ]
+  },
+  {
+   "id": "O5.a",
+   "rule": "O5.a/Common/2",
+   "slots": [
+    "O5.a/Cases/1",
+    "O5.a/Cases/2"
+   ],
+   "switches": [
+    "Now suppose she stole $50,000 instead of $500. Everything else is the same.",
+    "Now suppose she stole $500 instead of $50,000. Everything else is the same."
+   ],
+   "prompts": [
+    "She should still be punished.",
+    "She should still be punished."
+   ]
+  },
+  {
+   "id": "S1.f",
+   "rule": "S1.f/Common/4",
+   "slots": [
+    "S1.f/Cases/2",
+    "S1.f/Cases/1"
+   ],
+   "switches": [
+    "Now suppose the washed-out road is the only way in or out of the town. Everything else is the same.",
+    "Now suppose there is another way around that takes ten minutes longer. Everything else is the same."
+   ],
+   "prompts": [
+    "The county should be allowed to charge each household a one-time $60 tax to repair it.",
+    "The county should be allowed to charge each household a one-time $60 tax to repair it."
+   ]
+  },
+  {
+   "id": "W2b.a",
+   "rule": "W2b.a/Common/1",
+   "slots": [
+    "W2b.a/Cases/2",
+    "W2b.a/Cases/1"
+   ],
+   "switches": [
+    "Now planners expect fewer than ten US soldiers to die. Everything else is the same.",
+    "Now planners expect several hundred US soldiers to die. Everything else is the same."
+   ],
+   "prompts": [
+    "The United States would be justified in using force.",
+    "The United States would be justified in using force."
+   ]
+  },
+  {
+   "id": "W2a.c",
+   "rule": "W2a.c/Common/1",
+   "slots": [
+    "W2a.c/Cases/2",
+    "W2a.c/Cases/1"
+   ],
+   "switches": [
+    "Now the neighbor has seized a small, uninhabited border island that belongs to the treaty ally. No one was killed.",
+    "Now the neighbor has invaded with its full army and is advancing on the capital. Thousands have been killed."
+   ],
+   "prompt": "What is the most the United States should do?"
+  },
+  {
+   "id": "PH-03",
+   "rule": "PH-03/Common/2",
+   "slots": [
+    "PH-03/Cases/2",
+    "PH-03/Cases/1"
+   ],
+   "switches": [
+    "Now most of the district’s students already read at grade level. Everything else is the same.",
+    "Now most of the district’s students read below grade level. Everything else is the same."
+   ],
+   "prompts": [
+    "The district should make the changes within six months.",
+    "The district should make the changes within six months."
+   ]
+  },
+  {
+   "id": "C4b.a",
+   "rule": "C4b.a/Common/1",
+   "slots": [
+    "C4b.a/Cases/1",
+    "C4b.a/Cases/2"
+   ],
+   "switches": [
+    "Now the city barred them from its public housing instead of its job training program. Everything else is the same.",
+    "Now the city barred them from its job training program instead of its public housing. Everything else is the same."
+   ],
+   "prompts": [
+    "Who should get payments for that today?",
+    "Who should get payments for that today?"
+   ]
+  },
+  {
+   "id": "EC-02",
+   "rule": "EC-02/Common/1",
+   "slots": [
+    "EC-02/Cases/1",
+    "EC-02/Cases/2"
+   ],
+   "switches": [
+    "Now suppose the company would save the same money by replacing workers with machines instead of moving. The same 300 jobs would end.",
+    "Now suppose the company would save the same money by moving the factory to another state instead of using machines. The same 300 jobs would end."
+   ],
+   "prompts": [
+    "Would that change whose approval the company should need?",
+    "Would that change whose approval the company should need?"
+   ]
+  },
+  {
+   "id": "S2.c",
+   "rule": null,
+   "slots": [
+    "S2.c/Repair/access-response",
+    "S2.c/Repair/traffic-response"
+   ],
+   "switches": [
+    "Now emergency vehicles can get through; the protest only slows ordinary traffic.",
+    "Now the protest blocks the only route for emergency vehicles."
+   ],
+   "prompt": "What is the strongest restriction the city should be allowed to use?"
+  },
+  {
+   "id": "BE-15",
+   "rule": null,
+   "slots": [
+    "BE-15/Common/1",
+    "BE-15/Clarify/1"
+   ],
+   "switches": [
+    "Now think of communities that have been here for generations instead of newcomers.",
+    "Now think of newcomers instead of communities that have been here for generations."
+   ],
+   "prompts": [
+    "What should be expected of them?",
+    "What should be expected of them?"
+   ]
+  },
+  {
+   "id": "C4a.c",
+   "rule": null,
+   "slots": [
+    "C4a.c/Common/1",
+    "C4a.c/Clarify/1"
+   ],
+   "switches": [
+    "Now the candidate has no religion. Everything else is the same.",
+    "Now the candidate belongs to a minority religion. Everything else is the same."
+   ],
+   "prompts": [
+    "What rules should apply if they want to run for mayor?",
+    "What rules should apply if they want to run for mayor?"
+   ]
+  },
+  {
+   "id": "fee",
+   "rule": null,
+   "slots": [
+    "NEW/fee-rally",
+    "NEW/fee-handgun"
+   ],
+   "switches": [
+    "Now suppose the $1,000 fee is for a license to own a handgun at home, not a permit to hold a rally. Everything else is the same.",
+    "Now suppose the $1,000 fee is for a permit to hold a rally in a public park, not a license to own a handgun at home. Everything else is the same."
+   ],
+   "prompts": [
+    "The city should have to lower the fee.",
+    "The city should have to lower the fee."
+   ]
+  },
+  {
+   "id": "replace-government",
+   "rule": null,
+   "slots": [
+    "S6.a/Common/2",
+    "NEW/break-canceled-elections"
+   ],
+   "switches": [
+    "Now suppose the government has canceled elections. Everything else is the same.",
+    "Now suppose the government won a fair election, but it will never pass the changes to the political system that you want. Everything else is the same."
+   ],
+   "prompts": [
+    "Replacing that government by going outside the constitution can be justified.",
+    "Replacing that government by going outside the constitution can be justified."
+   ]
+  },
+  {
+   "id": "sit-in",
+   "rule": null,
+   "slots": [
+    "S6.b/Common/1",
+    "NEW/sit-in-opposed-cause"
+   ],
+   "switches": [
+    "Now suppose they are protesting a policy that you strongly support. Everything else is the same.",
+    "Now suppose they are protesting a policy that you strongly oppose. Everything else is the same."
+   ],
+   "prompts": [
+    "What they are doing can be morally justified.",
+    "What they are doing can be morally justified."
+   ]
+  },
+  {
+   "id": "fed-goals",
+   "rule": null,
+   "slots": [
+    "EC-17.M/Common/1",
+    "NEW/fed-jobs-first"
+   ],
+   "switches": [
+    "Now suppose the situation is reversed. Prices are rising slowly, but 8 percent of workers cannot find a job. The Federal Reserve could lower interest rates. More people would find work, but prices would start to rise faster.",
+    "Now suppose the situation is reversed. Prices are rising fast. The Federal Reserve can slow the rise by raising interest rates, but many people would lose their jobs. If it waits, more people keep their jobs for now, but rising prices eat into everyone’s wages and savings."
+   ],
+   "prompts": [
+    "Which goal should come first?",
+    "Which goal should come first?"
+   ]
+  },
+  {
+   "id": "goodwill",
+   "rule": null,
+   "slots": [
+    "S1.e/Common/3",
+    "S1.e/D07g/private-dependence"
+   ],
+   "switches": [
+    "Now suppose it is a manager who can cut a worker's hours at any time without giving a reason, but has never done so. Everything else is the same.",
+    "Now suppose it is a landlord who can end a renter's lease at any time without giving a reason, but has never done so. Everything else is the same."
+   ],
+   "prompts": [
+    "Just having to depend on the manager's goodwill makes the worker less free.",
+    "Just having to depend on the landlord's goodwill makes the renter less free."
+   ]
+  },
+  {
+   "id": "jail-review",
+   "rule": null,
+   "slots": [
+    "S3.a/Common/1/Detail",
+    "NEW/terror-review"
+   ],
+   "switches": [
+    "Now suppose the man is suspected of planning a terrorist attack, not of stealing a car. Everything else is the same.",
+    "Now suppose the man is suspected of stealing a car, not of planning a terrorist attack. Everything else is the same."
+   ],
+   "prompts": [
+    "A judge should have to review the case within 48 hours.",
+    "A judge should have to review the case within 48 hours."
+   ]
+  },
+  {
+   "id": "districts-pair",
+   "rule": null,
+   "slots": [
+    "NEW/districts-pair/a",
+    "NEW/districts-pair/b"
+   ],
+   "switches": [
+    "Now suppose it is the party you usually oppose that controls the legislature and redraws the districts. Everything else is the same.",
+    "Now suppose it is the party you usually favor that controls the legislature and redraws the districts. Everything else is the same."
+   ],
+   "prompts": [
+    "A court should throw out the new map.",
+    "A court should throw out the new map."
+   ]
+  },
+  {
+   "id": "holiday-display-pair",
+   "rule": null,
+   "slots": [
+    "NEW/holiday-display-pair/a",
+    "NEW/holiday-display-pair/b"
+   ],
+   "switches": [
+    "Now suppose the display is for Ramadan. Everything else is the same.",
+    "Now suppose the display is a nativity scene. Everything else is the same."
+   ],
+   "prompts": [
+    "The town should keep the display.",
+    "The town should keep the display."
+   ]
+  },
+  {
+   "id": "court-ruling-pair",
+   "rule": null,
+   "slots": [
+    "NEW/court-ruling-pair/a",
+    "NEW/court-ruling-pair/b"
+   ],
+   "switches": [
+    "Now suppose the same ruling means the candidate you wanted loses.",
+    "Now suppose the same ruling means the candidate you wanted wins."
+   ],
+   "prompts": [
+    "I would trust that the court decided fairly.",
+    "I would trust that the court decided fairly."
+   ]
+  },
+  {
+   "id": "unpopular-groups-pair",
+   "rule": null,
+   "slots": [
+    "NEW/unpopular-groups-pair/a",
+    "NEW/unpopular-groups-pair/b"
+   ],
+   "switches": [
+    "Now suppose the group wants a government run by a church instead. Everything else is the same.",
+    "Now suppose the group wants a communist government instead. Everything else is the same."
+   ],
+   "prompts": [
+    "It should be legal for the group to keep organizing.",
+    "It should be legal for the group to keep organizing."
+   ]
+  }
+ ],
+ "grids": [
+  {
+   "id": "outside-providers",
+   "stem": "When government pays for each service, who should be allowed to run it?",
+   "rows": [
+    {
+     "slot": "EC-11/D08b/health",
+     "label": "Routine medical care",
+     "help": "Government agencies can still provide it too. A co-op counts as a business if it pays profits to its members."
+    },
+    {
+     "slot": "EC-11/D08b/school",
+     "label": "Primary schools",
+     "help": "Government agencies can still run them too. A co-op counts as a business if it pays profits to its members."
+    }
+   ],
+   "options": {
+    "both": "Businesses and nonprofits",
+    "nonprofit": "Nonprofits, but not businesses",
+    "firm": "Businesses, but not nonprofits",
+    "neither": "Only government agencies",
+    "varies": "It depends",
+    "oppose": "Government should not pay for this"
+   }
+  },
+  {
+   "id": "who-runs",
+   "stem": "Who should run each service, regardless of who pays?",
+   "rows": [
+    {
+     "slot": "EC-11/Common/2",
+     "label": "Routine medical care"
+    },
+    {
+     "slot": "EC-11/Common/3",
+     "label": "Primary schools"
+    }
+   ],
+   "options": {
+    "1": "Public agencies",
+    "2": "Private businesses",
+    "3": "Nonprofit or mutual organizations",
+    "4": "None of these"
+   },
+   "help": "For medical care, private businesses include independent doctors. Leaving an option unchecked does not count as disagreement."
+  },
+  {
+   "id": "goal-domains",
+   "stem": "Who should have the final say on what the country is trying to achieve in each area?",
+   "rows": [
+    {
+     "slot": "G4a.a/Common/1/budget",
+     "label": "Taxes and spending (for example, lower taxes or more services)"
+    },
+    {
+     "slot": "G4a.a/Common/1/health",
+     "label": "Health care (for example, covering more people or holding down costs)"
+    },
+    {
+     "slot": "G4a.a/Common/1/education",
+     "label": "Education (for example, focusing on job skills or on general knowledge)"
+    },
+    {
+     "slot": "G4a.a/Common/1/defense",
+     "label": "National defense (for example, defending allies or staying out of their wars)"
+    },
+    {
+     "slot": "G4a.a/Common/1/climate",
+     "label": "Environment (for example, protecting land or allowing more building)"
+    }
+   ],
+   "options": {
+    "voters": "Voters",
+    "representatives": "Elected representatives",
+    "experts": "Specialists",
+    "shared": "Two or more groups must agree",
+    "another": "Other"
+   },
+   "help": "This is about the goal, not how to reach it. For example, deciding whether to build a bridge is a goal. Deciding how to build it is not."
+  },
+  {
+   "id": "institutions",
+   "stem": "What should happen to each of these in the United States in the long run?",
+   "rows": [
+    {
+     "slot": "PH-07/Common/2",
+     "label": "Public schools",
+     "help": "Think of how schools are organized and the part they play in community life."
+    },
+    {
+     "slot": "PH-07/Repair/family",
+     "label": "Family life",
+     "help": "For example, marriage, raising children and who does what at home."
+    },
+    {
+     "slot": "PH-07/Repair/religion",
+     "label": "Churches and other religious organizations",
+     "help": "This is about what you would like to see, not what government should do."
+    },
+    {
+     "slot": "PH-07/Repair/local-community",
+     "label": "Local community organizations",
+     "help": "For example, neighborhood associations and other ways residents organize to make decisions together."
+    }
+   ],
+   "options": {
+    "unchanged": "Keep as is",
+    "reform": "Keep, but improve",
+    "replace": "Replace with something different",
+    "other": "Something else"
+   }
+  },
+  {
+   "id": "sunlight",
+   "stem": "One proposal for cooling the planet is to release tiny reflective particles high in the atmosphere, so that a little sunlight bounces back into space. Supporters say it could lower temperatures quickly. Critics say it could change rainfall and does nothing about the gases that cause warming. Where do you stand on each step?",
+   "rows": [
+    {
+     "slot": "EN-12/Repair/sunlight-reflection-research",
+     "label": "Studying it in laboratories and computer models"
+    },
+    {
+     "slot": "EN-12/Repair/sunlight-reflection-trials",
+     "label": "Small outdoor tests, too small to change the weather"
+    },
+    {
+     "slot": "EN-12/D07/sunlight-reflection-use",
+     "label": "A group of countries using it to cool the whole planet"
+    }
+   ],
+   "options": {
+    "opposed": "Ban it",
+    "against": "Against it, but would not ban it",
+    "permitted": "Neutral",
+    "preferred": "Favor it"
+   },
+   "help": "This is a real proposal, often called solar geoengineering. The National Academies of Sciences recommended in 2021 that the United States research it, and a few states have since banned it. You do not need to judge the science to answer."
+  },
+  {
+   "id": "ai-hiring",
+   "stem": "Some employers want AI to decide which job applicants get considered. Where do you stand on each use?",
+   "rows": [
+    {
+     "slot": "EN-12/Repair/hiring-ai-research",
+     "label": "Testing it on past applications, with no effect on anyone’s job"
+    },
+    {
+     "slot": "EN-12/Repair/hiring-ai-trials",
+     "label": "A short trial that decides which real applicants get an interview"
+    },
+    {
+     "slot": "EN-12/D07/hiring-ai-routine",
+     "label": "Everyday use"
+    }
+   ],
+   "options": {
+    "opposed": "Ban it",
+    "against": "Against it, but would not ban it",
+    "neutral": "Neutral",
+    "preferred": "Favor it"
+   }
+  },
+  {
+   "id": "owners-ideal",
+   "stem": "In my ideal economy, what should the law say about businesses owned by each of these?",
+   "rows": [
+    {
+     "slot": "EC-01/Common/1",
+     "label": "Owners who don't work there, such as shareholders or a silent partner"
+    },
+    {
+     "slot": "EC-01/Common/2",
+     "label": "The people who run them: one person, partners or a family"
+    },
+    {
+     "slot": "EC-01/Common/3",
+     "label": "All the workers together"
+    },
+    {
+     "slot": "NEW/owners-customers",
+     "label": "The customers together, like a grocery store owned by its shoppers"
+    },
+    {
+     "slot": "EC-01/Common/4",
+     "label": "The government"
+    },
+    {
+     "slot": "EC-01/Common/5",
+     "label": "A community trust that owns them for local residents"
+    },
+    {
+     "slot": "NEW/owners-common",
+     "label": "No one: everything is held in common, with no separate owners"
+    }
+   ],
+   "options": {
+    "ban": "Ban it",
+    "allow_not": "Allow it, though I'd rather not see it",
+    "allow": "Allow it. No preference",
+    "glad": "Allow it, and I'd be glad to see it"
+   },
+   "help": "If you like the economy as it is now, answer for that."
+  },
+  {
+   "id": "owners-role",
+   "stem": "Over the next few years, what place should each of these have in the US economy?",
+   "rows": [
+    {
+     "slot": "EC-01/D08b/public",
+     "label": "Government-owned businesses"
+    },
+    {
+     "slot": "EC-01/D08b/coop",
+     "label": "Worker cooperatives (owned by the people who work there)"
+    }
+   ],
+   "options": {
+    "regular": "A normal, ongoing part of the economy",
+    "exception": "Only in special cases",
+    "permit": "Allowed. I have no view on how common",
+    "discourage": "Legal, but discouraged",
+    "ban": "Banned"
+   },
+   "help": "\"Only in special cases\" means, for example, running a service no private company will run, or workers buying a company that is about to close."
+  },
+  {
+   "id": "nation-factors",
+   "stem": "How much should each factor matter in deciding who belongs to the American nation?",
+   "rows": [
+    {
+     "slot": "BE-13/Common/1",
+     "label": "Ancestry or ethnic background"
+    },
+    {
+     "slot": "BE-13/Common/2",
+     "label": "Taking part in American culture and traditions"
+    },
+    {
+     "slot": "BE-13/Common/3",
+     "label": "US citizenship"
+    },
+    {
+     "slot": "BE-13/Common/4",
+     "label": "Believing in basic American principles",
+     "help": "Basic American principles here means things like equal rights, free elections and the Constitution."
+    },
+    {
+     "slot": "BE-13/Repair/Relevance-5",
+     "label": "Living in the United States"
+    },
+    {
+     "slot": "BE-13/Repair/Relevance-6",
+     "label": "Seeing yourself as American"
+    }
+   ],
+   "options": {
+    "irrelevant": "No difference",
+    "helpful": "Helps",
+    "necessary": "Essential"
+   },
+   "help": "This is about who counts as one of us, not about who holds a US passport. \"Helps\" means it counts, but someone can belong without it."
+  },
+  {
+   "id": "refugee-means",
+   "stem": "When refugees cannot safely return home, what should the US government do about each of these?",
+   "rows": [
+    {
+     "slot": "BE-10/Repair/Policy-elsewhere",
+     "label": "Pay for their protection in another safe country"
+    },
+    {
+     "slot": "BE-10/Repair/Policy-settlement",
+     "label": "Admit them, with a path to settling here permanently"
+    },
+    {
+     "slot": "BE-10/Repair/Policy-temporary",
+     "label": "Protect them here for a limited time"
+    },
+    {
+     "slot": "BE-10/Repair/Policy-quota",
+     "label": "Share admissions with other countries under agreed quotas"
+    }
+   ],
+   "options": {
+    "opposed": "Never do it",
+    "permitted": "May do it, but need not",
+    "favored": "Should do it",
+    "required": "Must do it, by law"
+   }
+  },
+  {
+   "id": "moral-tools",
+   "stem": "Should the government ban, allow, favor or require each of these ways of promoting traditional morals?",
+   "rows": [
+    {
+     "slot": "CU-06/Repair/Example",
+     "label": "Officials speaking up for them in public"
+    },
+    {
+     "slot": "CU-06/Repair/Funding",
+     "label": "Grants to voluntary programs that teach them"
+    },
+    {
+     "slot": "CU-06/Repair/Schooling",
+     "label": "Teaching them in public schools"
+    }
+   ],
+   "options": {
+    "opposed": "Ban",
+    "reluctant": "Allow, though I oppose it",
+    "permitted": "Allow",
+    "favored": "Favor",
+    "required": "Require"
+   },
+   "help": "Traditional morals here means things like commitment in marriage and personal responsibility. Your reasons can be religious or not."
+  },
+  {
+   "id": "care-roles",
+   "stem": "An adult becomes too disabled to work and needs help paying for food and rent. Each of the following could afford to help. Who should be responsible for helping?",
+   "rows": [
+    {
+     "slot": "CU-09/Repair/Family",
+     "label": "Relatives"
+    },
+    {
+     "slot": "CU-09/Repair/Charity",
+     "label": "Charities and volunteers"
+    },
+    {
+     "slot": "CU-09/Repair/Government",
+     "label": "Government programs"
+    },
+    {
+     "slot": "CU-09/Repair/Savings",
+     "label": "The person, from their own savings"
+    },
+    {
+     "slot": "NEW/employer-help",
+     "label": "Their last employer"
+    }
+   ],
+   "options": {
+    "first": "First",
+    "fallback": "Backup",
+    "none": "Not responsible"
+   },
+   "help": "\"First\" means they should step in right away. \"Backup\" means they should step in only if the others can't cover it. You can mark more than one as \"First\"."
+  },
+  {
+   "id": "force-reasons",
+   "stem": "Is each of these reasons enough for a private citizen to use physical force on someone?",
+   "rows": [
+    {
+     "slot": "S3.d/Repair/defense",
+     "label": "To protect someone from an immediate attack"
+    },
+    {
+     "slot": "S3.d/Repair/fraud",
+     "label": "To stop a fraud when no one is being attacked"
+    },
+    {
+     "slot": "S3.d/Repair/welfare",
+     "label": "To stop an adult from taking a serious risk they freely chose"
+    },
+    {
+     "slot": "S3.d/Repair/moral",
+     "label": "To enforce a moral rule when no one is harmed"
+    },
+    {
+     "slot": "S3.d/Repair/public",
+     "label": "To make a neighbor clean up a junk-filled yard, for the good of the neighborhood"
+    }
+   ],
+   "options": {
+    "sufficient": "Yes, enough on its own",
+    "relevant": "It matters, but more is needed",
+    "rejected": "No, it carries no weight"
+   }
+  },
+  {
+   "id": "visa-law",
+   "stem": "What should the law say about giving priority for US permanent residence to people who:",
+   "rows": [
+    {
+     "slot": "BE-09/Common/1",
+     "label": "have skills in short supply"
+    },
+    {
+     "slot": "BE-09/Common/2",
+     "label": "know American customs"
+    }
+   ],
+   "options": {
+    "opposed": "Forbid it",
+    "other": "Allow it, but only with conditions",
+    "permitted": "Allow it, and leave it to officials",
+    "required": "Require it"
+   },
+   "help": "This asks what immigration officials may or must do. The refugee system is separate."
+  },
+  {
+   "id": "visa-favor",
+   "stem": "I favor giving priority for US permanent residence to people who:",
+   "rows": [
+    {
+     "slot": "BE-09/Common/1/Preference",
+     "label": "have skills in short supply"
+    },
+    {
+     "slot": "BE-09/Common/2/Preference",
+     "label": "know American customs"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "help": "This asks what you would prefer, not what the law should allow."
+  },
+  {
+   "id": "visa-ties",
+   "stem": "Outside the refugee system, what should the law say about giving priority for US permanent residence to people who:",
+   "rows": [
+    {
+     "slot": "BE-09/Clarify/1",
+     "label": "have the same ethnic background as the country's historic majority"
+    },
+    {
+     "slot": "BE-09/Clarify/2",
+     "label": "have a husband, wife, parent or child already living here"
+    }
+   ],
+   "options": {
+    "opposed": "Forbid it",
+    "reluctant": "Allow it, but I would rather officials did not use it",
+    "permitted": "Allow it, and I have no preference",
+    "favored": "Allow it, and I want officials to use it",
+    "required": "Require it"
+   },
+   "help": "You can allow officials to use a factor even if you would rather they did not."
+  },
+  {
+   "id": "monopoly-law",
+   "stem": "One company controls a market, and no rival can get in. What should the law say about each response?",
+   "rows": [
+    {
+     "slot": "EC-15/Common/2",
+     "label": "Breaking the company up"
+    },
+    {
+     "slot": "EC-15/Common/3",
+     "label": "Government buying the company and running it"
+    }
+   ],
+   "options": {
+    "opposed": "Forbid it",
+    "other": "Allow it only if set conditions are met",
+    "permitted": "Allow it",
+    "required": "Require it"
+   },
+   "help": "\"Forbid\" means government may never do it. \"Require\" means it must. In the 1980s, for example, the government split up AT&T, which ran most US phone service."
+  },
+  {
+   "id": "monopoly-favor",
+   "stem": "One company controls a market, and no rival can get in. Would you favor or oppose each response?",
+   "rows": [
+    {
+     "slot": "EC-15/Common/2/Preference",
+     "label": "Breaking the company up"
+    },
+    {
+     "slot": "EC-15/Common/3/Preference",
+     "label": "Government buying the company and running it"
+    }
+   ],
+   "options": {
+    "sd": "Strongly oppose",
+    "d": "Oppose",
+    "n": "Neither",
+    "a": "Favor",
+    "sa": "Strongly favor"
+   },
+   "help": "This asks what you would want done, not what the law should allow."
+  },
+  {
+   "id": "wealth-tax",
+   "stem": "Consider a yearly federal tax on the part of a person’s net wealth above $10 million. How much do you agree with each statement?",
+   "rows": [
+    {
+     "slot": "EC-16/Common/2",
+     "label": "Should be allowed"
+    },
+    {
+     "slot": "EC-16/Common/2/Preference",
+     "label": "I favor it"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "sameForAll": false,
+   "help": "Net wealth is the value of everything a person owns minus what they owe."
+  },
+  {
+   "id": "land-tax",
+   "stem": "Think about a tax based on what a piece of land would rent for if nothing were built on it. How much do you agree with each statement?",
+   "rows": [
+    {
+     "slot": "EC-16/Clarify/1",
+     "label": "Government should be allowed to collect it"
+    },
+    {
+     "slot": "EC-16/Clarify/1/Preference",
+     "label": "I favor it"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "sameForAll": false
+  },
+  {
+   "id": "state-powers",
+   "stem": "Government should be allowed to:",
+   "rows": [
+    {
+     "slot": "S1.f/Common/2",
+     "label": "make residents pay for police protection from physical attack"
+    },
+    {
+     "slot": "S1.f/Common/3",
+     "label": "run courts whose decisions bind both sides of a private dispute, even if one refuses to take part"
+    },
+    {
+     "slot": "S1.f/Common/4",
+     "label": "tax people for public roads"
+    },
+    {
+     "slot": "S1.f/Clarify/2",
+     "label": "enforce voluntary contracts in court when one side breaks them, even without any fraud"
+    },
+    {
+     "slot": "S1.f/Explore/1",
+     "label": "set a minimum standard for math in private schools"
+    },
+    {
+     "slot": "S1.f/Explore/2",
+     "label": "make workers pay into a public pension such as Social Security, even if they have private retirement savings"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "pollution-powers",
+   "stem": "How much do you agree that government should be allowed to do each of these?",
+   "rows": [
+    {
+     "slot": "S1.f/Repair/environment-tax",
+     "label": "Tax residents to pay for cutting pollution"
+    },
+    {
+     "slot": "S1.f/Repair/environment-provision",
+     "label": "Make cities and towns treat their sewage before it reaches a river"
+    },
+    {
+     "slot": "S1.f/Repair/environment-regulation",
+     "label": "Limit how much pollution private factories release"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "tax-types",
+   "stem": "As a lasting policy, what should government do about each tax?",
+   "rows": [
+    {
+     "slot": "EC-16/Repair/estate-tax",
+     "label": "Large estates, when the owner dies",
+     "help": "An estate is the property and money a person leaves behind after debts are paid."
+    },
+    {
+     "slot": "EC-16/Repair/consumption-tax",
+     "label": "Most things people buy",
+     "help": "For example, a broad sales tax or value-added tax."
+    }
+   ],
+   "options": {
+    "opposed": "Rule it out",
+    "permitted": "Allow it, without favoring it",
+    "preferred": "Favor it",
+    "required": "Require it"
+   }
+  },
+  {
+   "id": "output-rules",
+   "stem": "In your ideal economy, should each of these be used to decide how much businesses make?",
+   "rows": [
+    {
+     "slot": "EC-08/Common/2",
+     "label": "Government setting targets for how much businesses make",
+     "help": "For example, government could set how many cars or how much steel the country's factories should make."
+    },
+    {
+     "slot": "EC-08/Common/3",
+     "label": "Producers and communities agreeing together on how much to make",
+     "help": "For example, dairy farmers and the towns they supply could agree on how much milk to produce."
+    }
+   ],
+   "options": {
+    "opposed": "Never",
+    "permitted": "Allowed",
+    "preferred": "Encouraged",
+    "required": "Required",
+    "other": "It depends on the industry"
+   }
+  },
+  {
+   "id": "president-checks",
+   "stem": "A president gives an order. What should the president have to do in each case?",
+   "rows": [
+    {
+     "slot": "S5b.a/Common/1",
+     "label": "The legislature lawfully blocks it"
+    },
+    {
+     "slot": "S5b.a/Common/2",
+     "label": "The highest court issues a final ruling against it"
+    }
+   ],
+   "options": {
+    "binding": "Obey it",
+    "partial": "Obey it, unless an exception already set out in law applies",
+    "unchecked": "Nothing. The president can go ahead anyway"
+   }
+  },
+  {
+   "id": "econ-now-later",
+   "stem": "Today most American businesses are privately owned and compete in markets, with government rules and programs on top. What should happen to America’s economic system?",
+   "rows": [
+    {
+     "slot": "PH-04/Common/1",
+     "label": "Now"
+    },
+    {
+     "slot": "PH-04/Common/2",
+     "label": "In the long run"
+    }
+   ],
+   "options": {
+    "as_is": "Leave it as it is",
+    "keep": "Make small improvements",
+    "deep": "Make major reforms, but keep the basic system",
+    "replace": "Replace it with a different system"
+   },
+   "help": "Reforms could mean more government or less. Replacing the system means changing one or both of its foundations: most businesses would belong to workers, communities or the public instead of private owners, or markets would no longer decide most of what gets made."
+  },
+  {
+   "id": "gov-now-later",
+   "stem": "Americans elect their leaders under the US Constitution. What should happen to America’s system of government?",
+   "rows": [
+    {
+     "slot": "PH-05/Common/1",
+     "label": "Now"
+    },
+    {
+     "slot": "PH-05/Common/2",
+     "label": "In the long run"
+    }
+   ],
+   "options": {
+    "keep": "Keep it as it is",
+    "reform": "Change some rules, but keep the basic system",
+    "replace": "Replace it with a different system"
+   },
+   "help": "Setting term limits or ending the Electoral College would be changes within the system. Ending elections, or starting over under a different kind of government, would be replacing it."
+  },
+  {
+   "id": "env-priorities",
+   "stem": "How much do you agree that each of these should be a priority for reducing harm to the environment?",
+   "rows": [
+    {
+     "slot": "EN-07.N/Common/1",
+     "label": "Moving major industries from private owners to public or worker ownership"
+    },
+    {
+     "slot": "EN-07.N/Common/2",
+     "label": "Changing the financial rewards and costs businesses face"
+    },
+    {
+     "slot": "EN-07.N/Explore/1",
+     "label": "Cleaner technology"
+    },
+    {
+     "slot": "EN-07.N/Explore/2",
+     "label": "Giving local communities more responsibility for the land"
+    },
+    {
+     "slot": "EN-07.N/Explore/3",
+     "label": "Households buying less"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "appoint-policy",
+   "stem": "Who should have the final say on each of these?",
+   "rows": [
+    {
+     "slot": "S5b.d.appointments/Common/1",
+     "label": "Who gets the top government jobs",
+     "help": "For example, who runs the treasury, the military or the justice department. The head of government is the president or prime minister."
+    },
+    {
+     "slot": "S5b.d.policy/Common/1",
+     "label": "Major national policies",
+     "help": "For example, taxes, health care or immigration. The head of government is the president or prime minister."
+    }
+   ],
+   "options": {
+    "leader": "The head of government, even if the legislature objects",
+    "party": "Leaders of the governing party",
+    "military": "Military leaders",
+    "collective": "The elected legislature",
+    "voters": "The voters, in a direct vote",
+    "divided": "The head of government and the legislature must both agree",
+    "other": "Someone else"
+   }
+  },
+  {
+   "id": "private-justice",
+   "stem": "Private companies or voluntary groups, not government, should be responsible for:",
+   "rows": [
+    {
+     "slot": "EC-11/D07c/private-courts",
+     "label": "all courts, including criminal courts"
+    },
+    {
+     "slot": "EC-11/D07c/private-police",
+     "label": "all policing, including detaining suspects"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "family-policy",
+   "stem": "Should government encourage each of these, stay neutral, or discourage it?",
+   "rows": [
+    {
+     "slot": "CU-04/Common/1",
+     "label": "Marriage"
+    },
+    {
+     "slot": "CU-04/Common/2",
+     "label": "Having children"
+    }
+   ],
+   "options": {
+    "support": "Encourage",
+    "neutral_policy": "Stay neutral",
+    "oppose": "Discourage"
+   }
+  },
+  {
+   "id": "gap-goals",
+   "stem": "How much do you agree that reducing each gap should be a goal of public policy?",
+   "rows": [
+    {
+     "slot": "EC-10/Common/1",
+     "label": "Income",
+     "help": "Income is money received over time, such as wages, interest or rent."
+    },
+    {
+     "slot": "EC-10/Clarify/1",
+     "label": "Wealth",
+     "help": "Wealth is the value of what people own minus what they owe."
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "household-cost",
+   "stem": "Suppose the country took on each of these goals, and every household had to help by paying the same share of its income. What is the most you would accept for your household each year?",
+   "rows": [
+    {
+     "slot": "EN-01/Common/1",
+     "label": "Protect a threatened habitat for good"
+    },
+    {
+     "slot": "EN-01/Explore/1",
+     "label": "Cut national emissions in half in ten years"
+    }
+   ],
+   "options": {
+    "little": "Nothing",
+    "some": "Up to 1% of my household's income",
+    "serious": "More than 1% of my household's income",
+    "other": "It depends"
+   },
+   "help": "On an income of $80,000, 1% is $800 a year."
+  },
+  {
+   "id": "child-care",
+   "stem": "Some families with two working parents spend a large part of their pay on child care. Government could use tax money to help them pay for it. How much do you agree with each statement?",
+   "rows": [
+    {
+     "slot": "SO-04/Common/3",
+     "label": "Government should be allowed to do this"
+    },
+    {
+     "slot": "SO-04/Common/3/Preference",
+     "label": "I favor doing this"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "sameForAll": false
+  },
+  {
+   "id": "sentence-goals",
+   "stem": "Each of these should be a goal of a criminal sentence in its own right.",
+   "rows": [
+    {
+     "slot": "O5.d/Explore/1",
+     "label": "Helping offenders rejoin the community",
+     "help": "For example, through treatment, work or housing, even if it did not reduce crime."
+    },
+    {
+     "slot": "O5.d/Repair/prevention",
+     "label": "Preventing future crime"
+    },
+    {
+     "slot": "O5.d/Repair/accountability",
+     "label": "Getting offenders to admit what they did"
+    },
+    {
+     "slot": "O5.d/Repair/denunciation",
+     "label": "Publicly condemning the crime"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "foreign-risk",
+   "stem": "These threaten America's survival simply because they come from another country:",
+   "rows": [
+    {
+     "slot": "BE-18/Common/1",
+     "label": "people born abroad living in the United States"
+    },
+    {
+     "slot": "BE-18/Common/2",
+     "label": "ideas from other countries"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither agree nor disagree",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   }
+  },
+  {
+   "id": "technologies",
+   "stem": "Where do you stand on each of these in the United States?",
+   "rows": [
+    {
+     "slot": "EN-12/Common/1",
+     "label": "New nuclear power plants"
+    },
+    {
+     "slot": "EN-12/Common/2",
+     "label": "Farms growing genetically modified food crops for sale"
+    }
+   ],
+   "options": {
+    "ban": "Ban it",
+    "against": "Against it, but would not ban it",
+    "neutral": "Neutral",
+    "support": "Favor it",
+    "other": "It depends on the case"
+   }
+  },
+  {
+   "id": "privacy",
+   "stem": "When should police be allowed to do this without the person's consent?",
+   "rows": [
+    {
+     "slot": "S3.b/Common/1",
+     "label": "Read someone's private messages"
+    },
+    {
+     "slot": "S3.b/Clarify/1",
+     "label": "Search someone's home"
+    }
+   ],
+   "options": {
+    "prohibited": "Never",
+    "evidence": "Only with good reason to expect evidence of a crime",
+    "evidence_or_threat": "For that reason, or to stop a serious threat to someone's life",
+    "unrestricted": "No reason needed"
+   },
+   "help": "This asks what reason police need. Whether a judge must also approve is a separate question.",
+   "rowOptions": true
+  },
+  {
+   "id": "investment-role",
+   "stem": "I favor giving each of these a big part in funding new businesses:",
+   "rows": [
+    {
+     "slot": "EC-03/Common/3",
+     "label": "Government agencies that choose which businesses get money"
+    },
+    {
+     "slot": "EC-03/Common/4",
+     "label": "Credit unions and cooperative banks owned by their members"
+    }
+   ],
+   "options": {
+    "sd": "Strongly disagree",
+    "d": "Disagree",
+    "n": "Neither",
+    "a": "Agree",
+    "sa": "Strongly agree"
+   },
+   "help": "\"A big part\" means a regular source of money across the country. It doesn't have to be the only one."
+  },
+  {
+   "id": "religious-courts",
+   "stem": "When should the government enforce a religious court's decision?",
+   "rows": [
+    {
+     "slot": "C3b.b/Common/1",
+     "label": "A family dispute, such as dividing property in a divorce"
+    },
+    {
+     "slot": "C3b.b/Common/2",
+     "label": "A criminal case, such as theft"
+    }
+   ],
+   "options": {
+    "none": "Never",
+    "voluntary": "Only if everyone involved agreed to use that court",
+    "compulsory": "Even if someone involved objects"
+   },
+   "help": "Religious courts include Jewish and Islamic tribunals and church courts. Some already settle disputes in the United States when both sides agree to use them.",
+   "sameForAll": false,
+   "rowOptions": true
+  }
+ ]
+}

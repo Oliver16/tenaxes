@@ -1,11 +1,18 @@
-import type { Answer, Answers, Route } from '@/lib/d8/bank'
+import { openers, type Answers, type Route } from '@/lib/d8/bank'
+import { same } from '@/lib/d8/closed'
+import { isLoaded, once, survey } from '@/lib/d8/cases-3'
+import { editionOf } from '@/lib/d8/edition'
+import type { Edition } from '@/lib/d8/editions'
 import data from './survey-cards.json'
 
 export type Pair = {
   id: string
   rule: string | null
   slots: string[]
+  /** How the second case is introduced. The first entry is used when slots[0] came first, the second when slots[1] did. */
   switches: string[]
+  /** The question under it, in the same two orders. Without it, `prompt` or the first case's last sentence is used. */
+  prompts?: string[]
   prompt?: string
 }
 
@@ -24,16 +31,52 @@ export type Screen = { key: string; slots: string[]; module?: Module } & (
   { kind: 'single' } | { kind: 'pair'; pair: Pair; rule?: string } | { kind: 'grid'; grid: Grid }
 )
 
-const pairs: Pair[] = data.pairs
-const grids: Grid[] = data.grids
-const gridFrom = new Map(grids.flatMap(grid => grid.rows.map(({ slot }) => [slot, grid] as const)))
-const pairedSlots = new Set(pairs.flatMap(pair => pair.slots))
-/** The other case of each matched pair. */
-export const otherCase = new Map(pairs.flatMap(({ slots: [a, b] }) => [[a, b], [b, a]] as const))
-const pairFrom = new Map(pairs.flatMap(pair =>
-  [...pair.slots, ...(pair.rule && !gridFrom.has(pair.rule) && !pairedSlots.has(pair.rule) ? [pair.rule] : [])]
-    .map(slot => [slot, pair] as const),
-))
+function cardSet({ pairs, grids }: { pairs: Pair[]; grids: Grid[] }) {
+  const gridFrom = new Map(grids.flatMap(grid => grid.rows.map(({ slot }) => [slot, grid] as const)))
+  const pairedSlots = new Set(pairs.flatMap(pair => pair.slots))
+  const pairFrom = new Map(pairs.flatMap(pair =>
+    [...pair.slots, ...(pair.rule && !gridFrom.has(pair.rule) && !pairedSlots.has(pair.rule) ? [pair.rule] : [])]
+      .map(slot => [slot, pair] as const),
+  ))
+  return { pairs, gridFrom, pairFrom }
+}
+const cards3 = once(() => cardSet(survey().cards))
+const cardSets: Record<NonNullable<Edition['cards']>, ReturnType<typeof cardSet>> = {
+  'cases-2': cardSet(data),
+  get 'cases-3'() { return cards3() },
+}
+
+/** The pairs an edition shows, or none for an edition without cards. */
+export function pairsFor(edition?: string): Pair[] {
+  const { cards } = editionOf(edition)
+  return cards ? cardSets[cards].pairs : []
+}
+
+/** The other case of a matched pair, in any edition. Saved marks are checked without knowing the edition, so a case must keep its partner. */
+export function otherCase(slot: string): string | undefined {
+  return isLoaded('cases-3') ? partners().get(slot) : partners2.get(slot)
+}
+function partnersIn(sets: { pairs: Pair[] }[]) {
+  const found = new Map<string, string>()
+  for (const { pairs } of sets) for (const { slots: [a, b] } of pairs) for (const [slot, other] of [[a, b], [b, a]]) {
+    if ((found.get(slot) ?? other) !== other) throw new Error(slot + ' is paired differently in two editions')
+    found.set(slot, other)
+  }
+  return found
+}
+const partners2 = partnersIn([cardSets['cases-2']])
+const partners = once(() => partnersIn(Object.values(cardSets)))
+
+/** What the second case of a pair says, which can depend on which case came first. */
+export function secondCase(pair: Pair, first: { slot: string; stem: string }) {
+  const order = pair.slots[0] === first.slot ? 0 : 1
+  return {
+    intro: pair.switches[order],
+    // For matched statements, the final sentence states the shared proposition.
+    // Some cases embed the change in this sentence and supply their own prompt.
+    prompt: pair.prompts?.[order] ?? pair.prompt ?? first.stem.replaceAll('**', '').split(/(?<=[.!?])\s+/).at(-1),
+  }
+}
 
 function isReversed(orderIndex: number, pair: Pair) {
   // Every pair has 64 assignments in each direction. The mask gives different
@@ -47,9 +90,11 @@ function isReversed(orderIndex: number, pair: Pair) {
 }
 
 export function surveyScreens(route: Route, orderIndex?: number): Screen[] {
-  if (!route.modules || orderIndex === undefined) {
+  const cards = editionOf(route.edition).cards
+  if (!route.modules || !cards || orderIndex === undefined) {
     return route.active.map(slot => ({ kind: 'single', key: slot, slots: [slot] }))
   }
+  const { gridFrom, pairFrom } = cardSets[cards]
   return route.modules.flatMap(module => {
     const seen = new Set<string>()
     const inModule = new Set(module.slots)
@@ -75,11 +120,6 @@ export function surveyScreens(route: Route, orderIndex?: number): Screen[] {
     }
     return screens
   })
-}
-
-export function same(a: Answer | undefined, b: Answer | undefined): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every(x => b.includes(x))
-  return a === b
 }
 
 /** The second case was answered in the light of the first. Once the first changes, take the second back and ask it again. */
@@ -121,4 +161,16 @@ export function previousVisit(trail: string[], screens: Screen[], current?: stri
     if (card && card.key !== current) return { slot: card.slots[0], index: i }
   }
   return null
+}
+
+/**
+ * The earlier answers a screen's follow-ups rest on, at most two. `from` is the screen the person just came from, if
+ * they were on it in this sitting. Nothing is listed when that screen, or this one, already shows what opened them.
+ */
+export function earlierAnswers(route: Route, screen: Screen, from?: Screen, edition?: string): string[] {
+  const seen = new Set([...screen.slots, ...(from?.slots ?? [])])
+  return [...new Set(screen.slots.flatMap(slot => {
+    const groups = openers(slot, route.used, edition).map(group => group.filter(id => !seen.has(id)))
+    return groups.some(group => !group.length) ? [] : groups[0] ?? []
+  }))].slice(0, 2)
 }

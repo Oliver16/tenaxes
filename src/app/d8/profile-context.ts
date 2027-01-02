@@ -1,6 +1,9 @@
-import readings from './genome-readings.json'
 import { order } from '@/lib/d8/bank'
+import { once, survey } from '@/lib/d8/cases-3'
+import { editionOf } from '@/lib/d8/edition'
+import type { Edition } from '@/lib/d8/editions'
 import { applicationTopics } from './application-readings'
+import { readingsFor, type Readings } from './readings'
 
 // These topics are useful for interpreting a profile but do not by themselves award a match.
 // Keep the links separate from all 82 scoring rules and from the public comparison snapshot.
@@ -17,24 +20,27 @@ const additional: Record<string, string[]> = {
   'PH-08':['OUT.08','OUT.09'], 'S6.c':['OUT.10'],
 }
 type Topic = { name:string; slots:string[]; profiles:string[] }
-export const topics:Record<string,Topic> = {}
-const detailHost:Record<string,string> = {}
-for (const [g,t] of Object.entries(readings.groups)){
-  topics[g] = {name:t.name, slots:[], profiles:[...(additional[g] ?? [])]}
-  for (const slot of t.detail) detailHost[slot]=g
-}
-const bands:Record<string,{g:string}> = readings.bands
-for (const [id,ids] of Object.entries(readings.profiles)){
-  for (const band of ids){
-    const topic = topics[bands[band].g]
-    if (!topic.profiles.includes(id)) topic.profiles.push(id)
+/** Files every question of a bank under the topic its reading belongs to. */
+function topicsFrom({ groups, bands, profiles, slots }: Readings, order: string[]): Record<string, Topic> {
+  const topics: Record<string, Topic> = {}
+  const detailHost:Record<string,string> = {}
+  for (const [g,t] of Object.entries(groups)){
+    topics[g] = {name:t.name, slots:[], profiles:[...(additional[g] ?? [])]}
+    for (const slot of t.detail) detailHost[slot]=g
   }
+  for (const [id,ids] of Object.entries(profiles)){
+    for (const band of ids){
+      const topic = topics[bands[band].g]
+      if (!topic.profiles.includes(id)) topic.profiles.push(id)
+    }
+  }
+  for (const slot of order) {
+    const band=slots[slot][0]
+    topics[band ? bands[band].g : detailHost[slot]].slots.push(slot)
+  }
+  return topics
 }
-const slots:Record<string,(string|null)[]> = readings.slots
-for (const slot of order) {
-  const band=slots[slot][0]
-  topics[band ? bands[band].g : detailHost[slot]].slots.push(slot)
-}
+export const topics = topicsFrom(readingsFor(), order)
 
 const applicationProfiles: Record<string, string[]> = {
   'EC-01':['ECON.01','ECON.03','ECON.06','ECON.16'], 'EC-02':['ECON.01','ECON.04','ECON.05','ECON.14'],
@@ -50,16 +56,25 @@ const applicationProfiles: Record<string, string[]> = {
   'C3a.a':['SOC.02','AUTH.SEC','AUTH.RC'], 'C4b.a':['AUTH.SL','SOC.04'], 'O5.d':['AUTH.REST','AUTH.RET'],
 }
 
-const edition2Topics: Record<string, Topic> = Object.fromEntries(Object.entries(topics).map(([id, topic]) => [id, {
-  ...topic,
-  profiles: [...new Set([...topic.profiles, ...(applicationProfiles[id] ?? [])])],
-  slots: topic.slots.filter(slot => (applicationTopics[slot] ?? id) === id),
-}]))
-for (const [slot, topic] of Object.entries(applicationTopics)) {
-  const slots = edition2Topics[topic].slots
-  if (!slots.includes(slot)) slots.push(slot)
+/** Moves questions to the topic of their private note, and adds the profiles those notes help to read. */
+function withNotes(base: Record<string, Topic>, noteTopics: Record<string, string>): Record<string, Topic> {
+  const moved: Record<string, Topic> = Object.fromEntries(Object.entries(base).map(([id, topic]) => [id, {
+    ...topic,
+    profiles: [...new Set([...topic.profiles, ...(applicationProfiles[id] ?? [])])],
+    slots: topic.slots.filter(slot => (noteTopics[slot] ?? id) === id),
+  }]))
+  for (const [slot, topic] of Object.entries(noteTopics)) {
+    const slots = moved[topic].slots
+    if (!slots.includes(slot)) slots.push(slot)
+  }
+  return moved
+}
+const topics3 = once(() => withNotes(topicsFrom(readingsFor('cases-3'), Object.keys(readingsFor('cases-3').slots)),
+  Object.fromEntries(Object.entries(applicationTopics).filter(([slot]) => slot in survey().bank.questions))))
+const topicSets: Record<Edition['readings'], Record<string, Topic>> = {
+  original: topics,
+  'cases-2': withNotes(topics, applicationTopics),
+  get 'cases-3'() { return topics3() },
 }
 
-export function topicsForEdition(edition?: string) {
-  return edition === 'cases-2' ? edition2Topics : topics
-}
+export const topicsForEdition = (edition?: string) => topicSets[editionOf(edition).readings]
