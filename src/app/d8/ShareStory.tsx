@@ -99,13 +99,16 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
   const left = (error: unknown) => error instanceof DOMException && error.name === 'AbortError'
   const explain = (error: unknown) => setMessage(error instanceof Error && error.message ? error.message : 'Could not prepare the post. Try again.')
 
+  // Some in-app browsers have no clipboard at all, and the image should still go.
+  const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); return true } catch { return false } }
+
   // Instagram takes an image from a website but never a link, so the link goes on the clipboard for a Link sticker.
   async function instagram(results: boolean) {
     if (!ready) return
     setBusy(true)
     try {
       const link = results ? await postLink(true) : location.origin
-      const copied = !!link && await navigator.clipboard.writeText(link).then(() => true, () => false)
+      const copied = !!link && await copy(link)
       const sticker = copied ? 'Link copied. In your story, add a Link sticker and paste it.' : 'To add a link, copy it under “Share your results” and paste it into a Link sticker.'
       // The file alone. With a title or text beside it, Instagram can leave Stories off its list.
       const data = { files: [ready.file] }
