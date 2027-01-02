@@ -108,7 +108,7 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
      if(state.dropped.length)report(current=>[...current,...state.dropped.filter(f=>!current.some(c=>c.id===f.id))])
    }catch{
      if(scope!==refreshScope.current)return
-     list([]);setFriends([]);
+     // Often a phone that has just woken up. Keep who is there: clearing them would redraw the whole genome.
      status('Unable to refresh saved friends. Reload to try again.')
    }
   })
