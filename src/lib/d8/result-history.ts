@@ -1,4 +1,4 @@
-import { editionOf, isEdition, newest } from './edition'
+import { editionOf, isCurrent, isEdition } from './edition'
 
 export type SavedResult = { id: string; date: string; guest: boolean; edition: string | null }
 export type SavedDraft = { revision: number; date: string; edition: string | null }
@@ -28,7 +28,7 @@ export function resultHistory(history: ResultHistory, id: string) {
   if (!selected) return null
   const rows = newestFirst(history.records.filter(row => row.guest === selected.guest))
   const latest = rows[0]
-  const currentEdition = rows.find(row => row.edition === newest)
+  const currentEdition = rows.find(row => isCurrent(row.edition))
   const draft = history.signedIn ? history.accountDraft : history.guestDraft
   return { selected, latest, currentEdition, draft, rows }
 }

@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import ProfileContext from './ProfileContext'
-import { validPresentation, editionOf, hasUpdate, type Carry } from '@/lib/d8/edition'
+import { validPresentation, editionOf, hasUpdate, isCurrent, type Carry } from '@/lib/d8/edition'
 import D8Account from '@/components/D8Account'
 import { resultHistory, savedDate, editionName, type ResultHistory } from '@/lib/d8/result-history'
-import { editions, newest } from '@/lib/d8/editions'
+import { editions } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import { loadEdition } from '@/lib/d8/cases-3'
 import EditCopy from './EditCopy'
@@ -117,7 +117,7 @@ export default function GenomeResults({ sessionId }: { sessionId: string }) {
               <h1>Your belief genome</h1>
               <div className="saved-version">
                 <strong>{editionOf(state.result.edition).label}</strong>
-                {state.result.edition === newest && <span>Current edition</span>}
+                {isCurrent(state.result.edition) && <span>Current edition</span>}
                 <time dateTime={state.result.createdAt}>{savedDate(state.result.createdAt)}</time>
               </div>
             </div>

@@ -1,6 +1,7 @@
 // What the share cards say about one result. The results page and the image routes both read this, so a card never
 // says anything the page does not. Nothing here scores or ranks a match: the order only picks which few come first.
 import { buildGenome } from './genome-model'
+import { questionsForEdition } from '@/lib/d8/survey-questions'
 import { plain } from './reconcile'
 import type { Answers } from '@/lib/d8/bank'
 
@@ -27,7 +28,7 @@ const PRIVATE = ['Ethics and religion', 'Beyond politics']
 type Row = { grade?: string; superseded?: unknown; display?: string; split?: { support?: string[] } }
 
 export function buildStory(result: { answers: Answers; scores: Record<string, unknown>; edition?: string }): Story {
-  const { D, C } = buildGenome(result.answers, result.scores, undefined, result.edition)
+  const { D, C } = buildGenome(result.answers, result.scores, result.edition ? questionsForEdition(result.edition) : undefined, result.edition)
   const rows = Object.values(C.people)[0] as Record<string, Row>
   const index = new Map(D.chars.map((c, i) => [c.id, i]))
   const held = Object.keys(rows).filter(id => C.names[id] && rows[id]?.superseded !== true)

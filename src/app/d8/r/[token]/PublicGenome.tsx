@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {loadEdition} from '@/lib/d8/cases-3'
+import {questionsForEdition} from '@/lib/d8/survey-questions'
 import {buildGenome} from '../../genome-model'
 import {mount} from '../../genome-view'
 import '../../genome.css'
@@ -20,7 +21,7 @@ export default function PublicGenome({token}:{token:string}){
       const {edition,answers,scores}=await r.json()
       await loadEdition(edition,'results')
       if(stop.signal.aborted||!host.current)return
-      const {D,C}=buildGenome(answers,scores,undefined,edition)
+      const {D,C}=buildGenome(answers,scores,edition?questionsForEdition(edition):undefined,edition)
       // Notes written for the person who answered stay on their own page.
       for(const person of D.people)delete person.applications
       unmount=mount(host.current,D,C)
