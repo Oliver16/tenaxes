@@ -437,9 +437,26 @@
 @media(max-width:700px){.d8g .mtiles.seven{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .d8g .pcard[open] .why.once{display:none}
 .d8g .pbody .qa{margin:8px 0 0;padding-left:12px;border-left:2px solid #e4e1ee}
-.d8g .tp{font-weight:400;display:grid;gap:2px;margin-top:5px;font-size:13px;line-height:1.4;color:#443e56}
-.d8g .tp b{font-size:13px;color:#17171c}
-.d8g .tp b::before{content:'\2192\00a0'}
+.d8g .tg{font-weight:400;font-size:13.5px;line-height:1.4;color:#443e56;margin-top:3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.d8g .tv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:7px;min-width:0}
+.d8g .tv i{font-style:normal;font-size:12.5px;font-weight:600;line-height:1.3;padding:3px 10px;border-radius:20px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#f1eeff;color:#2b1f7a}
+.d8g .tv i:last-child{background:#fdeee4;color:#8a3a05}
+.d8g .tv em{font-style:normal;font-size:12px;color:#6d6982}
+.d8g .tt small.tm{margin-top:5px}
+.d8g .trow[open]>summary .tg,.d8g .trow[open]>summary .tv,.d8g .trow[open]>summary .tm{display:none}
+.d8g .pair>.chip{margin:0}
+.d8g .gap{font-size:15.5px;line-height:1.4;font-weight:500;color:#17171c;margin-top:8px;max-width:66ch}
+.d8g .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;margin-top:10px}
+.d8g .sd{display:grid;gap:6px;align-content:start;border:1px solid #c9c0f5;border-radius:12px;padding:12px 14px;background:#f1eeff;min-width:0}
+.d8g .sd1{background:#fdeee4;border-color:#f3c5a3}
+.d8g .sdl{font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#2b1f7a}
+.d8g .sa{font-size:17px;line-height:1.25;font-weight:650;color:#2b1f7a;overflow-wrap:anywhere}
+.d8g .sd1 .sdl,.d8g .sd1 .sa{color:#8a3a05}
+.d8g .sq{font-size:13.5px;line-height:1.45;color:#443e56}
+.d8g .but{align-self:center;font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#59556c}
+@media(max-width:560px){.d8g .vs{grid-template-columns:minmax(0,1fr);gap:5px}
+.d8g .but{justify-self:center}
+.d8g .gap{font-size:15px}}
 .d8g .ppair{display:grid;grid-template-columns:subgrid;grid-column:span 2;gap:inherit;align-items:start}
 .d8g .ppair:has(.pcard[open]){grid-column:1/-1}
 .d8g .ppair>.pcard:not([open]){height:calc(100% - 12px);box-sizing:border-box}
