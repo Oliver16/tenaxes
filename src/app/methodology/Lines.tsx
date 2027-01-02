@@ -5,7 +5,7 @@ const how = { alone: ' and no other box', empty: ', left empty' }
 export function Lines({ lines }: { lines: ShownLine[] }) {
   return (
     <ul className="lines">{lines.map((line, i) => <li key={i}>{line.map((t, n) => (
-      <p key={n}>{n > 0 && <i>and also </i>}{t.text} <b>{t.but && 'Any answer except '}{t.choices.map((c, k) => (k ? ' or ' : '') + '“' + c.label.replace(/\.$/, '') + '”' + (c.how ? how[c.how] : '')).join('')}</b></p>
+      <p key={n}>{n > 0 && <i>and also </i>}{t.text} <b>{t.but && 'Any answer except '}{t.choices.map((c, k) => (k ? ' or ' : '') + '“' + c.label.replace(/\.$/, '') + '”' + (c.how ? how[c.how] : '')).join('')}{t.but && ', or no answer'}</b></p>
     ))}</li>)}</ul>
   )
 }
