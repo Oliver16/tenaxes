@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {buildStory,cardsFor,defaultPicks,pickMatches,MAX_PICKS} from './story.ts'
 import {readingsFor} from './readings.ts'
 import {buildGenome} from './genome-model.ts'
+import {questionsForEdition} from '../../lib/d8/survey-questions.ts'
 import {catalogFor} from '../../lib/d8/catalogs.ts'
 
 const example=JSON.parse(fs.readFileSync(new URL('../sample/example-cases-3.json',import.meta.url)))
@@ -60,6 +61,13 @@ test('a card with nothing on it is not offered, and "no label fits" needs a real
   assert.deepEqual(cardsFor({...none,compared:false},0),['genome'])
   const blank=buildStory({answers:{},scores:{},edition:'cases-3'})
   assert.deepEqual(cardsFor(blank,0),['genome'])
+})
+test('a card quotes the questions of the edition that was answered',()=>{
+  const bank=questionsForEdition('cases-1'), plain=text=>text.replaceAll('**','').replace(/\s+/g,' ').trim()
+  const {D}=buildGenome(older.answers,older.scores,bank,'cases-1'), made=buildStory({...older,edition:'cases-1'})
+  const own=new Set(D.rv['01'].flatMap(t=>[plain(t.left.question),plain(t.right.question)]))
+  assert(made.tensions.length>0)
+  for(const t of made.tensions)for(const s of [t.left,t.right])assert(own.has(s.question),s.question)
 })
 test('a result from an earlier edition still has a story',()=>{
   const earlier=buildStory(older)

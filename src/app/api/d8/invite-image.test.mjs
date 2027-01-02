@@ -1,7 +1,7 @@
 import {mock,test} from 'node:test'
 import assert from 'node:assert/strict'
 
-mock.module(new URL('../../../lib/d8/invites.ts',import.meta.url),{namedExports:{readInvite:async token=>token==='live'?{}:null,readLabels:()=>[]}})
+mock.module(new URL('../../../lib/d8/invites.ts',import.meta.url),{namedExports:{readInvite:async token=>token==='live'?{}:null,previewLabels:async()=>[]}})
 mock.module(new URL('../../../lib/d8/card.tsx',import.meta.url),{namedExports:{renderGenome:()=>new Response('png',{headers:{
  'Content-Type':'image/png',
  'cache-control':'public, immutable, no-transform, max-age=31536000',

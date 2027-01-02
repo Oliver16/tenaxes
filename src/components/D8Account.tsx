@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 
 import { editionName, newestFirst, savedDate, type ResultHistory as History } from '@/lib/d8/result-history'
-import { newest } from '@/lib/d8/editions'
+import { isCurrent } from '@/lib/d8/edition'
 
 type DraftScope = 'account' | 'guest'
 type Target = { type: 'result', id: string } | { type: 'draft', scope: DraftScope, revision: number }
@@ -224,7 +224,7 @@ export default function D8Account({ onHistory, children, sessionId, compact = fa
             <span className="block text-sm text-slate-600">
               {record.guest ? 'Guest' : 'Account'}
               {ordered.find(row => row.guest === record.guest)?.id === record.id && ' · Latest result'}
-              {record.edition === newest && ' · Current edition'}
+              {isCurrent(record.edition) && ' · Current edition'}
             </span>
           </Link>
           {record.guest && data.signedIn && (

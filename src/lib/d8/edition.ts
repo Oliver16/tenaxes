@@ -31,6 +31,10 @@ export function hasUpdate(edition?: string, to: EditionKey = newest): boolean {
   const key = editionKey(edition)
   return key !== null && editions[to].updatesFrom.includes(key)
 }
+/** Whether a saved result is in the edition people get now, so there is nothing to update. A stored null is the original edition. */
+export function isCurrent(edition?: string | null): boolean {
+  return editionKey(edition ?? undefined) !== null && !hasUpdate(edition ?? undefined)
+}
 
 export type Interactions = Record<string, 'same-answer' | 'edit-first' | 'same-for-all'>
 export type Presentation = { orderIndex?: number; interactions?: Interactions; carried?: Carry; closed?: Closed }

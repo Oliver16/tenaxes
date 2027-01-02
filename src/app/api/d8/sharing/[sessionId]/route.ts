@@ -1,4 +1,5 @@
 import {manageInvite,postLink,type InviteAction} from '@/lib/d8/invites'
+import {isLinkKind} from '@/lib/d8/link-model'
 import {reply,failure} from '@/lib/d8/server'
 export const dynamic='force-dynamic'
 type Context={params:{sessionId:string}}
@@ -15,11 +16,11 @@ async function post(req:Request,{params}:Context){
   if(req.headers.get('origin')!==new URL(req.url).origin)return failure('Confirmation required',403)
   try{
     const body=await req.json().catch(()=>null)
-    if(!Array.isArray(body?.picks))return failure('Invalid matches',400)
-    const result=await postLink(params.sessionId,body.picks,body.confirmed===true)
+    if(!Array.isArray(body?.picks)||body.confirmed===true&&!isLinkKind(body.kind))return failure('Invalid request',400)
+    const result=await postLink(params.sessionId,body.picks,body.confirmed===true,body.kind)
     if(!result)return failure('Unavailable',404)
     if('confirm' in result)return reply({confirm:true},409)
-    return 'replace' in result?failure('Your current link can’t be shown again. Replace it under “Comparison link”, then post.',409):reply(result)
+    return 'full' in result?failure('You have 20 links to this result. Revoke one first.',409):reply(result)
   }catch{return failure('Try again later',503)}
 }
 export function POST(req:Request,c:Context){if(req.headers.get('x-d8-consent')==='post')return post(req,c)
