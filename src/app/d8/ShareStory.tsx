@@ -64,6 +64,19 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
     a.href = url; a.download = file.name
     document.body.append(a); a.click(); a.remove()
   }
+  async function saveWide() {
+    setBusy(true)
+    try {
+      const r = await fetch('/api/d8/card/' + encodeURIComponent(id) + '/wide', { method: 'POST', cache: 'no-store', referrerPolicy: 'strict-origin',
+        headers: { 'content-type': 'application/json' }, body: JSON.stringify({ card: 'genome', picks }) })
+      if (!r.ok) throw Error()
+      const file = new File([await r.blob()], 'Polyaxis-wide.png', { type: 'image/png' }), url = URL.createObjectURL(file)
+      save(file, url)
+      setTimeout(() => URL.revokeObjectURL(url), 10000)
+      setMessage('')
+    } catch { setMessage('Could not draw the wide image. Try again.') }
+    finally { setBusy(false) }
+  }
   async function instagram() {
     if (!ready) return
     // The file alone. With a title or text beside it, Instagram can leave Stories off its list.
@@ -76,15 +89,18 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
     setMessage('Image saved. Add it to your story or a post in the Instagram app.')
   }
   async function post(to: 'facebook' | 'x') {
-    if (!live && asking !== to) { setAsking(to); setMessage(''); return }
+    const confirmed = asking === to
+    if (!live && !confirmed) { setAsking(to); setMessage(''); return }
     // Opened straight from the tap, so it isn't blocked as a pop-up, and pointed at the post once the link is ready.
     const page = window.open('', '_blank')
     if (page) page.opener = null
     setBusy(true)
     try {
       const r = await fetch('/api/d8/sharing/' + encodeURIComponent(id), { method: 'POST', referrerPolicy: 'strict-origin', mode: 'same-origin', redirect: 'error',
-        headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks }) })
+        headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed }) })
       const data = await r.json().catch(() => null)
+      // The link this page knew about is gone, so ask before making another.
+      if (data?.confirm) { page?.close(); setAsking(to); setMessage(''); return }
       if (!r.ok) throw Error(data?.error || '')
       onPosted(data)
       const url = encodeURIComponent(location.origin + data.path)
@@ -126,6 +142,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
         <button type="button" className="d8g-pillbtn" disabled={busy} aria-expanded={live ? undefined : asking === 'x'} onClick={() => void post('x')}>X</button>
       </>}
       <button type="button" className="d8g-pillbtn" disabled={!ready} onClick={() => ready && save(ready.file, ready.url)}>Save image</button>
+      <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void saveWide()}>Save wide image</button>
     </div>
     {asking && <div className="d8g-ask">
       <p className="note">Facebook and X posts carry a link, and its preview shows your genome and the matches you chose. Anyone who opens the link can view all your positions for 30 days. You can revoke it here.</p>

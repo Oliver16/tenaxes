@@ -16,8 +16,9 @@ async function post(req:Request,{params}:Context){
   try{
     const body=await req.json().catch(()=>null)
     if(!Array.isArray(body?.picks))return failure('Invalid matches',400)
-    const result=await postLink(params.sessionId,body.picks)
+    const result=await postLink(params.sessionId,body.picks,body.confirmed===true)
     if(!result)return failure('Unavailable',404)
+    if('confirm' in result)return reply({confirm:true},409)
     return 'replace' in result?failure('Your current link can’t be shown again. Replace it under “Comparison link”, then post.',409):reply(result)
   }catch{return failure('Try again later',503)}
 }

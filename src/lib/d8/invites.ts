@@ -83,11 +83,13 @@ export async function manageInvite(id:string,action:InviteAction){
 }
 
 /** The link behind a Facebook or X post: the live comparison link, or a new one, with the chosen matches added. */
-export async function postLink(id:string,picks:unknown){
+export async function postLink(id:string,picks:unknown,confirmed:boolean){
   const status=await manageInvite(id,'status')
   if(!status)return null
   // An old link that cannot be shown again is never replaced without asking, because friends may be using it.
   if(status.expiresAt&&!('recoverable' in status&&status.recoverable))return {replace:true as const}
+  // The page may still show a link that has since expired or been revoked. A new one is public, so it is always asked for.
+  if(!status.expiresAt&&!confirmed)return {confirm:true as const}
   const link=await manageInvite(id,status.expiresAt?'recover':'create')
   const row=await fetchResult(id)
   if(!link||!('token' in link)||!link.token||!row)return null

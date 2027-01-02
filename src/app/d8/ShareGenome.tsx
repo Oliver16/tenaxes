@@ -221,7 +221,7 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
     {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
     <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
       {open&&<ShareStory id={id} result={result} links={enabled} live={!!expires&&(recoverable||!!url)} onPosted={posted}/>}
-      <p className="note my-3">Cards and links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question. For a chat or an article, <a className="underline" download="Polyaxis-wide.png" href={'/api/d8/card/'+encodeURIComponent(id)+'/wide'}>save the wide card</a>.</p>
+      <p className="note my-3">Cards and links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
       {enabled&&<>
         <h2>Comparison link</h2>
         <p className="note my-3">Anyone with a link can view your positions for 30 days. Direct comparisons require the same survey edition. Your matches stay private unless you choose to show them on a card or post. Follow-ups and cases stay private unless a tension card shows one. People and social platforms may keep copies after the link expires or is revoked.</p>
