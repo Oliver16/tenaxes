@@ -444,6 +444,21 @@
 .d8g .tv em{font-style:normal;font-size:12px;color:#6d6982}
 .d8g .tt small.tm{margin-top:5px}
 .d8g .trow[open]>summary .tg,.d8g .trow[open]>summary .tv,.d8g .trow[open]>summary .tm{display:none}
+.d8g .kin{margin-top:16px;padding:16px 18px;border-radius:12px;background:#f8f7fb;max-width:860px}
+.d8g .kin>.k{display:block}
+.d8g .kw{display:block;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.01em;color:#17171c;margin-top:2px}
+.d8g .kin p{font-size:14px;line-height:1.45;color:#443e56;margin-top:8px}
+.d8g .kin p b{color:#17171c}
+.d8g .kbar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin-top:12px}
+.d8g .kbar i{display:block;min-width:3px}
+.d8g .kin .how{margin-top:8px}
+.d8g .kin .how>summary{color:#573be4;font-weight:600;cursor:pointer}
+.d8g .kd{margin-top:12px;padding-top:12px;border-top:1px dashed #19143122}
+.d8g .kd>b{display:block;font-size:15px;margin-top:2px}
+.d8g .kd .vs{margin-top:8px}
+.d8g .kd .sa{font-size:15.5px}
+@media(max-width:560px){.d8g .kw{font-size:26px}
+.d8g .kin{padding:14px}}
 .d8g .pair>.chip{margin:0}
 .d8g .gap{font-size:15.5px;line-height:1.4;font-weight:500;color:#17171c;margin-top:8px;max-width:66ch}
 .d8g .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;margin-top:10px}
