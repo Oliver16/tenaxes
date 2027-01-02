@@ -1,9 +1,9 @@
 'use client'
-import {useEffect,useState} from 'react'
+import {useEffect,useState,type Dispatch,type SetStateAction} from 'react'
 import {lengths,showCode,type ShareLink} from '@/lib/d8/link-model'
 import {day,last,linksRequest} from './ShareLinks'
 
-type Props={id:string;links:ShareLink[];setLinks:(links:ShareLink[])=>void}
+type Props={id:string;links:ShareLink[];setLinks:Dispatch<SetStateAction<ShareLink[]>>}
 /** The code a friend pastes to lay these positions beside their own. */
 export function ShareCode({id,links,setLinks}:Props){
   const mine=links.find(x=>x.code)
@@ -19,7 +19,7 @@ export function ShareCode({id,links,setLinks}:Props){
   }
   const create=()=>run(async()=>{
     const {link}=await linksRequest<{link:ShareLink}>(id,'POST',{kind:'compare'})
-    setLinks([link,...links.filter(x=>x.id!==link.id)])
+    setLinks(now=>[link,...now.filter(x=>x.id!==link.id)])
     return ''
   })
   const copy=(code:string)=>run(async()=>{
@@ -29,14 +29,14 @@ export function ShareCode({id,links,setLinks}:Props){
   const send=(code:string)=>navigator.share({text:'Compare our political genomes on '+location.host+'. My code is '+showCode(code)+'. Paste it under “Share or compare” on your results.'}).catch(()=>{})
   const end=(link:ShareLink,value:string)=>run(async()=>{
     const {expiresAt}=await linksRequest<{expiresAt:string|null}>(id,'PATCH',{id:link.id,days:value==='never'?null:Number(value)})
-    setLinks(links.map(x=>x.id===link.id?{...x,expiresAt}:x))
+    setLinks(now=>now.map(x=>x.code?{...x,expiresAt}:x))
     return expiresAt?'Your code now ends '+day(expiresAt)+'.':'Your code now has no end date.'
   })
   const revoke=(link:ShareLink)=>{
     if(!window.confirm('Turn off this code? Friends who saved it will no longer see your positions.'))return
     void run(async()=>{
       await linksRequest(id,'DELETE',{id:link.id})
-      setLinks(links.filter(x=>x.id!==link.id))
+      setLinks(now=>now.filter(x=>!x.code))
       return 'Code turned off. You can get a new one.'
     })
   }
