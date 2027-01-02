@@ -1,9 +1,10 @@
 import {mock,test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
+import {memoryDb} from './memory-db.mjs'
 let row,owner=true
 const db={
- from(t){assert.equal(t,'d8_genome_invites');return this},
+ from(t){if(t==='d8_share_links')return memoryDb({}).from(t);assert.equal(t,'d8_genome_invites');return this},
  upsert(r){row=r;return {}},
  select(){this.match=true;this.remove=false;return this},
  delete(){this.remove=true;return this},

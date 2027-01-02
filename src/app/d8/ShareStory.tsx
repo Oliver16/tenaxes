@@ -1,17 +1,18 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Answers } from '@/lib/d8/bank'
+import { KindChoice } from './ShareLinks'
+import type { LinkKind, ShareLink } from '@/lib/d8/link-model'
 import { buildStory, cardsFor, defaultPicks, MAX_PICKS, pickMatches, type StoryCard } from './story'
 
 const names: Record<StoryCard, string> = { genome: 'Genome', matches: 'Matches', tension: 'Tension', chromosome: 'Chromosome' }
 type Drawn = { url: string; file: File; key: string }
-export type Posted = { token: string; expiresAt: string; path: string }
 type Props = {
   id: string
   result: { answers: Answers; scores: Record<string, unknown>; edition?: string }
-  /** Whether links can be made here at all, and whether one is already live. */
+  /** Whether links can be made here at all, and whether one already stands behind this person's posts. */
   links: boolean; live: boolean
-  onPosted: (link: Posted) => void
+  onPosted: (link: ShareLink) => void
 }
 
 /** The share cards, with the matches they name, and one button for each place to put them. */
@@ -23,6 +24,7 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
   const [drawn, setDrawn] = useState<Partial<Record<StoryCard, Drawn>>>({})
   const [failed, setFailed] = useState<string[]>([])
   const [asking, setAsking] = useState<'facebook' | 'x' | null>(null)
+  const [kind, setKind] = useState<LinkKind>('results')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const cards = useMemo(() => cardsFor(story, picks.length), [story, picks])
@@ -97,19 +99,19 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
     setBusy(true)
     try {
       const r = await fetch('/api/d8/sharing/' + encodeURIComponent(id), { method: 'POST', referrerPolicy: 'strict-origin', mode: 'same-origin', redirect: 'error',
-        headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed }) })
+        headers: { 'content-type': 'application/json', 'x-d8-consent': 'post' }, body: JSON.stringify({ picks, confirmed, kind }) })
       const data = await r.json().catch(() => null)
       // The link this page knew about is gone, so ask before making another.
       if (data?.confirm) { page?.close(); setAsking(to); setMessage(''); return }
       if (!r.ok) throw Error(data?.error || '')
-      onPosted(data)
+      onPosted(data.link)
       const url = encodeURIComponent(location.origin + data.path)
       const text = (chosen.length ? 'My political genome. Some of my matches: ' + chosen.slice(0, 3).map(m => m.name).join(', ') + '. ' : 'My political genome. ') + 'Where do we agree?'
       const href = to === 'x' ? 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + url : 'https://www.facebook.com/sharer/sharer.php?u=' + url
       if (page) page.location.replace(href)
       else location.assign(href)
       setAsking(null)
-      setMessage('Your post’s link works until ' + new Date(data.expiresAt).toLocaleDateString() + '. Revoking it stops new visits.')
+      setMessage('Your post’s link is listed under Links. You can set an end date or revoke it there.')
     } catch (error) {
       page?.close()
       setMessage(error instanceof Error && error.message ? error.message : 'Could not prepare the post. Try again.')
@@ -145,7 +147,8 @@ export function ShareStory({ id, result, links, live, onPosted }: Props) {
       <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void saveWide()}>Save wide image</button>
     </div>
     {asking && <div className="d8g-ask">
-      <p className="note">Facebook and X posts carry a link, and its preview shows your genome and the matches you chose. Anyone who opens the link can view all your positions for 30 days. You can revoke it here.</p>
+      <p className="note">Your post will carry a link. Its preview shows your genome and the matches you chose. Later posts use the same link, and you can revoke it at any time.</p>
+      <KindChoice name="post-kind" value={kind} onChange={setKind}/>
       <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => void post(asking)}>Create link and open {asking === 'x' ? 'X' : 'Facebook'}</button>{' '}
       <button type="button" className="d8g-pillbtn" disabled={busy} onClick={() => setAsking(null)}>Cancel</button>
     </div>}

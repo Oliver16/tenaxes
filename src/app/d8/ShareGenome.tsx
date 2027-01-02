@@ -4,7 +4,9 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import {comparisonVersion,loadVersion} from './genome-model'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
-import {ShareStory,type Posted} from './ShareStory'
+import {ShareStory} from './ShareStory'
+import {ShareLinks,linksRequest} from './ShareLinks'
+import type {ShareLink} from '@/lib/d8/link-model'
 import type {Answers} from '@/lib/d8/bank'
 import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
 
@@ -27,7 +29,7 @@ export function Accept({token}:{token:string}){
   return <div className="flex flex-wrap gap-3">
     {own&&<button className={button} onClick={()=>go('/d8/results/'+own)}>Compare with my latest result</button>}
     <button className={button} onClick={()=>go('/d8/survey')}>Take the test and compare</button>
-    <p className="w-full">Already have a result? You can also paste this link under “Compare with a friend” on your results page.</p>
+    <p className="w-full">Already have a result? You can also paste this link under “Saved friends” on your results page.</p>
     {problem&&<p role="alert">Your browser blocked storage. Copy this link and paste it into your results page.</p>}
   </div>
 }
@@ -58,9 +60,7 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
  const [code,codeInput]=useState('')
  const [pendingToken,setPendingToken]=useState('')
  const [label,labelInput]=useState('')
- const [url,setUrl]=useState('')
- const [expires,setExpires]=useState('')
- const [recoverable,setRecoverable]=useState(false)
+ const [links,setLinks]=useState<ShareLink[]>([])
  const [enabled,setEnabled]=useState(false)
  const [busy,setBusy]=useState(false)
  const [message,status]=useState('')
@@ -69,7 +69,6 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
  const appliedPending=useRef('')
  const pendingTimer=useRef<ReturnType<typeof setTimeout>>()
  const refreshScope=useRef({pending:Promise.resolve()})
- const base='/api/d8/sharing/'+encodeURIComponent(id)
  const syncPending=useCallback(function sync(){
    clearTimeout(pendingTimer.current)
    try{
@@ -117,16 +116,13 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
  },[setFriends])
  useEffect(()=>{
    if(loading)return
-   setFriends([]);list([]);setBrowserFriends([]);account(null);report([]);status('');setEnabled(false);setUrl('');setExpires('');setRecoverable(false);setBusy(false)
-   const ctrl=new AbortController()
+   setFriends([]);list([]);setBrowserFriends([]);account(null);report([]);status('');setEnabled(false);setLinks([]);setBusy(false)
+   let gone=false
    try{localStorage.setItem(lastResult,id)}catch{}
    syncPending()
    void refresh()
-   fetch(base,{cache:'no-store',signal:ctrl.signal}).then(async r=>{
-     if(!r.ok)return
-     const data=await r.json()
-     if(ctrl.signal.aborted)return
-     setEnabled(true);setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true)
+   linksRequest<{links:ShareLink[]}>(id,'GET').then(({links})=>{
+     if(!gone){setEnabled(true);setLinks(links)}
    }).catch(()=>{})
    const resume=()=>{if(!document.hidden){syncPending();void refresh()}}
    const sync=(event:StorageEvent)=>{
@@ -135,8 +131,8 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
    }
    window.addEventListener('pageshow',resume);window.addEventListener('storage',sync)
    document.addEventListener('visibilitychange',resume)
-   return ()=>{ctrl.abort();clearTimeout(pendingTimer.current);refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
- },[id,base,refresh,syncPending,user?.id,loading,setFriends])
+   return ()=>{gone=true;clearTimeout(pendingTimer.current);refreshScope.current={pending:Promise.resolve()};window.removeEventListener('pageshow',resume);window.removeEventListener('storage',sync);document.removeEventListener('visibilitychange',resume)}
+ },[id,refresh,syncPending,user?.id,loading,setFriends])
  async function update(remove?:string){
    if(signedIn===null)return
    const token=parseInvite(code,location.origin)
@@ -181,59 +177,15 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
      if(scope===refreshScope.current)status(error instanceof Error&&error.message?error.message:'Could not move this friend. Try again.')
    }finally{if(scope===refreshScope.current)setBusy(false)}
  }
-  async function change(action:'create'|'recover'|'revoke'){
-    if(action==='create'&&expires&&!window.confirm('Replace your comparison link? Everyone with the old link will lose access.'))return
-    const scope=refreshScope.current
-    setBusy(true)
-    try{
-      const r=await fetch(base,{referrerPolicy:'strict-origin',mode:'same-origin',redirect:'error',method:action==='revoke'?'DELETE':'POST',headers:{'x-d8-consent':action}})
-      if(scope!==refreshScope.current)return
-      if(action==='recover'&&r.status===404){
-        const current=await fetch(base,{cache:'no-store'})
-        if(!current.ok)throw Error()
-        const data=await current.json()
-        if(scope!==refreshScope.current)return
-        setExpires(data.expiresAt||'');setRecoverable(data.recoverable===true)
-        status('Could not recover this link. Check the current link options.')
-        return
-      }
-      if(!r.ok)throw Error()
-      const data=await r.json()
-      if(scope!==refreshScope.current)return
-      setExpires(data.expiresAt||'');setUrl(data.token?location.origin+'/d8/g/'+data.token:'')
-      status(action==='recover'?'Your existing link is ready to copy.':action==='create'?'Link created. Anyone with the link can compare.':'Link revoked. Previously saved copies can still exist.')
-    }catch{if(scope===refreshScope.current)status('Could not update the comparison link. Try again.')}
-    finally{if(scope===refreshScope.current)setBusy(false)}
-  }
-  const posted=useCallback((link:Posted)=>{
-    setExpires(link.expiresAt);setRecoverable(true);setUrl(location.origin+'/d8/g/'+link.token)
-  },[])
-  async function send(native:boolean){
-    try{
-      if(native&&navigator.share)await navigator.share({title:'Polyaxis',text:'Where do our political genomes overlap?',url})
-      else{await navigator.clipboard.writeText(url);status('Link copied.')}
-    }catch{status('You can copy the link below.')}
-  }
   return <>
     {friends.some(f=>f.snapshot.version!==comparisonVersion(edition)) && <div className="d8g-dropped" role="status">
       Some saved friends have a different or unknown survey edition. Compare results from the same edition by updating both surveys and sharing the new links.
     </div>}
     {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s comparison link is no longer available. Ask them for a new link.</p>)}</div>}
     <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
-      {open&&<ShareStory id={id} result={result} links={enabled} live={!!expires&&(recoverable||!!url)} onPosted={posted}/>}
-      <p className="note my-3">Cards and links show your political positions, including named choices. Nearly every displayed position can reveal your exact answer to an individual survey question.</p>
+      {open&&<ShareStory id={id} result={result} links={enabled} live={links.some(x=>x.posts)} onPosted={link=>setLinks(links.some(x=>x.id===link.id)?links:[link,...links])}/>}
       {enabled&&<>
-        <h2>Comparison link</h2>
-        <p className="note my-3">Anyone with a link can view your positions for 30 days. Direct comparisons require the same survey edition. Your matches stay private unless you choose to show them on a card or post. Follow-ups and cases stay private unless a tension card shows one. People and social platforms may keep copies after the link expires or is revoked.</p>
-        <div className="flex gap-2 flex-wrap">
-          {expires&&recoverable&&!url&&<button className={button} disabled={busy} onClick={()=>change('recover')}>Show existing link</button>}
-          <button className={button} disabled={busy} onClick={()=>change('create')}>{expires?'Replace existing link':'Create comparison link'}</button>
-          {expires&&<button className={button} disabled={busy} onClick={()=>change('revoke')}>Revoke link</button>}
-          {url&&<><button className={button} onClick={()=>send(true)}>Invite friends</button><button className={button} onClick={()=>send(false)}>Copy link</button></>}
-        </div>
-        {expires&&!url&&!recoverable&&<p className="note mt-2">This link cannot be recovered. Replacing it gives you a new link and disables the old one.</p>}
-        {expires&&<p className="note mt-2">Expires {new Date(expires).toLocaleDateString()}</p>}
-        {url&&<input className="w-full p-2 border rounded mt-2" aria-label="Comparison link" readOnly value={url} onFocus={e=>e.target.select()}/>}
+        <ShareLinks id={id} links={links} setLinks={setLinks}/>
       </>}
       {signedIn!==null&&<>
         <h2>Saved friends</h2>

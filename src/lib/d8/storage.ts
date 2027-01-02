@@ -25,6 +25,11 @@ function unpack(row: { answers: Answers }) {
   return { answers: answers as Answers, ...(__closed ? { closed: __closed as Closed } : {}), carried: __carried as Carry | undefined, edition: __wording as string | undefined,
     orderIndex: __order as number | undefined, interactions: __actions as Interactions | undefined }
 }
+/** The answers and edition of a stored row, for a link its owner made. Order, actions and carried marks stay behind. */
+export function openStored(row: { answers: Answers }) {
+  const { answers, edition } = unpack(row)
+  return { answers, edition }
+}
 export type StoredResult = Presentation & {
   edition?: string
   sessionId: string

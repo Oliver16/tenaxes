@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto'
 import {supabaseAdmin as db} from '@/lib/supabase-admin'
 import {failure,reply} from '@/lib/d8/server'
 import {claimStorage,fetchResult} from '@/lib/d8/storage'
-import {sharing} from '@/lib/d8/invites'
+import {sharing,positionsBehind,sessionBehind} from '@/lib/d8/links'
 import {parseInvite,unpack} from '@/lib/d8/genome'
 import {privateResultId} from '@/lib/results/access-policy'
 export const dynamic='force-dynamic'
@@ -20,6 +20,7 @@ async function resolve(rows:Row[]){
       const valid=unpack(row.snapshot,row.d8_results)
       if(valid)live.set(row.token_hash,valid)
     }
+    for(const [key,positions] of await positionsBehind(rows.slice(i,i+40).map(x=>x.token_hash)))live.set(key,positions)
   }
   const friends=rows.flatMap(({id,label,token_hash})=>live.has(token_hash)?[{id,label,snapshot:live.get(token_hash)}]:[])
   const stale=rows.filter(r=>!live.has(r.token_hash)).map(({id,label})=>({id,label}))
@@ -85,8 +86,9 @@ async function write(req:Request,remove:boolean){
   const {data:invite,error}=await db.from('d8_genome_invites').select('session_id,snapshot')
     .eq('token_hash',row.token_hash).gt('expires_at',new Date().toISOString()).maybeSingle()
   if(error)throw error
-  if(!invite||!unpack(invite.snapshot))return failure('This comparison link is no longer available. Ask your friend for a new link.',404)
-  if(await fetchResult(invite.session_id))return failure('This is your own comparison link.',409)
+  const source=invite?unpack(invite.snapshot)&&invite.session_id:await sessionBehind(row.token_hash)
+  if(!source)return failure('This comparison link is no longer available. Ask your friend for a new link.',404)
+  if(await fetchResult(source))return failure('This is your own comparison link.',409)
   if(user){
    const {error}=await db.from('d8_friends').insert({...row,user_id:user})
    if(error?.code==='23505')return body.transferTo===user?reply({ok:true,alreadySaved:true}):failure('This friend is already saved.',409)

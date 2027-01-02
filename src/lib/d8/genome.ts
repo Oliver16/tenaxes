@@ -37,7 +37,7 @@ export function parseInvite(input:string,origin:string){
   if(tokenPattern.test(s))return s
   try{
     const url=new URL(s,origin)
-    const match=/^\/d8\/g\/([a-f0-9]{64})\/?$/.exec(url.pathname)
+    const match=/^\/d8\/[gr]\/([a-f0-9]{64})\/?$/.exec(url.pathname)
     return url.origin===origin&&match?match[1]:null
   }catch{return null}
 }

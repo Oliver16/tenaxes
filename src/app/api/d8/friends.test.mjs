@@ -1,10 +1,12 @@
 import {mock,test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash,randomUUID} from 'node:crypto'
+import {memoryDb} from './memory-db.mjs'
 import {snapshot} from '../../../lib/d8/genome.ts'
 let account=null,ownedResult=null
 const friends=[],invites=[]
 const db={from(name){
+ if(name==='d8_share_links')return memoryDb({}).from(name)
  const list=name==='d8_friends'?friends:invites
  let tests=[],action='read',columns
  return {
