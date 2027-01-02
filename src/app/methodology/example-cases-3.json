@@ -1,0 +1,330 @@
+{
+ "profile": "ECON.09",
+ "grade": "full",
+ "beliefs": [
+  {
+   "id": "ECON.09.870",
+   "role": "irreducible",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "EC-01/Common/1/Detail"
+   ]
+  },
+  {
+   "id": "ECON.09.872",
+   "role": "contrary",
+   "weight": 0.5,
+   "value": -1,
+   "slots": [
+    "EC-01/Common/1/Detail"
+   ]
+  },
+  {
+   "id": "ECON.09.873",
+   "role": "contrary",
+   "weight": 1.0,
+   "value": -1,
+   "slots": [
+    "EC-01/Common/1/Detail"
+   ]
+  },
+  {
+   "id": "ECON.09.874",
+   "role": "common",
+   "weight": 0.5,
+   "value": null,
+   "slots": [],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.875",
+   "role": "common",
+   "weight": 0.5,
+   "value": null,
+   "slots": [],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.876",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "EC-04/D07b/main-recipient",
+    "NEW/lending-at-cost"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-04/D07b/main-recipient",
+    "NEW/lending-at-cost"
+   ]
+  },
+  {
+   "id": "ECON.09.877",
+   "role": "irreducible",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "EC-05/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.878",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "EC-05/Common/1",
+    "EC-06/D07b/main-title"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-06/D07b/main-title"
+   ]
+  },
+  {
+   "id": "ECON.09.879",
+   "role": "common",
+   "weight": 1.0,
+   "value": -1,
+   "slots": [
+    "EC-07/Common/1"
+   ],
+   "asked": false,
+   "counted": [
+    "EC-07/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.880",
+   "role": "common",
+   "weight": 0.5,
+   "value": -1,
+   "slots": [
+    "EC-08/Common/1"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-08/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.881",
+   "role": "common",
+   "weight": 1.0,
+   "value": null,
+   "slots": [],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.882",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "CU-09/Repair/Charity",
+    "CU-09/Repair/Family"
+   ],
+   "asked": true,
+   "counted": [
+    "CU-09/Repair/Charity",
+    "CU-09/Repair/Family"
+   ]
+  },
+  {
+   "id": "ECON.09.884",
+   "role": "application",
+   "weight": 0.5,
+   "value": -1,
+   "slots": [
+    "EC-15/D07b/size-breakup"
+   ]
+  },
+  {
+   "id": "ECON.09.885",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "EC-16/Common/2/Preference",
+    "EC-16/Repair/estate-tax"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-16/Common/2/Preference",
+    "EC-16/Repair/estate-tax"
+   ]
+  },
+  {
+   "id": "ECON.09.889",
+   "role": "application",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "EC-22/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.891",
+   "role": "application",
+   "weight": 0.5,
+   "value": -1,
+   "slots": [
+    "EC-25/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.893",
+   "role": "application",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "G1.c/Common/1"
+   ]
+  },
+  {
+   "id": "ECON.09.896",
+   "role": "common",
+   "weight": 0.5,
+   "value": 0,
+   "slots": [
+    "PH-03/Common/2",
+    "PH-03/D07/replacement-path"
+   ],
+   "asked": true,
+   "counted": [
+    "PH-03/Common/2",
+    "PH-03/D07/replacement-path"
+   ]
+  },
+  {
+   "id": "ECON.09.897",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "PH-04/Common/2"
+   ],
+   "asked": true,
+   "counted": [
+    "PH-04/Common/2"
+   ]
+  },
+  {
+   "id": "ECON.09.lighter",
+   "role": "common",
+   "weight": 0.5,
+   "value": 1,
+   "slots": [
+    "NEW/inspection-fee"
+   ],
+   "asked": true,
+   "counted": [
+    "NEW/inspection-fee"
+   ]
+  },
+  {
+   "id": "ECON.09.cashier",
+   "role": "common",
+   "weight": 0.5,
+   "value": null,
+   "slots": [],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.schools",
+   "role": "common",
+   "weight": 1.0,
+   "value": -1,
+   "slots": [
+    "G1.a/Repair/education-delivery"
+   ],
+   "asked": true,
+   "counted": [
+    "G1.a/Repair/education-delivery"
+   ]
+  },
+  {
+   "id": "ECON.09.some-small",
+   "role": "common",
+   "weight": 1.0,
+   "value": -1,
+   "slots": [
+    "EC-25/Common/1"
+   ],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.small-business",
+   "role": "common",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "EC-13/D07g/proprietors"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-13/D07g/proprietors"
+   ]
+  },
+  {
+   "id": "ECON.09.private-and-free",
+   "role": "common",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "EC-07/D07h/needed-for-freedom"
+   ],
+   "asked": true,
+   "counted": [
+    "EC-07/D07h/needed-for-freedom"
+   ]
+  },
+  {
+   "id": "ECON.09.customer-owned",
+   "role": "common",
+   "weight": 1.0,
+   "value": null,
+   "slots": [],
+   "asked": true,
+   "counted": []
+  },
+  {
+   "id": "ECON.09.homes-limit",
+   "role": "common",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "NEW/home-buyers"
+   ],
+   "asked": true,
+   "counted": [
+    "NEW/home-buyers"
+   ]
+  },
+  {
+   "id": "ECON.09.last-store",
+   "role": "common",
+   "weight": 1.0,
+   "value": 1,
+   "slots": [
+    "NEW/last-store"
+   ],
+   "asked": true,
+   "counted": [
+    "NEW/last-store"
+   ]
+  }
+ ],
+ "supported": 7.0,
+ "asked": 19,
+ "settled": 10.0,
+ "favor": 7.25,
+ "beyond": 13
+}
