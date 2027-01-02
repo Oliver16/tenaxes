@@ -45,6 +45,24 @@
 .d8g .d8g-panel p.note:last-child{margin:0}
 .d8g .d8g-panel form input{flex:1 1 200px;min-height:44px;font-size:16px}
 
+/* Story cards, and where to send them */
+.d8g .d8g-story>h2:first-child{margin-top:0}
+.d8g .d8g-cards{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scroll-snap-type:x proximity}
+.d8g .d8g-cards button{font:inherit;font-size:14px;font-weight:600;color:#17171c;background:none;border:0;padding:0;cursor:pointer;flex:0 1 210px;min-width:150px;scroll-snap-align:center}
+.d8g .d8g-shot{display:grid;place-items:center;aspect-ratio:9/16;margin-bottom:8px;overflow:hidden;border-radius:12px;background:#0b1025;color:#a5add0;font-size:13px;font-weight:400;padding:0}
+.d8g .d8g-shot img{display:block;width:100%;height:100%;transition:opacity .15s}
+.d8g .d8g-shot[data-stale] img{opacity:.45}
+.d8g .d8g-cards button[aria-pressed=true] .d8g-shot{box-shadow:0 0 0 2px #fff,0 0 0 4px #573be4}
+.d8g .d8g-cards button[aria-pressed=true]{color:#573be4}
+.d8g .d8g-pillbtn{font:inherit;font-size:14px;font-weight:600;color:#17171c;background:#fff;border:1px solid #18153044;border-radius:40px;padding:0 18px;cursor:pointer}
+.d8g .d8g-pillbtn:hover:not(:disabled){color:#573be4}
+.d8g .d8g-pillbtn:disabled,.d8g .d8g-picks .tfil button:disabled{opacity:.5;cursor:default}
+.d8g .d8g-send{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.d8g .d8g-send .d8g-pillbtn:first-child,.d8g .d8g-ask .d8g-pillbtn:first-of-type{background:#ebe8ff}
+.d8g .d8g-picks .tfil{margin:4px 0 8px}
+.d8g .d8g-ask{margin-top:12px;padding:14px 16px;border-radius:12px;background:#f6f5f2}
+.d8g .d8g-panel .d8g-story>p[role=status]:not(:empty){margin-top:12px}
+
 @media(max-width:700px){
 .d8g .wrap.d8g-head,.d8g .wrap.d8g-state{padding-top:20px}
 .d8g .d8g-title{gap:12px}
