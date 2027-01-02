@@ -8,17 +8,15 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 
-type Draft = { revision: number, date: string }
+import { editionName, newestFirst, savedDate, type ResultHistory as History } from '@/lib/d8/result-history'
+import { newest } from '@/lib/d8/editions'
+
 type DraftScope = 'account' | 'guest'
 type Target = { type: 'result', id: string } | { type: 'draft', scope: DraftScope, revision: number }
-type History = {
-  signedIn: boolean
-  records: { id: string, date: string, guest: boolean }[]
-  guestDraft: Draft | null
-  accountDraft: Draft | null
-}
 
-export default function D8Account({ children, sessionId, compact = false, initialNotice = '', findSaved = false }: {
+
+export default function D8Account({ onHistory, children, sessionId, compact = false, initialNotice = '', findSaved = false }: {
+  onHistory?: (history: History | null) => void
   children?: React.ReactNode
   sessionId?: string
   compact?: boolean
@@ -45,6 +43,11 @@ export default function D8Account({ children, sessionId, compact = false, initia
       if (!response.ok) throw new Error('History unavailable')
       const result: History = await response.json()
       if (!controller.signal.aborted) {
+        if (result.signedIn !== Boolean(userId)) {
+          setData(null)
+          setNotice('Your sign-in changed. Reload the page to check your saved results.')
+          return
+        }
         if (looking.current && result.signedIn) {
           looking.current = false
           if (!result.accountDraft && !result.guestDraft) { router.replace('/d8/history'); return }
@@ -61,6 +64,18 @@ export default function D8Account({ children, sessionId, compact = false, initia
     })
     return () => controller.abort()
   }, [reload, sessionId, userId, loading, router])
+
+  useEffect(() => {
+    if (!loading && loadedFor === userId && data?.signedIn === Boolean(userId)) onHistory?.(data)
+    else onHistory?.(null)
+  }, [onHistory, loading, loadedFor, userId, data])
+
+  useEffect(() => {
+    if (!onHistory && (children || compact)) return
+    const update = () => refresh(value => value + 1)
+    window.addEventListener('focus', update)
+    return () => window.removeEventListener('focus', update)
+  }, [onHistory, children, compact])
 
   async function change(action: 'delete' | 'attach', target: Target) {
     if (busy) return
@@ -151,7 +166,8 @@ export default function D8Account({ children, sessionId, compact = false, initia
       <p role="status" className="mt-3">{notice}</p>
     </main>
   }
-  const records = data.records.filter(record => !sessionId || sessionId === record.id)
+  const ordered = newestFirst(data.records)
+  const records = ordered.filter(record => !sessionId || sessionId === record.id)
   if (sessionId && !records.length) return null
   const activeDraft = data.signedIn ? data.accountDraft : data.guestDraft
   const drafts = [
@@ -162,10 +178,10 @@ export default function D8Account({ children, sessionId, compact = false, initia
   return (
     <section className="mx-auto my-5 max-w-5xl rounded-xl border bg-white p-5 text-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold">{sessionId ? records[0]?.guest ? 'Keep your result across devices' : 'Saved to your account' : 'My political genomes'}</h2>
+        <h2 className="text-xl font-semibold">{sessionId ? records[0]?.guest ? 'Keep your result across devices' : 'Saved to your account' : 'Your surveys'}</h2>
         {sessionId || compact
-          ? <Link href="/d8/history" className="underline">All genomes</Link>
-          : <Link className="underline" href="/d8/survey">{activeDraft ? 'Resume survey' : 'Start survey'}</Link>}
+          ? <Link href="/d8/history" className="underline">Version history</Link>
+          : !activeDraft && <Link className="underline" href="/d8/survey">Start survey</Link>}
       </div>
       {!data.signedIn && (
         <><p className="my-2 text-sm">Guest records are private to this browser. After signing in, choose what to save to your account.</p>
@@ -174,9 +190,10 @@ export default function D8Account({ children, sessionId, compact = false, initia
       {!sessionId && drafts.map(({ scope, draft }) => draft && (
         <div key={scope} className="mt-3 flex flex-wrap items-center gap-x-4 border-t pt-3">
           <div className="mr-auto">
-            <p className="font-medium">{scope === 'account' ? 'Account draft' : 'Guest draft'}</p>
-            <p className="text-sm text-slate-600">Updated {new Date(draft.date).toLocaleString()}</p>
+            <p className="font-medium">{scope === 'account' ? 'Account draft' : 'Guest draft'} · {editionName(draft.edition)}</p>
+            <p className="text-sm text-slate-600">In progress · Saved {savedDate(draft.date)}</p>
           </div>
+          {draft === activeDraft && !compact && <Link className="py-2 font-semibold text-violet-800 underline" href="/d8/survey">Resume draft</Link>}
           {scope === 'guest' && data.signedIn && !data.accountDraft && (
             <button type="button" className="py-2 underline" disabled={busy}
               onClick={() => change('attach', { type: 'draft', scope, revision: draft.revision })}>
@@ -196,10 +213,19 @@ export default function D8Account({ children, sessionId, compact = false, initia
       )}
       {!sessionId && !records.length && <p className="mt-2">No completed genomes yet.</p>}
       {sessionId && user && records[0]?.guest && <p className="break-words text-sm">Save this result privately to {user.email}?</p>}
+      {!sessionId && !compact && records.length > 0 && <div className="mt-6">
+        <h3 className="font-semibold">Completed results</h3>
+        <p className="text-sm text-slate-600">Each submission keeps its own answers, survey edition and sharing links.</p>
+      </div>}
       {records.slice(0, compact ? 3 : undefined).map(record => (
         <div key={record.id} className="mt-3 flex flex-wrap items-center gap-4 border-t pt-3">
-          <Link className="mr-auto font-medium underline" href={'/d8/results/' + record.id}>
-            {record.guest ? 'Guest' : 'Account'} · {new Date(record.date).toLocaleString()}
+          <Link className="mr-auto font-medium hover:underline text-violet-800" href={'/d8/results/' + record.id}>
+            <span className="block">{editionName(record.edition)} · {savedDate(record.date)}</span>
+            <span className="block text-sm text-slate-600">
+              {record.guest ? 'Guest' : 'Account'}
+              {ordered.find(row => row.guest === record.guest)?.id === record.id && ' · Latest result'}
+              {record.edition === newest && ' · Current edition'}
+            </span>
           </Link>
           {record.guest && data.signedIn && (
             <button type="button" disabled={busy} className="rounded-lg bg-violet-700 px-4 py-3 font-semibold text-white" onClick={() => change('attach', { type: 'result', id: record.id })}>
