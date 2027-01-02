@@ -27,7 +27,7 @@ const preview: Record<string, string> = {
   relationships: 'Which traditions fit, and where they stop fitting.',
   questions: 'Up to four, if you want to add context.',
 }
-const disclosure = 'Send selected questions and answers, profile evidence, coverage summaries and any replies to OpenAI. These may reveal political opinions.'
+const disclosure = 'Send selected questions and answers, profile evidence, coverage summaries and any replies to OpenAI. These may reveal your political, religious and other personal beliefs.'
 const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 
 type Outcome = { report: Report } | { status: number }
