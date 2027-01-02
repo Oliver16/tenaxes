@@ -16,10 +16,10 @@ function previewUpdate(previous: Answers, sourceEdition?: string, sourceOrder?: 
   }
 }
 
-export default function EditCopy({ id, owner, sourceEdition, sourceOrder, previous }: { previous: Answers; id: string; owner: string; sourceEdition?: string; sourceOrder?: number }) {
+export default function EditCopy({ alreadyCompleted, id, owner, sourceEdition, sourceOrder, previous }: { alreadyCompleted: boolean; previous: Answers; id: string; owner: string; sourceEdition?: string; sourceOrder?: number }) {
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
-  const updatable = hasUpdate(sourceEdition)
+  const updatable = !alreadyCompleted && hasUpdate(sourceEdition)
   const [ready, setReady] = useState(() => isLoaded(newest))
   useEffect(() => {
     if (updatable && !ready) loadEdition(newest).then(() => setReady(true), () => setProblem('We couldn’t load the latest survey. Reload this page to see your update.'))

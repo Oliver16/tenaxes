@@ -4,7 +4,7 @@ export default function D8History({ searchParams }: { searchParams: { deleted?: 
   return (
     <main className="paper min-h-screen px-4 py-8">
       <div className="mx-auto max-w-5xl">
-        <h1>Past Results</h1>
+        <h1>Version history</h1>
         <D8Account initialNotice={searchParams.deleted === 'result' ? 'Result deleted.' : undefined} />
       </div>
     </main>

@@ -1,10 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import ProfileContext from './ProfileContext'
 import { validPresentation, editionOf, hasUpdate, type Carry } from '@/lib/d8/edition'
-import { editions } from '@/lib/d8/editions'
+import D8Account from '@/components/D8Account'
+import { resultHistory, savedDate, editionName, type ResultHistory } from '@/lib/d8/result-history'
+import { editions, newest } from '@/lib/d8/editions'
 import { questionsForEdition } from '@/lib/d8/survey-questions'
 import { loadEdition } from '@/lib/d8/cases-3'
 import EditCopy from './EditCopy'
@@ -31,7 +33,7 @@ function isResult(x: unknown): x is Result {
     !!r.scores && typeof r.scores === 'object' && !Array.isArray(r.scores)
 }
 
-export default function GenomeResults({ sessionId, account }: { sessionId: string; account?: ReactNode }) {
+export default function GenomeResults({ sessionId }: { sessionId: string }) {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const host = useRef<HTMLDivElement>(null)
@@ -48,19 +50,13 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   const userId = user?.id
   const [deepDive, setDeepDive] = useState<'' | 'new' | 'saved'>('')
 
-  // Someone who signed in to keep a guest result still has to confirm the save, so show that step.
+  const [history, setHistory] = useState<ResultHistory | null>(null)
+  const versions = history && history.signedIn === !!userId ? resultHistory(history, sessionId) : null
+  const account = <D8Account sessionId={sessionId} onHistory={setHistory} />
+  const guest = versions?.selected.guest
   useEffect(() => {
-    if (loading || !userId) return
-    const stop = new AbortController()
-    fetch('/api/d8/account', { signal: stop.signal, cache: 'no-store' })
-      .then(res => res.ok ? res.json() : null)
-      .then(data => {
-        const unsaved = data?.records?.some((r: { id: string; guest: boolean }) => r.id === sessionId && r.guest)
-        if (unsaved && !stop.signal.aborted) setPanel(current => current ?? 'manage')
-      })
-      .catch(() => {})
-    return () => stop.abort()
-  }, [sessionId, loading, userId])
+    if (userId && guest) setPanel(current => current ?? 'manage')
+  }, [userId, guest])
 
   useEffect(() => {
     if(loading)return
@@ -108,13 +104,22 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
   }, [result, friends])
 
   if (state.kind === 'ready') {
+    const older = versions && versions.latest.id !== sessionId
+    const update = hasUpdate(state.result.edition)
+    const target = versions?.currentEdition
+    const draft = versions?.draft
     return (
       <main className="d8g">
         <div className="wrap d8g-head">
           <div className="d8g-title">
             <div>
-              <p className="k">Your results</p>
+              <p className="k">{versions ? (older ? 'Earlier result' : 'Latest result') + (guest ? ' · Guest' : ' · Account') : 'Your results'}</p>
               <h1>Your belief genome</h1>
+              <div className="saved-version">
+                <strong>{editionOf(state.result.edition).label}</strong>
+                {state.result.edition === newest && <span>Current edition</span>}
+                <time dateTime={state.result.createdAt}>{savedDate(state.result.createdAt)}</time>
+              </div>
             </div>
             <div className="d8g-actions" role="group" aria-label="Share and manage this result">
               <button type="button" className="d8g-main-action" aria-expanded={panel === 'share'} aria-controls="d8g-share" onClick={() => toggle('share')}>Share or compare</button>
@@ -122,20 +127,30 @@ export default function GenomeResults({ sessionId, account }: { sessionId: strin
               {deepDive && <Link className="d8g-deep" href={'/d8/results/' + encodeURIComponent(sessionId) + '/deep-dive'}>{deepDive === 'saved' ? 'Read my Deep Dive' : 'Get a Deep Dive'}</Link>}
             </div>
           </div>
-          {hasUpdate(state.result.edition) && panel !== 'manage' &&
-            <button className="d8g-btn" type="button" onClick={() => setPanel('manage')}>Review my survey update</button>}
+          <nav className="saved-links" aria-label="Result versions">
+            {versions && older && <Link className="saved-primary" href={'/d8/results/' + versions.latest.id}>
+              Open latest result · {savedDate(versions.latest.date)} ↗
+            </Link>}
+            {update && target && target.id !== versions?.latest.id &&
+              <Link href={'/d8/results/' + target.id}>Open current edition</Link>}
+            {draft && <Link href="/d8/survey">Resume draft · {editionName(draft.edition)}</Link>}
+            {versions && update && !target && !draft && panel !== 'manage' &&
+              <button type="button" onClick={() => setPanel('manage')}>Review available update</button>}
+            <Link href="/d8/history">Version history</Link>
+          </nav>
           {/* Both panels stay mounted while closed: sharing keeps saved friends in sync with the view below. */}
           <ShareGenome edition={state.result.edition} id={sessionId} panelId="d8g-share" open={panel === 'share'} onInvite={showShare} onCompare={compareFriend} setFriends={setFriends}/>
           <section id="d8g-manage" hidden={panel !== 'manage'} className="card d8g-panel d8g-manage" aria-label="Save, explore, edit">
             <div className="d8g-account">{account}</div>
             {state.result.carried && <p className="note">Some responses were carried forward from the {editions[state.result.carried.from].carriedAs} edition. Some paired answers were given separately. Review them in Edit a copy if your views have changed.</p>}
             <ProfileContext result={state.result} />
-            <EditCopy previous={state.result.answers} sourceEdition={state.result.edition} sourceOrder={state.result.orderIndex} id={sessionId} owner={user?.id ?? 'guest'} />
+            {versions && !draft && <EditCopy alreadyCompleted={!!target} previous={state.result.answers} sourceEdition={state.result.edition} sourceOrder={state.result.orderIndex} id={sessionId} owner={user?.id ?? 'guest'} />}
+            {draft && <p className="note">You have a draft in progress. Resume it above or manage it in version history before making another copy.</p>}
           </section>
         </div>
         <div ref={host} className="d8g-view" />
         <p className="d8g-foot">
-          {editionOf(state.result.edition).catalog === '08.9' ? <>Results version {state.result.version} · {editionOf(state.result.edition).label}</> : <>{editionOf(state.result.edition).label}, scored by its own rules</>}
+          {editionOf(state.result.edition).catalog === '08.9' ? <>{editionOf(state.result.edition).label}</> : <>{editionOf(state.result.edition).label}, scored by its own rules</>}
           {state.result.createdAt ? ' · saved ' + new Date(state.result.createdAt).toLocaleDateString() : ''}
           {' · '}Each band is read from one answer. The genome is a display and does not affect matches.
         </p>
