@@ -1,0 +1,1856 @@
+{
+  "available": true,
+  "revision": 2,
+  "rubric": "deep-dive-2",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "createdAt": "2027-01-01T06:54:20.234Z",
+      "rubric": "deep-dive-2",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "A connected set of values, with room for public direction",
+          "reading": "You say freedom, fairness and security fit together as one system. Across policy, you allow substantial public direction: government may narrow income differences and tell industries what to produce, while environmental protection is an important aim alongside others. That does not translate into support for every collective guarantee: when usual providers fall short, you reject a collective guarantee of essential services.",
+          "support": [
+            "answer:PH-02/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-14/Common/1",
+            "answer:EN-06/Common/1"
+          ],
+          "counter": [
+            "answer:EC-11/Common/1"
+          ]
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Share authority over goals, distinguish it from implementation",
+          "reading": "You favor agreement across different authorities when setting policy goals and when dividing school responsibilities between states and the federal government. Once elected officials have set a goal, you would let specialists choose the methods independently.",
+          "support": [
+            "answer:G4a.a/Common/1",
+            "answer:G1.a/Common/1",
+            "answer:G4b.a/Common/1"
+          ],
+          "counter": []
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Make room for expression, but not every form of protest",
+          "reading": "You would keep deeply offensive political speech legal and allow free access to independent political news. You also oppose arresting peaceful protesters solely for blocking a highway in the stated case. But you would allow officials to shut down a peaceful protest solely because of its political message, so your protections differ by form and setting.",
+          "support": [
+            "answer:S2.a/Clarify/1",
+            "answer:S2.b/Common/1",
+            "answer:N6"
+          ],
+          "counter": [
+            "answer:S2.c/D07b/viewpoint"
+          ]
+        },
+        {
+          "id": "principles-4",
+          "section": "principles",
+          "title": "Treat equal worth as compatible with distinctions in policy",
+          "reading": "You affirm equal fundamental human worth and reject racial hierarchies. In a compensation policy, you would use harm rather than race to decide eligibility. Equal worth does not mean identical legal treatment in every answer: you also select separate legal rights for women and men as the general rule.",
+          "support": [
+            "answer:BE-16/Common/1",
+            "answer:C4a.a/Common/1",
+            "answer:C4b.a/Common/1"
+          ],
+          "counter": [
+            "answer:SO-03/Common/1"
+          ]
+        },
+        {
+          "id": "principles-5",
+          "section": "principles",
+          "title": "Give national ties weight without making them the only consideration",
+          "reading": "You would give fellow citizens some priority in help, but not over anyone’s basic needs. You also favor generally open manufactured imports with protection for industries vital to national security, and accepting refugees when the cost is modest. These answers allow national distinctions alongside obligations and exchanges across borders.",
+          "support": [
+            "answer:BE-03/Common/1",
+            "answer:EC-18/Common/1",
+            "answer:BE-10/Common/1"
+          ],
+          "counter": [
+            "answer:C8.a/D07b/nation-first"
+          ]
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "Punishment deserved and punishment useful",
+          "reading": "You strongly agree that punishment should never exceed what a crime deserves, even to prevent more crime. Yet you also strongly agree that a judge should be allowed to impose a first-time shoplifting sentence explicitly described as excessive if it would sharply reduce shoplifting. The case directly challenges the stated ceiling.",
+          "support": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-7",
+          "section": "tensions",
+          "title": "Court rulings across policy cases",
+          "reading": "You say a president must comply with a final ruling against an order, and you apply that rule to an order restricting gun sales. You strongly disagree that the president must comply in the otherwise parallel abortion-order case. The subject of the order is the visible difference, but the answers do not establish why it matters.",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-8",
+          "section": "tensions",
+          "title": "A general hiring rule and two applications",
+          "reading": "You disagree that lawmakers should be allowed to ban employers from rejecting qualified applicants because of sex. Yet you favor allowing lawmakers to prohibit that decision in both the male and female applicant cases. Both applications point away from the general answer.",
+          "support": [
+            "answer:SO-04/Common/1",
+            "answer:SO-04/Cases/1",
+            "answer:SO-04/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-9",
+          "section": "tensions",
+          "title": "Defending an ally as circumstances change",
+          "reading": "You agree that the United States has a duty to help defend an attacked treaty ally, but select no military aid in the general attacked-ally case. In a case involving a full invasion, an advance on the capital and thousands killed, you would send troops. The duty could take a form other than military aid, while the change between the two military responses leaves the significance of the added circumstances open.",
+          "support": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Common/1",
+            "answer:W2a.c/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-10",
+          "section": "tensions",
+          "title": "Freedom to refuse custom work",
+          "reading": "You strongly agree that a business making custom materials for the public should be able to refuse a job because it disagrees with the message. In the specified campaign website case, you strongly disagree that the law should permit the designer’s message-based refusal. The application is narrower than the general rule, but the answers do not say which feature creates the difference.",
+          "support": [
+            "answer:N1",
+            "answer:P3a"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-11",
+          "section": "tensions",
+          "title": "University speaking invitations",
+          "reading": "You strongly disagree that a public university should let invited speakers speak when students object and the event can proceed safely. Yet you favor allowing both specified speakers in immigration cases to speak under those conditions. The two cases support permission for opposing positions, even though the general answer rejects it.",
+          "support": [
+            "answer:N5",
+            "answer:P7a",
+            "answer:P7b"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-12",
+          "section": "tensions",
+          "title": "Taxing for roads in general and in a local case",
+          "reading": "You strongly support allowing taxes to build and maintain public roads, but strongly oppose allowing the specified household tax to repair a busy commuter road. The answers distinguish general taxing authority from this particular charge; they do not identify which feature of the charge matters.",
+          "support": [
+            "answer:S1.f/Common/4",
+            "answer:S1.f/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-13",
+          "section": "tensions",
+          "title": "Emergency powers at different levels",
+          "reading": "You would let a president extend emergency powers alone after thirty days, but would allow no extension of a governor’s evacuation power after the immediate danger to homes has passed. These are different offices, powers and circumstances, so they show a boundary in application rather than a direct contradiction.",
+          "support": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-14",
+          "section": "tensions",
+          "title": "Essential services now and in an ideal plan",
+          "reading": "When usual providers fall short, you select no collective guarantee of essential services. In a separate question about an ideal society, you select government as primarily responsible for making a guarantee work. The different timeframes and question formats matter; they do not by themselves resolve how the two positions fit together.",
+          "support": [
+            "answer:EC-11/Common/1",
+            "answer:EC-11/D07b/main-guarantor"
+          ],
+          "counter": []
+        },
+        {
+          "id": "convention-15",
+          "section": "convention",
+          "title": "Private ownership alongside public control",
+          "reading": "Your ideal economy combines outside-investor ownership and independent private finance with government bodies holding final authority over major company decisions and government production targets. You also strongly agree that freedom requires most productive property to be privately owned. The combination separates who owns and finances businesses from who directs major decisions.",
+          "support": [
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-07/D07h/needed-for-freedom"
+          ],
+          "counter": []
+        },
+        {
+          "id": "convention-16",
+          "section": "convention",
+          "title": "Political concentration alongside selected safeguards",
+          "reading": "You would allow only the governing party to compete to run the country and allow the current government to remain after an opposition election victory. At the same time, you favor independent review of the legality of detention and say officials should never depart from their published decision rules. Those safeguards coexist in your answers with concentrated political competition and power.",
+          "support": [
+            "answer:S5a.a/Common/1",
+            "answer:S5a.c/Common/1",
+            "answer:S3.a/Common/2",
+            "answer:S3.c/Common/1"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ]
+        },
+        {
+          "id": "convention-17",
+          "section": "convention",
+          "title": "Environmental protection without every preservation rationale",
+          "reading": "You favor enforceable factory pollution limits and setting wild places aside from use. You also reject both a restriction on harming nature except for vital human needs and a duty to protect landscapes as an inheritance for future generations. Your selected protections therefore do not depend, in these answers, on accepting either of those stated rationales.",
+          "support": [
+            "answer:EN-02/Common/1",
+            "answer:EN-08/D07/main-approach"
+          ],
+          "counter": [
+            "answer:EN-04/D07/vital-needs",
+            "answer:EN-05/D08/inherit"
+          ]
+        },
+        {
+          "id": "convention-18",
+          "section": "convention",
+          "title": "Respect for established practices and major institutional change",
+          "reading": "You say a long-surviving custom tells you a great deal about whether it works, yet inheritance alone creates no duty to preserve institutions. You also favor replacing the framework for who can govern and how leaders can be removed, while keeping social institutions as a whole as they are. Your answers distinguish what endurance indicates from what should be preserved, and distinguish political from broader social institutions.",
+          "support": [
+            "answer:CU-01/Common/1",
+            "answer:CU-02/Common/1",
+            "answer:PH-05/Common/1",
+            "answer:PH-07/Common/1"
+          ],
+          "counter": [
+            "answer:CU-07.N/Common/1"
+          ]
+        },
+        {
+          "id": "relationships-19",
+          "section": "relationships",
+          "title": "Authority, civil liberty and one-party government",
+          "reading": "The survey gives both authoritarianism and civil libertarianism a full fit grade, based here on different answers: only the governing party should compete to run the country, while an invited speaker opposing nearly all immigration should have been allowed to speak. One-party government receives only shared evidence, with your disagreement that only one party should hold top offices weighing against it. The grades describe relationships to separate survey definitions, not one overall label.",
+          "support": [
+            "grade:AUTH.AUTH",
+            "answer:S5a.a/Common/1",
+            "grade:AUTH.CIV",
+            "answer:P7a",
+            "grade:AUTH.OP"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ]
+        },
+        {
+          "id": "relationships-20",
+          "section": "relationships",
+          "title": "International institutions and national sovereignty",
+          "reading": "Institutional internationalism and national sovereignty each receive a qualified fit. Your acceptance of a treaty-delegated majority decision supports the former, while your proposed national veto for vital interests supports the latter. Acceptance of the delegated decision also weighs against an unrestricted sovereignty reading. The answers do not establish whether the particular delegated decision concerns vital interests.",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "counter": [
+            "answer:W1.a/D08/delegated"
+          ]
+        },
+        {
+          "id": "relationships-21",
+          "section": "relationships",
+          "title": "Religious authority and political secularism",
+          "reading": "Political secularism and theocracy each receive shared evidence, not a fit grade. You select a ceremonial official role for religion but also say religious authorities should have the final say when their ruling conflicts with civil law. Against the theocracy profile, you disagree that religious rules written into civil law should be protected from ordinary legislative repeal. These answers point to different questions about official roles, legal authority and repeal.",
+          "support": [
+            "grade:AUTH.SEC",
+            "answer:C3a.b/Common/1",
+            "grade:AUTH.THEO",
+            "answer:C3b.a/Common/1"
+          ],
+          "counter": [
+            "answer:C3b.a/Common/2"
+          ]
+        },
+        {
+          "id": "relationships-22",
+          "section": "relationships",
+          "title": "Economic ownership profiles",
+          "reading": "Market socialism, distributism and eco-socialism each receive shared evidence rather than a fit grade. The cited answers respectively include directing most company profits to the public, encouraging widespread ownership of productive assets, and replacing the economic system. Your preference for outside investors as the most common business owners is contrary evidence for each profile, so the shared evidence should not be treated as a match.",
+          "support": [
+            "grade:ECON.05",
+            "answer:EC-04/D07b/main-recipient",
+            "grade:ECON.09",
+            "answer:EC-05/Common/1",
+            "grade:OUT.03",
+            "answer:PH-04/Common/2"
+          ],
+          "counter": [
+            "answer:EC-01/Common/1/Detail"
+          ]
+        },
+        {
+          "id": "relationships-23",
+          "section": "relationships",
+          "title": "Cosmopolitanism and humanitarian intervention",
+          "reading": "The survey gives both cosmopolitanism and humanitarian intervention a full fit grade. The cited answers concern different forms of action across borders: a moral obligation to prevent starvation at little cost, and justification for military force to stop mass killings even without an attack on the United States. Neither grade alone specifies your position on every form of international assistance or intervention.",
+          "support": [
+            "grade:CULT.09",
+            "answer:BE-04/Common/1",
+            "grade:AUTH.HUM",
+            "answer:W2b.a/Common/1"
+          ],
+          "counter": []
+        },
+        {
+          "id": "relationships-24",
+          "section": "relationships",
+          "title": "Nationalism profiles share limited evidence",
+          "reading": "Civic, ethnic and liberal nationalism each receive a shared-evidence grade, with the same cited answers: you give fellow citizens some priority in help, subject to others’ basic needs, while saying personal attachment to the country and its people has no special importance. The supplied evidence does not distinguish how those definitions fit you from one another, and a shared grade is not a match.",
+          "support": [
+            "grade:CULT.05",
+            "grade:CULT.06",
+            "grade:CULT.07",
+            "answer:BE-03/Common/1"
+          ],
+          "counter": [
+            "answer:BE-05/Common/1"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "text": "How should the form of political expression affect the protection it receives?",
+          "why": "That would clarify the boundary between your protections for speech and your permission to stop a peaceful protest because of its message.",
+          "id": "q1",
+          "findingId": "principles-3",
+          "refs": [
+            "answer:S2.a/Clarify/1",
+            "answer:S2.b/Common/1",
+            "answer:N6",
+            "answer:S2.c/D07b/viewpoint"
+          ]
+        },
+        {
+          "text": "How should desert and crime prevention be weighed when they point to different sentences?",
+          "why": "That would clarify whether the stated ceiling on punishment has exceptions and, if so, what limits them.",
+          "id": "q2",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What, if anything, should make compliance with a final court ruling depend on the policy at issue?",
+          "why": "That would clarify the scope of the general rule you selected for presidential compliance.",
+          "id": "q3",
+          "findingId": "tensions-7",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What circumstances should determine the kind of help an attacked ally receives?",
+          "why": "That would clarify how your general duty to help relates to the different military responses you selected.",
+          "id": "q4",
+          "findingId": "tensions-9",
+          "refs": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Common/1",
+            "answer:W2a.c/Cases/2"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:EC-14/Common/1",
+          "kind": "answer",
+          "topic": "EC-14",
+          "text": "In peacetime, what is the furthest government should go to influence how industries develop? Also tell companies to produce specific goods"
+        },
+        {
+          "id": "answer:S5b.e/Common/1",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "The president is given emergency powers for thirty days. Who should be able to extend them? The president may extend them alone"
+        },
+        {
+          "id": "answer:S5b.e/Cases/2",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "Thirty days after severe flooding, transportation is still disrupted, but homes are no longer in immediate danger. Who should be able to extend the governor’s emergency power to order evacuations? No one should be able to extend it"
+        },
+        {
+          "id": "answer:S1.f/Common/4",
+          "kind": "answer",
+          "topic": "S1.f",
+          "text": "Which of these actions should the government be allowed to take? Government should be allowed to collect taxes from residents to build and maintain public roads. Strongly agree"
+        },
+        {
+          "id": "answer:S1.f/Cases/2",
+          "kind": "answer",
+          "topic": "S1.f",
+          "text": "Local government should be allowed to charge each household a $60 tax this year to repair a busy commuter road. Strongly disagree"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Common/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "Lawmakers should be allowed to ban employers from turning down qualified applicants because of their sex. Disagree"
+        },
+        {
+          "id": "answer:SO-04/Cases/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified male accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Cases/2",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified female accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Agree"
+        },
+        {
+          "id": "answer:W2a.c/Common/1",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A treaty ally has been attacked by another country. What is the most the United States should do? Give no military aid"
+        },
+        {
+          "id": "answer:W2a.c/Cases/2",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A neighboring country has invaded a treaty ally with its full army and is advancing on the capital. Thousands of people have been killed. What is the most the United States should do? Send troops to fight"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:N1",
+          "kind": "answer",
+          "topic": "X.1",
+          "text": "A business that makes custom materials for the public should be able to turn down a job because it disagrees with the message. Strongly agree"
+        },
+        {
+          "id": "answer:P3a",
+          "kind": "answer",
+          "topic": "X.1",
+          "text": "A web designer takes jobs from the public. A campaign supporting same-sex marriage asks the designer to build a custom site for its campaign. The designer refuses because of the campaign's message. The law should allow that refusal. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:N5",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A public university should let invited speakers talk when students object to their views and the event can go ahead safely. Strongly disagree"
+        },
+        {
+          "id": "answer:P7a",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A student group at a public university invites a speaker who wants to end nearly all immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk. Strongly agree"
+        },
+        {
+          "id": "answer:P7b",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A student group at a public university invites a speaker who wants to end nearly all limits on immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk. Agree"
+        },
+        {
+          "id": "answer:W2a.b/D07/ally-duty",
+          "kind": "answer",
+          "topic": "W2a.b",
+          "text": "The United States has a duty to help defend a treaty ally that is attacked, even when US territory is not threatened. Agree"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "grade:AUTH.AUTH",
+          "kind": "profile",
+          "topic": "AUTH.AUTH",
+          "text": "Authoritarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "grade:AUTH.CIV",
+          "kind": "profile",
+          "topic": "AUTH.CIV",
+          "text": "Civil libertarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "grade:AUTH.HUM",
+          "kind": "profile",
+          "topic": "AUTH.HUM",
+          "text": "Humanitarian intervention · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:W2b.a/Common/1",
+          "kind": "answer",
+          "topic": "W2b.a",
+          "text": "The United States would be justified in using military force to stop mass killings abroad even if it had not been attacked. Strongly agree"
+        },
+        {
+          "id": "grade:CULT.09",
+          "kind": "profile",
+          "topic": "CULT.09",
+          "text": "Cosmopolitanism (CO) · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:PH-02/Common/1",
+          "kind": "answer",
+          "topic": "PH-02",
+          "text": "Why do freedom, fairness and security matter? Each matters for its own sake, and properly understood they fit together as one system without conflict"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:AUTH.OP",
+          "kind": "profile",
+          "topic": "AUTH.OP",
+          "text": "One-party government · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S5a.d/D07b/one-party",
+          "kind": "answer",
+          "topic": "S5a.d",
+          "text": "Only one political party should be allowed to hold the country's top offices. Disagree"
+        },
+        {
+          "id": "grade:AUTH.SEC",
+          "kind": "profile",
+          "topic": "AUTH.SEC",
+          "text": "Political secularism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3a.b/Common/1",
+          "kind": "answer",
+          "topic": "C3a.b",
+          "text": "What official role, if any, should a religion have in the US government? Ceremonial duties only"
+        },
+        {
+          "id": "answer:C3b.a/Common/1",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "When a religious ruling conflicts with civil law, who should have the final say on what is legally binding? The religious authorities' decision"
+        },
+        {
+          "id": "grade:AUTH.THEO",
+          "kind": "profile",
+          "topic": "AUTH.THEO",
+          "text": "Theocracy · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3b.a/Common/2",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "A religious rule that has been written into civil law should be protected from repeal by an ordinary vote of the legislature. Disagree"
+        },
+        {
+          "id": "answer:EC-11/Common/1",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care? No collective guarantee"
+        },
+        {
+          "id": "grade:CULT.05",
+          "kind": "profile",
+          "topic": "CULT.05",
+          "text": "Civic nationalism (CN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:BE-05/Common/1",
+          "kind": "answer",
+          "topic": "BE-05",
+          "text": "How important to you is your personal attachment to your country and its people? Of no special importance to me"
+        },
+        {
+          "id": "grade:CULT.06",
+          "kind": "profile",
+          "topic": "CULT.06",
+          "text": "Ethnic nationalism (EN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:CULT.07",
+          "kind": "profile",
+          "topic": "CULT.07",
+          "text": "Liberal nationalism (LN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:ECON.05",
+          "kind": "profile",
+          "topic": "ECON.05",
+          "text": "Market socialism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-04/D07b/main-recipient",
+          "kind": "answer",
+          "topic": "EC-04",
+          "text": "A company is deciding how to divide its profits. In your ideal economy, which payout rule should it adopt? Direct most to the public through government or equal payments to citizens"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "grade:ECON.09",
+          "kind": "profile",
+          "topic": "ECON.09",
+          "text": "Distributism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-05/Common/1",
+          "kind": "answer",
+          "topic": "EC-05",
+          "text": "Public policy should encourage many households to own assets used to produce goods or services, such as farmland, equipment or shares in businesses. Strongly agree"
+        },
+        {
+          "id": "grade:OUT.03",
+          "kind": "profile",
+          "topic": "OUT.03",
+          "text": "Eco-socialism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:PH-04/Common/2",
+          "kind": "answer",
+          "topic": "PH-04",
+          "text": "In the long run, what should happen to America’s economic system, including who owns businesses and how decisions about production are made? Replace the system"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-07/D07h/needed-for-freedom",
+          "kind": "answer",
+          "topic": "EC-07",
+          "text": "A society cannot stay free unless most productive property is privately owned. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:EC-18/Common/1",
+          "kind": "answer",
+          "topic": "EC-18",
+          "text": "What long-term policy should the United States adopt for imports of manufactured goods? Selected — Open in general, but protect industries vital to national security"
+        },
+        {
+          "id": "answer:EC-11/D07b/main-guarantor",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "Imagine drawing up a plan to guarantee access to essential services in your ideal society. Who should have primary responsibility for making it work? Selected — Government"
+        },
+        {
+          "id": "answer:S5a.c/Common/1",
+          "kind": "answer",
+          "topic": "S5a.c",
+          "text": "The opposition wins a fair national election, and all legal challenges are settled. What should happen next? Selected — The current government should be able to stay in power"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Being slow to throw out what already works"
+        },
+        {
+          "id": "answer:G1.a/Common/1",
+          "kind": "answer",
+          "topic": "G1.a",
+          "text": "How should states and the federal government divide responsibility for public schools? Selected — States and the federal government must agree"
+        },
+        {
+          "id": "answer:G4a.a/Common/1",
+          "kind": "answer",
+          "topic": "G4a.a",
+          "text": "When elected officials, specialists and voters disagree, who should have the final say on the goals of public policy? Selected — More than one group must agree"
+        },
+        {
+          "id": "answer:G4b.a/Common/1",
+          "kind": "answer",
+          "topic": "G4b.a",
+          "text": "Elected officials have set a policy goal. How much say should specialists have in choosing the methods used to reach it? Selected — Specialists decide on their own"
+        },
+        {
+          "id": "answer:S2.a/Clarify/1",
+          "kind": "answer",
+          "topic": "S2.a",
+          "text": "Most people find a speaker’s political views deeply offensive. It should still be legal for the speaker to express them. Selected — Agree"
+        },
+        {
+          "id": "answer:S2.b/Common/1",
+          "kind": "answer",
+          "topic": "S2.b",
+          "text": "What access should people have to political news from sources that operate independently of the government? Selected — Free access"
+        },
+        {
+          "id": "answer:S2.c/D07b/viewpoint",
+          "kind": "answer",
+          "topic": "S2.c",
+          "text": "A protest is peaceful. Officials should be allowed to shut it down solely because of its political message. Selected — Agree"
+        },
+        {
+          "id": "answer:N6",
+          "kind": "answer",
+          "topic": "X.6",
+          "text": "Police should arrest peaceful protesters who deliberately block a public highway for two hours. Selected — Disagree"
+        },
+        {
+          "id": "answer:S3.c/Common/1",
+          "kind": "answer",
+          "topic": "S3.c",
+          "text": "When should public officials be allowed to depart from the published rules governing their decisions? Selected — Never"
+        },
+        {
+          "id": "answer:S3.a/Common/2",
+          "kind": "answer",
+          "topic": "S3.a",
+          "text": "The person who reviews whether someone is being held legally should be independent of the agency that ordered it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:SO-03/Common/1",
+          "kind": "answer",
+          "topic": "SO-03",
+          "text": "Should women and men have the same legal rights? Selected — No, separate rights should be the general rule"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:C4a.a/Common/1",
+          "kind": "answer",
+          "topic": "C4a.a",
+          "text": "Members of some racial groups are inherently worth more as human beings than members of other racial groups. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:C4b.a/Common/1",
+          "kind": "answer",
+          "topic": "C4b.a",
+          "text": "When a public institution pays compensation for past racial exclusion, how should it decide who qualifies? Selected — Use harm alone, regardless of race"
+        },
+        {
+          "id": "answer:C8.a/D07b/nation-first",
+          "kind": "answer",
+          "topic": "C8.a",
+          "text": "Loyalty to the nation should come before every other loyalty. Selected — Agree"
+        },
+        {
+          "id": "answer:BE-10/Common/1",
+          "kind": "answer",
+          "topic": "BE-10",
+          "text": "What duty does the United States have to take in refugees who cannot safely return home? Selected — Take them in when the cost is modest"
+        },
+        {
+          "id": "answer:EN-04/D07/vital-needs",
+          "kind": "answer",
+          "topic": "EN-04",
+          "text": "People should harm nature only to meet vital human needs. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-05/D08/inherit",
+          "kind": "answer",
+          "topic": "EN-05",
+          "text": "We owe future generations a duty to protect natural landscapes as part of the inheritance passed down to us. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-08/D07/main-approach",
+          "kind": "answer",
+          "topic": "EN-08",
+          "text": "In general, what should be the main approach to land and wild places? Selected — Set wild places aside from use"
+        },
+        {
+          "id": "answer:EN-06/Common/1",
+          "kind": "answer",
+          "topic": "EN-06",
+          "text": "How central is environmental protection to your political outlook? Selected — An important aim alongside others"
+        },
+        {
+          "id": "answer:EN-02/Common/1",
+          "kind": "answer",
+          "topic": "EN-02",
+          "text": "I favor enforceable limits on the amount of pollution factories can release. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:CU-01/Common/1",
+          "kind": "answer",
+          "topic": "CU-01",
+          "text": "When a custom has survived for many generations, how much does that tell you that it works? Selected — A great deal"
+        },
+        {
+          "id": "answer:CU-02/Common/1",
+          "kind": "answer",
+          "topic": "CU-02",
+          "text": "Courts, schools and other institutions were built by earlier generations. Do we have a duty to preserve them? Selected — No, inheriting them creates no duty"
+        },
+        {
+          "id": "answer:PH-05/Common/1",
+          "kind": "answer",
+          "topic": "PH-05",
+          "text": "What should the United States do now about the rules for who can govern and how leaders can be removed? Selected — Replace the framework"
+        },
+        {
+          "id": "answer:PH-07/Common/1",
+          "kind": "answer",
+          "topic": "PH-07",
+          "text": "Thinking about American social institutions as a whole, what should happen to them in the long run? Selected — Keep them as they are"
+        }
+      ],
+      "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7"
+    },
+    {
+      "revision": 2,
+      "createdAt": "2027-01-01T06:54:37.964Z",
+      "rubric": "deep-dive-2",
+      "model": "gpt-6.1-terra",
+      "replies": {
+        "q1": "I misread the protest question. Officials should never shut down a peaceful protest just because they disagree with its message. They can redirect a march if it blocks emergency access.",
+        "q2": "Preventing crime matters when choosing between fair sentences, but five years for that shoplifter would be wrong. I mistakenly read it as a maximum, not the sentence being imposed.",
+        "q4": "I would start with sanctions and humanitarian aid after a limited attack. I would send troops if an invasion threatens to overthrow the ally’s government and its own forces cannot stop it."
+      },
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "A connected set of values, with room for public direction",
+          "reading": "You say freedom, fairness and security fit together as one system. Across policy, you allow substantial public direction: government may narrow income differences and tell industries what to produce, while environmental protection is an important aim alongside others. That does not translate into support for every collective guarantee: when usual providers fall short, you reject a collective guarantee of essential services.",
+          "support": [
+            "answer:PH-02/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:EC-14/Common/1",
+            "answer:EN-06/Common/1"
+          ],
+          "counter": [
+            "answer:EC-11/Common/1"
+          ]
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Share authority over goals, distinguish it from implementation",
+          "reading": "You favor agreement across different authorities when setting policy goals and when dividing school responsibilities between states and the federal government. Once elected officials have set a goal, you would let specialists choose the methods independently.",
+          "support": [
+            "answer:G4a.a/Common/1",
+            "answer:G1.a/Common/1",
+            "answer:G4b.a/Common/1"
+          ],
+          "counter": []
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Protect political expression while allowing redirection",
+          "reading": "You agreed that deeply offensive political speech should remain legal and selected free access to independent political news. You also disagreed that police should arrest peaceful protesters who deliberately block a highway for two hours. The survey recorded your agreement that officials could shut down a peaceful protest solely because of its message. You later clarified that you misread that question and oppose such shutdowns, while allowing a march to be redirected if it blocks emergency access. This changes the interpretation: your clarification supports protection for a peaceful protest regardless of its message, while leaving room for redirection in that stated circumstance.",
+          "support": [
+            "answer:S2.a/Clarify/1",
+            "answer:S2.b/Common/1",
+            "answer:N6",
+            "reply:q1"
+          ],
+          "counter": [
+            "answer:S2.c/D07b/viewpoint"
+          ]
+        },
+        {
+          "id": "principles-4",
+          "section": "principles",
+          "title": "Treat equal worth as compatible with distinctions in policy",
+          "reading": "You affirm equal fundamental human worth and reject racial hierarchies. In a compensation policy, you would use harm rather than race to decide eligibility. Equal worth does not mean identical legal treatment in every answer: you also select separate legal rights for women and men as the general rule.",
+          "support": [
+            "answer:BE-16/Common/1",
+            "answer:C4a.a/Common/1",
+            "answer:C4b.a/Common/1"
+          ],
+          "counter": [
+            "answer:SO-03/Common/1"
+          ]
+        },
+        {
+          "id": "principles-5",
+          "section": "principles",
+          "title": "Give national ties weight without making them the only consideration",
+          "reading": "You would give fellow citizens some priority in help, but not over anyone’s basic needs. You also favor generally open manufactured imports with protection for industries vital to national security, and accepting refugees when the cost is modest. These answers allow national distinctions alongside obligations and exchanges across borders.",
+          "support": [
+            "answer:BE-03/Common/1",
+            "answer:EC-18/Common/1",
+            "answer:BE-10/Common/1"
+          ],
+          "counter": [
+            "answer:C8.a/D07b/nation-first"
+          ]
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "Punishment deserved and punishment useful",
+          "reading": "You strongly agreed that punishment should never exceed what a crime deserves, even to prevent more crime. You also strongly agreed that a judge should be allowed to impose a five-year sentence on a first-time shoplifter, in a case that described the sentence as excessive but effective at reducing shoplifting. Those recorded answers are in tension. You later clarified that you had read five years as a maximum rather than the sentence imposed, and that imposing it would be wrong. You said preventing crime matters when choosing between fair sentences. This clarification makes the second answer less direct evidence that you accept an exception to the stated ceiling.",
+          "support": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1",
+            "reply:q2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-7",
+          "section": "tensions",
+          "title": "Court rulings across policy cases",
+          "reading": "You say a president must comply with a final ruling against an order, and you apply that rule to an order restricting gun sales. You strongly disagree that the president must comply in the otherwise parallel abortion-order case. The subject of the order is the visible difference, but the answers do not establish why it matters.",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-8",
+          "section": "tensions",
+          "title": "A general hiring rule and two applications",
+          "reading": "You disagree that lawmakers should be allowed to ban employers from rejecting qualified applicants because of sex. Yet you favor allowing lawmakers to prohibit that decision in both the male and female applicant cases. Both applications point away from the general answer.",
+          "support": [
+            "answer:SO-04/Common/1",
+            "answer:SO-04/Cases/1",
+            "answer:SO-04/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-9",
+          "section": "tensions",
+          "title": "Defending an ally as circumstances change",
+          "reading": "You agreed that the United States has a duty to help defend an attacked treaty ally. In the general attacked-ally case, you selected no military aid. In a separate case involving a full invasion, an advance on the capital and thousands killed, you selected sending troops. You later clarified that you would start with sanctions and humanitarian aid after a limited attack, and would send troops if an invasion threatened to overthrow the ally’s government and its own forces could not stop it. This explains how your duty to help could take different forms. The survey’s invasion case does not specify whether the ally’s forces could stop the invasion, so it does not establish how that condition applied there.",
+          "support": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Common/1",
+            "answer:W2a.c/Cases/2",
+            "reply:q4"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-10",
+          "section": "tensions",
+          "title": "Freedom to refuse custom work",
+          "reading": "You strongly agree that a business making custom materials for the public should be able to refuse a job because it disagrees with the message. In the specified campaign website case, you strongly disagree that the law should permit the designer’s message-based refusal. The application is narrower than the general rule, but the answers do not say which feature creates the difference.",
+          "support": [
+            "answer:N1",
+            "answer:P3a"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-11",
+          "section": "tensions",
+          "title": "University speaking invitations",
+          "reading": "You strongly disagree that a public university should let invited speakers speak when students object and the event can proceed safely. Yet you favor allowing both specified speakers in immigration cases to speak under those conditions. The two cases support permission for opposing positions, even though the general answer rejects it.",
+          "support": [
+            "answer:N5",
+            "answer:P7a",
+            "answer:P7b"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-12",
+          "section": "tensions",
+          "title": "Taxing for roads in general and in a local case",
+          "reading": "You strongly support allowing taxes to build and maintain public roads, but strongly oppose allowing the specified household tax to repair a busy commuter road. The answers distinguish general taxing authority from this particular charge; they do not identify which feature of the charge matters.",
+          "support": [
+            "answer:S1.f/Common/4",
+            "answer:S1.f/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-13",
+          "section": "tensions",
+          "title": "Emergency powers at different levels",
+          "reading": "You would let a president extend emergency powers alone after thirty days, but would allow no extension of a governor’s evacuation power after the immediate danger to homes has passed. These are different offices, powers and circumstances, so they show a boundary in application rather than a direct contradiction.",
+          "support": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ],
+          "counter": []
+        },
+        {
+          "id": "tensions-14",
+          "section": "tensions",
+          "title": "Essential services now and in an ideal plan",
+          "reading": "When usual providers fall short, you select no collective guarantee of essential services. In a separate question about an ideal society, you select government as primarily responsible for making a guarantee work. The different timeframes and question formats matter; they do not by themselves resolve how the two positions fit together.",
+          "support": [
+            "answer:EC-11/Common/1",
+            "answer:EC-11/D07b/main-guarantor"
+          ],
+          "counter": []
+        },
+        {
+          "id": "convention-15",
+          "section": "convention",
+          "title": "Private ownership alongside public control",
+          "reading": "Your ideal economy combines outside-investor ownership and independent private finance with government bodies holding final authority over major company decisions and government production targets. You also strongly agree that freedom requires most productive property to be privately owned. The combination separates who owns and finances businesses from who directs major decisions.",
+          "support": [
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-07/D07h/needed-for-freedom"
+          ],
+          "counter": []
+        },
+        {
+          "id": "convention-16",
+          "section": "convention",
+          "title": "Political concentration alongside selected safeguards",
+          "reading": "You would allow only the governing party to compete to run the country and allow the current government to remain after an opposition election victory. At the same time, you favor independent review of the legality of detention and say officials should never depart from their published decision rules. Those safeguards coexist in your answers with concentrated political competition and power.",
+          "support": [
+            "answer:S5a.a/Common/1",
+            "answer:S5a.c/Common/1",
+            "answer:S3.a/Common/2",
+            "answer:S3.c/Common/1"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ]
+        },
+        {
+          "id": "convention-17",
+          "section": "convention",
+          "title": "Environmental protection without every preservation rationale",
+          "reading": "You favor enforceable factory pollution limits and setting wild places aside from use. You also reject both a restriction on harming nature except for vital human needs and a duty to protect landscapes as an inheritance for future generations. Your selected protections therefore do not depend, in these answers, on accepting either of those stated rationales.",
+          "support": [
+            "answer:EN-02/Common/1",
+            "answer:EN-08/D07/main-approach"
+          ],
+          "counter": [
+            "answer:EN-04/D07/vital-needs",
+            "answer:EN-05/D08/inherit"
+          ]
+        },
+        {
+          "id": "convention-18",
+          "section": "convention",
+          "title": "Respect for established practices and major institutional change",
+          "reading": "You say a long-surviving custom tells you a great deal about whether it works, yet inheritance alone creates no duty to preserve institutions. You also favor replacing the framework for who can govern and how leaders can be removed, while keeping social institutions as a whole as they are. Your answers distinguish what endurance indicates from what should be preserved, and distinguish political from broader social institutions.",
+          "support": [
+            "answer:CU-01/Common/1",
+            "answer:CU-02/Common/1",
+            "answer:PH-05/Common/1",
+            "answer:PH-07/Common/1"
+          ],
+          "counter": [
+            "answer:CU-07.N/Common/1"
+          ]
+        },
+        {
+          "id": "relationships-19",
+          "section": "relationships",
+          "title": "Authority, civil liberty and one-party government",
+          "reading": "The survey gives both authoritarianism and civil libertarianism a full fit grade, based here on different answers: only the governing party should compete to run the country, while an invited speaker opposing nearly all immigration should have been allowed to speak. One-party government receives only shared evidence, with your disagreement that only one party should hold top offices weighing against it. The grades describe relationships to separate survey definitions, not one overall label.",
+          "support": [
+            "grade:AUTH.AUTH",
+            "answer:S5a.a/Common/1",
+            "grade:AUTH.CIV",
+            "answer:P7a",
+            "grade:AUTH.OP"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ]
+        },
+        {
+          "id": "relationships-20",
+          "section": "relationships",
+          "title": "International institutions and national sovereignty",
+          "reading": "Institutional internationalism and national sovereignty each receive a qualified fit. Your acceptance of a treaty-delegated majority decision supports the former, while your proposed national veto for vital interests supports the latter. Acceptance of the delegated decision also weighs against an unrestricted sovereignty reading. The answers do not establish whether the particular delegated decision concerns vital interests.",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "counter": [
+            "answer:W1.a/D08/delegated"
+          ]
+        },
+        {
+          "id": "relationships-21",
+          "section": "relationships",
+          "title": "Religious authority and political secularism",
+          "reading": "Political secularism and theocracy each receive shared evidence, not a fit grade. You select a ceremonial official role for religion but also say religious authorities should have the final say when their ruling conflicts with civil law. Against the theocracy profile, you disagree that religious rules written into civil law should be protected from ordinary legislative repeal. These answers point to different questions about official roles, legal authority and repeal.",
+          "support": [
+            "grade:AUTH.SEC",
+            "answer:C3a.b/Common/1",
+            "grade:AUTH.THEO",
+            "answer:C3b.a/Common/1"
+          ],
+          "counter": [
+            "answer:C3b.a/Common/2"
+          ]
+        },
+        {
+          "id": "relationships-22",
+          "section": "relationships",
+          "title": "Economic ownership profiles",
+          "reading": "Market socialism, distributism and eco-socialism each receive shared evidence rather than a fit grade. The cited answers respectively include directing most company profits to the public, encouraging widespread ownership of productive assets, and replacing the economic system. Your preference for outside investors as the most common business owners is contrary evidence for each profile, so the shared evidence should not be treated as a match.",
+          "support": [
+            "grade:ECON.05",
+            "answer:EC-04/D07b/main-recipient",
+            "grade:ECON.09",
+            "answer:EC-05/Common/1",
+            "grade:OUT.03",
+            "answer:PH-04/Common/2"
+          ],
+          "counter": [
+            "answer:EC-01/Common/1/Detail"
+          ]
+        },
+        {
+          "id": "relationships-23",
+          "section": "relationships",
+          "title": "Cosmopolitanism and humanitarian intervention",
+          "reading": "The survey gives both cosmopolitanism and humanitarian intervention a full fit grade. The cited answers concern different forms of action across borders: a moral obligation to prevent starvation at little cost, and justification for military force to stop mass killings even without an attack on the United States. Neither grade alone specifies your position on every form of international assistance or intervention.",
+          "support": [
+            "grade:CULT.09",
+            "answer:BE-04/Common/1",
+            "grade:AUTH.HUM",
+            "answer:W2b.a/Common/1"
+          ],
+          "counter": []
+        },
+        {
+          "id": "relationships-24",
+          "section": "relationships",
+          "title": "Nationalism profiles share limited evidence",
+          "reading": "Civic, ethnic and liberal nationalism each receive a shared-evidence grade, with the same cited answers: you give fellow citizens some priority in help, subject to others’ basic needs, while saying personal attachment to the country and its people has no special importance. The supplied evidence does not distinguish how those definitions fit you from one another, and a shared grade is not a match.",
+          "support": [
+            "grade:CULT.05",
+            "grade:CULT.06",
+            "grade:CULT.07",
+            "answer:BE-03/Common/1"
+          ],
+          "counter": [
+            "answer:BE-05/Common/1"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "text": "How should the form of political expression affect the protection it receives?",
+          "why": "That would clarify the boundary between your protections for speech and your permission to stop a peaceful protest because of its message.",
+          "id": "q1",
+          "findingId": "principles-3",
+          "refs": [
+            "answer:S2.a/Clarify/1",
+            "answer:S2.b/Common/1",
+            "answer:N6",
+            "answer:S2.c/D07b/viewpoint"
+          ]
+        },
+        {
+          "text": "How should desert and crime prevention be weighed when they point to different sentences?",
+          "why": "That would clarify whether the stated ceiling on punishment has exceptions and, if so, what limits them.",
+          "id": "q2",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What, if anything, should make compliance with a final court ruling depend on the policy at issue?",
+          "why": "That would clarify the scope of the general rule you selected for presidential compliance.",
+          "id": "q3",
+          "findingId": "tensions-7",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What circumstances should determine the kind of help an attacked ally receives?",
+          "why": "That would clarify how your general duty to help relates to the different military responses you selected.",
+          "id": "q4",
+          "findingId": "tensions-9",
+          "refs": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Common/1",
+            "answer:W2a.c/Cases/2"
+          ]
+        }
+      ],
+      "changedIds": [
+        "principles-3",
+        "tensions-6",
+        "tensions-9"
+      ],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:EC-14/Common/1",
+          "kind": "answer",
+          "topic": "EC-14",
+          "text": "In peacetime, what is the furthest government should go to influence how industries develop? Also tell companies to produce specific goods"
+        },
+        {
+          "id": "answer:S5b.e/Common/1",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "The president is given emergency powers for thirty days. Who should be able to extend them? The president may extend them alone"
+        },
+        {
+          "id": "answer:S5b.e/Cases/2",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "Thirty days after severe flooding, transportation is still disrupted, but homes are no longer in immediate danger. Who should be able to extend the governor’s emergency power to order evacuations? No one should be able to extend it"
+        },
+        {
+          "id": "answer:S1.f/Common/4",
+          "kind": "answer",
+          "topic": "S1.f",
+          "text": "Which of these actions should the government be allowed to take? Government should be allowed to collect taxes from residents to build and maintain public roads. Strongly agree"
+        },
+        {
+          "id": "answer:S1.f/Cases/2",
+          "kind": "answer",
+          "topic": "S1.f",
+          "text": "Local government should be allowed to charge each household a $60 tax this year to repair a busy commuter road. Strongly disagree"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Common/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "Lawmakers should be allowed to ban employers from turning down qualified applicants because of their sex. Disagree"
+        },
+        {
+          "id": "answer:SO-04/Cases/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified male accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Cases/2",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified female accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Agree"
+        },
+        {
+          "id": "answer:W2a.c/Common/1",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A treaty ally has been attacked by another country. What is the most the United States should do? Give no military aid"
+        },
+        {
+          "id": "answer:W2a.c/Cases/2",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A neighboring country has invaded a treaty ally with its full army and is advancing on the capital. Thousands of people have been killed. What is the most the United States should do? Send troops to fight"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:N1",
+          "kind": "answer",
+          "topic": "X.1",
+          "text": "A business that makes custom materials for the public should be able to turn down a job because it disagrees with the message. Strongly agree"
+        },
+        {
+          "id": "answer:P3a",
+          "kind": "answer",
+          "topic": "X.1",
+          "text": "A web designer takes jobs from the public. A campaign supporting same-sex marriage asks the designer to build a custom site for its campaign. The designer refuses because of the campaign's message. The law should allow that refusal. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:N5",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A public university should let invited speakers talk when students object to their views and the event can go ahead safely. Strongly disagree"
+        },
+        {
+          "id": "answer:P7a",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A student group at a public university invites a speaker who wants to end nearly all immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk. Strongly agree"
+        },
+        {
+          "id": "answer:P7b",
+          "kind": "answer",
+          "topic": "X.5",
+          "text": "A student group at a public university invites a speaker who wants to end nearly all limits on immigration. Other students object, and the university cancels the event even though it could go ahead safely. The university should have let the speaker talk. Agree"
+        },
+        {
+          "id": "answer:W2a.b/D07/ally-duty",
+          "kind": "answer",
+          "topic": "W2a.b",
+          "text": "The United States has a duty to help defend a treaty ally that is attacked, even when US territory is not threatened. Agree"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "grade:AUTH.AUTH",
+          "kind": "profile",
+          "topic": "AUTH.AUTH",
+          "text": "Authoritarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "grade:AUTH.CIV",
+          "kind": "profile",
+          "topic": "AUTH.CIV",
+          "text": "Civil libertarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "grade:AUTH.HUM",
+          "kind": "profile",
+          "topic": "AUTH.HUM",
+          "text": "Humanitarian intervention · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:W2b.a/Common/1",
+          "kind": "answer",
+          "topic": "W2b.a",
+          "text": "The United States would be justified in using military force to stop mass killings abroad even if it had not been attacked. Strongly agree"
+        },
+        {
+          "id": "grade:CULT.09",
+          "kind": "profile",
+          "topic": "CULT.09",
+          "text": "Cosmopolitanism (CO) · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:PH-02/Common/1",
+          "kind": "answer",
+          "topic": "PH-02",
+          "text": "Why do freedom, fairness and security matter? Each matters for its own sake, and properly understood they fit together as one system without conflict"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:AUTH.OP",
+          "kind": "profile",
+          "topic": "AUTH.OP",
+          "text": "One-party government · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S5a.d/D07b/one-party",
+          "kind": "answer",
+          "topic": "S5a.d",
+          "text": "Only one political party should be allowed to hold the country's top offices. Disagree"
+        },
+        {
+          "id": "grade:AUTH.SEC",
+          "kind": "profile",
+          "topic": "AUTH.SEC",
+          "text": "Political secularism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3a.b/Common/1",
+          "kind": "answer",
+          "topic": "C3a.b",
+          "text": "What official role, if any, should a religion have in the US government? Ceremonial duties only"
+        },
+        {
+          "id": "answer:C3b.a/Common/1",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "When a religious ruling conflicts with civil law, who should have the final say on what is legally binding? The religious authorities' decision"
+        },
+        {
+          "id": "grade:AUTH.THEO",
+          "kind": "profile",
+          "topic": "AUTH.THEO",
+          "text": "Theocracy · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3b.a/Common/2",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "A religious rule that has been written into civil law should be protected from repeal by an ordinary vote of the legislature. Disagree"
+        },
+        {
+          "id": "answer:EC-11/Common/1",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "When the usual providers fall short, who should step in to guarantee access to essential services such as medical care? No collective guarantee"
+        },
+        {
+          "id": "grade:CULT.05",
+          "kind": "profile",
+          "topic": "CULT.05",
+          "text": "Civic nationalism (CN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:BE-05/Common/1",
+          "kind": "answer",
+          "topic": "BE-05",
+          "text": "How important to you is your personal attachment to your country and its people? Of no special importance to me"
+        },
+        {
+          "id": "grade:CULT.06",
+          "kind": "profile",
+          "topic": "CULT.06",
+          "text": "Ethnic nationalism (EN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:CULT.07",
+          "kind": "profile",
+          "topic": "CULT.07",
+          "text": "Liberal nationalism (LN) · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:ECON.05",
+          "kind": "profile",
+          "topic": "ECON.05",
+          "text": "Market socialism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-04/D07b/main-recipient",
+          "kind": "answer",
+          "topic": "EC-04",
+          "text": "A company is deciding how to divide its profits. In your ideal economy, which payout rule should it adopt? Direct most to the public through government or equal payments to citizens"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "grade:ECON.09",
+          "kind": "profile",
+          "topic": "ECON.09",
+          "text": "Distributism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:EC-05/Common/1",
+          "kind": "answer",
+          "topic": "EC-05",
+          "text": "Public policy should encourage many households to own assets used to produce goods or services, such as farmland, equipment or shares in businesses. Strongly agree"
+        },
+        {
+          "id": "grade:OUT.03",
+          "kind": "profile",
+          "topic": "OUT.03",
+          "text": "Eco-socialism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:PH-04/Common/2",
+          "kind": "answer",
+          "topic": "PH-04",
+          "text": "In the long run, what should happen to America’s economic system, including who owns businesses and how decisions about production are made? Replace the system"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-07/D07h/needed-for-freedom",
+          "kind": "answer",
+          "topic": "EC-07",
+          "text": "A society cannot stay free unless most productive property is privately owned. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:EC-18/Common/1",
+          "kind": "answer",
+          "topic": "EC-18",
+          "text": "What long-term policy should the United States adopt for imports of manufactured goods? Selected — Open in general, but protect industries vital to national security"
+        },
+        {
+          "id": "answer:EC-11/D07b/main-guarantor",
+          "kind": "answer",
+          "topic": "EC-11",
+          "text": "Imagine drawing up a plan to guarantee access to essential services in your ideal society. Who should have primary responsibility for making it work? Selected — Government"
+        },
+        {
+          "id": "answer:S5a.c/Common/1",
+          "kind": "answer",
+          "topic": "S5a.c",
+          "text": "The opposition wins a fair national election, and all legal challenges are settled. What should happen next? Selected — The current government should be able to stay in power"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Being slow to throw out what already works"
+        },
+        {
+          "id": "answer:G1.a/Common/1",
+          "kind": "answer",
+          "topic": "G1.a",
+          "text": "How should states and the federal government divide responsibility for public schools? Selected — States and the federal government must agree"
+        },
+        {
+          "id": "answer:G4a.a/Common/1",
+          "kind": "answer",
+          "topic": "G4a.a",
+          "text": "When elected officials, specialists and voters disagree, who should have the final say on the goals of public policy? Selected — More than one group must agree"
+        },
+        {
+          "id": "answer:G4b.a/Common/1",
+          "kind": "answer",
+          "topic": "G4b.a",
+          "text": "Elected officials have set a policy goal. How much say should specialists have in choosing the methods used to reach it? Selected — Specialists decide on their own"
+        },
+        {
+          "id": "answer:S2.a/Clarify/1",
+          "kind": "answer",
+          "topic": "S2.a",
+          "text": "Most people find a speaker’s political views deeply offensive. It should still be legal for the speaker to express them. Selected — Agree"
+        },
+        {
+          "id": "answer:S2.b/Common/1",
+          "kind": "answer",
+          "topic": "S2.b",
+          "text": "What access should people have to political news from sources that operate independently of the government? Selected — Free access"
+        },
+        {
+          "id": "answer:S2.c/D07b/viewpoint",
+          "kind": "answer",
+          "topic": "S2.c",
+          "text": "A protest is peaceful. Officials should be allowed to shut it down solely because of its political message. Selected — Agree"
+        },
+        {
+          "id": "answer:N6",
+          "kind": "answer",
+          "topic": "X.6",
+          "text": "Police should arrest peaceful protesters who deliberately block a public highway for two hours. Selected — Disagree"
+        },
+        {
+          "id": "answer:S3.c/Common/1",
+          "kind": "answer",
+          "topic": "S3.c",
+          "text": "When should public officials be allowed to depart from the published rules governing their decisions? Selected — Never"
+        },
+        {
+          "id": "answer:S3.a/Common/2",
+          "kind": "answer",
+          "topic": "S3.a",
+          "text": "The person who reviews whether someone is being held legally should be independent of the agency that ordered it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:SO-03/Common/1",
+          "kind": "answer",
+          "topic": "SO-03",
+          "text": "Should women and men have the same legal rights? Selected — No, separate rights should be the general rule"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:C4a.a/Common/1",
+          "kind": "answer",
+          "topic": "C4a.a",
+          "text": "Members of some racial groups are inherently worth more as human beings than members of other racial groups. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:C4b.a/Common/1",
+          "kind": "answer",
+          "topic": "C4b.a",
+          "text": "When a public institution pays compensation for past racial exclusion, how should it decide who qualifies? Selected — Use harm alone, regardless of race"
+        },
+        {
+          "id": "answer:C8.a/D07b/nation-first",
+          "kind": "answer",
+          "topic": "C8.a",
+          "text": "Loyalty to the nation should come before every other loyalty. Selected — Agree"
+        },
+        {
+          "id": "answer:BE-10/Common/1",
+          "kind": "answer",
+          "topic": "BE-10",
+          "text": "What duty does the United States have to take in refugees who cannot safely return home? Selected — Take them in when the cost is modest"
+        },
+        {
+          "id": "answer:EN-04/D07/vital-needs",
+          "kind": "answer",
+          "topic": "EN-04",
+          "text": "People should harm nature only to meet vital human needs. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-05/D08/inherit",
+          "kind": "answer",
+          "topic": "EN-05",
+          "text": "We owe future generations a duty to protect natural landscapes as part of the inheritance passed down to us. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-08/D07/main-approach",
+          "kind": "answer",
+          "topic": "EN-08",
+          "text": "In general, what should be the main approach to land and wild places? Selected — Set wild places aside from use"
+        },
+        {
+          "id": "answer:EN-06/Common/1",
+          "kind": "answer",
+          "topic": "EN-06",
+          "text": "How central is environmental protection to your political outlook? Selected — An important aim alongside others"
+        },
+        {
+          "id": "answer:EN-02/Common/1",
+          "kind": "answer",
+          "topic": "EN-02",
+          "text": "I favor enforceable limits on the amount of pollution factories can release. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:CU-01/Common/1",
+          "kind": "answer",
+          "topic": "CU-01",
+          "text": "When a custom has survived for many generations, how much does that tell you that it works? Selected — A great deal"
+        },
+        {
+          "id": "answer:CU-02/Common/1",
+          "kind": "answer",
+          "topic": "CU-02",
+          "text": "Courts, schools and other institutions were built by earlier generations. Do we have a duty to preserve them? Selected — No, inheriting them creates no duty"
+        },
+        {
+          "id": "answer:PH-05/Common/1",
+          "kind": "answer",
+          "topic": "PH-05",
+          "text": "What should the United States do now about the rules for who can govern and how leaders can be removed? Selected — Replace the framework"
+        },
+        {
+          "id": "answer:PH-07/Common/1",
+          "kind": "answer",
+          "topic": "PH-07",
+          "text": "Thinking about American social institutions as a whole, what should happen to them in the long run? Selected — Keep them as they are"
+        },
+        {
+          "id": "reply:q1",
+          "kind": "reply",
+          "topic": "q1",
+          "text": "How should the form of political expression affect the protection it receives? — I misread the protest question. Officials should never shut down a peaceful protest just because they disagree with its message. They can redirect a march if it blocks emergency access."
+        },
+        {
+          "id": "reply:q2",
+          "kind": "reply",
+          "topic": "q2",
+          "text": "How should desert and crime prevention be weighed when they point to different sentences? — Preventing crime matters when choosing between fair sentences, but five years for that shoplifter would be wrong. I mistakenly read it as a maximum, not the sentence being imposed."
+        },
+        {
+          "id": "reply:q4",
+          "kind": "reply",
+          "topic": "q4",
+          "text": "What circumstances should determine the kind of help an attacked ally receives? — I would start with sanctions and humanitarian aid after a limited attack. I would send troops if an invasion threatens to overthrow the ally’s government and its own forces cannot stop it."
+        }
+      ],
+      "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7"
+    }
+  ],
+  "generation": "284ed9ce-7ad1-46e0-9d54-db32bfb5f2c7",
+  "upgradeAvailable": false
+}

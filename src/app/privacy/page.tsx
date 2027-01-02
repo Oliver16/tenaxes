@@ -13,6 +13,9 @@ export default function Privacy(){
     <p>If you register, Supabase manages your email, password credentials and login sessions. Account results and drafts are associated with your account. You can choose to move guest records to your account.</p>
     <h2>Survey analytics</h2>
     <p>Administrators review aggregate patterns in saved answers, scores and drafts to improve the survey. We also count sharing activity and track survey starts, edits, pauses and completions using a random session identifier. We estimate active time from saves. These activity summaries omit answer text, account identifiers and sharing links. Reports cover up to 90 days of activity summaries. Older summaries are cleared during routine cleanup.</p>
+    <h2>Optional Deep Dive</h2>
+    <p>If you choose Deep Dive, we send selected survey questions and answers, profile evidence, coverage summaries and any clarification replies to OpenAI. These can reveal political opinions. Leave identifying details out of your replies. We request that OpenAI not store the response. Provider processing and safety retention may still apply.</p>
+    <p>We keep each reading, its supporting excerpts and replies with your private result until you delete Deep Dive or the result. Editing a reply creates a new version. Earlier versions retain earlier replies. Comparison links exclude this material. Deleting Deep Dive clears its readings and replies. Usage counts for enforcing limits remain.</p>
     <h2>Who has access</h2>
     <p>Vercel hosts the site and scoring service. Supabase provides authentication and database storage. These providers process requests and may log technical information such as IP addresses, request paths and times. Authorized administrators can access stored data for operations and support.</p>
     <h2>What a comparison reveals</h2>

@@ -37,7 +37,7 @@ test('builds a deterministic minimized packet using routed positions and review 
   assert.ok(packet.citations.length < 40)
 })
 
-test('requires exact grounding and limits clarification to one neutral vetted selection', () => {
+test('requires exact grounding and permits multiple distinct vetted clarifications', () => {
   const evidence = makeEvidence()
   const output = selection(evidence)
   assert.deepEqual(validateFindings(output, evidence), output)
@@ -49,7 +49,9 @@ test('requires exact grounding and limits clarification to one neutral vetted se
   assert.equal(validateFindings(unsupported, evidence), null)
   const extra = { ...output, identity: 'invented inference' }
   assert.equal(validateFindings(extra, evidence), null)
-  assert.equal(validateFindings({ ...output, clarification: evidence.candidates.clarification.slice(0, 2).map(select) }, evidence), null)
+  const several = { ...output, clarification: evidence.candidates.clarification.slice(0, 2).map(select) }
+  assert.equal(several.clarification.length, 2)
+  assert.deepEqual(validateFindings(several,evidence), several)
 })
 
 test('narrative references have to come from selections and cannot ascribe skipped answers or sensitive traits', () => {

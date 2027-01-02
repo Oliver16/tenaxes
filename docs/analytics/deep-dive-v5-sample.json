@@ -1,0 +1,550 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-5",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "b8f73126-66de-4acf-a813-2c7cf0acb799",
+      "revision": 1,
+      "createdAt": "2027-01-01T07:22:32.744Z",
+      "rubric": "deep-dive-5",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "Care for others, with limits still to settle",
+          "support": [
+            "answer:BE-04/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:PH-02/Common/1",
+            "answer:SO-10/Common/1",
+            "answer:S4.b/Common/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1",
+            "answer:G5.c/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:G6.a/Common/2",
+            "answer:CU-07.N/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:O5.a/Common/3"
+          ],
+          "counter": [
+            "answer:PH-01/Common/1",
+            "answer:S4.c/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:O5.a/Clarify/1"
+          ],
+          "reading": "When you can prevent starvation abroad at little cost, you regard helping as a moral obligation. Everyone has equal fundamental worth, but that does not mean every duty is identical: fellow citizens can receive some priority, though not over anyone’s basic needs. You also hold that freedom, fairness and security matter for their own sake and fit together. What makes an act right beyond these cases remains open, especially since you reject moral rules that apply everywhere.\n\nYou would leave adults free to possess a small amount of marijuana at home without penalty or special rules. You also reject moral wrongness alone as a reason to ban a harmless adult choice. But you would protect only some harmless departures from social custom, leaving the boundary unclear. The recurring question is when another person’s conduct gives others a claim to restrict it, rather than merely a reason to disapprove.\n\nA government can earn a moral right to demand obedience from people who never consented, but only by meeting requirements you do not specify here. You also regard proper passage as enough, by itself, to create a moral duty to obey a law, while allowing that peaceful lawbreaking can be morally justified. People should speak up when officials threaten someone else’s freedom. Yet you would allow only the governing party to compete to run the country, narrowing who can challenge its power through elections.\n\nYou think better upbringing and institutions can do very little to overcome common failings such as selfishness and poor judgment. That is not distrust of everyone: you also see ordinary people in your country as guided by a strong sense of right and wrong. When decision-makers make mistakes, you place most trust in being slow to discard what works. That safeguard could reflect respect for experience as well as doubt about improving judgment.\n\nA good society, on your choices, would let people share more evenly in prosperity and join institutions that make room for established minority communities’ customs. Both choices suggest that belonging should not depend entirely on private resources or cultural sameness. You want income differences reduced as an explicit public policy goal. But you reject a government duty to help people in poverty when private charity is available, so your personal duty to help does not automatically become that public obligation.\n\nThe hardest test of care for others comes when protecting them would cost an offender more time than the crime deserves. You reject excessive punishment even when it would prevent more crime, yet would allow a judge to impose five years on a first-time shoplifter under exactly that assumption. One reading treats the limit as firm; another permits an exception for a strong enough protective effect. They would give different answers in a new case where a lesser benefit is expected.",
+          "passages": [
+            {
+              "heading": "What we owe each other",
+              "text": "When you can prevent starvation abroad at little cost, you regard helping as a moral obligation. Everyone has equal fundamental worth, but that does not mean every duty is identical: fellow citizens can receive some priority, though not over anyone’s basic needs. You also hold that freedom, fairness and security matter for their own sake and fit together. What makes an act right beyond these cases remains open, especially since you reject moral rules that apply everywhere."
+            },
+            {
+              "heading": "What freedom protects",
+              "text": "You would leave adults free to possess a small amount of marijuana at home without penalty or special rules. You also reject moral wrongness alone as a reason to ban a harmless adult choice. But you would protect only some harmless departures from social custom, leaving the boundary unclear. The recurring question is when another person’s conduct gives others a claim to restrict it, rather than merely a reason to disapprove."
+            },
+            {
+              "heading": "When authority is legitimate",
+              "text": "A government can earn a moral right to demand obedience from people who never consented, but only by meeting requirements you do not specify here. You also regard proper passage as enough, by itself, to create a moral duty to obey a law, while allowing that peaceful lawbreaking can be morally justified. People should speak up when officials threaten someone else’s freedom. Yet you would allow only the governing party to compete to run the country, narrowing who can challenge its power through elections."
+            },
+            {
+              "heading": "A view of human nature",
+              "text": "You think better upbringing and institutions can do very little to overcome common failings such as selfishness and poor judgment. That is not distrust of everyone: you also see ordinary people in your country as guided by a strong sense of right and wrong. When decision-makers make mistakes, you place most trust in being slow to discard what works. That safeguard could reflect respect for experience as well as doubt about improving judgment."
+            },
+            {
+              "heading": "What society is for",
+              "text": "A good society, on your choices, would let people share more evenly in prosperity and join institutions that make room for established minority communities’ customs. Both choices suggest that belonging should not depend entirely on private resources or cultural sameness. You want income differences reduced as an explicit public policy goal. But you reject a government duty to help people in poverty when private charity is available, so your personal duty to help does not automatically become that public obligation."
+            },
+            {
+              "heading": "The hardest test",
+              "text": "The hardest test of care for others comes when protecting them would cost an offender more time than the crime deserves. You reject excessive punishment even when it would prevent more crime, yet would allow a judge to impose five years on a first-time shoplifter under exactly that assumption. One reading treats the limit as firm; another permits an exception for a strong enough protective effect. They would give different answers in a new case where a lesser benefit is expected."
+            }
+          ]
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Rules for officials, not just promises",
+          "support": [
+            "answer:S3.c/Common/1",
+            "answer:S3.a/Common/2"
+          ],
+          "counter": [
+            "answer:S5b.f/Common/1"
+          ],
+          "reading": "You would never let officials depart from their published decision rules, and you want someone independent of the detaining agency to review whether detention is legal. Both choices put limits outside an official’s personal discretion. But an applicant denied a business permit could complain without demanding a review, so the strength of that protection varies with the decision."
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Help across borders when costs are modest",
+          "support": [
+            "answer:BE-04/Common/1",
+            "answer:BE-10/Common/1",
+            "answer:W2a.b/D07/ally-duty"
+          ],
+          "counter": [
+            "answer:W2a.c/Common/1"
+          ],
+          "reading": "Your obligation to help is not confined to fellow citizens. You support helping prevent starvation abroad when it costs little, and taking in refugees who cannot safely return home when the cost is modest. Neither answer settles what should happen when helping is expensive. Your separate view that the United States owes an attacked treaty ally help does not specify which aid it must provide."
+        },
+        {
+          "id": "tensions-4",
+          "section": "tensions",
+          "title": "Following the court depends on the case",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a"
+          ],
+          "counter": [
+            "answer:P6b"
+          ],
+          "reading": "In general, you would require a president to follow a final ruling against an order. You apply that requirement when the order restricts certain gun sales, but not when it restricts certain abortions. The two cases point in different directions, though they do not establish why: the subject of the order or another feature of the case could matter."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "Emergency power after danger passes",
+          "support": [
+            "answer:S5b.e/Common/1"
+          ],
+          "counter": [
+            "answer:S5b.e/Cases/2"
+          ],
+          "reading": "You would let a president extend thirty-day emergency powers alone. Yet after severe flooding, when transport remains disrupted but homes face no immediate danger, you would let no one extend a governor’s evacuation power. The cases differ in who holds power, which power is at stake and the remaining danger; the answers do not isolate which difference matters."
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "A general hiring rule and two applicants",
+          "support": [
+            "answer:SO-04/Common/1"
+          ],
+          "counter": [
+            "answer:SO-04/Cases/1",
+            "answer:SO-04/Cases/2"
+          ],
+          "reading": "You disagree that lawmakers should be allowed to ban employers from rejecting qualified applicants because of sex. Yet you would let lawmakers prohibit an employer from rejecting either a qualified male accountant or a qualified female accountant solely because of sex. The specific choices sit uneasily with the general one; they do not reveal whether the type of job or the breadth of the rule matters."
+        },
+        {
+          "id": "convention-7",
+          "section": "convention",
+          "title": "Private ownership, public direction",
+          "support": [
+            "answer:EC-01/Common/1/Detail",
+            "answer:EC-03/D07b/main-finance",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-08/Repair/main-endpoint-mechanism"
+          ],
+          "counter": [],
+          "reading": "In your ideal economy, outside investors would own businesses most often, and private investors and banks would mainly decide financing independently. Yet government bodies answerable to elected representatives would have final authority over major decisions at large companies, and government would set production targets. Private ownership here does not mean leaving every major production decision to owners."
+        },
+        {
+          "id": "relationships-8",
+          "section": "relationships",
+          "title": "Treaties and national choice",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D08/delegated",
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "counter": [],
+          "reading": "The institutional internationalism and national sovereignty profiles both have qualified fits, not full ones. You generally consider the United States bound by a majority decision within an existing treaty agreement. That answer supports the international-institution profile while also qualifying the sovereignty profile. Your separate preference for a national veto when vital interests are affected points toward retaining national control."
+        },
+        {
+          "id": "relationships-9",
+          "section": "relationships",
+          "title": "Who may compete and who may hold office",
+          "support": [
+            "grade:AUTH.AUTH",
+            "grade:AUTH.OP",
+            "answer:S5a.a/Common/1"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ],
+          "reading": "The authoritarianism profile has a full fit, while the one-party government profile records shared evidence with contrary evidence, not a match. The governing party alone could compete to run the country on your answer. That same answer is part of both profiles’ evidence, but you disagree that only one party should be allowed to hold the country’s top offices. Competition and holding office are distinct questions here."
+        }
+      ],
+      "questions": [
+        {
+          "text": "Does preventing crime ever justify that extra prison time?",
+          "why": "You reject extra prison time even if it prevents more crime. But you’d allow five years for a first-time shoplifter under that assumption.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:BE-04/Common/1",
+            "answer:BE-16/Common/1",
+            "answer:BE-03/Common/1",
+            "answer:PH-02/Common/1",
+            "answer:SO-10/Common/1",
+            "answer:S4.b/Common/1",
+            "answer:S1.a/Common/1",
+            "answer:S1.b/Common/1",
+            "answer:S6.b/Common/1",
+            "answer:G5.c/Common/1",
+            "answer:CU-07.D/Explore/1",
+            "answer:G6.a/Common/2",
+            "answer:CU-07.N/Common/1",
+            "answer:EC-10/Common/1",
+            "answer:BE-15/Clarify/1",
+            "answer:O5.a/Common/3",
+            "answer:PH-01/Common/1",
+            "answer:S4.c/Common/1",
+            "answer:S5a.a/Common/1",
+            "answer:CU-10/Clarify/1",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What mattered to you when deciding whether the president should follow each ruling?",
+          "why": "You’d require a president to follow a ruling against an order restricting gun sales. You wouldn’t require it for an order restricting abortions.",
+          "id": "q2",
+          "findingId": "tensions-4",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What mattered to you about letting the president extend powers but not the governor?",
+          "why": "You’d let a president extend emergency powers alone. After severe flooding, with transport disrupted but homes no longer in immediate danger, you’d let no one extend a governor’s evacuation power.",
+          "id": "q3",
+          "findingId": "tensions-5",
+          "refs": [
+            "answer:S5b.e/Common/1",
+            "answer:S5b.e/Cases/2"
+          ]
+        },
+        {
+          "text": "What mattered to you about allowing the ban for accountant jobs but not generally?",
+          "why": "You oppose letting lawmakers ban employers from rejecting qualified applicants because of sex. But you’d let them ban it for qualified male or female accountants.",
+          "id": "q4",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:SO-04/Common/1",
+            "answer:SO-04/Cases/1",
+            "answer:SO-04/Cases/2"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:EC-10/Common/1",
+          "kind": "answer",
+          "topic": "EC-10",
+          "text": "Reducing the difference between high and low incomes should be an explicit goal of public policy. Strongly agree"
+        },
+        {
+          "id": "answer:S5b.e/Common/1",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "The president is given emergency powers for thirty days. Who should be able to extend them? The president may extend them alone"
+        },
+        {
+          "id": "answer:S5b.e/Cases/2",
+          "kind": "answer",
+          "topic": "S5b.e",
+          "text": "Thirty days after severe flooding, transportation is still disrupted, but homes are no longer in immediate danger. Who should be able to extend the governor’s emergency power to order evacuations? No one should be able to extend it"
+        },
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Common/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "Lawmakers should be allowed to ban employers from turning down qualified applicants because of their sex. Disagree"
+        },
+        {
+          "id": "answer:SO-04/Cases/1",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified male accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Strongly agree"
+        },
+        {
+          "id": "answer:SO-04/Cases/2",
+          "kind": "answer",
+          "topic": "SO-04",
+          "text": "An employer refuses to hire a qualified female accountant solely because of sex. Lawmakers should be allowed to prohibit that hiring decision. Agree"
+        },
+        {
+          "id": "answer:W2a.c/Common/1",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A treaty ally has been attacked by another country. What is the most the United States should do? Give no military aid"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:W2a.b/D07/ally-duty",
+          "kind": "answer",
+          "topic": "W2a.b",
+          "text": "The United States has a duty to help defend a treaty ally that is attacked, even when US territory is not threatened. Agree"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "grade:AUTH.AUTH",
+          "kind": "profile",
+          "topic": "AUTH.AUTH",
+          "text": "Authoritarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "answer:BE-04/Common/1",
+          "kind": "answer",
+          "topic": "BE-04",
+          "text": "When we can prevent people in another country from starving at little cost to ourselves, we have a moral obligation to help. Strongly agree"
+        },
+        {
+          "id": "answer:BE-15/Clarify/1",
+          "kind": "answer",
+          "topic": "BE-15",
+          "text": "Which approach to minority communities established in the United States for generations comes closest to your view? These communities should join shared institutions, and those institutions should make room for their customs"
+        },
+        {
+          "id": "answer:PH-02/Common/1",
+          "kind": "answer",
+          "topic": "PH-02",
+          "text": "Why do freedom, fairness and security matter? Each matters for its own sake, and properly understood they fit together as one system without conflict"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S1.a/Common/1",
+          "kind": "answer",
+          "topic": "S1.a",
+          "text": "Can a government have a moral right to demand obedience from people who never personally agreed to its rule? Only if it earns that right by meeting specific requirements"
+        },
+        {
+          "id": "grade:AUTH.OP",
+          "kind": "profile",
+          "topic": "AUTH.OP",
+          "text": "One-party government · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S5a.d/D07b/one-party",
+          "kind": "answer",
+          "topic": "S5a.d",
+          "text": "Only one political party should be allowed to hold the country's top offices. Disagree"
+        },
+        {
+          "id": "answer:BE-03/Common/1",
+          "kind": "answer",
+          "topic": "BE-03",
+          "text": "When you have a duty to help people in need, what difference should it make that some are fellow citizens? Fellow citizens get some priority, but not over anyone's basic needs"
+        },
+        {
+          "id": "answer:EC-01/Common/1/Detail",
+          "kind": "answer",
+          "topic": "EC-01",
+          "text": "Imagine opening a directory of every business in your ideal economy. What ownership pattern would you want to see most often? Outside investors"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:S5b.f/Common/1",
+          "kind": "answer",
+          "topic": "S5b.f",
+          "text": "A government agency denies an application for a business permit. What chance should the applicant have to challenge the decision? Selected — May complain but cannot demand review"
+        },
+        {
+          "id": "answer:CU-07.N/Common/1",
+          "kind": "answer",
+          "topic": "CU-07.N",
+          "text": "Everyone makes bad decisions, including people in power. What do you trust most to limit the damage? Selected — Being slow to throw out what already works"
+        },
+        {
+          "id": "answer:G5.c/Common/1",
+          "kind": "answer",
+          "topic": "G5.c",
+          "text": "People should be encouraged to speak up when officials abuse their power in ways that threaten someone else’s freedom. Selected — Agree"
+        },
+        {
+          "id": "answer:G6.a/Common/2",
+          "kind": "answer",
+          "topic": "G6.a",
+          "text": "As a group, ordinary people in my country today are guided by a strong sense of right and wrong. Selected — Agree"
+        },
+        {
+          "id": "answer:S1.b/Common/1",
+          "kind": "answer",
+          "topic": "S1.b",
+          "text": "The fact that a law was properly passed is enough, by itself, to give me a moral duty to obey it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:S4.b/Common/1",
+          "kind": "answer",
+          "topic": "S4.b",
+          "text": "If something an adult freely chooses to do is morally wrong, that should count as a reason to ban it, even when it harms no one else. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:S4.c/Common/1",
+          "kind": "answer",
+          "topic": "S4.c",
+          "text": "How much legal freedom should adults have to live in ways that go against social custom but harm no one else? Selected — Freedom to choose only some of them"
+        },
+        {
+          "id": "answer:SO-10/Common/1",
+          "kind": "answer",
+          "topic": "SO-10",
+          "text": "What should happen under the law to an adult who has a small amount of marijuana at home for personal use? Selected — No penalty and no special rules on having it"
+        },
+        {
+          "id": "answer:S3.c/Common/1",
+          "kind": "answer",
+          "topic": "S3.c",
+          "text": "When should public officials be allowed to depart from the published rules governing their decisions? Selected — Never"
+        },
+        {
+          "id": "answer:S3.a/Common/2",
+          "kind": "answer",
+          "topic": "S3.a",
+          "text": "The person who reviews whether someone is being held legally should be independent of the agency that ordered it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:CU-10/Clarify/1",
+          "kind": "answer",
+          "topic": "CU-10",
+          "text": "Government has a duty to help people living in poverty even when private charity is available. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:BE-10/Common/1",
+          "kind": "answer",
+          "topic": "BE-10",
+          "text": "What duty does the United States have to take in refugees who cannot safely return home? Selected — Take them in when the cost is modest"
+        },
+        {
+          "id": "answer:PH-01/Common/1",
+          "kind": "answer",
+          "topic": "PH-01",
+          "text": "Which moral rules, if any, apply to everyone regardless of where they live? Selected — No moral rule applies to everyone"
+        },
+        {
+          "id": "answer:CU-07.D/Explore/1",
+          "kind": "answer",
+          "topic": "CU-07.D",
+          "text": "With better upbringing and institutions, how far could people overcome common failings, such as selfishness and poor judgment? Selected — Very little"
+        },
+        {
+          "id": "answer:S6.b/Common/1",
+          "kind": "answer",
+          "topic": "S6.b",
+          "text": "Deliberately breaking a law in a peaceful political protest can be morally justified. Selected — Strongly agree"
+        }
+      ]
+    }
+  ],
+  "generation": "b8f73126-66de-4acf-a813-2c7cf0acb799",
+  "upgradeAvailable": false
+}

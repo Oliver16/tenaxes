@@ -1,0 +1,552 @@
+{
+  "available": true,
+  "revision": 1,
+  "rubric": "deep-dive-3",
+  "sections": [
+    {
+      "id": "philosophy",
+      "title": "Your political philosophy"
+    },
+    {
+      "id": "principles",
+      "title": "Your governing principles"
+    },
+    {
+      "id": "tensions",
+      "title": "Your internal tensions"
+    },
+    {
+      "id": "convention",
+      "title": "Where you break from convention"
+    },
+    {
+      "id": "relationships",
+      "title": "Your ideological relationships"
+    },
+    {
+      "id": "questions",
+      "title": "Questions worth exploring"
+    }
+  ],
+  "history": [
+    {
+      "generation": "b9447874-c4e2-47f5-b64c-24e3811c2bc9",
+      "revision": 1,
+      "createdAt": "2027-01-01T07:06:30.213Z",
+      "rubric": "deep-dive-3",
+      "model": "gpt-6.1-terra",
+      "replies": {},
+      "edition": "original",
+      "findings": [
+        {
+          "id": "philosophy-1",
+          "section": "philosophy",
+          "title": "Public goals, different hands",
+          "support": [
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-03/D07b/main-finance",
+            "answer:G4a.a/Common/1",
+            "answer:G4b.a/Common/1"
+          ],
+          "counter": [],
+          "reading": "You seem willing to give public bodies strong control over shared outcomes without putting every decision in their hands. In your ideal economy, government sets production targets and bodies answerable to elected representatives have final authority over major decisions at large companies. Yet private investors and banks independently decide which projects receive financing. This arrangement gives public goals force while leaving an important role for private judgment.\n\nA similar division appears in government itself. When elected officials, specialists and voters disagree about policy goals, more than one group must agree; once officials set a goal, specialists choose the methods on their own. The two areas fit together because deciding what to achieve and deciding how to get there need not belong to the same people. That is different from simply putting every decision under direct political control. It also means the people setting a goal may have to accept methods they would not have chosen themselves.\n\nThe hardest test is what happens when those separate powers pull apart. If independent investors refuse to fund enough projects to meet a production target, public direction and private financial choice could both be at risk. The answers do not settle whether government should change the target, find another source of funding, or restrict investors’ choice. Protecting their independence would give public planning a firmer limit; compelling financing would give the target more force."
+        },
+        {
+          "id": "principles-2",
+          "section": "principles",
+          "title": "Limits on majorities",
+          "support": [
+            "answer:G6.c/Common/1",
+            "answer:G3.a/Common/2"
+          ],
+          "counter": [
+            "answer:G2.a/Common/1"
+          ],
+          "reading": "You give a clear majority a strong role, but not permission to override every limit. Some constitutional provisions should be impossible to amend, while a majority should decide policy within limits it cannot remove. Courts, however, should be able to identify an unconstitutional law without striking it down, leaving the practical protection of those limits less clear."
+        },
+        {
+          "id": "principles-3",
+          "section": "principles",
+          "title": "Help without family priority",
+          "support": [
+            "answer:BE-02/Common/1",
+            "answer:CU-09/Repair/Family"
+          ],
+          "counter": [],
+          "reading": "Your answers separate a person’s need for help from their family connection. Family ties carry no weight when deciding whom to help, and nearby relatives should have no special responsibility to support an adult unable to earn a living. That leaves room for help from others without assigning the duty to relatives simply because they are related."
+        },
+        {
+          "id": "principles-4",
+          "section": "principles",
+          "title": "Rules before discretion",
+          "support": [
+            "answer:S3.c/Common/1",
+            "answer:S3.a/Common/2"
+          ],
+          "counter": [
+            "answer:S5b.f/Common/1"
+          ],
+          "reading": "You favor published rules that officials cannot depart from and an independent reviewer when someone is detained. Both choices limit an agency’s ability to settle its own case. But a business denied a permit could complain without being able to demand a review, so the chance to challenge a decision is not equally strong in every setting."
+        },
+        {
+          "id": "tensions-5",
+          "section": "tensions",
+          "title": "A fair sentence and a useful one",
+          "support": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ],
+          "counter": [],
+          "reading": "You reject punishment more severe than a crime deserves, even when it would prevent more crime. Yet you would allow a judge to give a first-time shoplifter five years when the case specifies that this is more time than the offense deserves but would sharply reduce shoplifting. The case directly tests the stated limit, rather than merely describing a sentence that might still be fair."
+        },
+        {
+          "id": "tensions-6",
+          "section": "tensions",
+          "title": "When a president loses in court",
+          "support": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a"
+          ],
+          "counter": [
+            "answer:P6b"
+          ],
+          "reading": "Your general answer requires a president to follow a final ruling against an order. You apply that rule when the order restricts gun sales, but not when it restricts abortions. The court’s final ruling and the president’s refusal stay the same; the subject of the order changes. The answers leave open what about that difference matters."
+        },
+        {
+          "id": "tensions-7",
+          "section": "tensions",
+          "title": "Local control and safe water",
+          "support": [
+            "answer:G1.c/Common/1"
+          ],
+          "counter": [
+            "answer:G1.c/Clarify/1"
+          ],
+          "reading": "You favor giving a public service to the most local government that can run it well. Yet when a town cannot keep its water safe alone, you would leave it responsible without outside help, even though money and expertise could make safe local operation possible. Residents would bear the risk of unsafe water; the case leaves unclear why outside help should be withheld."
+        },
+        {
+          "id": "tensions-8",
+          "section": "tensions",
+          "title": "A promise to an ally",
+          "support": [
+            "answer:W2a.b/D07/ally-duty",
+            "answer:W2a.c/Cases/2"
+          ],
+          "counter": [
+            "answer:W2a.c/Common/1"
+          ],
+          "reading": "You accept a duty to help defend an attacked treaty ally, but in a general case choose no military aid as the most the United States should do. In a described invasion with thousands killed and the capital threatened, you would send troops. Severity may distinguish the two cases, though the answers do not identify which detail changes the response."
+        },
+        {
+          "id": "tensions-9",
+          "section": "tensions",
+          "title": "Protest and its message",
+          "support": [
+            "answer:S2.a/Clarify/1",
+            "answer:N6"
+          ],
+          "counter": [
+            "answer:S2.c/D07b/viewpoint"
+          ],
+          "reading": "You support legal protection for deeply offensive political speech and oppose arresting peaceful protesters who block a highway for two hours. At the same time, you would allow officials to shut down a peaceful protest solely because of its political message. The answers distinguish speech and one kind of protest from another, but do not explain why a message alone can justify a shutdown."
+        },
+        {
+          "id": "convention-10",
+          "section": "convention",
+          "title": "Equal worth, different rights",
+          "support": [
+            "answer:BE-16/Common/1",
+            "answer:SO-12/Common/1",
+            "answer:SO-03/Common/1"
+          ],
+          "counter": [],
+          "reading": "You affirm that every person has equal fundamental worth and reject a social order that systematically subjects women to men. You also favor separate legal rights for women and men as the general rule. Equal worth therefore does not, in these answers, automatically require the same legal rights; the remaining question is what those separate rights would permit or restrict."
+        },
+        {
+          "id": "convention-11",
+          "section": "convention",
+          "title": "Protecting wild places",
+          "support": [
+            "answer:EN-08/D07/main-approach",
+            "answer:EN-02/Common/1"
+          ],
+          "counter": [
+            "answer:EN-05/D08/inherit",
+            "answer:EN-04/D07/vital-needs"
+          ],
+          "reading": "You favor setting wild places aside from use and enforceable limits on factory pollution, while rejecting a duty to preserve natural landscapes as an inheritance for future generations. These positions support protection without making that particular duty its stated basis. You also reject limiting harm to nature only to cases of vital human need, leaving room for some other uses."
+        },
+        {
+          "id": "relationships-12",
+          "section": "relationships",
+          "title": "Treaties and national control",
+          "support": [
+            "grade:AUTH.INT",
+            "grade:AUTH.SOV",
+            "answer:W1.a/D08/delegated",
+            "answer:W1.a/D07k/vital-veto"
+          ],
+          "counter": [],
+          "reading": "The institutional internationalism and national sovereignty profiles both have qualified grades, not full ones. Accepting a treaty-authorized majority decision even after a US vote against it supports the institutional side and qualifies national control. Insisting on a national veto for vital interests points the other way. The answers do not say whether such interests are at stake in the delegated-decision case."
+        },
+        {
+          "id": "relationships-13",
+          "section": "relationships",
+          "title": "Religion and legal authority",
+          "support": [
+            "grade:AUTH.SEC",
+            "grade:AUTH.THEO",
+            "answer:C3a.b/Common/1",
+            "answer:C3b.a/Common/1"
+          ],
+          "counter": [
+            "answer:C3b.a/Common/2"
+          ],
+          "reading": "The political secularism and theocracy profiles record shared evidence, not overall matches, and both have contrary evidence. A ceremonial official role for religion points toward keeping its government role narrow, while giving religious authorities final say when a ruling conflicts with civil law points toward religious legal authority. Against a broader religious hold on law, you reject protecting a religious rule in civil law from ordinary legislative repeal."
+        },
+        {
+          "id": "relationships-14",
+          "section": "relationships",
+          "title": "Who can govern",
+          "support": [
+            "grade:AUTH.AUTH",
+            "grade:AUTH.OP",
+            "answer:S5a.a/Common/1"
+          ],
+          "counter": [
+            "answer:S5a.d/D07b/one-party"
+          ],
+          "reading": "The authoritarianism profile has a full grade, while the one-party government profile records shared evidence with a qualification. Allowing only the governing party to compete to run the country supports both relationships. Yet you reject the separate proposal that only one party should be allowed to hold the country’s top offices. Those answers leave a difference between who may compete and who may hold office."
+        }
+      ],
+      "questions": [
+        {
+          "text": "If investors won't fund enough projects, should government change the target or find other funding?",
+          "why": "You favor government production targets while letting private investors and banks decide which projects to fund.",
+          "id": "q1",
+          "findingId": "philosophy-1",
+          "refs": [
+            "answer:EC-08/Repair/main-endpoint-mechanism",
+            "answer:EC-02/D07b/main-control",
+            "answer:EC-03/D07b/main-finance",
+            "answer:G4a.a/Common/1",
+            "answer:G4b.a/Common/1"
+          ]
+        },
+        {
+          "text": "Can preventing crime ever justify giving someone more time than they deserve?",
+          "why": "You reject extra punishment to prevent crime. Yet you'd allow a five-year sentence for a first-time shoplifter, despite it being more than the crime deserves.",
+          "id": "q2",
+          "findingId": "tensions-5",
+          "refs": [
+            "answer:O5.a/Common/3",
+            "answer:O5.a/Clarify/1"
+          ]
+        },
+        {
+          "text": "What matters to you about the president following the ruling in one case but not the other?",
+          "why": "You'd have a president follow a final court ruling against a gun-sales restriction, but not against an abortion restriction.",
+          "id": "q3",
+          "findingId": "tensions-6",
+          "refs": [
+            "answer:S5b.a/Common/2",
+            "answer:P6a",
+            "answer:P6b"
+          ]
+        },
+        {
+          "text": "What concerns you about the town accepting that help?",
+          "why": "You'd leave a town responsible for its water without outside help. You chose this even though money and expertise could help it provide safe water.",
+          "id": "q4",
+          "findingId": "tensions-7",
+          "refs": [
+            "answer:G1.c/Common/1",
+            "answer:G1.c/Clarify/1"
+          ]
+        }
+      ],
+      "changedIds": [],
+      "sources": [
+        {
+          "id": "answer:O5.a/Common/3",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "No punishment should be more severe than the crime deserves, even if a harsher one would prevent more crime. Strongly agree"
+        },
+        {
+          "id": "answer:O5.a/Clarify/1",
+          "kind": "answer",
+          "topic": "O5.a",
+          "text": "Shoplifting has surged. A judge could give a first-time shoplifter five years in prison. Assume this exceeds what the offense deserves but would sharply reduce shoplifting through publicity. The judge should be allowed to impose that sentence. Strongly agree"
+        },
+        {
+          "id": "answer:W2a.c/Common/1",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A treaty ally has been attacked by another country. What is the most the United States should do? Give no military aid"
+        },
+        {
+          "id": "answer:W2a.c/Cases/2",
+          "kind": "answer",
+          "topic": "W2a.c",
+          "text": "A neighboring country has invaded a treaty ally with its full army and is advancing on the capital. Thousands of people have been killed. What is the most the United States should do? Send troops to fight"
+        },
+        {
+          "id": "answer:P6a",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain gun sales. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly agree"
+        },
+        {
+          "id": "answer:P6b",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "The Supreme Court issues a final ruling that overturns a president's order restricting certain abortions. The president says federal officials will keep enforcing the order. The president should have to follow the ruling. Strongly disagree"
+        },
+        {
+          "id": "answer:S5b.a/Common/2",
+          "kind": "answer",
+          "topic": "S5b.a",
+          "text": "Imagine a government with a president and a highest court like the Supreme Court. If that court issues a final ruling against a presidential order, what should the president be able to do? The president must comply"
+        },
+        {
+          "id": "answer:W2a.b/D07/ally-duty",
+          "kind": "answer",
+          "topic": "W2a.b",
+          "text": "The United States has a duty to help defend a treaty ally that is attacked, even when US territory is not threatened. Agree"
+        },
+        {
+          "id": "answer:W1.a/D07k/vital-veto",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "Even where the United States has agreed to international majority voting, it should insist on a national veto for decisions affecting vital national interests. Agree"
+        },
+        {
+          "id": "answer:W1.a/D08/delegated",
+          "kind": "answer",
+          "topic": "W1.a",
+          "text": "The United States agreed by treaty to accept majority decisions on a specific issue. A new decision falls within that agreement. Should the United States be bound by it even if it voted against it? Generally yes"
+        },
+        {
+          "id": "grade:AUTH.AUTH",
+          "kind": "profile",
+          "topic": "AUTH.AUTH",
+          "text": "Authoritarianism · full. The survey gives this its full fit grade. That grade describes a relationship to the survey definition."
+        },
+        {
+          "id": "answer:S5a.a/Common/1",
+          "kind": "answer",
+          "topic": "S5a.a",
+          "text": "Who should be allowed to compete to run the country? The governing party alone"
+        },
+        {
+          "id": "grade:AUTH.INT",
+          "kind": "profile",
+          "topic": "AUTH.INT",
+          "text": "Institutional internationalism · qualified. The survey gives this a qualified fit. The fit applies with qualifications."
+        },
+        {
+          "id": "grade:AUTH.SOV",
+          "kind": "profile",
+          "topic": "AUTH.SOV",
+          "text": "National sovereignty · qualified. The survey gives this a qualified fit. The fit applies with qualifications. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "grade:AUTH.OP",
+          "kind": "profile",
+          "topic": "AUTH.OP",
+          "text": "One-party government · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:S5a.d/D07b/one-party",
+          "kind": "answer",
+          "topic": "S5a.d",
+          "text": "Only one political party should be allowed to hold the country's top offices. Disagree"
+        },
+        {
+          "id": "grade:AUTH.SEC",
+          "kind": "profile",
+          "topic": "AUTH.SEC",
+          "text": "Political secularism · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3a.b/Common/1",
+          "kind": "answer",
+          "topic": "C3a.b",
+          "text": "What official role, if any, should a religion have in the US government? Ceremonial duties only"
+        },
+        {
+          "id": "answer:C3b.a/Common/1",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "When a religious ruling conflicts with civil law, who should have the final say on what is legally binding? The religious authorities' decision"
+        },
+        {
+          "id": "answer:G1.c/Common/1",
+          "kind": "answer",
+          "topic": "G1.c",
+          "text": "When a public service could be run by a town, a state or the federal government, which should get the job? The most local level that can do it well"
+        },
+        {
+          "id": "answer:G1.c/Clarify/1",
+          "kind": "answer",
+          "topic": "G1.c",
+          "text": "A town can no longer keep its water supply safe on its own. With outside money and expert help, it could keep running the service safely. What should the next level of government do? Leave the town responsible, with no help"
+        },
+        {
+          "id": "grade:AUTH.THEO",
+          "kind": "profile",
+          "topic": "AUTH.THEO",
+          "text": "Theocracy · shared. The survey records some shared evidence for the profile definition. Some recorded evidence weighs against the fit."
+        },
+        {
+          "id": "answer:C3b.a/Common/2",
+          "kind": "answer",
+          "topic": "C3b.a",
+          "text": "A religious rule that has been written into civil law should be protected from repeal by an ordinary vote of the legislature. Disagree"
+        },
+        {
+          "id": "answer:EC-02/D07b/main-control",
+          "kind": "answer",
+          "topic": "EC-02",
+          "text": "You’re writing the rules for how large companies are run in your ideal economy. Who should hold final authority over major decisions? Selected — Government bodies that answer to elected representatives"
+        },
+        {
+          "id": "answer:EC-03/D07b/main-finance",
+          "kind": "answer",
+          "topic": "EC-03",
+          "text": "In the economy you ultimately want, who should mainly decide which businesses and projects get financing? Selected — Private investors and banks acting independently"
+        },
+        {
+          "id": "answer:EC-08/Repair/main-endpoint-mechanism",
+          "kind": "answer",
+          "topic": "EC-08",
+          "text": "In the economy you ultimately want, what should be the main way to decide how much of each good or service to produce? Selected — Production targets set by government"
+        },
+        {
+          "id": "answer:G3.a/Common/2",
+          "kind": "answer",
+          "topic": "G3.a",
+          "text": "Some parts of the constitution should be impossible to change, even if supporters follow every required step to amend it. Selected — Agree"
+        },
+        {
+          "id": "answer:G2.a/Common/1",
+          "kind": "answer",
+          "topic": "G2.a",
+          "text": "Imagine you were setting the rules for a government. If its legislature passed a law that violated its constitution, what should courts be able to do? Selected — Say so publicly, but leave the law standing"
+        },
+        {
+          "id": "answer:S5b.f/Common/1",
+          "kind": "answer",
+          "topic": "S5b.f",
+          "text": "A government agency denies an application for a business permit. What chance should the applicant have to challenge the decision? Selected — May complain but cannot demand review"
+        },
+        {
+          "id": "answer:G4a.a/Common/1",
+          "kind": "answer",
+          "topic": "G4a.a",
+          "text": "When elected officials, specialists and voters disagree, who should have the final say on the goals of public policy? Selected — More than one group must agree"
+        },
+        {
+          "id": "answer:G4b.a/Common/1",
+          "kind": "answer",
+          "topic": "G4b.a",
+          "text": "Elected officials have set a policy goal. How much say should specialists have in choosing the methods used to reach it? Selected — Specialists decide on their own"
+        },
+        {
+          "id": "answer:G6.c/Common/1",
+          "kind": "answer",
+          "topic": "G6.c",
+          "text": "After public debate, a clear majority of voters supports a national policy. How should that majority shape the final decision? Selected — The majority should decide, within limits it cannot override"
+        },
+        {
+          "id": "answer:S2.a/Clarify/1",
+          "kind": "answer",
+          "topic": "S2.a",
+          "text": "Most people find a speaker’s political views deeply offensive. It should still be legal for the speaker to express them. Selected — Agree"
+        },
+        {
+          "id": "answer:S2.c/D07b/viewpoint",
+          "kind": "answer",
+          "topic": "S2.c",
+          "text": "A protest is peaceful. Officials should be allowed to shut it down solely because of its political message. Selected — Agree"
+        },
+        {
+          "id": "answer:N6",
+          "kind": "answer",
+          "topic": "X.6",
+          "text": "Police should arrest peaceful protesters who deliberately block a public highway for two hours. Selected — Disagree"
+        },
+        {
+          "id": "answer:S3.c/Common/1",
+          "kind": "answer",
+          "topic": "S3.c",
+          "text": "When should public officials be allowed to depart from the published rules governing their decisions? Selected — Never"
+        },
+        {
+          "id": "answer:S3.a/Common/2",
+          "kind": "answer",
+          "topic": "S3.a",
+          "text": "The person who reviews whether someone is being held legally should be independent of the agency that ordered it. Selected — Strongly agree"
+        },
+        {
+          "id": "answer:SO-03/Common/1",
+          "kind": "answer",
+          "topic": "SO-03",
+          "text": "Should women and men have the same legal rights? Selected — No, separate rights should be the general rule"
+        },
+        {
+          "id": "answer:SO-12/Common/1",
+          "kind": "answer",
+          "topic": "SO-12",
+          "text": "A social order in which women are systematically subject to the authority of men is unjust. Selected — Agree"
+        },
+        {
+          "id": "answer:BE-02/Common/1",
+          "kind": "answer",
+          "topic": "BE-02",
+          "text": "When deciding whom you ought to help, how much priority should a relative receive over a stranger? Selected — Family ties carry no weight"
+        },
+        {
+          "id": "answer:CU-09/Repair/Family",
+          "kind": "answer",
+          "topic": "CU-09",
+          "text": "An adult cannot earn a living and has relatives nearby who could help. What responsibility should each have? What role should the person’s relatives play? Selected — No special responsibility"
+        },
+        {
+          "id": "answer:BE-16/Common/1",
+          "kind": "answer",
+          "topic": "BE-16",
+          "text": "Every human being has the same fundamental moral worth regardless of personal circumstances. Selected — Agree"
+        },
+        {
+          "id": "answer:EN-04/D07/vital-needs",
+          "kind": "answer",
+          "topic": "EN-04",
+          "text": "People should harm nature only to meet vital human needs. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-05/D08/inherit",
+          "kind": "answer",
+          "topic": "EN-05",
+          "text": "We owe future generations a duty to protect natural landscapes as part of the inheritance passed down to us. Selected — Strongly disagree"
+        },
+        {
+          "id": "answer:EN-08/D07/main-approach",
+          "kind": "answer",
+          "topic": "EN-08",
+          "text": "In general, what should be the main approach to land and wild places? Selected — Set wild places aside from use"
+        },
+        {
+          "id": "answer:EN-02/Common/1",
+          "kind": "answer",
+          "topic": "EN-02",
+          "text": "I favor enforceable limits on the amount of pollution factories can release. Selected — Strongly agree"
+        }
+      ]
+    }
+  ],
+  "generation": "b9447874-c4e2-47f5-b64c-24e3811c2bc9",
+  "upgradeAvailable": false
+}
