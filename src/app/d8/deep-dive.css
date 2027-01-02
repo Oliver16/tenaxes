@@ -1,0 +1,155 @@
+/* Deep Dive. Shares the results page's shell, so everything here is scoped to .dd. */
+.d8g.dd{overflow-anchor:none}
+.dd .wrap{padding-bottom:90px}
+.dd a:not(.d8g-btn,.dd-back){color:#573be4;text-decoration:underline;text-underline-offset:3px}
+.dd .dd-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;font-weight:600}
+.dd .dd-back:hover{color:#573be4}
+.dd .dd-back::before{content:'';width:7px;height:7px;border:solid #573be4;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.dd :is(button:disabled,input:disabled){opacity:.55;cursor:default}
+.dd .d8g-btn{min-height:44px}
+.dd :is(section,article,details,.dd-question){scroll-margin-top:28px}
+.dd .dd-send>.dd-notice{scroll-margin-bottom:20px}
+.dd :is(section,h2,.dd-notice):focus{outline:none}
+.dd :is(h2,h3,.dd-prose p,.dd-text p){overflow-wrap:break-word}
+
+/* First visit */
+.dd .dd-start{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:34px}
+.dd .dd-start .card{margin-top:0;padding:clamp(20px,3vw,34px)}
+.dd .dd-start .card h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.dd .dd-lede{margin-top:14px;font-size:17px;line-height:1.55;max-width:60ch}
+.dd .dd-consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:12px;background:#f1eeff;cursor:pointer}
+.dd .dd-consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#573be4}
+.dd form .note{margin-top:14px}
+.dd .dd-send>.note:first-child{margin-top:0}
+.dd .dd-submit{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dd :is(.dd-quiet,.dd-delete){font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:1px solid #18153044;border-radius:40px;background:#fff;cursor:pointer}
+.dd :is(.dd-quiet,.dd-delete):hover{color:#573be4}
+.dd .dd-delete{margin-top:16px;color:#a1132b}
+.dd .dd-delete:hover{color:#a1132b;border-color:#a1132b}
+.dd .dd-problem{margin-top:14px;color:#a1132b;font-weight:600}
+.dd .dd-problem:empty{display:none}
+.dd .dd-off{margin-top:18px;padding:14px 16px;border-radius:12px;background:#f1eeff}
+.dd .dd-form .dd-off{margin:0 0 22px}
+.dd .dd-progress{margin-top:18px}
+.dd .dd-progress i{display:block;height:4px;border-radius:2px;background:#ece9f7;overflow:hidden}
+.dd .dd-progress i::before{content:'';display:block;width:35%;height:100%;border-radius:2px;background:#573be4;animation:dd-run 1.8s ease-in-out infinite alternate}
+.dd .dd-progress p{margin-top:10px;color:#59556c;font-size:14px}
+@keyframes dd-run{to{transform:translateX(186%)}}
+.dd .dd-inside{margin:8px 0 0;padding:0;list-style:none}
+.dd .dd-inside li{display:grid;gap:2px;padding:13px 0;font-size:15px}
+.dd .dd-inside b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.dd .dd-inside span{color:#59556c}
+.dd .dd-next{margin-top:14px}
+
+/* Status above the reading */
+.dd .dd-made{margin-top:18px;max-width:72ch;color:#59556c}
+.dd .dd-made b{color:#17171c;font-weight:600;margin-right:6px}
+.dd .dd-version{display:grid;gap:4px;font-size:13px;color:#59556c}
+.dd :is(.dd-version,.dd-base) select{min-height:44px;max-width:100%;font-size:16px;padding:8px 14px}
+.dd .dd-notice{margin-top:16px;padding:12px 16px;border-radius:12px;background:#f1eeff}
+.dd .wrap>.dd-notice{max-width:72ch}
+.dd .dd-base{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:14px}
+
+/* Index and reading column */
+.dd .dd-layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(32px,5vw,64px);margin-top:44px;align-items:start}
+.dd .dd-index{position:sticky;top:28px}
+.dd .dd-index>button{display:none}
+.dd .dd-index button small{margin-right:10px}
+.dd .dd-index ol{margin:0;padding:0;list-style:none}
+.dd .dd-index li{padding:0;border:0}
+.dd .dd-index a{display:flex;justify-content:space-between;gap:12px;padding:10px 0 10px 14px;border-left:2px solid #19143118;color:#443e56;line-height:1.3;text-decoration:none}
+.dd .dd-index a:hover{color:#573be4}
+.dd .dd-index a[aria-current]{border-color:#573be4;color:#17171c;font-weight:600}
+.dd .dd-index small{font:600 12px/1.6 ui-monospace,Consolas,monospace;color:#59556c}
+.dd .dd-main{max-width:680px}
+.d8g.dd .wrap :is(.dd-main,.dd-start) .card{max-width:none}
+.dd .dd-main>section+section{margin-top:60px}
+.dd .dd-main>section>h2,.dd .dd-head h2{font-size:clamp(24px,2.4vw,30px);line-height:1.15}
+.dd .dd-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
+
+.dd .dd-essay h2{margin:10px 0 0;max-width:18ch;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+.dd .dd-prose{margin-top:28px;max-width:65ch;font-size:18px;line-height:1.6}
+.dd .dd-prose p+p{margin-top:1.15em}
+.dd .dd-prose p{text-wrap:pretty}
+.dd .dd-new{background:#f1eeff;box-shadow:0 0 0 10px #f1eeff;border-radius:2px}
+.dd .dd-essay :is(.dd-before,.dd-why){max-width:650px}
+
+/* Findings */
+.dd .dd-cards{padding:0 22px}
+.dd .dd-card{margin:0;padding:6px 0}
+.dd .dd-card+.dd-card{border-top:1px solid #19143118}
+.dd .dd-card[open]{padding-bottom:22px}
+.dd summary{list-style:none}
+.dd summary::-webkit-details-marker{display:none}
+.dd .dd-card>summary{position:relative;padding:14px 34px 14px 0;color:#17171c;font-weight:400}
+.dd .dd-card>summary::after,.dd .dd-why>summary::after,.dd .dd-index>button::after{content:'';flex:none;width:7px;height:7px;margin-top:-4px;border:solid #573be4;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dd .dd-card>summary::after{position:absolute;right:6px;top:24px;margin:0}
+.dd details[open]>summary::after,.dd .dd-index>button[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.dd .dd-card h3{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.dd .dd-card>summary:hover h3{color:#573be4}
+.dd .dd-card h3 .chip{margin:0 0 0 10px;vertical-align:2px;letter-spacing:0}
+.dd .chip.f{background:#ebe8ff;border-color:#573be4;color:#4a2fd0}
+.dd .dd-card>summary p{margin-top:5px;color:#59556c;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dd .dd-text{max-width:65ch;font-size:16px;line-height:1.6}
+.dd .dd-text p+p{margin-top:.9em}
+.dd .dd-text h4{margin:0 0 6px}
+.dd .dd-grades{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dd .dd-grades span{padding:6px 12px;border-radius:10px;background:#f1eeff;font-size:14px;color:#443e56}
+.dd .dd-grades b{display:block;color:#17171c;font-weight:600}
+.dd .dd-compare{margin:0 0 8px}
+.dd .lnk{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+.dd .lnk:focus-visible{outline:3px solid #8675df;outline-offset:2px}
+.dd .dd-notice .lnk{min-height:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.dd .dd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dd .dd-before{padding:16px 18px;border-radius:12px;background:#f6f5f2;color:#443e56}
+.dd .dd-essay .dd-before{margin-top:28px;background:#fff}
+
+/* Evidence */
+.dd .dd-why{margin-top:14px}
+.dd .dd-essay .dd-why{margin-top:26px;border-top:1px solid #19143130}
+.dd .dd-why>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.dd .dd-why>summary:hover{text-decoration:underline;text-underline-offset:3px}
+.dd .dd-sources{margin:8px 0 20px}
+.dd .dd-sources h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.dd .dd-sources .k{margin-top:12px}
+.dd .dd-sources ul{margin:2px 0 0}
+.dd .dd-sources li{padding:10px 0;line-height:1.45;color:#443e56}
+.dd .dd-sources li b{display:block;margin-top:3px;color:#17171c;font-weight:600;overflow-wrap:anywhere}
+.dd .dd-ask{margin-top:6px}
+.dd .dd-ask a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Questions */
+.dd .dd-form{padding:clamp(18px,3vw,30px)}
+.dd .dd-question+.dd-question,.dd .dd-send{margin-top:30px;padding-top:26px;border-top:1px solid #19143118}
+.dd .dd-question>p:first-child{max-width:65ch;color:#443e56}
+.dd .dd-question :is(label,h3){display:block;margin:6px 0 14px;max-width:32em;font-size:21px;line-height:1.3;letter-spacing:-.03em;font-weight:500}
+.dd .dd-send h3{margin:0;font-size:21px;font-weight:500;letter-spacing:-.03em}
+.dd textarea{display:block;width:100%;min-height:96px;padding:12px 14px;font:16px/1.5 Arial,Helvetica,sans-serif;color:#17171c;background:#fff;border:1px solid #18153066;border-radius:12px;resize:vertical}
+.dd textarea:read-only{background:#f6f5f2}
+.dd .dd-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:8px;font-size:14px;color:#59556c}
+.dd blockquote{margin:0;padding:12px 16px;border-radius:12px;background:#f1eeff;overflow-wrap:anywhere}
+.dd blockquote .k{display:block}
+
+@media(max-width:860px){
+.dd .dd-start{grid-template-columns:minmax(0,1fr);margin-top:24px}
+.dd .dd-layout{display:block;margin-top:24px}
+.dd .dd-index{top:0;z-index:5;margin:0 calc(-1*clamp(16px,4vw,40px)) 30px;padding:0 clamp(16px,4vw,40px);background:#f6f5f2;border-block:1px solid #19143122}
+.dd .dd-index>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding-right:4px;font-weight:600}
+.dd .dd-index>button:focus-visible{outline:3px solid #8675df;outline-offset:-3px}
+.dd .dd-index ol{display:none;padding-bottom:12px}
+.dd .dd-index ol[data-open=true]{display:block}
+.dd .dd-index a{align-items:center;min-height:44px}
+.dd :is(section,article,details,.dd-question){scroll-margin-top:68px}
+.dd .dd-pair{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:700px){
+.dd .d8g-state{padding-top:10px!important}
+.dd .dd-prose{margin-top:20px;font-size:17px}
+.dd .dd-cards{padding:0 16px}
+.dd .dd-main>section+section{margin-top:48px}
+.dd .dd-version,.dd .dd-version select{width:100%}}
+@media(prefers-reduced-motion:reduce){.dd .dd-progress i::before{width:100%;animation:none;opacity:.5}}
+/* The page margin is 12px here, so the section bar reaches the screen's edge and no further. */
+@media(max-width:700px){.dd .dd-index{margin-inline:-12px;padding-inline:12px}}
+@media print{
+.dd :is(.dd-index,.dd-back,.dd-form,.dd-data,.dd-version,.lnk,.dd-ask){display:none}
+.dd .dd-layout{display:block}}
