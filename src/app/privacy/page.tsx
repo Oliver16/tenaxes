@@ -4,7 +4,7 @@ import InfoPage from '@/components/InfoPage'
 export const metadata = page('/privacy', 'Privacy policy | Polyaxis', 'How Polyaxis stores your political test answers and results, who can see them, and how to delete them.')
 export default function Privacy(){
   return <InfoPage title="Privacy">
-    <p>Your survey answers can reveal sensitive political opinions. You can take the survey without an account, skip questions and keep your result private.</p>
+    <p>Your survey answers can reveal your political, religious and other personal beliefs. You can take the survey without an account, skip questions and keep your result private.</p>
     <h2>What we save</h2>
     <p>As you answer, Polyaxis sends your draft to the server so you can resume it. Until the server confirms a save, this browser may hold a local copy of unsent answers. These copies are readable by anyone with access to this browser profile. The survey ignores copies older than 30 days and clears expired copies when you reopen it. Submitting saves your answers, scores, a result identifier and timestamps. We use them to display your results, compare positions and evaluate how the assessment works.</p>
     <p>You can opt in to a full draft copy on this device. Anyone using this browser profile could see it. Use the survey’s delete-copy control to remove it. Signing out clears the account’s local survey copy. Deleting a local copy does not delete the server draft.</p>
@@ -14,7 +14,7 @@ export default function Privacy(){
     <h2>Survey analytics</h2>
     <p>Administrators review aggregate patterns in saved answers, scores and drafts to improve the survey. We also count sharing activity and track survey starts, edits, pauses and completions using a random session identifier. We estimate active time from saves. These activity summaries omit answer text, account identifiers and sharing links. Reports cover up to 90 days of activity summaries. Older summaries are cleared during routine cleanup.</p>
     <h2>Optional Deep Dive</h2>
-    <p>If you choose Deep Dive, we send selected survey questions and answers, profile evidence, coverage summaries and any clarification replies to OpenAI. These can reveal political opinions. Leave identifying details out of your replies. We request that OpenAI not store the response. Provider processing and safety retention may still apply.</p>
+    <p>If you choose Deep Dive, we send selected survey questions and answers, profile evidence, coverage summaries and any clarification replies to OpenAI. These can reveal your political, religious and other personal beliefs. Leave identifying details out of your replies. We request that OpenAI not store the response. Provider processing and safety retention may still apply.</p>
     <p>We keep each reading, its supporting excerpts and replies with your private result until you delete Deep Dive or the result. Editing a reply creates a new version. Earlier versions retain earlier replies. Comparison links exclude this material. Deleting Deep Dive clears its readings and replies. Usage counts for enforcing limits remain.</p>
     <h2>Who has access</h2>
     <p>Vercel hosts the site and scoring service. Supabase provides authentication and database storage. These providers process requests and may log technical information such as IP addresses, request paths and times. Authorized administrators can access stored data for operations and support.</p>
