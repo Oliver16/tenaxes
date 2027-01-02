@@ -10,7 +10,7 @@ type Props={params:{token:string};searchParams:{m?:string|string[]}}
 // A post's link also names the matches its owner chose. An unsigned or altered list is ignored.
 const chosen=(token:string,version:string,m:Props['searchParams']['m'])=>{
   const labels=readLabels(token,version,m)
-  return {labels,query:labels.length?'?m='+encodeURIComponent(String(m)):''}
+  return {labels:labels??[],query:labels?'?m='+encodeURIComponent(String(m)):''}
 }
 export const dynamic='force-dynamic'
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{

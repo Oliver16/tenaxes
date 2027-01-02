@@ -89,13 +89,16 @@ test('a post link names the chosen matches, stores none of them and is reused',a
  assert.deepEqual(readLabels(token,g.version,m),matches.slice(0,2).map(({name,grade})=>({name,grade})))
  for(const id of ids)assert(!JSON.stringify(links).includes(id))
  const again=await (await post({picks:[],confirmed:false})).json()
- assert.equal(again.path,'/d8/r/'+token)
+ const bare=await read(again.path)
+ assert.equal(bare.token,token)
+ assert.deepEqual(await previewLabels(token,g.version,bare.m),[],'taking every match off is a choice')
+ assert((await previewLabels(token,g.version,null)).length,'a plain results link names a few')
  assert.equal(links.length,1)
 })
 test('nobody can add, change or move a label',async()=>{
  const {path}=await (await post({picks:ids})).json(), {token,m,g}=await read(path), other=matches[4].id
  for(const [t,x] of [[token,m.replace(ids[0],other)],[token,'f-'+other],['b'.repeat(64),m],[token,[m]],[token,m.slice(0,-1)+'é'],[token,null]])
-  assert.deepEqual(readLabels(t,g.version,x),[])
+  assert.equal(readLabels(t,g.version,x),null)
 })
 test('a new public link behind a post is always asked for first',async()=>{
  links.length=0

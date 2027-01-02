@@ -1,4 +1,4 @@
-import { editions, newest, type EditionKey } from './editions'
+import { editionOf, isEdition, newest } from './edition'
 
 export type SavedResult = { id: string; date: string; guest: boolean; edition: string | null }
 export type SavedDraft = { revision: number; date: string; edition: string | null }
@@ -10,8 +10,8 @@ export type ResultHistory = {
 }
 
 export function editionName(marker: string | null) {
-  const key = marker === null ? 'original' : marker
-  return Object.hasOwn(editions, key) ? editions[key as EditionKey].label : 'Unknown edition'
+  const edition = marker ?? undefined
+  return isEdition(edition) ? editionOf(edition).label : 'Unknown edition'
 }
 
 export function savedDate(date: string) {

@@ -18,17 +18,20 @@ const signedToken=(id:string,expiresAt:string)=>sign(['polyaxis-d8-invite-v1',id
 // The matches someone chose to put on a post travel in its link, signed for that one link. So the stored snapshot still
 // holds positions only, nobody can write a label onto another person's card, and revoking the link takes them with it.
 const labelSignature=(token:string,list:string)=>sign(['polyaxis-d8-post-v1',token,list])?.slice(0,32)
+// Someone who takes every match off a post has chosen that too, so it is said and not left out.
+const NONE='none'
 export function postQuery(token:string,matches:{id:string;grade:string}[]){
-  if(!matches.length)return ''
-  const list=matches.map(m=>(m.grade==='full'?'f-':'q-')+m.id).join('~')
+  const list=matches.map(m=>(m.grade==='full'?'f-':'q-')+m.id).join('~')||NONE
   const signature=labelSignature(token,list)
   return signature?'?m='+encodeURIComponent(list+'~'+signature):''
 }
-export function readLabels(token:string,version:string,m:unknown):StoryLabel[]{
-  if(typeof m!=='string'||m.length>600)return []
+/** The matches a link was signed with, which can be none. Null when it carries no list, or one that was altered. */
+export function readLabels(token:string,version:string,m:unknown):StoryLabel[]|null{
+  if(typeof m!=='string'||m.length>600)return null
   const cut=m.lastIndexOf('~'), list=m.slice(0,cut), signature=m.slice(cut+1)
   const expected=cut>0?labelSignature(token,list):undefined
-  if(!expected||!/^[a-f0-9]{32}$/.test(signature)||!timingSafeEqual(Buffer.from(signature),Buffer.from(expected)))return []
+  if(!expected||!/^[a-f0-9]{32}$/.test(signature)||!timingSafeEqual(Buffer.from(signature),Buffer.from(expected)))return null
+  if(list===NONE)return []
   const edition=version.split('/')[1]
   const catalog=catalogFor(edition==='original'||!editionKey(edition)?undefined:edition)
   const names:Record<string,string>={...catalog.names,...catalog.stances?.names}
@@ -50,7 +53,7 @@ export async function readInvite(token:string){
 /** What a link's preview names: the matches chosen for a post, or, where the whole result is public, its first few. */
 export async function previewLabels(token:string,version:string,m:unknown):Promise<StoryLabel[]>{
   const chosen=readLabels(token,version,m)
-  if(chosen.length)return chosen
+  if(chosen)return chosen
   const link=await openLink(token)
   if(link?.kind!=='results')return []
   const {matches}=buildStory(link)
