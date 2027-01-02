@@ -178,7 +178,7 @@ export default function GroupedSurveyCard({ screen, heading, describedBy, questi
   return <div data-survey-card="pair" className="d8s-grouped">
     <h2 ref={heading} tabIndex={-1} aria-describedby={describedBy} className="d8s-pair-title">Compare the cases</h2>
     {rule && <fieldset disabled={disabled} className="d8s-group-row">
-      <legend className="d8s-stem"><span className="d8s-group-label">General rule</span><Rich text={rule.label} /><Given text={rule.given} /></legend>
+      <legend className="d8s-stem"><span className="d8s-group-label">General rule</span>{rule.q.lead && <span className="d8s-lead"><Rich text={rule.q.lead} /></span>}<Rich text={rule.label} /><Given text={rule.given} /></legend>
       {rule.help && <p className="d8s-help"><Rich text={rule.help} /></p>}
       {controls(rule)}
     </fieldset>}
