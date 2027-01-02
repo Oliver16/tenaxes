@@ -63,6 +63,34 @@
 .meth .gauge .met{color:var(--soft)}
 .meth .ends{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-weight:600}
 
+/* Steps that run in order, and the criteria pages. */
+.meth .steps{list-style:decimal;max-width:39em;padding-left:1.5em}
+.meth .steps li+li{margin-top:11px}
+.meth .steps li::marker{color:var(--violet);font-weight:600}
+.meth section>details+details{margin-top:0;border-top:0}
+.meth dl>.kind{display:contents}
+.meth .criteria,.meth .pairs{display:block}
+.meth :is(.criteria,.pairs)>div{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 20px;padding-block:12px;border-top:1px solid var(--line)}
+.meth :is(.criteria,.pairs)>div:first-child{margin-top:12px}
+.meth .criteria :is(dd,li){font-size:15.5px;line-height:1.45}
+.meth .criteria li+li{margin-top:5px}
+.meth .criteria small{display:block;margin-top:6px;font-size:13.5px;color:var(--soft)}
+.meth .pairs dd{font-size:15.5px}
+.meth .rule{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.meth h3{max-width:30em;font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+.meth h3 small{display:block;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.meth .rule>*+*{margin-top:8px}
+.meth .side{font-size:14px;font-weight:600;color:var(--soft)}
+.meth .from{font-size:14px;color:var(--soft)}
+.meth .half{margin:18px 0 -14px;font-weight:600;color:var(--violet)}
+.meth .lines{display:grid;gap:8px;max-width:41em}
+.meth .lines li{padding:10px 14px;background:#fff;border:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--soft)}
+.meth .lines p{margin:0;font-size:15px}
+.meth .lines p+p{margin-top:8px}
+.meth .lines b{color:var(--ink)}
+.meth .lines i{color:var(--violet)}
+.meth .paper-kicker a{text-decoration:underline;text-underline-offset:.2em}
+
 @media(max-width:900px){
   .meth .cols{grid-template-columns:minmax(0,1fr)}
   .meth nav{position:static;max-height:none;border-block:1px solid #b9b4cc;padding-block:12px}
@@ -91,5 +119,7 @@
   .meth dl{grid-template-columns:1fr;gap:2px}
   .meth dd{margin-bottom:10px}
   .meth .gauges{grid-template-columns:1fr;gap:26px}
+  .meth :is(.criteria,.pairs)>div{grid-template-columns:1fr}
+  .meth .criteria dt a,.meth .pairs dt a{display:inline-block;padding-block:4px}
 }
 @media(max-width:360px){.meth .eq .katex{font-size:.86em}}
