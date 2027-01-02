@@ -1,16 +1,19 @@
-import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
-import readings from '@/app/d8/genome-readings.json'
+import {COMPARISON_VERSION,comparisonVersion,visiblePositions,isSharedPositions,readingsForVersion,VISIBLE_IDS,type SharedPositions} from '@/app/d8/genome-model'
+import {isEdition} from './edition'
 export const tokenPattern=/^[a-f0-9]{64}$/
 export const ids=VISIBLE_IDS
-export const groups=readings.chromosomes.map(c=>({name:c.name,ids:c.regions.flatMap(r=>r.bands)}))
+/** The bands of a shared link by chromosome, as its own edition arranged them. */
+export const groupsOf=(version:string)=>readingsForVersion(version).chromosomes.map(c=>({name:c.name,ids:c.regions.flatMap(r=>r.bands)}))
+export const groups=groupsOf(COMPARISON_VERSION)
 export type Genome=SharedPositions
 export const snapshot=visiblePositions
 export function validGenome(x:unknown):x is Genome {
   if(!isSharedPositions(x)||Object.keys(x).length!==2)return false
-  return ids.every(id=>{
+  const set=readingsForVersion(x.version)
+  return set.ids.every(id=>{
     const v=x.positions[id]
     if(v===null)return true
-    const b=(readings.bands as Record<string,{map?:Record<string,number|null>,multi?:number}>)[id]
+    const b=set.bands[id]
     if(typeof v==='number')return Object.values(b.map??{}).includes(v)
     const codes=v.split('|')
     return (b.multi||codes.length===1)&&[...new Set(codes)].sort().join('|')===v
@@ -24,7 +27,7 @@ export function unpack(value:unknown, source?:unknown):Genome|null{
   // edition marker of the linked result, never its private answers.
   if(version===COMPARISON_VERSION && source && typeof source==='object' && 'edition' in source) {
     const e=source.edition
-    if(e===null || e==='cases-1' || e==='cases-2') version=comparisonVersion(e ?? undefined)
+    if(e===null || (typeof e==='string' && isEdition(e))) version=comparisonVersion(e ?? undefined)
   }
   const g={version,positions:stored.bands}
   return validGenome(g)?g:null

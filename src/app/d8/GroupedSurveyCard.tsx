@@ -1,14 +1,20 @@
 import { useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { choicesFor, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { choicesFor, ticked, type Answer, type Answers, type Question } from '@/lib/d8/bank'
+import { plain } from '@/lib/d8/labels'
 import { surveyChoices } from './genome-map'
-import { same, type Grid, type Screen } from './survey-path'
+import { same } from '@/lib/d8/closed'
+import { secondCase, type Grid, type Screen } from './survey-path'
 import type { Interaction } from './survey-recovery'
+import { splitHelp } from './card-help'
 
 export function Rich({ text }: { text: string }) {
   return <>{text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>
 }
 
-const plain = (text: string) => text.replaceAll('**', '')
+/** A fact of the case, set apart from the question but at its size. */
+export function Given({ text }: { text: string }) {
+  return text ? <span className="d8s-given">{' '}<Rich text={text} /></span> : null
+}
 
 function optionLabel(q: Question, code: string) {
   if (code === 'unsure') return 'Not sure'
@@ -28,6 +34,7 @@ type Row = {
   q: Question
   choices: string[]
   value: Answer | undefined
+  given: string
   help?: string
   labels?: Grid['options']
 }
@@ -44,10 +51,8 @@ function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
   const toggle = (code: string) => {
     if (!q.multi || passes.includes(code)) { onAnswer(code); return }
     const before = Array.isArray(value) ? value : []
-    if (before.includes(code)) {
-      if (before.length > 1) onAnswer(before.filter(c => c !== code))
-    } else if (q.exclusive.includes(code)) onAnswer([code])
-    else onAnswer([...before.filter(c => !q.exclusive.includes(c)), code])
+    const after = ticked(q, before, code)
+    if (after.length) onAnswer(after)
   }
 
   if (compact && choices.length > 5 && !q.multi) {
@@ -71,10 +76,13 @@ function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
   </>
 }
 
-export default function GroupedSurveyCard({ screen, heading, questions, used, disabled, onAnswer }: {
+export default function GroupedSurveyCard({ screen, heading, describedBy, questions, edition, used, disabled, onAnswer }: {
   screen: Exclude<Screen, { kind: 'single' }>
   heading: RefObject<HTMLHeadingElement>
+  /** The earlier answers shown above the card, read out with its heading. */
+  describedBy?: string
   questions: Record<string, Question>
+  edition?: string
   used: Answers
   disabled: boolean
   onAnswer: (answers: Answers, interaction?: Interaction) => void
@@ -88,13 +96,13 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
   const rows: Row[] = screen.slots.map(slot => {
     const q = questions[slot]
     const def = grid?.rows.find(r => r.slot === slot)
-    const choices = choicesFor(slot, used, 'cases-2')
+    const choices = choicesFor(slot, used, edition)
     const orderedChoices = grid ? [
       ...Object.keys(grid.options).filter(c => choices.includes(c)),
       ...choices.filter(c => !Object.prototype.hasOwnProperty.call(grid.options, c)),
-    ] : surveyChoices(slot, choices)
+    ] : surveyChoices(slot, choices, edition)
     return { slot, q, choices: orderedChoices, label: def?.label ?? q.stem,
-      help: def?.help ?? q.help ?? undefined, labels: grid?.rowOptions ? undefined : grid?.options, value: used[slot] }
+      ...splitHelp(def?.help ?? q.help, edition, 'slots', slot), labels: grid?.rowOptions ? undefined : grid?.options, value: used[slot] }
   })
   const previousSecond = useRef(false)
 
@@ -122,6 +130,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
     <RowChoices row={row} compact={compact} descriptive={!compact || !!grid?.rowOptions} onAnswer={value => commitRow(row, value)} />
 
   if (screen.kind === 'grid' && grid) {
+    const shared = splitHelp(grid.help, edition, 'grids', grid.id)
     const firstFilled = rows.find(row => row.q.multi && Array.isArray(row.value))
     const common = Object.keys(grid.options).filter(code => rows.every(row => row.choices.includes(code)))
     const chosenForAll = common.includes(forAll) ? forAll : ''
@@ -129,8 +138,8 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
       onAnswer(Object.fromEntries(rows.map(row => [row.slot, value])), 'same-for-all')
     }
     return <div data-survey-card="grid" className="d8s-grouped">
-      <h2 className="d8s-stem" tabIndex={-1} ref={heading}>{grid.stem}</h2>
-      {grid.help && <p className="d8s-help"><Rich text={grid.help} /></p>}
+      <h2 className="d8s-stem" tabIndex={-1} ref={heading} aria-describedby={describedBy}>{grid.stem}<Given text={shared.given} /></h2>
+      {shared.help && <p className="d8s-help"><Rich text={shared.help} /></p>}
       {rows.length > 1 && grid.sameForAll !== false && !disabled && (
         rows.every(r => r.q.multi) ? (
           <button type="button" className="d8s-quiet d8s-group-all" disabled={!firstFilled} onClick={() => {
@@ -153,7 +162,8 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
       <div className="d8s-group-rows">
         {rows.map(row => <fieldset key={row.slot} disabled={disabled} className="d8s-group-row">
           <legend><Rich text={row.label} /></legend>
-          {grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-note"><Rich text={row.help ?? ''} /></p>}
+          {row.given && grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-given d8s-given-row"><Rich text={row.given} /></p>}
+          {row.help && grid.rows.find(r => r.slot === row.slot)?.help && <p className="d8s-note"><Rich text={row.help} /></p>}
           {controls(row, true)}
         </fieldset>)}
       </div>
@@ -163,27 +173,24 @@ export default function GroupedSurveyCard({ screen, heading, questions, used, di
   if (screen.kind !== 'pair' || !first || !second) return null
   const value = first.value
   const sameAnswer = value !== undefined && (Array.isArray(value) ? value : [value]).every(c => second.choices.includes(c))
-  const switchText = screen.pair.switches[screen.pair.slots[0] === first.slot ? 0 : 1]
-  // For matched statements, the final sentence states the shared proposition.
-  // Some cases embed the change in this sentence and supply their own prompt.
-  const prompt = screen.pair.prompt ?? plain(first.q.stem).split(/(?<=[.!?])\s+/).at(-1)
+  const { intro, prompt } = secondCase(screen.pair, first.q)
 
   return <div data-survey-card="pair" className="d8s-grouped">
-    <h2 ref={heading} tabIndex={-1} className="d8s-pair-title">Compare the cases</h2>
+    <h2 ref={heading} tabIndex={-1} aria-describedby={describedBy} className="d8s-pair-title">Compare the cases</h2>
     {rule && <fieldset disabled={disabled} className="d8s-group-row">
-      <legend className="d8s-stem"><span className="d8s-group-label">General rule</span><Rich text={rule.label} /></legend>
+      <legend className="d8s-stem"><span className="d8s-group-label">General rule</span>{rule.q.lead && <span className="d8s-lead"><Rich text={rule.q.lead} /></span>}<Rich text={rule.label} /><Given text={rule.given} /></legend>
       {rule.help && <p className="d8s-help"><Rich text={rule.help} /></p>}
       {controls(rule)}
     </fieldset>}
     {(!rule || rule.value !== undefined) && <fieldset disabled={disabled} className="d8s-group-row">
-      <legend className="d8s-stem"><span className="d8s-group-label">First case</span>{first.q.lead && <span className="d8s-lead"><Rich text={first.q.lead} /></span>}<Rich text={first.label} /></legend>
+      <legend className="d8s-stem"><span className="d8s-group-label">First case</span>{first.q.lead && <span className="d8s-lead"><Rich text={first.q.lead} /></span>}<Rich text={first.label} /><Given text={first.given} /></legend>
       {first.help && <p className="d8s-help"><Rich text={first.help} /></p>}
       {controls(first)}
     </fieldset>}
     {showSecond && value !== undefined && <fieldset disabled={disabled} className="d8s-group-row" aria-describedby={id}>
-      <legend className="d8s-stem" ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={switchText} /></legend>
+      <legend className="d8s-stem" ref={secondLegend} tabIndex={-1}><span className="d8s-group-label">Second case</span><Rich text={intro} /></legend>
       <p id={id} className="d8s-group-switch"><b>Your first answer</b> · {chosenLabel(first.q, value)}</p>
-      {prompt && <p className="d8s-group-prompt d8s-stem"><Rich text={prompt} /></p>}
+      {prompt && <p className="d8s-group-prompt d8s-stem"><Rich text={prompt} />{second.given !== first.given && <Given text={second.given} />}</p>}
       {second.help && second.help !== first.help && <p className="d8s-help"><Rich text={second.help} /></p>}
       <p className="d8s-note d8s-group-again" role="status">{second.value === undefined && earlierSecond !== undefined &&
         'You changed your first answer, so please answer this case again. You chose “' + chosenLabel(second.q, earlierSecond) + '” before.'}</p>

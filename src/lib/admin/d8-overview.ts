@@ -1,10 +1,11 @@
 import 'server-only'
 import { route, validateAnswers } from '@/lib/d8/bank'
 import { validPresentation } from '@/lib/d8/edition'
-import catalog from '@/lib/d8/catalog.json'
+import { catalogFor } from '@/lib/d8/catalogs'
+import { adminEditions } from './d8-editions'
 import { createReport, topicFor } from './d8-report'
 
-export const editions = ['cases-2', 'cases-1', 'original']
+export const editions: string[] = adminEditions.map(({ id }) => id)
 export const day = 86400000
 export const date = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 export type Session = {
@@ -82,7 +83,7 @@ export function aggregate(edition: string, now: number) {
       drafts++
       draftStages[Math.floor((4 * Object.keys(path.used).length) / Math.max(1, path.active.length))].count++
       if (date(Date.parse(row.updated_at)) <= date(now - 7 * day) && path.remaining.length) {
-        const name = topicFor(path.remaining[0])
+        const name = topicFor(path.remaining[0], wording)
         topics.set(name, (topics.get(name) ?? 0) + 1)
       }
       return
@@ -94,7 +95,7 @@ export function aggregate(edition: string, now: number) {
       path.remaining.length ||
       !scores ||
       (__carried !== undefined && (!Array.isArray(slots) || slots.some((s) => typeof s !== 'string'))) ||
-      Object.keys(catalog.names).some(
+      Object.keys(catalogFor(wording).names).some(
         (id) =>
           !['full', 'qualified', 'scoped', 'shared', 'hidden', 'missing'].includes(
             (scores[id] as { grade: string })?.grade,

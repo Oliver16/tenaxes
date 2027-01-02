@@ -1,0 +1,18 @@
+{
+  "slots": {
+    "CU-03/Common/1": "Assume everyone involved is an adult and agrees to it.",
+    "CU-04/D07e/marriage": "Compare parents who earn the same income and live with their children.",
+    "EC-03/D07e/communes": "For a project that affects several towns, those communities would decide together.",
+    "EC-11/D08b/health": "Government agencies can still provide it too.",
+    "EC-11/D08b/school": "Government agencies can still run them too.",
+    "EC-18/Common/1": "Product safety rules would apply either way.",
+    "EC-19/Clarify/1": "The union's own members could still change the decision.",
+    "EC-19/D07h/industry-agreements": "Individual companies could still pay more than the industry agreement.",
+    "PH-03/D07/replacement-path": "Either way could be peaceful and legal.",
+    "S1.a/Common/1": "He will lose in court either way.",
+    "S1.e/D07b/freedom-default": "Government could still set rules later if problems appear.",
+    "S2.c/Repair/access-response": "Assume the disruption is the only reason for intervening.",
+    "S2.c/Repair/traffic-response": "Assume the disruption is the only reason for intervening."
+  },
+  "grids": {}
+}

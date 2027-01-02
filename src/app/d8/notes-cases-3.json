@@ -1,0 +1,904 @@
+{
+ "note": "Private sentences for cases-3. `texts`: one per answer. Checklists join the ticked `parts` between `start` and `end`; `alone` stands by itself.",
+ "cut": [
+  "BE-01/D07g/ethnicity",
+  "CU-04/D07g/birth",
+  "EC-01/D07c/today-working",
+  "EC-12/Common/1/Conditions",
+  "EC-16/Clarify/1/Duty",
+  "EC-18/Common/1/Conditions",
+  "EC-23/Common/1/Conditions",
+  "EN-01/Cases/1",
+  "EN-01/Cases/2",
+  "EN-02/Common/2/Conditions",
+  "EN-02/Common/3/Conditions",
+  "O5.d/Common/1",
+  "PH-05/Clarify/1",
+  "S1.d.labor/Common/1/Detail",
+  "S1.f/Common/4/Duty",
+  "S1.f/Explore/1/Duty",
+  "S1.f/Explore/2/Duty",
+  "S3.e/Common/2",
+  "S5b.e/Clarify/1",
+  "S5b.f/Common/1/Conditions",
+  "SO-08/D07b/other-severity",
+  "SO-08/Explore/1",
+  "W2b.c/D07g/negotiation"
+ ],
+ "notes": {
+  "BE-03/Cases/1": {
+   "title": "Aid when two families need it equally",
+   "texts": {
+    "citizen": "When both families are out of food, you would help the fellow citizens.",
+    "abroad": "When both families are out of food, you would help the family in the other country.",
+    "lottery": "When both families are out of food, you would pick one at random.",
+    "other": "You would decide between the two families in a way that was not on the list."
+   },
+   "topic": "BE-03"
+  },
+  "BE-03/Cases/2": {
+   "title": "Aid when the family abroad needs it more",
+   "texts": {
+    "citizen": "You would help the fellow citizens, even though the family abroad has already run out of food.",
+    "abroad": "You would help the family abroad, because it has already run out of food and the other has not.",
+    "lottery": "You would pick a family at random, even though the one abroad has already run out of food.",
+    "other": "You would decide between the two families in a way that was not on the list."
+   },
+   "topic": "BE-03"
+  },
+  "BE-06/Explore/1/Conditions": {
+   "title": "What a region needs besides a vote to leave",
+   "start": "After a region votes to leave its country, you would also want ",
+   "end": " before it becomes independent.",
+   "word": "and",
+   "parts": {
+    "national": "the agreement of the whole country",
+    "rights": "minority rights to be protected",
+    "history": "the region to have been denied self-government in the past",
+    "capacity": "the region to be able to run its own country",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "BE-06"
+  },
+  "BE-09/Common/1/Conditions": {
+   "title": "Conditions for giving priority to job skills",
+   "start": "You would allow priority for skills in short supply only if ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "proof": "there is evidence of a labor shortage",
+    "region": "the shortage is in the region where the person would live",
+    "offer": "the person has a confirmed job offer",
+    "time": "the priority has a time limit",
+    "another": "a condition not on the list is met"
+   },
+   "alone": {},
+   "topic": "BE-09"
+  },
+  "BE-09/Common/2/Conditions": {
+   "title": "Conditions for giving priority to knowing American customs",
+   "start": "You would allow priority for knowing American customs only if ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "job": "the customs matter for the person’s job",
+    "test": "there is a published standard that applicants can meet",
+    "appeal": "the person can appeal the result",
+    "another": "a condition not on the list is met"
+   },
+   "alone": {},
+   "topic": "BE-09"
+  },
+  "BE-11/Clarify/1/Detail": {
+   "title": "Requiring deportation after a job loss",
+   "texts": {
+    "sa": "You would require officials to deport the engineer because she lost her job, and give them no choice.",
+    "a": "You would require officials to deport the engineer because she lost her job, and give them no choice.",
+    "d": "You would not require officials to deport the engineer because she lost her job. That leaves open whether they may.",
+    "sd": "You would not require officials to deport the engineer because she lost her job. That leaves open whether they may."
+   },
+   "topic": "BE-11"
+  },
+  "BE-11/Common/1/Conditions": {
+   "title": "Extra conditions for an immigrant’s income support",
+   "start": "Beyond what a citizen must meet, you would ask the immigrant for ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "contribute": "a longer record of paying taxes or into social insurance",
+    "time": "more years living here",
+    "permanent": "a green card",
+    "income": "a stricter income test",
+    "work": "a longer work history",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "BE-11"
+  },
+  "C3a.a/Explore/1": {
+   "title": "What matters most in a law on divorce",
+   "texts": {
+    "effects": "In deciding on a divorce law, you would look first at how it affects families in practice.",
+    "faith": "In deciding on a divorce law, you would look first at what your faith teaches about marriage.",
+    "both": "In deciding on a divorce law, you would weigh the effect on families and the teaching of your faith about equally.",
+    "choice": "In deciding on a divorce law, you would look first at people’s freedom to decide for themselves.",
+    "other": "In deciding on a divorce law, something not on the list would matter most to you."
+   },
+   "topic": "C3a.a"
+  },
+  "C3b.a/Clarify/1": {
+   "title": "Who decides on a marriage license",
+   "texts": {
+    "civil": "When a church and a county clerk disagree on a marriage license, you say the clerk’s decision should count under the law.",
+    "religious": "When a church and a county clerk disagree on a marriage license, you say the church’s decision should count under the law.",
+    "shared": "You would hold up the marriage license until the church and the county clerk agree.",
+    "other": "You would have an independent third party decide on the marriage license."
+   },
+   "topic": "C3b.a"
+  },
+  "C3b.a/Common/1/Conditions": {
+   "title": "Where a religious authority may win",
+   "start": "When the two conflict, you would let a religious authority win on ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "marriage": "marriage and divorce",
+    "estate": "inheritance",
+    "contract": "contracts",
+    "crime": "criminal cases",
+    "worship": "how worship is carried out"
+   },
+   "alone": {
+    "another": "You would add an area that was not on the list.",
+    "none": "You would not let a religious authority win in any of the listed areas."
+   },
+   "topic": "C3b.a"
+  },
+  "C4a.c/Clarify/1/Conditions": {
+   "title": "Extra steps for a candidate with no religion",
+   "start": "Before a candidate with no religion could run for mayor, you would also require ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "oath": "an extra oath to uphold civil law",
+    "disclosure": "a public statement that they have no religion",
+    "approval": "approval from a religious body",
+    "support": "more signatures from local voters",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "C4a.c"
+  },
+  "C4b.a/Cases/1": {
+   "title": "Payments for a job program that shut people out by race",
+   "texts": {
+    "explicit": "You would pay anyone of that race who lives in the city.",
+    "neutral_rule": "You would pay only people who can show that they or their parents were turned away.",
+    "none": "You would pay no one for this past exclusion.",
+    "other": "You would decide who gets paid in a way that was not on the list."
+   },
+   "topic": "C4b.a"
+  },
+  "C4b.a/Cases/2": {
+   "title": "Payments for public housing that shut people out by race",
+   "texts": {
+    "explicit": "You would pay anyone of that race who lives in the city.",
+    "neutral_rule": "You would pay only people who can show that they or their parents were turned away.",
+    "none": "You would pay no one for this past exclusion.",
+    "other": "You would decide who gets paid in a way that was not on the list."
+   },
+   "topic": "C4b.a"
+  },
+  "C4b.a/Common/1/Conditions": {
+   "title": "Past exclusions where payments should go by race",
+   "start": "You would have payments go to anyone of that race for past exclusion from ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "housing": "housing",
+    "school": "education",
+    "jobs": "jobs",
+    "voting": "voting",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "C4b.a"
+  },
+  "C8.a/Common/1/Conditions": {
+   "title": "Choosing between military service and a sick relative",
+   "start": "In choosing between military service and caring for a sick relative, you would weigh ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "threat": "how much danger the country is in",
+    "harm": "how badly your relative would be hurt",
+    "substitute": "whether someone else could take your place",
+    "promise": "any promise you have made",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "C8.a"
+  },
+  "C8.a/Explore/1/Conditions": {
+   "title": "Choosing between a duty to your country and a holy day",
+   "start": "In choosing between a duty to your country and a day of rest in your religion, you would weigh ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "threat": "how much danger the country is in",
+    "holy_day": "how important the day is in your religion",
+    "movable": "whether either one could be moved to another day",
+    "promise": "any promise you have made",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "C8.a"
+  },
+  "C8.b/Clarify/1": {
+   "title": "National rebirth and the system of government",
+   "texts": {
+    "sa": "The national rebirth you want would mean replacing the system that decides who can govern.",
+    "a": "The national rebirth you want would mean replacing the system that decides who can govern.",
+    "d": "The national rebirth you want would not mean replacing the system that decides who can govern.",
+    "sd": "The national rebirth you want would not mean replacing the system that decides who can govern."
+   },
+   "topic": "C8.b"
+  },
+  "EC-02/Cases/1": {
+   "title": "Who must approve moving a factory",
+   "start": "You would require a yes from ",
+   "end": " before a company could move the factory.",
+   "word": "and",
+   "parts": {
+    "investors": "owners who don’t work there",
+    "workers": "the workers or their union",
+    "public": "the government",
+    "working": "owners who work there",
+    "community": "the local community",
+    "management": "the company’s managers",
+    "other": "someone not on the list"
+   },
+   "alone": {
+    "varies": "You say whose approval is needed depends on the case."
+   },
+   "topic": "EC-02"
+  },
+  "EC-02/Cases/2": {
+   "title": "Who must approve replacing workers with machines",
+   "start": "You would require a yes from ",
+   "end": " before a company could replace its factory workers with machines.",
+   "word": "and",
+   "parts": {
+    "investors": "owners who don’t work there",
+    "workers": "the workers or their union",
+    "public": "the government",
+    "working": "owners who work there",
+    "community": "the local community",
+    "management": "the company’s managers",
+    "other": "someone not on the list"
+   },
+   "alone": {
+    "varies": "You say whose approval is needed depends on the case."
+   },
+   "topic": "EC-02"
+  },
+  "EC-02/Common/1/closure": {
+   "title": "Who must approve closing a factory",
+   "start": "You would require a yes from ",
+   "end": " before a company could close the factory.",
+   "word": "and",
+   "parts": {
+    "investors": "owners who don’t work there",
+    "workers": "the workers or their union",
+    "public": "the government",
+    "working": "owners who work there",
+    "community": "the local community",
+    "management": "the company’s managers",
+    "another": "someone not on the list"
+   },
+   "alone": {},
+   "topic": "EC-02"
+  },
+  "EC-02/Common/1/leadership": {
+   "title": "Who must approve a new chief executive",
+   "start": "You would require a yes from ",
+   "end": " before a large company could appoint a chief executive.",
+   "word": "and",
+   "parts": {
+    "investors": "owners who don’t work there",
+    "workers": "the workers or their union",
+    "public": "the government",
+    "working": "owners who work there",
+    "community": "the local community",
+    "management": "the company’s managers",
+    "another": "someone not on the list"
+   },
+   "alone": {},
+   "topic": "EC-02"
+  },
+  "EC-03/Common/1/Conditions": {
+   "title": "Where private investors should be free to choose",
+   "start": "You would leave investors free to choose what they fund in ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "energy": "energy",
+    "food": "farming",
+    "health": "health care",
+    "industry": "manufacturing",
+    "finance": "banking and finance",
+    "digital": "online services and software",
+    "another": "an industry not on the list"
+   },
+   "alone": {},
+   "topic": "EC-03"
+  },
+  "EC-08/Clarify/1": {
+   "title": "What decides output while the economy is changing",
+   "start": "While the economy is changing, you would rely on ",
+   "end": " to decide how much gets made.",
+   "word": "and",
+   "parts": {
+    "plan": "government production targets",
+    "association": "agreements between producers and communities",
+    "market": "market prices",
+    "other": "something not on the list"
+   },
+   "alone": {
+    "none": "You say the economy does not need to change."
+   },
+   "topic": "EC-08"
+  },
+  "EC-09/Clarify/1": {
+   "title": "Help with the cost of a disability",
+   "texts": {
+    "sa": "You would have government help with a worker’s disability costs, even when that worker’s pay already covers the basics.",
+    "a": "You would have government help with a worker’s disability costs, even when that worker’s pay already covers the basics.",
+    "d": "You would not have government help with a worker’s disability costs when that worker’s pay already covers the basics.",
+    "sd": "You would not have government help with a worker’s disability costs when that worker’s pay already covers the basics."
+   },
+   "topic": "EC-09"
+  },
+  "EC-13/D07g/proprietors": {
+   "title": "Helping small businesses survive fair competition",
+   "texts": {
+    "sa": "You would have government help small, independent businesses survive even when bigger companies are beating them fairly.",
+    "a": "You would have government help small, independent businesses survive even when bigger companies are beating them fairly.",
+    "d": "You would not have government help small businesses survive when bigger companies are beating them fairly.",
+    "sd": "You would not have government help small businesses survive when bigger companies are beating them fairly."
+   },
+   "topic": "EC-13"
+  },
+  "EC-15/Common/1/Conditions": {
+   "title": "What should count against a merger",
+   "start": "When regulators decide whether to block a merger, you say it should count if ",
+   "end": ".",
+   "word": "or",
+   "parts": {
+    "price": "prices are likely to go up",
+    "entry": "new competitors would find it hard to get in",
+    "work": "workers would lose bargaining power",
+    "service": "quality or choice would get worse",
+    "another": "something not on the list is true"
+   },
+   "alone": {},
+   "topic": "EC-15"
+  },
+  "EC-15/Common/2/Conditions": {
+   "title": "What must happen before a company is broken up",
+   "start": "Before regulators can break up a company that controls a market, you would require ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "abuse": "proof that it abused its power",
+    "failed": "that milder steps were tried and failed",
+    "court": "a court’s approval",
+    "benefit": "that customers would likely be better off",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "EC-15"
+  },
+  "EC-15/Common/3/Conditions": {
+   "title": "What matters before government takes over a company",
+   "start": "Before government can take over a company that controls a market, you say it matters whether ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "essential": "people depend on its service",
+    "failed": "other steps were tried and failed",
+    "pay": "the owners are paid a fair price",
+    "vote": "voters approve",
+    "another": "something not on the list is true"
+   },
+   "alone": {},
+   "topic": "EC-15"
+  },
+  "EC-15/Common/3/Preference": {
+   "title": "Government buying out a monopoly",
+   "texts": {
+    "sa": "You would favor government buying and running a company that controls a market when no rival can get in.",
+    "a": "You would favor government buying and running a company that controls a market when no rival can get in.",
+    "d": "You would oppose government buying and running a company that controls a market, even when no rival can get in.",
+    "sd": "You would oppose government buying and running a company that controls a market, even when no rival can get in."
+   },
+   "topic": "EC-15"
+  },
+  "EN-01/Common/1/Conditions": {
+   "title": "What your limit for protecting a habitat depends on",
+   "start": "What you would pay to protect a threatened habitat depends on ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "income": "what your household can afford",
+    "effect": "how sure it is that the plan would work",
+    "distribution": "who else would pay",
+    "alternatives": "whether there is a cheaper way",
+    "importance": "how large or important the habitat is",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "EN-01"
+  },
+  "EN-01/Explore/1/Conditions": {
+   "title": "What your limit for cutting emissions depends on",
+   "start": "What you would pay to cut national emissions in half depends on ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "income": "what your household can afford",
+    "effect": "how sure it is that the plan would work",
+    "distribution": "who else would pay",
+    "alternatives": "whether there is a cheaper way",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "EN-01"
+  },
+  "G4a.a/Clarify/1": {
+   "title": "Who must agree on the country’s goals",
+   "start": "You would adopt a goal for the country only with the agreement of ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "voters": "voters",
+    "representatives": "elected representatives",
+    "experts": "specialists",
+    "other": "someone not on the list"
+   },
+   "alone": {
+    "none": "You would not let any single group block a goal."
+   },
+   "topic": "G4a.a"
+  },
+  "G6.c/Clarify/1": {
+   "title": "What can stop a majority of voters",
+   "start": "You say a majority of voters could be stopped by ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "rights": "rights in the Constitution",
+    "legislature": "a vote by elected lawmakers",
+    "veto": "a ruling by an independent body, such as a court",
+    "other": "something not on the list"
+   },
+   "alone": {},
+   "topic": "G6.c"
+  },
+  "NEW/ally-starts-war": {
+   "title": "When an ally starts the war",
+   "texts": {
+    "troops": "You would send troops to fight for an ally, even though it started the war.",
+    "weapons": "You would send weapons but no troops to an ally that started the war.",
+    "talks": "You would push for peace talks but send no military help to an ally that started the war.",
+    "nothing": "You would stay out of a war the ally started, and keep the treaty.",
+    "end-treaty": "You would stay out of a war the ally started, and end the treaty."
+   },
+   "topic": "W2a.c"
+  },
+  "NEW/duty-abusive-government": {
+   "title": "Obeying ordinary laws under an abusive government",
+   "texts": {
+    "all": "You say the ordinary laws of a government that jails its critics and cancels elections still deserve obedience.",
+    "lost": "You say a government that jails its critics and cancels elections has lost the right to be obeyed.",
+    "none": "You say such a government never had a right to be obeyed, and that no government does.",
+    "other": "Your view of what people owe an abusive government was not on the list."
+   },
+   "topic": "S1.b"
+  },
+  "NEW/duty-own-government": {
+   "title": "Whether your government has a right to be obeyed",
+   "texts": {
+    "yes": "You say the government where you live has a moral right to your obedience.",
+    "not_mine": "You say a government could have a moral right to be obeyed, but yours does not.",
+    "none": "You say no government can have a moral right to be obeyed.",
+    "other": "Your view of what you owe your government was not on the list."
+   },
+   "topic": "S1.b"
+  },
+  "NEW/face-cameras": {
+   "title": "Cameras that recognize faces",
+   "texts": {
+    "no": "You would not let the city use cameras that recognize faces.",
+    "targeted_erase": "You would allow the cameras only while searching for a specific dangerous person, with everyone else’s images erased within a day.",
+    "erase": "You would allow the cameras all the time, as long as everyone else’s images are erased within a day.",
+    "yes": "You would allow the cameras all the time and let the city keep the images."
+   },
+   "topic": "S3.b"
+  },
+  "NEW/flood-town": {
+   "title": "Homes and a wetland in a river town that floods",
+   "texts": {
+    "wall": "You would build the flood wall. People stay and the homes are protected, but the wetland slowly dries out.",
+    "wetland": "You would restore the wetland. People stay and the floods get smaller, but the homes can still flood.",
+    "buyout": "You would buy the homes and clear the land. The families have to move, and the river and wetland can flood naturally.",
+    "none": "You chose none of the three plans for this river town."
+   },
+   "topic": "EN-01"
+  },
+  "NEW/last-store": {
+   "title": "A cheaper chain and the last local hardware store",
+   "texts": {
+    "allow": "You would let the chain open, even though the last local store would probably close.",
+    "tax-break": "You would let the chain open and give the local store a tax break.",
+    "size-cap": "You would let the chain open only if it builds a smaller store.",
+    "refuse": "You would say no to the chain, even though its prices would be lower.",
+    "other": "You would have the town do something that was not on the list."
+   },
+   "topic": "EC-25"
+  },
+  "NEW/loan-program": {
+   "title": "When a computer turns down a loan",
+   "start": "When a computer program turns someone down for a loan, you would require the bank to ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "disclosure": "tell her that a computer made the decision",
+    "reasons": "tell her the main reasons",
+    "review": "have a person review the decision if she asks",
+    "ban_unexplained": "stop using any program whose decisions it cannot explain",
+    "other": "do something not on the list"
+   },
+   "alone": {
+    "none": "You would not require the bank to do anything when a computer program turns someone down for a loan."
+   },
+   "topic": "S5b.f"
+  },
+  "NEW/repair-neighborhood": {
+   "title": "Repair for Black owners who were underpaid in 1958",
+   "texts": {
+    "none": "You would have the city do nothing today about the 1958 payments.",
+    "living": "You would pay only the underpaid Black owners who are still alive.",
+    "descendants": "You would pay the underpaid Black owners, or their children if they have died.",
+    "underpaid": "You would pay every underpaid owner, or their children, whatever their race.",
+    "community": "You would pay every Black resident of the city today.",
+    "rebuild": "You would spend the money on rebuilding the area the highway damaged, instead of paying individuals.",
+    "other": "You would have the city do something that was not on the list."
+   },
+   "topic": "C4b.a"
+  },
+  "NEW/top-tax": {
+   "title": "Income tax on a second million dollars",
+   "texts": {
+    "zero": "You would take no federal income tax from a surgeon’s second million dollars.",
+    "tenth": "You would take about a tenth of a surgeon’s second million dollars in federal income tax.",
+    "quarter": "You would take about a quarter of a surgeon’s second million dollars in federal income tax.",
+    "third": "You would take about a third of a surgeon’s second million dollars in federal income tax.",
+    "half": "You would take about half of a surgeon’s second million dollars in federal income tax.",
+    "three-quarters": "You would take about three quarters or more of a surgeon’s second million dollars in federal income tax.",
+    "other": "You would tax a surgeon’s second million dollars in a way that was not on the list."
+   },
+   "topic": "EC-16"
+  },
+  "S1.d.body/Common/1/Detail": {
+   "title": "Requiring a transfusion a patient refuses",
+   "texts": {
+    "sa": "You would require doctors to give the transfusion, even though the patient understands the risk and refuses.",
+    "a": "You would require doctors to give the transfusion, even though the patient understands the risk and refuses.",
+    "d": "You would not require doctors to give the transfusion. Whether the law should allow it was a separate question.",
+    "sd": "You would not require doctors to give the transfusion. Whether the law should allow it was a separate question."
+   },
+   "topic": "S1.d.body"
+  },
+  "S1.e/Common/1/Priority": {
+   "title": "Which part of freedom comes first",
+   "start": "When they cannot all be protected, you would put this first: ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "interference": "not being blocked by other people",
+    "opportunity": "having a real chance to do what you are allowed to do",
+    "independence": "not being at the mercy of someone else’s unchecked power"
+   },
+   "alone": {
+    "depends": "You say no one part of freedom always comes first."
+   },
+   "topic": "S1.e"
+  },
+  "S1.f/Clarify/1": {
+   "title": "How a road tax fits with limits on government",
+   "texts": {
+    "within": "You see roads as part of protecting people, so a road tax fits your limits on government.",
+    "exception": "You see roads as an exception to your general limits on government.",
+    "revise": "Thinking about roads, you would loosen your limits on government.",
+    "withdraw": "Thinking it over, you would not allow the road tax after all.",
+    "unresolved": "You say the road tax and your limits on government do not fit together, and you still believe both."
+   },
+   "topic": "S1.f"
+  },
+  "S1.f/Common/1/Conditions": {
+   "title": "What taxes may pay for",
+   "start": "Beyond protecting people and settling disputes, you would let government tax people for ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "roads": "roads",
+    "school": "education",
+    "health": "health care",
+    "pension": "retirement income",
+    "relief": "emergency relief",
+    "environment": "preventing pollution"
+   },
+   "alone": {
+    "another": "You would add a purpose that was not on the list."
+   },
+   "topic": "S1.f"
+  },
+  "S3.b/Cases/1": {
+   "title": "Reading a neighborhood’s messages to solve car break-ins",
+   "texts": {
+    "sa": "You would let police read the private messages of a whole neighborhood to solve a string of car break-ins.",
+    "a": "You would let police read the private messages of a whole neighborhood to solve a string of car break-ins.",
+    "d": "You would not let police read the private messages of a whole neighborhood to solve a string of car break-ins.",
+    "sd": "You would not let police read the private messages of a whole neighborhood to solve a string of car break-ins."
+   },
+   "topic": "S3.b"
+  },
+  "S3.b/Cases/2": {
+   "title": "Reading a neighborhood’s messages to stop a bombing",
+   "texts": {
+    "sa": "You would let police read the private messages of a whole neighborhood after a believable bomb warning.",
+    "a": "You would let police read the private messages of a whole neighborhood after a believable bomb warning.",
+    "d": "You would not let police read the private messages of a whole neighborhood, even after a believable bomb warning.",
+    "sd": "You would not let police read the private messages of a whole neighborhood, even after a believable bomb warning."
+   },
+   "topic": "S3.b"
+  },
+  "S3.c/Common/1/Conditions": {
+   "title": "Exceptions that should be written into the law",
+   "start": "You would write an exception into the law for ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "emergency": "an urgent threat to safety",
+    "hardship": "severe hardship",
+    "error": "an obvious mistake in the published rule",
+    "public": "a strong public need",
+    "another": "a reason not on the list"
+   },
+   "alone": {},
+   "topic": "S3.c"
+  },
+  "S3.d/Explore/1": {
+   "title": "Using force to hold someone to a contract",
+   "texts": {
+    "sa": "You would let a customer physically stop a contractor from walking off an unfinished job.",
+    "a": "You would let a customer physically stop a contractor from walking off an unfinished job.",
+    "d": "You would not let a customer physically stop a contractor from walking off an unfinished job.",
+    "sd": "You would not let a customer physically stop a contractor from walking off an unfinished job."
+   },
+   "topic": "S3.d"
+  },
+  "S4.c/Common/1/Conditions": {
+   "title": "Good reasons to limit a harmless way of life",
+   "start": "You say the law could limit a way of life that harms no one ",
+   "end": ".",
+   "word": "or",
+   "parts": {
+    "custom": "to protect local customs",
+    "faith": "to uphold religious standards",
+    "morals": "to uphold public morality",
+    "visibility": "because it happens in public",
+    "another": "for a reason not on the list"
+   },
+   "alone": {},
+   "topic": "S4.c"
+  },
+  "S5b.a/Common/1/Conditions": {
+   "title": "When a president could go ahead after the legislature says no",
+   "start": "You would let a president go ahead after the legislature lawfully blocks an order ",
+   "end": ".",
+   "word": "or",
+   "parts": {
+    "emergency": "during a formally declared emergency",
+    "security": "to stop an immediate threat to national security",
+    "vote": "if the public approves it in a vote",
+    "review": "if another independent body approves it",
+    "another": "in a case that is not on the list"
+   },
+   "alone": {},
+   "topic": "S5b.a"
+  },
+  "S5b.a/Common/2/Conditions": {
+   "title": "When a president could go ahead after the highest court says no",
+   "start": "You would let a president go ahead after a final ruling by the highest court ",
+   "end": ".",
+   "word": "or",
+   "parts": {
+    "emergency": "during a formally declared emergency",
+    "security": "to stop an immediate threat to national security",
+    "vote": "if the public approves it in a vote",
+    "review": "if another independent body approves it",
+    "another": "in a case that is not on the list"
+   },
+   "alone": {},
+   "topic": "S5b.a"
+  },
+  "S5b.c/D08/royal": {
+   "title": "The last word in your monarchy",
+   "texts": {
+    "monarch": "In the monarchy you would choose, the crown has the last word, even against the constitution.",
+    "court": "In the monarchy you would choose, an independent court has the last word when a royal order conflicts with the constitution.",
+    "legislature": "In the monarchy you would choose, an elected legislature has the last word when a royal order conflicts with the constitution.",
+    "other": "You would give the last word to an authority that was not on the list.",
+    "shared": "In the monarchy you would choose, no one authority has the last word alone.",
+    "none": "In the monarchy you would choose, no constitution would bind the crown."
+   },
+   "topic": "S5b.c"
+  },
+  "SO-01/Clarify/1": {
+   "title": "How late abortion should be legal for any reason",
+   "texts": {
+    "six": "You would allow abortion for any reason up to 6 weeks.",
+    "twelve": "You would allow abortion for any reason up to a limit between 7 and 12 weeks.",
+    "eighteen": "You would allow abortion for any reason up to a limit between 13 and 18 weeks.",
+    "twentyfour": "You would allow abortion for any reason up to a limit between 19 and 24 weeks.",
+    "later": "You would allow abortion for any reason past 24 weeks, with a limit before birth.",
+    "viability": "You would allow abortion for any reason until a doctor judges that the fetus could survive outside the womb.",
+    "other": "You would set the limit in a way that was not on the list."
+   },
+   "topic": "SO-01"
+  },
+  "SO-09/Clarify/1/Conditions": {
+   "title": "Good reasons to carry a handgun in public",
+   "start": "If a special reason were needed to carry a handgun in public, you would count ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "danger": "facing a documented threat",
+    "work": "a job that requires a gun",
+    "sport": "taking part in shooting sports",
+    "rural": "living far from police help",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "SO-09"
+  },
+  "SO-09/Common/1/Conditions": {
+   "title": "Good reasons to own a handgun at home",
+   "start": "If a special reason were needed to own a handgun at home, you would count ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "danger": "facing a documented threat",
+    "work": "a job that requires a gun",
+    "sport": "taking part in shooting sports",
+    "rural": "living far from police help",
+    "another": "something not on the list"
+   },
+   "alone": {},
+   "topic": "SO-09"
+  },
+  "SO-09/Repair/CarryLicense": {
+   "title": "What a license to carry a handgun should take",
+   "start": "For a license to carry a handgun in public, you would have owners ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "check": "pass a background check",
+    "training": "take safety training",
+    "renew": "renew the license every few years",
+    "reason": "show a specific need",
+    "other": "do something not on the list"
+   },
+   "alone": {
+    "none": "You would ask for nothing more than applying for the license."
+   },
+   "topic": "SO-09"
+  },
+  "SO-09/Repair/HomeLicense": {
+   "title": "What a license to own a handgun should take",
+   "start": "For a license to own a handgun at home, you would have people ",
+   "end": ".",
+   "word": "and",
+   "parts": {
+    "check": "pass a background check",
+    "training": "take safety training",
+    "renew": "renew the license every few years",
+    "reason": "show a specific need",
+    "other": "do something not on the list"
+   },
+   "alone": {
+    "none": "You would ask for nothing more than applying for the license."
+   },
+   "topic": "SO-09"
+  },
+  "T10": {
+   "title": "A power line that one town voted against",
+   "texts": {
+    "build_power_line": "You would approve the power line for two million people, even though the town on its route voted against it.",
+    "respect_town_vote": "You would let the town’s vote stand, even though two million people would get cheaper, cleaner power."
+   },
+   "topic": "G1.c"
+  },
+  "T5": {
+   "title": "Evidence from an illegal search",
+   "texts": {
+    "admit_evidence": "You would let the jury see the murder weapon, even though police found it in an illegal search.",
+    "exclude_evidence": "You would keep the murder weapon out of the trial because the search was illegal, even if the suspect is probably acquitted."
+   },
+   "topic": "S3.b"
+  },
+  "T8": {
+   "title": "A march by a group that preaches racial hatred",
+   "texts": {
+    "same_rules": "You would let the group march through that neighborhood under the same rules as any other group.",
+    "elsewhere": "You would let the group march, but not through the neighborhood where the people it targets live.",
+    "refuse": "You would not let the group march anywhere in the city."
+   },
+   "topic": "S2.c"
+  },
+  "W2b.b/Clarify/1": {
+   "title": "Acting alone after the UN says no",
+   "texts": {
+    "sa": "You say the US may use force on its own to stop mass killing, even after the UN Security Council refuses.",
+    "a": "You say the US may use force on its own to stop mass killing, even after the UN Security Council refuses.",
+    "d": "You say the US may not use force on its own to stop mass killing after the UN Security Council refuses.",
+    "sd": "You say the US may not use force on its own to stop mass killing after the UN Security Council refuses."
+   },
+   "topic": "W2b.b"
+  },
+  "W2b.c/Common/2/Detail": {
+   "title": "A duty to stop a massacre by force",
+   "texts": {
+    "sa": "You say the US would have a duty to use force to stop this massacre, and that staying out would be wrong.",
+    "a": "You say the US would have a duty to use force to stop this massacre, and that staying out would be wrong.",
+    "d": "You do not think the US would have a duty to use force to stop this massacre. Whether it would be justified was a separate question.",
+    "sd": "You do not think the US would have a duty to use force to stop this massacre. Whether it would be justified was a separate question."
+   },
+   "topic": "W2b.c"
+  },
+  "BE-01/Common/1/Conditions": {
+   "title": "What ties you to a place",
+   "topic": "BE-01",
+   "start": "Being born in a country is not enough for you. What would add a duty to its people is ",
+   "word": "or",
+   "parts": {
+    "residence": "still living there",
+    "benefits": "having benefited from its schools, roads or other services",
+    "participation": "choosing to stay part of the community",
+    "reciprocity": "belonging to a community whose members look out for one another",
+    "another": "something not on the list"
+   },
+   "end": ".",
+   "alone": {}
+  },
+  "NEW/government-did": {
+   "title": "What is on the record about the US government",
+   "start": "You say the US government really did these: ",
+   "end": ". The first three choices are documented: the Tuskegee syphilis study, the CIA’s MKUltra tests, and Operation Northwoods, a 1962 military proposal that was never carried out. There is no good evidence that jets spray the public.",
+   "word": "and",
+   "parts": {
+    "syphilis": "leaving Black men’s syphilis untreated to study it",
+    "lsd": "giving people LSD without telling them",
+    "cuba": "drafting a plan to stage attacks and blame Cuba",
+    "jets": "spraying the public with chemicals from passenger jets"
+   },
+   "alone": {
+    "none": "You say the US government did none of these. Three are documented: the Tuskegee syphilis study, the CIA’s MKUltra tests, and Operation Northwoods, a 1962 military proposal that was never carried out."
+   },
+   "topic": "BP-03"
+  }
+ }
+}

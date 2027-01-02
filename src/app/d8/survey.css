@@ -55,6 +55,7 @@
 .d8s-trouble button:disabled{color:#59556c;cursor:default}
 .d8s-rest{margin-top:14px}
 .d8s-lead{display:block;margin-bottom:.45em}
+.d8s-given{display:block;margin-top:.45em}
 .d8s-stem{font-size:clamp(20px,2.3vw,26px);line-height:1.25;letter-spacing:-.02em;font-weight:500;display:block;width:100%;text-wrap:pretty;overflow-wrap:break-word}
 .d8s legend{width:100%}
 .d8s-stem:focus,.d8s-done h2:focus{outline:none}
@@ -71,6 +72,8 @@
 .d8s-scale{grid-template-columns:repeat(5,minmax(0,1fr))}
 .d8s-scale .d8s-option{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 8px;font-size:14.5px}
 @media(max-width:640px){.d8s-scale{grid-template-columns:1fr}.d8s-scale .d8s-option{grid-template-columns:26px minmax(0,1fr);justify-items:start;text-align:left;padding:13px 16px}}
+.d8s-effect{margin-top:16px;padding:10px 14px;border-radius:12px;background:#f1eeff;font-size:15px}
+.d8s-effect:empty{margin:0;padding:0}
 .d8s-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
 .d8s-actions .d8s-primary{order:1}
 .d8s-actions .d8s-back{margin-right:auto}
@@ -164,6 +167,18 @@
 .d8s-in{animation:d8s-in .2s ease-out}
 @media(prefers-reduced-motion:reduce){.d8s-in{animation:none}}
 
+/* the earlier answer a follow-up rests on, for someone who did not just give it */
+.d8s-earlier{margin-bottom:16px;padding:10px 14px 0;border-radius:12px;background:#f1eeff;font-size:14.5px;line-height:1.4}
+.d8s-note+.d8s-earlier{margin-top:12px}
+.d8s-earlier p{margin:0;overflow-wrap:break-word}
+.d8s-earlier .d8s-group-label{margin-bottom:4px}
+.d8s-earlier-q{color:#443e56}
+.d8s-earlier .d8s-earlier-a{font-weight:700;margin-top:3px}
+.d8s-earlier-cut p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.d8s-earlier-do{display:flex;flex-wrap:wrap;gap:0 16px}
+.d8s-earlier-do .d8s-link{padding:0}
+.d8s-earlier-item+.d8s-earlier-item{border-top:1px solid #573be426;padding-top:8px}
+
 /* Shared question cards */
 .d8s-part{margin:10px 0;color:#443e56;font-size:14px}
 .d8s-module{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
@@ -174,6 +189,9 @@
 .d8s-group-row{padding:12px 14px 11px;border:1px solid #dcd8ed;border-radius:12px;min-inline-size:0}
 .d8s-group-row legend{width:auto;max-width:100%;padding:0 5px;font-weight:600;overflow-wrap:break-word}
 .d8s-group-row legend:focus{outline:none}
+/* A case can run to several lines. A legend is drawn across its box's top border, so on pair cards it floats inside. */
+[data-survey-card=pair]>.d8s-group-row>legend{float:left;width:100%;padding:0;margin-bottom:10px}
+[data-survey-card=pair]>.d8s-group-row>legend+*{clear:both}
 .d8s-group-row .d8s-note,.d8s-group-row .d8s-help{margin:0 0 8px}
 .d8s-group-choices{display:flex;flex-wrap:wrap;gap:6px}
 .d8s-group-choices button,.d8s-group-passes button,.d8s-group-select{font:inherit;font-size:14px;min-height:44px;min-width:0;max-width:100%;overflow-wrap:anywhere;border:1px solid #18153044;background:#fff;color:#17171c;border-radius:8px;padding:6px 11px}

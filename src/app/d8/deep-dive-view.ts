@@ -65,7 +65,9 @@ export function splitAnswer(text: string): { question: string; answer?: string }
   if (scale) return { question: scale[1], answer: scale[2] }
   // Answers can hold two sentences and questions can be followed by instructions. Split only when both readings agree.
   const plain = text.match(/^([\s\S]*(?<![A-Z])[.?!])\s+([^.?!]+)$/)
-  return plain && !plain[1].slice(0, -1).includes('?') ? { question: plain[1], answer: plain[2] } : { question: text }
+  // A grid row follows the question mark too ("…each of these? All the workers together Ban it"), so its text stays whole.
+  const row = plain && (/\beach of th(?:e|o)se\b[^?]*\?$/i.test(plain[1]) || /^(?:Now|In the long run)\s/.test(plain[2]))
+  return plain && !row && !plain[1].slice(0, -1).includes('?') ? { question: plain[1], answer: plain[2] } : { question: text }
 }
 
 // The names the genome page uses for the same grades.

@@ -2,97 +2,28 @@
 
 import { useCallback, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { DATA } from './landing-data'
 import LandingStage from './landing-stage-view'
+import { Matches } from './landing-matches'
+import { Tension } from './landing-tension'
 import { TryBand, type Mine } from './landing-try'
-import { arc, tick } from './landing-stage'
-import { CHR, grad, NAMED } from './landing-data'
+import { BANDS } from '@/lib/d8/bands'
+import { ExampleData, useExamples } from './landing-context'
+import { grad, NAMED, type Examples, type Tensions, type Try } from './landing-data'
 import './landing.css'
 
-const LEVELS = ['Strongly agree', 'Agree', 'Neither', 'Disagree', 'Strongly disagree']
-
-export default function Landing() {
+export default function Landing({ data, tensions, tries }: { data: Examples; tensions: Tensions; tries: Try[] }) {
   const [mine, setMine] = useState<Mine>({})
   const set = useCallback((band: number, value: Mine[number]) => setMine(m => ({ ...m, [band]: value })), [])
   return (
-    <main className="d8l">
-      <div className="snaps" aria-hidden="true">{[0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
+    <ExampleData data={data} tensions={tensions}><main className="d8l">
+      <div className="snaps" aria-hidden="true">{[0, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.75, 5, 6].map(at => <i key={at} className={at % 1 ? 'half' : at === 6 ? 'rest' : undefined} style={{ '--at': at } as CSSProperties} />)}</div>
       <LandingStage />
-      <TryBand mine={mine} onAnswer={set} />
+      <TryBand tries={tries} mine={mine} onAnswer={set} />
       <Tension />
       <Matches />
       <Privacy />
       <Close mine={mine} />
-    </main>
-  )
-}
-
-/** One question asked twice with two words changed, and the two examples crossing each other. */
-function Tension() {
-  const { q, a } = DATA.tension, topics = ['gun sales', 'immigration']
-  const [head, tail] = q[0].split(topics[0])
-  const y = (s: string) => LEVELS.indexOf(s) * 25
-  return (
-    <section className="tension" aria-labelledby="t-h">
-      <div className="in">
-        <h2 id="t-h">Then it shows you where your own answers pull apart.</h2>
-        <div className="t-grid">
-          <div>
-            <p className="t-q">{head}<span className="swap">{topics.map((t, i) => <b key={t}>{t}{!i && <i> or </i>}</b>)}</span>{tail}</p>
-            <p className="t-note">The survey asks this both ways. Our two example genomes each changed their answer when the subject changed, and they changed it in opposite directions.</p>
-          </div>
-          <figure className="slope">
-            <figcaption className="sr">
-              Example genome A answered {a[0][0].toLowerCase()} for gun sales and {a[0][1].toLowerCase()} for immigration.
-              Example genome B answered {a[1][0].toLowerCase()} for gun sales and {a[1][1].toLowerCase()} for immigration.
-            </figcaption>
-            <div className="s-top" aria-hidden="true">{topics.map(t => <b key={t}>{t}</b>)}</div>
-            <div className="s-plot" aria-hidden="true">
-              <ul>{LEVELS.map((l, i) => <li key={l} style={{ top: i * 25 + '%' }}><span>{l}</span></li>)}</ul>
-              <div className="s-lines">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                  {a.map((x, i) => <line key={i} className={'l' + i} x1="0" x2="100" y1={y(x[0])} y2={y(x[1])} vectorEffect="non-scaling-stroke" />)}
-                </svg>
-                {a.map((x, i) => x.map((v, j) => <i key={i + '-' + j} className={'dot l' + i} style={{ left: j * 100 + '%', top: y(v) + '%' }}>{'AB'[i]}</i>))}
-              </div>
-            </div>
-          </figure>
-        </div>
-        <p className="t-end">Pairs like this are called tensions. Some set a principle beside a concrete case; others change who is involved. They are prompts to look again, not verdicts. Only you know which detail made the difference.</p>
-      </div>
-    </section>
-  )
-}
-
-const VIEWS = [
-  { id: 1, label: 'Example A' },
-  { id: 2, label: 'Example B' },
-  { id: 3, label: 'Both' },
-]
-
-function Matches() {
-  const [view, setView] = useState(1)
-  const on = (m: number) => (view === 3 ? m === 3 : (m & view) > 0)
-  const count = DATA.names.filter(x => on(x[1])).length, s = DATA.shared
-  return (
-    <section className="matches" aria-labelledby="m-h">
-      <div className="in">
-        <div className="m-head">
-          <h2 id="m-h">You will probably fit more than one label.</h2>
-          <p>Your answers are compared with 82 political traditions, tendencies and positions, each on its own defining beliefs. Many overlap or answer different questions, so several can fit at once. You see which ones you hold, where you agree and where you differ. There is no similarity percentage.</p>
-        </div>
-        <div className="m-bar">
-          <div className="seg" role="group" aria-label="Whose matches to show">
-            {VIEWS.map(v => <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)}>{v.label}</button>)}
-          </div>
-          <p aria-live="polite">{view === 3 ? <><b>{count}</b> full matches in common</> : <><b>{count}</b> full matches</>}</p>
-        </div>
-        <ul className="wall">
-          {DATA.names.map(([n, m]) => <li key={n} className={on(m) ? 'on' : undefined}>{n}{on(m) && <span className="sr"> (full match)</span>}</li>)}
-        </ul>
-        <p className="m-foot"><b>{s.name}</b> is on both lists. Example A agrees with {s.agree[0]} of its {s.core} defining beliefs and Example B with {s.agree[1] === s.core ? 'all ' + s.core : s.agree[1]}. Neither opposes any of them. These are the same two genomes that differ on {DATA.count.different} bands.</p>
-      </div>
-    </section>
+    </main></ExampleData>
   )
 }
 
@@ -113,6 +44,7 @@ function Privacy() {
 
 /** The same ring with nothing in it, apart from any bands the visitor set further up the page. */
 function Close({ mine }: { mine: Mine }) {
+  const { CHR, DATA, stage: { arc, tick } } = useExamples()
   const set = Object.values(mine).filter(x => x.v !== null || x.k !== null).length
   return (
     <section className="close" aria-labelledby="c-h">
@@ -128,7 +60,7 @@ function Close({ mine }: { mine: Mine }) {
       </svg>
       <div className="c-in">
         <h2 id="c-h">This one is yours.</h2>
-        <p>{set ? 'You set ' + set + ' of its 412 bands on this page, for practice. ' : 'All 412 bands are blank until you answer. '}Your answers determine the follow-ups.</p>
+        <p>{set ? 'You set ' + set + ' of its ' + BANDS + ' bands on this page, for practice. ' : 'All ' + BANDS + ' bands are blank until you answer. '}Your answers determine the follow-ups.</p>
         <Link className="cta" href="/d8/survey">Start the survey</Link>
         <p className="len">Allow about 90 minutes. Progress saves automatically, so you can stop and come back.</p>
       </div>

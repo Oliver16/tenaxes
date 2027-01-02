@@ -4,8 +4,9 @@ import { cookies } from 'next/headers'
 import { createClient } from '@/lib/supabase-server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { privateResultId } from '../results/access-policy'
-import { newest, validPresentation, type Presentation, type Carry, type Interactions } from './edition'
+import { isModular, validPresentation, type Presentation, type Carry, type Interactions } from './edition'
 import type { Answers } from './bank'
+import type { Closed } from './closed'
 
 export const STORAGE_VERSION = '08.9'
 // The scoring version and unique draft owner remain stable across wording editions.
@@ -14,13 +15,14 @@ function pack(answers: Answers, edition?: string, presentation: Presentation = {
   const { orderIndex, interactions } = presentation
   if (!validPresentation(edition, orderIndex, interactions)) throw Error('Unsupported survey presentation')
   if (!edition) return answers
-  if (edition !== newest) return { ...answers, __wording: edition }
-  return { ...answers, __wording: edition, __order: orderIndex, __actions: interactions, __carried: presentation.carried }
+  if (!isModular(edition)) return { ...answers, __wording: edition }
+  const closed = presentation.closed && Object.keys(presentation.closed).length ? presentation.closed : undefined
+  return { ...answers, __wording: edition, __order: orderIndex, __actions: interactions, __carried: presentation.carried, __closed: closed }
 }
 function unpack(row: { answers: Answers }) {
-  const { __wording, __order, __actions, __carried, ...answers } = row.answers as Record<string, unknown>
+  const { __wording, __order, __actions, __carried, __closed, ...answers } = row.answers as Record<string, unknown>
   if (!validPresentation(__wording, __order, __actions)) throw Error('Unsupported survey presentation')
-  return { answers: answers as Answers, carried: __carried as Carry | undefined, edition: __wording as string | undefined,
+  return { answers: answers as Answers, ...(__closed ? { closed: __closed as Closed } : {}), carried: __carried as Carry | undefined, edition: __wording as string | undefined,
     orderIndex: __order as number | undefined, interactions: __actions as Interactions | undefined }
 }
 export type StoredResult = Presentation & {
@@ -101,7 +103,9 @@ async function expireProof(key: string) {
 }
 
 // The session ID locates a result. It is never sufficient to authorize a read.
-export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0, edition?: string, presentation?: Presentation): Promise<string|null> {
+export async function saveResult(answers: Answers, scores: Record<string, unknown>, revision = 0, edition?: string, draft?: Presentation): Promise<string|null> {
+  // A result holds live answers only. Follow-ups that an edit closed end with the draft.
+  const presentation = { ...draft, closed: undefined }
   const sessionId = randomUUID()
   const user = await userId()
   const key = resultCookie(sessionId)
@@ -202,7 +206,7 @@ export async function saveProgress(answers: Answers, expectedRevision: number, e
   if (expectedRevision) query = edition
     ? query.eq('answers->>__wording', edition)
     : query.is('answers->>__wording', null)
-  if (expectedRevision && edition === newest)
+  if (expectedRevision && isModular(edition))
     query = query.eq('answers->>__order', String(presentation?.orderIndex))
   const { data, error } = await query.select(progressFields)
   if (error?.code === '23505') return null

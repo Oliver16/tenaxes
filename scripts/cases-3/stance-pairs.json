@@ -1,0 +1,318 @@
+{
+ "note": "Pairs that involve an issue stance and cannot both match: two ids in order, what they disagree about, the questions that settle it. stances.py finds them with pairs.py and tries every combination of answers that could match both. `not_opposites` holds a generated pair that some set of answers can fully match, with a reason; it is not used. A pair with a `pair_label` in stances.json is never listed here. `headings` says where the page shows a question that headings.json does not place.",
+ "headings": {
+  "NEW/ally-starts-war": "W2a.c",
+  "NEW/home-buyers": "EC-05",
+  "NEW/last-store": "EC-25",
+  "NEW/repair-neighborhood": "C4b.a",
+  "N3": "X.3",
+  "N6": "X.6",
+  "P8a": "X.3",
+  "P8b": "X.3",
+  "NEW/aliens": "BP-01",
+  "NEW/something-real": "BP-01",
+  "NEW/prayer-sick-friend": "BP-02",
+  "NEW/spirits-active": "BP-02",
+  "NEW/bible-miracles": "BP-02",
+  "NEW/spirits-appear": "BP-02",
+  "NEW/moon-landing": "BP-03",
+  "NEW/kennedy": "BP-03",
+  "NEW/september-11": "BP-03",
+  "NEW/government-did": "BP-03",
+  "NEW/secret-group": "BP-03",
+  "NEW/earth-shape": "BP-04",
+  "NEW/childhood-vaccines": "BP-04",
+  "NEW/covid-vaccines": "BP-04"
+ },
+ "pairs": [
+  [
+   "AUTH.CL",
+   "ST.ECONNAT",
+   "One wants trade with other countries to stay open. The other would limit fair competition from abroad to protect jobs and companies at home.",
+   [
+    "EC-18/Common/1"
+   ]
+  ],
+  [
+   "AUTH.DEF",
+   "STANCE.NONINTERVENTION",
+   "One promises in advance to defend other countries. The other makes no such promise.",
+   [
+    "W2a.b/Common/1"
+   ]
+  ],
+  [
+   "AUTH.DEF",
+   "STANCE.PACIFISM",
+   "One would use force to defend an ally. The other rejects any use of force abroad.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
+   "AUTH.HUM",
+   "STANCE.PACIFISM",
+   "One would use force to stop mass killing. The other rejects any use of force abroad.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
+   "AUTH.MIN",
+   "STANCE.SOCIALGOSPEL",
+   "One says policy should not aim to narrow income gaps. The other says it should.",
+   [
+    "EC-10/Common/1"
+   ]
+  ],
+  [
+   "AUTH.RES",
+   "STANCE.INTERVENTION",
+   "One keeps force for the defense of the United States or its allies. The other accepts it when neither has been attacked.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
+   "AUTH.RES",
+   "STANCE.PACIFISM",
+   "One accepts force for defense. The other rejects any use of force abroad.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
+   "AUTH.RET",
+   "STANCE.PREVENTION",
+   "One says committing a crime is reason enough to punish. The other says punishment has to do some good.",
+   [
+    "O5.a/Common/1",
+    "O5.a/Common/2"
+   ]
+  ],
+  [
+   "AUTH.RL",
+   "STANCE.SOCIALGOSPEL",
+   "One says policy should not aim to narrow income gaps. The other says it should.",
+   [
+    "EC-10/Common/1"
+   ]
+  ],
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.PARANORMAL",
+   "One says aliens have visited Earth. The other says they have not.",
+   [
+    "NEW/aliens"
+   ]
+  ],
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.SPIRITUAL",
+   "One sees something real in astrology or psychics. The other sees nothing real in them.",
+   [
+    "NEW/something-real"
+   ]
+  ],
+  [
+   "BELIEF.FAITH",
+   "BELIEF.NATURALISM",
+   "One believes God or a higher power may act when people pray. The other thinks prayer gives comfort and nothing more.",
+   [
+    "NEW/prayer-sick-friend",
+    "NEW/spirits-active"
+   ]
+  ],
+  [
+   "BELIEF.NATURALISM",
+   "BELIEF.SPIRITUAL",
+   "One thinks prayer gives comfort and nothing more. The other believes it does something real.",
+   [
+    "NEW/prayer-sick-friend"
+   ]
+  ],
+  [
+   "BELIEF.OFFICIAL",
+   "BELIEF.RABBITHOLE",
+   "One thinks secret groups are seldom behind world events. The other thinks they often are.",
+   [
+    "NEW/secret-group"
+   ]
+  ],
+  [
+   "BELIEF.SCIENCE",
+   "BELIEF.VACCINEDOUBT",
+   "One thinks the standard childhood vaccines are safe and worth it. The other thinks they are too risky for many kids.",
+   [
+    "NEW/childhood-vaccines"
+   ]
+  ],
+  [
+   "CULT.10",
+   "STANCE.ASSIMILATION",
+   "One makes room for newcomers’ customs. The other asks newcomers to give up the customs that set them apart.",
+   [
+    "BE-15/Common/1"
+   ]
+  ],
+  [
+   "ECON.13",
+   "STANCE.SOCIALGOSPEL",
+   "One says policy should not aim to narrow income gaps. The other says it should.",
+   [
+    "EC-10/Common/1"
+   ]
+  ],
+  [
+   "OUT.02",
+   "ST.PROGROWTH",
+   "One wants wealthy countries to produce less. The other wants them to produce more.",
+   [
+    "EN-09/Common/1"
+   ]
+  ],
+  [
+   "OUT.04",
+   "ST.DEGROWTH",
+   "One wants wealthy countries to keep growing. The other wants them to produce less.",
+   [
+    "EN-09/Common/1"
+   ]
+  ],
+  [
+   "OUT.07",
+   "ST.POLLUTIONPRICING",
+   "They disagree on the main way to protect the environment. One relies on property rights and lawsuits, the other on making polluters pay.",
+   [
+    "EN-02/D07/main-instrument"
+   ]
+  ],
+  [
+   "SOC.03",
+   "STANCE.IMMMORE",
+   "One wants fewer people admitted to live here. The other wants more.",
+   [
+    "BE-07/Common/1"
+   ]
+  ],
+  [
+   "SOC.03",
+   "STANCE.JUSTICEREFORM",
+   "One wants more severe sentences. The other wants less severe ones.",
+   [
+    "SO-08/D07b/general"
+   ]
+  ],
+  [
+   "ST.DEGROWTH",
+   "ST.PROGROWTH",
+   "One wants wealthy countries to produce less. The other wants them to produce more.",
+   [
+    "EN-09/Common/1"
+   ]
+  ],
+  [
+   "ST.ECONNAT",
+   "ST.FREETRADE",
+   "One would limit imports to protect jobs and companies at home. The other would keep trade open.",
+   [
+    "EC-18/Common/1",
+    "T4"
+   ]
+  ],
+  [
+   "ST.GUNCONTROL",
+   "ST.GUNRIGHTS",
+   "They disagree on whether owning a handgun at home needs a license, and on whether rifles such as the AR-15 need stricter rules.",
+   [
+    "SO-09/Common/1",
+    "NEW/ar15"
+   ]
+  ],
+  [
+   "ST.NOPAYMENTS",
+   "ST.REPARATIONS",
+   "One says no one should be paid today for these past exclusions. The other says some people should.",
+   [
+    "C4b.a/Common/1",
+    "C4b.a/Cases/2"
+   ]
+  ],
+  [
+   "ST.PERMISSIONLESS",
+   "ST.PRECAUTION",
+   "One allows new technologies right away unless harm is shown. The other asks for evidence of safety first.",
+   [
+    "EN-11/Common/1"
+   ]
+  ],
+  [
+   "ST.SEXBASED",
+   "ST.TRANSINCLUSION",
+   "They disagree on whether a transgender woman may ever be placed in a women’s prison.",
+   [
+    "SO-07/Common/1"
+   ]
+  ],
+  [
+   "STANCE.ADFREEDOM",
+   "STANCE.ADLIMITS",
+   "They disagree on whether the law should limit what an organization spends on its own election ads.",
+   [
+    "N3"
+   ]
+  ],
+  [
+   "STANCE.COURTS",
+   "STANCE.POLCON",
+   "One gives courts the last word on whether a law stands. The other does not.",
+   [
+    "G2.a/Common/1"
+   ]
+  ],
+  [
+   "STANCE.EMERGENCY",
+   "STANCE.EMERGENCYCHECKS",
+   "One lets a president extend emergency powers alone. The other requires another body’s approval or allows no extension.",
+   [
+    "S5b.e/Common/1"
+   ]
+  ],
+  [
+   "STANCE.IMMLESS",
+   "STANCE.IMMMORE",
+   "One wants fewer people admitted to live here. The other wants more.",
+   [
+    "BE-07/Common/1"
+   ]
+  ],
+  [
+   "STANCE.INTERVENTION",
+   "STANCE.NONINTERVENTION",
+   "One accepts force when neither the United States nor an ally has been attacked. The other keeps it for defending the United States, if it is used at all.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ],
+  [
+   "STANCE.INTERVENTION",
+   "STANCE.PACIFISM",
+   "One accepts force when neither the United States nor an ally has been attacked. The other rejects any use of force abroad.",
+   [
+    "W2b.c/P87/purposes"
+   ]
+  ]
+ ],
+ "not_opposites": [
+  [
+   "BELIEF.DOUBTER",
+   "BELIEF.RABBITHOLE",
+   "A person can doubt aliens and psychics and still think officials hide other things. The hidden truth can be about the Moon landing, jets or vaccines."
+  ],
+  [
+   "BELIEF.RABBITHOLE",
+   "BELIEF.SCIENCE",
+   "A person can trust vaccines and still think officials hide other things, such as what happened on September 11."
+  ]
+ ]
+}

@@ -2,7 +2,7 @@
 import { useEffect, useState, useRef, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
-import {comparisonVersion} from './genome-model'
+import {comparisonVersion,loadVersion} from './genome-model'
 import {parseInvite,validGenome,type Genome} from '@/lib/d8/genome'
 import {clearPendingInvite,pendingInviteKey,readPendingInvite,savePendingInvite} from '@/lib/d8/pending-invite'
 
@@ -99,6 +99,8 @@ export function ShareGenome({id,edition,panelId,open,onInvite,onCompare,setFrien
          if(missing.size)localStorage.setItem(localKey,JSON.stringify(local().filter(({id})=>!missing.has(id))))
        }
      }
+     await Promise.all(state.friends.map(f=>loadVersion(f.snapshot?.version)))
+     if(scope!==refreshScope.current)return
      if(!state.friends.every(f=>validGenome(f.snapshot)))throw Error()
      account(state.signedIn);list(state.friends);setFriends(current=>JSON.stringify(current)===JSON.stringify(state.friends)?current:state.friends)
      try{setBrowserFriends(state.signedIn?local():[])}catch{setBrowserFriends([])}

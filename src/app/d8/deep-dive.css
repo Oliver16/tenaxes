@@ -148,6 +148,8 @@
 .dd .dd-main>section+section{margin-top:48px}
 .dd .dd-version,.dd .dd-version select{width:100%}}
 @media(prefers-reduced-motion:reduce){.dd .dd-progress i::before{width:100%;animation:none;opacity:.5}}
+/* The page margin is 12px here, so the section bar reaches the screen's edge and no further. */
+@media(max-width:700px){.dd .dd-index{margin-inline:-12px;padding-inline:12px}}
 @media print{
 .dd :is(.dd-index,.dd-back,.dd-form,.dd-data,.dd-version,.lnk,.dd-ask){display:none}
 .dd .dd-layout{display:block}}

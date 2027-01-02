@@ -1,0 +1,2069 @@
+{
+ "note": "Sources from the approved profile texts. Fewest: the smallest set of answers that gives a full match, found by holders.py. Doubts are the scoring author’s.",
+ "sources": {
+  "AUTH.ABS": [
+   {
+    "author": "Jacques-Bénigne Bossuet",
+    "title": "Politics Drawn from the Very Words of Holy Scripture (excerpts, Hanover Historical Texts)",
+    "year": "1709",
+    "url": "https://history.hanover.edu/texts/bossuet.html"
+   },
+   {
+    "author": "Sage Reference",
+    "title": "Absolutism, in The Encyclopedia of Political Science (opening of entry)",
+    "year": "2011",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/the-encyclopedia-of-political-science/chpt/absolutism"
+   },
+   {
+    "author": "Gale, via Encyclopedia.com",
+    "title": "Absolutism",
+    "year": "n.d.",
+    "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/absolutism"
+   }
+  ],
+  "AUTH.AUTH": [
+   {
+    "author": "Konstantin Pobedonostsev",
+    "title": "Reflections of a Russian Statesman",
+    "year": "1898",
+    "url": "https://archive.org/stream/reflectionsofrus00pobe/reflectionsofrus00pobe_djvu.txt"
+   },
+   {
+    "author": "University of Bielefeld, CIAS",
+    "title": "Authoritarian Regimes (after Linz)",
+    "year": "n.d.",
+    "url": "https://uni-bielefeld.de/einrichtungen/cias/publikationen/wiki/a/authoritarian-regimes.xml"
+   }
+  ],
+  "AUTH.CD": [
+   {
+    "author": "Pope Pius XI",
+    "title": "Quadragesimo Anno",
+    "year": "1931",
+    "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html"
+   },
+   {
+    "author": "European People’s Party",
+    "title": "EPP Manifesto",
+    "year": "2019",
+    "url": "https://www.epp.eu/papers/epp-manifesto"
+   },
+   {
+    "author": "Rodney P. Carlisle (ed.)",
+    "title": "Christian Democracy, in Encyclopedia of Politics (opening of entry)",
+    "year": "2005",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/politics/chpt/christian-democracy"
+   },
+   {
+    "author": "Kasey Neil",
+    "title": "The Unique Influence of Christian Democracy on Welfare Policy (student journal Concept, Villanova)",
+    "year": "n.d.",
+    "url": "https://concept.journals.villanova.edu/index.php/concept/article/download/331/294/336"
+   }
+  ],
+  "AUTH.CIV": [
+   {
+    "author": "John Stuart Mill",
+    "title": "On Liberty",
+    "year": "1859",
+    "url": "https://www.gutenberg.org/ebooks/34901"
+   },
+   {
+    "author": "Encyclopedia.com (Gale)",
+    "title": "Civil Liberties",
+    "year": "n.d.",
+    "url": "https://www.encyclopedia.com/law/encyclopedias-almanacs-transcripts-and-maps/civil-liberties"
+   }
+  ],
+  "AUTH.CL": [
+   {
+    "author": "Adam Smith",
+    "title": "The Wealth of Nations",
+    "year": "1776",
+    "url": "https://www.gutenberg.org/ebooks/3300"
+   },
+   {
+    "author": "John Locke",
+    "title": "Second Treatise of Government",
+    "year": "1689",
+    "url": "https://www.gutenberg.org/ebooks/7370"
+   },
+   {
+    "author": "Shane D. Courtland, Gerald Gaus David Schmidtz",
+    "title": "Liberalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/liberalism/"
+   }
+  ],
+  "AUTH.CM": [
+   {
+    "author": "Walter Bagehot",
+    "title": "The English Constitution",
+    "year": "1867",
+    "url": "https://www.gutenberg.org/ebooks/4351"
+   },
+   {
+    "author": "International IDEA",
+    "title": "Constitutional Monarchs in Parliamentary Democracies (primer)",
+    "year": "2017",
+    "url": "https://www.idea.int/sites/default/files/publications/constitutional-monarchs-in-parliamentary-democracies-primer.pdf"
+   }
+  ],
+  "AUTH.CON": [
+   {
+    "author": "James Madison (attrib.)",
+    "title": "Federalist No. 51",
+    "year": "1788",
+    "url": "https://avalon.law.yale.edu/18th_century/fed51.asp"
+   },
+   {
+    "author": "Wil Waluchow, Dimitrios Kyritsis",
+    "title": "Constitutionalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/constitutionalism/"
+   }
+  ],
+  "AUTH.DD": [
+   {
+    "author": "Jean-Jacques Rousseau",
+    "title": "The Social Contract",
+    "year": "1762",
+    "url": "https://www.gutenberg.org/ebooks/46333"
+   },
+   {
+    "author": "International IDEA",
+    "title": "Direct Democracy: The International IDEA Handbook",
+    "year": "2008",
+    "url": "https://www.idea.int/sites/default/files/publications/direct-democracy-the-international-idea-handbook.pdf"
+   }
+  ],
+  "AUTH.DEF": [
+   {
+    "author": "NATO member states",
+    "title": "The North Atlantic Treaty, Article 5",
+    "year": "1949",
+    "url": "https://www.nato.int/cps/en/natohq/official_texts_17120.htm"
+   },
+   {
+    "author": "Sage Reference",
+    "title": "Alliances, in International Encyclopedia of Political Science (opening of entry)",
+    "year": "2011",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/intlpoliticalscience/chpt/alliances"
+   }
+  ],
+  "AUTH.EA": [
+   {
+    "author": "Our World in Data, after Lührmann, Tannenberg and Lindberg",
+    "title": "Regimes of the World data",
+    "year": "n.d.",
+    "url": "https://ourworldindata.org/regimes-of-the-world-data"
+   },
+   {
+    "author": "Steven Levitsky and Lucan A. Way",
+    "title": "Competitive Authoritarianism (excerpt)",
+    "year": "2010",
+    "url": "https://assets.cambridge.org/97805217/09156/excerpt/9780521709156_excerpt.pdf"
+   }
+  ],
+  "AUTH.FAS": [
+   {
+    "author": "Benito Mussolini",
+    "title": "What Is Fascism (Fordham Sourcebook excerpt)",
+    "year": "1932",
+    "url": "https://sourcebooks.fordham.edu/mod/mussolini-fascism.asp"
+   },
+   {
+    "author": "C-REX, University of Oslo",
+    "title": "What is fascism?",
+    "year": "n.d.",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html"
+   }
+  ],
+  "AUTH.NS": [
+   {
+    "author": "National Socialist German Workers’ Party",
+    "title": "NSDAP Party Program (German History in Documents and Images)",
+    "year": "1920",
+    "url": "https://germanhistorydocs.org/en/weimar-germany-1918-1933/ghdi%3Adocument-4625"
+   },
+   {
+    "author": "United States Holocaust Memorial Museum",
+    "title": "Nazi Racism (Holocaust Encyclopedia)",
+    "year": "2025 rev.",
+    "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism"
+   },
+   {
+    "author": "Celestine Salomé Kunkeler, C-REX, University of Oslo",
+    "title": "What is Nazism?",
+    "year": "2021, rev. 2025",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-nazism.html"
+   },
+   {
+    "author": "Elisabetta Cassina Wolff, C-REX, University of Oslo",
+    "title": "What is fascism?",
+    "year": "2020, rev. 2025",
+    "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-fascism.html"
+   }
+  ],
+  "AUTH.FED": [
+   {
+    "author": "James Madison",
+    "title": "Federalist No. 39",
+    "year": "1788",
+    "url": "https://avalon.law.yale.edu/18th_century/fed39.asp"
+   },
+   {
+    "author": "Andreas Follesdal",
+    "title": "Federalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2022 rev.",
+    "url": "https://plato.stanford.edu/entries/federalism/"
+   }
+  ],
+  "AUTH.HUM": [
+   {
+    "author": "International Commission on Intervention and State Sovereignty",
+    "title": "The Responsibility to Protect",
+    "year": "2001",
+    "url": "https://idrc-crdi.ca/sites/default/files/openebooks/960-7/index.html"
+   },
+   {
+    "author": "Seth Lazar",
+    "title": "War (Stanford Encyclopedia of Philosophy)",
+    "year": "2016",
+    "url": "https://plato.stanford.edu/entries/war/"
+   }
+  ],
+  "AUTH.INT": [
+   {
+    "author": "United Nations",
+    "title": "Charter of the United Nations",
+    "year": "1945",
+    "url": "https://www.un.org/en/about-us/un-charter/full-text"
+   },
+   {
+    "author": "Jonathan Kuyper",
+    "title": "Global Democracy (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/global-democracy/"
+   }
+  ],
+  "AUTH.LL": [
+   {
+    "author": "Thomas Paine",
+    "title": "Agrarian Justice, in The Writings of Thomas Paine, vol. III",
+    "year": "1797",
+    "url": "https://www.gutenberg.org/ebooks/31271"
+   },
+   {
+    "author": "Bas van der Vossen, Billy Christmas",
+    "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/libertarianism/"
+   }
+  ],
+  "AUTH.MIN": [
+   {
+    "author": "Frédéric Bastiat",
+    "title": "The Law, in Essays on Political Economy",
+    "year": "1850",
+    "url": "https://www.gutenberg.org/ebooks/44800"
+   },
+   {
+    "author": "Edward Feser",
+    "title": "Robert Nozick: Political Philosophy (Internet Encyclopedia of Philosophy)",
+    "year": "n.d.",
+    "url": "https://iep.utm.edu/nozick/"
+   },
+   {
+    "author": "Matt Zwolinski",
+    "title": "Libertarianism (Internet Encyclopedia of Philosophy)",
+    "year": "n.d.",
+    "url": "https://iep.utm.edu/libertar/"
+   }
+  ],
+  "AUTH.MOR": [
+   {
+    "author": "James Fitzjames Stephen",
+    "title": "Liberty, Equality, Fraternity",
+    "year": "1873",
+    "url": "https://archive.org/stream/libertyequality00stepgoog/libertyequality00stepgoog_djvu.txt"
+   },
+   {
+    "author": "John Stanton-Ife",
+    "title": "The Limits of Law (Stanford Encyclopedia of Philosophy)",
+    "year": "2022",
+    "url": "https://plato.stanford.edu/entries/law-limits/"
+   }
+  ],
+  "AUTH.OP": [
+   {
+    "author": "Julius K. Nyerere",
+    "title": "Democracy and the Party System",
+    "year": "1963",
+    "url": null
+   },
+   {
+    "author": "Democratic Theory (Cambridge; author not noted)",
+    "title": "Nyerere and the African Theory of Democracy",
+    "year": "n.d.",
+    "url": "https://www.cambridge.org/core/product/8E9275055A5DE9B33143427B4C9E09F4/core-reader"
+   },
+   {
+    "author": "Beatriz Magaloni and Ruth Kricheli",
+    "title": "Political Order and One-Party Rule, Annual Review of Political Science 13",
+    "year": "2010",
+    "url": "https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/politicalorderandonepartyrule.pdf"
+   }
+  ],
+  "AUTH.PA": [
+   {
+    "author": "Errico Malatesta",
+    "title": "Anarchy",
+    "year": "1891",
+    "url": "https://theanarchistlibrary.org/library/errico-malatesta-anarchy"
+   },
+   {
+    "author": "Peter Kropotkin",
+    "title": "Anarchism, from the Encyclopaedia Britannica",
+    "year": "1910",
+    "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica"
+   },
+   {
+    "author": "Andrew Fiala",
+    "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/anarchism/"
+   }
+  ],
+  "AUTH.PAT": [
+   {
+    "author": "Sarah Conly",
+    "title": "Against Autonomy: Justifying Coercive Paternalism (excerpt)",
+    "year": "2013",
+    "url": "https://assets.cambridge.org/97811070/24847/excerpt/9781107024847_excerpt.pdf"
+   },
+   {
+    "author": "Gerald Dworkin",
+    "title": "Paternalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2020 rev.",
+    "url": "https://plato.stanford.edu/entries/paternalism/"
+   }
+  ],
+  "AUTH.PER": [
+   {
+    "author": "Louis-Napoleon Bonaparte",
+    "title": "Napoleonic Ideas",
+    "year": "1839 (1859 trans.)",
+    "url": "https://archive.org/stream/napoleonicideasd00napoiala/napoleonicideasd00napoiala_djvu.txt"
+   },
+   {
+    "author": "Barbara Geddes, Joseph Wright and Erica Frantz",
+    "title": "How Dictatorships Work (excerpt)",
+    "year": "2018",
+    "url": "https://assets.cambridge.org/97811071/15828/excerpt/9781107115828_excerpt.pdf"
+   },
+   {
+    "author": "Christopher Blattman, Scott Gehlbach and Zeyang Yu",
+    "title": "The Personalist Penalty: Varieties of Autocracy and Economic Growth (BFI working paper 2025-95)",
+    "year": "2026 version",
+    "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/07/BFI_WP_2025-95-1.pdf"
+   }
+  ],
+  "AUTH.PH": [
+   {
+    "author": "Robert Paul Wolff",
+    "title": "In Defense of Anarchism",
+    "year": "1970",
+    "url": "https://theanarchistlibrary.org/library/robert-paul-wolff-in-defense-of-anarchism"
+   },
+   {
+    "author": "Richard Dagger David Lefkowitz",
+    "title": "Political Obligation (Stanford Encyclopedia of Philosophy)",
+    "year": "2021 rev.",
+    "url": "https://plato.stanford.edu/entries/political-obligation/"
+   },
+   {
+    "author": "Fabienne Peter",
+    "title": "Political Legitimacy (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/legitimacy/"
+   }
+  ],
+  "AUTH.POP": [
+   {
+    "author": "Cas Mudde",
+    "title": "The Populist Zeitgeist, Government and Opposition 39",
+    "year": "2004",
+    "url": "https://www.cambridge.org/core/product/2CD34F8B25C4FFF4F322316833DB94B7/core-reader"
+   },
+   {
+    "author": "Cas Mudde",
+    "title": "Populism in Europe: An Illiberal Democratic Response to Undemocratic Liberalism, Government and Opposition",
+    "year": "2020-21",
+    "url": "https://www.cambridge.org/core/product/C624D1A36A8737434085C127BE310016/core-reader"
+   },
+   {
+    "author": "Alternative für Deutschland",
+    "title": "Manifesto for Germany (English version)",
+    "year": "2016",
+    "url": "https://www.afd.de/wp-content/uploads/2017/04/2017-04-12_afd-grundsatzprogramm-englisch_web.pdf"
+   }
+  ],
+  "AUTH.RAC": [
+   {
+    "author": "Alexander H. Stephens",
+    "title": "Cornerstone Speech",
+    "year": "1861",
+    "url": "https://www.battlefields.org/learn/primary-sources/cornerstone-speech"
+   },
+   {
+    "author": "Michael James, Adam Burgos",
+    "title": "Race (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/race/"
+   }
+  ],
+  "AUTH.RC": [
+   {
+    "author": "Robert George, Timothy George and Charles Colson (drafters)",
+    "title": "Manhattan Declaration",
+    "year": "2009",
+    "url": "https://www.manhattandeclaration.org/"
+   },
+   {
+    "author": "Chris Eberle, Terence Cuneo",
+    "title": "Religion and Political Theory (Stanford Encyclopedia of Philosophy)",
+    "year": "2015 rev.",
+    "url": "https://plato.stanford.edu/entries/religion-politics/"
+   }
+  ],
+  "AUTH.RD": [
+   {
+    "author": "Edmund Burke",
+    "title": "Speech to the Electors of Bristol",
+    "year": "1774",
+    "url": "https://press-pubs.uchicago.edu/founders/documents/v1ch13s7.html"
+   },
+   {
+    "author": "James Madison",
+    "title": "Federalist No. 10",
+    "year": "1787",
+    "url": "https://avalon.law.yale.edu/18th_century/fed10.asp"
+   },
+   {
+    "author": "John Stuart Mill",
+    "title": "Considerations on Representative Government",
+    "year": "1861",
+    "url": "https://www.gutenberg.org/ebooks/5669"
+   },
+   {
+    "author": "Tom Christiano, Sameer Bajaj",
+    "title": "Democracy (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/democracy/"
+   }
+  ],
+  "AUTH.REP": [
+   {
+    "author": "John Locke",
+    "title": "Second Treatise of Government",
+    "year": "1689",
+    "url": "https://www.gutenberg.org/ebooks/7370"
+   },
+   {
+    "author": "Frank Lovett",
+    "title": "Republicanism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/republicanism/"
+   }
+  ],
+  "AUTH.RES": [
+   {
+    "author": "John Quincy Adams",
+    "title": "Speech to the House of Representatives on Foreign Policy",
+    "year": "1821",
+    "url": "https://millercenter.org/the-presidency/presidential-speeches/july-4-1821-speech-us-house-representatives-foreign-policy"
+   },
+   {
+    "author": "Miranda Priebe and others",
+    "title": "Article on competing visions of restraint, International Security",
+    "year": "2024",
+    "url": "https://www.belfercenter.org/sites/default/files/2024-11/006-isec_c_00498_Priebe.pdf"
+   }
+  ],
+  "AUTH.REST": [
+   {
+    "author": "UN Office on Drugs and Crime",
+    "title": "Handbook on Restorative Justice Programmes",
+    "year": "2006",
+    "url": "https://digitallibrary.un.org/record/617572/files/HandbookRestorativeJusticeProgrammes.pdf"
+   },
+   {
+    "author": "Zachary Hoskins, Antony Duff",
+    "title": "Legal Punishment (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/legal-punishment/"
+   }
+  ],
+  "AUTH.RET": [
+   {
+    "author": "Immanuel Kant",
+    "title": "The Metaphysics of Morals / Science of Right",
+    "year": "1797",
+    "url": "https://www.marxists.org/reference/subject/ethics/kant/morals/ch04.htm"
+   },
+   {
+    "author": "Leora Dahan-Katz, Alec Walen",
+    "title": "Retributive Justice (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/justice-retributive/"
+   }
+  ],
+  "AUTH.RL": [
+   {
+    "author": "Libertarian Party (US)",
+    "title": "Platform",
+    "year": "current",
+    "url": "https://lp.org/platform/"
+   },
+   {
+    "author": "Edward Feser",
+    "title": "Robert Nozick: Political Philosophy (Internet Encyclopedia of Philosophy)",
+    "year": "n.d.",
+    "url": "https://iep.utm.edu/nozick/"
+   },
+   {
+    "author": "Bas van der Vossen, Billy Christmas",
+    "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/libertarianism/"
+   }
+  ],
+  "AUTH.SEC": [
+   {
+    "author": "James Madison",
+    "title": "Memorial and Remonstrance against Religious Assessments",
+    "year": "1785",
+    "url": "https://press-pubs.uchicago.edu/founders/documents/amendI_religions43.html"
+   },
+   {
+    "author": "Thomas Jefferson",
+    "title": "Letter to the Danbury Baptists",
+    "year": "1802",
+    "url": "https://www.loc.gov/loc/lcib/9806/danpre.html"
+   },
+   {
+    "author": "Chris Eberle, Terence Cuneo",
+    "title": "Religion and Political Theory (Stanford Encyclopedia of Philosophy)",
+    "year": "2015 rev.",
+    "url": "https://plato.stanford.edu/entries/religion-politics/"
+   }
+  ],
+  "AUTH.SL": [
+   {
+    "author": "L. T. Hobhouse",
+    "title": "Liberalism",
+    "year": "1911",
+    "url": "https://www.gutenberg.org/ebooks/28278"
+   },
+   {
+    "author": "Shane D. Courtland, Gerald Gaus David Schmidtz",
+    "title": "Liberalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/liberalism/"
+   }
+  ],
+  "AUTH.SOV": [
+   {
+    "author": "United Nations",
+    "title": "Charter of the United Nations",
+    "year": "1945",
+    "url": "https://www.un.org/en/about-us/un-charter/full-text"
+   },
+   {
+    "author": "Daniel Philpott",
+    "title": "Sovereignty (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/sovereignty/"
+   }
+  ],
+  "AUTH.SUB": [
+   {
+    "author": "Pope Pius XI",
+    "title": "Quadragesimo Anno",
+    "year": "1931",
+    "url": "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19310515_quadragesimo-anno.html"
+   },
+   {
+    "author": "European Union",
+    "title": "Treaty on European Union, Article 5",
+    "year": "2012",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12012M005"
+   },
+   {
+    "author": "Andreas Follesdal",
+    "title": "Federalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2022 rev.",
+    "url": "https://plato.stanford.edu/entries/federalism/"
+   }
+  ],
+  "AUTH.TEC": [
+   {
+    "author": "Thorstein Veblen",
+    "title": "The Engineers and the Price System",
+    "year": "1921",
+    "url": "https://archive.org/stream/cu31924013939149/cu31924013939149_djvu.txt"
+   },
+   {
+    "author": "Daniele Caramani",
+    "title": "Will vs. Reason, American Political Science Review 111",
+    "year": "2017",
+    "url": "https://www.cambridge.org/core/product/58444AC41CD6B6A4116F12CFF2585E15/core-reader"
+   }
+  ],
+  "AUTH.THEO": [
+   {
+    "author": "Flavius Josephus",
+    "title": "Against Apion, book II",
+    "year": "c. 100",
+    "url": "https://www.gutenberg.org/ebooks/2849"
+   },
+   {
+    "author": "Ruhollah Khomeini",
+    "title": "Islamic Government: Governance of the Jurist",
+    "year": "1970",
+    "url": null
+   },
+   {
+    "author": "Sage Reference",
+    "title": "Theocracy, in International Encyclopedia of Political Science (opening of entry)",
+    "year": "2011",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/intlpoliticalscience/chpt/theocracy"
+   }
+  ],
+  "CULT.01": [
+   {
+    "author": "Edmund Burke",
+    "title": "Reflections on the Revolution in France (Works, vol. III)",
+    "year": "1790",
+    "url": "https://www.gutenberg.org/ebooks/15679"
+   },
+   {
+    "author": "Russell Kirk",
+    "title": "Ten Conservative Principles",
+    "year": "1993",
+    "url": "https://kirkcenter.org/conservatism/ten-conservative-principles/"
+   },
+   {
+    "author": "Andy Hamilton",
+    "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/conservatism/"
+   }
+  ],
+  "CULT.02": [
+   {
+    "author": "Alexis de Tocqueville",
+    "title": "Democracy in America, vol. I",
+    "year": "1835",
+    "url": "https://www.gutenberg.org/ebooks/815"
+   },
+   {
+    "author": "Andy Hamilton",
+    "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/conservatism/"
+   }
+  ],
+  "CULT.03": [
+   {
+    "author": "Benjamin Disraeli",
+    "title": "Sybil, or The Two Nations",
+    "year": "1845",
+    "url": "https://www.gutenberg.org/ebooks/3760"
+   },
+   {
+    "author": "EBSCO Research Starters",
+    "title": "One-nation conservatism",
+    "year": "n.d.",
+    "url": "https://ebsco.com/research-starters/religion-and-philosophy/one-nation-conservatism"
+   }
+  ],
+  "CULT.04": [
+   {
+    "author": "Edmund Burke Foundation",
+    "title": "National Conservatism: A Statement of Principles",
+    "year": "2022",
+    "url": "https://nationalconservatism.org/national-conservatism-a-statement-of-principles/"
+   },
+   {
+    "author": "Michaela Quast-Neulinger",
+    "title": "Saving Nation, Faith and Family: Yoram Hazony’s National Conservativism and Its Theo-Political Mission, Religions 12",
+    "year": "2021",
+    "url": "https://mdpi-res.com/d_attachment/religions/religions-12-01091/article_deploy/religions-12-01091.pdf"
+   },
+   {
+    "author": "David Miller",
+    "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025",
+    "url": "https://plato.stanford.edu/entries/nationalism/"
+   }
+  ],
+  "CULT.05": [
+   {
+    "author": "Ernest Renan",
+    "title": "What Is a Nation?",
+    "year": "1882",
+    "url": "https://sourcebooks.fordham.edu/mod/1882Renan-nation-eng.asp"
+   },
+   {
+    "author": "David Miller",
+    "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025",
+    "url": "https://plato.stanford.edu/entries/nationalism/"
+   },
+   {
+    "author": "Encyclopedia.com (Gale)",
+    "title": "Nationalism and Ethnicity: Definition and History of the Concept of Nationalism",
+    "year": "n.d.",
+    "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/nationalism-and-ethnicty-definition-and-history-concept-nationalism"
+   }
+  ],
+  "CULT.06": [
+   {
+    "author": "Johann Gottlieb Fichte",
+    "title": "Addresses to the German Nation",
+    "year": "1808",
+    "url": "https://archive.org/stream/addressestothege00fichuoft/addressestothege00fichuoft_djvu.txt"
+   },
+   {
+    "author": "Igor Primoratz",
+    "title": "Patriotism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/patriotism/"
+   },
+   {
+    "author": "Encyclopedia.com (Gale)",
+    "title": "Nationalism and Ethnicity: Definition and History of the Concept of Nationalism",
+    "year": "n.d.",
+    "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/nationalism-and-ethnicty-definition-and-history-concept-nationalism"
+   }
+  ],
+  "CULT.07": [
+   {
+    "author": "John Stuart Mill",
+    "title": "Considerations on Representative Government",
+    "year": "1861",
+    "url": "https://www.gutenberg.org/ebooks/5669"
+   },
+   {
+    "author": "David Miller",
+    "title": "Nationalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025",
+    "url": "https://plato.stanford.edu/entries/nationalism/"
+   }
+  ],
+  "CULT.08": [
+   {
+    "author": "Amitai Etzioni",
+    "title": "Communitarianism Revisited",
+    "year": "2014",
+    "url": "https://www.uv.es/sasece/docum2015/Etzioni%20Communitarianism%20Revisited.pdf"
+   },
+   {
+    "author": "Daniel Bell",
+    "title": "Communitarianism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/communitarianism/"
+   }
+  ],
+  "CULT.09": [
+   {
+    "author": "Martha Nussbaum",
+    "title": "Patriotism and Cosmopolitanism, Boston Review",
+    "year": "1994",
+    "url": "https://www.bostonreview.net/articles/martha-nussbaum-patriotism-and-cosmopolitanism/"
+   },
+   {
+    "author": "Pauline Kleingeld, Eric Brown",
+    "title": "Cosmopolitanism (Stanford Encyclopedia of Philosophy)",
+    "year": "2019 rev.",
+    "url": "https://plato.stanford.edu/entries/cosmopolitanism/"
+   }
+  ],
+  "CULT.10": [
+   {
+    "author": "Parliament of Canada",
+    "title": "Canadian Multiculturalism Act",
+    "year": "1988",
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-18.7/page-1.html"
+   },
+   {
+    "author": "Sarah Song",
+    "title": "Multiculturalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/multiculturalism/"
+   }
+  ],
+  "ECON.01": [
+   {
+    "author": "Adam Smith",
+    "title": "The Wealth of Nations",
+    "year": "1776",
+    "url": "https://www.gutenberg.org/ebooks/3300"
+   },
+   {
+    "author": "Chiara Cordelli",
+    "title": "Capitalism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026",
+    "url": "https://plato.stanford.edu/entries/capitalism/"
+   },
+   {
+    "author": "Samuel Arnold",
+    "title": "Socialism (Internet Encyclopedia of Philosophy)",
+    "year": "n.d.",
+    "url": "https://iep.utm.edu/socialis/"
+   }
+  ],
+  "ECON.03": [
+   {
+    "author": "Social Democratic Party of Germany",
+    "title": "Godesberg Program",
+    "year": "1959",
+    "url": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/godesberg-program-of-the-spd-november-1959"
+   },
+   {
+    "author": "Pablo Gilabert, Martin O’Neill",
+    "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/socialism/"
+   }
+  ],
+  "ECON.04": [
+   {
+    "author": "Democratic Socialists of America",
+    "title": "What Is Democratic Socialism?",
+    "year": "current",
+    "url": "https://www.dsausa.org/about-us/what-is-democratic-socialism/"
+   },
+   {
+    "author": "Pablo Gilabert, Martin O’Neill",
+    "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/socialism/"
+   }
+  ],
+  "ECON.05": [
+   {
+    "author": "David Schweickart",
+    "title": "Economic Democracy (Next System Project)",
+    "year": "2016",
+    "url": "https://www.transcend.org/tms/2016/07/economic-democracy"
+   },
+   {
+    "author": "Samuel Arnold",
+    "title": "Socialism (Internet Encyclopedia of Philosophy)",
+    "year": "n.d.",
+    "url": "https://iep.utm.edu/socialis/"
+   }
+  ],
+  "ECON.06": [
+   {
+    "author": "Karl Marx and Friedrich Engels",
+    "title": "Manifesto of the Communist Party, ch. II",
+    "year": "1848",
+    "url": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+   },
+   {
+    "author": "Karl Marx",
+    "title": "Critique of the Gotha Programme",
+    "year": "1875",
+    "url": "https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm"
+   },
+   {
+    "author": "Jonathan Wolff, David Leopold",
+    "title": "Karl Marx (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/marx/"
+   }
+  ],
+  "ECON.07": [
+   {
+    "author": "Karl Marx",
+    "title": "Preface to A Contribution to the Critique of Political Economy",
+    "year": "1859",
+    "url": "https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/preface.htm"
+   },
+   {
+    "author": "Karl Marx and Friedrich Engels",
+    "title": "Manifesto of the Communist Party, ch. II",
+    "year": "1848",
+    "url": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+   },
+   {
+    "author": "Jonathan Wolff, David Leopold",
+    "title": "Karl Marx (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/marx/"
+   }
+  ],
+  "ECON.08": [
+   {
+    "author": "Joseph Stalin",
+    "title": "The Foundations of Leninism, ch. VIII",
+    "year": "1924",
+    "url": "https://www.marxists.org/reference/archive/stalin/works/1924/foundations-leninism/ch08.htm"
+   },
+   {
+    "author": "V. I. Lenin",
+    "title": "The State and Revolution, ch. V",
+    "year": "1917",
+    "url": "https://www.marxists.org/archive/lenin/works/1917/staterev/ch05.htm"
+   },
+   {
+    "author": "Marxists Internet Archive",
+    "title": "Encyclopedia of Marxism: Marxism-Leninism",
+    "year": "n.d.",
+    "url": "https://www.marxists.org/glossary/terms/m/a.htm"
+   }
+  ],
+  "ECON.09": [
+   {
+    "author": "Hilaire Belloc",
+    "title": "The Servile State",
+    "year": "1912",
+    "url": "https://www.gutenberg.org/ebooks/64882"
+   },
+   {
+    "author": "G. K. Chesterton",
+    "title": "What’s Wrong with the World",
+    "year": "1910",
+    "url": "https://www.gutenberg.org/ebooks/1717"
+   },
+   {
+    "author": "Paweł Boruta",
+    "title": "Universalism versus Particularisms in Economic Systems: A Doctrinal Analysis from the Perspective of Distributism, Studia Iuridica Lublinensia 34(2)",
+    "year": "2025",
+    "url": "https://reshistorica.journals.umcs.pl/sil/article/download/15356/pdf"
+   }
+  ],
+  "ECON.10": [
+   {
+    "author": "Peter Kropotkin",
+    "title": "The Conquest of Bread",
+    "year": "1892",
+    "url": "https://theanarchistlibrary.org/library/petr-kropotkin-the-conquest-of-bread"
+   },
+   {
+    "author": "Peter Kropotkin",
+    "title": "Anarchism, from the Encyclopaedia Britannica",
+    "year": "1910",
+    "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica"
+   },
+   {
+    "author": "Andrew Fiala",
+    "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/anarchism/"
+   }
+  ],
+  "ECON.11": [
+   {
+    "author": "James Guillaume",
+    "title": "Ideas on Social Organization",
+    "year": "1876",
+    "url": "https://www.marxists.org/reference/archive/guillaume/works/ideas.htm"
+   },
+   {
+    "author": "Peter Kropotkin",
+    "title": "Anarchism, from the Encyclopaedia Britannica",
+    "year": "1910",
+    "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica"
+   },
+   {
+    "author": "Andrew Fiala",
+    "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/anarchism/"
+   }
+  ],
+  "ECON.12": [
+   {
+    "author": "Pierre-Joseph Proudhon",
+    "title": "General Idea of the Revolution in the Nineteenth Century",
+    "year": "1851",
+    "url": "https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-general-idea-of-the-revolution-in-the-19th-century"
+   },
+   {
+    "author": "Peter Kropotkin",
+    "title": "Anarchism, from the Encyclopaedia Britannica",
+    "year": "1910",
+    "url": "https://theanarchistlibrary.org/library/petr-kropotkin-anarchism-from-the-encyclopaedia-britannica"
+   },
+   {
+    "author": "Andrew Fiala",
+    "title": "Anarchism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/anarchism/"
+   }
+  ],
+  "ECON.13": [
+   {
+    "author": "David Friedman",
+    "title": "The Machinery of Freedom",
+    "year": "1973, 2nd ed. 1989",
+    "url": "http://www.daviddfriedman.com/The_Machinery_of_Freedom_.pdf"
+   },
+   {
+    "author": "Bas van der Vossen, Billy Christmas",
+    "title": "Libertarianism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/libertarianism/"
+   }
+  ],
+  "ECON.14": [
+   {
+    "author": "Rudolf Rocker",
+    "title": "Anarcho-Syndicalism",
+    "year": "1938",
+    "url": "https://theanarchistlibrary.org/library/rudolf-rocker-anarchosyndicalism"
+   },
+   {
+    "author": "Encyclopedia.com (International Encyclopedia of the Social Sciences)",
+    "title": "Syndicalism",
+    "year": "1968",
+    "url": "https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/labor/syndicalism"
+   },
+   {
+    "author": "Marcel van der Linden",
+    "title": "Second Thoughts on Revolutionary Syndicalism",
+    "year": "1998",
+    "url": "https://libcom.org/article/second-thoughts-revolutionary-syndicalism-marcel-van-der-linden"
+   }
+  ],
+  "ECON.15": [
+   {
+    "author": "Henry George",
+    "title": "Progress and Poverty",
+    "year": "1879",
+    "url": "https://www.gutenberg.org/ebooks/55308"
+   },
+   {
+    "author": "EBSCO Research Starters",
+    "title": "Georgism",
+    "year": "n.d.",
+    "url": "https://ebsco.com/research-starters/history/georgism"
+   }
+  ],
+  "ECON.16": [
+   {
+    "author": "Walter Eucken",
+    "title": "Grundsätze der Wirtschaftspolitik (Principles of Economic Policy)",
+    "year": "1952",
+    "url": null
+   },
+   {
+    "author": "Viktor J. Vanberg",
+    "title": "Ordoliberalism and Ordnungspolitik: A Brief Explanation",
+    "year": "2017",
+    "url": "https://www.eucken.de/app/uploads/Ordoliberalism-and-Ordnungspolitik-5.pdf"
+   }
+  ],
+  "ECON.17": [
+   {
+    "author": "Tony Blair and Gerhard Schröder",
+    "title": "Europe: The Third Way / Die Neue Mitte",
+    "year": "1999",
+    "url": "https://sites.ualberta.ca/~yreshef/orga417/blair/thirdway.html"
+   },
+   {
+    "author": "Pablo Gilabert, Martin O’Neill",
+    "title": "Socialism (Stanford Encyclopedia of Philosophy)",
+    "year": "2024 rev.",
+    "url": "https://plato.stanford.edu/entries/socialism/"
+   }
+  ],
+  "OUT.01": [
+   {
+    "author": "Green Party of the United States",
+    "title": "Ten Key Values",
+    "year": "current",
+    "url": "https://www.gp.org/ten_key_values"
+   },
+   {
+    "author": "Sarah Hards",
+    "title": "Ecologism, in Green Politics: An A-to-Z Guide (opening of entry)",
+    "year": "2011",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/greenpolitics/chpt/ecologism"
+   }
+  ],
+  "OUT.02": [
+   {
+    "author": "Arne Næss and George Sessions, quoted in The Trumpeter",
+    "title": "The platform principles of the deep ecology movement",
+    "year": "1984",
+    "url": "https://trumpeter.athabascau.ca/index.php/trumpet/article/download/425/694"
+   },
+   {
+    "author": "Andrew Brennan, Norva Y. S. Lo",
+    "title": "Environmental Ethics (Stanford Encyclopedia of Philosophy)",
+    "year": "2021 rev.",
+    "url": "https://plato.stanford.edu/entries/ethics-environmental/"
+   }
+  ],
+  "OUT.03": [
+   {
+    "author": "Joel Kovel and Michael Löwy",
+    "title": "An Ecosocialist Manifesto",
+    "year": "2001",
+    "url": "https://radicalsocialist.in/an-ecosocialist-manifesto/"
+   },
+   {
+    "author": "John O’Sullivan",
+    "title": "Ecosocialism, in Green Politics: An A-to-Z Guide (opening of entry)",
+    "year": "2011",
+    "url": "https://sk.sagepub.com/ency/edvol/embed/greenpolitics/chpt/ecosocialism"
+   }
+  ],
+  "OUT.04": [
+   {
+    "author": "John Asafu-Adjaye and others",
+    "title": "An Ecomodernist Manifesto",
+    "year": "2015",
+    "url": "http://www.ecomodernism.org/manifesto-english"
+   },
+   {
+    "author": "TABLE Debates",
+    "title": "What Is Ecomodernism?",
+    "year": "n.d.",
+    "url": "https://www.tabledebates.org/building-blocks/ecomodernism"
+   }
+  ],
+  "OUT.05": [
+   {
+    "author": "Gifford Pinchot",
+    "title": "The Fight for Conservation",
+    "year": "1910",
+    "url": "https://www.gutenberg.org/ebooks/11238"
+   },
+   {
+    "author": "Encyclopedia.com (Gale)",
+    "title": "Conservation and Preservation",
+    "year": "n.d.",
+    "url": "https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/conservation-and-preservation"
+   }
+  ],
+  "OUT.06": [
+   {
+    "author": "Roger Scruton",
+    "title": "Caring for One’s Country: A Naturally Green Aim for a Conservative Party, The Times",
+    "year": "2006",
+    "url": "https://www.almendron.com/tribuna/caring-for-ones-country-%e2%80%93-a-naturally-green-aim-for-a-conservative-party/"
+   },
+   {
+    "author": "Joe DesJardins",
+    "title": "Review of Roger Scruton, How to Think Seriously About the Planet (Notre Dame Philosophical Reviews)",
+    "year": "2013",
+    "url": "https://ndpr.nd.edu/news/how-to-think-seriously-about-the-planet-the-case-for-an-environmental-conservatism/"
+   }
+  ],
+  "OUT.07": [
+   {
+    "author": "Terry L. Anderson and Donald R. Leal",
+    "title": "Free market environmentalism article, Cornell Journal of Law and Public Policy 8",
+    "year": "1998",
+    "url": "https://ww3.lawschool.cornell.edu/research/JLPP/upload/Anderson-Leal-111.pdf"
+   },
+   {
+    "author": "Harvard Journal of Law and Public Policy 15 (author not noted)",
+    "title": "Review of Anderson and Leal, Free Market Environmentalism",
+    "year": "1992",
+    "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2026/03/34_15HarvJLPubPoly3251992.pdf"
+   }
+  ],
+  "OUT.08": [
+   {
+    "author": "Eduard Bernstein",
+    "title": "Evolutionary Socialism, conclusion",
+    "year": "1899",
+    "url": "https://www.marxists.org/reference/archive/bernstein/works/1899/evsoc/ch04-conc.htm"
+   },
+   {
+    "author": "Stephen Thornton",
+    "title": "Karl Popper (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/popper/"
+   }
+  ],
+  "OUT.09": [
+   {
+    "author": "Karl Marx",
+    "title": "Introduction to A Contribution to the Critique of Hegel’s Philosophy of Right",
+    "year": "1844",
+    "url": "https://www.marxists.org/archive/marx/works/1843/critique-hpr/intro.htm"
+   },
+   {
+    "author": "Oxford reference entry, via Encyclopedia.com",
+    "title": "Radicalism",
+    "year": "n.d.",
+    "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/radicalism"
+   },
+   {
+    "author": "Gale, via Encyclopedia.com",
+    "title": "Radicalism",
+    "year": "2018",
+    "url": "https://www.encyclopedia.com/philosophy-and-religion/philosophy/philosophy-terms-and-concepts/radicalism"
+   }
+  ],
+  "OUT.10": [
+   {
+    "author": "Second Continental Congress",
+    "title": "Declaration of Independence",
+    "year": "1776",
+    "url": "https://avalon.law.yale.edu/18th_century/declare.asp"
+   },
+   {
+    "author": "Allen Buchanan, Alexander Motchoulski",
+    "title": "Revolution (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/revolution/"
+   }
+  ],
+  "OUT.11": [
+   {
+    "author": "Joseph de Maistre",
+    "title": "Considerations on France",
+    "year": "1797",
+    "url": "https://archive.org/stream/joseph-de-maistre-texts-and-studies/Joseph%20de%20Maistre%20-%20Considerations%20on%20France_djvu.txt"
+   },
+   {
+    "author": "National Endowment for the Humanities",
+    "title": "Interview with Mark Lilla about The Shipwrecked Mind",
+    "year": "2017",
+    "url": "https://www.neh.gov/humanities/2017/winter/conversation/chat-mark-lilla-about-those-who-think-history-has-gone-course"
+   },
+   {
+    "author": "Andy Hamilton",
+    "title": "Conservatism (Stanford Encyclopedia of Philosophy)",
+    "year": "2025 rev.",
+    "url": "https://plato.stanford.edu/entries/conservatism/"
+   }
+  ],
+  "OUT.12": [
+   {
+    "author": "Marcus Tullius Cicero",
+    "title": "On the Commonwealth, book III, in Yonge’s translation",
+    "year": "c. 51 BC",
+    "url": "https://www.gutenberg.org/ebooks/14988"
+   },
+   {
+    "author": "Geoff Sayre-McCord",
+    "title": "Moral Realism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/moral-realism/"
+   }
+  ],
+  "OUT.13": [
+   {
+    "author": "William Graham Sumner",
+    "title": "Folkways",
+    "year": "1906",
+    "url": "https://www.gutenberg.org/ebooks/24253"
+   },
+   {
+    "author": "Chris Gowans",
+    "title": "Moral Relativism (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/moral-relativism/"
+   }
+  ],
+  "OUT.14": [
+   {
+    "author": "Isaiah Berlin",
+    "title": "Two Concepts of Liberty",
+    "year": "1958",
+    "url": "https://cactus.utahtech.edu/green/B_Readings/I_Berlin%20Two%20Concpets%20of%20Liberty.pdf"
+   },
+   {
+    "author": "Joshua L. Cherniss, Henry Hardy",
+    "title": "Isaiah Berlin (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/berlin/"
+   },
+   {
+    "author": "Elinor Mason",
+    "title": "Value Pluralism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/value-pluralism/"
+   }
+  ],
+  "OUT.15": [
+   {
+    "author": "John Stuart Mill",
+    "title": "Utilitarianism",
+    "year": "1861",
+    "url": "https://www.gutenberg.org/ebooks/11224"
+   },
+   {
+    "author": "Elinor Mason",
+    "title": "Value Pluralism (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/value-pluralism/"
+   },
+   {
+    "author": "Joshua L. Cherniss, Henry Hardy",
+    "title": "Isaiah Berlin (Stanford Encyclopedia of Philosophy)",
+    "year": "2026 rev.",
+    "url": "https://plato.stanford.edu/entries/berlin/"
+   }
+  ],
+  "SOC.01": [
+   {
+    "author": "Seneca Falls Convention",
+    "title": "Declaration of Sentiments",
+    "year": "1848",
+    "url": "https://sourcebooks.fordham.edu/mod/senecafalls.asp"
+   },
+   {
+    "author": "Mary Wollstonecraft",
+    "title": "A Vindication of the Rights of Woman",
+    "year": "1792",
+    "url": "https://www.gutenberg.org/ebooks/3420"
+   },
+   {
+    "author": "Noëlle McAfee, Ann Garry Anita Superson Heidi Grasswick Serene Khader",
+    "title": "Feminist Philosophy (Stanford Encyclopedia of Philosophy)",
+    "year": "2023 rev.",
+    "url": "https://plato.stanford.edu/entries/feminist-philosophy/"
+   }
+  ],
+  "SOC.02": [
+   {
+    "author": "Sherif Girgis, Robert P. George and Ryan T. Anderson",
+    "title": "What Is Marriage?, Harvard Journal of Law and Public Policy 34",
+    "year": "2010",
+    "url": "https://journals.law.harvard.edu/jlpp/wp-content/uploads/sites/90/2013/10/GeorgeFinal-1.pdf"
+   },
+   {
+    "author": "National Affairs",
+    "title": "Religion and the Marriage Problem (essay on James Q. Wilson)",
+    "year": "n.d.",
+    "url": "https://www.nationalaffairs.com/publications/detail/religion-and-the-marriage-problem"
+   }
+  ],
+  "SOC.03": [
+   {
+    "author": "Cas Mudde",
+    "title": "Putting Our Own People First, Foreign Policy",
+    "year": "2019",
+    "url": "https://foreignpolicy.com/2019/09/29/putting-our-own-people-first-nativism-us-vs-them-far-right-parties-lega-fpo-kkk-europe-usa/"
+   },
+   {
+    "author": "Cas Mudde",
+    "title": "Populism in Europe: An Illiberal Democratic Response to Undemocratic Liberalism, Government and Opposition",
+    "year": "2020-21",
+    "url": "https://www.cambridge.org/core/product/C624D1A36A8737434085C127BE310016/core-reader"
+   },
+   {
+    "author": "Alternative für Deutschland",
+    "title": "Manifesto for Germany (English version)",
+    "year": "2016",
+    "url": "https://www.afd.de/wp-content/uploads/2017/04/2017-04-12_afd-grundsatzprogramm-englisch_web.pdf"
+   }
+  ],
+  "SOC.04": [
+   {
+    "author": "Progressive Party",
+    "title": "Platform",
+    "year": "1912",
+    "url": "https://teachingamericanhistory.org/document/progressive-party-platform-1912/"
+   },
+   {
+    "author": "John Halpin and Conor P. Williams",
+    "title": "The Progressive Intellectual Tradition in America (Center for American Progress, itself a progressive group)",
+    "year": "2010",
+    "url": "https://www.americanprogress.org/article/the-progressive-intellectual-tradition-in-america/"
+   }
+  ]
+ },
+ "fewest": {
+  "AUTH.ABS": {
+   "S5b.b/Common/1": "selected",
+   "S5b.c/Common/1": "final",
+   "S5b.c/D07k/monarch-review": "sd",
+   "S5a.a/Common/1": "monopoly"
+  },
+  "AUTH.AUTH": {
+   "S5a.a/Common/1": "nominal",
+   "S5a.b/Common/1": "closed",
+   "S5a.c/Common/1": "block"
+  },
+  "AUTH.CD": {
+   "C3a.c/D07e/christian": "sa",
+   "S5a.a/Common/1": "open",
+   "S5a.b/Common/1": "fair",
+   "S5a.c/Common/1": "transfer",
+   "CU-10/Clarify/1": "sa",
+   "BE-09/Clarify/2": "required",
+   "C3a.d/Common/1": "sa"
+  },
+  "AUTH.CIV": {
+   "NEW/unpopular-groups-pair/a": "sa",
+   "NEW/unpopular-groups-pair/b": "sa",
+   "S2.a/Clarify/1": "sa"
+  },
+  "AUTH.CL": {
+   "S1.e/D07b/freedom-default": "sa",
+   "EC-01/Common/1/Detail": "working",
+   "EC-01/Common/1": "glad",
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "EC-13/Common/1": "harm",
+   "EC-18/Common/1": [
+    "strategic"
+   ],
+   "S1.a/Common/1": "conditional",
+   "S1.c/Common/1": "minimal",
+   "S1.f/Common/1": "protection_only",
+   "S5b.a/Common/1": "binding",
+   "S5b.a/Common/2": "binding",
+   "C3a.a/Explore/1": "choice",
+   "CU-07.N/Common/1": [
+    "officials"
+   ]
+  },
+  "AUTH.CM": {
+   "S5b.b/Common/1": "selected",
+   "S5b.c/Common/1": "ceremonial",
+   "S5b.c/D07k/monarch-review": "sa"
+  },
+  "AUTH.CON": {
+   "S5b.a/Common/1": "binding",
+   "S5b.a/Common/2": "binding",
+   "S1.a/Clarify/1": [
+    "limits"
+   ],
+   "S5b.c/Common/1": "none",
+   "S1.a/Common/1": "conditional"
+  },
+  "AUTH.DD": {
+   "G5.a/Common/1": "binding",
+   "G5.a/D07i/regular": "final",
+   "G5.a/D07b/more-direct": "a"
+  },
+  "AUTH.DEF": {
+   "W2a.b/Common/1": "commit",
+   "W2a.b/D07/ally-duty": "sa",
+   "W2a.a/Common/1": [
+    "extended"
+   ]
+  },
+  "AUTH.FAS": {
+   "C8.a/D07b/nation-first": "sa",
+   "C8.b/D07b/rebirth": "sa",
+   "S5a.a/Common/1": "monopoly",
+   "BE-03/Clarify/1": "sa",
+   "C8.a/Common/1": "supreme",
+   "BE-03/Common/1": "strong"
+  },
+  "AUTH.NS": {
+   "C8.a/D07b/nation-first": "sa",
+   "C8.b/D07b/rebirth": "sa",
+   "S5a.a/Common/1": "monopoly",
+   "C4a.a/Common/1": "sa",
+   "NEW/american-claim": "ancestry_person",
+   "BE-13/Common/1": "necessary"
+  },
+  "AUTH.FED": {
+   "G1.a/D07b/state-decisions": "state_mostly",
+   "G1.b.powers/07/reserved": "sa",
+   "G1.a/Common/1": "floor"
+  },
+  "AUTH.HUM": {
+   "W2b.a/Common/1": "sa",
+   "NEW/sovereignty-shield": "weighs",
+   "W2b.c/Common/2": "sa"
+  },
+  "AUTH.INT": {
+   "W1.a/Common/1": "sa",
+   "W1.a/D07/veto-principle": "sd",
+   "W1.a/D07k/vital-veto": "sd"
+  },
+  "AUTH.LL": {
+   "S1.d.body/Common/1": "sd",
+   "S1.d.labor/D07j/control": "sa",
+   "EC-06/D07b/equal-resource-claim": "sa",
+   "EC-06/D07e/exclusive": "equal_share",
+   "S4.a/Common/1": "rejected",
+   "S4.b/Common/1": "rejected",
+   "EC-07/Common/1": [
+    "natural"
+   ],
+   "EC-06/D08b/value": "world"
+  },
+  "AUTH.MIN": {
+   "S1.a/Common/1": "conditional",
+   "S1.c/Common/1": "minimal",
+   "S1.f/Common/1": "protection_only",
+   "EC-01/Common/1": "glad",
+   "EC-02/Cases/1": [
+    "working"
+   ]
+  },
+  "AUTH.MOR": {
+   "S4.b/Common/1": "sufficient",
+   "CU-06/Common/1": "encourage",
+   "S4.b/Common/1/Detail": "sa"
+  },
+  "AUTH.OP": {
+   "S5a.d/D07b/one-party": "sa",
+   "S5a.a/Common/1": "monopoly",
+   "NEW/results-or-elections": "one_party"
+  },
+  "AUTH.PA": {
+   "S1.a/Common/1": "denied",
+   "S1.c/D08/state": "no",
+   "S1.f/Common/1": "no_functions",
+   "G1.c/D07e/hierarchy": "sa",
+   "C8.c/Explore/1": "movement",
+   "C8.c/Common/1": "mass"
+  },
+  "AUTH.PAT": {
+   "S4.a/Common/1": "sufficient",
+   "S4.a/Cases/2": "sa",
+   "S4.a/Clarify/1": "sa"
+  },
+  "AUTH.PER": {
+   "S5b.d.appointments/Common/1": "leader",
+   "S5b.d.policy/Common/1": "leader",
+   "S5b.a/Common/1": "unchecked"
+  },
+  "AUTH.PH": {
+   "S1.b/Common/1": "no",
+   "NEW/duty-own-government": "none",
+   "S1.b/Clarify/1": "harm_only"
+  },
+  "AUTH.POP": {
+   "G6.a/Common/1": "sa",
+   "G6.a/Common/2": "sa",
+   "G6.a/Common/3": "sa",
+   "G6.b/D07b/one-will": "sa",
+   "G6.c/D07e/will": "sa"
+  },
+  "AUTH.RC": {
+   "C3a.c/Common/1": "sa",
+   "C3a.a/Common/2": "sa",
+   "C3a.c/D07e/christian": "sa",
+   "C3a.a/Repair/OfficialGrounds": "sa",
+   "C3a.a/Clarify/1": "sd"
+  },
+  "AUTH.RD": {
+   "S5a.a/Common/1": "open",
+   "S5a.b/Common/1": "fair",
+   "S5a.c/Common/1": "transfer",
+   "G5.a/Common/1": "some_binding"
+  },
+  "AUTH.REP": {
+   "S1.e/Common/3": "sa",
+   "P2a": "sa",
+   "P2b": "sa",
+   "P6a": "sa",
+   "P6b": "sa",
+   "BE-11/Repair/PermanentResidence": "earned",
+   "CU-07.N/Common/1": [
+    "officials"
+   ]
+  },
+  "AUTH.RES": {
+   "W2b.c/D07e/threshold": "sa",
+   "W2b.c/P87/purposes": "us_only",
+   "W2a.b/Common/1": "rejected"
+  },
+  "AUTH.REST": {
+   "O5.b/Common/1": "own_aim",
+   "O5.c/Common/1": "voluntary",
+   "NEW/repaired-burglary": "reduced"
+  },
+  "AUTH.RET": {
+   "O5.a/Common/1": "sa",
+   "O5.a/Common/2": "sa",
+   "O5.a/Common/3": "sa"
+  },
+  "AUTH.RL": {
+   "EC-06/Common/1": [
+    "1"
+   ],
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "S3.d/Common/1": "rejected",
+   "S1.d.body/Common/1": "sd",
+   "S4.a/Common/1": "rejected",
+   "S4.b/Common/1": "rejected"
+  },
+  "AUTH.SEC": {
+   "C3b.a/Common/1": "civil",
+   "C3a.b/Common/1": "none",
+   "NEW/holiday-display-pair/a": "sd",
+   "NEW/holiday-display-pair/b": "sd"
+  },
+  "AUTH.SL": {
+   "S1.e/D07i/public-duty": "sa",
+   "S4.c/Common/1": "protected",
+   "S1.e/Common/2": "sa",
+   "EC-05/Repair/market-power-limit": "sa",
+   "C3a.a/Explore/1": "choice"
+  },
+  "AUTH.SOV": {
+   "W1.a/D07/veto-principle": "sa",
+   "W1.a/D07k/vital-veto": "sa",
+   "W1.b/Common/1": "national"
+  },
+  "AUTH.SUB": {
+   "G1.c/Common/1": "lowest_capable",
+   "G1.c/Clarify/1": "assist",
+   "CU-09/D07b/subsidiarity": "sa"
+  },
+  "AUTH.TEC": {
+   "G4a.a/Common/1": "experts",
+   "G4a.a/D07e/authority": "sa",
+   "G4b.a/Common/1": "joint"
+  },
+  "AUTH.THEO": {
+   "C3b.a/Common/1": "religious",
+   "C3b.b/Common/1": "compulsory",
+   "C3b.b/Common/2": "compulsory",
+   "S1.c/D08/state": "other"
+  },
+  "CULT.01": {
+   "CU-01/Common/1": "strong",
+   "CU-02/Common/1": "defeasible",
+   "EN-05/D08/inherit": "sa",
+   "PH-03/Common/1": "small",
+   "PH-03/Common/2": "gradual",
+   "PH-07/Common/1": "unchanged",
+   "BE-02/Common/1": "strong",
+   "BE-05/Common/1": "central"
+  },
+  "CULT.02": {
+   "CU-01/Explore/1": "sa",
+   "S5b.a/Common/1": "binding",
+   "S5b.a/Common/2": "binding",
+   "S5a.a/Common/1": "open",
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "EC-01/Common/1/Detail": "working",
+   "EC-01/Common/1": "glad",
+   "S5a.b/Common/1": "fair"
+  },
+  "CULT.03": {
+   "CU-10/Common/1": "sa",
+   "NEW/guaranteed-services": [
+    "routine"
+   ],
+   "PH-07/D07/unity-reason": "sa",
+   "CU-10/Clarify/1": "sa"
+  },
+  "CULT.04": {
+   "BE-05/Common/1": "central",
+   "BE-06/D07k/own-nation": "sa",
+   "BE-14/D07g/inheritance": "sa"
+  },
+  "CULT.05": {
+   "BE-05/Common/1": "valued",
+   "BE-13/Common/1": "irrelevant",
+   "NEW/american-claim": "civic_person"
+  },
+  "CULT.06": {
+   "BE-05/Common/1": "central",
+   "BE-05/Clarify/1": [
+    "people"
+   ],
+   "NEW/american-claim": "ancestry_person",
+   "BE-06/D07k/own-nation": "sa",
+   "BE-13/Common/1": "necessary"
+  },
+  "CULT.07": {
+   "BE-05/Common/1": "valued",
+   "NEW/american-claim": "culture_person",
+   "BE-15/D07e/rights": "sa",
+   "S5a.a/Common/1": "open",
+   "S5a.b/Common/1": "fair",
+   "BE-06/Common/1": "unspecified"
+  },
+  "CULT.08": {
+   "BE-01/D07h/unchosen": "sa",
+   "BE-01/Common/2": "inherited",
+   "BE-01/P87/sustain": "sa",
+   "BE-01/D08/identity": "sa"
+  },
+  "CULT.09": {
+   "BE-04/Common/1": "sa",
+   "BE-04/Common/2": "sa",
+   "BE-16/Common/1": "sa"
+  },
+  "CULT.10": {
+   "BE-15/Common/1": "accommodation",
+   "BE-06/Common/1": "unspecified",
+   "BE-15/Clarify/1": "accommodation"
+  },
+  "ECON.01": {
+   "EC-01/Common/1/Detail": "working",
+   "EC-01/Common/1": "glad",
+   "EC-04/Common/1": [
+    "2",
+    "3"
+   ],
+   "EC-08/Repair/main-endpoint-mechanism": "market"
+  },
+  "ECON.03": {
+   "EC-01/Common/6": "working",
+   "EC-01/D08b/public": "regular",
+   "EC-01/D08b/coop": "regular",
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "EC-13/Common/1": "prevent",
+   "EC-10/Common/1": "sa",
+   "NEW/guaranteed-services": [
+    "routine",
+    "school"
+   ],
+   "EC-24/Common/1": [
+    "elected"
+   ],
+   "S5a.a/Common/1": "open",
+   "S5a.c/Common/1": "transfer",
+   "EC-03/D07b/main-finance": "steered",
+   "EC-02/Cases/1": [
+    "workers"
+   ],
+   "S5a.b/Common/1": "fair"
+  },
+  "ECON.04": {
+   "EC-01/Common/1/Detail": "worker_coop",
+   "EC-24/Common/1": [
+    "elected",
+    "unions"
+   ],
+   "S5a.a/Common/1": "open",
+   "S5a.c/Common/1": "transfer",
+   "PH-04/Common/2": "replace",
+   "EC-03/D07b/main-finance": "public",
+   "EC-02/Cases/1": [
+    "workers"
+   ],
+   "S5a.b/Common/1": "fair"
+  },
+  "ECON.05": {
+   "EC-01/Common/1/Detail": "worker_coop",
+   "EC-04/D07b/main-recipient": "workers",
+   "EC-08/Repair/main-endpoint-mechanism": "market"
+  },
+  "ECON.06": {
+   "EC-01/Common/1": "ban",
+   "EC-01/Common/1/Detail": "community",
+   "EC-09/D07b/main-basis": "need",
+   "S1.c/D08/state": "no",
+   "EC-26/Common/1": "classless"
+  },
+  "ECON.07": {
+   "EC-01/Common/1": "ban",
+   "EC-01/Common/1/Detail": "worker_coop",
+   "EC-21/Common/1": "inherent",
+   "PH-04/Common/2": "replace",
+   "EC-26/Common/1": "classless",
+   "S1.c/D08/state": "no"
+  },
+  "ECON.08": {
+   "EC-01/Explore/1": "public",
+   "EC-01/Common/1/Detail": "public",
+   "EC-01/Common/1": "ban",
+   "EC-24/Common/1": [
+    "workers_state"
+   ],
+   "S5a.e/Common/1": "privilege",
+   "S6.a/Repair/preferred-route": "break",
+   "EC-26/Common/1": "classless",
+   "C3a.a/Common/1": "sd",
+   "C3a.a/Repair/OfficialGrounds": "sd"
+  },
+  "ECON.09": {
+   "EC-01/Common/1/Detail": "working",
+   "EC-05/Common/1": "sa",
+   "EC-15/D07b/size-breakup": "sa",
+   "CU-09/Repair/Family": "first",
+   "CU-09/Repair/Charity": "first"
+  },
+  "ECON.10": {
+   "EC-01/Common/1": "ban",
+   "EC-01/Common/1/Detail": "common",
+   "EC-09/Repair/need-endpoint-scope": "primary",
+   "S1.a/Common/1": "denied",
+   "S1.a/Common/1/Consent": "never",
+   "S1.c/D08/state": "no",
+   "CU-11/Common/1": "voluntary",
+   "C8.c/Explore/1": "movement",
+   "EC-02/Cases/1": [
+    "workers"
+   ],
+   "C8.c/Common/1": "mass"
+  },
+  "ECON.11": {
+   "EC-01/Common/1/Detail": "community",
+   "EC-01/Common/3": "glad",
+   "EC-02/D07b/main-control": "employees",
+   "EC-09/D07b/main-basis": "work",
+   "S1.c/D08/state": "no",
+   "EC-02/Cases/1": [
+    "workers"
+   ],
+   "EC-08/Common/3/Conditions": [
+    "industry"
+   ],
+   "EC-08/Common/3": "other"
+  },
+  "ECON.12": {
+   "EC-01/Common/1/Detail": "working",
+   "EC-01/Common/3": "glad",
+   "NEW/lending-at-cost": "at_cost",
+   "EC-04/D07b/ownership-income": "sd",
+   "EC-04/Common/1": [
+    "6"
+   ],
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "S1.c/D08/state": "no",
+   "CU-11/Common/1": "voluntary",
+   "EC-02/Cases/1": [
+    "workers"
+   ]
+  },
+  "ECON.13": {
+   "EC-06/Common/1": [
+    "1"
+   ],
+   "EC-06/Common/2": [
+    "use"
+   ],
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "NEW/guaranteed-services": [
+    "no_guarantee"
+   ],
+   "EC-11/Common/2": [
+    "2"
+   ],
+   "EC-11/Common/3": [
+    "2"
+   ],
+   "EC-11/D07c/private-courts": "sa",
+   "EC-11/D07c/private-police": "sa",
+   "EC-16/Common/1/Other": "sd",
+   "S1.a/Common/1": "denied",
+   "S1.a/Common/1/Consent": "personal",
+   "S1.c/D08/state": "no",
+   "EC-03/D07b/main-finance": "private",
+   "EC-02/Cases/1": [
+    "working"
+   ]
+  },
+  "ECON.14": {
+   "EC-01/Common/1": "ban",
+   "EC-01/Common/1/Detail": "worker_coop",
+   "EC-02/D07b/main-control": "unions",
+   "EC-24/Common/1": [
+    "unions"
+   ],
+   "EC-24/D07b/main-route": "unions",
+   "EC-10/D07e/strike": "sa",
+   "EC-04/D07b/main-recipient": "workers",
+   "EC-02/Cases/1": [
+    "workers"
+   ]
+  },
+  "ECON.15": {
+   "EC-06/07/rent": "sa",
+   "EC-06/07/conditional-title": "sa",
+   "EC-16/D07b/main-tax": "land",
+   "EC-06/D07b/equal-resource-claim": "sa",
+   "EC-01/Common/1/Detail": "working",
+   "EC-04/Common/1": [
+    "2",
+    "3"
+   ]
+  },
+  "ECON.16": {
+   "EC-01/Common/1/Detail": "working",
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "EC-13/Clarify/1": "general",
+   "EC-15/Common/1/Preference": "sa",
+   "EC-15/Common/2/Preference": "sa",
+   "EC-17.F/Common/1": "rule",
+   "EC-17.M/Common/1": "prices_first",
+   "EC-03/Common/2": "tolerated",
+   "EC-04/D07c/bailout": "sd",
+   "EC-13/Common/1": "fraud_only"
+  },
+  "ECON.17": {
+   "EC-08/Repair/main-endpoint-mechanism": "market",
+   "EC-10/D07g/priority": "chances",
+   "EC-10/Common/3": "equalize",
+   "EC-12/Clarify/1": "sa",
+   "S5a.a/Common/1": "open",
+   "S5a.b/Common/1": "fair"
+  },
+  "OUT.01": {
+   "EN-06/Common/1": "joint",
+   "EC-10/Common/1": "sa",
+   "G5.a/Common/1": "concurrent",
+   "BE-07/Common/1": "a",
+   "BE-08/Common/1": "open"
+  },
+  "OUT.02": {
+   "EN-03/Clarify/1": "sa",
+   "EN-03/Repair/species-standing": "sa",
+   "EN-03/Common/2": "sa",
+   "EN-04/D07/vital-needs": "sa"
+  },
+  "OUT.03": {
+   "EC-01/Common/1/Detail": "worker_coop",
+   "PH-04/Common/2": "replace",
+   "EN-09/Common/2": "reject",
+   "EN-09/D07/production-limit": "sa",
+   "EN-06/Common/1": "joint",
+   "EC-10/D07b/main-aim": "narrow",
+   "EC-10/Common/1": "sa",
+   "EC-10/Clarify/1": "sa"
+  },
+  "OUT.04": {
+   "EN-08/D07/main-approach": "intensive",
+   "EN-09/D08/prosperity": "sa",
+   "EN-07.N/Explore/1": "sa"
+  },
+  "OUT.05": {
+   "EN-08/Common/1": "managed",
+   "EN-05/Common/1": [
+    "future"
+   ],
+   "EN-08/Clarify/1": "managed"
+  },
+  "OUT.06": {
+   "EN-05/D07/main-reason": "inheritance",
+   "EN-05/D08/inherit": "sa",
+   "EN-05/D07g/places": "sa"
+  },
+  "OUT.07": {
+   "EN-02/D07/main-instrument": "liability",
+   "EN-02/Common/3/Preference": "sa",
+   "EC-08/Repair/main-endpoint-mechanism": "market"
+  },
+  "OUT.08": {
+   "PH-03/Common/1": "small",
+   "PH-03/Clarify/1": "trial",
+   "PH-03/Cases/1": "sd"
+  },
+  "OUT.09": {
+   "PH-04/Common/2": "replace",
+   "PH-07/D07k/continuity": "sd",
+   "PH-05/Common/2": "replace"
+  },
+  "OUT.10": {
+   "S6.a/Repair/preferred-route": "break",
+   "PH-04/Common/2": "replace",
+   "S6.a/Common/2": "sa"
+  },
+  "OUT.11": {
+   "PH-06/Clarify/1": "restore",
+   "NEW/sunday-closing": "bring_back",
+   "NEW/older-life-cost": "yes"
+  },
+  "OUT.12": {
+   "PH-01/Common/1": "universal",
+   "NEW/bribe-abroad": "wrong",
+   "SO-12/Common/2": "sa"
+  },
+  "OUT.13": {
+   "PH-01/Common/1": "none_universal",
+   "NEW/bribe-abroad": "custom",
+   "NEW/judge-other-societies": "sa"
+  },
+  "OUT.14": {
+   "PH-02/Common/1": "several",
+   "NEW/one-thing-behind": "sd",
+   "NEW/library-or-crossing": "several"
+  },
+  "OUT.15": {
+   "PH-02/Common/1": "one",
+   "NEW/one-thing-behind": "sa",
+   "NEW/library-or-crossing": "one"
+  },
+  "SOC.01": {
+   "SO-03/Common/1": "equal",
+   "SO-12/Common/2": "sa",
+   "SO-12/Common/1": "wrong",
+   "CU-02/Common/1": "none",
+   "CU-03/Common/1": "4"
+  },
+  "SOC.02": {
+   "CU-06/Common/1": "encourage",
+   "CU-06/Clarify/1": [
+    "moral"
+   ],
+   "CU-04/D07e/marriage": "married",
+   "CU-04/D07k/public-reasons": "sa",
+   "C3a.a/Repair/OfficialGrounds": "sd"
+  },
+  "SOC.03": {
+   "BE-07/Common/1": "c",
+   "BE-08/Common/1": "broad",
+   "BE-18/Repair/LargeMigration": "sa",
+   "S3.e/Common/1": "sa",
+   "SO-08/D07b/general": "harsher",
+   "G6.a/Common/1": "sa",
+   "G6.a/Common/3": "sa",
+   "S5a.a/Common/1": "restricted",
+   "S5a.c/Common/1": "transfer"
+  },
+  "SOC.04": {
+   "S5a.a/Common/1": "open",
+   "EC-10/Common/1": "sa",
+   "EC-10/Common/3": "equalize",
+   "EC-11/D07b/main-guarantor": "public",
+   "SO-03/Common/1": "equal",
+   "S5a.b/Common/1": "fair"
+  }
+ },
+ "doubts": {
+  "AUTH.INT": [
+   "Saying that the US should not have to follow a trade rule it voted against leaves the belief on joint decisions open. It does not count against it, although the belief says the opposite."
+  ],
+  "AUTH.FAS": [
+   "The belief on sacrifice and struggle among the common beliefs rests on a page that could not be reopened. It is marked provisional."
+  ],
+  "AUTH.NS": [
+   "Antisemitism is central to historical National Socialism and no question asks about it, so the match rests on fascism, racial hierarchy and nationhood by ancestry.",
+   "Scholars disagree on whether National Socialism is a kind of fascism. This profile treats it as one.",
+   "It is not held to the test on common beliefs, so a person can match it without a full match with Fascism, which is a tradition."
+  ],
+  "AUTH.PH": [
+   "An answer on when breaking a law is wrong can support this view but cannot count against it. That follows the approved card for the question."
+  ],
+  "AUTH.EA": [
+   "This is a finding. It describes a system a person defends, and few people would put it in these words. The same answers support both of its beliefs."
+  ],
+  "AUTH.RAC": [
+   "Either of its two answers is enough to show this finding, unless the person also says that every human being has the same moral worth."
+  ],
+  "AUTH.POP": [
+   "The belief that the people’s will should direct government is read from one case, about a senator and a bill the state’s voters want."
+  ],
+  "AUTH.THEO": [
+   "The third belief is read from a council that may block laws that conflict with the shared faith. Someone could want that council and still leave every other question to voters."
+  ],
+  "ECON.08": [
+   "Several defining beliefs describe the transition and several the end state. The same person must answer both ways in different questions."
+  ],
+  "ECON.06": [
+   "The belief in a common plan also accepts production targets set by government. Another defining belief wants no government in the end."
+  ],
+  "AUTH.DD": [
+   "“Some laws by binding vote” supports this view and holds it at a qualified match. The approved description says “most national laws”."
+  ],
+  "OUT.12": [
+   "Someone who skips the newer questions can still get a full match from three answers that most people give."
+  ]
+ }
+}

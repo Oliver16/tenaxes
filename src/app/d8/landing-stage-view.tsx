@@ -1,14 +1,16 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointer } from 'react'
 import Link from 'next/link'
-import { CHR, DATA, GRAD_CSS, NAMED, REGION, SIZE, START, TRAIT } from './landing-data'
-import { contact, draw, hit, hitGroup, span, tally, type Box, type Group, type Pose, type Slots } from './landing-stage'
+import { BANDS, SUBJECTS } from '@/lib/d8/bands'
+import { useExamples, type Drawn } from './landing-context'
+import { GRAD_CSS, NAMED } from './landing-data'
+import { contact, span, type Box, type Group, type Pose, type Slots } from './landing-stage'
 import { CAPTIONS, Formats } from './landing-formats'
 
-const [A, B] = DATA.people, SH = DATA.shared
 /** The hero reads one clear answer from each chromosome in turn. */
-const STOPS = DATA.chr.map((_, c) => {
+const stopsOf = ({ DATA, SIZE, START }: Drawn) => DATA.chr.map((_, c) => {
+  const [A] = DATA.people
   const all = Array.from({ length: SIZE[c] }, (_, k) => START[c] + k).filter(n => A.v[n] !== null && Math.abs(A.v[n] as number) === 100 && A.r[n].length < 26 && !/^(dis)?agrees?$/i.test(A.r[n]) && !/^(Oppose|Support|Reject|Affirm)$/.test(A.r[n]))
   const any = Array.from({ length: SIZE[c] }, (_, k) => START[c] + k).filter(n => A.v[n] !== null && Math.abs(A.v[n] as number) === 100)
   const pool = all.length ? all : any
@@ -32,12 +34,16 @@ const PACE = (p: number) => (p > 1 && p < 2 ? .00062 : p > 3 && p < 4 ? .0009 : 
 /** How each thing the ring hits flies: across, up and round, in fractions of the page and in turns. */
 const KICKS = [[-.5, -1.15, -.55], [-.34, -1.5, .5], [-.5, -1.5, -.7], [-.75, -1.1, .9], [-.3, -1.25, -1.1], [-.62, -.85, .6]]
 
-const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
-
 type Tip = { n: number; group: Group | null; x: number; y: number; scene: number; at: 'above' | 'below' | 'left' | 'right' } | null
 const count = (g: Group, f: (n: number) => boolean) => { let k = 0; for (let n = g.from; n < g.to; n++) if (f(n)) k++; return k }
 
 export default function LandingStage() {
+  const examples = useExamples(), { CHR, DATA, REGION, stage: { draw, FEW, hit, hitGroup, tally } } = examples
+  const [A, B] = DATA.people, SH = DATA.shared, STOPS = useMemo(() => stopsOf(examples), [examples])
+  const FEW_DIFF = DATA.diff.filter((d, n) => d > 0 && FEW.includes(CHR[n])).length
+  const ALL = (n: number) => (n === SH.core ? 'all ' : '') + n
+  /** The chromosomes the shared label is defined on. A narrow screen may show others beside them. */
+  const HOME = Array.from(new Set(SH.traits.map(t => CHR[t[0]])))
   const wrap = useRef<HTMLDivElement>(null), pin = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null)
   const scenes = useRef<(HTMLDivElement | null)[]>([]), slotEls = useRef<(HTMLDivElement | null)[]>([])
   const tests = useRef<HTMLDivElement>(null), testText = useRef<(HTMLDivElement | null)[]>([])
@@ -80,7 +86,7 @@ export default function LandingStage() {
     const quiet = s.flat ? 1 : 1 - span(s.p, 1.04, 1.24)
     testText.current.forEach(el => { if (el) el.style.opacity = quiet.toFixed(3) })
     if (nDiff.current) nDiff.current.textContent = String(tally(s.flat ? 1 : poseAt(s.p).count))
-  }, [])
+  }, [draw, tally])
 
   const wake = useCallback(() => {
     const s = st.current
@@ -133,10 +139,23 @@ export default function LandingStage() {
     // Each scene holds still for a stretch of scroll, then a shorter stretch carries it to the next. landing.css sets both lengths.
     const css = getComputedStyle(w), root = document.documentElement
     let hold = 0, gap = 1, raw = -1, rest: number | null = null, idle = 0
-    let home = scrollY, far = 0, free: number | null = null, still = 0, seen = 0, from = 0
+    let home = scrollY, far = 0, free: number | null = null, still = 0, seen = 0, from = 0, held = false, settle = 0
+    const touch = matchMedia('(hover:none) and (pointer:coarse)')
     // Snapping belongs to the stage. The last snap area covers the rest of the page, so nothing pulls back there; past it, it is off.
     const snap = () => root.classList.toggle('d8l-snap', !s.flat && free === null && (w.parentElement as HTMLElement).getBoundingClientRect().bottom > innerHeight + 2)
+    // Once the drawing has finished a change the scroll stopped partway through, the scroll catches up with it. The stage is
+    // pinned, so nothing moves on screen; without this the next swipe would be spent covering a change already shown.
+    const catchUp = () => {
+      clearTimeout(settle)
+      if (touch.matches && !s.flat) settle = window.setTimeout(() => {
+        // a small movement that changed nothing is left alone, so several add up
+        if (held || rest === null || Math.abs(raw - rest) <= .15) return
+        const h = el.clientHeight || 1
+        scrollTo({ top: scrollY + w.getBoundingClientRect().top + (rest * (hold + gap) + hold / 2) * h, behavior: 'instant' })
+      }, 260)
+    }
     const scroll = () => {
+      catchUp()
       const o = w.getBoundingClientRect(), h = el.clientHeight || 1, x = Math.max(0, -o.top / h)
       const at = Math.floor(x / (hold + gap)), p = s.flat ? 0 : Math.min(LAST, at + span(x - at * (hold + gap), hold, hold + gap))
       snap()
@@ -150,7 +169,7 @@ export default function LandingStage() {
       clearTimeout(idle)
       idle = window.setTimeout(() => {
         const back = raw < from
-        if (back && from - raw < .3 && seen === Math.ceil(raw)) { rest = s.goal = seen; wake(); return }
+        if (back && from - raw < .18 && seen === Math.ceil(raw)) { rest = s.goal = seen; wake(); return }
         if (raw % 1) { rest = s.goal = back ? Math.floor(raw + .15) : Math.ceil(raw - .15); wake() }
         from = raw; seen = Math.round(s.goal)
       }, 120)
@@ -160,16 +179,16 @@ export default function LandingStage() {
     }
     // A drag too short to leave a scene is pulled back once. Snapping then lets go until another scene is reached, so small
     // movements add up and nobody is held in place. These only watch: the browser still does all the scrolling.
-    const down = () => { clearTimeout(still); home = scrollY; far = 0 }
-    const up = () => { clearTimeout(still); still = window.setTimeout(() => { if (far > 40 && Math.abs(scrollY - home) < 4 && raw < LAST) { free = Math.round(raw); snap() } }, 700) }
+    const down = () => { held = true; clearTimeout(still); home = scrollY; far = 0 }
+    const up = () => { held = false; catchUp(); clearTimeout(still); still = window.setTimeout(() => { if (far > 40 && Math.abs(scrollY - home) < 4 && raw < LAST) { free = Math.round(raw); snap() } }, 700) }
     measure(); scroll(); seen = Math.round(s.goal); from = raw
     if (s.goal > .5 && s.grow < 1) { s.grow = 1; s.p = s.goal }
     wake()
     const ro = new ResizeObserver(() => { if (mounted()) { measure(); scroll(); wake() } })
     ro.observe(el); slotEls.current.forEach(x => x && ro.observe(x))
     addEventListener('scroll', scroll, { passive: true })
-    addEventListener('touchstart', down, { passive: true }); addEventListener('touchend', up, { passive: true })
-    return () => { root.classList.remove('d8l-snap'); clearTimeout(idle); clearTimeout(still); ro.disconnect(); removeEventListener('scroll', scroll); removeEventListener('touchstart', down); removeEventListener('touchend', up); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
+    addEventListener('touchstart', down, { passive: true }); addEventListener('touchend', up, { passive: true }); addEventListener('touchcancel', up, { passive: true })
+    return () => { root.classList.remove('d8l-snap'); clearTimeout(idle); clearTimeout(still); clearTimeout(settle); ro.disconnect(); removeEventListener('scroll', scroll); removeEventListener('touchstart', down); removeEventListener('touchend', up); removeEventListener('touchcancel', up); if (s.raf) cancelAnimationFrame(s.raf); s.raf = 0 }
   }, [flat, wake, paint])
 
   // The hero's reader moves on every few seconds until someone pauses it, points at the ring or scrolls away.
@@ -177,8 +196,8 @@ export default function LandingStage() {
     if (flat || paused || ringHover >= 0) return
     const id = setInterval(() => { if (st.current.goal < .15 && !document.hidden) setStop(x => (x + 1) % STOPS.length) }, 3200)
     return () => clearInterval(id)
-  }, [flat, paused, ringHover])
-  useEffect(() => { st.current.scan = STOPS[stop]; wake() }, [stop, wake])
+  }, [STOPS, flat, paused, ringHover])
+  useEffect(() => { st.current.scan = STOPS[stop]; wake() }, [STOPS, stop, wake])
 
   const point = (e: RPointer) => {
     const s = st.current, el = pin.current
@@ -217,7 +236,7 @@ export default function LandingStage() {
         <div ref={scene(0)} className="scene hero">
           <div className="h-text">
             <h1>Your worldview has a fingerprint.</h1>
-            <p>Polyaxis is a political assessment that reads 412 separate beliefs and draws every one of them. The result is your belief genome.</p>
+            <p>Polyaxis is an in-depth political test that reads {BANDS} separate beliefs and draws every one of them. The result is your belief genome.</p>
             <div className="acts">
               <Link className="cta" href="/d8/survey" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Start the survey</Link>
               <Link className="more" href="/methodology" onFocus={e => { if (st.current.goal > .1 && e.currentTarget.matches(':focus-visible')) top() }}>Read the methodology</Link>
@@ -253,7 +272,7 @@ export default function LandingStage() {
 
         <div ref={scene(2)} className="scene versus new">
           <div className="v-text">
-            <h2>Polyaxis gives you 412.</h2>
+            <h2>Polyaxis gives you {BANDS}.</h2>
             <p>One band for each belief, and no belief is averaged with another. This is a belief genome.</p>
           </div>
           <div ref={slot(1)} className="slot" />
@@ -262,7 +281,7 @@ export default function LandingStage() {
 
         <div ref={scene(3)} className="scene map">
           <div className="m-text">
-            <h2>Your worldview has 18 chromosomes.</h2>
+            <h2>Your worldview has {SUBJECTS} chromosomes.</h2>
             <div>
               <p>Each chromosome is a subject, divided into regions. Each band is one belief, recorded as a trait. The order is the same for everyone, so you can hold your genome up against anyone else&rsquo;s.</p>
               <ul className="key">
@@ -281,7 +300,7 @@ export default function LandingStage() {
             <h2>Two people. One label.</h2>
             <div>
               <Who />
-              <p>Both are full matches for <b>{SH.name.toLowerCase()}</b>. Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</p>
+              <p>Both are full matches for <b>{SH.name.toLowerCase()}</b>. {SH.agree.every(n => n === SH.core) ? <>Both agree with all {SH.core} of its defining beliefs.</> : <>Of its {SH.core} defining beliefs, A agrees with {ALL(SH.agree[0])} and B with {ALL(SH.agree[1])}. {SH.oppose[0] + SH.oppose[1] === 0 ? 'Neither opposes any.' : 'A opposes ' + SH.oppose[0] + ' and B opposes ' + SH.oppose[1] + '.'}</>}</p>
               <ul className="key">
                 <li><i className="k" />supports a defining belief, shown on {SH.traits.length} bands</li>
               </ul>
@@ -289,7 +308,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(3)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="wide">Some defining beliefs are read from answers that do not color a band.</span></p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">{HOME.length === FEW.length ? <>These {FEW.length} chromosomes hold all {SH.traits.length} bands.</> : <>All {SH.traits.length} bands are on chromosome{HOME.length > 1 ? 's' : ''} {HOME.map(c => c + 1).join(' and ')}.</>}</span>{SH.offBands !== false && <span className="wide">Some defining beliefs are read from answers that do not color a band.</span>}</p>
         </div>
 
         <div ref={scene(5)} className="scene pair">
@@ -305,7 +324,7 @@ export default function LandingStage() {
             </div>
           </div>
           <div ref={slot(4)} className="slot" />
-          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers.</p>
+          <p className="hint"><span className="fine">Point at</span><span className="coarse">Tap</span> any band to read both answers. <span className="narrow">Shown here: {FEW.length}{' of the ' + DATA.chr.length + ' chromosomes, with '}{FEW_DIFF} of the {DATA.count.different} differences.</span></p>
         </div>
 
         {tip && <div className={'tip ' + tip.at} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
@@ -324,14 +343,15 @@ export default function LandingStage() {
 function Who() {
   return (
     <ul className="who">
-      <li><i>A</i>Example A<span className="wide">, left of each pair</span><span className="narrow">, top of each pair</span></li>
-      <li><i>B</i>Example B<span className="wide">, right of each pair</span><span className="narrow">, bottom of each pair</span></li>
+      <li><i>A</i>Example A<span className="wide">, left of each pair</span></li>
+      <li><i>B</i>Example B<span className="wide">, right of each pair</span></li>
     </ul>
   )
 }
 
 /** A whole chromosome lists its regions; a region lists the beliefs in it. Comparison scenes add what the two do there. */
 function GroupTip({ g, scene }: { g: Group; scene: number }) {
+  const { DATA, TRAIT } = useExamples()
   const size = g.to - g.from, shared = count(g, n => !!TRAIT[n]), names = g.whole ? DATA.chr[g.c].r.map(r => r[0]) : DATA.b.slice(g.from, g.to).map(b => b[0]), most = g.whole ? names.length : 5
   return (
     <>

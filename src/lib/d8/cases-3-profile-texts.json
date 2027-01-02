@@ -1,0 +1,418 @@
+{
+ "AUTH.ABS": {
+  "name": "Absolute monarchism",
+  "description": "Absolute monarchists want a king or queen to have the final say in government. Ministers, assemblies and courts can advise and carry out the work, but none of them can overrule the crown, and that is the line between this and constitutional monarchy. The French bishop Bossuet, a well-known defender, said a king answers to God alone and must still rule justly.",
+  "matches_when": "You match when you want a monarch who has the final word on government and no court or other body that can overrule it."
+ },
+ "AUTH.AUTH": {
+  "name": "Authoritarianism",
+  "description": "Authoritarianism is government by people whom the public has no fair way to vote out. Some defenders say that parliaments mostly serve the ambitions of politicians and that a strong, continuous government serves the public better. It is a broad term that includes one-party government and electoral autocracy, and unlike fascism it does not require a mass movement to remake the nation.",
+  "matches_when": "You match when you would rule out a fair chance to replace the government, by banning rivals, fixing election rules or letting leaders stay after losing."
+ },
+ "AUTH.CD": {
+  "name": "Christian democracy",
+  "description": "Christian democrats want Christian social teaching to guide politics within a competitive democracy. They favor a market economy with social duties. Families, churches and local groups come first, with public help when those cannot cope, whereas social democracy gives the state a more direct role in reducing inequality.",
+  "matches_when": "You match when you want Christian social ethics to inform public policy and want elections that opponents can win."
+ },
+ "AUTH.CIV": {
+  "name": "Civil libertarianism",
+  "description": "Civil libertarians want strong legal protection for speech, protest, privacy and fair treatment by police and courts. They hold that these protections must cover unpopular people and views as well as popular ones. The position says little about taxes or markets, so it can be held by people on the left or the right, unlike libertarianism.",
+  "matches_when": "You match when you would protect offensive political speech and would also require judges to review detention or require grounds for police searches."
+ },
+ "AUTH.CL": {
+  "name": "Classical liberalism",
+  "description": "Classical liberals want a limited government that protects people and property and otherwise leaves them free to live and trade as they choose. They see private property and open markets as part of what keeps a person independent of rulers. Social liberals agree on personal freedom but give government a larger economic role, while minarchists allow government even less than classical liberals do.",
+  "matches_when": "You match when you favor a limited government bound by law, mostly private business, open trade and light regulation, with freedom as the starting point."
+ },
+ "AUTH.CM": {
+  "name": "Constitutional monarchy",
+  "description": "Constitutional monarchists want to keep a king or queen as head of state, with powers set and limited by law. In most such countries today the monarch has a mainly ceremonial role and elected politicians govern. In an absolute monarchy the crown has the final say, and here it does not.",
+  "matches_when": "You match when you want a monarch as head of state whose powers are ceremonial or limited by law."
+ },
+ "AUTH.CON": {
+  "name": "Constitutionalism",
+  "description": "Constitutionalists hold that government is legitimate only when it stays within legal limits that rulers cannot simply set aside. Courts, legislatures or other bodies need the power to enforce those limits, even against a popular leader. The idea concerns how power is restrained, so it can go with a republic, a constitutional monarchy, or a large or small state.",
+  "matches_when": "You match when you say government’s authority depends on obeying fixed limits and want leaders bound by the legislature and the courts."
+ },
+ "AUTH.DD": {
+  "name": "Direct democracy",
+  "description": "Supporters of direct democracy want citizens to decide laws themselves by voting on them. The result of the vote is binding, so officials cannot treat it as advice. Representative democracy leaves lawmaking to elected officials, though many places, such as Switzerland, combine an elected parliament with binding public votes.",
+  "matches_when": "You match when you want voters to decide most national laws by binding vote, or want every law to need the voters’ approval as well as the legislature’s."
+ },
+ "AUTH.DEF": {
+  "name": "Collective defense",
+  "description": "Supporters of collective defense want their country to promise in advance to help allies who are attacked. They see a firm promise as a way to prevent war, since an attacker would face every member at once. Military restraint asks for a strong case each time force is used, while this position accepts one standing duty to fight for others.",
+  "matches_when": "You match when you would commit ahead of time to defend allies and accept that duty even if your own country has not been attacked."
+ },
+ "AUTH.EA": {
+  "name": "Electoral autocracy",
+  "description": "An electoral autocracy holds elections with more than one party but gives those in power such an advantage that they are very hard to beat. One-party government does not let rivals compete at all, and representative democracy gives them a fair chance to win. The term comes from researchers who classify governments, and people who favor such a system seldom call it that.",
+  "matches_when": "This appears when you would allow other parties to run but accept rules or controls that make the party in power very hard to beat.",
+  "finding": "Your answers describe elections the governing party cannot lose."
+ },
+ "AUTH.FAS": {
+  "name": "Fascism",
+  "description": "Fascists want the nation reborn through a mass movement that demands unity and puts the nation above every other loyalty. They reject liberal democracy and rival parties, and they praise struggle, including war, as a source of national strength. Other authoritarian governments may ask only for obedience, while fascism wants people actively involved in remaking the country.",
+  "matches_when": "You match when you put the nation above other loyalties, want it reborn through a sweeping break, and reject lasting competition between parties."
+ },
+ "AUTH.NS": {
+  "name": "National Socialism (neo-Nazism)",
+  "description": "National Socialists join fascism to a ranking of races. They hold that some racial groups are worth more than others, that shared ancestry makes a nation, and that the nation must be reborn under one movement without rivals. Neo-Nazis have carried these ideas on since 1945. Historical National Socialism centered on antisemitism, and this survey has no question about it. So this result rests only on fascism, racial hierarchy and nationhood by ancestry.",
+  "matches_when": "You match when you put the nation above every other loyalty, want it reborn through a complete break, would give rival movements no real chance at power, say some racial groups are worth more than others, and see shared ancestry as the main test of belonging."
+ },
+ "AUTH.FED": {
+  "name": "Federalism",
+  "description": "Federalists want power divided between a national government and states or provinces, each with the final say on some matters. The national government cannot take the states’ powers back on its own, and the states have a voice in national lawmaking. Subsidiarity is a rule about which level should act, while federalism guarantees each level its own powers.",
+  "matches_when": "You match when you want states to decide some matters for themselves, a role for states in national lawmaking, and constitutional protection for state powers."
+ },
+ "AUTH.HUM": {
+  "name": "Humanitarian intervention",
+  "description": "Supporters of humanitarian intervention believe that outside military force can be justified to stop mass killing, even when a government objects. Most set strict conditions, such as trying peaceful means first and having a real chance of success. Defenders of national sovereignty give more weight to a country’s right to run its own affairs.",
+  "matches_when": "You match when you agree that protecting civilians from mass killing can justify using military force in another country."
+ },
+ "AUTH.INT": {
+  "name": "Institutional internationalism",
+  "description": "Institutional internationalists want countries to set up international bodies whose decisions bind their members. Once a country has joined, it must follow a ruling or vote within the agreed area even when it was on the losing side. National sovereignty takes the opposite view and keeps a veto for each country.",
+  "matches_when": "You match when you would have your country follow a binding international decision it opposed, with an independent tribunal to settle disputes."
+ },
+ "AUTH.LL": {
+  "name": "Left-libertarianism",
+  "description": "Left-libertarians believe that people own themselves and that the natural world belongs to everyone on equal terms. Someone who claims land or other resources may therefore owe payment to everyone else. They share the first belief with right-libertarians, who reject the second and allow land to be claimed without that debt.",
+  "matches_when": "You match when you give people strong control over their own bodies and labor and say that everyone has an equal claim to land and natural resources."
+ },
+ "AUTH.MIN": {
+  "name": "Minarchism",
+  "description": "Minarchists want a government that does very little besides protect people from force, theft and fraud. Police, courts and national defense are its proper work, and other services should be left to voluntary effort. Anarcho-capitalists would hand even police and courts to private firms, while classical liberals usually allow government somewhat more.",
+  "matches_when": "You match when you accept a government with power to enforce the law but want it limited to protecting people and property."
+ },
+ "AUTH.MOR": {
+  "name": "Legal moralism",
+  "description": "Legal moralists believe the law may forbid something because it is morally wrong. They hold this even when everyone involved is a willing adult and no one else is harmed. Hard paternalism also limits adults’ choices, but it does so to protect the person from harm.",
+  "matches_when": "You match when you say that immorality is a good enough reason to ban something that harms no one else."
+ },
+ "AUTH.OP": {
+  "name": "One-party government",
+  "description": "Supporters of one-party government want a single party to hold all the offices that matter. Some leaders, including Julius Nyerere of Tanzania, argued that one party open to everyone could unite a young nation and still be democratic. Rival parties may compete in an electoral autocracy, though on unfair terms, but here they are shut out.",
+  "matches_when": "You match when you support giving one party all the top offices and leave other parties no way to replace it."
+ },
+ "AUTH.PA": {
+  "name": "Political anarchism",
+  "description": "Political anarchists want a society without a state. They believe no government has a right to force people to obey, and that free associations and local assemblies can handle shared affairs. Philosophical anarchists may share the doubt about authority without working to end the state, and anarchists themselves disagree about property and markets.",
+  "matches_when": "You match when you say no government has the right to make people obey and want a society with no government in the long run."
+ },
+ "AUTH.PAT": {
+  "name": "Hard paternalism",
+  "description": "Hard paternalists believe government may sometimes stop adults from harming themselves, even when they know the risk and freely accept it. Soft paternalists would step in only to make sure the person understands and is choosing freely. Legal moralism also restricts private choices, but because an act is wrong and not because it is dangerous to the person.",
+  "matches_when": "You match when you say that protecting a well-informed adult from a serious risk is a good enough reason to stop them."
+ },
+ "AUTH.PER": {
+  "name": "Personalist rule",
+  "description": "Personalist rule here means government in which one leader makes the major decisions and picks the top officials. A party, cabinet or legislature may exist, but the people in it owe their places to the leader and cannot do much to limit what the leader does. In one-party government the party holds that power, and its leader can be replaced.",
+  "matches_when": "You match when you want one leader to control both major policy and the choice of top officials."
+ },
+ "AUTH.PH": {
+  "name": "Philosophical anarchism",
+  "description": "Philosophical anarchists believe that a government’s order does not, by itself, create a moral duty to obey. They may still follow most laws for other reasons, such as not harming people. Political anarchists go further and want to do away with the state.",
+  "matches_when": "You match when you say that something being the law does not by itself give you a duty to obey it."
+ },
+ "AUTH.POP": {
+  "name": "Populism",
+  "description": "Populists see politics as a struggle between ordinary, decent people and a corrupt elite. They believe the people share a common will and that government should carry it out. Populism says little about economics on its own, so it is often joined to socialism on the left or to nationalism on the right.",
+  "matches_when": "You match when you say ordinary people are good and elites corrupt, that the people share one will, and that this will should direct government."
+ },
+ "AUTH.RAC": {
+  "name": "Racism, explicit claims",
+  "description": "This result covers direct statements that some races are naturally superior to others or that basic rights should depend on race. Such claims were once used openly to defend slavery and segregation. It reports only the answers given and does not judge a person’s motives or behavior.",
+  "matches_when": "This appears when you agree that races differ in rank or oppose equal basic rights for people of every race."
+ },
+ "AUTH.RC": {
+  "name": "Religious conservatism",
+  "description": "Religious conservatives want public life to uphold moral teachings handed down by their faith. They often defend traditional marriage, oppose abortion and see parents as the main moral teachers of children. They usually accept civil government, which separates them from supporters of theocracy, and they rest their case on faith, which separates them from secular social conservatives.",
+  "matches_when": "You match when you want public institutions to help pass on moral teachings that come from religious tradition."
+ },
+ "AUTH.RD": {
+  "name": "Representative democracy",
+  "description": "Supporters of representative democracy want voters to choose lawmakers in fair elections and the winners to govern. Citizens can vote those lawmakers out, and in between the lawmakers use their own judgment on most laws. In a direct democracy voters decide the laws themselves, though a country can use both by putting some questions to a public vote.",
+  "matches_when": "You match when you want open and fair elections, want winners to take office, and would leave most laws to elected legislators."
+ },
+ "AUTH.REP": {
+  "name": "Civic republicanism",
+  "description": "Civic republicans believe people are free when no one has unchecked power over them. A kind master is still a master, so the mere power to interfere at will counts as a loss of freedom, whether an employer or a government holds it. Classical liberals usually say freedom is lost only when someone actually interferes.",
+  "matches_when": "You match when you say people are less free when someone could control them at will, even if that power is never used."
+ },
+ "AUTH.RES": {
+  "name": "Military restraint",
+  "description": "Supporters of military restraint want a high bar for using force abroad. They ask whether vital interests are at stake, whether peaceful means could work, and whether the likely costs are worth it. This is different from pacifism, which rejects war altogether, and it conflicts most directly with humanitarian intervention when a distant crisis breaks out.",
+  "matches_when": "You match when you say military action abroad needs a very strong justification and would use force for only a few purposes."
+ },
+ "AUTH.REST": {
+  "name": "Restorative justice",
+  "description": "Supporters of restorative justice want the response to a crime to center on repairing the harm. The people who were hurt and those responsible can choose to meet and work out what should be done. Some would use this in place of punishment and others beside it, while retributivists hold that wrongdoers deserve a penalty even after the harm is repaired.",
+  "matches_when": "You match when you say repairing harm is a goal of justice in its own right and want the people affected to have a voluntary part in it."
+ },
+ "AUTH.RET": {
+  "name": "Positive retributivism",
+  "description": "Positive retributivists believe that people who knowingly do serious wrong deserve to be punished. That is a reason to punish even when it would not prevent any future crime or repair any harm. They also hold that the penalty must fit the wrong, and they differ here from restorative justice, which puts repair first.",
+  "matches_when": "You match when you say a crime is itself a reason to punish, even if the harm has been repaired and punishment would do no future good."
+ },
+ "AUTH.RL": {
+  "name": "Right-libertarianism",
+  "description": "Right-libertarians believe people own themselves and may gain full ownership of land and goods through use, trade or gift. They say force is justified only against violence, theft or fraud, so taxes that redistribute income are wrong. Left-libertarians agree about self-ownership but say natural resources belong to everyone on equal terms.",
+  "matches_when": "You match when you favor full private ownership, free markets and light rules, and would allow force only against violence, theft or fraud."
+ },
+ "AUTH.SEC": {
+  "name": "Political secularism",
+  "description": "Political secularists want law and government to rest on civil authority and not on any religion. No faith should have a special governing role, and people of every belief or none should have the same standing. Supporters include many religious people, and the view is the direct opposite of theocracy.",
+  "matches_when": "You match when you put civil law above religious law and give no religion more than a ceremonial role in government."
+ },
+ "AUTH.SL": {
+  "name": "Social liberalism",
+  "description": "Social liberals believe freedom requires both legal rights and a real chance to use them. They want government to secure conditions such as education, health care and a chance to earn a decent living, so that people can shape their own lives. Classical liberals fear that a larger state threatens freedom, while social democrats put more weight on equality and on workers’ bargaining power.",
+  "matches_when": "You match when you protect people’s freedom to live as they choose and say government must provide the practical means to use that freedom."
+ },
+ "AUTH.SOV": {
+  "name": "National sovereignty",
+  "description": "Defenders of national sovereignty want each country to keep the final say over the rules it lives under. A country can sign treaties and work with others, but it should be able to refuse a decision it never accepted. Institutional internationalists would let some joint decisions bind a country that voted no.",
+  "matches_when": "You match when you want your country to keep a veto over new international rules and would refuse binding decisions by outside bodies."
+ },
+ "AUTH.SUB": {
+  "name": "Subsidiarity",
+  "description": "Supporters of subsidiarity want decisions made at the lowest level that can handle them well. Higher levels should help first and take over only when a problem is too large or spreads across borders. The idea comes largely from Catholic social teaching and is written into the treaties of the European Union.",
+  "matches_when": "You match when you would give a public service to the most local government that can do it well and have higher levels help before taking over."
+ },
+ "AUTH.TEC": {
+  "name": "Technocracy",
+  "description": "Technocrats want experts to make major public decisions because of what they know. Under this view specialists would help choose the goals of policy as well as the methods, where most democracies leave goals to voters and elected officials. Populists take the opposite view and trust the will of ordinary people over expert judgment.",
+  "matches_when": "You match when you would let experts have the final say over public goals because of their expertise."
+ },
+ "AUTH.THEO": {
+  "name": "Theocracy",
+  "description": "Supporters of theocracy want government to rest on divine authority. Religious law comes before civil law, religious leaders or courts decide what it requires, and it applies to everyone and not only to willing believers. Political secularism takes the opposite view, and religious conservatives usually stop short of giving religious bodies this power.",
+  "matches_when": "You match when you put religious law above civil law and would have government enforce the rulings of religious authorities on everyone."
+ },
+ "CULT.01": {
+  "name": "Traditional conservatism (TC)",
+  "description": "Traditional conservatives believe that long-lasting customs and institutions hold wisdom that no one generation could work out for itself. They see society as a partnership between past, present and future, and they prefer careful repair to sweeping change. Liberal conservatives share the respect for tradition but give more weight to individual liberty and markets.",
+  "matches_when": "You match when you trust customs that have lasted, feel bound to preserve what you inherited, and prefer small repairs to sweeping change."
+ },
+ "CULT.02": {
+  "name": "Liberal conservatism (LC)",
+  "description": "Liberal conservatives want individual liberty, constitutional government and a market economy, and they believe inherited institutions help keep these secure. In their view, families, churches and local groups teach the self-control that a free people needs. Classical liberals rely less on tradition when they argue for freedom, while traditional conservatives put community and custom first.",
+  "matches_when": "You match when you favor open elections, a mainly private market economy and legal limits on government, and say inherited institutions support freedom."
+ },
+ "CULT.03": {
+  "name": "One-nation (paternalist) conservatism (ON)",
+  "description": "One-nation conservatives see rich and poor as parts of one community with duties to each other. They support public services and social reform to ease class divisions and keep the country and its institutions stable. Social democrats want many of the same programs in order to reduce inequality, while one-nation conservatives accept social rank if it comes with duties.",
+  "matches_when": "You match when you favor public services and private ownership, want to improve existing institutions, and see easing class divisions as a way to keep the country united."
+ },
+ "CULT.04": {
+  "name": "National conservatism (NC)",
+  "description": "National conservatives want independent nations that protect their own culture, borders and traditions. They do not want global bodies to overrule a nation’s choices, and many want the state to support the traditional family and the majority faith. Liberal nationalists are also loyal to the nation but put the rights of each person ahead of it.",
+  "matches_when": "You match when national loyalty is central to you and you want a self-governing nation that protects its inherited culture and puts its own citizens first."
+ },
+ "CULT.05": {
+  "name": "Civic nationalism (CN)",
+  "description": "Civic nationalists believe a nation is made of its citizens and the political values they share. Anyone can become a full member by joining that community, whatever their ancestry. Ethnic nationalists make ancestry the main test, and liberal nationalists also expect newcomers to learn a shared national culture.",
+  "matches_when": "You match when your country is central to you, you give fellow citizens special weight, and you say citizenship and shared values make a member and ancestry does not."
+ },
+ "CULT.06": {
+  "name": "Ethnic nationalism (EN)",
+  "description": "Ethnic nationalists believe a nation is a people joined by common ancestry, and usually by language and customs too. They want that people to govern itself and to keep its identity. A newcomer could become a citizen and still not be seen as fully part of the nation, which is where civic and liberal nationalists disagree.",
+  "matches_when": "You match when your people are central to you, you feel special duties toward them, you want them to govern themselves, and you see shared ancestry as the main test of belonging."
+ },
+ "CULT.07": {
+  "name": "Liberal nationalism (LN)",
+  "description": "Liberal nationalists value their nation and its right to govern itself, and they grant the same right to other nations. They think a shared culture helps citizens trust each other, and that newcomers can learn it and change it. Individual and minority rights limit what the nation may do, which sets them apart from national conservatives.",
+  "matches_when": "You match when your nation is central to you, you support self-rule for every nation, see its culture as something anyone can learn, and want equal rights to limit it."
+ },
+ "CULT.08": {
+  "name": "Communitarianism (CM)",
+  "description": "Communitarians believe people are shaped by the families, communities and traditions they belong to. Some of our duties come from those ties even though we never chose them, and public policy should help communities last. They object to forms of liberalism that treat people mainly as separate individuals, but most of them accept liberal rights.",
+  "matches_when": "You match when you say that ties you did not choose shape who you are and create some duties, and you want public policy to support communities."
+ },
+ "CULT.09": {
+  "name": "Cosmopolitanism (CO)",
+  "description": "Cosmopolitans believe that every human being belongs to a single moral community and counts equally. Borders do not cancel our duties to people elsewhere, which can be large. Most still allow special care for family and country, but they ask for it to be justified, while nationalists treat loyalty to the nation as basic.",
+  "matches_when": "You match when you say every person has equal worth and that we have real duties to people in other countries."
+ },
+ "CULT.10": {
+  "name": "Multiculturalism (MC)",
+  "description": "Multiculturalists want public institutions to recognize and make room for the different cultures in a country. That can mean some exceptions to general rules, help for minority languages or a degree of self-rule for groups with their own homeland. They argue that one set of rules for all can favor the majority, and they reject the demand that minorities give up their own ways.",
+  "matches_when": "You match when you want society to make room for the customs of both newcomers and long-settled minorities."
+ },
+ "ECON.01": {
+  "name": "Capitalism",
+  "description": "Supporters of capitalism want businesses to be mainly privately owned and markets to decide what is made. Owners keep the profits, and most other people work for pay. The word covers many versions, from lightly regulated markets to economies with large public services, so it can overlap with classical liberalism and even social democracy.",
+  "matches_when": "You match when you want mostly private firms, profits for their owners, markets as the main way to run the economy, and working for wages as normal."
+ },
+ "ECON.03": {
+  "name": "Social democracy",
+  "description": "Social democrats want a market economy in which an elected government reduces inequality and protects people from hardship. They rely on progressive taxes, public services, firm business rules and strong unions, with most firms remaining private. Democratic socialists want to go further and end private ownership as the main form, while Third Way supporters put more stress on equal chances and personal duty.",
+  "matches_when": "You match when you want mostly private firms under firm rules, narrower income gaps, public services, progressive taxes, strong unions and free elections."
+ },
+ "ECON.04": {
+  "name": "Democratic socialism",
+  "description": "Democratic socialists want most large productive property owned by the public, communities or workers. They want to get there through elections, unions and popular movements, and to keep free elections and the right to organize afterward. Social democrats would keep mostly private ownership, while Marxist-Leninists would give one party the leading role.",
+  "matches_when": "You match when you want social ownership to replace investor ownership, broad public services and strong unions, and you want it done through elections that can be lost."
+ },
+ "ECON.05": {
+  "name": "Market socialism",
+  "description": "Market socialists want firms owned by their workers, communities or the public while buying and selling stay free. Firms would compete for customers and set prices, and the profits would go to workers or society instead of private investors. Other socialists would replace markets with planning, and supporters of capitalism would keep investor ownership.",
+  "matches_when": "You match when you want social ownership to replace capitalism, profits shared by workers or the public, and markets as the main way to decide what gets made."
+ },
+ "ECON.06": {
+  "name": "Communism (Marxian end state)",
+  "description": "Communism, as Marx described it, is a future society without classes, private ownership of productive property or a state ruling over people. Goods would go to people according to need, and everyone would contribute what they can. Personal belongings would remain, and anarcho-communists share the goal but reject any state on the way there.",
+  "matches_when": "You match when you want common ownership, distribution by need, and an end to classes, wage work and the state."
+ },
+ "ECON.07": {
+  "name": "Marxism",
+  "description": "Marxists explain history largely through economic life and the conflict between classes. They argue that under capitalism owners profit from work that workers are not paid for, and they want workers to take over production and end class divisions. Marxism-Leninism adds the leading role of a revolutionary party, which many other Marxists reject.",
+  "matches_when": "You match when you see profit from others’ work as exploitation and want capitalism, wage labor, classes and finally the state to end."
+ },
+ "ECON.08": {
+  "name": "Marxism-Leninism",
+  "description": "Marxist-Leninists want a disciplined revolutionary party to lead workers in taking power. The party would guide a workers’ state that owns and plans the economy, until classes and eventually the state itself disappear. Democratic socialists insist on competing parties, and anarcho-communists reject the idea of using a state at all.",
+  "matches_when": "You match when you want a revolutionary break, a workers’ state led by one party, public ownership and planning, and a classless society in the end."
+ },
+ "ECON.09": {
+  "name": "Distributism",
+  "description": "Distributists want most families to own productive property, such as a farm, a shop or a share in a cooperative. They believe owning it makes people independent, and that both big business and state ownership take that independence away. The idea comes from Catholic writers of the early 1900s, above all Hilaire Belloc and G. K. Chesterton.",
+  "matches_when": "You match when you want small family ownership as the main form, large firms broken up, fewer people dependent on wages, and decisions made locally."
+ },
+ "ECON.10": {
+  "name": "Anarcho-communism",
+  "description": "Anarcho-communists want land, workplaces and goods held in common by self-governing communities with no state. People would contribute freely and take what they need, with no wages and no measuring of who worked how much. Collectivist anarchists would tie rewards to work, and Marxist-Leninists would use a state to get there.",
+  "matches_when": "You match when you want common ownership, sharing by need, voluntary federations of communities, and no state now or later."
+ },
+ "ECON.11": {
+  "name": "Collectivist anarchism",
+  "description": "Collectivist anarchists want land and workplaces owned in common and run by associations of the people who work in them. Each person’s reward would depend on the work they do, at least to begin with, and there would be no state. Anarcho-communists would share goods by need instead, and mutualists would keep individual producers and exchange.",
+  "matches_when": "You match when you want common ownership run by workers’ associations, pay according to work, and free federations in place of the state."
+ },
+ "ECON.12": {
+  "name": "Mutualism",
+  "description": "Mutualists want independent producers and worker-run firms to trade with each other on equal terms. They support cheap credit from mutual banks and oppose rent, interest and profit earned only from owning something. Unlike other anarchists such as the collectivists, they keep individual possession and market exchange, and unlike anarcho-capitalists they reject income from absentee ownership.",
+  "matches_when": "You match when you favor small producers and worker firms, trade in markets, lending at cost, and an end to both income from mere ownership and the state."
+ },
+ "ECON.13": {
+  "name": "Anarcho-capitalism",
+  "description": "Anarcho-capitalists want no state at all and would leave every service to private owners and voluntary contracts. People would buy protection and settle disputes through competing firms, in place of government police and courts. Minarchists agree about markets but keep a small state for those tasks, and most other anarchists reject private ownership of land and industry for profit.",
+  "matches_when": "You match when you want private ownership and markets for everything, including police and courts, and say no government is legitimate."
+ },
+ "ECON.14": {
+  "name": "Syndicalism",
+  "description": "Syndicalists want workers to take over industry and run it through their labor unions. They rely on strikes and other direct action, above all a general strike, and distrust political parties and parliaments. Marxist-Leninists would put a party and a workers’ state in charge, while syndicalists would put the unions in that place.",
+  "matches_when": "You match when you want unions to run their industries, private investors removed, wage work ended, and change won through strikes and direct action."
+ },
+ "ECON.15": {
+  "name": "Georgism",
+  "description": "Georgists believe the value of land belongs to the whole community, because no one made the land. They would leave land in private hands but collect most of its rental value as a tax, and lower or end taxes on work and buildings. Left-libertarians often reach a similar view from self-ownership, while Georgists focus on the tax itself.",
+  "matches_when": "You match when you say land rent belongs to everyone, would let people keep title to land, and want taxes to fall mainly on land value."
+ },
+ "ECON.16": {
+  "name": "Ordoliberalism",
+  "description": "Ordoliberals want competitive markets inside a strong legal framework that the government sets and enforces. The state should prevent monopoly, keep money stable and refuse special favors, but it should not steer particular firms or industries. Classical liberals trust markets to check private power more than ordoliberals do, and the idea shaped postwar West German policy.",
+  "matches_when": "You match when you favor private firms and markets under firm general rules, strict limits on monopoly, steady budgets, stable prices and no state direction of industry."
+ },
+ "ECON.17": {
+  "name": "Third Way",
+  "description": "Third Way supporters want a market economy and an active government that helps everyone take part in it. They stress education, work and equal opportunity more than equal results, and say that benefits come with responsibilities. The approach is linked to Tony Blair, Gerhard Schröder and Bill Clinton, who wanted to update social democracy for an open economy.",
+  "matches_when": "You match when you favor markets, opportunity over equal results, benefits tied to duties, and public services with both public and private providers."
+ },
+ "OUT.01": {
+  "name": "Green politics",
+  "description": "Greens want politics to respect the limits of the natural world. They link this to social justice, nonviolence and giving ordinary people more say in decisions. Conservationism is mainly about managing resources well, while Green politics covers the economy, peace and democracy too, and it leaves open whether capitalism must be replaced.",
+  "matches_when": "You match when the environment is a top priority, you accept serious costs to protect it, want narrower income gaps, and want more direct public participation."
+ },
+ "OUT.02": {
+  "name": "Deep ecology",
+  "description": "Deep ecologists believe all living things, and the variety of life itself, have value whether or not they are useful to people. They say humans may reduce that variety only to meet vital needs, and that quality of life matters more than a rising standard of living. Their founding platform also calls for a smaller human population over time.",
+  "matches_when": "You match when you say living things and species matter for their own sake, only vital human needs outweigh them, and growth should not be a goal."
+ },
+ "OUT.03": {
+  "name": "Eco-socialism",
+  "description": "Eco-socialists believe capitalism’s drive for growth is the main cause of environmental damage. They want major industries owned and planned democratically, so that production meets people’s needs within nature’s limits. Green politics may accept a reformed market economy, and older forms of socialism often aimed at ever-higher output, which eco-socialists reject.",
+  "matches_when": "You match when you want social ownership to replace capitalism, limits on production, and the environment and social justice treated as joint aims."
+ },
+ "OUT.04": {
+  "name": "Ecomodernism",
+  "description": "Ecomodernists believe technology can let people prosper while taking up less of the natural world. They favor intensive farming, cities and abundant clean energy, often including nuclear power, so that more land can be left to nature. Deep ecologists and many Greens ask people to live more simply, while ecomodernists want living standards to rise, above all in poor countries.",
+  "matches_when": "You match when you would use some land intensively to spare the rest and want growth and prosperity to continue."
+ },
+ "OUT.05": {
+  "name": "Conservationism",
+  "description": "Conservationists want natural resources used wisely so that they last. Forests, fisheries and water should serve people now and later, with limits that prevent waste and let them recover. Gifford Pinchot, who led the US Forest Service, made the case for this in the early 1900s, and deep ecology differs by valuing nature apart from its uses.",
+  "matches_when": "You match when you want land and wildlife managed for continued use, for the benefit of people today and in the future."
+ },
+ "OUT.06": {
+  "name": "Conservative environmentalism",
+  "description": "Conservative environmentalists see the land as an inheritance that each generation holds in trust for the next. Love of home and of familiar places is their main reason to protect it, and they prefer local action to large programs. Conservationism rests on wise use of resources, while this view rests on loyalty to what has been handed down.",
+  "matches_when": "You match when you would protect nature mainly as an inheritance to pass on and believe familiar places are worth keeping."
+ },
+ "OUT.07": {
+  "name": "Free-market environmentalism",
+  "description": "Free-market environmentalists believe nature is best protected when someone owns it and is responsible for it. They favor clear property rights, trade and lawsuits over damage in place of most government rules. Ecomodernists rely on technology and public investment, and ordinary libertarians may share these tools without making the environment a concern.",
+  "matches_when": "You match when you want property rights and lawsuits over damage to be the main way to protect the environment and favor markets in general."
+ },
+ "OUT.08": {
+  "name": "Gradualism and reformism",
+  "description": "Gradualists and reformists want change to come in small steps that can be tested and corrected. They usually work through existing laws and institutions, even when the final goal is ambitious. The view concerns how change happens, so a person can prefer small steps in most matters and still support one clean break with the system itself.",
+  "matches_when": "You match when you prefer small changes that can be tried out and corrected before going further."
+ },
+ "OUT.09": {
+  "name": "Radicalism",
+  "description": "Radicals want to change a society’s basic institutions, going to what they see as the root of its problems. The word describes how deep the change goes and not whether it is left or right, fast or slow, peaceful or violent. Revolutionaries share the aim of deep change but want a break with the existing constitution.",
+  "matches_when": "This appears when you would replace the basic economic system, the system of government or major social institutions."
+ },
+ "OUT.10": {
+  "name": "Revolutionary",
+  "description": "Revolutionaries want to replace the political or economic system through a break with its existing rules. They believe that lawful reform cannot bring the change they seek. Most revolutions have involved force, though some have been largely peaceful, and radicals may want equally deep change through lawful means.",
+  "matches_when": "You match when you prefer breaking with the constitution and also want the economic system or the system of government replaced."
+ },
+ "OUT.11": {
+  "name": "Restorationist",
+  "description": "Restorationists want to bring back the basic institutions or way of life of an earlier time. They believe something essential was lost and that it can be recovered, as French royalists did when they worked to return the monarchy after 1789. Traditional conservatives start from what still exists and mend it, while restorationists may need to undo a great deal.",
+  "matches_when": "You match when you want to restore an earlier order in its basics and not only keep or recover parts of it."
+ },
+ "OUT.12": {
+  "name": "Moral universalist",
+  "description": "Moral universalists believe that at least some moral rules hold for everyone, whatever their society accepts. A whole culture can therefore be wrong about something, as many would say of slavery. They may still think that other rules vary from place to place, while moral relativists deny that any rule is true for everyone.",
+  "matches_when": "You match when you say that all moral rules, or at least some of them, apply to everyone."
+ },
+ "OUT.13": {
+  "name": "Moral relativist",
+  "description": "Moral relativists believe that moral judgments are true only in relation to the standards of a culture or group. The same act can be right by one society’s standards and wrong by another’s, and no outside standard settles the matter. This is different from saying that no moral claim is ever true, and it does not by itself require tolerance of everything.",
+  "matches_when": "You match when you say no moral rule applies to everyone and that what is right depends on a person’s culture."
+ },
+ "OUT.14": {
+  "name": "Value pluralist",
+  "description": "Value pluralists believe there are several basic goods, such as freedom, fairness and security, and that they can truly conflict. Choosing one can mean a real loss of another, and no single ranking settles every case. Value monists believe such conflicts can be resolved under one value or a system that fits together.",
+  "matches_when": "You match when you say values matter in their own right, sometimes must be traded against each other, and have no fixed order."
+ },
+ "OUT.15": {
+  "name": "Value monist",
+  "description": "Value monists believe that all moral goods come down to one basic value or fit together in one system. John Stuart Mill, for example, held that happiness is the only thing worth wanting for its own sake. Apparent conflicts between goods such as freedom and fairness can then be settled, while value pluralists think some of them cannot.",
+  "matches_when": "You match when you say freedom, fairness and security all serve one deeper value or never truly clash when properly understood."
+ },
+ "SOC.01": {
+  "name": "Feminism (FE)",
+  "description": "Feminists believe women have been treated as less than men and that this is unjust and should end. They want equal rights and equal standing in law, work, politics and the family. They disagree about causes and remedies, with some focused on equal laws and others on deeper changes in customs, the economy or family life.",
+  "matches_when": "You match when you want the same legal rights for women and men and say that the lower standing of women is unjust and should be ended."
+ },
+ "SOC.02": {
+  "name": "Social conservatism on secular grounds (SC)",
+  "description": "Social conservatives of this kind want society to uphold shared moral standards and the married, two-parent family. They argue from social evidence, such as how children fare, and do not rest their case on religious teaching. Religious conservatives often want the same policies for reasons of faith.",
+  "matches_when": "You match when you want government to encourage a shared moral order and marriage, and base this on practical reasons and not on religion."
+ },
+ "SOC.03": {
+  "name": "Populist radical right (PR)",
+  "description": "The populist radical right combines three ideas. It wants the country kept mainly for its native group and sees foreign people or ideas as a threat, it wants strict order with firm punishment, and it says a corrupt elite has betrayed ordinary people. Supporters usually call themselves patriots or defenders of the nation, and unlike fascists they accept elections.",
+  "matches_when": "This appears as a match when you want the country to take in fewer people and be free to turn anyone away, see people or ideas from abroad as a threat to the nation, want firm policing and tougher sentences, set ordinary, decent people against a corrupt elite, and accept that rival parties may run and the winners of an election take office."
+ },
+ "SOC.04": {
+  "name": "Progressivism (PG)",
+  "description": "Progressives want government to widen opportunity and reduce unfair differences in wealth, power and treatment. They favor public services, rules on business and equal rights, won through elections and laws. The name goes back to American reformers around 1900, and today’s progressives overlap with social democrats but put less stress on unions and more on equal treatment by race and sex.",
+  "matches_when": "You match when you want free elections, more equal chances and narrower income gaps, guaranteed public services, and equal rights regardless of sex or race."
+ }
+}
