@@ -82,6 +82,7 @@ function Reading({ id }: { id: string }) {
   const [consent, setConsent] = useState(false)
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [problem, setProblem] = useState('')
+  const [deleteProblem, setDeleteProblem] = useState('')
   const [notice, setNotice] = useState('')
   const [updated, setUpdated] = useState(false)
   const [viewing, view] = useState<number | null>(null)
@@ -205,13 +206,23 @@ function Reading({ id }: { id: string }) {
     if (next && next.revision > report.revision) {
       if (status === 409) {
         adopt(next, report)
+        setConsent(false)
         setProblem(next.generation === report.generation
           ? 'This reading changed in another tab. We’ve loaded the latest. Your unsent text is still here, so check it before sending.'
           : 'A new reading was started in another tab. We’ve loaded it. Its questions are different, so your unsent text was cleared.')
       } else finish(next, report)
       return
     }
-    if (next && next.revision < report.revision) { adopt(next, report); setDrafts({}); setConsent(false); setProblem('This Deep Dive was deleted in another tab.'); return }
+    // Deleting and starting again can land on the same version count, so the generation decides, not the count.
+    if (next && (next.revision < report.revision || next.generation !== report.generation)) {
+      adopt(next, report)
+      setDrafts({})
+      setConsent(false)
+      setProblem(next.revision
+        ? 'This Deep Dive was deleted and started again in another tab. We’ve loaded the new one and cleared your unsent text, because its questions are different.'
+        : 'This Deep Dive was deleted in another tab.')
+      return
+    }
     setProblem(status === 409
       ? 'A reading is already being written. Give it a couple of minutes, then try again.'
       : 'We couldn’t finish that reading. Nothing you had was lost. You can try again.')
@@ -224,6 +235,7 @@ function Reading({ id }: { id: string }) {
     writing.current = null
     setBusy('delete')
     setProblem('')
+    setDeleteProblem('')
     setNotice('')
     setUpdated(false)
     try {
@@ -239,7 +251,10 @@ function Reading({ id }: { id: string }) {
       setNotice(history.length ? 'Your Deep Dive was deleted.' : 'Stopped. Nothing was saved.')
       window.scrollTo(0, 0)
     } catch {
-      if (!page.current.signal.aborted) setProblem('We couldn’t confirm the deletion. Reload the page to check before trying again.')
+      if (page.current.signal.aborted) return
+      // The forms are absent from some views, so a saved reading reports this beside its delete button.
+      const tell = history.length ? setDeleteProblem : setProblem
+      tell('We couldn’t confirm the deletion, so your readings may still be stored. Reload the page to check.')
     } finally {
       if (!page.current.signal.aborted) setBusy('')
     }
@@ -402,6 +417,7 @@ function Reading({ id }: { id: string }) {
           <h2 id="h-data">Your data</h2>
           <p className="note">Polyaxis keeps every version until you delete it. Comparison links never include any of it. Deleting a reply from the form takes it out of the next version, but older versions keep it. <Link href="/privacy">How we handle your data</Link></p>
           <button type="button" className="dd-delete" disabled={busy === 'delete'} onClick={() => void remove()}>{busy === 'delete' ? 'Deleting…' : 'Delete Deep Dive'}</button>
+          <p className="dd-problem" role="alert">{deleteProblem}</p>
         </section>
       </div>
     </div>
