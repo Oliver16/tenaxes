@@ -259,6 +259,9 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const [answers, setAnswers] = useState<Answers>({})
   const [trail, setTrail] = useState<string[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
+  // The screen the person just left since this page loaded, whichever way they left it: forward, Back, or from the review list.
+  // The Back trail cannot say this, because going back shortens it first.
+  const [cameFrom, setCameFrom] = useState<string | null>(null)
   const [picked, setPicked] = useState<string[]>([])
   const [save, setSave] = useState<Save>('idle')
   const [trouble, setTrouble] = useState<Trouble>(null)
@@ -347,6 +350,7 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
       const at = cursorNow.current
       if (r && (!at || !r.active.includes(at) || (own(r.used, at) && !mine.some(c => c.slot === at)))) {
         moved.current = true
+        setCameFrom(null) // moved by answers from another tab, not by this person
         setCursor(nextOpenScreen(r, surveyScreens(r, server.orderIndex), at))
       }
     }
@@ -578,10 +582,11 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const moved = useRef(false)
   const activeKey = useRef(screenKey)
   activeKey.current = screenKey
-  const sitting = useRef(new Set<string>()) // screens left since this page loaded
+  const activeSlots = useRef<string[]>([])
+  activeSlots.current = screen?.slots ?? []
   const go = useCallback((slot: string | null, remember = true) => {
     const key = activeKey.current
-    if (key) sitting.current.add(key)
+    if (slot === null || !activeSlots.current.includes(slot)) setCameFrom(key ?? null) // another row of this screen is not a move
     if (remember && key && slot !== cursorNow.current) setTrail(old => [...old, key])
     moved.current = true
     setFailure(null)
@@ -694,9 +699,9 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const earlierId = useId()
   const earlier = useMemo(() => {
     if (!r || !screen) return []
-    const from = previous ? screens.find(s => s.slots.includes(previous.slot)) : undefined
-    return earlierAnswers(r, screen, from && sitting.current.has(from.key) ? from : undefined, edition)
-  }, [r, screen, screens, previous, edition])
+    const from = cameFrom ? screens.find(s => s.key === cameFrom) : undefined
+    return earlierAnswers(r, screen, from, edition)
+  }, [r, screen, screens, cameFrom, edition])
   const back = useCallback(() => {
     if (!previous || pendingTimer.current) return
     setTrail(old => old.slice(0, previous.index))
