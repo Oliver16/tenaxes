@@ -1,4 +1,4 @@
-import type { Answers, Route } from '@/lib/d8/bank'
+import { openers, type Answers, type Route } from '@/lib/d8/bank'
 import { same } from '@/lib/d8/closed'
 import { isLoaded, once, survey } from '@/lib/d8/cases-3'
 import { editionOf } from '@/lib/d8/edition'
@@ -161,4 +161,16 @@ export function previousVisit(trail: string[], screens: Screen[], current?: stri
     if (card && card.key !== current) return { slot: card.slots[0], index: i }
   }
   return null
+}
+
+/**
+ * The earlier answers a screen's follow-ups rest on, at most two. `from` is the screen the person just came from, if
+ * they were on it in this sitting. Nothing is listed when that screen, or this one, already shows what opened them.
+ */
+export function earlierAnswers(route: Route, screen: Screen, from?: Screen, edition?: string): string[] {
+  const seen = new Set([...screen.slots, ...(from?.slots ?? [])])
+  return [...new Set(screen.slots.flatMap(slot => {
+    const groups = openers(slot, route.used, edition).map(group => group.filter(id => !seen.has(id)))
+    return groups.some(group => !group.length) ? [] : groups[0] ?? []
+  }))].slice(0, 2)
 }
