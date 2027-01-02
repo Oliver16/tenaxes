@@ -3,7 +3,6 @@ import { enabled, reply, failure } from '@/lib/d8/server'
 import { fetchResult } from '@/lib/d8/storage'
 import { supabaseAdmin as db } from '@/lib/supabase-admin'
 import {
-  editQuestions,
   accept,
   prepare,
   generate,
@@ -106,7 +105,6 @@ async function handle(req: Request, { params: { sessionId: id } }: Context, meth
     let report: Dive
     try {
       report = accept(await generate(packet, provider), packet, previous, replies, provider)
-      if (packet.mode === 'initial') report = await editQuestions(report).catch(() => report)
     } catch {
       return failure('generation_failed', 502)
     }

@@ -75,18 +75,18 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
     const primary = packet.sources?.find((x) => x.kind === 'answer')
     const other = packet.sources?.find((x) => x.kind === 'answer' && x.topic !== primary?.topic)
     let answer
-    if (packet.essay) {
-      assert.ok(packet.essay.startsWith('Thesis'))
-      assert.equal(request.text.format.name, 'plain_questions')
+    if (request.text.format.name === 'essay_focus') {
+      assert.deepEqual(Object.keys(packet), ['sources'])
+      assert.ok(packet.sources.every((s) => s.kind === 'answer'))
+      assert.deepEqual(
+        request.text.format.schema.properties.anchors.items.enum,
+        packet.sources.map((s) => s.id),
+      )
       answer = {
-        headline: 'A specific headline',
-        questions: packet.questions
-          .map((q) => ({
-            id: q.id,
-            why: 'A situation for ' + q.id + '.',
-            text: 'What should happen in ' + q.id + '?',
-          }))
-          .reverse(),
+        anchors: [primary.id, other.id],
+        thesis: 'A principle',
+        distinction: 'A distinguishing choice',
+        limit: 'A condition',
       }
     } else if (packet.finding) {
       assert.deepEqual(Object.keys(packet).sort(), ['finding', 'question', 'reply', 'sources'])
@@ -101,6 +101,25 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
         ...(bad ? { id: 'unrelated' } : {}),
       }
     } else {
+      assert.deepEqual(packet.focus.anchors, [primary.id, other.id])
+      const schema = request.text.format.schema
+      assert.deepEqual(
+        schema.definitions.answerId.enum,
+        packet.sources.filter((s) => s.kind === 'answer').map((s) => s.id),
+      )
+      assert.ok(
+        schema.definitions.relationshipId.enum.includes(
+          packet.candidates.profiles[0].citations.find((c) => c.startsWith('grade:')),
+        ),
+      )
+      for (const [section, group] of Object.entries(schema.properties)) {
+        for (const field of ['support', 'counter']) {
+          assert.equal(
+            group.items.properties[field].items.$ref,
+            section === 'relationships' ? '#/definitions/relationshipId' : '#/definitions/answerId',
+          )
+        }
+      }
       const make = (i) => ({
         title: 'Finding ' + i,
         reading: i === 1 ? ['Thesis', 'Freedom', 'Human nature', 'Purpose', 'Limit'] : 'Original ' + i,
@@ -154,7 +173,7 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   let r = await call('POST', first)
   assert.equal(r.status, 200, await r.text())
   assert.equal(state.history[0].questions.length, 2)
-  assert.equal(state.history[0].questions[0].text, 'What should happen in q1?')
+  assert.equal(state.history[0].questions[0].text, 'Which condition matters for case 1?')
   assert.equal(state.history[0].questions[0].findingId, 'philosophy-1')
   assert.equal((await call('POST', first)).status, 409)
   const second = {
@@ -173,7 +192,7 @@ test('owner-only generation, multiple clarifications, retries, failure isolation
   assert.equal((await call('POST', { ...second, revision: 2 })).status, 200)
   assert.equal(calls, 6)
   const [original, updated] = state.history
-  assert.equal(original.findings[0].title, 'A specific headline')
+  assert.equal(original.findings[0].title, 'Finding 1')
   assert.equal(original.findings.length, 6)
   assert.equal(original.findings[0].reading, 'Thesis\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
   assert.equal(updated.findings[0].reading, 'Context one\n\nFreedom\n\nHuman nature\n\nPurpose\n\nLimit')
@@ -248,6 +267,16 @@ test('a wide-ranging essay still needs direct ethical evidence where available',
   essay.support = moral.slice(0, 2)
   assert.throws(run, /Narrow synthesis/)
   essay.support.push(...other.slice(0, 2))
+  const valid = essay.support.slice()
+  for (const id of [
+    valid[0],
+    'answer:missing',
+    packet.sources.find((s) => s.kind === 'coverage')?.id ?? 'coverage:missing',
+  ]) {
+    essay.counter = [id]
+    assert.throws(run, /Invalid citations/)
+  }
+  essay.counter = []
   assert.equal(run().findings[0].reading.split('\n\n').length, 5)
   essay.reading.push('Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth')
   assert.equal(run().findings[0].reading.split('\n\n').length, 10)
@@ -293,3 +322,100 @@ for (const version of [7, 8, 9, 10]) {
     }
   })
 }
+
+test('focus must come from the packet and survive writing; one invalid topic pair can be repaired once', async (t) => {
+  const { prepare, generate, accept } = await import('../../../lib/d8/deep-dive.ts')
+  const packet = prepare(result, undefined, {})
+  const answers = packet.sources.filter((s) => s.kind === 'answer')
+  const a = answers.find((x) => answers.some((y) => x.id !== y.id && x.topic === y.topic))
+  const b = answers.find((x) => x.topic === a.topic && x.id !== a.id)
+  const c = answers.find((x) => x.topic !== a.topic)
+  const invalid = 'answer:unavailable'
+  const seen = []
+  let mode = 'bad-plan'
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const req = JSON.parse(options.body)
+    const name = req.text.format.name
+    seen.push(name)
+    const simple = {
+      title: 'One',
+      reading: 'Finding text',
+      support: [a.id, b.id],
+      counter: [],
+      question: null,
+    }
+    let data
+    if (name === 'essay_focus')
+      data = {
+        anchors: [a.id, mode === 'bad-plan' ? invalid : c.id],
+        thesis: 'Aim',
+        distinction: 'Distinct',
+        limit: 'Limit',
+      }
+    else if (name === 'deep_dive')
+      data = {
+        philosophy: [
+          {
+            ...simple,
+            reading: ['One', 'Two', 'Three', 'Four'],
+            support: answers.map((s) => s.id).filter((id) => mode !== 'missing' || id !== c.id),
+          },
+        ],
+        principles: [simple],
+        tensions: [],
+        convention: [],
+        relationships: [],
+      }
+    else {
+      assert.equal(name, 'cross_topic_finding')
+      assert.equal(JSON.parse(req.input).section, 'principles')
+      data = { ...simple, support: [a.id, mode === 'failed-repair' ? b.id : c.id] }
+    }
+    return Response.json({
+      object: 'response',
+      status: 'completed',
+      output: [
+        {
+          type: 'message',
+          role: 'assistant',
+          content: [{ type: 'output_text', text: JSON.stringify(data), annotations: [] }],
+        },
+      ],
+    })
+  })
+  const run = async () => accept(await generate(packet, 'fixture'), packet, undefined, {}, 'fixture')
+  await assert.rejects(run)
+  assert.deepEqual(seen.splice(0), ['essay_focus'])
+  mode = 'missing'
+  await assert.rejects(run, /Missing essay anchor/)
+  assert.deepEqual(seen.splice(0), ['essay_focus', 'deep_dive'])
+  mode = 'failed-repair'
+  await assert.rejects(run, /Missing independent topics/)
+  assert.deepEqual(seen.splice(0), ['essay_focus', 'deep_dive', 'cross_topic_finding'])
+  mode = 'success'
+  const report = await run()
+  assert.equal(report.findings[0].reading, 'One\n\nTwo\n\nThree\n\nFour')
+  assert.deepEqual(report.findings[1].support, [a.id, c.id])
+  assert.equal(report.focus, undefined)
+})
+
+test('v11 example exposes only resolvable evidence and stable question targets', () => {
+  const fixture = JSON.parse(
+    readFileSync(new URL('../../../../docs/analytics/deep-dive-v11-sample.json', import.meta.url)),
+  )
+  const report = fixture.history[0]
+  assert.equal(report.rubric, 'deep-dive-11')
+  assert.equal(report.focus, undefined)
+  const sources = new Map(report.sources.map((s) => [s.id, s]))
+  for (const f of report.findings) {
+    const refs = [...f.support, ...f.counter]
+    assert.equal(new Set(refs).size, refs.length)
+    assert.ok(refs.every((id) => sources.has(id)))
+    if (['principles', 'convention'].includes(f.section))
+      assert.ok(new Set(f.support.map((id) => sources.get(id).topic)).size >= 2)
+  }
+  for (const q of report.questions) {
+    const finding = report.findings.find((f) => f.id === q.findingId)
+    assert.deepEqual(q.refs, [...finding.support, ...finding.counter])
+  }
+})
