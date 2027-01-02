@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import SaveGuest from '@/components/SaveGuest'
 import D8Account from '@/components/D8Account'
 import { useAuth } from '@/contexts/AuthContext'
@@ -15,7 +15,7 @@ import { newest, drawOrder, editionOf, isModular } from '@/lib/d8/edition'
 import { clearLocalSurvey, deviceKey, devicePreference, hadSurveyDraft, rememberSurveyDraft, unsentPlace, unsentPrefix } from '@/lib/d8/browser-storage'
 import GroupedSurveyCard, { Given, Rich } from './GroupedSurveyCard'
 import { splitHelp } from './card-help'
-import { nextOpenScreen, previousVisit, reaskSecond, resumeTrail, surveyScreens } from './survey-path'
+import { earlierAnswers, nextOpenScreen, previousVisit, reaskSecond, resumeTrail, surveyScreens } from './survey-path'
 import { editEffect, same, settle, type Closed } from '@/lib/d8/closed'
 import {
   VERSION, changes, dropBackup, interactionChanges, markEdit, optedIn, parseDraft, readBackups, readDeviceCopy, refusal, sameLayout,
@@ -168,6 +168,50 @@ function Help({ text, fold }: { text: string; fold: boolean }) {
       <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? 'Hide what these mean' : 'What do these mean?'}</button>
       <span className="d8s-more"><Rich text={parts.slice(at).join(' ')} /></span>
     </p>
+  )
+}
+
+/** What a follow-up rests on, for someone who did not just answer it. Long questions and lists fold to a few lines. */
+function EarlierAnswer({ id, slots, used, questions, disabled, onChange }: {
+  id: string; slots: string[]; used: Answers; questions: typeof surveyQuestions; disabled: boolean; onChange: (slot: string) => void
+}) {
+  return (
+    <aside className="d8s-earlier" aria-label={slots.length > 1 ? 'Your earlier answers' : 'Your earlier answer'}>
+      <p className="d8s-group-label">{slots.length > 1 ? 'Your earlier answers' : 'Your earlier answer'}</p>
+      {slots.map((slot, i) => (
+        <EarlierItem key={slot} id={id + i} question={questions[slot]} answer={answerLabel(questions, slot, used[slot])}
+          disabled={disabled} onChange={() => onChange(slot)} />
+      ))}
+    </aside>
+  )
+}
+
+function EarlierItem({ id, question, answer, disabled, onChange }: {
+  id: string; question: (typeof surveyQuestions)[string]; answer: string; disabled: boolean; onChange: () => void
+}) {
+  const text = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+  const [long, setLong] = useState(false)
+  useLayoutEffect(() => {
+    const box = text.current
+    if (!box || open) return
+    const measure = () => setLong([...box.children].some(p => p.scrollHeight > p.clientHeight + 1))
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(box)
+    return () => watch.disconnect()
+  }, [open])
+  return (
+    <div className="d8s-earlier-item">
+      <div id={id} ref={text} className={open ? undefined : 'd8s-earlier-cut'}>
+        <p className="d8s-earlier-q">{question.lead && <><Rich text={question.lead} />{' '}</>}<Rich text={question.stem} /></p>
+        <p className="d8s-earlier-a">{answer}</p>
+      </div>
+      <div className="d8s-earlier-do">
+        <button type="button" className="d8s-link" disabled={disabled} aria-describedby={id} onClick={onChange}>Change this answer</button>
+        {(long || open) && <button type="button" className="d8s-link" aria-expanded={open} onClick={() => setOpen(v => !v)}>{open ? 'Show less' : 'Show more'}</button>}
+      </div>
+    </div>
   )
 }
 
@@ -534,8 +578,10 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   const moved = useRef(false)
   const activeKey = useRef(screenKey)
   activeKey.current = screenKey
+  const sitting = useRef(new Set<string>()) // screens left since this page loaded
   const go = useCallback((slot: string | null, remember = true) => {
     const key = activeKey.current
+    if (key) sitting.current.add(key)
     if (remember && key && slot !== cursorNow.current) setTrail(old => [...old, key])
     moved.current = true
     setFailure(null)
@@ -645,6 +691,12 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
   }, [q])
 
   const previous = useMemo(() => previousVisit(trail, screens, screenKey), [trail, screens, screenKey])
+  const earlierId = useId()
+  const earlier = useMemo(() => {
+    if (!r || !screen) return []
+    const from = previous ? screens.find(s => s.slots.includes(previous.slot)) : undefined
+    return earlierAnswers(r, screen, from && sitting.current.has(from.key) ? from : undefined, edition)
+  }, [r, screen, screens, previous, edition])
   const back = useCallback(() => {
     if (!previous || pendingTimer.current) return
     setTrail(old => old.slice(0, previous.index))
@@ -958,6 +1010,10 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
     {checkingProgress ? 'Checking for saved progress…' : blocked || trouble ? 'Not saved yet' : save === 'saved' ? 'Saved' : save === 'idle' ? '' : 'Saving…'}
   </span>
 
+  const context = earlier.length > 0 && <EarlierAnswer key={'earlier:' + screenKey} id={earlierId} slots={earlier} used={r.used} questions={questions}
+    disabled={!!blocked || submitting} onChange={slot => { if (!pendingTimer.current) go(slot) }} />
+  const describedBy = earlier.map((_, i) => earlierId + i).join(' ') || undefined
+
   return (
     <main className={'d8s' + (fresh ? ' d8s-fresh' : '')}>
       <div className="d8s-wrap">
@@ -1066,7 +1122,8 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
               <p>{firstModuleScreen ? screen.module?.lead : screen.module?.chapter}</p>
               {tick}
             </div>
-            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} questions={questions} edition={edition} used={r.used}
+            {context}
+            <GroupedSurveyCard key={screen.key} screen={screen} heading={heading} describedBy={describedBy} questions={questions} edition={edition} used={r.used}
               disabled={!!blocked || submitting} onAnswer={(values, interaction) => {
                 if (blocked || submitting || performance.now() < openAt.current) return
                 setCursor(current)
@@ -1088,8 +1145,9 @@ function SurveySession({ owner, initializing, signedOut, findSaved, session }: {
             </div>
             <div className="d8s-in" key={current}>
               {existing !== undefined && !flashing && <p className="d8s-note">You already answered this question. <button type="button" className="d8s-link" onClick={() => go(resume)}>{r.remaining.length ? 'Resume where you left off' : 'Return to finish'}</button></p>}
+              {context}
               <fieldset disabled={!!blocked || submitting}>
-                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /><Given text={aid.given} /></h2></legend>
+                <legend><h2 className="d8s-stem" ref={heading} tabIndex={-1} aria-describedby={describedBy}>{q.lead && <span className="d8s-lead"><Rich text={q.lead} /></span>}<Rich text={q.stem} /><Given text={aid.given} /></h2></legend>
                 {aid.help && <Help text={aid.help} fold={choices.length > 8} />}
                 {q.multi && <p className="d8s-note">Select all that apply, then continue.</p>}
                 {!q.multi && !isScale && !stacked && <p className="d8s-note">Choose one answer.</p>}

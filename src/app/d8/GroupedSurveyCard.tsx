@@ -76,9 +76,11 @@ function RowChoices({ row, onAnswer, compact = false, descriptive = false }: {
   </>
 }
 
-export default function GroupedSurveyCard({ screen, heading, questions, edition, used, disabled, onAnswer }: {
+export default function GroupedSurveyCard({ screen, heading, describedBy, questions, edition, used, disabled, onAnswer }: {
   screen: Exclude<Screen, { kind: 'single' }>
   heading: RefObject<HTMLHeadingElement>
+  /** The earlier answers shown above the card, read out with its heading. */
+  describedBy?: string
   questions: Record<string, Question>
   edition?: string
   used: Answers
@@ -136,7 +138,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
       onAnswer(Object.fromEntries(rows.map(row => [row.slot, value])), 'same-for-all')
     }
     return <div data-survey-card="grid" className="d8s-grouped">
-      <h2 className="d8s-stem" tabIndex={-1} ref={heading}>{grid.stem}<Given text={shared.given} /></h2>
+      <h2 className="d8s-stem" tabIndex={-1} ref={heading} aria-describedby={describedBy}>{grid.stem}<Given text={shared.given} /></h2>
       {shared.help && <p className="d8s-help"><Rich text={shared.help} /></p>}
       {rows.length > 1 && grid.sameForAll !== false && !disabled && (
         rows.every(r => r.q.multi) ? (
@@ -174,7 +176,7 @@ export default function GroupedSurveyCard({ screen, heading, questions, edition,
   const { intro, prompt } = secondCase(screen.pair, first.q)
 
   return <div data-survey-card="pair" className="d8s-grouped">
-    <h2 ref={heading} tabIndex={-1} className="d8s-pair-title">Compare the cases</h2>
+    <h2 ref={heading} tabIndex={-1} aria-describedby={describedBy} className="d8s-pair-title">Compare the cases</h2>
     {rule && <fieldset disabled={disabled} className="d8s-group-row">
       <legend className="d8s-stem"><span className="d8s-group-label">General rule</span><Rich text={rule.label} /><Given text={rule.given} /></legend>
       {rule.help && <p className="d8s-help"><Rich text={rule.help} /></p>}

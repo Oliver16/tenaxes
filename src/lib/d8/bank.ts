@@ -186,6 +186,25 @@ function signals(q: RoutedQuestion, v: Answer): string[] {
   return signal ? [signal] : []
 }
 
+/**
+ * The answers that opened a follow-up: one list for each of its conditions that holds. A condition that only keeps a
+ * question open unless some answer was given names no answer, and neither does one met by "Not sure" or a skip.
+ */
+export function openers(slot: string, used: Answers, edition?: string): string[][] {
+  const bank = banks[editionOf(edition).bank].questions
+  return (bank[slot]?.when ?? []).flatMap(group => {
+    const found: string[] = []
+    for (const { id, values } of group) {
+      const given = own(used, id) ? signals(bank[id], used[id]) : []
+      if (values[0] === '$unless') { if (given.some(v => values.includes(v))) return []; continue }
+      if (!own(used, id)) return []
+      if (values.includes('$notAffirmed') ? given.includes('affirmed') : !given.some(v => values.includes('*') || values.includes(v))) return []
+      if (used[id] !== 'skip' && used[id] !== 'unsure') found.push(id)
+    }
+    return found.length ? [found] : []
+  })
+}
+
 // Exhaustive Draft 08 traversal. Only a reached question can open a child.
 // Recompute from the roots so edits close stale branches on both client and server.
 export function route(answers: Answers, edition?: string, orderIndex?: number): Route {
