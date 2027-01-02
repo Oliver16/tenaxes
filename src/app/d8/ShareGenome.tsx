@@ -184,9 +184,9 @@ export function ShareGenome({id,result,edition,panelId,open,onInvite,onCompare,s
     </div>}
     {!!dropped.length&&<div role="status" className="d8g-dropped">{dropped.map(f=><p key={f.id}>{f.label}’s code no longer works. Ask them for a new one.</p>)}</div>}
     <section id={panelId} hidden={!open} className="card d8g-panel" aria-label="Share or compare">
-      {open&&<ShareStory id={id} result={result} links={enabled} live={links.some(x=>x.posts)} onPosted={link=>setLinks(links.some(x=>x.id===link.id)?links:[link,...links])}/>}
+      {open&&<ShareStory id={id} result={result} links={enabled} live={links.some(x=>x.posts)} onPosted={link=>setLinks(now=>now.some(x=>x.id===link.id)?now:[link,...now])}/>}
       {enabled&&<>
-        <ShareLinks id={id} links={links.filter(x=>!x.code)} setLinks={rest=>setLinks([...rest,...links.filter(x=>x.code)])}/>
+        <ShareLinks id={id} links={links.filter(x=>!x.code)} setLinks={setLinks}/>
         <h2>Compare with friends</h2>
         <ShareCode id={id} links={links} setLinks={setLinks}/>
       </>}
